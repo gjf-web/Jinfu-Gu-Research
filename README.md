@@ -18,6 +18,26 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · 29 November 2026 · [PDF](papers/hidden-spectrum-stability.pdf)
 - [Projective harmonic dynamics under continuous quantum monitoring](https://gjf-web.github.io/Jinfu-Gu-Research/continuous-monitoring/)<br>
   Jinfu Gu · v1.1.0 · [PDF](papers/continuous-monitoring.pdf)
+- [The exact success exponent of a periodic four-mode photonic GHZ measurement](https://gjf-web.github.io/Jinfu-Gu-Research/photonic-ghz-exponent/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/photonic-ghz-exponent.pdf)
+- [When can purification precede every swap in a quantum repeater chain?](https://gjf-web.github.io/Jinfu-Gu-Research/purification-order/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/purification-order.pdf)
+- [Single-copy tomography of mixed bosonic Gaussian states requires an energy scale](https://gjf-web.github.io/Jinfu-Gu-Research/gaussian-tomography/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/gaussian-tomography.pdf)
+- [When does Gaussian entanglement of formation remain optimal after regularization? Fermionic states with maximally mixed marginals](https://gjf-web.github.io/Jinfu-Gu-Research/fermionic-formation/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/fermionic-formation.pdf)
+- [When does universal Stein testing attain the preparation cost for qubits?](https://gjf-web.github.io/Jinfu-Gu-Research/universal-stein-testing/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/universal-stein-testing.pdf)
+- [A sharp Petz Rényi chain rule for nested idempotent channels](https://gjf-web.github.io/Jinfu-Gu-Research/petz-channel-chain-rule/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/petz-channel-chain-rule.pdf)
+- [Incomplete monotones for correlated PPT catalysis and the cost of approximate return](https://gjf-web.github.io/Jinfu-Gu-Research/ppt-catalysis/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/ppt-catalysis.pdf)
+- [When does dynamic multiplexing maximize Werner weight in a symmetric quantum repeater?](https://gjf-web.github.io/Jinfu-Gu-Research/repeater-multiplexing/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/repeater-multiplexing.pdf)
+- [Multiplicative primitivity of qutrit channels and the dimension threshold](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-kraus-products/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/qutrit-kraus-products.pdf)
+- [A four-level counterexample to the proposed dimension bound on the Nagaoka–Hayashi to Holevo ratio](https://gjf-web.github.io/Jinfu-Gu-Research/four-level-estimation/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/four-level-estimation.pdf)
 
 ## Quantum computing
 
@@ -40,3 +60,11 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · 2026 edition · [PDF](papers/reflection-symmetry.pdf)
 - [Local Closure Obstructions and Certified Effective Dynamics of Information Backflow in the PXP Model](https://gjf-web.github.io/Jinfu-Gu-Research/pxp-backflow/)<br>
   Jinfu Gu · v1.0 · [PDF](papers/pxp-backflow.pdf)
+- [Distillation from singlet Gibbs states: A boundary bound and a strict gain from coherence](https://gjf-web.github.io/Jinfu-Gu-Research/singlet-distillation/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/singlet-distillation.pdf)
+- [Sharp constants for spectral small-incremental entangling](https://gjf-web.github.io/Jinfu-Gu-Research/spectral-entangling-rates/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/spectral-entangling-rates.pdf)
+- [Exponential accuracy of square marginal relaxations for the weakly coupled transverse-field Ising model](https://gjf-web.github.io/Jinfu-Gu-Research/square-marginal-relaxations/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/square-marginal-relaxations.pdf)
+- [When do deterministic Gibbs sweeps inherit rapid mixing?](https://gjf-web.github.io/Jinfu-Gu-Research/deterministic-gibbs-sweeps/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/deterministic-gibbs-sweeps.pdf)
