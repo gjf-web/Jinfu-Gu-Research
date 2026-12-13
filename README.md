@@ -13,7 +13,7 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
 - [Passive quantum certification with known and unknown Born weights](https://gjf-web.github.io/Jinfu-Gu-Research/passive-certification/)<br>
   Jinfu Gu · v2.0.0 · [PDF](papers/passive-certification.pdf) · [14 Dec 2026 addendum](papers/passive-certification-extension-20261214.pdf)
 - [Rigidity and information stability of the Scrooge ensemble](https://gjf-web.github.io/Jinfu-Gu-Research/scrooge-stability/)<br>
-  Jinfu Gu · v2.0.0 · [PDF](papers/scrooge-stability.pdf) · [Addendum](papers/scrooge-stability-addendum.pdf) · [14 Dec 2026 addendum](papers/scrooge-stability-extension-20261214.pdf)
+  Jinfu Gu · v2.0.0 · [PDF](papers/scrooge-stability.pdf) · [Addendum](papers/scrooge-stability-addendum.pdf) · [14 Dec 2026 addendum](papers/scrooge-stability-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/scrooge-stability-extension-20261214-2.pdf)
 - [Sharp Local Stability of Hidden-Spectrum Inference from Born-Weighted Qubit Ensembles](https://gjf-web.github.io/Jinfu-Gu-Research/hidden-spectrum-stability/)<br>
   Jinfu Gu · 29 November 2026 · [PDF](papers/hidden-spectrum-stability.pdf)
 - [Projective harmonic dynamics under continuous quantum monitoring](https://gjf-web.github.io/Jinfu-Gu-Research/continuous-monitoring/)<br>
@@ -88,7 +88,7 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
 - [Learning Extensive Local Hamiltonians with Two Long Evolution Times](https://gjf-web.github.io/Jinfu-Gu-Research/hamiltonian-learning/)<br>
   Jinfu Gu · v1.1.0 · [PDF](papers/hamiltonian-learning.pdf) · [14 Dec 2026 addendum](papers/hamiltonian-learning-extension-20261214.pdf)
 - [Quantum Query Transport Geometry: Exact Symmetry Reduction, Strong Converse, and the Sharp Large-k Constant](https://gjf-web.github.io/Jinfu-Gu-Research/query-transport/)<br>
-  Jinfu Gu · v1.1.0 · [PDF](papers/query-transport.pdf) · [14 Dec 2026 addendum](papers/query-transport-extension-20261214.pdf)
+  Jinfu Gu · v1.1.0 · [PDF](papers/query-transport.pdf) · [14 Dec 2026 addendum](papers/query-transport-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/query-transport-extension-20261214-2.pdf)
 - [Optimal success patterns for nonadaptive stabilizer fusion](https://gjf-web.github.io/Jinfu-Gu-Research/stabilizer-fusion/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/stabilizer-fusion.pdf)
 - [Clean qubits and the query cost of sparse propagator traces](https://gjf-web.github.io/Jinfu-Gu-Research/clean-qubit-traces/)<br>
@@ -135,13 +135,13 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
 - [Quadratic slowdown of uniformly mixing quantum chains under a fixed local field](https://gjf-web.github.io/Jinfu-Gu-Research/quadratic-slowdown/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/quadratic-slowdown.pdf)
 - [A precision threshold for PEPS approximation of critical ground states](https://gjf-web.github.io/Jinfu-Gu-Research/critical-peps/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/critical-peps.pdf) · [14 Dec 2026 addendum](papers/critical-peps-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/critical-peps.pdf) · [14 Dec 2026 addendum](papers/critical-peps-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/critical-peps-extension-20261214-2.pdf)
 - [A boundary Pfaffian estimate for the monitored Haar qubit chain](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/monitored-qubits.pdf) · [14 Dec 2026 addendum](papers/monitored-qubits-extension-20261214.pdf)
 - [Sharp entanglement scaling for gapped fully connected spin systems](https://gjf-web.github.io/Jinfu-Gu-Research/fully-connected-entropy/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/fully-connected-entropy.pdf) · [14 Dec 2026 addendum](papers/fully-connected-entropy-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/fully-connected-entropy.pdf) · [14 Dec 2026 addendum](papers/fully-connected-entropy-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/fully-connected-entropy-extension-20261214-2.pdf)
 - [Polynomial mixing of exact Davies dynamics in the quantum Curie–Weiss model](https://gjf-web.github.io/Jinfu-Gu-Research/curie-weiss-davies/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/curie-weiss-davies.pdf) · [14 Dec 2026 addendum](papers/curie-weiss-davies-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/curie-weiss-davies.pdf) · [14 Dec 2026 addendum](papers/curie-weiss-davies-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/curie-weiss-davies-extension-20261214-2.pdf)
 - [Deterministic ground-state construction for gapped long-range quantum chains](https://gjf-web.github.io/Jinfu-Gu-Research/long-range-ground-state/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/long-range-ground-state.pdf) · [14 Dec 2026 addendum](papers/long-range-ground-state-extension-20261214.pdf)
 - [The two-magnon threshold in the weak-anisotropy response of a transversely polarized Heisenberg chain](https://gjf-web.github.io/Jinfu-Gu-Research/two-magnon-threshold/)<br>
