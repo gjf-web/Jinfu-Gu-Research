@@ -50,6 +50,10 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · 13 December 2026 · [PDF](papers/qutrit-propagators.pdf)
 - [Exact finite thermal operations for qutrit Lindblad dynamics at a fixed time](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-thermal-operations/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/qutrit-thermal-operations.pdf)
+- [Broadcasts and convexity of the exact catalytic entanglement cost](https://gjf-web.github.io/Jinfu-Gu-Research/catalytic-cost/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/catalytic-cost.pdf)
+- [Small failure probability in coherent laboratory checks does not guarantee quantum control of causal order](https://gjf-web.github.io/Jinfu-Gu-Research/coherent-laboratory-checks/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/coherent-laboratory-checks.pdf)
 
 ## Quantum computing
 
@@ -69,6 +73,8 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · 13 December 2026 · [PDF](papers/collective-pulse-learning.pdf)
 - [The spectral gap of the average measurement-based fidelity operator on open cluster grids](https://gjf-web.github.io/Jinfu-Gu-Research/cluster-fidelity-gap/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/cluster-fidelity-gap.pdf)
+- [A finite test for deterministic qutrit measurements in a fixed order](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-determinism/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/qutrit-determinism.pdf)
 
 ## Quantum many-body physics
 
@@ -96,6 +102,10 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · 13 December 2026 · [PDF](papers/coherent-dephasing.pdf)
 - [A linear area law for boundary-adiabatic paths](https://gjf-web.github.io/Jinfu-Gu-Research/boundary-adiabatic-entropy/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/boundary-adiabatic-entropy.pdf)
+- [Quadratic slowdown of uniformly mixing quantum chains under a fixed local field](https://gjf-web.github.io/Jinfu-Gu-Research/quadratic-slowdown/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/quadratic-slowdown.pdf)
+- [A precision threshold for PEPS approximation of critical ground states](https://gjf-web.github.io/Jinfu-Gu-Research/critical-peps/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/critical-peps.pdf)
 
 ## Mathematical physics
 
@@ -103,3 +113,5 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · 13 December 2026 · [PDF](papers/effective-interaction-divergence.pdf)
 - [A sharp local Fock cutoff for the noncommuting spin–boson mean-force operator](https://gjf-web.github.io/Jinfu-Gu-Research/spin-boson-cutoff/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/spin-boson-cutoff.pdf)
+- [Poisson initial data and critical Dyson evolution for a perturbed GUE sum](https://gjf-web.github.io/Jinfu-Gu-Research/critical-dyson/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/critical-dyson.pdf)
