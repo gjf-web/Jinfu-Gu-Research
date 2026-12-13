@@ -54,6 +54,12 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · 13 December 2026 · [PDF](papers/catalytic-cost.pdf)
 - [Small failure probability in coherent laboratory checks does not guarantee quantum control of causal order](https://gjf-web.github.io/Jinfu-Gu-Research/coherent-laboratory-checks/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/coherent-laboratory-checks.pdf)
+- [A strict asymptotic distance gap for binary quantum codes](https://gjf-web.github.io/Jinfu-Gu-Research/quantum-code-distance/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/quantum-code-distance.pdf)
+- [A square-root remainder for generalized quantum equipartition](https://gjf-web.github.io/Jinfu-Gu-Research/equipartition-remainder/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/equipartition-remainder.pdf)
+- [Robust self-testing of the quantum switch with a sharp purified-distance exponent](https://gjf-web.github.io/Jinfu-Gu-Research/switch-self-testing/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/switch-self-testing.pdf)
 
 ## Quantum computing
 
@@ -106,6 +112,10 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · 13 December 2026 · [PDF](papers/quadratic-slowdown.pdf)
 - [A precision threshold for PEPS approximation of critical ground states](https://gjf-web.github.io/Jinfu-Gu-Research/critical-peps/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/critical-peps.pdf)
+- [A boundary Pfaffian estimate for the monitored Haar qubit chain](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/monitored-qubits.pdf)
+- [Sharp entanglement scaling for gapped fully connected spin systems](https://gjf-web.github.io/Jinfu-Gu-Research/fully-connected-entropy/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/fully-connected-entropy.pdf)
 
 ## Mathematical physics
 
