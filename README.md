@@ -72,6 +72,12 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · 13 December 2026 · [PDF](papers/strong-kerr-storage.pdf)
 - [Mixed multiphoton and loss errors in heralded photonic Bell-state generation](https://gjf-web.github.io/Jinfu-Gu-Research/heralded-loss/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/heralded-loss.pdf)
+- [Self-testing typical multipartite states with three binary measurements per site](https://gjf-web.github.io/Jinfu-Gu-Research/typical-bell-states/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/typical-bell-states.pdf)
+- [Surface-Order Mixing Times for Quantum Gibbs Sampling in the Two-Dimensional Transverse-Field Ising Model](https://gjf-web.github.io/Jinfu-Gu-Research/ising-gibbs-sampling/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/ising-gibbs-sampling.pdf)
+- [Complete collision classes for hidden rank-five spectra in Born-weighted qubit ensembles](https://gjf-web.github.io/Jinfu-Gu-Research/rank-five-collisions/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/rank-five-collisions.pdf)
 
 ## Quantum computing
 
@@ -142,6 +148,14 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · 13 December 2026 · [PDF](papers/two-magnon-threshold.pdf)
 - [Which information returns to a Rydberg spin? Local distinguishability, exchange coherence and a population-based Holevo bound](https://gjf-web.github.io/Jinfu-Gu-Research/rydberg-information/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/rydberg-information.pdf)
+- [Where does a product-state approximation first fail? Local error bounds and boundary dynamics of XXZ helices](https://gjf-web.github.io/Jinfu-Gu-Research/local-product-errors/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/local-product-errors.pdf)
+- [Local Energy Shifts and the Limits of Thermal Information Compression](https://gjf-web.github.io/Jinfu-Gu-Research/thermal-information/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/thermal-information.pdf)
+- [Constructing purified Gibbs states of long-range quantum chains in polynomial time at fixed temperature](https://gjf-web.github.io/Jinfu-Gu-Research/long-range-gibbs/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/long-range-gibbs.pdf)
+- [Quantum-Fluctuation-Induced Erasure of Hidden Thermal Information — Exact Crossover and Spectral Broadening in the Transverse-Field Ising Chain](https://gjf-web.github.io/Jinfu-Gu-Research/ising-readout-crossover/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/ising-readout-crossover.pdf)
 
 ## Mathematical physics
 
@@ -153,3 +167,5 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · 13 December 2026 · [PDF](papers/critical-dyson.pdf)
 - [Purely absolutely continuous spectrum on fixed interior bands for the three-dimensional Anderson model with uniform disorder](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/anderson-interior.pdf)
+- [Singular controls and generic long-time quantum landscapes](https://gjf-web.github.io/Jinfu-Gu-Research/singular-controls/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/singular-controls.pdf)
