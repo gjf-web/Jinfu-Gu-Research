@@ -1,6 +1,6 @@
 # Jinfu Gu | Research papers
 
-[Browse the publication archive](https://gjf-web.github.io/Jinfu-Gu-Research/)
+[Browse the publication archive](https://gjf-web.github.io/Jinfu-Gu-Research/) · [Sitemap](https://gjf-web.github.io/Jinfu-Gu-Research/sitemap.xml)
 
 Preprints by Jinfu Gu and collaborators. The linked editions include author lists, summaries, BibTeX entries, version history and PDF checksums. The archive opened on 13 December 2026.
 
