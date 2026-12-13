@@ -70,6 +70,8 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · 13 December 2026 · [PDF](papers/shadow-coherence.pdf)
 - [Optimal qubit storage under photon loss in the strong Kerr limit](https://gjf-web.github.io/Jinfu-Gu-Research/strong-kerr-storage/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/strong-kerr-storage.pdf)
+- [Mixed multiphoton and loss errors in heralded photonic Bell-state generation](https://gjf-web.github.io/Jinfu-Gu-Research/heralded-loss/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/heralded-loss.pdf)
 
 ## Quantum computing
 
@@ -93,6 +95,10 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · 13 December 2026 · [PDF](papers/qutrit-determinism.pdf)
 - [Boundary obstructions to the shallow-circuit Scrooge hypothesis](https://gjf-web.github.io/Jinfu-Gu-Research/shallow-scrooge/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/shallow-scrooge.pdf)
+- [Shared stabilizers and moment bounds after a fixed Pauli measurement](https://gjf-web.github.io/Jinfu-Gu-Research/shared-stabilizers/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/shared-stabilizers.pdf)
+- [A forbidden Bloch direction in projected ensembles of a superconducting array](https://gjf-web.github.io/Jinfu-Gu-Research/forbidden-bloch-direction/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/forbidden-bloch-direction.pdf)
 
 ## Quantum many-body physics
 
@@ -130,6 +136,12 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · 13 December 2026 · [PDF](papers/fully-connected-entropy.pdf)
 - [Polynomial mixing of exact Davies dynamics in the quantum Curie–Weiss model](https://gjf-web.github.io/Jinfu-Gu-Research/curie-weiss-davies/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/curie-weiss-davies.pdf)
+- [Deterministic ground-state construction for gapped long-range quantum chains](https://gjf-web.github.io/Jinfu-Gu-Research/long-range-ground-state/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/long-range-ground-state.pdf)
+- [The two-magnon threshold in the weak-anisotropy response of a transversely polarized Heisenberg chain](https://gjf-web.github.io/Jinfu-Gu-Research/two-magnon-threshold/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/two-magnon-threshold.pdf)
+- [Which information returns to a Rydberg spin? Local distinguishability, exchange coherence and a population-based Holevo bound](https://gjf-web.github.io/Jinfu-Gu-Research/rydberg-information/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/rydberg-information.pdf)
 
 ## Mathematical physics
 
@@ -139,3 +151,5 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · 13 December 2026 · [PDF](papers/spin-boson-cutoff.pdf)
 - [Poisson initial data and critical Dyson evolution for a perturbed GUE sum](https://gjf-web.github.io/Jinfu-Gu-Research/critical-dyson/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/critical-dyson.pdf)
+- [Purely absolutely continuous spectrum on fixed interior bands for the three-dimensional Anderson model with uniform disorder](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/anderson-interior.pdf)
