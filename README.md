@@ -46,6 +46,10 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · 13 December 2026 · [PDF](papers/rectangular-choi-tomography.pdf)
 - [Parallel probes attain the asymptotic precision of general process matrices for a noisy two-parameter qubit channel](https://gjf-web.github.io/Jinfu-Gu-Research/asymptotic-channel-precision/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/asymptotic-channel-precision.pdf)
+- [A rank-three qutrit evolution with no continuous full-space propagators](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-propagators/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/qutrit-propagators.pdf)
+- [Exact finite thermal operations for qutrit Lindblad dynamics at a fixed time](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-thermal-operations/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/qutrit-thermal-operations.pdf)
 
 ## Quantum computing
 
@@ -59,6 +63,12 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · v1.1.0 · [PDF](papers/query-transport.pdf)
 - [Optimal success patterns for nonadaptive stabilizer fusion](https://gjf-web.github.io/Jinfu-Gu-Research/stabilizer-fusion/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/stabilizer-fusion.pdf)
+- [Clean qubits and the query cost of sparse propagator traces](https://gjf-web.github.io/Jinfu-Gu-Research/clean-qubit-traces/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/clean-qubit-traces.pdf)
+- [An inverse-square time lower bound for Hamiltonian learning with collective pulses](https://gjf-web.github.io/Jinfu-Gu-Research/collective-pulse-learning/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/collective-pulse-learning.pdf)
+- [The spectral gap of the average measurement-based fidelity operator on open cluster grids](https://gjf-web.github.io/Jinfu-Gu-Research/cluster-fidelity-gap/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/cluster-fidelity-gap.pdf)
 
 ## Quantum many-body physics
 
@@ -84,3 +94,12 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · 13 December 2026 · [PDF](papers/constant-barrier-memory.pdf)
 - [Exponential screening at positive times in a spin chain with coherent dephasing](https://gjf-web.github.io/Jinfu-Gu-Research/coherent-dephasing/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/coherent-dephasing.pdf)
+- [A linear area law for boundary-adiabatic paths](https://gjf-web.github.io/Jinfu-Gu-Research/boundary-adiabatic-entropy/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/boundary-adiabatic-entropy.pdf)
+
+## Mathematical physics
+
+- [Divergent effective interactions at arbitrarily high temperatures on the square lattice](https://gjf-web.github.io/Jinfu-Gu-Research/effective-interaction-divergence/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/effective-interaction-divergence.pdf)
+- [A sharp local Fock cutoff for the noncommuting spin–boson mean-force operator](https://gjf-web.github.io/Jinfu-Gu-Research/spin-boson-cutoff/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/spin-boson-cutoff.pdf)
