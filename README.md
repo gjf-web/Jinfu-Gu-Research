@@ -60,6 +60,16 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · 13 December 2026 · [PDF](papers/equipartition-remainder.pdf)
 - [Robust self-testing of the quantum switch with a sharp purified-distance exponent](https://gjf-web.github.io/Jinfu-Gu-Research/switch-self-testing/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/switch-self-testing.pdf)
+- [How much preparation information must a local observer see?](https://gjf-web.github.io/Jinfu-Gu-Research/local-preparation-information/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/local-preparation-information.pdf)
+- [The order of environment designs for a fixed purification](https://gjf-web.github.io/Jinfu-Gu-Research/environment-design-order/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/environment-design-order.pdf)
+- [Preserving a projected ensemble while hiding information from a fragment](https://gjf-web.github.io/Jinfu-Gu-Research/fragment-information/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/fragment-information.pdf)
+- [A coherence threshold for low-rank classical shadows](https://gjf-web.github.io/Jinfu-Gu-Research/shadow-coherence/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/shadow-coherence.pdf)
+- [Optimal qubit storage under photon loss in the strong Kerr limit](https://gjf-web.github.io/Jinfu-Gu-Research/strong-kerr-storage/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/strong-kerr-storage.pdf)
 
 ## Quantum computing
 
@@ -81,6 +91,8 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · 13 December 2026 · [PDF](papers/cluster-fidelity-gap.pdf)
 - [A finite test for deterministic qutrit measurements in a fixed order](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-determinism/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/qutrit-determinism.pdf)
+- [Boundary obstructions to the shallow-circuit Scrooge hypothesis](https://gjf-web.github.io/Jinfu-Gu-Research/shallow-scrooge/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/shallow-scrooge.pdf)
 
 ## Quantum many-body physics
 
@@ -116,6 +128,8 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · 13 December 2026 · [PDF](papers/monitored-qubits.pdf)
 - [Sharp entanglement scaling for gapped fully connected spin systems](https://gjf-web.github.io/Jinfu-Gu-Research/fully-connected-entropy/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/fully-connected-entropy.pdf)
+- [Polynomial mixing of exact Davies dynamics in the quantum Curie–Weiss model](https://gjf-web.github.io/Jinfu-Gu-Research/curie-weiss-davies/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/curie-weiss-davies.pdf)
 
 ## Mathematical physics
 
