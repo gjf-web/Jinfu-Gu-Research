@@ -38,6 +38,14 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · 13 December 2026 · [PDF](papers/qutrit-kraus-products.pdf)
 - [A four-level counterexample to the proposed dimension bound on the Nagaoka–Hayashi to Holevo ratio](https://gjf-web.github.io/Jinfu-Gu-Research/four-level-estimation/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/four-level-estimation.pdf)
+- [Exact attainment of the maximum quantum posterior variance bound](https://gjf-web.github.io/Jinfu-Gu-Research/posterior-variance/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/posterior-variance.pdf)
+- [A full-rank model that attains the Nagaoka–Hayashi bound only after a second copy becomes available](https://gjf-web.github.io/Jinfu-Gu-Research/two-copy-estimation/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/two-copy-estimation.pdf)
+- [Rectangular Markov conditions do not ensure efficient Choi tomography](https://gjf-web.github.io/Jinfu-Gu-Research/rectangular-choi-tomography/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/rectangular-choi-tomography.pdf)
+- [Parallel probes attain the asymptotic precision of general process matrices for a noisy two-parameter qubit channel](https://gjf-web.github.io/Jinfu-Gu-Research/asymptotic-channel-precision/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/asymptotic-channel-precision.pdf)
 
 ## Quantum computing
 
@@ -49,6 +57,8 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · v1.1.0 · [PDF](papers/hamiltonian-learning.pdf)
 - [Quantum Query Transport Geometry: Exact Symmetry Reduction, Strong Converse, and the Sharp Large-k Constant](https://gjf-web.github.io/Jinfu-Gu-Research/query-transport/)<br>
   Jinfu Gu · v1.1.0 · [PDF](papers/query-transport.pdf)
+- [Optimal success patterns for nonadaptive stabilizer fusion](https://gjf-web.github.io/Jinfu-Gu-Research/stabilizer-fusion/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/stabilizer-fusion.pdf)
 
 ## Quantum many-body physics
 
@@ -68,3 +78,9 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · 13 December 2026 · [PDF](papers/square-marginal-relaxations.pdf)
 - [When do deterministic Gibbs sweeps inherit rapid mixing?](https://gjf-web.github.io/Jinfu-Gu-Research/deterministic-gibbs-sweeps/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/deterministic-gibbs-sweeps.pdf)
+- [Two-dimensional Gibbs states beyond mixtures of constant-bond PEPS](https://gjf-web.github.io/Jinfu-Gu-Research/gibbs-peps-mixtures/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/gibbs-peps-mixtures.pdf)
+- [Logarithmic quantum memory lifetime at constant logical energy barrier for a fixed local bath](https://gjf-web.github.io/Jinfu-Gu-Research/constant-barrier-memory/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/constant-barrier-memory.pdf)
+- [Exponential screening at positive times in a spin chain with coherent dephasing](https://gjf-web.github.io/Jinfu-Gu-Research/coherent-dephasing/)<br>
+  Jinfu Gu · 13 December 2026 · [PDF](papers/coherent-dephasing.pdf)
