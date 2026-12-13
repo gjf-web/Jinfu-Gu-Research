@@ -159,6 +159,9 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
 
 ## Mathematical physics
 
+- [Haar information potential and GAP heredity on separable Hilbert spaces](https://gjf-web.github.io/Jinfu-Gu-Research/scrooge-heredity/)<br>
+  Jinfu Gu · English review edition v1.4.0 · 30 November 2026 · [PDF](papers/scrooge-heredity.pdf)
+  <br>Original manuscript dated 29 November 2026 · [Public submissions on 30 November 2026 (UTC)](https://gjf-web.github.io/Jinfu-Gu-Research/scrooge-heredity/#record) · [Subsequent work by Jaime Nistal, 12 December 2026](https://aixiv.online/abs/2612.04111)
 - [Divergent effective interactions at arbitrarily high temperatures on the square lattice](https://gjf-web.github.io/Jinfu-Gu-Research/effective-interaction-divergence/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/effective-interaction-divergence.pdf)
 - [A sharp local Fock cutoff for the noncommuting spin–boson mean-force operator](https://gjf-web.github.io/Jinfu-Gu-Research/spin-boson-cutoff/)<br>
