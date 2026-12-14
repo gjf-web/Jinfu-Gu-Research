@@ -57,7 +57,7 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
 - [A strict asymptotic distance gap for binary quantum codes](https://gjf-web.github.io/Jinfu-Gu-Research/quantum-code-distance/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/quantum-code-distance.pdf)
 - [A square-root remainder for generalized quantum equipartition](https://gjf-web.github.io/Jinfu-Gu-Research/equipartition-remainder/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/equipartition-remainder.pdf) · [14 Dec 2026 addendum](papers/equipartition-remainder-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/equipartition-remainder-extension-20261214-2.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/equipartition-remainder.pdf) · [14 Dec 2026 addendum](papers/equipartition-remainder-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/equipartition-remainder-extension-20261214-2.pdf) · [14 Dec 2026 Letter](papers/equipartition-remainder-letter-20261214.pdf) · [14 Dec 2026 Supplement](papers/equipartition-remainder-letter-supplement-20261214.pdf)
 - [Robust self-testing of the quantum switch with a sharp purified-distance exponent](https://gjf-web.github.io/Jinfu-Gu-Research/switch-self-testing/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/switch-self-testing.pdf) · [14 Dec 2026 addendum](papers/switch-self-testing-extension-20261214.pdf)
 - [How much preparation information must a local observer see?](https://gjf-web.github.io/Jinfu-Gu-Research/local-preparation-information/)<br>
@@ -67,9 +67,9 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
 - [Preserving a projected ensemble while hiding information from a fragment](https://gjf-web.github.io/Jinfu-Gu-Research/fragment-information/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/fragment-information.pdf)
 - [A coherence threshold for low-rank classical shadows](https://gjf-web.github.io/Jinfu-Gu-Research/shadow-coherence/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/shadow-coherence.pdf) · [14 Dec 2026 addendum](papers/shadow-coherence-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/shadow-coherence-extension-20261214-2.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/shadow-coherence.pdf) · [14 Dec 2026 addendum](papers/shadow-coherence-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/shadow-coherence-extension-20261214-2.pdf) · [14 Dec 2026 Addendum III](papers/shadow-coherence-extension-20261214-3.pdf)
 - [Optimal qubit storage under photon loss in the strong Kerr limit](https://gjf-web.github.io/Jinfu-Gu-Research/strong-kerr-storage/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/strong-kerr-storage.pdf) · [14 Dec 2026 addendum](papers/strong-kerr-storage-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/strong-kerr-storage-extension-20261214-2.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/strong-kerr-storage.pdf) · [14 Dec 2026 addendum](papers/strong-kerr-storage-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/strong-kerr-storage-extension-20261214-2.pdf) · [14 Dec 2026 Addendum III](papers/strong-kerr-storage-extension-20261214-3.pdf)
 - [Mixed multiphoton and loss errors in heralded photonic Bell-state generation](https://gjf-web.github.io/Jinfu-Gu-Research/heralded-loss/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/heralded-loss.pdf)
 - [Self-testing typical multipartite states with three binary measurements per site](https://gjf-web.github.io/Jinfu-Gu-Research/typical-bell-states/)<br>
@@ -133,7 +133,7 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
 - [A linear area law for boundary-adiabatic paths](https://gjf-web.github.io/Jinfu-Gu-Research/boundary-adiabatic-entropy/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/boundary-adiabatic-entropy.pdf)
 - [Quadratic slowdown of uniformly mixing quantum chains under a fixed local field](https://gjf-web.github.io/Jinfu-Gu-Research/quadratic-slowdown/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/quadratic-slowdown.pdf) · [14 Dec 2026 addendum](papers/quadratic-slowdown-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/quadratic-slowdown-extension-20261214-2.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/quadratic-slowdown.pdf) · [14 Dec 2026 addendum](papers/quadratic-slowdown-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/quadratic-slowdown-extension-20261214-2.pdf) · [14 Dec 2026 Addendum III](papers/quadratic-slowdown-extension-20261214-3.pdf)
 - [A precision threshold for PEPS approximation of critical ground states](https://gjf-web.github.io/Jinfu-Gu-Research/critical-peps/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/critical-peps.pdf) · [14 Dec 2026 addendum](papers/critical-peps-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/critical-peps-extension-20261214-2.pdf)
 - [A boundary Pfaffian estimate for the monitored Haar qubit chain](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/)<br>
@@ -153,7 +153,7 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
 - [Local Energy Shifts and the Limits of Thermal Information Compression](https://gjf-web.github.io/Jinfu-Gu-Research/thermal-information/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/thermal-information.pdf)
 - [Constructing purified Gibbs states of long-range quantum chains in polynomial time at fixed temperature](https://gjf-web.github.io/Jinfu-Gu-Research/long-range-gibbs/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/long-range-gibbs.pdf) · [14 Dec 2026 addendum](papers/long-range-gibbs-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/long-range-gibbs.pdf) · [14 Dec 2026 addendum](papers/long-range-gibbs-extension-20261214.pdf) · [14 Dec 2026 Letter](papers/long-range-gibbs-letter-20261214.pdf) · [14 Dec 2026 Supplement](papers/long-range-gibbs-letter-supplement-20261214.pdf)
 - [Quantum-Fluctuation-Induced Erasure of Hidden Thermal Information — Exact Crossover and Spectral Broadening in the Transverse-Field Ising Chain](https://gjf-web.github.io/Jinfu-Gu-Research/ising-readout-crossover/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/ising-readout-crossover.pdf) · [14 Dec 2026 addendum](papers/ising-readout-crossover-extension-20261214.pdf)
 
