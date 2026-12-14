@@ -49,27 +49,27 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
 - [A rank-three qutrit evolution with no continuous full-space propagators](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-propagators/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/qutrit-propagators.pdf)
 - [Exact finite thermal operations for qutrit Lindblad dynamics at a fixed time](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-thermal-operations/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/qutrit-thermal-operations.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/qutrit-thermal-operations.pdf) · [14 Dec 2026 addendum](papers/qutrit-thermal-operations-extension-20261214.pdf)
 - [Broadcasts and convexity of the exact catalytic entanglement cost](https://gjf-web.github.io/Jinfu-Gu-Research/catalytic-cost/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/catalytic-cost.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/catalytic-cost.pdf) · [14 Dec 2026 addendum](papers/catalytic-cost-extension-20261214.pdf)
 - [Small failure probability in coherent laboratory checks does not guarantee quantum control of causal order](https://gjf-web.github.io/Jinfu-Gu-Research/coherent-laboratory-checks/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/coherent-laboratory-checks.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/coherent-laboratory-checks.pdf) · [14 Dec 2026 addendum](papers/coherent-laboratory-checks-extension-20261214.pdf)
 - [A strict asymptotic distance gap for binary quantum codes](https://gjf-web.github.io/Jinfu-Gu-Research/quantum-code-distance/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/quantum-code-distance.pdf)
 - [A square-root remainder for generalized quantum equipartition](https://gjf-web.github.io/Jinfu-Gu-Research/equipartition-remainder/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/equipartition-remainder.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/equipartition-remainder.pdf) · [14 Dec 2026 addendum](papers/equipartition-remainder-extension-20261214.pdf)
 - [Robust self-testing of the quantum switch with a sharp purified-distance exponent](https://gjf-web.github.io/Jinfu-Gu-Research/switch-self-testing/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/switch-self-testing.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/switch-self-testing.pdf) · [14 Dec 2026 addendum](papers/switch-self-testing-extension-20261214.pdf)
 - [How much preparation information must a local observer see?](https://gjf-web.github.io/Jinfu-Gu-Research/local-preparation-information/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/local-preparation-information.pdf)
 - [The order of environment designs for a fixed purification](https://gjf-web.github.io/Jinfu-Gu-Research/environment-design-order/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/environment-design-order.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/environment-design-order.pdf) · [14 Dec 2026 addendum](papers/environment-design-order-extension-20261214.pdf)
 - [Preserving a projected ensemble while hiding information from a fragment](https://gjf-web.github.io/Jinfu-Gu-Research/fragment-information/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/fragment-information.pdf)
 - [A coherence threshold for low-rank classical shadows](https://gjf-web.github.io/Jinfu-Gu-Research/shadow-coherence/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/shadow-coherence.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/shadow-coherence.pdf) · [14 Dec 2026 addendum](papers/shadow-coherence-extension-20261214.pdf)
 - [Optimal qubit storage under photon loss in the strong Kerr limit](https://gjf-web.github.io/Jinfu-Gu-Research/strong-kerr-storage/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/strong-kerr-storage.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/strong-kerr-storage.pdf) · [14 Dec 2026 addendum](papers/strong-kerr-storage-extension-20261214.pdf)
 - [Mixed multiphoton and loss errors in heralded photonic Bell-state generation](https://gjf-web.github.io/Jinfu-Gu-Research/heralded-loss/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/heralded-loss.pdf)
 - [Self-testing typical multipartite states with three binary measurements per site](https://gjf-web.github.io/Jinfu-Gu-Research/typical-bell-states/)<br>
@@ -94,7 +94,7 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
 - [Clean qubits and the query cost of sparse propagator traces](https://gjf-web.github.io/Jinfu-Gu-Research/clean-qubit-traces/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/clean-qubit-traces.pdf)
 - [An inverse-square time lower bound for Hamiltonian learning with collective pulses](https://gjf-web.github.io/Jinfu-Gu-Research/collective-pulse-learning/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/collective-pulse-learning.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/collective-pulse-learning.pdf) · [14 Dec 2026 addendum](papers/collective-pulse-learning-extension-20261214.pdf)
 - [The spectral gap of the average measurement-based fidelity operator on open cluster grids](https://gjf-web.github.io/Jinfu-Gu-Research/cluster-fidelity-gap/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/cluster-fidelity-gap.pdf)
 - [A finite test for deterministic qutrit measurements in a fixed order](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-determinism/)<br>
@@ -133,7 +133,7 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
 - [A linear area law for boundary-adiabatic paths](https://gjf-web.github.io/Jinfu-Gu-Research/boundary-adiabatic-entropy/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/boundary-adiabatic-entropy.pdf)
 - [Quadratic slowdown of uniformly mixing quantum chains under a fixed local field](https://gjf-web.github.io/Jinfu-Gu-Research/quadratic-slowdown/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/quadratic-slowdown.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/quadratic-slowdown.pdf) · [14 Dec 2026 addendum](papers/quadratic-slowdown-extension-20261214.pdf)
 - [A precision threshold for PEPS approximation of critical ground states](https://gjf-web.github.io/Jinfu-Gu-Research/critical-peps/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/critical-peps.pdf) · [14 Dec 2026 addendum](papers/critical-peps-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/critical-peps-extension-20261214-2.pdf)
 - [A boundary Pfaffian estimate for the monitored Haar qubit chain](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/)<br>
