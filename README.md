@@ -31,13 +31,13 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
 - [A sharp Petz Rényi chain rule for nested idempotent channels](https://gjf-web.github.io/Jinfu-Gu-Research/petz-channel-chain-rule/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/petz-channel-chain-rule.pdf)
 - [Incomplete monotones for correlated PPT catalysis and the cost of approximate return](https://gjf-web.github.io/Jinfu-Gu-Research/ppt-catalysis/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/ppt-catalysis.pdf) · [14 Dec 2026 addendum](papers/ppt-catalysis-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/ppt-catalysis.pdf) · [14 Dec 2026 addendum](papers/ppt-catalysis-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/ppt-catalysis-extension-20261214-2.pdf)
 - [When does dynamic multiplexing maximize Werner weight in a symmetric quantum repeater?](https://gjf-web.github.io/Jinfu-Gu-Research/repeater-multiplexing/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/repeater-multiplexing.pdf)
 - [Multiplicative primitivity of qutrit channels and the dimension threshold](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-kraus-products/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/qutrit-kraus-products.pdf)
 - [A four-level counterexample to the proposed dimension bound on the Nagaoka–Hayashi to Holevo ratio](https://gjf-web.github.io/Jinfu-Gu-Research/four-level-estimation/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/four-level-estimation.pdf) · [14 Dec 2026 addendum](papers/four-level-estimation-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/four-level-estimation.pdf) · [14 Dec 2026 addendum](papers/four-level-estimation-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/four-level-estimation-extension-20261214-2.pdf)
 - [Exact attainment of the maximum quantum posterior variance bound](https://gjf-web.github.io/Jinfu-Gu-Research/posterior-variance/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/posterior-variance.pdf)
 - [A full-rank model that attains the Nagaoka–Hayashi bound only after a second copy becomes available](https://gjf-web.github.io/Jinfu-Gu-Research/two-copy-estimation/)<br>
@@ -45,7 +45,7 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
 - [Rectangular Markov conditions do not ensure efficient Choi tomography](https://gjf-web.github.io/Jinfu-Gu-Research/rectangular-choi-tomography/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/rectangular-choi-tomography.pdf) · [14 Dec 2026 addendum](papers/rectangular-choi-tomography-extension-20261214.pdf)
 - [Parallel probes attain the asymptotic precision of general process matrices for a noisy two-parameter qubit channel](https://gjf-web.github.io/Jinfu-Gu-Research/asymptotic-channel-precision/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/asymptotic-channel-precision.pdf) · [14 Dec 2026 addendum](papers/asymptotic-channel-precision-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/asymptotic-channel-precision.pdf) · [14 Dec 2026 addendum](papers/asymptotic-channel-precision-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/asymptotic-channel-precision-extension-20261214-2.pdf)
 - [A rank-three qutrit evolution with no continuous full-space propagators](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-propagators/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/qutrit-propagators.pdf)
 - [Exact finite thermal operations for qutrit Lindblad dynamics at a fixed time](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-thermal-operations/)<br>
@@ -125,7 +125,7 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
 - [When do deterministic Gibbs sweeps inherit rapid mixing?](https://gjf-web.github.io/Jinfu-Gu-Research/deterministic-gibbs-sweeps/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/deterministic-gibbs-sweeps.pdf) · [14 Dec 2026 addendum](papers/deterministic-gibbs-sweeps-extension-20261214.pdf)
 - [Two-dimensional Gibbs states beyond mixtures of constant-bond PEPS](https://gjf-web.github.io/Jinfu-Gu-Research/gibbs-peps-mixtures/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/gibbs-peps-mixtures.pdf) · [14 Dec 2026 addendum](papers/gibbs-peps-mixtures-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/gibbs-peps-mixtures.pdf) · [14 Dec 2026 addendum](papers/gibbs-peps-mixtures-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/gibbs-peps-mixtures-extension-20261214-2.pdf)
 - [Logarithmic quantum memory lifetime at constant logical energy barrier for a fixed local bath](https://gjf-web.github.io/Jinfu-Gu-Research/constant-barrier-memory/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/constant-barrier-memory.pdf)
 - [Exponential screening at positive times in a spin chain with coherent dephasing](https://gjf-web.github.io/Jinfu-Gu-Research/coherent-dephasing/)<br>
