@@ -27,25 +27,25 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
 - [When does Gaussian entanglement of formation remain optimal after regularization? Fermionic states with maximally mixed marginals](https://gjf-web.github.io/Jinfu-Gu-Research/fermionic-formation/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/fermionic-formation.pdf) · [14 Dec 2026 addendum](papers/fermionic-formation-extension-20261214.pdf)
 - [When does universal Stein testing attain the preparation cost for qubits?](https://gjf-web.github.io/Jinfu-Gu-Research/universal-stein-testing/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/universal-stein-testing.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/universal-stein-testing.pdf) · [14 Dec 2026 addendum](papers/universal-stein-testing-extension-20261214.pdf)
 - [A sharp Petz Rényi chain rule for nested idempotent channels](https://gjf-web.github.io/Jinfu-Gu-Research/petz-channel-chain-rule/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/petz-channel-chain-rule.pdf)
 - [Incomplete monotones for correlated PPT catalysis and the cost of approximate return](https://gjf-web.github.io/Jinfu-Gu-Research/ppt-catalysis/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/ppt-catalysis.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/ppt-catalysis.pdf) · [14 Dec 2026 addendum](papers/ppt-catalysis-extension-20261214.pdf)
 - [When does dynamic multiplexing maximize Werner weight in a symmetric quantum repeater?](https://gjf-web.github.io/Jinfu-Gu-Research/repeater-multiplexing/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/repeater-multiplexing.pdf)
 - [Multiplicative primitivity of qutrit channels and the dimension threshold](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-kraus-products/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/qutrit-kraus-products.pdf)
 - [A four-level counterexample to the proposed dimension bound on the Nagaoka–Hayashi to Holevo ratio](https://gjf-web.github.io/Jinfu-Gu-Research/four-level-estimation/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/four-level-estimation.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/four-level-estimation.pdf) · [14 Dec 2026 addendum](papers/four-level-estimation-extension-20261214.pdf)
 - [Exact attainment of the maximum quantum posterior variance bound](https://gjf-web.github.io/Jinfu-Gu-Research/posterior-variance/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/posterior-variance.pdf)
 - [A full-rank model that attains the Nagaoka–Hayashi bound only after a second copy becomes available](https://gjf-web.github.io/Jinfu-Gu-Research/two-copy-estimation/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/two-copy-estimation.pdf)
 - [Rectangular Markov conditions do not ensure efficient Choi tomography](https://gjf-web.github.io/Jinfu-Gu-Research/rectangular-choi-tomography/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/rectangular-choi-tomography.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/rectangular-choi-tomography.pdf) · [14 Dec 2026 addendum](papers/rectangular-choi-tomography-extension-20261214.pdf)
 - [Parallel probes attain the asymptotic precision of general process matrices for a noisy two-parameter qubit channel](https://gjf-web.github.io/Jinfu-Gu-Research/asymptotic-channel-precision/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/asymptotic-channel-precision.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/asymptotic-channel-precision.pdf) · [14 Dec 2026 addendum](papers/asymptotic-channel-precision-extension-20261214.pdf)
 - [A rank-three qutrit evolution with no continuous full-space propagators](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-propagators/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/qutrit-propagators.pdf)
 - [Exact finite thermal operations for qutrit Lindblad dynamics at a fixed time](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-thermal-operations/)<br>
@@ -109,9 +109,9 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
 ## Quantum many-body physics
 
 - [A Volume-Law Bound for Finite-Dimensional Monitored Haar Random Circuits](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-haar-circuits/)<br>
-  Jinfu Gu · v1.0.0 · [PDF](papers/monitored-haar-circuits.pdf) · [Supplement](papers/monitored-haar-circuits-supplement.pdf)
+  Jinfu Gu · v1.0.0 · [PDF](papers/monitored-haar-circuits.pdf) · [Supplement](papers/monitored-haar-circuits-supplement.pdf) · [14 Dec 2026 addendum](papers/monitored-haar-circuits-extension-20261214.pdf)
 - [Measurement-visible transport and magic thresholds in random quantum circuits](https://gjf-web.github.io/Jinfu-Gu-Research/measurement-visible-transport/)<br>
-  Jinfu Gu · v1.1.0 · [PDF](papers/measurement-visible-transport.pdf)
+  Jinfu Gu · v1.1.0 · [PDF](papers/measurement-visible-transport.pdf) · [14 Dec 2026 addendum](papers/measurement-visible-transport-extension-20261214.pdf)
 - [Critical Windows of Symmetry Information in Measurement-Resolved Quantum Equilibrium](https://gjf-web.github.io/Jinfu-Gu-Research/reflection-symmetry/)<br>
   Jinfu Gu · 2026 edition · [PDF](papers/reflection-symmetry.pdf)
 - [Local Closure Obstructions and Certified Effective Dynamics of Information Backflow in the PXP Model](https://gjf-web.github.io/Jinfu-Gu-Research/pxp-backflow/)<br>
@@ -119,13 +119,13 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
 - [Distillation from singlet Gibbs states: A boundary bound and a strict gain from coherence](https://gjf-web.github.io/Jinfu-Gu-Research/singlet-distillation/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/singlet-distillation.pdf)
 - [Sharp constants for spectral small-incremental entangling](https://gjf-web.github.io/Jinfu-Gu-Research/spectral-entangling-rates/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/spectral-entangling-rates.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/spectral-entangling-rates.pdf) · [14 Dec 2026 addendum](papers/spectral-entangling-rates-extension-20261214.pdf)
 - [Exponential accuracy of square marginal relaxations for the weakly coupled transverse-field Ising model](https://gjf-web.github.io/Jinfu-Gu-Research/square-marginal-relaxations/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/square-marginal-relaxations.pdf)
 - [When do deterministic Gibbs sweeps inherit rapid mixing?](https://gjf-web.github.io/Jinfu-Gu-Research/deterministic-gibbs-sweeps/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/deterministic-gibbs-sweeps.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/deterministic-gibbs-sweeps.pdf) · [14 Dec 2026 addendum](papers/deterministic-gibbs-sweeps-extension-20261214.pdf)
 - [Two-dimensional Gibbs states beyond mixtures of constant-bond PEPS](https://gjf-web.github.io/Jinfu-Gu-Research/gibbs-peps-mixtures/)<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/gibbs-peps-mixtures.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/gibbs-peps-mixtures.pdf) · [14 Dec 2026 addendum](papers/gibbs-peps-mixtures-extension-20261214.pdf)
 - [Logarithmic quantum memory lifetime at constant logical energy barrier for a fixed local bath](https://gjf-web.github.io/Jinfu-Gu-Research/constant-barrier-memory/)<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/constant-barrier-memory.pdf)
 - [Exponential screening at positive times in a spin chain with coherent dephasing](https://gjf-web.github.io/Jinfu-Gu-Research/coherent-dephasing/)<br>
