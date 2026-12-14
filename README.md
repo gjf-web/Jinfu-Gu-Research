@@ -4,6 +4,8 @@
 
 Preprints by Jinfu Gu and collaborators. The linked editions include author lists, summaries, BibTeX entries, version history and PDF checksums. The archive opened on 13 December 2026.
 
+[Browse by question](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [Research catalog](https://gjf-web.github.io/Jinfu-Gu-Research/research.json) · [Markdown index](https://gjf-web.github.io/Jinfu-Gu-Research/llms.txt)
+
 ## Quantum information
 
 - [No Finite Reversible Entanglement-Generating Set for Three-Qubit Pure States](https://gjf-web.github.io/Jinfu-Gu-Research/three-qubit-entanglement/)<br>
@@ -107,6 +109,9 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
   Jinfu Gu · 13 December 2026 · [PDF](papers/forbidden-bloch-direction.pdf)
 
 ## Quantum many-body physics
+
+- [A Seven-Row Bound for the Fermionic Laughlin Gap on Large Rectangular Tori](https://gjf-web.github.io/Jinfu-Gu-Research/laughlin-torus-gap/)<br>
+  Jinfu Gu · 14 December 2026 · [PDF](papers/laughlin-torus-gap.pdf) · [Full text](https://gjf-web.github.io/Jinfu-Gu-Research/laughlin-torus-gap/#proof) · [Finite verification](https://gjf-web.github.io/Jinfu-Gu-Research/laughlin-torus-gap/verification.txt)
 
 - [A Volume-Law Bound for Finite-Dimensional Monitored Haar Random Circuits](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-haar-circuits/)<br>
   Jinfu Gu · v1.0.0 · [PDF](papers/monitored-haar-circuits.pdf) · [Supplement](papers/monitored-haar-circuits-supplement.pdf) · [14 Dec 2026 addendum](papers/monitored-haar-circuits-extension-20261214.pdf)
