@@ -47,7 +47,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Projective harmonic dynamics under continuous quantum monitoring](https://gjf-web.github.io/Jinfu-Gu-Research/continuous-monitoring/)<br>
   Which moments can continuous monitoring couple?<br>
   P05 · 连续量子监测<br>
-  Jinfu Gu · v1.1.0 · [PDF](papers/continuous-monitoring.pdf)
+  Jinfu Gu · v1.1.0 · [PDF](papers/continuous-monitoring.pdf) · [15 Dec 2026 Mixing and purification](papers/continuous-monitoring-extension-20261215-11.pdf)
 - [The exact success exponent of a periodic four-mode photonic GHZ measurement](https://gjf-web.github.io/Jinfu-Gu-Research/photonic-ghz-exponent/)<br>
   How often can a ring of four-mode interferometers identify a GHZ basis state without error?<br>
   Photonic GHZ measurements · 光子 GHZ 测量 · arXiv:2610.41524v1<br>
@@ -71,7 +71,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [A sharp Petz Rényi chain rule for nested idempotent channels](https://gjf-web.github.io/Jinfu-Gu-Research/petz-channel-chain-rule/)<br>
   Is the stabilized Petz divergence at order one half additive for nested idempotent channels?<br>
   Channel divergences · Petz 信道散度链式法则 · arXiv:2603.28582v2<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/petz-channel-chain-rule.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/petz-channel-chain-rule.pdf) · [15 Dec 2026 Reference cost and testing](papers/petz-channel-chain-rule-extension-20261215-11.pdf)
 - [Incomplete monotones for correlated PPT catalysis and the cost of approximate return](https://gjf-web.github.io/Jinfu-Gu-Research/ppt-catalysis/)<br>
   Do all regularized relative-entropy tests in the PPT hierarchy suffice for correlated catalysis?<br>
   Entanglement catalysis · PPT 纠缠催化 · arXiv:2608.20063v1<br>
@@ -83,7 +83,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Multiplicative primitivity of qutrit channels and the dimension threshold](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-kraus-products/)<br>
   When does spanning by Kraus products imply reachability by a single product?<br>
   Quantum channels · 三能级 Kraus 算符 · arXiv:2603.28664v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/qutrit-kraus-products.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/qutrit-kraus-products.pdf) · [15 Dec 2026 Symmetric-square criterion](papers/qutrit-kraus-products-extension-20261215-11.pdf)
 - [A four-level counterexample to the proposed dimension bound on the Nagaoka–Hayashi to Holevo ratio](https://gjf-web.github.io/Jinfu-Gu-Research/four-level-estimation/)<br>
   Can the Nagaoka–Hayashi bound exceed five times the Holevo bound in dimension four?<br>
   Quantum estimation · 四能级量子估计 · arXiv:2405.09622v2<br>
@@ -95,7 +95,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [A full-rank model that attains the Nagaoka–Hayashi bound only after a second copy becomes available](https://gjf-web.github.io/Jinfu-Gu-Research/two-copy-estimation/)<br>
   Can a strict one-copy precision gap disappear at two copies for a full-rank state?<br>
   Quantum estimation · 双副本量子估计 · arXiv:2208.07386v4<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/two-copy-estimation.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/two-copy-estimation.pdf) · [15 Dec 2026 Isolated copy numbers](papers/two-copy-estimation-extension-20261215-11.pdf)
 - [Rectangular Markov conditions do not ensure efficient Choi tomography](https://gjf-web.github.io/Jinfu-Gu-Research/rectangular-choi-tomography/)<br>
   Does exact conditional independence across every buffered rectangle permit efficient tomography?<br>
   Channel tomography · Choi 信道层析 · DOI 10.1103/51mt-ghpn<br>
@@ -167,7 +167,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Complete collision classes for hidden rank-five spectra in Born-weighted qubit ensembles](https://gjf-web.github.io/Jinfu-Gu-Research/rank-five-collisions/)<br>
   Which five-point spectra give exactly the same normalized qubit law?<br>
   Inverse problems · 秩五谱碰撞<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/rank-five-collisions.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/rank-five-collisions.pdf) · [15 Dec 2026 Sixteen-copy threshold](papers/rank-five-collisions-extension-20261215-11.pdf)
 
 ## Quantum computing
 
@@ -194,7 +194,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Optimal success patterns for nonadaptive stabilizer fusion](https://gjf-web.github.io/Jinfu-Gu-Research/stabilizer-fusion/)<br>
   Which patterns of successful physical fusions suffice to recover every logical Bell outcome?<br>
   Stabilizer codes · 稳定子融合 · arXiv:2609.02559v2<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/stabilizer-fusion.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/stabilizer-fusion.pdf) · [15 Dec 2026 Typical optimality](papers/stabilizer-fusion-extension-20261215-11.pdf)
 - [Clean qubits and the query cost of sparse propagator traces](https://gjf-web.github.io/Jinfu-Gu-Research/clean-qubit-traces/)<br>
   How many clean qubits are needed to estimate a sparse propagator trace efficiently?<br>
   Query complexity · 纯净量子比特迹估计 · arXiv:2509.20183v3<br>
@@ -246,7 +246,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Critical Windows of Symmetry Information in Measurement-Resolved Quantum Equilibrium](https://gjf-web.github.io/Jinfu-Gu-Research/reflection-symmetry/)<br>
   When can a local measurement record distinguish a global reflection constraint?<br>
   QT-P07 · 反射对称性<br>
-  Jinfu Gu · 2026 edition · [PDF](papers/reflection-symmetry.pdf)
+  Jinfu Gu · 2026 edition · [PDF](papers/reflection-symmetry.pdf) · [15 Dec 2026 Critical observation curve](papers/reflection-symmetry-extension-20261215-11.pdf)
 - [Local Closure Obstructions and Certified Effective Dynamics of Information Backflow in the PXP Model](https://gjf-web.github.io/Jinfu-Gu-Research/pxp-backflow/)<br>
   How much initial information predicts the return of local distinguishability?<br>
   QT-P08 · PXP 信息回流<br>
@@ -346,7 +346,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [A sharp local Fock cutoff for the noncommuting spin–boson mean-force operator](https://gjf-web.github.io/Jinfu-Gu-Research/spin-boson-cutoff/)<br>
   How accurately do finite oscillators approximate a noncommuting spin coupled to a Drude bath?<br>
   Spin–boson model · 自旋玻色子截断 · arXiv:2602.13146<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/spin-boson-cutoff.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/spin-boson-cutoff.pdf) · [15 Dec 2026 Optimal spin cost](papers/spin-boson-cutoff-extension-20261215-11.pdf)
 - [Poisson initial data and critical Dyson evolution for a perturbed GUE sum](https://gjf-web.github.io/Jinfu-Gu-Research/critical-dyson/)<br>
   What happens when the Gaussian interaction is exactly of inverse subsystem size?<br>
   Random matrices · 临界 Dyson 随机矩阵 · arXiv:2510.02198v3<br>
