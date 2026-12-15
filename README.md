@@ -51,11 +51,11 @@ Identifiers next to each question can refer to the source problem or related lit
 - [The exact success exponent of a periodic four-mode photonic GHZ measurement](https://gjf-web.github.io/Jinfu-Gu-Research/photonic-ghz-exponent/)<br>
   How often can a ring of four-mode interferometers identify a GHZ basis state without error?<br>
   Photonic GHZ measurements · 光子 GHZ 测量 · arXiv:2610.41524v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/photonic-ghz-exponent.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/photonic-ghz-exponent.pdf) · [15 Dec 2026 Wiring and success rate](papers/photonic-ghz-exponent-extension-20261215-14.pdf)
 - [When can purification precede every swap in a quantum repeater chain?](https://gjf-web.github.io/Jinfu-Gu-Research/purification-order/)<br>
   Can interleaving purification and swapping reach a fidelity that no link-by-link tree can achieve?<br>
   Quantum repeaters · 量子中继纯化顺序 · arXiv:2609.37206v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/purification-order.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/purification-order.pdf) · [15 Dec 2026 Optimal purification trees](papers/purification-order-extension-20261215-14.pdf)
 - [Single-copy tomography of mixed bosonic Gaussian states requires an energy scale](https://gjf-web.github.io/Jinfu-Gu-Research/gaussian-tomography/)<br>
   Can measurements on individual copies learn a mixed Gaussian state without an energy bound?<br>
   Gaussian tomography · 高斯态层析 · arXiv:2609.23189v3<br>
@@ -79,7 +79,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [When does dynamic multiplexing maximize Werner weight in a symmetric quantum repeater?](https://gjf-web.github.io/Jinfu-Gu-Research/repeater-multiplexing/)<br>
   Should a repeater always direct every free chip to the side with no stored pairs?<br>
   Quantum repeaters · 量子中继复用 · arXiv:2607.07539v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/repeater-multiplexing.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/repeater-multiplexing.pdf) · [15 Dec 2026 Throughput and rounding](papers/repeater-multiplexing-extension-20261215-14.pdf)
 - [Multiplicative primitivity of qutrit channels and the dimension threshold](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-kraus-products/)<br>
   When does spanning by Kraus products imply reachability by a single product?<br>
   Quantum channels · 三能级 Kraus 算符 · arXiv:2603.28664v1<br>
@@ -143,7 +143,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Preserving a projected ensemble while hiding information from a fragment](https://gjf-web.github.io/Jinfu-Gu-Research/fragment-information/)<br>
   Which environment encodings preserve every projected ensemble, and what information remains in a fragment?<br>
   Quantum ensembles · 环境片段信息<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/fragment-information.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/fragment-information.pdf) · [15 Dec 2026 Optimal fragment erasure](papers/fragment-information-extension-20261215-14.pdf)
 - [A coherence threshold for low-rank classical shadows](https://gjf-web.github.io/Jinfu-Gu-Research/shadow-coherence/)<br>
   How large must a joint measurement be to match coherent sample costs for low-rank states?<br>
   Quantum measurements · 经典阴影与相干性 · arXiv:2610.18031v1<br>
@@ -155,7 +155,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Mixed multiphoton and loss errors in heralded photonic Bell-state generation](https://gjf-web.github.io/Jinfu-Gu-Research/heralded-loss/)<br>
   Which heralding errors appear when extra photons and optical loss occur together?<br>
   Photonic quantum information · 光子损耗预示 · arXiv:2608.01549v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/heralded-loss.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/heralded-loss.pdf) · [15 Dec 2026 Multiphoton filtering](papers/heralded-loss-extension-20261215-14.pdf)
 - [Self-testing typical multipartite states with three binary measurements per site](https://gjf-web.github.io/Jinfu-Gu-Research/typical-bell-states/)<br>
   Can the original parties certify a typical target without extra entangled pairs?<br>
   Bell certification · 典型 Bell 态认证 · arXiv:2605.15106v1<br>
@@ -250,7 +250,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Local Closure Obstructions and Certified Effective Dynamics of Information Backflow in the PXP Model](https://gjf-web.github.io/Jinfu-Gu-Research/pxp-backflow/)<br>
   How much initial information predicts the return of local distinguishability?<br>
   QT-P08 · PXP 信息回流<br>
-  Jinfu Gu · v1.0 · [PDF](papers/pxp-backflow.pdf)
+  Jinfu Gu · v1.0 · [PDF](papers/pxp-backflow.pdf) · [15 Dec 2026 Prediction from marginals](papers/pxp-backflow-extension-20261215-14.pdf)
 - [Distillation from singlet Gibbs states: A boundary bound and a strict gain from coherence](https://gjf-web.github.io/Jinfu-Gu-Research/singlet-distillation/)<br>
   How much distillable entanglement can a spin measurement miss in a singlet Gibbs state?<br>
   Singlet distillation · 单态蒸馏 · arXiv:2607.12710<br>
@@ -314,11 +314,11 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Which information returns to a Rydberg spin? Local distinguishability, exchange coherence and a population-based Holevo bound](https://gjf-web.github.io/Jinfu-Gu-Research/rydberg-information/)<br>
   How much of a local information revival can be certified from measured populations?<br>
   Quantum dynamics · 里德堡信息动力学<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/rydberg-information.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/rydberg-information.pdf) · [15 Dec 2026 Two-way capacity revival](papers/rydberg-information-extension-20261215-14.pdf)
 - [Where does a product-state approximation first fail? Local error bounds and boundary dynamics of XXZ helices](https://gjf-web.github.io/Jinfu-Gu-Research/local-product-errors/)<br>
   How can a local observable detect correlations missed by product-state dynamics?<br>
   Quantum dynamics · 局域乘积误差<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/local-product-errors.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/local-product-errors.pdf) · [15 Dec 2026 Ballistic separation](papers/local-product-errors-extension-20261215-14.pdf)
 - [Local Energy Shifts and the Limits of Thermal Information Compression](https://gjf-web.github.io/Jinfu-Gu-Research/thermal-information/)<br>
   Which energy-shell data survive a measurement of the surrounding spins?<br>
   Equilibrium ensembles · 热平衡信息<br>
