@@ -75,7 +75,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Incomplete monotones for correlated PPT catalysis and the cost of approximate return](https://gjf-web.github.io/Jinfu-Gu-Research/ppt-catalysis/)<br>
   Do all regularized relative-entropy tests in the PPT hierarchy suffice for correlated catalysis?<br>
   Entanglement catalysis · PPT 纠缠催化 · arXiv:2608.20063v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/ppt-catalysis.pdf) · [14 Dec 2026 addendum](papers/ppt-catalysis-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/ppt-catalysis-extension-20261214-2.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/ppt-catalysis.pdf) · [15 Dec 2026 Reversible sources](papers/ppt-catalysis-extension-20261215-7.pdf) · [14 Dec 2026 addendum](papers/ppt-catalysis-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/ppt-catalysis-extension-20261214-2.pdf)
 - [When does dynamic multiplexing maximize Werner weight in a symmetric quantum repeater?](https://gjf-web.github.io/Jinfu-Gu-Research/repeater-multiplexing/)<br>
   Should a repeater always direct every free chip to the side with no stored pairs?<br>
   Quantum repeaters · 量子中继复用 · arXiv:2607.07539v1<br>
@@ -115,7 +115,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Broadcasts and convexity of the exact catalytic entanglement cost](https://gjf-web.github.io/Jinfu-Gu-Research/catalytic-cost/)<br>
   Can an exactly returned catalyst reduce cost below the convex envelope of ordinary exact preparation?<br>
   Entanglement theory · 纠缠催化代价 · arXiv:2605.04879v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/catalytic-cost.pdf) · [14 Dec 2026 addendum](papers/catalytic-cost-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/catalytic-cost.pdf) · [15 Dec 2026 Airy correction](papers/catalytic-cost-extension-20261215-7.pdf) · [14 Dec 2026 addendum](papers/catalytic-cost-extension-20261214.pdf)
 - [Small failure probability in coherent laboratory checks does not guarantee quantum control of causal order](https://gjf-web.github.io/Jinfu-Gu-Research/coherent-laboratory-checks/)<br>
   Do almost perfect coherent checks certify the process that runs without them?<br>
   Causal order · 量子因果序 · arXiv:2605.08351v1<br>
@@ -182,15 +182,15 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Optimal Quantum Partial Search via Reference-Space Transport Geometry](https://gjf-web.github.io/Jinfu-Gu-Research/partial-search/)<br>
   Is the Grover–Radhakrishnan–Korepin algorithm optimal for quantum partial search at leading order?<br>
   PA11 · 量子部分搜索最优性<br>
-  Jinfu Gu · v0.1.0 · [PDF](papers/partial-search.pdf) · [Supplement](papers/partial-search-supplement.pdf) · [14 Dec 2026 addendum](papers/partial-search-extension-20261214.pdf)
+  Jinfu Gu · v0.1.0 · [PDF](papers/partial-search.pdf) · [15 Dec 2026 All error budgets](papers/partial-search-extension-20261215-7.pdf) · [Supplement](papers/partial-search-supplement.pdf) · [14 Dec 2026 addendum](papers/partial-search-extension-20261214.pdf)
 - [Learning Extensive Local Hamiltonians with Two Long Evolution Times](https://gjf-web.github.io/Jinfu-Gu-Research/hamiltonian-learning/)<br>
   Is efficient local Hamiltonian learning possible with a fixed minimum evolution time?<br>
   A52 · 哈密顿量学习<br>
-  Jinfu Gu · v1.1.0 · [PDF](papers/hamiltonian-learning.pdf) · [14 Dec 2026 addendum](papers/hamiltonian-learning-extension-20261214.pdf)
+  Jinfu Gu · v1.1.0 · [PDF](papers/hamiltonian-learning.pdf) · [15 Dec 2026 Coherent comparison](papers/hamiltonian-learning-extension-20261215-7.pdf) · [14 Dec 2026 addendum](papers/hamiltonian-learning-extension-20261214.pdf)
 - [Quantum Query Transport Geometry: Exact Symmetry Reduction, Strong Converse, and the Sharp Large-k Constant](https://gjf-web.github.io/Jinfu-Gu-Research/query-transport/)<br>
   How many bit-oracle queries suffice to recover every marked item?<br>
   P16 · 量子查询输运几何<br>
-  Jinfu Gu · v1.1.0 · [PDF](papers/query-transport.pdf) · [14 Dec 2026 addendum](papers/query-transport-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/query-transport-extension-20261214-2.pdf)
+  Jinfu Gu · v1.1.0 · [PDF](papers/query-transport.pdf) · [15 Dec 2026 Exact search window](papers/query-transport-extension-20261215-7.pdf) · [14 Dec 2026 addendum](papers/query-transport-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/query-transport-extension-20261214-2.pdf)
 - [Optimal success patterns for nonadaptive stabilizer fusion](https://gjf-web.github.io/Jinfu-Gu-Research/stabilizer-fusion/)<br>
   Which patterns of successful physical fusions suffice to recover every logical Bell outcome?<br>
   Stabilizer codes · 稳定子融合 · arXiv:2609.02559v2<br>
@@ -202,7 +202,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [An inverse-square time lower bound for Hamiltonian learning with collective pulses](https://gjf-web.github.io/Jinfu-Gu-Research/collective-pulse-learning/)<br>
   Can arbitrarily many collective rotations restore inverse-error time scaling for every known graph?<br>
   Hamiltonian learning · 集体脉冲学习 · arXiv:2610.06709v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/collective-pulse-learning.pdf) · [14 Dec 2026 addendum](papers/collective-pulse-learning-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/collective-pulse-learning.pdf) · [15 Dec 2026 Collective control](papers/collective-pulse-learning-extension-20261215-7.pdf) · [14 Dec 2026 addendum](papers/collective-pulse-learning-extension-20261214.pdf)
 - [The spectral gap of the average measurement-based fidelity operator on open cluster grids](https://gjf-web.github.io/Jinfu-Gu-Research/cluster-fidelity-gap/)<br>
   Does the gap comparing average computational fidelity and resource fidelity shrink with the grid?<br>
   Measurement-based computation · 簇态保真度 · arXiv:2603.13753v1<br>
@@ -282,7 +282,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [A linear area law for boundary-adiabatic paths](https://gjf-web.github.io/Jinfu-Gu-Research/boundary-adiabatic-entropy/)<br>
   How much entanglement can a gapped path generate by varying only the boundary interaction?<br>
   Entanglement area laws · 边界绝热熵 · arXiv:2509.12014v2<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/boundary-adiabatic-entropy.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/boundary-adiabatic-entropy.pdf) · [15 Dec 2026 Sharp boundary bounds](papers/boundary-adiabatic-entropy-extension-20261215-7.pdf)
 - [Quadratic slowdown of uniformly mixing quantum chains under a fixed local field](https://gjf-web.github.io/Jinfu-Gu-Research/quadratic-slowdown/)<br>
   Can one fixed local perturbation slow down a chain that mixes rapidly on every interval?<br>
   Open quantum systems · 二次减速 · arXiv:2609.36016v1<br>
@@ -306,7 +306,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Deterministic ground-state construction for gapped long-range quantum chains](https://gjf-web.github.io/Jinfu-Gu-Research/long-range-ground-state/)<br>
   Can the ground state of a long-range chain be constructed in polynomial bit complexity?<br>
   Tensor networks · 长程基态 · arXiv:2509.12014v2<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/long-range-ground-state.pdf) · [14 Dec 2026 addendum](papers/long-range-ground-state-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/long-range-ground-state.pdf) · [15 Dec 2026 Long-range bounds](papers/long-range-ground-state-extension-20261215-7.pdf) · [14 Dec 2026 addendum](papers/long-range-ground-state-extension-20261214.pdf)
 - [The two-magnon threshold in the weak-anisotropy response of a transversely polarized Heisenberg chain](https://gjf-web.github.io/Jinfu-Gu-Research/two-magnon-threshold/)<br>
   How does a pair of adjacent spin flips set the weak-anisotropy response?<br>
   Quantum dynamics · 双磁振子阈值<br>
