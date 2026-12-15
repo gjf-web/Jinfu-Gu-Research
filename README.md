@@ -19,7 +19,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [The Exact Copy Block Size for Energy-Uniform Tomography of Centred Gaussian States](https://gjf-web.github.io/Jinfu-Gu-Research/gaussian-block-threshold/)<br>
   What is the exact block size for energy-uniform mixed bosonic Gaussian tomography?<br>
   Gaussian tomography · 无统一能量上界的高斯态层析与最小联合副本数 · arXiv:2609.23189v2, arXiv:2611.13428v3<br>
-  Jinfu Gu · 15 December 2026 · [PDF](papers/gaussian-block-threshold.pdf) · [15 Dec 2026 Research addendum](papers/gaussian-block-threshold-extension-20261215.pdf) · [LaTeX](papers/gaussian-block-threshold.tex)
+  Jinfu Gu · 15 December 2026 · [PDF](papers/gaussian-block-threshold.pdf) · [15 Dec 2026 Minimum-width tomography](papers/gaussian-block-threshold-extension-20261215-5.pdf) · [15 Dec 2026 Research addendum](papers/gaussian-block-threshold-extension-20261215.pdf) · [LaTeX](papers/gaussian-block-threshold.tex)
 - [A Ball of Quantum Nonlocal Distributions in the Binary Triangle](https://gjf-web.github.io/Jinfu-Gu-Research/binary-triangle-ball/)<br>
   Is a whole ball around the noisy W distribution realizable without a common source?<br>
   Network nonlocality · 二元输出三角网络的全维量子非局域邻域 · arXiv:2605.00981v2<br>
@@ -59,7 +59,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Single-copy tomography of mixed bosonic Gaussian states requires an energy scale](https://gjf-web.github.io/Jinfu-Gu-Research/gaussian-tomography/)<br>
   Can measurements on individual copies learn a mixed Gaussian state without an energy bound?<br>
   Gaussian tomography · 高斯态层析 · arXiv:2609.23189v3<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/gaussian-tomography.pdf) · [14 Dec 2026 addendum](papers/gaussian-tomography-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/gaussian-tomography.pdf) · [15 Dec 2026 Single-copy energy cost](papers/gaussian-tomography-extension-20261215-5.pdf) · [14 Dec 2026 addendum](papers/gaussian-tomography-extension-20261214.pdf)
 - [When does Gaussian entanglement of formation remain optimal after regularization? Fermionic states with maximally mixed marginals](https://gjf-web.github.io/Jinfu-Gu-Research/fermionic-formation/)<br>
   Does restricting decompositions to Gaussian states change the asymptotic entanglement cost?<br>
   Fermionic entanglement · 费米子纠缠形成 · arXiv:2611.37222v1<br>
@@ -103,7 +103,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Parallel probes attain the asymptotic precision of general process matrices for a noisy two-parameter qubit channel](https://gjf-web.github.io/Jinfu-Gu-Research/asymptotic-channel-precision/)<br>
   Can a precision advantage from controlling causal order persist at leading order for many uses of this channel?<br>
   Quantum metrology · 渐近量子计量精度 · arXiv:2611.39899v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/asymptotic-channel-precision.pdf) · [14 Dec 2026 addendum](papers/asymptotic-channel-precision-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/asymptotic-channel-precision-extension-20261214-2.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/asymptotic-channel-precision.pdf) · [15 Dec 2026 Sharp metrological advantage](papers/asymptotic-channel-precision-extension-20261215-5.pdf) · [14 Dec 2026 addendum](papers/asymptotic-channel-precision-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/asymptotic-channel-precision-extension-20261214-2.pdf)
 - [A rank-three qutrit evolution with no continuous full-space propagators](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-propagators/)<br>
   Does constant linear rank guarantee continuous propagators for a divisible quantum evolution?<br>
   Divisible channels · 三能级量子传播子 · arXiv:2610.07986v1<br>
@@ -127,7 +127,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [A square-root remainder for generalized quantum equipartition](https://gjf-web.github.io/Jinfu-Gu-Research/equipartition-remainder/)<br>
   Can finite-size testing costs stay within a square-root correction of the regularized rate?<br>
   Quantum hypothesis testing · 量子等分余项 · QIQCOP op_eb5ca2d40deb7a38<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/equipartition-remainder.pdf) · [15 Dec 2026 Research addendum](papers/equipartition-remainder-extension-20261215.pdf) · [14 Dec 2026 addendum](papers/equipartition-remainder-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/equipartition-remainder-extension-20261214-2.pdf) · [14 Dec 2026 Letter](papers/equipartition-remainder-letter-20261214.pdf) · [14 Dec 2026 Supplement](papers/equipartition-remainder-letter-supplement-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/equipartition-remainder.pdf) · [15 Dec 2026 Noncommuting signals](papers/equipartition-remainder-extension-20261215-5.pdf) · [15 Dec 2026 Research addendum](papers/equipartition-remainder-extension-20261215.pdf) · [14 Dec 2026 addendum](papers/equipartition-remainder-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/equipartition-remainder-extension-20261214-2.pdf) · [14 Dec 2026 Letter](papers/equipartition-remainder-letter-20261214.pdf) · [14 Dec 2026 Supplement](papers/equipartition-remainder-letter-supplement-20261214.pdf)
 - [Robust self-testing of the quantum switch with a sharp purified-distance exponent](https://gjf-web.github.io/Jinfu-Gu-Research/switch-self-testing/)<br>
   How tightly do noisy correlations constrain an extracted quantum switch?<br>
   Causal order · 量子开关自检验 · arXiv:2606.25124v1<br>
@@ -326,7 +326,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Constructing purified Gibbs states of long-range quantum chains in polynomial time at fixed temperature](https://gjf-web.github.io/Jinfu-Gu-Research/long-range-gibbs/)<br>
   Can one construct a purification efficiently for chains with power-law interactions?<br>
   Gibbs states · 长程 Gibbs 态 · arXiv:2509.12014v2<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/long-range-gibbs.pdf) · [15 Dec 2026 Revised Letter](papers/long-range-gibbs-letter-20261215.pdf) · [14 Dec 2026 addendum](papers/long-range-gibbs-extension-20261214.pdf) · [14 Dec 2026 Letter](papers/long-range-gibbs-letter-20261214.pdf) · [14 Dec 2026 Supplement](papers/long-range-gibbs-letter-supplement-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/long-range-gibbs.pdf) · [15 Dec 2026 Inverse-square threshold](papers/long-range-gibbs-extension-20261215-5.pdf) · [15 Dec 2026 Revised Letter](papers/long-range-gibbs-letter-20261215.pdf) · [14 Dec 2026 addendum](papers/long-range-gibbs-extension-20261214.pdf) · [14 Dec 2026 Letter](papers/long-range-gibbs-letter-20261214.pdf) · [14 Dec 2026 Supplement](papers/long-range-gibbs-letter-supplement-20261214.pdf)
 - [Quantum-Fluctuation-Induced Erasure of Hidden Thermal Information — Exact Crossover and Spectral Broadening in the Transverse-Field Ising Chain](https://gjf-web.github.io/Jinfu-Gu-Research/ising-readout-crossover/)<br>
   How strong a transverse field erases an energy-filter signal from a measured bath?<br>
   Equilibrium ensembles · 伊辛模型读出交叉<br>
