@@ -123,7 +123,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [A strict asymptotic distance gap for binary quantum codes](https://gjf-web.github.io/Jinfu-Gu-Research/quantum-code-distance/)<br>
   Can a sequence of quantum codes approach the Rains endpoint even when it encodes only one qubit?<br>
   Quantum error correction · 量子纠错码距离 · QIQCOP op_edcb345719181830<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/quantum-code-distance.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/quantum-code-distance.pdf) · [15 Dec 2026 Improved distance bound](papers/quantum-code-distance-extension-20261215-8.pdf)
 - [A square-root remainder for generalized quantum equipartition](https://gjf-web.github.io/Jinfu-Gu-Research/equipartition-remainder/)<br>
   Can finite-size testing costs stay within a square-root correction of the regularized rate?<br>
   Quantum hypothesis testing · 量子等分余项 · QIQCOP op_eb5ca2d40deb7a38<br>
@@ -159,11 +159,11 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Self-testing typical multipartite states with three binary measurements per site](https://gjf-web.github.io/Jinfu-Gu-Research/typical-bell-states/)<br>
   Can the original parties certify a typical target without extra entangled pairs?<br>
   Bell certification · 典型 Bell 态认证 · arXiv:2605.15106v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/typical-bell-states.pdf) · [14 Dec 2026 addendum](papers/typical-bell-states-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/typical-bell-states.pdf) · [15 Dec 2026 Independent questions](papers/typical-bell-states-extension-20261215-8.pdf) · [14 Dec 2026 addendum](papers/typical-bell-states-extension-20261214.pdf)
 - [Surface-Order Mixing Times for Quantum Gibbs Sampling in the Two-Dimensional Transverse-Field Ising Model](https://gjf-web.github.io/Jinfu-Gu-Research/ising-gibbs-sampling/)<br>
   What is the mixing time of the Gaussian CKG sampler for the two-dimensional transverse-field Ising model?<br>
   Gibbs sampling · 二维横场伊辛模型量子吉布斯采样混合时间 · arXiv:2411.04300v3<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/ising-gibbs-sampling.pdf) · [14 Dec 2026 addendum](papers/ising-gibbs-sampling-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/ising-gibbs-sampling.pdf) · [15 Dec 2026 Weak transverse fields](papers/ising-gibbs-sampling-extension-20261215-8.pdf) · [14 Dec 2026 addendum](papers/ising-gibbs-sampling-extension-20261214.pdf)
 - [Complete collision classes for hidden rank-five spectra in Born-weighted qubit ensembles](https://gjf-web.github.io/Jinfu-Gu-Research/rank-five-collisions/)<br>
   Which five-point spectra give exactly the same normalized qubit law?<br>
   Inverse problems · 秩五谱碰撞<br>
@@ -238,7 +238,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [A Volume-Law Bound for Finite-Dimensional Monitored Haar Random Circuits](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-haar-circuits/)<br>
   Can one prove a volume law for entanglement in monitored Haar random circuits at fixed local dimension?<br>
   B20 · 受监测 Haar 随机电路<br>
-  Jinfu Gu · v1.0.0 · [PDF](papers/monitored-haar-circuits.pdf) · [Supplement](papers/monitored-haar-circuits-supplement.pdf) · [14 Dec 2026 addendum](papers/monitored-haar-circuits-extension-20261214.pdf)
+  Jinfu Gu · v1.0.0 · [PDF](papers/monitored-haar-circuits.pdf) · [15 Dec 2026 Heralded recovery](papers/monitored-haar-circuits-extension-20261215-8.pdf) · [Supplement](papers/monitored-haar-circuits-supplement.pdf) · [14 Dec 2026 addendum](papers/monitored-haar-circuits-extension-20261214.pdf)
 - [Measurement-visible transport and magic thresholds in random quantum circuits](https://gjf-web.github.io/Jinfu-Gu-Research/measurement-visible-transport/)<br>
   Which part of a spreading operator can a fixed environment measurement reveal?<br>
   P06 · 测量可见输运<br>
@@ -258,7 +258,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Sharp constants for spectral small-incremental entangling](https://gjf-web.github.io/Jinfu-Gu-Research/spectral-entangling-rates/)<br>
   How fast can an interaction of unit spectral-entangling strength generate Rényi entanglement?<br>
   Entanglement dynamics · 纠缠产生速率 · arXiv:2509.12014v2<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/spectral-entangling-rates.pdf) · [14 Dec 2026 addendum](papers/spectral-entangling-rates-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/spectral-entangling-rates.pdf) · [15 Dec 2026 Optimal transport speed](papers/spectral-entangling-rates-extension-20261215-8.pdf) · [14 Dec 2026 addendum](papers/spectral-entangling-rates-extension-20261214.pdf)
 - [Exponential accuracy of square marginal relaxations for the weakly coupled transverse-field Ising model](https://gjf-web.github.io/Jinfu-Gu-Research/square-marginal-relaxations/)<br>
   How closely do consistent square marginals approximate the ground energy on a torus?<br>
   Ground-state energy · 基态能量边缘松弛 · arXiv:2609.40336v1<br>
@@ -302,7 +302,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Polynomial mixing of exact Davies dynamics in the quantum Curie–Weiss model](https://gjf-web.github.io/Jinfu-Gu-Research/curie-weiss-davies/)<br>
   Can exact frequency resolution permit polynomial mixing in a mean-field magnet?<br>
   Open quantum systems · 居里外斯 Davies 动力学 · arXiv:2611.34682v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/curie-weiss-davies.pdf) · [14 Dec 2026 addendum](papers/curie-weiss-davies-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/curie-weiss-davies-extension-20261214-2.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/curie-weiss-davies.pdf) · [15 Dec 2026 Activation exponent](papers/curie-weiss-davies-extension-20261215-8.pdf) · [14 Dec 2026 addendum](papers/curie-weiss-davies-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/curie-weiss-davies-extension-20261214-2.pdf)
 - [Deterministic ground-state construction for gapped long-range quantum chains](https://gjf-web.github.io/Jinfu-Gu-Research/long-range-ground-state/)<br>
   Can the ground state of a long-range chain be constructed in polynomial bit complexity?<br>
   Tensor networks · 长程基态 · arXiv:2509.12014v2<br>
@@ -354,11 +354,11 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Purely absolutely continuous spectrum on fixed interior bands for the three-dimensional Anderson model with uniform disorder](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/)<br>
   Can the weak-disorder argument for a uniform potential reach the middle of the band?<br>
   Spectral theory · 安德森谱理论<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/anderson-interior.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/anderson-interior.pdf) · [15 Dec 2026 Conditional disorder laws](papers/anderson-interior-extension-20261215-8.pdf)
 - [Singular controls and generic long-time quantum landscapes](https://gjf-web.github.io/Jinfu-Gu-Research/singular-controls/)<br>
   Can singular controls create nonglobal maxima at arbitrarily late times for generic pairs?<br>
   Quantum control · 奇异量子控制<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/singular-controls.pdf) · [14 Dec 2026 addendum](papers/singular-controls-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/singular-controls.pdf) · [15 Dec 2026 Strict traps](papers/singular-controls-extension-20261215-8.pdf) · [14 Dec 2026 addendum](papers/singular-controls-extension-20261214.pdf)
 
 
 ## Data access
