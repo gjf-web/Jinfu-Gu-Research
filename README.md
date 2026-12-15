@@ -35,7 +35,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Passive quantum certification with known and unknown Born weights](https://gjf-web.github.io/Jinfu-Gu-Research/passive-certification/)<br>
   What changes when the probabilities of the observed labels are unknown?<br>
   P10 · 被动认证<br>
-  Jinfu Gu · v2.0.0 · [PDF](papers/passive-certification.pdf) · [14 Dec 2026 addendum](papers/passive-certification-extension-20261214.pdf)
+  Jinfu Gu · v2.0.0 · [PDF](papers/passive-certification.pdf) · [15 Dec 2026 Exact precision thresholds](papers/passive-certification-extension-20261215-9.pdf) · [14 Dec 2026 addendum](papers/passive-certification-extension-20261214.pdf)
 - [Rigidity and information stability of the Scrooge ensemble](https://gjf-web.github.io/Jinfu-Gu-Research/scrooge-stability/)<br>
   How tightly does excess accessible information constrain a pure-state preparation?<br>
   P01 · Scrooge 系综稳定性<br>
@@ -99,7 +99,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Rectangular Markov conditions do not ensure efficient Choi tomography](https://gjf-web.github.io/Jinfu-Gu-Research/rectangular-choi-tomography/)<br>
   Does exact conditional independence across every buffered rectangle permit efficient tomography?<br>
   Channel tomography · Choi 信道层析 · DOI 10.1103/51mt-ghpn<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/rectangular-choi-tomography.pdf) · [14 Dec 2026 addendum](papers/rectangular-choi-tomography-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/rectangular-choi-tomography.pdf) · [15 Dec 2026 Quantum memory bounds](papers/rectangular-choi-tomography-extension-20261215-9.pdf) · [14 Dec 2026 addendum](papers/rectangular-choi-tomography-extension-20261214.pdf)
 - [Parallel probes attain the asymptotic precision of general process matrices for a noisy two-parameter qubit channel](https://gjf-web.github.io/Jinfu-Gu-Research/asymptotic-channel-precision/)<br>
   Can a precision advantage from controlling causal order persist at leading order for many uses of this channel?<br>
   Quantum metrology · 渐近量子计量精度 · arXiv:2611.39899v1<br>
@@ -119,7 +119,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Small failure probability in coherent laboratory checks does not guarantee quantum control of causal order](https://gjf-web.github.io/Jinfu-Gu-Research/coherent-laboratory-checks/)<br>
   Do almost perfect coherent checks certify the process that runs without them?<br>
   Causal order · 量子因果序 · arXiv:2605.08351v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/coherent-laboratory-checks.pdf) · [14 Dec 2026 addendum](papers/coherent-laboratory-checks-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/coherent-laboratory-checks.pdf) · [15 Dec 2026 Optimal error modulus](papers/coherent-laboratory-checks-extension-20261215-9.pdf) · [14 Dec 2026 addendum](papers/coherent-laboratory-checks-extension-20261214.pdf)
 - [A strict asymptotic distance gap for binary quantum codes](https://gjf-web.github.io/Jinfu-Gu-Research/quantum-code-distance/)<br>
   Can a sequence of quantum codes approach the Rains endpoint even when it encodes only one qubit?<br>
   Quantum error correction · 量子纠错码距离 · QIQCOP op_edcb345719181830<br>
@@ -131,7 +131,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Robust self-testing of the quantum switch with a sharp purified-distance exponent](https://gjf-web.github.io/Jinfu-Gu-Research/switch-self-testing/)<br>
   How tightly do noisy correlations constrain an extracted quantum switch?<br>
   Causal order · 量子开关自检验 · arXiv:2606.25124v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/switch-self-testing.pdf) · [14 Dec 2026 addendum](papers/switch-self-testing-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/switch-self-testing.pdf) · [15 Dec 2026 Robust switch certification](papers/switch-self-testing-extension-20261215-9.pdf) · [14 Dec 2026 addendum](papers/switch-self-testing-extension-20261214.pdf)
 - [How much preparation information must a local observer see?](https://gjf-web.github.io/Jinfu-Gu-Research/local-preparation-information/)<br>
   When can pure preparations of a mixed state hide their labels from a local measurement?<br>
   Quantum information · 局域制备信息<br>
@@ -139,7 +139,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [The order of environment designs for a fixed purification](https://gjf-web.github.io/Jinfu-Gu-Research/environment-design-order/)<br>
   Can a correct mean projected moment conceal a large error in individual measurement bases?<br>
   Quantum ensembles · 环境量子设计阶数<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/environment-design-order.pdf) · [14 Dec 2026 addendum](papers/environment-design-order-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/environment-design-order.pdf) · [15 Dec 2026 Schmidt spectrum criterion](papers/environment-design-order-extension-20261215-9.pdf) · [14 Dec 2026 addendum](papers/environment-design-order-extension-20261214.pdf)
 - [Preserving a projected ensemble while hiding information from a fragment](https://gjf-web.github.io/Jinfu-Gu-Research/fragment-information/)<br>
   Which environment encodings preserve every projected ensemble, and what information remains in a fragment?<br>
   Quantum ensembles · 环境片段信息<br>
@@ -242,7 +242,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Measurement-visible transport and magic thresholds in random quantum circuits](https://gjf-web.github.io/Jinfu-Gu-Research/measurement-visible-transport/)<br>
   Which part of a spreading operator can a fixed environment measurement reveal?<br>
   P06 · 测量可见输运<br>
-  Jinfu Gu · v1.1.0 · [PDF](papers/measurement-visible-transport.pdf) · [14 Dec 2026 addendum](papers/measurement-visible-transport-extension-20261214.pdf)
+  Jinfu Gu · v1.1.0 · [PDF](papers/measurement-visible-transport.pdf) · [15 Dec 2026 Sparse Haar injections](papers/measurement-visible-transport-extension-20261215-9.pdf) · [14 Dec 2026 addendum](papers/measurement-visible-transport-extension-20261214.pdf)
 - [Critical Windows of Symmetry Information in Measurement-Resolved Quantum Equilibrium](https://gjf-web.github.io/Jinfu-Gu-Research/reflection-symmetry/)<br>
   When can a local measurement record distinguish a global reflection constraint?<br>
   QT-P07 · 反射对称性<br>
@@ -266,7 +266,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [When do deterministic Gibbs sweeps inherit rapid mixing?](https://gjf-web.github.io/Jinfu-Gu-Research/deterministic-gibbs-sweeps/)<br>
   Does rapid continuous mixing imply rapid mixing for every ordered sweep of local equilibrium projections?<br>
   Gibbs sampling · 确定性 Gibbs 扫描 · arXiv:2604.07214v2<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/deterministic-gibbs-sweeps.pdf) · [14 Dec 2026 addendum](papers/deterministic-gibbs-sweeps-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/deterministic-gibbs-sweeps.pdf) · [15 Dec 2026 Reversible sweeps](papers/deterministic-gibbs-sweeps-extension-20261215-9.pdf) · [14 Dec 2026 addendum](papers/deterministic-gibbs-sweeps-extension-20261214.pdf)
 - [Two-dimensional Gibbs states beyond mixtures of constant-bond PEPS](https://gjf-web.github.io/Jinfu-Gu-Research/gibbs-peps-mixtures/)<br>
   Does fixed positive temperature bound the bond dimension needed for an exact mixture of PEPS in two dimensions?<br>
   Thermal tensor networks · 热态 PEPS 混合 · QIQCOP op_eff503a05675844e<br>
@@ -350,7 +350,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Poisson initial data and critical Dyson evolution for a perturbed GUE sum](https://gjf-web.github.io/Jinfu-Gu-Research/critical-dyson/)<br>
   What happens when the Gaussian interaction is exactly of inverse subsystem size?<br>
   Random matrices · 临界 Dyson 随机矩阵 · arXiv:2510.02198v3<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/critical-dyson.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/critical-dyson.pdf) · [15 Dec 2026 Mesoscopic fluctuations](papers/critical-dyson-extension-20261215-9.pdf)
 - [Purely absolutely continuous spectrum on fixed interior bands for the three-dimensional Anderson model with uniform disorder](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/)<br>
   Can the weak-disorder argument for a uniform potential reach the middle of the band?<br>
   Spectral theory · 安德森谱理论<br>
