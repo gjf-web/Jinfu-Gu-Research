@@ -67,7 +67,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [When does universal Stein testing attain the preparation cost for qubits?](https://gjf-web.github.io/Jinfu-Gu-Research/universal-stein-testing/)<br>
   When do unknown joint preparations permit the same Stein exponent as the least distinguishable known pair?<br>
   Quantum hypothesis testing · 量子假设检验 Stein 引理 · arXiv:2611.18135v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/universal-stein-testing.pdf) · [14 Dec 2026 addendum](papers/universal-stein-testing-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/universal-stein-testing.pdf) · [15 Dec 2026 Price of universality](papers/universal-stein-testing-extension-20261215-10.pdf) · [14 Dec 2026 addendum](papers/universal-stein-testing-extension-20261214.pdf)
 - [A sharp Petz Rényi chain rule for nested idempotent channels](https://gjf-web.github.io/Jinfu-Gu-Research/petz-channel-chain-rule/)<br>
   Is the stabilized Petz divergence at order one half additive for nested idempotent channels?<br>
   Channel divergences · Petz 信道散度链式法则 · arXiv:2603.28582v2<br>
@@ -111,7 +111,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Exact finite thermal operations for qutrit Lindblad dynamics at a fixed time](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-thermal-operations/)<br>
   Can a finite bath realize an entire thermal qutrit channel exactly at a prescribed time?<br>
   Thermal operations · 三能级热操作 · arXiv:2607.15376v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/qutrit-thermal-operations.pdf) · [14 Dec 2026 addendum](papers/qutrit-thermal-operations-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/qutrit-thermal-operations.pdf) · [15 Dec 2026 Exact finite baths](papers/qutrit-thermal-operations-extension-20261215-10.pdf) · [14 Dec 2026 addendum](papers/qutrit-thermal-operations-extension-20261214.pdf)
 - [Broadcasts and convexity of the exact catalytic entanglement cost](https://gjf-web.github.io/Jinfu-Gu-Research/catalytic-cost/)<br>
   Can an exactly returned catalyst reduce cost below the convex envelope of ordinary exact preparation?<br>
   Entanglement theory · 纠缠催化代价 · arXiv:2605.04879v1<br>
@@ -198,7 +198,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Clean qubits and the query cost of sparse propagator traces](https://gjf-web.github.io/Jinfu-Gu-Research/clean-qubit-traces/)<br>
   How many clean qubits are needed to estimate a sparse propagator trace efficiently?<br>
   Query complexity · 纯净量子比特迹估计 · arXiv:2509.20183v3<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/clean-qubit-traces.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/clean-qubit-traces.pdf) · [15 Dec 2026 Trace query bounds](papers/clean-qubit-traces-extension-20261215-10.pdf)
 - [An inverse-square time lower bound for Hamiltonian learning with collective pulses](https://gjf-web.github.io/Jinfu-Gu-Research/collective-pulse-learning/)<br>
   Can arbitrarily many collective rotations restore inverse-error time scaling for every known graph?<br>
   Hamiltonian learning · 集体脉冲学习 · arXiv:2610.06709v1<br>
@@ -262,7 +262,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Exponential accuracy of square marginal relaxations for the weakly coupled transverse-field Ising model](https://gjf-web.github.io/Jinfu-Gu-Research/square-marginal-relaxations/)<br>
   How closely do consistent square marginals approximate the ground energy on a torus?<br>
   Ground-state energy · 基态能量边缘松弛 · arXiv:2609.40336v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/square-marginal-relaxations.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/square-marginal-relaxations.pdf) · [15 Dec 2026 Stability and exact obstruction](papers/square-marginal-relaxations-extension-20261215-10.pdf)
 - [When do deterministic Gibbs sweeps inherit rapid mixing?](https://gjf-web.github.io/Jinfu-Gu-Research/deterministic-gibbs-sweeps/)<br>
   Does rapid continuous mixing imply rapid mixing for every ordered sweep of local equilibrium projections?<br>
   Gibbs sampling · 确定性 Gibbs 扫描 · arXiv:2604.07214v2<br>
@@ -274,7 +274,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Logarithmic quantum memory lifetime at constant logical energy barrier for a fixed local bath](https://gjf-web.github.io/Jinfu-Gu-Research/constant-barrier-memory/)<br>
   Must a growing passive quantum memory lifetime require a diverging logical energy barrier?<br>
   Quantum memories · 常数能垒量子存储<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/constant-barrier-memory.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/constant-barrier-memory.pdf) · [15 Dec 2026 Thermal lifetime crossover](papers/constant-barrier-memory-extension-20261215-10.pdf)
 - [Exponential screening at positive times in a spin chain with coherent dephasing](https://gjf-web.github.io/Jinfu-Gu-Research/coherent-dephasing/)<br>
   Does the algebraic initial response persist at fixed positive time in a dephasing spin chain?<br>
   Conditional mutual information · 相干退相位 · arXiv:2610.18983v1<br>
@@ -310,7 +310,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [The two-magnon threshold in the weak-anisotropy response of a transversely polarized Heisenberg chain](https://gjf-web.github.io/Jinfu-Gu-Research/two-magnon-threshold/)<br>
   How does a pair of adjacent spin flips set the weak-anisotropy response?<br>
   Quantum dynamics · 双磁振子阈值<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/two-magnon-threshold.pdf) · [14 Dec 2026 addendum](papers/two-magnon-threshold-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/two-magnon-threshold.pdf) · [15 Dec 2026 Finite detuning limit](papers/two-magnon-threshold-extension-20261215-10.pdf) · [14 Dec 2026 addendum](papers/two-magnon-threshold-extension-20261214.pdf)
 - [Which information returns to a Rydberg spin? Local distinguishability, exchange coherence and a population-based Holevo bound](https://gjf-web.github.io/Jinfu-Gu-Research/rydberg-information/)<br>
   How much of a local information revival can be certified from measured populations?<br>
   Quantum dynamics · 里德堡信息动力学<br>
@@ -330,7 +330,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Quantum-Fluctuation-Induced Erasure of Hidden Thermal Information — Exact Crossover and Spectral Broadening in the Transverse-Field Ising Chain](https://gjf-web.github.io/Jinfu-Gu-Research/ising-readout-crossover/)<br>
   How strong a transverse field erases an energy-filter signal from a measured bath?<br>
   Equilibrium ensembles · 伊辛模型读出交叉<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/ising-readout-crossover.pdf) · [14 Dec 2026 addendum](papers/ising-readout-crossover-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/ising-readout-crossover.pdf) · [15 Dec 2026 Erasure power classification](papers/ising-readout-crossover-extension-20261215-10.pdf) · [14 Dec 2026 addendum](papers/ising-readout-crossover-extension-20261214.pdf)
 
 ## Mathematical physics
 
@@ -342,7 +342,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Divergent effective interactions at arbitrarily high temperatures on the square lattice](https://gjf-web.github.io/Jinfu-Gu-Research/effective-interaction-divergence/)<br>
   Can tracing out a single qubit destroy absolute summability of the common effective interaction?<br>
   Effective Hamiltonians · 有效相互作用发散 · DOI 10.1007/s10955-025-03512-y<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/effective-interaction-divergence.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/effective-interaction-divergence.pdf) · [15 Dec 2026 Volume growth at all temperatures](papers/effective-interaction-divergence-extension-20261215-10.pdf)
 - [A sharp local Fock cutoff for the noncommuting spin–boson mean-force operator](https://gjf-web.github.io/Jinfu-Gu-Research/spin-boson-cutoff/)<br>
   How accurately do finite oscillators approximate a noncommuting spin coupled to a Drude bath?<br>
   Spin–boson model · 自旋玻色子截断 · arXiv:2602.13146<br>
