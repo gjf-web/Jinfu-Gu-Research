@@ -31,7 +31,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Separating Squashed Entanglement from Conditional Entanglement of Mutual Information by Redundant Quantum Recovery](https://gjf-web.github.io/Jinfu-Gu-Research/squashed-entanglement/)<br>
   Is conditional entanglement of mutual information (CEMI) equal to squashed entanglement for all quantum states?<br>
   CEMI · 条件互信息纠缠与压缩纠缠 · arXiv:2608.20063<br>
-  Jinfu Gu · 8 December 2026 · [PDF](papers/squashed-entanglement.pdf) · [14 Dec 2026 addendum](papers/squashed-entanglement-extension-20261214.pdf)
+  Jinfu Gu · 8 December 2026 · [PDF](papers/squashed-entanglement.pdf) · [15 Dec 2026 Equality criterion](papers/squashed-entanglement-extension-20261215-6.pdf) · [14 Dec 2026 addendum](papers/squashed-entanglement-extension-20261214.pdf)
 - [Passive quantum certification with known and unknown Born weights](https://gjf-web.github.io/Jinfu-Gu-Research/passive-certification/)<br>
   What changes when the probabilities of the observed labels are unknown?<br>
   P10 · 被动认证<br>
@@ -39,7 +39,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Rigidity and information stability of the Scrooge ensemble](https://gjf-web.github.io/Jinfu-Gu-Research/scrooge-stability/)<br>
   How tightly does excess accessible information constrain a pure-state preparation?<br>
   P01 · Scrooge 系综稳定性<br>
-  Jinfu Gu · v2.0.0 · [PDF](papers/scrooge-stability.pdf) · [Addendum](papers/scrooge-stability-addendum.pdf) · [14 Dec 2026 addendum](papers/scrooge-stability-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/scrooge-stability-extension-20261214-2.pdf)
+  Jinfu Gu · v2.0.0 · [PDF](papers/scrooge-stability.pdf) · [15 Dec 2026 Sharp design bounds](papers/scrooge-stability-extension-20261215-6.pdf) · [Addendum](papers/scrooge-stability-addendum.pdf) · [14 Dec 2026 addendum](papers/scrooge-stability-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/scrooge-stability-extension-20261214-2.pdf)
 - [Sharp Local Stability of Hidden-Spectrum Inference from Born-Weighted Qubit Ensembles](https://gjf-web.github.io/Jinfu-Gu-Research/hidden-spectrum-stability/)<br>
   How stably can a nearly uniform rank-five spectrum be inferred from a qubit ensemble?<br>
   P04 · Rank five · 隐藏谱稳定性<br>
@@ -63,7 +63,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [When does Gaussian entanglement of formation remain optimal after regularization? Fermionic states with maximally mixed marginals](https://gjf-web.github.io/Jinfu-Gu-Research/fermionic-formation/)<br>
   Does restricting decompositions to Gaussian states change the asymptotic entanglement cost?<br>
   Fermionic entanglement · 费米子纠缠形成 · arXiv:2611.37222v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/fermionic-formation.pdf) · [14 Dec 2026 addendum](papers/fermionic-formation-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/fermionic-formation.pdf) · [15 Dec 2026 Gaussian formation rates](papers/fermionic-formation-extension-20261215-6.pdf) · [14 Dec 2026 addendum](papers/fermionic-formation-extension-20261214.pdf)
 - [When does universal Stein testing attain the preparation cost for qubits?](https://gjf-web.github.io/Jinfu-Gu-Research/universal-stein-testing/)<br>
   When do unknown joint preparations permit the same Stein exponent as the least distinguishable known pair?<br>
   Quantum hypothesis testing · 量子假设检验 Stein 引理 · arXiv:2611.18135v1<br>
@@ -270,7 +270,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Two-dimensional Gibbs states beyond mixtures of constant-bond PEPS](https://gjf-web.github.io/Jinfu-Gu-Research/gibbs-peps-mixtures/)<br>
   Does fixed positive temperature bound the bond dimension needed for an exact mixture of PEPS in two dimensions?<br>
   Thermal tensor networks · 热态 PEPS 混合 · QIQCOP op_eff503a05675844e<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/gibbs-peps-mixtures.pdf) · [14 Dec 2026 addendum](papers/gibbs-peps-mixtures-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/gibbs-peps-mixtures-extension-20261214-2.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/gibbs-peps-mixtures.pdf) · [15 Dec 2026 Two-dimensional transport](papers/gibbs-peps-mixtures-extension-20261215-6.pdf) · [14 Dec 2026 addendum](papers/gibbs-peps-mixtures-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/gibbs-peps-mixtures-extension-20261214-2.pdf)
 - [Logarithmic quantum memory lifetime at constant logical energy barrier for a fixed local bath](https://gjf-web.github.io/Jinfu-Gu-Research/constant-barrier-memory/)<br>
   Must a growing passive quantum memory lifetime require a diverging logical energy barrier?<br>
   Quantum memories · 常数能垒量子存储<br>
@@ -290,7 +290,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [A precision threshold for PEPS approximation of critical ground states](https://gjf-web.github.io/Jinfu-Gu-Research/critical-peps/)<br>
   Can a logarithmic correction to the area law guarantee efficient approximation at every polynomial precision?<br>
   Tensor networks · 临界 PEPS · arXiv:2611.17936v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/critical-peps.pdf) · [14 Dec 2026 addendum](papers/critical-peps-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/critical-peps-extension-20261214-2.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/critical-peps.pdf) · [15 Dec 2026 Area law and PEPS cost](papers/critical-peps-extension-20261215-6.pdf) · [14 Dec 2026 addendum](papers/critical-peps-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/critical-peps-extension-20261214-2.pdf)
 - [A boundary Pfaffian estimate for the monitored Haar qubit chain](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/)<br>
   Does a volume law survive independent monitoring when every site is a qubit?<br>
   Monitored circuits · 受监测量子比特<br>
@@ -298,7 +298,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Sharp entanglement scaling for gapped fully connected spin systems](https://gjf-web.github.io/Jinfu-Gu-Research/fully-connected-entropy/)<br>
   How much entanglement can a gapped ground state sustain across a balanced cut?<br>
   Many-body entanglement · 全连接系统纠缠熵 · arXiv:2611.26430v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/fully-connected-entropy.pdf) · [14 Dec 2026 addendum](papers/fully-connected-entropy-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/fully-connected-entropy-extension-20261214-2.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/fully-connected-entropy.pdf) · [15 Dec 2026 Ground state algorithm](papers/fully-connected-entropy-extension-20261215-6.pdf) · [14 Dec 2026 addendum](papers/fully-connected-entropy-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/fully-connected-entropy-extension-20261214-2.pdf)
 - [Polynomial mixing of exact Davies dynamics in the quantum Curie–Weiss model](https://gjf-web.github.io/Jinfu-Gu-Research/curie-weiss-davies/)<br>
   Can exact frequency resolution permit polynomial mixing in a mean-field magnet?<br>
   Open quantum systems · 居里外斯 Davies 动力学 · arXiv:2611.34682v1<br>
@@ -326,7 +326,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Constructing purified Gibbs states of long-range quantum chains in polynomial time at fixed temperature](https://gjf-web.github.io/Jinfu-Gu-Research/long-range-gibbs/)<br>
   Can one construct a purification efficiently for chains with power-law interactions?<br>
   Gibbs states · 长程 Gibbs 态 · arXiv:2509.12014v2<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/long-range-gibbs.pdf) · [15 Dec 2026 Inverse-square threshold](papers/long-range-gibbs-extension-20261215-5.pdf) · [15 Dec 2026 Revised Letter](papers/long-range-gibbs-letter-20261215.pdf) · [14 Dec 2026 addendum](papers/long-range-gibbs-extension-20261214.pdf) · [14 Dec 2026 Letter](papers/long-range-gibbs-letter-20261214.pdf) · [14 Dec 2026 Supplement](papers/long-range-gibbs-letter-supplement-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/long-range-gibbs.pdf) · [15 Dec 2026 Sharp lattice threshold](papers/long-range-gibbs-extension-20261215-6.pdf) · [15 Dec 2026 Inverse-square threshold](papers/long-range-gibbs-extension-20261215-5.pdf) · [15 Dec 2026 Revised Letter](papers/long-range-gibbs-letter-20261215.pdf) · [14 Dec 2026 addendum](papers/long-range-gibbs-extension-20261214.pdf) · [14 Dec 2026 Letter](papers/long-range-gibbs-letter-20261214.pdf) · [14 Dec 2026 Supplement](papers/long-range-gibbs-letter-supplement-20261214.pdf)
 - [Quantum-Fluctuation-Induced Erasure of Hidden Thermal Information — Exact Crossover and Spectral Broadening in the Transverse-Field Ising Chain](https://gjf-web.github.io/Jinfu-Gu-Research/ising-readout-crossover/)<br>
   How strong a transverse field erases an energy-filter signal from a measured bath?<br>
   Equilibrium ensembles · 伊辛模型读出交叉<br>
