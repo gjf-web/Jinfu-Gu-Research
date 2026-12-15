@@ -23,7 +23,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [A Ball of Quantum Nonlocal Distributions in the Binary Triangle](https://gjf-web.github.io/Jinfu-Gu-Research/binary-triangle-ball/)<br>
   Is a whole ball around the noisy W distribution realizable without a common source?<br>
   Network nonlocality · 二元输出三角网络的全维量子非局域邻域 · arXiv:2605.00981v2<br>
-  Jinfu Gu · 15 December 2026 · [PDF](papers/binary-triangle-ball.pdf) · [15 Dec 2026 Research addendum](papers/binary-triangle-ball-extension-20261215.pdf) · [LaTeX](papers/binary-triangle-ball.tex)
+  Jinfu Gu · 15 December 2026 · [PDF](papers/binary-triangle-ball.pdf) · [15 Dec 2026 Sharp visibility and rank](papers/binary-triangle-ball-extension-20261215-12.pdf) · [15 Dec 2026 Research addendum](papers/binary-triangle-ball-extension-20261215.pdf) · [LaTeX](papers/binary-triangle-ball.tex)
 - [No Finite Reversible Entanglement-Generating Set for Three-Qubit Pure States](https://gjf-web.github.io/Jinfu-Gu-Research/three-qubit-entanglement/)<br>
   Does a finite minimal reversible entanglement generating set (MREGS) exist for three qubits?<br>
   E7 · 三量子比特可逆纠缠生成集 MREGS<br>
@@ -107,7 +107,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [A rank-three qutrit evolution with no continuous full-space propagators](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-propagators/)<br>
   Does constant linear rank guarantee continuous propagators for a divisible quantum evolution?<br>
   Divisible channels · 三能级量子传播子 · arXiv:2610.07986v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/qutrit-propagators.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/qutrit-propagators.pdf) · [15 Dec 2026 Sharp regularity](papers/qutrit-propagators-extension-20261215-12.pdf)
 - [Exact finite thermal operations for qutrit Lindblad dynamics at a fixed time](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-thermal-operations/)<br>
   Can a finite bath realize an entire thermal qutrit channel exactly at a prescribed time?<br>
   Thermal operations · 三能级热操作 · arXiv:2607.15376v1<br>
@@ -214,7 +214,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Boundary obstructions to the shallow-circuit Scrooge hypothesis](https://gjf-web.github.io/Jinfu-Gu-Research/shallow-scrooge/)<br>
   Does the proposed boundary entropy floor hold at the stated confidence?<br>
   Random circuits · 浅层随机电路 Scrooge 系综<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/shallow-scrooge.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/shallow-scrooge.pdf) · [15 Dec 2026 Two-copy screening criterion](papers/shallow-scrooge-extension-20261215-12.pdf)
 - [Shared stabilizers and moment bounds after a fixed Pauli measurement](https://gjf-web.github.io/Jinfu-Gu-Research/shared-stabilizers/)<br>
   How many stabilizers survive in every branch of a fixed Pauli readout?<br>
   Stabilizer theory · 共享稳定子 · arXiv:2510.13950<br>
@@ -229,11 +229,11 @@ Identifiers next to each question can refer to the source problem or related lit
 - [An Area Law for Physical Cuts in Spin Systems with Bounded Planar Fibres](https://gjf-web.github.io/Jinfu-Gu-Research/physical-edge-area-law/)<br>
   How does the two-dimensional area law extend beyond induced square-lattice domains?<br>
   B1 · Graph area laws · 一般二维晶格图上的物理割边面积律<br>
-  Jinfu Gu · 15 December 2026 · [PDF](papers/physical-edge-area-law.pdf) · [LaTeX](papers/physical-edge-area-law.tex)
+  Jinfu Gu · 15 December 2026 · [PDF](papers/physical-edge-area-law.pdf) · [15 Dec 2026 Unequal contacts](papers/physical-edge-area-law-extension-20261215-12.pdf) · [LaTeX](papers/physical-edge-area-law.tex)
 - [A Seven-Row Bound for the Fermionic Laughlin Gap on Large Rectangular Tori](https://gjf-web.github.io/Jinfu-Gu-Research/laughlin-torus-gap/)<br>
   Does the fermionic Laughlin V₁ pseudopotential have a bulk spectral gap at filling 1/3 on large rectangular tori?<br>
   B14 · Laughlin gap · 费米 Laughlin 赝势体谱隙与分数量子霍尔效应<br>
-  Jinfu Gu · 14 December 2026 · [PDF](papers/laughlin-torus-gap.pdf) · [Full text](https://gjf-web.github.io/Jinfu-Gu-Research/laughlin-torus-gap/#proof) · [Finite verification](https://gjf-web.github.io/Jinfu-Gu-Research/laughlin-torus-gap/verification.txt)
+  Jinfu Gu · 14 December 2026 · [PDF](papers/laughlin-torus-gap.pdf) · [15 Dec 2026 Flat tori and cylinders](papers/laughlin-torus-gap-extension-20261215-12.pdf) · [Full text](https://gjf-web.github.io/Jinfu-Gu-Research/laughlin-torus-gap/#proof) · [Finite verification](https://gjf-web.github.io/Jinfu-Gu-Research/laughlin-torus-gap/verification.txt)
 
 - [A Volume-Law Bound for Finite-Dimensional Monitored Haar Random Circuits](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-haar-circuits/)<br>
   Can one prove a volume law for entanglement in monitored Haar random circuits at fixed local dimension?<br>
@@ -254,7 +254,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Distillation from singlet Gibbs states: A boundary bound and a strict gain from coherence](https://gjf-web.github.io/Jinfu-Gu-Research/singlet-distillation/)<br>
   How much distillable entanglement can a spin measurement miss in a singlet Gibbs state?<br>
   Singlet distillation · 单态蒸馏 · arXiv:2607.12710<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/singlet-distillation.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/singlet-distillation.pdf) · [15 Dec 2026 Positive-temperature distillation](papers/singlet-distillation-extension-20261215-12.pdf)
 - [Sharp constants for spectral small-incremental entangling](https://gjf-web.github.io/Jinfu-Gu-Research/spectral-entangling-rates/)<br>
   How fast can an interaction of unit spectral-entangling strength generate Rényi entanglement?<br>
   Entanglement dynamics · 纠缠产生速率 · arXiv:2509.12014v2<br>
@@ -278,7 +278,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Exponential screening at positive times in a spin chain with coherent dephasing](https://gjf-web.github.io/Jinfu-Gu-Research/coherent-dephasing/)<br>
   Does the algebraic initial response persist at fixed positive time in a dephasing spin chain?<br>
   Conditional mutual information · 相干退相位 · arXiv:2610.18983v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/coherent-dephasing.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/coherent-dephasing.pdf) · [15 Dec 2026 Charge difference exponents](papers/coherent-dephasing-extension-20261215-12.pdf)
 - [A linear area law for boundary-adiabatic paths](https://gjf-web.github.io/Jinfu-Gu-Research/boundary-adiabatic-entropy/)<br>
   How much entanglement can a gapped path generate by varying only the boundary interaction?<br>
   Entanglement area laws · 边界绝热熵 · arXiv:2509.12014v2<br>
@@ -322,7 +322,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Local Energy Shifts and the Limits of Thermal Information Compression](https://gjf-web.github.io/Jinfu-Gu-Research/thermal-information/)<br>
   Which energy-shell data survive a measurement of the surrounding spins?<br>
   Equilibrium ensembles · 热平衡信息<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/thermal-information.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/thermal-information.pdf) · [15 Dec 2026 Thermal moment thresholds](papers/thermal-information-extension-20261215-12.pdf)
 - [Constructing purified Gibbs states of long-range quantum chains in polynomial time at fixed temperature](https://gjf-web.github.io/Jinfu-Gu-Research/long-range-gibbs/)<br>
   Can one construct a purification efficiently for chains with power-law interactions?<br>
   Gibbs states · 长程 Gibbs 态 · arXiv:2509.12014v2<br>
