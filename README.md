@@ -15,11 +15,11 @@ Identifiers next to each question can refer to the source problem or related lit
 - [The Exact Copy Block Size for Energy-Uniform Tomography of Centred Gaussian States](https://gjf-web.github.io/Jinfu-Gu-Research/gaussian-block-threshold/)<br>
   What is the exact block size for energy-uniform mixed bosonic Gaussian tomography?<br>
   Gaussian tomography · 无统一能量上界的高斯态层析与最小联合副本数 · arXiv:2609.23189v2, arXiv:2611.13428v3<br>
-  Jinfu Gu · 15 December 2026 · [PDF](papers/gaussian-block-threshold.pdf) · [LaTeX](papers/gaussian-block-threshold.tex)
+  Jinfu Gu · 15 December 2026 · [PDF](papers/gaussian-block-threshold.pdf) · [15 Dec 2026 Research addendum](papers/gaussian-block-threshold-extension-20261215.pdf) · [LaTeX](papers/gaussian-block-threshold.tex)
 - [A Ball of Quantum Nonlocal Distributions in the Binary Triangle](https://gjf-web.github.io/Jinfu-Gu-Research/binary-triangle-ball/)<br>
   Is a whole ball around the noisy W distribution realizable without a common source?<br>
   Network nonlocality · 二元输出三角网络的全维量子非局域邻域 · arXiv:2605.00981v2<br>
-  Jinfu Gu · 15 December 2026 · [PDF](papers/binary-triangle-ball.pdf) · [LaTeX](papers/binary-triangle-ball.tex)
+  Jinfu Gu · 15 December 2026 · [PDF](papers/binary-triangle-ball.pdf) · [15 Dec 2026 Research addendum](papers/binary-triangle-ball-extension-20261215.pdf) · [LaTeX](papers/binary-triangle-ball.tex)
 - [No Finite Reversible Entanglement-Generating Set for Three-Qubit Pure States](https://gjf-web.github.io/Jinfu-Gu-Research/three-qubit-entanglement/)<br>
   Does a finite minimal reversible entanglement generating set (MREGS) exist for three qubits?<br>
   E7 · 三量子比特可逆纠缠生成集 MREGS<br>
@@ -83,7 +83,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [A four-level counterexample to the proposed dimension bound on the Nagaoka–Hayashi to Holevo ratio](https://gjf-web.github.io/Jinfu-Gu-Research/four-level-estimation/)<br>
   Can the Nagaoka–Hayashi bound exceed five times the Holevo bound in dimension four?<br>
   Quantum estimation · 四能级量子估计 · arXiv:2405.09622v2<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/four-level-estimation.pdf) · [14 Dec 2026 addendum](papers/four-level-estimation-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/four-level-estimation-extension-20261214-2.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/four-level-estimation.pdf) · [15 Dec 2026 Research addendum](papers/four-level-estimation-extension-20261215.pdf) · [14 Dec 2026 addendum](papers/four-level-estimation-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/four-level-estimation-extension-20261214-2.pdf)
 - [Exact attainment of the maximum quantum posterior variance bound](https://gjf-web.github.io/Jinfu-Gu-Research/posterior-variance/)<br>
   When can one measurement attain the maximum posterior variance bound?<br>
   Bayesian estimation · 贝叶斯后验方差 · arXiv:2607.01685v1<br>
@@ -123,7 +123,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [A square-root remainder for generalized quantum equipartition](https://gjf-web.github.io/Jinfu-Gu-Research/equipartition-remainder/)<br>
   Can finite-size testing costs stay within a square-root correction of the regularized rate?<br>
   Quantum hypothesis testing · 量子等分余项 · QIQCOP op_eb5ca2d40deb7a38<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/equipartition-remainder.pdf) · [14 Dec 2026 addendum](papers/equipartition-remainder-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/equipartition-remainder-extension-20261214-2.pdf) · [14 Dec 2026 Letter](papers/equipartition-remainder-letter-20261214.pdf) · [14 Dec 2026 Supplement](papers/equipartition-remainder-letter-supplement-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/equipartition-remainder.pdf) · [15 Dec 2026 Research addendum](papers/equipartition-remainder-extension-20261215.pdf) · [14 Dec 2026 addendum](papers/equipartition-remainder-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/equipartition-remainder-extension-20261214-2.pdf) · [14 Dec 2026 Letter](papers/equipartition-remainder-letter-20261214.pdf) · [14 Dec 2026 Supplement](papers/equipartition-remainder-letter-supplement-20261214.pdf)
 - [Robust self-testing of the quantum switch with a sharp purified-distance exponent](https://gjf-web.github.io/Jinfu-Gu-Research/switch-self-testing/)<br>
   How tightly do noisy correlations constrain an extracted quantum switch?<br>
   Causal order · 量子开关自检验 · arXiv:2606.25124v1<br>
@@ -143,11 +143,11 @@ Identifiers next to each question can refer to the source problem or related lit
 - [A coherence threshold for low-rank classical shadows](https://gjf-web.github.io/Jinfu-Gu-Research/shadow-coherence/)<br>
   How large must a joint measurement be to match coherent sample costs for low-rank states?<br>
   Quantum measurements · 经典阴影与相干性 · arXiv:2610.18031v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/shadow-coherence.pdf) · [14 Dec 2026 addendum](papers/shadow-coherence-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/shadow-coherence-extension-20261214-2.pdf) · [14 Dec 2026 Addendum III](papers/shadow-coherence-extension-20261214-3.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/shadow-coherence.pdf) · [15 Dec 2026 Research addendum](papers/shadow-coherence-extension-20261215.pdf) · [14 Dec 2026 addendum](papers/shadow-coherence-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/shadow-coherence-extension-20261214-2.pdf) · [14 Dec 2026 Addendum III](papers/shadow-coherence-extension-20261214-3.pdf)
 - [Optimal qubit storage under photon loss in the strong Kerr limit](https://gjf-web.github.io/Jinfu-Gu-Research/strong-kerr-storage/)<br>
   How well can one oscillator store a qubit when Kerr evolution becomes strong?<br>
   Bosonic codes · 强 Kerr 量子存储 · arXiv:1708.05010v3<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/strong-kerr-storage.pdf) · [14 Dec 2026 addendum](papers/strong-kerr-storage-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/strong-kerr-storage-extension-20261214-2.pdf) · [14 Dec 2026 Addendum III](papers/strong-kerr-storage-extension-20261214-3.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/strong-kerr-storage.pdf) · [15 Dec 2026 Research addendum](papers/strong-kerr-storage-extension-20261215.pdf) · [14 Dec 2026 addendum](papers/strong-kerr-storage-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/strong-kerr-storage-extension-20261214-2.pdf) · [14 Dec 2026 Addendum III](papers/strong-kerr-storage-extension-20261214-3.pdf)
 - [Mixed multiphoton and loss errors in heralded photonic Bell-state generation](https://gjf-web.github.io/Jinfu-Gu-Research/heralded-loss/)<br>
   Which heralding errors appear when extra photons and optical loss occur together?<br>
   Photonic quantum information · 光子损耗预示 · arXiv:2608.01549v1<br>
@@ -278,7 +278,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Quadratic slowdown of uniformly mixing quantum chains under a fixed local field](https://gjf-web.github.io/Jinfu-Gu-Research/quadratic-slowdown/)<br>
   Can one fixed local perturbation slow down a chain that mixes rapidly on every interval?<br>
   Open quantum systems · 二次减速 · arXiv:2609.36016v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/quadratic-slowdown.pdf) · [14 Dec 2026 addendum](papers/quadratic-slowdown-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/quadratic-slowdown-extension-20261214-2.pdf) · [14 Dec 2026 Addendum III](papers/quadratic-slowdown-extension-20261214-3.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/quadratic-slowdown.pdf) · [15 Dec 2026 Research addendum](papers/quadratic-slowdown-extension-20261215.pdf) · [14 Dec 2026 addendum](papers/quadratic-slowdown-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/quadratic-slowdown-extension-20261214-2.pdf) · [14 Dec 2026 Addendum III](papers/quadratic-slowdown-extension-20261214-3.pdf)
 - [A precision threshold for PEPS approximation of critical ground states](https://gjf-web.github.io/Jinfu-Gu-Research/critical-peps/)<br>
   Can a logarithmic correction to the area law guarantee efficient approximation at every polynomial precision?<br>
   Tensor networks · 临界 PEPS · arXiv:2611.17936v1<br>
@@ -286,7 +286,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [A boundary Pfaffian estimate for the monitored Haar qubit chain](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/)<br>
   Does a volume law survive independent monitoring when every site is a qubit?<br>
   Monitored circuits · 受监测量子比特<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/monitored-qubits.pdf) · [14 Dec 2026 addendum](papers/monitored-qubits-extension-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/monitored-qubits.pdf) · [15 Dec 2026 Research addendum](papers/monitored-qubits-extension-20261215.pdf) · [14 Dec 2026 addendum](papers/monitored-qubits-extension-20261214.pdf)
 - [Sharp entanglement scaling for gapped fully connected spin systems](https://gjf-web.github.io/Jinfu-Gu-Research/fully-connected-entropy/)<br>
   How much entanglement can a gapped ground state sustain across a balanced cut?<br>
   Many-body entanglement · 全连接系统纠缠熵 · arXiv:2611.26430v1<br>
@@ -318,7 +318,7 @@ Identifiers next to each question can refer to the source problem or related lit
 - [Constructing purified Gibbs states of long-range quantum chains in polynomial time at fixed temperature](https://gjf-web.github.io/Jinfu-Gu-Research/long-range-gibbs/)<br>
   Can one construct a purification efficiently for chains with power-law interactions?<br>
   Gibbs states · 长程 Gibbs 态 · arXiv:2509.12014v2<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/long-range-gibbs.pdf) · [14 Dec 2026 addendum](papers/long-range-gibbs-extension-20261214.pdf) · [14 Dec 2026 Letter](papers/long-range-gibbs-letter-20261214.pdf) · [14 Dec 2026 Supplement](papers/long-range-gibbs-letter-supplement-20261214.pdf)
+  Jinfu Gu · 13 December 2026 · [PDF](papers/long-range-gibbs.pdf) · [15 Dec 2026 Revised Letter](papers/long-range-gibbs-letter-20261215.pdf) · [14 Dec 2026 addendum](papers/long-range-gibbs-extension-20261214.pdf) · [14 Dec 2026 Letter](papers/long-range-gibbs-letter-20261214.pdf) · [14 Dec 2026 Supplement](papers/long-range-gibbs-letter-supplement-20261214.pdf)
 - [Quantum-Fluctuation-Induced Erasure of Hidden Thermal Information — Exact Crossover and Spectral Broadening in the Transverse-Field Ising Chain](https://gjf-web.github.io/Jinfu-Gu-Research/ising-readout-crossover/)<br>
   How strong a transverse field erases an energy-filter signal from a measured bath?<br>
   Equilibrium ensembles · 伊辛模型读出交叉<br>
