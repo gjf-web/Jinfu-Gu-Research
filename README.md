@@ -4,7 +4,9 @@
 
 Preprints by Jinfu Gu and collaborators. The linked editions include author lists, summaries, BibTeX entries, version history and PDF checksums. The archive opened on 13 December 2026.
 
-[Browse by question](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [Research catalog](https://gjf-web.github.io/Jinfu-Gu-Research/research.json) · [Markdown index](https://gjf-web.github.io/Jinfu-Gu-Research/llms.txt)
+[Source identifiers and results](QUESTIONS.md) · [Browse by question](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [Research catalog](https://gjf-web.github.io/Jinfu-Gu-Research/research.json) · [Markdown index](https://gjf-web.github.io/Jinfu-Gu-Research/llms.txt)
+
+Search by problem number, cited arXiv identifier or question in English or Chinese. For example, see [B20](https://gjf-web.github.io/Jinfu-Gu-Research/questions/?q=B20) or [papers related to arXiv:2608.20063](https://gjf-web.github.io/Jinfu-Gu-Research/questions/?q=2608.20063). Follow each preprint for its scope and version history.
 
 ## Quantum information
 
