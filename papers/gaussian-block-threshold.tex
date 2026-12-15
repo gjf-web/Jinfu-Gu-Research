@@ -1,0 +1,335 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathpazo,microtype,booktabs,tabularx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153C52}\definecolor{sea}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdfauthor={Jinfu Gu},pdftitle={The Exact Copy Block Size for Energy-Uniform Tomography of Centred Gaussian States}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{ink}{Block measurements for Gaussian tomography}}\fancyhead[R]{\small Jinfu Gu}\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\summarytable}[1]{\par\medskip\noindent\begin{minipage}{\linewidth}\small
+\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}XX@{}}\toprule
+\textbf{Question}&\textbf{Prior work}&\textbf{Contribution here}\\\midrule #1\\\bottomrule\end{tabularx}\end{minipage}\par\medskip}
+\title{\color{ink}\bfseries The Exact Copy Block Size for Energy-Uniform Tomography of Centred Gaussian States}
+\author{Jinfu Gu}
+\date{\small 15 December 2026 \quad $\cdot$ \quad Preprint for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many copies must one measure together to learn a mixed bosonic Gaussian state without a common bound on energy? For each fixed number $m\ge2$ of modes, centred inputs and trace distance accuracy $0<\epsilon\le 1/32$, the exact block size is $2m-1$ when only classical information passes between blocks. Below it every finite protocol has infimum success zero even on faithful states. At the threshold we give a protocol using $O_m(\epsilon^{-2})$ copies. The converse uses an adaptive restriction estimate for quadratic phases. The construction combines a covariant measurement on selected orthogonal-group sectors with sequential weak measurements of copy rotations. These extract a useful reference even when the thermal occupations lie on widely separated scales. The dependence of the sample bound on $m$ is uncontrolled.
+\end{abstract}
+
+\section{The resource and the result}
+Let $R$ denote the quadrature column with $[R_i,R_j]=i\Omega_{ij}$ and vacuum covariance $I/2$. Inputs are independent copies of a zero-mean Gaussian state with covariance
+\[
+ V=S\bigoplus_{i=1}^m(n_i+1/2)I_2\,S^\top,\qquad S\in\Sp(2m,\R),\quad n_i\ge0 .
+\]
+All entries are finite for each input. There is no common energy or squeezing bound. We use the Williamson representation, in which the state is a metaplectic transform $U_S$ of a product of thermal modes. A block protocol uses any POVM on at most $k$ fresh copies at a time. It may use ancillas and instruments inside the block and adapt to the entire classical transcript, with no quantum memory across blocks. We assume measurable protocols on standard Borel outcome spaces. The loss is $T(\rho,\sigma)=\|\rho-\sigma\|_1/2$.
+
+\begin{theorem}\label{threshold}
+Fix $m\ge2$ and $0<\epsilon\le1/32$.
+\begin{enumerate}
+\item If $k\le 2m-2$, every finite-budget protocol has
+$\inf_{\rho\ {\rm faithful}}\Pr_\rho\{T(\widehat\rho,\rho)\le\epsilon\}=0$.
+\item With $k=2m-1$ there is a protocol with success at least $2/3$ uniformly over all inputs and at most $C_m/\epsilon^2$ copies. This part holds for $0<\epsilon<1$.
+\end{enumerate}
+\end{theorem}
+
+Collective estimation can dispense with an energy bound \cite{chen}. Rubin \cite[Theorem 8.2]{rubin} obtains a cubic-in-$m$ sample bound with linear block size, including displacement. For centred inputs his bound uses $4m+5$ copies per block. The converse here answers the multimode single-copy question in \cite[Question 10.9]{question} and the bounded-block aspect of \cite[Question 10.3]{rubin}. His Theorems 8.3 and 8.4 show the importance of distinguishing pure or thermally bounded states from general ones. The Gaussian measurement class studied in \cite{pan} differs from the unrestricted instruments used here. The two-mode mechanism of \cite{earlier} suggests subtracting a random displacement using an extra port. In many modes the resulting matrix can be arbitrarily ill-conditioned. We remove one symplectic plane at a time and pay for the measurement error at its own thermal scale.
+
+\summarytable{Impossibility & The earlier two-mode argument \cite{earlier} treats two nuisance directions. & Sections \ref{disp}--\ref{embedding} use both quadratures of every hot mode and a square random design.\\
+Sufficiency & Rubin \cite{rubin} uses $4m+6$ copies per block for general inputs and gives the final reference reduction. & Sections \ref{reference}--\ref{weak} obtain a reference on $2m-1$ centred copies per block, allowing arbitrary dimension-dependent constants.}
+
+\section{The adaptive obstruction}\label{disp}
+Here $k=2m-2$. Consider an experiment in which a fresh $k$-by-$k$ real matrix $Y$ of independent $N(0,1/2)$ entries is revealed in each round. One receives the wavefunction
+\[
+ \phi(x)e^{i(a|x|^2/2+(Yb)\cdot x)},\qquad
+ \phi(x)=\pi^{-k/4} e^{-|x|^2/2},\qquad \theta=(a,b)\in\R^{k+1}.
+\]
+The same unknown $\theta$ is used every time. The measurement may depend on $Y$ and previous classical outcomes. We show that no fixed finite number of rounds gives uniform estimation of $\theta$ to any fixed Euclidean tolerance.
+
+\subsection{Weighted restriction}
+For frequency support in a fixed compact ball set
+\[
+ Eg(u,v)=\int e^{i(u|x|^2/2+v\cdot x)}g(x)\,dx,\qquad
+ \beta=\frac{2k}{(k+1)(k+2)} .
+\]
+\begin{lemma}\label{weight}
+Let $0\le W\le1$ be supported in a ball of radius $C_0 L$ centred at zero, $L\ge2$. Suppose its average on every translated axis-parallel cube of side $\sqrt L$ is at most $\eta\le1$. For every $\delta,A>0$,
+\[
+ \int W|Eg|^2\le C_{\delta,A}\big(L^{1+\delta}\eta^\beta+L^{-A}\big)\|g\|_2^2 .
+\]
+Constants may depend on $k,C_0$ and the fixed frequency ball.
+\end{lemma}
+\begin{proof}
+After fixed rescaling of time and space we can use the unit paraboloid convention of Du and Zhang \cite[Theorem 1.6]{dz}. Such rescaling changes cube bounds by at most a constant by covering. Since the Fourier support of $Eg$ is fixed and compact, convolution with a Schwartz function whose Fourier transform equals one there reproduces $Eg$. Cauchy--Schwarz bounds $|Eg|^2$ by its convolution with a fixed positive rapidly decreasing kernel times a constant. Transfer this convolution to $W$ and replace the new weight by its supremum on each lattice unit cube. This last operation is dominated by convoluting $W$ against a local supremum of the kernel, still integrable with rapid decay. The coarse average bound persists up to constants by integrating translated cubes. The mass outside a larger $O(L)$ ball is $O_A(L^{-A})$ by rapid decay, and $\|Eg\|_\infty\le C\|g\|_2$.
+
+Take an integer $l\asymp\sqrt L$ with $l^2$ large enough to contain the retained region in a ball of that radius. Group lattice unit cubes by dyadic weight $\asymp\tau$ and then by the dyadic count $\asymp\lambda$ of cubes of that weight in their lattice $l$-cube. Use half-open grids up to null boundaries. We have $\lambda\le C\eta l^{k+1}/\tau$. For each union the cited theorem with ambient density exponent $\alpha=k+1$ has density parameter bounded by a dimensional constant by volume packing. Its squared estimate, with arbitrarily small $\delta'>0$, is
+\[
+ C_{\delta'}\lambda^\beta(l^2)^{2/(k+2)+2\delta'}\|g\|_2^2.
+\]
+Multiply by $O(\tau)$. The identity $2/(k+2)+(k+1)\beta/2=1$ gives the desired power since $\sum_{\tau\lesssim1}\tau^{1-\beta}<\infty$. There are $O(\log L)$ occupancy bins, absorbed by choosing $2\delta'<\delta$.
+\end{proof}
+
+\subsection{How a continuation becomes a sparse weight}
+\begin{lemma}\label{chirp}
+For fixed $j$ and fixed tolerance $D$, the supremal average success in $j$ rounds under the uniform prior on the radius-$L$ ball tends to zero as $L\to\infty$.
+\end{lemma}
+\begin{proof}
+First replace $\phi$ by a normalized smooth compactly supported envelope within $\zeta$ in $L^2$ and condition the designs to have singular values in a fixed compact subinterval of $(0,\infty)$ of probability at least $1-\zeta$. This is possible by almost sure invertibility. The resulting change in success is at most $2j\zeta$ by conditioning and the trace distance telescoping inequality, uniformly in $L$. Write $S_j(L)$ for the modified supremum. On every ball of radius $r$ with any centre a fixed continuation of length $j-1$ averages at most $S_{j-1}(r)$. Translation is simulated by multiplication by the known extra phase for each revealed design followed by translation of the estimate. This bound holds for a fixed history viewed as a parameter of the continuation, irrespective of its actual likelihood.
+
+For a fixed first design compress to the Fourier series modes of norm at most $C L$ on a fixed box strictly containing the envelope support. The rank is $O(L^k)$. For a frequency $\xi$ beyond this cutoff the total phase gradient has magnitude at least $c|\xi|$ throughout the support by bounded design norm. Divide the phase by $|\xi|$ to get uniformly bounded derivatives of positive order and a gradient bounded below. Repeated integration by parts along the normalized gradient divided by its squared norm gives $O_N(|\xi|^{-N})$ for every $N$. Summation gives arbitrarily small polynomial error in vector norm, hence also in all bounded success probabilities using the unnormalized projection.
+
+On this finite space disintegrate the compressed POVM against its trace measure of mass $O(L^k)$. Each effect density is positive of trace one, hence a convex combination of unit-vector projectors. For a vector $h$ the likelihood is $|Eg(a,Yb)|^2$ with $g=\overline h\,\phi_{\rm compact}$ on the box and $\|g\|_2=O(1)$. For each outcome multiply the continuation success as a function of $\theta$ by the indicator of the parameter ball. In $(a,Yb)$ coordinates this is a weight of Lemma \ref{weight}, since the inverse image of every $\sqrt L$ cube fits in a translated ball of radius $C\sqrt L$ and both Jacobians are bounded. Its coarse average is at most $\min(1,C' S_{j-1}(C\sqrt L))$. The estimate is uniform in the density, so no measurable choice of its eigenvectors is necessary.
+
+Divide by prior volume of order $L^{k+1}$, integrate over the trace measure and average over designs. The rank factor exactly cancels the remaining power $L^{-k}$. For arbitrary $\delta,A>0$,
+\[
+ S_j(L)\le C_{\delta,A} L^\delta S_{j-1}(C\sqrt L)^\beta+O_A(L^{-A}) .
+\]
+Since $S_0(L)=O_D(L^{-k-1})$, an exponent $\alpha_{j-1}>0$ of decay yields $\alpha_j=\beta\alpha_{j-1}/4$ by taking $\delta=\alpha_j$. Keep $j,\zeta$ fixed while $L\to\infty$, then let $\zeta\downarrow0$.
+\end{proof}
+
+\section{Embedding both conjugate directions}\label{embedding}
+Use a cold mode $(q,p)$ and $m-1$ hot modes with quadratures $r$ of dimension $k$. For a scale $s>0$ put the hot modes in the mixture of coherent states with quadrature means $sX$, $X\sim N(0,I_k/2)$. The hot covariance is $(1+s^2)I/2$. Start the cold mode in vacuum, apply
+\[
+ U=\exp i\big(aq^2/2+q b^\top r/s\big)
+\]
+and add independent Gaussian cold momentum noise of variance $\kappa=10^{-4}$. This last channel commutes with $U$. The shear sends $(q,p,r)$ to $(q,p+aq+b^\top r/s,r-\Omega_{\rm hot}bq/s)$ in the Heisenberg picture. The series stops since $b^\top\Omega_{\rm hot} b=0$. All inputs are centred, finite and faithful, the cold symplectic eigenvalue before shearing being $\sqrt{(1/2)(1/2+\kappa)}>1/2$.
+
+Conditional on $X$, replace $r$ in the phase by $sX$. The omitted generator commutes with the retained phase and has root mean square $\|b\|/(2s)$ on the input. The spectral inequality $|e^{it}-1|\le |t|$ bounds vector error by this amount. Averaging and diffusion contract trace distance. Thus a block of $k$ copies is simulable to error $kL/(2s)$ by one experiment of Lemma \ref{chirp}, the rows of $Y$ being the independent $X^\top$. One prepares the known hot packets and adds the known noise. Smaller blocks can be padded. We have granted a classical design, without measuring sharp conjugate coordinates.
+
+For separation actually heterodyne the hot modes and divide by $s$. In the simulation the result is $Y_0=X+Z/s$, $Z\sim N(0,I_k)$ independent. Replacing $b^\top X$ by $b^\top Y_0$ in the cold phase costs at most $L/(\sqrt2 s)$ in average vector norm. Dropping the diffusion costs at most $\sqrt{\kappa/2}$ by the same argument. Hence the measured state is within $(1/2+1/\sqrt2)L/s+\sqrt{\kappa/2}$ of the ideal classical-quantum state of $Y_0$ and a cold pure chirp with linear coefficient $b^\top Y_0$.
+
+By the one-dimensional Gaussian integral two such conditional states have squared overlap
+\[
+ [1+(\Delta a/2)^2]^{-1/2}
+ \exp\left(-\frac{(\Delta b^\top Y_0)^2}{2(1+(\Delta a/2)^2)}\right).
+\]
+If $|\Delta a|\ge2$ their distance exceeds $1/2$. Otherwise for $\|\Delta b\|\ge2$ the event $|\Delta b^\top Y_0|\ge1$ has probability at least $\operatorname{erfc}(1/2)>0.4$ (integrate the density bound). On it the distance exceeds $\sqrt{1/5}$. The classical-quantum distance thus exceeds $1/6$. Take $s=L^2$ for large $L$ so the term proportional to $L/s$ is below $1/100$. Then physical parameters at distance at least $2\sqrt2$ give states at distance greater than $1/6-2/100-2\sqrt{\kappa/2}>1/8$ by contraction.
+
+Decode a successful estimate by selecting the first rational parameter in the ball within $2/32$ in state distance, with arbitrary fallback. Continuity follows by dominated convergence in the packet representation, and the countable choice is measurable. The selected state is within $3/32$ of the true one, so parameter error is below 3. Any fixed budget $N$ uses at most $N$ padded rounds. The simulation error $NkL/(2s)$ tends to zero, contradicting Lemma \ref{chirp} if the infimal success were positive. This proves the converse.
+
+\section{Reduction to finding one pure reference}\label{reference}
+Write $P_*=SS^\top/2$. We seek a known pure covariance $P=FF^\top/2$ with $P\preceq C V$ for some fixed $C=C_m\ge1$. The comparison does not require identifying $S$. We shall give a finite list of trials. For every state at least one trial produces such a candidate with probability at least $p_m>0$ using a bounded number of blocks independent of accuracy. The trial need not recognize its own success.
+
+Repeat each trial independently so that a good candidate occurs with probability at least $0.95$. For each candidate use fresh heterodyne samples in its inverse frame. Their real covariance is $W=F^{-1}VF^{-\top}+I/2$. Estimate $W$ within relative Loewner error $1/[8(C+1)]$, simultaneously for all trials with probability at least $0.95$. A finite uniform sample count follows by whitening in the analysis and bounding the expected squared Frobenius error of the standard Gaussian second moment by $2m(2m+1)/N$. Accept when the estimated least eigenvalue is at least $1/2+1/(4C)$. A good candidate passes since $W\succeq(1/2+1/(2C))I$. Conversely acceptance implies $W\succeq(1/2+1/(8C))I$ on the concentration event, so $P\preceq4CV$. Use the first accepted candidate and a fixed fallback if none passes.
+
+For clarity the final step uses \cite[Lemma 8.7]{rubin} directly. In a known frame with covariance at least $I/(2C')$, the heterodyne estimator there with physicality fallback attains error at most $4.3(2m+2mC')\chi/\sqrt N$ with failure probability $\delta$, for $\chi=\sqrt{2m}+\sqrt{2\log(2/\delta)}$, $N\ge100\chi^2$. Apply this conditionally on the earlier data with $C'=4C$, $\delta=0.05$ on fresh copies and return to the original frame. Overall success is at least $0.85$. The reference and validation costs are constants for fixed $m$.
+
+\section{A covariant trial when all occupations are at least one}\label{hot}
+Fix $k=2m-1$ henceforth. We first construct an instrument with a failure flag. Restricting the sectors of the measurement is essential. An integral over the full vacuum orbit at this value of $k$ would have a divergent determinant weight.
+
+\subsection{Joint harmonics and thermal weights}
+Use positions $Q\in\R^{m\times k}$, columns indexing copies. The right $O(k)$ action rotates copies and commutes with simultaneous physical metaplectics, as seen on coordinate changes, quadratic shears and Fourier transforms. In the creation-polynomial model of Fock space, use the Fischer inner product in which monomials have squared norm equal to their multi-index factorial. Call polynomials annihilated by all $\sum_a\partial_{ia}\partial_{ja}$ joint harmonics. We use the following precise form of the semistable decomposition \cite[Theorems A and 1]{lav}, with $k$ there equal to our $m$ and ambient dimension there equal to our $2m-1$.
+
+Every polynomial is uniquely a sum of monomials in the entries of $QQ^\top$ with joint-harmonic coefficients. The harmonic part is the direct sum of the spaces below,
+\[
+ \mathcal H_\lambda\simeq D_\lambda^{O(k)}\otimes \mathbb S_\lambda(\mathbb C^m),
+ \quad \ell(\lambda)\le m,\quad \lambda'_1+\lambda'_2\le k ,
+\]
+where the sum runs over the indicated partitions. Here $\lambda'$ counts column heights, $\mathbb S_\lambda$ denotes the Schur module and $d_\lambda=\dim D_\lambda^{O(k)}$. The display uses ordinary row substitution, removing the scalar oscillator shift $k/2$ in the Lie algebra convention. Each listed orthogonal type thus occurs among harmonics in just degree $|\lambda|$. Its full isotypic subspace also contains the Gram multiples. On the harmonic part let $R_\lambda(L)p(Q)=p(L^\top Q)$. This preserves harmonicity by the chain rule and satisfies $R_\lambda(L)^*=R_\lambda(L^*)$ by the tensor inner product.
+
+In the Williamson frame let $t_i=n_i/(1+n_i)$. The probability of the full type projection $\Pi_\lambda$ is
+\begin{equation}\label{mass}
+ p_\lambda=\prod_i(1-t_i)^k\prod_{i\le j}(1-t_it_j)^{-1}\,d_\lambda s_\lambda(t),
+\end{equation}
+where $s_\lambda$ is the Schur polynomial. Indeed a row has weight $t_i$ per creation, a Gram entry contributes $t_i t_j$, and the row character on the harmonic part is $s_\lambda$. Summing the multigraded dimensions gives \eqref{mass} without any orthogonality assumption on the Gram monomials. The sums converge since $t_i<1$. Commutation makes this valid in the laboratory frame.
+
+Keep only types of length $m$. For each shorter $\lambda$ the partition $\mu=\lambda+(1^m)$ is admissible as its first two column heights sum to $m+\ell(\lambda)\le k$. The map is injective and $s_\mu(t)=(\prod_i t_i)s_\lambda(t)$. Also $d_\mu\ge d_\lambda$. To verify the last assertion put $r=m-1$. In a complex Witt basis of the copy space take mutually orthogonal isotropic vectors $f_1,\ldots,f_r$ and an orthogonal unit vector $e_0$ perpendicular to them. For each column of height $j$ in $\lambda$ form the determinant pairing the first $j$ rows with $f_1,\ldots,f_j$ and multiply these minors. For $\mu$ multiply also by the full minor using $f_1,\ldots,f_r,e_0$. These are nonzero highest vectors for the corresponding row and orthogonal flags: triangular additions to the initial flags preserve the determinants, including additions of the $f_i$ to $e_0$. Contractions vanish by isotropy, since $e_0$ occurs at most linearly. Their $SO(2r+1)$ weights are therefore $(\lambda_i)_{i\le r}$ and $(\lambda_i+1)_{i\le r}$. Restriction preserves dimension and irreducibility since $O(2r+1)=SO(2r+1)\times\{\pm I\}$. With $l_i=\lambda_i+r+1/2-i$ the dimension is proportional to $\prod_i l_i\prod_{i<j}(l_i^2-l_j^2)$ \cite[Theorem 3.3]{weyl}. Every factor increases on adding one to every $l_i$. Thus for all $n_i\ge1$ the retained probability is at least
+\begin{equation}\label{keep}
+ p_*=(1+2^m)^{-1}.
+\end{equation}
+
+\subsection{An integrable orbit measure at the critical block size}
+For a retained type let $F_\lambda$ be the orthogonal projection on the harmonic seed, realized in positions as the states
+$2^{|\lambda|/2}\pi^{-mk/4}p(Q)e^{-\tr(QQ^\top)/2}$ for Fischer unit vectors $p$. This expression follows by the Hermite generating formula, since contraction terms vanish by harmonicity. The seed is invariant as a space under passive physical unitaries by the row action on creation variables.
+
+Parametrize pure covariances by $A=A^\top>0,B=B^\top$ via
+\[
+ F=\begin{pmatrix} A^{-1/2}&0\\ BA^{-1/2}&A^{1/2}\end{pmatrix},
+ \qquad P=FF^\top/2,\qquad
+ (U_F f)(Q)=(\det A)^{k/4}e^{i\tr(BQQ^\top)/2} f(A^{1/2}Q).
+\]
+This uses position-then-momentum order. The parametrization follows by reading off the position and cross blocks and using $P\Omega P=\Omega/4$. The stabilizer of the vacuum covariance is $U(m)$, so $U_F F_\lambda U_F^*$ depends only on $P$. The invariant quotient measure is proportional to $(\det A)^{-m-1}dA\,dB$. Indeed translations of $B$ and simultaneous congruences act transitively, and a congruence by $L$ on symmetric matrices has Jacobian $|\det L|^{m+1}$ by diagonalization of the singular values. These transformations preserve the displayed density. The ratio to an invariant smooth quotient density, which exists by compactness of the stabilizer, is therefore constant.
+
+Integrate the seed projections against this measure to obtain $Z_\lambda$. We now justify finiteness and compute the integral with any extra nonnegative weight in $A$. Disintegrate
+\[
+ T=QQ^\top,\quad O=T^{-1/2}Q,\quad OO^\top=I,\quad
+ dQ=c(\det T)^\gamma dT\,d\nu(O),\quad \gamma=(k-m-1)/2.
+\]
+On the full-row-rank set, which has full measure, these coordinates form a diffeomorphism. Right invariance gives the uniform probability $\nu$ on the Stiefel manifold. The Jacobian of $Q\mapsto LQ$ is $|\det L|^k$, giving the stated power by comparison with symmetric congruence. Absorb the square root of the density in the wavefunction. Let $E$ evaluate harmonic polynomials on $O$ including the seed constant. At fixed $A$ the seed overlaps are Fourier transforms in $T$, extended by zero, with dual coordinate $B/2$ in the trace pairing. The factors multiplying an arbitrary square-integrable test vector are bounded and square-integrable in $T$ by $\gamma\ge0$, Gaussian decay and polynomial growth. Thus Plancherel applies and all fixed Jacobians can enter a common positive constant.
+
+Explicitly, at $M=A^{1/2}T^{1/2}$ the angular basis sum is
+$E R_\lambda(M^\top)R_\lambda(M^\top)^*E^*=E R_\lambda(C) E^*$,
+where $C=T^{1/2}AT^{1/2}$. The remaining scalar weight is
+$(\det T)^\gamma(\det A)^\alpha e^{-\tr C}$ with $\alpha=k/2-m-1=-3/2$.
+Changing from $A$ to $C$ cancels the power of $\det T$ since
+$\gamma-\alpha-(m+1)/2=0$. Each retained $\lambda$ has $\lambda_m=1$ by column admissibility. Factor
+\[
+ R_\lambda(C)=(\det C)D_\lambda(C),\qquad
+ D_\lambda(C)\simeq I\otimes\mathbb S_{\lambda-(1^m)}(C).
+\]
+The identification may be chosen unitary by the compact row action, then extended to positive matrices by exponentiating Hermitian generators. The remaining factor is positive and Loewner increasing on positive matrices. Indeed the Schur module is a fixed invariant summand of a tensor power, and differences of tensor powers telescope into positive tensor products. This argument concerns tensor powers on different slots.
+
+It follows by nonnegative form integration that $Z_\lambda=I_T\otimes K_\lambda$ with
+\[
+ K_\lambda=c'\int_{C>0} e^{-\tr C}(\det C)^{-1/2}
+ E D_\lambda(C) E^*\,dC .
+\]
+An extra weight in $A$ is simply inserted at $T^{-1/2}CT^{-1/2}$ inside this fibre integral. For Cholesky coordinates $C=LL^\top$ with positive diagonal, the triangular Jacobian is $2^m\prod_i L_{ii}^{m+1-i}$. After the determinant factor the exponents are $m-i\ge0$. The remaining integrand has polynomial growth times a Gaussian. Thus $K_\lambda$ is bounded and has finite rank.
+
+The support of $Z_\lambda$ is precisely $\Pi_\lambda$. Inclusion follows from copy symmetry. A vector in its kernel is orthogonal to every transported seed by continuity and full support of the measure. At $A=I$ differentiate in $B$ at zero to obtain orthogonality to every Gram monomial times each harmonic seed. Gaussian decay justifies all derivatives in norm. Polynomial times Gaussian functions are dense, and projecting their Fischer decomposition onto the orthogonal-group type proves the reverse inclusion. Conjugate the orbit measure on this sector by $Z_\lambda^{-1/2}$ extended by zero on its kernel. This inverse is bounded for this particular $\lambda$ by finite rank of the angular factor. It commutes with the group by invariance and with multiplication in $T$. Summing the normalized measures as an orthogonal direct sum and adding a failure outcome on the complementary projection defines a covariant POVM by monotone addition. No uniform bound on the inverses is used.
+
+\subsection{A directional moment without a sector loss}
+For $0<s<1/2$ and position direction $v\ne0$, consider the extra weight $(v^\top P_{qq}v)^s$. In an orthogonal basis starting along $T^{1/2}v$ write
+\[
+ C=\begin{pmatrix}z+y^\top H^{-1}y&y^\top\\y&H\end{pmatrix},
+ \qquad v^\top P_{qq}v=\frac{v^\top T v}{2z}.
+\]
+At fixed $H>0,y$, the scalar density in $z$ is proportional to $z^{-1/2}e^{-z}$ times a nonnegative increasing factor in every angular quadratic form. A decreasing function and an increasing function have nonpositive covariance by taking two independent draws and multiplying their differences. Applied to $z^{-s}$ this bounds the weighted integral by the unweighted one times
+$c_s(v^\top T v)^s$, $c_s=2^{-s}\Gamma(1/2-s)/\Gamma(1/2)$.
+The bound survives normalization since all the $T$ multipliers commute with the inverse. Sum the forms and drop the commuting support projection. A passive rotation takes any real quadrature direction to a position direction. By covariance and concavity on the $k$ inputs,
+\[
+ \E[\id_{\rm success}(x^\top P x)^s]\le c_s(k x^\top V x)^s .
+\]
+Use $x=V^{-1/2}e_i$ in the analysis alone. Markov and a union bound at threshold $(4m c_s k^s/p_*)^{1/s}$ for each diagonal entry, followed by the trace bound on the largest eigenvalue, give $P\preceq C_m V$ with probability at least $p_*/2$ by \eqref{keep}. This completes the all-hot trial.
+
+\section{Cold modes and weak measurements of copy rotations}\label{weak}
+Suppose exactly $h<m$ occupations are at least one. We run a trial for every possible $h$, without knowing the mode basis or which trial applies. For now replace all remaining rows by vacuum in the same Williamson frame. For any fixed $N_0$ copies the actual input dominates this surrogate in positive order with coefficient at least $2^{-(m-h)N_0}$, since a thermal row with $n_i<1$ has vacuum weight above $1/2$. The surrogate covariance is dominated by $V$. We use this comparison only for the finite reference trial, before accuracy-dependent estimation. When $h=0$ proceed directly to Section \ref{fock} on the vacuum orbit.
+
+\subsection{A pilot measuring thermal scales}
+For $1\le j\le h$ use $2j$ copies at a time. With $R_a$ now indexing whole copies, put
+\[
+ L_{ab}=R_a^\top\Omega R_b\quad(a\ne b),\qquad L_{aa}=0,\qquad
+ Q_j=\operatorname{Pf}(L_{ab})_{a,b=1}^{2j}.
+\]
+These generators implement real copy rotations. Within each Pfaffian term all pairs are disjoint. The symmetric polynomial preserves finite total-number sectors and gives a self-adjoint direct sum of Hermitian matrices. It commutes spectrally with simultaneous metaplectics: the compact copy action decomposes into finite-dimensional types with multiplicities, the polynomial acts on the type factors, and a commuting unitary acts on the multiplicities. We measure one such spectral observable at a time.
+
+In the true frame expand the Pfaffian as a sum of determinants of the $2j$ copy columns restricted to $j$ complete mode pairs, in paired order. This exterior-power identity lifts directly since each monomial is linear in each separate copy. With $W=V_{\rm diag}+i\Omega/2$ the ordered two-point matrix, independence of columns and determinant expansion give
+\[
+ \E Q_j^2=(2j)!\sum_{|I|=|J|=j}\det W_{I,J}
+ =(2j)!\,e_j\big(n_i(n_i+1):1\le i\le h\big),
+\]
+where $I,J$ select whole pairs. Only equal selections contribute and a vacuum pair has determinant zero. For the fourth moment the vacuum rows can be omitted, since their rotation generators annihilate vacuum and commute with the other rows. Normalize each hot quadrature by $\sqrt{n_i+1/2}$. Each normalized ordered two-point coefficient has modulus at most one. In a product of four determinants Wick's formula costs at most three per copy. Thus
+\[
+ \E Q_j^4\le C_m\left(\sum_{|I|=j}\prod_{i\in I}(n_i+1/2)\right)^4
+ \le C'_m e_j^2
+\]
+by Cauchy--Schwarz and $n_i\ge1$. Estimate the means of $Q_j^2$ on independent blocks to relative error $1/4$ by Chebyshev and a union bound with failure at most $0.05$. For descending occupations the leading product of the $j$ largest weights bounds $e_j$ below and the same product times $\binom hj$ bounds it above. Hence square roots of successive empirical ratios, starting at $e_0=1$ and removing factorials, can be multiplied by fixed constants so that
+\begin{equation}\label{pilot}
+ n_i\le s_i\le C_0 n_i\quad(1\le i\le h)
+\end{equation}
+simultaneously on success. Invalid data receive positive fallback scales. Retain one pilot for all subsequent blocks of that trial.
+
+\subsection{Weighted elimination on copy space}
+Use $k_h=2h+1$ fresh copies. In the Williamson frame the exact thermal mixture is a product of coherent packets with hot quadrature means
+\[
+ Z=D^{1/2}X,\qquad D=\diag(n_i I_2),\qquad
+ X\in\R^{2h\times k_h}\ \text{with iid standard normal entries}.
+\]
+The means are latent. The device only estimates entries of the real skew matrix $L=Z^\top\Omega_{\rm hot} Z$. Set $G=Z^\top Z$. With probability at least $1-\eta$ the $2h$ nonzero singular values of $X$ lie in $[l,u]$ for fixed $0<l<u$. On this event
+\[
+ G\preceq(u/l)|L|,\quad
+ l^2 n_{\lceil j/2\rceil}\le \sigma_j(L)\le u^2 n_{\lceil j/2\rceil}\quad(j\le2h).
+\]
+Indeed $G^2,L^\top L$ both lie between $l^2 X^\top D^2 X$ and $u^2 X^\top D^2 X$ as $D$ commutes with $\Omega_{\rm hot}$. Use square-root monotonicity and restrict $X$ to its row space for the singular values. We write $|L|=(L^\top L)^{1/2}$.
+
+Fix $a\ge1$ and a noise quantile $b\ge1$. Start with $W_1=I_{k_h}$ and write $L_i=W_i^\top L W_i$, $G_i=W_i^\top G W_i$ for successive orthonormal basis matrices. At stage $i$ stop if $s_i\le T_0 a^2$ and take any unit vector in the remaining space. Otherwise use a skew estimate $\widetilde L_i$ of operator error at most $e_i=b a\sqrt{s_i}$ and remove its largest invariant singular pair, retaining an orthonormal basis $W_{i+1}$ of the complement within the current space. After $h$ eliminations take the last unit vector. All choices can be made measurably by projecting coordinate axes in fixed order, taking a top vector and its normalized skew image, with a coordinate fallback for a zero estimate.
+
+\begin{lemma}\label{elim}
+On the indicated good events and \eqref{pilot}, for sufficiently large fixed $T_0$, every active stage has $\|G_i\|\le C_m s_i$ and the final vector $w$ satisfies $\|Zw\|^2\le C_m a^2$. Constants can depend on $l,u,b,C_0,h$ and are independent of $a$ and the occupations.
+\end{lemma}
+\begin{proof}
+With $r_i=2(h-i+1)+1$ maintain
+\[
+ G_i\preceq A_i(|L_i|+a^2 I),\qquad
+ c_i n_{i+\lfloor(j-1)/2\rfloor}-C_i a^2
+ \le\sigma_j(L_i)\le C_i(n_{i+\lfloor(j-1)/2\rfloor}+a^2)
+\]
+for $j<r_i$. Odd skew dimension gives the remaining zero. At a stop the bound is immediate. At an active stage $n_i>T_0a^2/C_0$, so increasing $T_0$ ensures $\|L_i\|\asymp n_i$ and $e_i\le\|L_i\|/4$. This already gives the active energy bound.
+
+In the estimated splitting write
+\[
+ L_i=\begin{pmatrix}A&B\\-B^\top&C\end{pmatrix},\quad
+ A=\lambda\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad
+ K=C+B^\top A^{-1}B .
+\]
+Invariance for the estimate implies $\|B\|\le e_i$ and $|\lambda|\ge\|L_i\|-2e_i$. Thus $\|A^{-1}B\|\le1$ and $\|K-C\|\le e_i^2/|\lambda|\le C_i'a^2$. With $F$ unit upper block triangular of off-diagonal $A^{-1}B$,
+$L_i=F^\top\diag(A,K)F$ and both $F,F^{-1}$ have norm at most two. Hence
+\[
+ \tfrac14 \sigma_{j+2}(L_i)\le\sigma_j(K)\le32\sigma_{j+2}(L_i).
+\]
+Indeed singular values under this congruence change by factors at most four. Deleting the two $A$ entries from the merged list costs at most another factor eight since each is at least one eighth the largest entry. The singular-value bounds now follow for $C=L_{i+1}$ by additive perturbation.
+
+For any invertible $F$ one has $|F^\top M F|\preceq\operatorname{cond}(F) F^\top |M|F$ over the reals. The squares on the left and of $F^\top |M|F$ are respectively bounded above by $\|F\|^2 F^\top |M|^2F$ and below by $\sigma_{\min}(F)^2 F^\top |M|^2F$. Take operator square roots. On remaining vectors $(0,v)$ this bounds the compressed $|L_i|$ by $4(|K|+C_i'a^2 I)$. For Hermitian matrices the absolute value is 1-Lipschitz in Frobenius norm, by expanding in both eigenbases and using the scalar inequality. Apply this to $iK,iC$ with the imaginary unit to replace $|K|$ by $|C|+O_m(a^2)I$. This closes the induction. Each step specifies finite constants before imposing its lower threshold on $T_0$, so the maximum of finitely many thresholds works. On the final line the skew compression is zero.
+\end{proof}
+
+\subsection{Why the estimates do not destroy the retained port}
+For two orthonormal copy vectors $v,w$ measure the generator $L_{vw}=R_v^\top\Omega R_w$ of their rotation, where $R_v=\sum v_jR_j$. On the packet of means $Z$ its expectation is $v^\top Lw$ and variance $(\|Zv\|^2+\|Zw\|^2)/2$. Displace to vacuum: the quadratic generator kills vacuum and the two linear terms are on independent ports. At stage $i$ measure all pairs of its basis sequentially on the same block using Kraus density
+\[
+ g_\sigma(z-L_{vw}),\qquad
+ g_\sigma(x)=(2\pi\sigma^2)^{-1/4}e^{-x^2/(4\sigma^2)},\qquad
+ \sigma=a\sqrt{s_i}.
+\]
+The spectral theorem normalizes the instrument. Use the outcomes as the entries of $\widetilde L_i$. At the end apply real orthogonal copy mixing with first row the selected $w^\top$, discard all but that port and forget the internal outcomes.
+
+For an observable $H$ on a fixed packet $\psi$ of mean $\mu$, compare the actual isometry with the vector $g_\sigma(z-\mu)\psi$. Integrated squared vector error is at most $\|g_\sigma'\|_2^2\operatorname{Var}_\psi H=\operatorname{Var}_\psi H/(4\sigma^2)$ by the translation bound in $L^2$ and spectral calculus. Measuring the pointer contracts trace distance. Our ideal comparison therefore reports a Gaussian of variance $\sigma^2$ centred at the exact mean and leaves the packet intact. This comparison is allowed to depend on the latent packet.
+
+Pad stopped stages with identities. Let $M_m$ bound the number of pointers. Generate all ideal scalar noises in advance and choose $b$ so the norm bounds on all completed stages hold with probability at least $1-\eta$ by a union bound. In a hybrid with earlier measurements ideal and later ones physical, on every good prefix Lemma \ref{elim} gives one-step trace distance at most $C_m/a$. Within a stage its basis stays fixed. Bad prefixes have probability at most $2\eta$ and cost at most one. The future physical control contracts each error. Averaging over packets, the actual and ideal retained states thus have distance at most $M_m(C_m/a+2\eta)$. First choose $\eta\le1/(100M_m)$, then $l,u,b,T_0$, then $a$ large enough to make the distance at most $0.05$. This argument never treats the actual conditional state as coherent.
+
+With probability at least $1-2\eta$ the ideal output has mean photon number at most $C_m a^2/2$. A fixed cutoff $N_*$ therefore captures probability at least $0.95$ by Markov on the good event. The actual port has at least $0.8$ below that cutoff. We transfer just this probability, without estimating an unbounded mean by trace distance. All instruments and passive copy mixing commute with simultaneous metaplectics. Hence in the true frame the integrated output is invariant under independent mode phases, so diagonal in the product number basis. At a fixed good pilot its laboratory density dominates
+\[
+ p_F U_S\ket{\mathbf n}\bra{\mathbf n}U_S^*,\qquad
+ |\mathbf n|\le N_*,\quad p_F=0.8/\binom{N_*+m}{m},
+\]
+for some common number vector across independent repetitions. No indication of this component is supplied to the observer.
+
+\section{Recovering a frame from a bounded Fock orbit}\label{fock}
+We give the single-copy step explicitly because the retained component need not be Gaussian. The radial measurement follows the idea in \cite[Theorem 8.3]{rubin}. Suppose the inputs are $U_S\ket{\mathbf n}$ with $|\mathbf n|\le N_*$. Their covariance $V_{\mathbf n}$ lies between $P_*$ and $(2N_*+1)P_*$. Measure joint positions on fresh copies. Every quadrature has fourth moment at most three times variance squared: in one mode the unit quadrature moment is $3(2n^2+2n+1)/4$, and independent centred modes preserve the bound by expansion. Whitening the position outcomes in the analysis shows the expected squared relative Frobenius error of their second moment is at most $3m^2/N$ by Cauchy--Schwarz. With fixed probability at least $0.98$, the empirical block $\widehat A$ is between one half and three halves of the true block. Use the observed transform $S_1=\diag(\widehat A^{-1/2},\widehat A^{1/2})$ with fallback on singularity.
+
+On success the position block $A_*$ of $S_1 P_* S_1^\top$ lies between $2I/[3(2N_*+1)]$ and $2I$. By the pure parametrization of Section \ref{hot},
+\[
+ S_1 S=\begin{pmatrix}I&0\\B&I\end{pmatrix}
+ \diag((2A_*)^{1/2},(2A_*)^{-1/2})O
+\]
+for symmetric $B$ and orthogonal symplectic $O$. The wavefunction is $e^{iq^\top Bq/2}\varphi(q)$, where the possible residuals form a norm compact family up to phase. Indeed passive rotations preserve each finite-number space, the squeeze parameters range over a compact set and only finitely many number vectors occur. Each residual is a nonzero polynomial times a decaying Gaussian.
+
+Put $q=\sqrt{2r}\,u$, $u$ on the unit sphere. Multiply the wavefunction in these coordinates by $(2r)^{(m-2)/4}$, extend by zero to $r<0$, Fourier transform in $r$ with negative sign and observe direction and frequency. The polar Jacobian makes this an isometry and hence a normalized POVM. The frequency is $t_0+u^\top Bu$ with $(u,t_0)$ distributed as for the residual alone. The residual laws are compact in total variation by norm continuity, so their frequency tails are uniformly tight by a finite net. Every fixed open angular cap has a positive minimum probability by compactness and nonvanishing on an open cone. Choose sufficiently small caps about $e_i$ and $(e_i+e_j)/\sqrt2$ for $i<j$. Any one direction per cap gives a basis of rank-one projectors for the symmetric matrices with uniformly bounded inverse, by continuity from the centres.
+
+Take a fixed number of independent observations so all caps are hit except with probability $0.03$. Choose a fixed bound on all their residual frequencies except with probability $0.03$. Fit the symmetric matrix $\widehat B$ exactly to the first hit in each cap. Use a fixed fallback if any cap is missed. These two events imply $\|\widehat B-B\|\le C_m$ without independence of frequency and direction within one observation. Undo $\widehat B$ by an inverse shear after $S_1$. In this known frame the underlying pure covariance is bounded below by $c_m I$, since the residual shear and inverse squeeze are bounded. Pulling the vacuum back gives $P\preceq C_m P_*$ with probability at least $0.9$ from a fixed number $N_F$ of virtual copies.
+
+Use each virtual port immediately in the next single-copy measurement prescribed by this algorithm. For a fixed successful pilot the product input on the virtual ports contains the same pure component with weight at least $p_F^{N_F}$. Positivity of the adaptive success effect transfers the probability lower bound. For $h=0$ the component is vacuum before the frame transform and no pilot is needed. Including the true thermal mixture over all $N_0$ originals in the trial gives a strictly positive uniform lower bound, for example $2^{-(m-h)N_0}\,0.95\cdot0.9\,p_F^{N_F}$ for $h>0$. Taking the minimum over finitely many cases and applying Section \ref{reference} proves Theorem \ref{threshold}.
+
+\section{Scope and remaining question}
+The extra copy beyond the real nuisance dimension permits a residual port. The estimates control its energy in the frame used for analysis even when identifying its exact null direction would be poorly conditioned. In the converse each fresh classical design still leaves a common quadratic phase. The continuation estimate accounts for all earlier outcomes without assuming a regular posterior. Both arguments are specific to classical memory between blocks. Neither proves a dimension-uniform cubic sample rate at the threshold, an efficient implementation, or the displaced-input threshold.
+
+\paragraph{AI Use Disclosure.} At the author's direction OpenAI Codex (GPT-6) assisted with the analytic arguments, bibliography and manuscript. A separate Codex review checked the source proofs and proposed the shorter retained-sector and vacuum-component reductions used here. The proof is analytic and uses the cited external theorems. No full formal verification, experimental implementation or external peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{chen} S. Chen, M. Fanizza, F. Girardi, L. Lami, F. A. Mele, M. Walter and F. Witteveen, \emph{Optimal tomography of bosonic and fermionic Gaussian states}, \href{https://arxiv.org/abs/2607.11847}{arXiv:2607.11847}.
+\bibitem{question} R. Rubin, \emph{Entangled measurements are necessary for optimal tomography of mixed fermionic Gaussian states and of bosonic Gaussian states near the vacuum}, \href{https://arxiv.org/abs/2609.23189v2}{arXiv:2609.23189v2}.
+\bibitem{rubin} R. Rubin, \emph{Sample complexity of learning fermionic and bosonic Gaussian states with single-copy and entangled measurements}, \href{https://arxiv.org/abs/2611.13428v3}{arXiv:2611.13428v3}.
+\bibitem{pan} B.-S. Pan, Z. Zhang, S. Chen and J. Preskill, \emph{Heterodyne Is All You Need: Optimal and Robust Single-Copy Non-Adaptive Gaussian State Learning}, \href{https://arxiv.org/abs/2612.18669}{arXiv:2612.18669}.
+\bibitem{earlier} J. Gu, \emph{Three copies at a time for energy-independent tomography of centred two-mode Gaussian states}, \href{https://gjf-web.github.io/Jinfu-Gu-Research/papers/gaussian-tomography-extension-20261214.pdf}{research addendum}, 14 December 2026.
+\bibitem{dz} X. Du and R. Zhang, \emph{Sharp $L^2$ estimates of the Schr\"odinger maximal function in higher dimensions}, \href{https://doi.org/10.4007/annals.2019.189.3.4}{Annals of Mathematics 189 (2019), 837--861}.
+\bibitem{lav} R. L\'avi\v{c}ka, \emph{Separation of variables in the semistable range}, \href{https://arxiv.org/abs/1902.02555}{arXiv:1902.02555}.
+\bibitem{weyl} D. Biswas, \emph{New branching formulae for classical groups and relations among them}, \href{https://nyjm.albany.edu/j/2024/30-68v.pdf}{New York J. Math. 30 (2024), 1602--1620}.
+\end{thebibliography}
+\end{document}

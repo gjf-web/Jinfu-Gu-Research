@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathpazo,microtype,booktabs,tabularx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153C52}\definecolor{sea}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdfauthor={Jinfu Gu},pdftitle={An Area Law for Physical Cuts in Spin Systems with Bounded Planar Fibres}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{ink}{Area laws for physical cuts}}\fancyhead[R]{\small Jinfu Gu}\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\summarytable}[1]{\par\medskip\noindent\begin{minipage}{\linewidth}\small
+\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}XX@{}}\toprule
+\textbf{Question}&\textbf{Prior work}&\textbf{Contribution here}\\\midrule #1\\\bottomrule\end{tabularx}\end{minipage}\par\medskip}
+\title{\color{ink}\bfseries An Area Law for Physical Cuts in Spin Systems with Bounded Planar Fibres}
+\author{Jinfu Gu}
+\date{\small 15 December 2026 \quad $\cdot$ \quad Preprint for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two vertices of a quantum spin system can have the same planar coordinates and still lie on opposite sides of a cut. We prove a von Neumann area law in terms of the actual cut edges for finite graphs admitting a map to the square lattice with bounded fibres and bounded edge lengths. We assume bounded local data and a unique ground state with a uniform global gap. The argument uses the square-lattice estimates of OpenAI as inputs. A separate folding for each safe rectangle yields a weak information bound. A local Gaussian filter and a comparison of two joint tests through a common operator amplify it without moving the physical cut. Two grids joined by sparse bridges show why a single bounded-congestion placement can cost order $L^2$ boundary edges or misclassified vertices on grids of side $L$ even when the physical boundary is small.
+\end{abstract}
+
+\section{Which boundary controls the entropy?}
+An interaction graph can have several sheets above one planar region. If sites on different sheets are put into one tensor factor, a cut through that factor becomes invisible. Separating the sheets on an auxiliary grid can instead make the boundary very long. The question is whether one may charge entropy only to the edges actually crossing the original cut.
+
+Let $G=(V,E)$ be finite and simple. Suppose $\pi:V\to\Z^2$ obeys
+\[
+ |\pi^{-1}(x)|\le m,\qquad \|\pi(u)-\pi(v)\|_1\le a\quad(uv\in E).
+\]
+Take $a,R\ge1$ integral by rounding up. The graph distance $d_G$ is infinite across components. Site dimensions are at most $q$. There is at most one self-adjoint term per designated nonempty support in
+\[
+ H=\sum_{\operatorname{diam}_G D\le R} h_D,\qquad
+ \|h_D\|\le J,\quad H\Omega=E_0\Omega,\quad
+ H-E_0\id\ge\Delta(\id-\ket\Omega\bra\Omega),
+\]
+with $\|\Omega\|=1$ and $\Delta>0$. Write $S$ for entropy in nats and $I$ for mutual information in this state. For $A\subset V$ set $B=V\setminus A$ and $b=|\{uv\in E:u\in A,v\in B\}|$.
+
+\begin{theorem}\label{area}
+There is a finite $C=C(q,R,J,\Delta,m,a)$ such that $S(A)\le Cb$ for every such system and every $A$.
+\end{theorem}
+There is no lower metric bound on $\pi$, local gap hypothesis or condition on the shapes of connected components. Allowing unequal site dimensions causes no change. Extend every term by zero on invalid slots of its support and penalize invalid slots at site $v$ by $\Delta+\max_u\sum_{D\ni u}\|h_D\|$. In a sector with invalid set $D'$ fill those sites with valid states. The missing energy costs at most the sum of incident norms there, leaving a penalty at least $\Delta |D'|$ above $E_0$. After this reduction $J$ denotes the enlarged term bound, merging any on-site penalties. The bound on the number of incident terms follows from
+$|B_G(v,r)|\le m(1+2ar(ar+1))$.
+\summarytable{Boundary & OpenAI \cite{grid}, Theorem 1.1, counts edges of an induced square-lattice domain. & Theorem \ref{area} counts original graph edges, even for overlapping sheets.\\
+Decoupling & The scanner and amplification in \cite{grid} use planar templates. & Theorem \ref{dec} uses an arbitrary set meeting few cells and the whole opposite sheet.\\
+Embedding & A rectangular placement gives a grid estimate. & Proposition \ref{routing} bounds the cost of every bounded-length grid routing.}
+
+\section{Separated regions and the square-lattice inputs}
+Constants $c,C$ may change with the fixed data. Distances between coordinate sets use the sup norm and distance to the empty set is infinite. Write $P$ for the coordinates of all endpoints of cut edges. Tile $\Z^2$ by translates on a $t$-mesh of $\{0,\ldots,t-1\}^2$. Put $\ell=1-10^{-5}$.
+
+\begin{theorem}\label{dec}
+Let $\emptyset\ne X\subset A$ meet $M$ cells in coordinates. For $t\ge t_0$, $\dist(\pi X,P)>10t$ and $M t^\ell\le c_0 t$ with $c_0$ sufficiently small,
+\[
+ I(X:J_*)\le C\exp(-c\sqrt{t/M}),\qquad
+ J_*=B\cup\{v\in A:\dist(\pi v,\pi X)>4t\}.
+\]
+\end{theorem}
+In particular any two disjoint parts $J_1,J_2$ of $J_*$ satisfy the same bound for $I(X:J_1\mid J_2)$ by the chain rule. The restriction on the conditioning system matters.
+
+\paragraph{Inputs.} We use the following results of the September preprint \cite{grid} at the version listed below. We spell out the hypotheses used here so that the reliance on the planar theorem can be isolated.
+\begin{enumerate}
+\item In a full lattice rectangle with the above type of Hamiltonian and fixed microscopic parameters, a sampled rectangle of side lengths at most $t$ has entropy at most $C t$ (Theorem 1.1). Its mutual information with the exterior of its $w$-neighbourhood is at most $Ct^\ell$, $w=\lceil C_w t^\ell\rceil$ (Definition 9.3 and Proposition 9.6). Indeed take the auxiliary selected side to be the entire domain. Its cut is empty. Use one closed rectangle, moving each edge out by $1/4$ from the extreme lattice points. In the notation there take $s_0=t$, $n=\lceil K(t+1)\rceil$ with $K$ sufficiently large. Then $\lfloor n^\ell\rfloor\le w<t$ for large $t$. Enlargement of the collar only discards systems.
+\item On any finite tensor product with the stated gap and term bounds, if $p$ is sampled from the positive marginal eigenvalues with their own probabilities, Lemma 3.1 bounds
+\[
+ \Pr\{|-\log p-S|>u\}\le C\exp(-cu/\sqrt{\mathcal B}),\qquad
+ \mathcal B=1+\sum_{\rm split}\log^2(e\,d_i).
+\]
+Here $d_i$ is the support dimension of a term meeting both sides. This follows also by applying its moment bound to each sign with parameter $c/\sqrt{\mathcal B}$.
+\item We use only the geometric part of Proposition 11.2 on a marked auxiliary rectangle, with its precise losses given in Section \ref{sum}. No quantum system on that rectangle enters this step.
+\end{enumerate}
+
+\subsection{Folding one rectangle at a time}
+Write $A_Q=A\cap\pi^{-1}(Q)$, and $Q^{+w}$ for coordinate thickening. For an integer rectangle $Q$ of maximum side count at most $t$ with $\dist(Q,P)>4t$ we claim
+\begin{equation}\label{rect}
+ S(A_Q)\le C\max_j |Q_j|,\qquad I(A_Q:B\cup(A\setminus A_{Q^{+w}}))\le Ct^\ell,
+\end{equation}
+where $Q_j$ are the two side intervals. For each interval $[l,h]$ fold its axis by $x\mapsto\lfloor |2x-l-h|/2\rfloor$. This 1-Lipschitz map preserves distance to the interval, now based at zero. In the resulting quadrant the image of $Q$ is a corner rectangle $Q_0$. For sites of $B$ alone reflect $(u,v)$ with $u+v<4t$ to $(4t-v,4t-u)$. This map on the quadrant is nonexpansive in the lattice path metric, as checked on unit edges. Every cut endpoint is fixed by the second operation. Edge stretch stays at most $a$ and $B$ lands at distance at least $t$ from $Q_0$.
+
+Each output coordinate has at most $8m$ preimages. Use $8m$ slots per site of a full rectangle containing the image and $Q_0$. Pin all unused slots at each site jointly to a product vector by one penalty of gap $\Delta$. Regrouping preserves the gap, raises the range to at most $aR$, and bounds the norm per grouped support by $8m J 2^{m(1+2aR(aR+1))-1}+\Delta$, by counting terms incident at one grouped site. The slots over $Q_0$ contain precisely $A_Q$ and pure padding. Every required remote slot lies outside the indicated collar. The first input and data processing prove \eqref{rect}. Each use permits a different placement of the very same physical state.
+
+\subsection{A joint estimate on a union of cells}
+Let $Q$ now be the union of the $M$ cells and put
+\[
+ U=A_Q,\quad S_+=A_{Q^{+t}},\quad Y=S_+\setminus U,\quad Z=V\setminus S_+ .
+\]
+We have $|S_+|\le9mMt^2$. Each of $U,S_+,Y$ has $O(Mt)$ physical boundary edges. Indeed each cell and its enlargement cost at most $4t$ and $12t$ coordinate edges. A crossing within $A$ maps to a path of length at most $a$ crossing such an edge. Its endpoints have bounded multiplicity in the surrounding coordinate ball. No endpoint in $P$ is in the enlargement. Each split support has a physical path of length at most $R$ crossing a boundary edge, to which only boundedly many terms can be charged. Thus $\mathcal B=O(Mt)$ for all three cuts.
+
+We prove $I(U:Z)\le CMt^\ell$. Take $w<t/32$ as in \eqref{rect}. Use mesh vertices at local coordinates $0$ or $t$ and take only $A$-side preimages throughout this partition. Around each distinct selected corner put a square of radius $3w$ and intersect with the cell union. Call the corresponding sites $D$. Subdividing each square along the grid gives at most $4M$ nonempty rectangular pieces in total by charging incidences to selected cells. Subadditivity and \eqref{rect} give $S(D)\le CMw$. This subdivision avoids using monotonicity of entropy under restriction.
+
+In local coordinates take cores $[w+1,t-w-1]^2$ minus the corner pieces, and along each distinct cell edge take a strip of offsets $[-w,w]$ and longitudinal coordinates $[3w+1,t-3w-1]$ intersected with the union. Distances to the nearest two orthogonal grid lines verify the disjoint partition into cores $F$, strips $G_1$, and $D$. Full core rectangles are mutually more than $w$ apart, with their $w$-neighbourhoods inside their cells. Full strips are also mutually more than $w$ apart, including perpendicular pairs because the ends have been removed. Their $w$-neighbourhoods are inside $Q^{+t}$. All these rectangles satisfy the clearance in \eqref{rect}.
+
+Purity and the chain rule give
+\[
+ I(U:Z)\le I(F:YZ)+I(G_1:Z)+2S(D).
+\]
+Indeed $I(F:Z\mid G_1D)\le I(F:YZ\mid G_1D)=I(F:YZ)$. Order the cores and bound the first term by $\sum_i I(F_i:YZF_{<i})$. Enlarge the first argument to the full rectangle and use \eqref{rect}, including all preceding cores on the remote side. The strips obey the same argument with $Z$ in place of $YZ$. This gives the claimed joint bound, which pairwise estimates alone would not imply.
+
+\section{Amplification on the physical graph}
+The typical-subspace idea comes from Section 10 of \cite{grid}. We give a restricted projection estimate and compare two tests directly. Gaussian localization has a long history in ground-state factorization, including \cite{factor}.
+
+\begin{lemma}\label{filter}
+For a nonempty set $S_+$ and integer $d\ge1$ there is a positive contraction $D_d$ supported within graph distance $2d$ of $S_+$ such that, for $L$ on $S_+$ and arbitrary spectator ancillas and any unit ancilla vector $\xi$,
+\[
+ \|(D_d-P_0)L(\Omega\otimes\xi)\|\le C |S_+|\|L\| e^{-cd},
+ \qquad P_0=\ket\Omega\bra\Omega .
+\]
+\end{lemma}
+\begin{proof}
+Set $H_c=H-E_0\id$, $\tau_u(O)=e^{iuH}Oe^{-iuH}$ and $g_s(u)=e^{-u^2/(4s)}/\sqrt{4\pi s}$. Anchor each term $h_i$ at one site $a_i$ of its support and write $d_i'=\dist_G(a_i,S_+)$. Let $\mathcal E_{i,l}$ average out sites beyond radius $l$ of $a_i$ by normalized trace. The finite-range Lieb--Robinson estimate \cite[Theorem 3.1]{lr} yields
+\[
+ \|\tau_u(h_i)-\mathcal E_{i,l}\tau_u(h_i)\|\le C e^{v|u|-\mu l}.
+\]
+Indeed $e^{-\lambda r}(1+r)^{-4}$ is summable on every component by the quadratic ball bound. Its convolution is bounded by a constant times itself by splitting at half the endpoint distance. Range, anchor multiplicity and interaction norm are uniformly bounded. Average one site at a time and sum the single-site commutator bounds, reducing the exponent to absorb the polynomial tail. The initial support radius costs a fixed factor. Taking $l=d_i'-1$ for finite positive $d_i'$ gives the commutator estimate with $L$ by multiplying by $2\|L\|$, independent of the spectator dimension.
+
+Choose $v^2\eta<\mu/4$ with $\eta>0$. Define
+\[
+ M_i=\int g_{\eta d}(u)\tau_u(h_i)\,du-\langle h_i\rangle_\Omega\id,
+ \qquad K_d=\sum_{d_i'\le d}\mathcal E_{i,d} M_i .
+\]
+The sum of all $M_i$ equals $H_c$. The Fourier multiplier of the Gaussian and the removal of the ground component give $\|M_i\Omega\|\le J e^{-\eta d\Delta^2}$. The $O(|S_+|(1+d)^2)$ kept terms have individual truncation error at most $2C e^{v^2\eta d-\mu d}$. Hence $\|K_d\Omega\|\le C|S_+|e^{-cd}$. In particular we can estimate $(H_c-K_d)\Omega=-K_d\Omega$ without a volume factor.
+
+For omitted anchors translate time in $[\tau_x(h_i),\tau_u(L)]$ by $-u$ and integrate in $x$. This gives a bound $C\|L\|e^{v|u|+v^2\eta d-\mu d_i'}$ on $[M_i,\tau_u(L)]$, zero across components disjoint from $S_+$. Sum over distance shells and add the kept truncation errors. Commuting $H_c-K_d$ past $\tau_u(L)$ now gives
+\[
+ \|(H_c-K_d)e^{iuH_c}L(\Omega\otimes\xi)\|\le C |S_+|\|L\|e^{v|u|-cd}.
+\]
+Duhamel's formula bounds the difference of the two evolutions on this input by the last bound times $|u|$. Integrating against $g_s$ costs at most $C(1+s)e^{Cs}$ in place of $|u|e^{v|u|}$. Use $s$ a sufficiently small fixed multiple of $d$ and $\|e^{-sH_c^2}-P_0\|\le e^{-s\Delta^2}$. Then $D_d=e^{-sK_d^2}$ has the asserted support and error. No gap of $K_d$ has been assumed.
+\end{proof}
+
+\subsection{Two tests with the same operator}
+Take $d=\lfloor t/(4a)\rfloor$. The $2d$ neighbourhood of $S_+$ has coordinates within $2t+2ad$ of $\pi X$ and cannot reach $B$ without meeting a cut endpoint. Thus $D_d$ avoids $J_*$. Write $e^{-c_1 t}$ for the exponential factor in Lemma \ref{filter}.
+
+Use two copies $E,U'$ of the space at $U$. Let $p_x,q_z$ denote positive eigenvalues on $U,Z$ respectively. In the corresponding eigenbases form
+\[
+ \phi=\ket0_U\ket0_{U'}\Omega_{EYZ},\qquad
+ \psi=\Omega_{UYZ}\otimes\chi_{U'E},\qquad
+ \chi=\sum_x\sqrt{p_x}\ket{x,x}.
+\]
+Here $\Omega_{EYZ}$ is obtained by renaming $U$. On each of $E,Y,Z$ restrict to the positive spectrum with $|-\log p-S|\le u$, using the entropy of that marginal. Write $\phi'$ for this triply projected vector. By the marginal input, using the complement for $Z$,
+$\|\phi-\phi'\|\le C e^{-cu/\sqrt{Mt}}$ after changing $c$.
+
+Across $UYU'|EZ$ the coefficient matrices of $\phi,\phi',\psi$ are $F,F',V_0\Lambda$ respectively, with $\Lambda_{xz,xz}=\sqrt{p_xq_z}$ and $V_0$ an isometry by the Schmidt decomposition on $Z$. Zero columns can be omitted. Define $A_0=F'\Lambda^{-1} V_0^*$ on $UYU'$. Then
+\[
+ A_0\psi=\phi',\qquad \|A_0\|\le\exp\big((I(U:Z)+3u)/2\big).
+\]
+In fact $F'=\Pi_Y F(\Pi_E\otimes\Pi_Z)$ since the right projections are real diagonal. The squared norm of $\Pi_YF$ is at most $e^{-S(Y)+u}$. The projected inverse costs at most $e^{S(U)+S(Z)+2u}$ in squared norm, and $S(Y)=S(UZ)$.
+
+Put $u=\kappa t$. Choose first $\kappa$, then $c_0$, so that $3\kappa+C c_0<c_1$, using the joint bound on $I(U:Z)$. Thus $\|A_0\|\le e^{c_1t/2}$. With $T=D_d A_0^*$, Lemma \ref{filter} gives
+\[
+ \|T^*\psi-\phi\|+\|T\phi-P_0A_0^*\phi\|
+ \le \delta,\qquad \delta=C e^{-c\sqrt{t/M}} .
+\]
+For the first term apply the lemma to $\psi$ before $A_0$. For the second, take ancillas initially zero and $L=A_0^*\operatorname{Swap}_{U,E}$. The polynomial $|S_+|$ is absorbed by the exponential. The swap represents the input and does not enter $T$.
+
+For every contraction $F_1$ on $EJ_*$, commutation with $T$ yields
+\[
+ \big|\langle\phi|F_1|\phi\rangle-
+ \langle\psi|F_1P_0 A_0^*|\phi\rangle\big|\le\delta
+\]
+by inserting $\langle\psi|T F_1|\phi\rangle$. The second expression has the same physical vector $\Omega$ on each side, since $P_0 A_0^*\phi=\Omega\otimes\xi'$ for some possibly unnormalized $\xi'$. It is unchanged if we replace $F_1$ by $F_0\otimes\id$, where $F_0$ is the expectation over $\rho_{J_*}$ alone. Apply the same bound to this contraction. Since $\langle\phi|F_0\otimes\id|\phi\rangle=\tr[(\rho_U\otimes\rho_{J_*})F_1]$, subtraction and trace norm duality give
+$\|\rho_{UJ_*}-\rho_U\otimes\rho_{J_*}\|_1\le2\delta$.
+Conditional entropy continuity \cite[Lemma 2]{winter} costs at most $C\sqrt{\delta}\log(e\dim\mathcal H_U)$ for small $\delta$. Since $\log\dim\mathcal H_U\le mMt^2\log q$ and $M\le c_0t^{1-\ell}$, a decrease of $c$ absorbs this cost. Discard $U\setminus X$ to finish Theorem \ref{dec}.
+
+\section{Summing over an arbitrary physical cut}\label{sum}
+If $b=0$, no support crosses the cut and the unique ground state factorizes. Otherwise rescale coordinates by three, replacing $a$ by $3a$ throughout. In a full lattice rectangle containing the coordinates with a margin of two, mark $p+(1,0)$ for each $p\in P$ in rescaled coordinates. No mark is occupied or adjacent to another mark. The unmarked side has boundary $4|P|\le8b$ and its cut endpoints include $P$.
+
+Apply Proposition 11.2 of \cite{grid} with its fixed template constants and any sufficiently large lower scale $n_*$. Pull the exceptional set and the ordered blocks back to $A$, discarding empty blocks. This partitions $A$ into $D'$ and $X_i$, with $|D'|\le Cmb$, labels $f_i\in\{0,1\}$ and scales $n_i\ge n_*$. Writing $K_i=\bigcup_{j<i,\ f_j=f_i} X_j$, the template clearance and summability give
+\[
+ \sum_i n_i^{-100}\le Cb,\quad \operatorname{diam}_\infty\pi X_i\le n_i,\quad
+ \dist(\pi X_i,P\cup\pi K_i)>2n_i^\beta,\qquad\beta=1-2\cdot10^{-6}.
+\]
+Take $t=\lfloor n_i^\beta/16\rfloor$. With $n=n_i$, diameter alone implies $M\le C(n/t)^2$. Thus
+\[
+ Mt^{\ell-1}\le C n^{2-\beta(3-\ell)},\quad
+ \beta(3-\ell)-2=0.00000599998,\quad
+ \sqrt{t/M}\ge c n^{0.499997}.
+\]
+Choose $n_*$ after Theorem \ref{dec}, independently of the decomposition constant. By clearance $I(X_i:B\mid K_i)\le I(X_i:BK_i)\le Ce^{-cn_i^{0.499997}}$. At most $Cb\,2^{100(k+1)}$ scales counted with multiplicity lie in $[2^k,2^{k+1})$. The stretched exponential makes the sum finite after division by $b$. The chain rule on the two unions $A_f$ of blocks of label $f$ gives $\sum_f I(A_f:B)\le C'b$. As in the two-family argument of \cite{grid}, purity gives
+\[
+ \sum_f I(A_f:B)=2S(A)+\sum_f [S(A_f)-S(A_f D')]\ge2S(A)-2S(D').
+\]
+Since $S(D')\le |D'|\log q$, Theorem \ref{area} follows. This argument establishes uniform existence. Its scale margin gives no useful small-system estimate.
+
+\section{The obstruction to a single grid placement}
+Take two $L\times L$ square grids with unit edges and bridges between corresponding vertices at multiples of $r$ in both coordinates, starting at zero, with $r\mid L$. Cut between layers. Forgetting the layer gives $m=2,a=1$ and $b=(L/r)^2$. For $r\ge2$ a Bell pair on each bridge and product vectors elsewhere give $S(A)=b\log2$ with a unique gap-one ground state, by summing the complementary projectors on disjoint blocks.
+
+\begin{prop}\label{routing}
+Map the vertices into any square-lattice subgraph $H'$ with multiplicity at most $m_0$ and route each edge by a path of length at most $s$ in $H'$. Let a set in $H'$ misclassify $k$ input vertices by layer and have $b'$ crossing edges. Then $k+b'\ge c L^2$ for $L\ge Kr$, with $c,K>0$ depending only on $m_0,s$.
+\end{prop}
+\begin{proof}
+Otherwise take $L/r\to\infty$ with $(k+b')/L^2\to0$. Scale both grids and the target by $1/N$, $N=L-1$, translating the first origin to zero. Piecewise affine interpolation on the two triangulated squares gives uniformly Lipschitz maps. Corresponding vertices are at graph distance at most $4(r-1)+1$, so a subsequence converges uniformly to one common map $F$.
+
+At an interior differentiability point $x_0$ supplied by Rademacher's theorem, $D=DF(x_0)$ has full rank. Otherwise for arbitrarily small $\epsilon$, in a fixed sufficiently small square of half-width $h$ the first layer images eventually lie in an $O(\epsilon h)$ tube around a segment of length $O_s(h)$. Covering by lattice pixels bounds their number with multiplicity by $C_s m_0(\epsilon h^2 N^2+hN+1)$, contradicting the order $h^2N^2$ inputs by choosing $\epsilon$, then $h$, then $N$.
+
+In coordinates $D^{-1}(y-F(x_0))$, take a fixed sufficiently small square where both routed maps are within $h/6$ of $x-x_0$ along grid edges. Indeed the routes deviate from their chords by $O_s(1/N)$ before the fixed linear change. Use horizontal rows of the first sheet and vertical columns of the second with offsets at most $h/3$ from the centre, running across the square with endpoints rounded inward. Every pair intersects by the Poincar\'e--Miranda theorem applied to the difference of the two paths on their parameter square. Each component has strictly opposite signs on its two corresponding faces.
+
+In the original grid target intersecting edge paths share a vertex. Hence images of two input vertices of opposite layers on the specified row and column can be joined within $2s$ edges. The path contains a misclassified image or a cut endpoint. Each such mark can account for at most $[m_0(1+4s(2s+1))]^2$ row-column pairs by counting preimages in its $2s$ ball. There are order $h^2 N^2$ pairs and at most $k+2b'$ marks, a contradiction.
+\end{proof}
+Interleaving the two sheets as even and odd columns achieves order $L^2$. The obstruction concerns this particular transfer by routing and relabelling. The proof of the area law avoids it by changing the fold with the rectangle. Whether a quadratic volume bound alone suffices is outside the argument.
+
+\paragraph{AI Use Disclosure.}
+At the author's direction OpenAI Codex (GPT-6) assisted with derivations, literature comparison, editing and finite checks. A separate Codex review examined the source argument and hypotheses of the cited planar results. Finite checks concern examples and matrix identities. The general proof is analytic, with the cited inputs taken as theorems. No complete formal verification or external peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{grid} OpenAI, \emph{A two-dimensional area law from a global spectral gap}, 24 September 2026, \href{https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/A-two-dimensional-area-law-from-a-global-spectral-gap-September-24-2026/build/sections}{source at 231fff3d}, Sections 1, 3, 9--11.
+\bibitem{factor} E. Hamza, S. Michalakis, B. Nachtergaele and R. Sims, \emph{Approximating the ground state of gapped quantum spin systems}, \href{https://arxiv.org/abs/0904.4642}{arXiv:0904.4642}.
+\bibitem{lr} B. Nachtergaele, R. Sims and A. Young, \emph{Quasi-locality bounds for quantum lattice systems. I}, \href{https://arxiv.org/abs/1810.02428}{arXiv:1810.02428}.
+\bibitem{winter} A. Winter, \emph{Tight uniform continuity bounds for quantum entropies}, \href{https://arxiv.org/abs/1507.07775}{arXiv:1507.07775}.
+\end{thebibliography}
+\end{document}

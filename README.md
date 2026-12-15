@@ -8,6 +8,10 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
 
 ## Quantum information
 
+- [The Exact Copy Block Size for Energy-Uniform Tomography of Centred Gaussian States](https://gjf-web.github.io/Jinfu-Gu-Research/gaussian-block-threshold/)<br>
+  Jinfu Gu · 15 December 2026 · [PDF](papers/gaussian-block-threshold.pdf) · [LaTeX](papers/gaussian-block-threshold.tex)
+- [A Ball of Quantum Nonlocal Distributions in the Binary Triangle](https://gjf-web.github.io/Jinfu-Gu-Research/binary-triangle-ball/)<br>
+  Jinfu Gu · 15 December 2026 · [PDF](papers/binary-triangle-ball.pdf) · [LaTeX](papers/binary-triangle-ball.tex)
 - [No Finite Reversible Entanglement-Generating Set for Three-Qubit Pure States](https://gjf-web.github.io/Jinfu-Gu-Research/three-qubit-entanglement/)<br>
   Jinfu Gu, Chenxu Wang, and Xingze Qiu · 9 December 2026 · [PDF](papers/three-qubit-entanglement.pdf) · [Supplement](papers/three-qubit-entanglement-supplement.pdf)
 - [Separating Squashed Entanglement from Conditional Entanglement of Mutual Information by Redundant Quantum Recovery](https://gjf-web.github.io/Jinfu-Gu-Research/squashed-entanglement/)<br>
@@ -110,6 +114,8 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
 
 ## Quantum many-body physics
 
+- [An Area Law for Physical Cuts in Spin Systems with Bounded Planar Fibres](https://gjf-web.github.io/Jinfu-Gu-Research/physical-edge-area-law/)<br>
+  Jinfu Gu · 15 December 2026 · [PDF](papers/physical-edge-area-law.pdf) · [LaTeX](papers/physical-edge-area-law.tex)
 - [A Seven-Row Bound for the Fermionic Laughlin Gap on Large Rectangular Tori](https://gjf-web.github.io/Jinfu-Gu-Research/laughlin-torus-gap/)<br>
   Jinfu Gu · 14 December 2026 · [PDF](papers/laughlin-torus-gap.pdf) · [Full text](https://gjf-web.github.io/Jinfu-Gu-Research/laughlin-torus-gap/#proof) · [Finite verification](https://gjf-web.github.io/Jinfu-Gu-Research/laughlin-torus-gap/verification.txt)
 
