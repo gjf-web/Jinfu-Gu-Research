@@ -1,5 +1,7 @@
 # Jinfu Gu | Research papers
 
+[Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 82 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
+
 [Browse the publication archive](https://gjf-web.github.io/Jinfu-Gu-Research/) · [Sitemap](https://gjf-web.github.io/Jinfu-Gu-Research/sitemap.xml)
 
 Preprints by Jinfu Gu and collaborators. The linked editions include author lists, summaries, BibTeX entries, version history and PDF checksums. The archive opened on 13 December 2026.
@@ -52,7 +54,7 @@ Identifiers next to each question can refer to the source problem or related lit
   Jinfu Gu · 13 December 2026 · [PDF](papers/purification-order.pdf)
 - [Single-copy tomography of mixed bosonic Gaussian states requires an energy scale](https://gjf-web.github.io/Jinfu-Gu-Research/gaussian-tomography/)<br>
   Can measurements on individual copies learn a mixed Gaussian state without an energy bound?<br>
-  Gaussian tomography · 高斯态层析 · arXiv:2609.23189v2<br>
+  Gaussian tomography · 高斯态层析 · arXiv:2609.23189v3<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/gaussian-tomography.pdf) · [14 Dec 2026 addendum](papers/gaussian-tomography-extension-20261214.pdf)
 - [When does Gaussian entanglement of formation remain optimal after regularization? Fermionic states with maximally mixed marginals](https://gjf-web.github.io/Jinfu-Gu-Research/fermionic-formation/)<br>
   Does restricting decompositions to Gaussian states change the asymptotic entanglement cost?<br>
@@ -349,3 +351,8 @@ Identifiers next to each question can refer to the source problem or related lit
   Can singular controls create nonglobal maxima at arbitrarily late times for generic pairs?<br>
   Quantum control · 奇异量子控制<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/singular-controls.pdf) · [14 Dec 2026 addendum](papers/singular-controls-extension-20261214.pdf)
+
+
+## Data access
+
+Each article links to its full abstract, selected statements with PDF page anchors, sources, archive history, and downloadable `record.json` and `citation.bib`. The [catalog](https://gjf-web.github.io/Jinfu-Gu-Research/research.json) includes HTML with MathML for formulas and a plain-text search representation. Source IDs belong to the cited work. Unknown article IDs and unavailable public files are null. Archive dates document the first PDF commit here and may postdate other public releases. Statements reflect the linked editions and retain their original scope.

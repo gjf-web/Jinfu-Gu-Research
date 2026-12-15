@@ -1,5 +1,7 @@
 # Research questions and source identifiers
 
+[Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 82 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
+
 Search this page for a problem number, an arXiv identifier or a topic in English or Chinese. The links distinguish original questions from related papers. Each summary describes the authors’ claim. See the linked preprint for assumptions and proof details.
 
 [Search the archive](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [Structured records](research.json) · [Paper list](README.md)
@@ -244,7 +246,7 @@ Already for two modes and trace distance 1/32, any finite number of copies gives
 [Single-copy tomography of mixed bosonic Gaussian states requires an energy scale](https://gjf-web.github.io/Jinfu-Gu-Research/gaussian-tomography/) <br>
 Jinfu Gu · Preprint · 13 December 2026
 
-[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/gaussian-tomography.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/gaussian-tomography/#cite) · [Related work · arXiv:2609.23189v2](https://arxiv.org/html/2609.23189v2)
+[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/gaussian-tomography.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/gaussian-tomography/#cite) · [Related work · arXiv:2609.23189v3](https://arxiv.org/abs/2609.23189v3)
 
 ## Fermionic entanglement · 费米子纠缠形成
 
