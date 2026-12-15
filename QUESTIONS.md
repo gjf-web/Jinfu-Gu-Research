@@ -1,10 +1,30 @@
 # Research questions and source identifiers
 
-[Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 82 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
+[Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 84 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
 
 Search this page for a problem number, an arXiv identifier or a topic in English or Chinese. The links distinguish original questions from related papers. Each summary describes the authors’ claim. See the linked preprint for assumptions and proof details.
 
 [Search the archive](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [Structured records](research.json) · [Paper list](README.md)
+
+## N7 · Bell self-testing · 多方纯态与局域测量的精确 Bell 自检验
+
+Can one Bell source certify any finite-dimensional multipartite pure state and its local measurements?
+
+The preprint proposes an exact test for every finite-dimensional multipartite pure state. For measurements, certifying an effect on the occupied support and certifying its action on the state lead to different criteria.
+
+[Exact Bell self-testing of multipartite pure states and local measurements](https://gjf-web.github.io/Jinfu-Gu-Research/exact-bell-self-testing/) · Jinfu Gu · Review preprint · 15 December 2026 · [PDF](papers/exact-bell-self-testing.pdf) · [Audit](https://gjf-web.github.io/Jinfu-Gu-Research/exact-bell-self-testing/#verification)
+
+[OQP N7](https://openquantumproblems.com/p/N7) · [10.1038/s41467-026-70829-x](https://www.nature.com/articles/s41467-026-70829-x) · [arXiv:2201.05032](https://arxiv.org/abs/2201.05032) · [arXiv:1901.06912](https://arxiv.org/abs/1901.06912)
+
+## A45 · MaxCut QAOA · 三正则图上的四层 QAOA 与八环反例
+
+Can an octagon lower the depth-four MaxCut ratio below the cubic tree optimum?
+
+Under the stated arithmetic model, a 288-vertex graph defeats every tree-optimal schedule. A second graph with 73,400,328 vertices falls below the same benchmark even after optimizing its own angles.
+
+[A single octagon defeats two tree benchmarks for cubic MaxCut QAOA](https://gjf-web.github.io/Jinfu-Gu-Research/cubic-octagon/) · Jinfu Gu · Review preprint · 15 December 2026 · [PDF](papers/cubic-octagon.pdf) · [Audit](https://gjf-web.github.io/Jinfu-Gu-Research/cubic-octagon/#verification)
+
+[OQP A45](https://openquantumproblems.com/p/A45) · [arXiv:2010.11209](https://arxiv.org/abs/2010.11209) · [arXiv:2107.00677](https://arxiv.org/abs/2107.00677) · [arXiv:2609.27703](https://arxiv.org/abs/2609.27703)
 
 ## B1 · Graph area laws · 一般二维晶格图上的物理割边面积律
 

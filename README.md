@@ -1,6 +1,6 @@
 # Jinfu Gu | Research papers
 
-[Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 82 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
+[Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 84 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
 
 [Browse the publication archive](https://gjf-web.github.io/Jinfu-Gu-Research/) · [Sitemap](https://gjf-web.github.io/Jinfu-Gu-Research/sitemap.xml)
 
@@ -12,6 +12,10 @@ Identifiers next to each question can refer to the source problem or related lit
 
 ## Quantum information
 
+- [Exact Bell self-testing of multipartite pure states and local measurements](https://gjf-web.github.io/Jinfu-Gu-Research/exact-bell-self-testing/)<br>
+  Which local measurements can Bell correlations certify in arbitrary finite dimensions?<br>
+  N7 · Bell self-testing · 多方纯态与局域测量的精确 Bell 自检验<br>
+  Jinfu Gu · Review preprint · 15 December 2026 · [PDF](papers/exact-bell-self-testing.pdf) · [LaTeX](papers/exact-bell-self-testing.tex) · [Lean audit](https://gjf-web.github.io/Jinfu-Gu-Research/exact-bell-self-testing/#verification)
 - [The Exact Copy Block Size for Energy-Uniform Tomography of Centred Gaussian States](https://gjf-web.github.io/Jinfu-Gu-Research/gaussian-block-threshold/)<br>
   What is the exact block size for energy-uniform mixed bosonic Gaussian tomography?<br>
   Gaussian tomography · 无统一能量上界的高斯态层析与最小联合副本数 · arXiv:2609.23189v2, arXiv:2611.13428v3<br>
@@ -167,6 +171,10 @@ Identifiers next to each question can refer to the source problem or related lit
 
 ## Quantum computing
 
+- [A single octagon defeats two tree benchmarks for cubic MaxCut QAOA](https://gjf-web.github.io/Jinfu-Gu-Research/cubic-octagon/)<br>
+  Do optimal tree angles or fresh graph angles guarantee the tree benchmark on cubic graphs?<br>
+  A45 · MaxCut QAOA · 三正则图上的四层 QAOA 与八环反例<br>
+  Jinfu Gu · Review preprint · 15 December 2026 · [PDF](papers/cubic-octagon.pdf) · [LaTeX](papers/cubic-octagon.tex) · [Lean audit](https://gjf-web.github.io/Jinfu-Gu-Research/cubic-octagon/#verification)
 - [Optimal Round Complexity of Quantum Weak Coin Flipping with Logarithmic Space](https://gjf-web.github.io/Jinfu-Gu-Research/weak-coin-flipping/)<br>
   What is the optimal round complexity of quantum weak coin flipping as the bias tends to zero?<br>
   A55 · Q08 · 量子弱抛硬币轮数复杂度 · arXiv:2612.13231v1<br>
