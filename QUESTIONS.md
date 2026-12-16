@@ -1,10 +1,74 @@
 # Research questions and source identifiers
 
-[Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 84 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
+[Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 92 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
 
 Search this page for a problem number, an arXiv identifier or a topic in English or Chinese. The links distinguish original questions from related papers. Each summary describes the authors’ claim. See the linked preprint for assumptions and proof details.
 
 [Search the archive](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [Structured records](research.json) · [Paper list](README.md)
+
+## Q50 #49 · Stationary transport · 相干 XXZ–ASEP 链的平稳 KPZ 密度标度
+
+Does coherent hopping preserve the stationary KPZ density profile at half filling?
+
+For J = 1, Δ = 1/2 and jump rates 1 and 1/2, the normalized two-time covariance converges in tempered distributions on the scale (T/√2)^(2/3). The state is grand canonical. The limit concerns tested two-point functions, with no claim of pointwise or process convergence.
+
+[Stationary KPZ density scaling in the coherent XXZ–ASEP chain](https://gjf-web.github.io/Jinfu-Gu-Research/stationary-xxz-asep/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/stationary-xxz-asep.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/stationary-xxz-asep/citation.bib) · [arXiv:2611.06369](https://arxiv.org/html/2611.06369v1) · QSP-edce5860ebc4744d26b55d0d
+
+## Q50 #31 · Graph states · 随机三正则图态的方格顶点子式提取
+
+Can a polynomial-time algorithm extract a polynomial-sized grid from a random cubic graph?
+
+With high probability the algorithm constructs a square grid of side at least n^δ for every fixed rational 0 < δ < 1/4 with adaptive labels, or δ < 1/12 with labels prescribed in advance. Uniform simple labeled cubic graphs of even order. The exponents are sufficient and need not be optimal.
+
+[Constructing grid vertex-minors in random cubic graphs](https://gjf-web.github.io/Jinfu-Gu-Research/cubic-grid-minors/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/cubic-grid-minors.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/cubic-grid-minors/citation.bib) · [arXiv:2412.07058](https://arxiv.org/html/2412.07058v2) · QSP-22d8618210c882137efe99a2
+
+## Q50 #37 · Dissipative simulation · 非对易耗散演化的最优总查询复杂度
+
+Can block encoding the square root of dissipation accelerate noncommuting evolution?
+
+For a = αL t, b = αH t and R = log(1/ε), a normalization-one block encoding uses O(√(aR) + b + R/log(e + R/(a+b))) total queries. Exact controlled block encodings and inverses are available. The total query bound allows costly classical preprocessing and additional gates.
+
+[Optimal total query complexity for noncommuting dissipative evolution](https://gjf-web.github.io/Jinfu-Gu-Research/dissipative-query-complexity/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/dissipative-query-complexity.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/dissipative-query-complexity/citation.bib) · [arXiv:2508.19238](https://arxiv.org/html/2508.19238v2) · QSP-bccc0a696513b36cd0a641ab
+
+## Q50 #17 · Distributed compression · 双体纯态系综分布式压缩的正则化率区
+
+Which rates allow two blind senders to compress a bipartite pure-state ensemble for a joint decoder?
+
+A regularized entropy characterization gives necessary and sufficient rate inequalities for every finite i.i.d. bipartite pure-state ensemble under average squared block fidelity. The formula permits growing block length. It supplies neither a single-letter characterization nor a finite stopping rule.
+
+[The regularized rate region for distributed compression of bipartite pure-state ensembles](https://gjf-web.github.io/Jinfu-Gu-Research/distributed-pure-states/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/distributed-pure-states.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/distributed-pure-states/citation.bib) · [QIQCOP op_396109643100aaca](https://qiqc-op.com/problem/op_396109643100aaca/) · QSP-fb943801a31e9846b49578ba
+
+## Q50 #41 · Projected ensembles · 固定正 Haar 注入浓度与局域投影二阶设计
+
+Does every fixed positive density of Haar gates suffice for a local projected second design?
+
+In a one-dimensional Poisson circuit of Clifford and Haar gates, the expected trace-norm error of the Born-weighted second moment tends to zero for every fixed positive Haar probability p. One central qubit remains after computational-basis measurements. The sufficient scale is uniform in the pure input and carries no optimality claim.
+
+[Local projected second designs at every positive Haar injection density](https://gjf-web.github.io/Jinfu-Gu-Research/positive-haar-density/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/positive-haar-density.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/positive-haar-density/citation.bib) · [fixed-density-injections](https://gjf-web.github.io/open-problems-and-solutions/papers/measurement-visible-transport/#fixed-density-injections) · QSP-b0345f397c1a923d1968a006
+
+## Q50 #38 · Product formulas · 真实基态能窗的乘积公式最坏误差
+
+How do size and excess energy jointly control one step of a local product formula?
+
+With τ = g abs(t) and d = min(N, Δ/g), the worst-case error scales as min(1, √(N(1+d)) τ^r + N τ^s), omitting the last term when its order is absent. Fixed formulas and bounded local decomposition strength. This addresses the residual scaling question after the withdrawal of PA9.
+
+[Sharp worst-case product-formula error in a ground-energy window](https://gjf-web.github.io/Jinfu-Gu-Research/ground-window-trotter/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/ground-window-trotter.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/ground-window-trotter/citation.bib) · [OQP PA9 (withdrawn)](https://openquantumproblems.com/np/PA9) · QSP-c24a375187eb36dd38106208
+
+## Q50 #39 · Quantum convex optimization · 已知内球的未知凸体成员查询复杂度
+
+How do dimension and precision interact when a convex body is given by membership queries?
+
+For known inner radius 1/(30000n), outer radius one and 0 < ε ≤ 1/2, the query cost is n times the requested bit precision up to polylogarithms in dimension and bit precision. The bounded 1-Lipschitz objective is accessed by value phases. The output must be exactly feasible. The intermediate nonsmooth regime on a known ball remains open.
+
+[Dimension and precision in quantum convex optimization with a membership oracle and a known inner ball](https://gjf-web.github.io/Jinfu-Gu-Research/convex-membership-queries/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/convex-membership-queries.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/convex-membership-queries/citation.bib) · [arXiv:2609.05679](https://arxiv.org/html/2609.05679v2) · QSP-88f1bab3d8bbef609938da83
+
+## Q50 #32 · Bosonic error correction · 猫内码与三维周期表面码的准单次纠错
+
+Can finite-window correction tolerate noisy gates and analog readout on a three-dimensional torus?
+
+A two-layer overlapping decoder with one round of look-ahead admits a positive circuit-level threshold under a specified local stochastic noise model with orthogonal cat qubits. The sufficient parameter p ≤ 10⁻³¹ is an existence witness. The model permits global classical processing and specified recovery primitives. It gives no experimental threshold estimate.
+
+[A circuit-level threshold for quasi-single-shot correction with cat qubits on a three-dimensional torus](https://gjf-web.github.io/Jinfu-Gu-Research/cat-quasi-single-shot/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/cat-quasi-single-shot.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/cat-quasi-single-shot/citation.bib) · [Chalmers 541506](https://research.chalmers.se/publication/541506/file/541506_Fulltext.pdf) · QSP-d1351ce5fac5a46898e73626
 
 ## N7 · Bell self-testing · 多方纯态与局域测量的精确 Bell 自检验
 
