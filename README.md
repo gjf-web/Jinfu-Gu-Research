@@ -47,15 +47,15 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
 - [Exact Bell self-testing of multipartite pure states and local measurements](https://gjf-web.github.io/Jinfu-Gu-Research/exact-bell-self-testing/)<br>
   Which local measurements can Bell correlations certify in arbitrary finite dimensions?<br>
   N7 · Bell self-testing · 多方纯态与局域测量的精确 Bell 自检验<br>
-  Jinfu Gu · Review preprint · 15 December 2026 · [PDF](papers/exact-bell-self-testing.pdf) · [15 Dec 2026 Robust certification](papers/exact-bell-self-testing-extension-20261215-13.pdf) · [LaTeX](papers/exact-bell-self-testing.tex) · [Lean audit](https://gjf-web.github.io/Jinfu-Gu-Research/exact-bell-self-testing/#verification)
+  Jinfu Gu · Review preprint · 15 December 2026 · [PDF](papers/exact-bell-self-testing.pdf) · [15 Dec 2026 Robust certification](papers/exact-bell-self-testing-extension-20261215-13.pdf) · [Lean audit](https://gjf-web.github.io/Jinfu-Gu-Research/exact-bell-self-testing/#verification)
 - [The Exact Copy Block Size for Energy-Uniform Tomography of Centred Gaussian States](https://gjf-web.github.io/Jinfu-Gu-Research/gaussian-block-threshold/)<br>
   What is the exact block size for energy-uniform mixed bosonic Gaussian tomography?<br>
   Gaussian tomography · 无统一能量上界的高斯态层析与最小联合副本数 · arXiv:2609.23189v2, arXiv:2611.13428v3<br>
-  Jinfu Gu · 15 December 2026 · [PDF](papers/gaussian-block-threshold.pdf) · [15 Dec 2026 Minimum-width tomography](papers/gaussian-block-threshold-extension-20261215-5.pdf) · [15 Dec 2026 Research addendum](papers/gaussian-block-threshold-extension-20261215.pdf) · [LaTeX](papers/gaussian-block-threshold.tex)
+  Jinfu Gu · 15 December 2026 · [PDF](papers/gaussian-block-threshold.pdf) · [15 Dec 2026 Minimum-width tomography](papers/gaussian-block-threshold-extension-20261215-5.pdf) · [15 Dec 2026 Research addendum](papers/gaussian-block-threshold-extension-20261215.pdf)
 - [A Ball of Quantum Nonlocal Distributions in the Binary Triangle](https://gjf-web.github.io/Jinfu-Gu-Research/binary-triangle-ball/)<br>
   Is a whole ball around the noisy W distribution realizable without a common source?<br>
   Network nonlocality · 二元输出三角网络的全维量子非局域邻域 · arXiv:2605.00981v2<br>
-  Jinfu Gu · 15 December 2026 · [PDF](papers/binary-triangle-ball.pdf) · [15 Dec 2026 Sharp visibility and rank](papers/binary-triangle-ball-extension-20261215-12.pdf) · [15 Dec 2026 Research addendum](papers/binary-triangle-ball-extension-20261215.pdf) · [LaTeX](papers/binary-triangle-ball.tex)
+  Jinfu Gu · 15 December 2026 · [PDF](papers/binary-triangle-ball.pdf) · [15 Dec 2026 Sharp visibility and rank](papers/binary-triangle-ball-extension-20261215-12.pdf) · [15 Dec 2026 Research addendum](papers/binary-triangle-ball-extension-20261215.pdf)
 - [No Finite Reversible Entanglement-Generating Set for Three-Qubit Pure States](https://gjf-web.github.io/Jinfu-Gu-Research/three-qubit-entanglement/)<br>
   Does a finite minimal reversible entanglement generating set (MREGS) exist for three qubits?<br>
   E7 · 三量子比特可逆纠缠生成集 MREGS<br>
@@ -206,7 +206,7 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
 - [A single octagon defeats two tree benchmarks for cubic MaxCut QAOA](https://gjf-web.github.io/Jinfu-Gu-Research/cubic-octagon/)<br>
   Do optimal tree angles or fresh graph angles guarantee the tree benchmark on cubic graphs?<br>
   A45 · MaxCut QAOA · 三正则图上的四层 QAOA 与八环反例<br>
-  Jinfu Gu · Review preprint · 15 December 2026 · [PDF](papers/cubic-octagon.pdf) · [15 Dec 2026 Reoptimization gap](papers/cubic-octagon-extension-20261215-13.pdf) · [LaTeX](papers/cubic-octagon.tex) · [Lean audit](https://gjf-web.github.io/Jinfu-Gu-Research/cubic-octagon/#verification)
+  Jinfu Gu · Review preprint · 15 December 2026 · [PDF](papers/cubic-octagon.pdf) · [15 Dec 2026 Reoptimization gap](papers/cubic-octagon-extension-20261215-13.pdf) · [Lean audit](https://gjf-web.github.io/Jinfu-Gu-Research/cubic-octagon/#verification)
 - [Optimal Round Complexity of Quantum Weak Coin Flipping with Logarithmic Space](https://gjf-web.github.io/Jinfu-Gu-Research/weak-coin-flipping/)<br>
   What is the optimal round complexity of quantum weak coin flipping as the bias tends to zero?<br>
   A55 · Q08 · 量子弱抛硬币轮数复杂度 · arXiv:2612.13231v1<br>
@@ -261,7 +261,7 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
 - [An Area Law for Physical Cuts in Spin Systems with Bounded Planar Fibres](https://gjf-web.github.io/Jinfu-Gu-Research/physical-edge-area-law/)<br>
   How does the two-dimensional area law extend beyond induced square-lattice domains?<br>
   B1 · Graph area laws · 一般二维晶格图上的物理割边面积律<br>
-  Jinfu Gu · 15 December 2026 · [PDF](papers/physical-edge-area-law.pdf) · [15 Dec 2026 Unequal contacts](papers/physical-edge-area-law-extension-20261215-12.pdf) · [LaTeX](papers/physical-edge-area-law.tex)
+  Jinfu Gu · 15 December 2026 · [PDF](papers/physical-edge-area-law.pdf) · [15 Dec 2026 Unequal contacts](papers/physical-edge-area-law-extension-20261215-12.pdf)
 - [The Laughlin gap on rectangular tori and infinite cylinders](https://gjf-web.github.io/Jinfu-Gu-Research/laughlin-torus-gap/)<br>
   Does the fermionic Laughlin V₁ pseudopotential have a bulk spectral gap at filling 1/3 on large rectangular tori?<br>
   B14 · Laughlin gap · 费米 Laughlin 赝势体谱隙与分数量子霍尔效应<br>
