@@ -119,7 +119,7 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
 - [Collective gains in quantum estimation across dimensions and spectra](https://gjf-web.github.io/Jinfu-Gu-Research/four-level-estimation/)<br>
   Can the Nagaoka–Hayashi bound exceed five times the Holevo bound in dimension four?<br>
   Quantum estimation · 四能级量子估计 · arXiv:2405.09622v2<br>
-  Jinfu Gu · Integrated manuscript for review · Revision 10 · 17 December 2026 · [PDF](papers/four-level-estimation-integrated-20261217-v10.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/four-level-estimation/#history)
+  Jinfu Gu · Integrated manuscript for review · Revision 11 · 17 December 2026 · [PDF](papers/four-level-estimation-integrated-20261217-v11.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/four-level-estimation/#history)
 - [Exact attainment of the maximum quantum posterior variance bound](https://gjf-web.github.io/Jinfu-Gu-Research/posterior-variance/)<br>
   When can one measurement attain the maximum posterior variance bound?<br>
   Bayesian estimation · 贝叶斯后验方差 · arXiv:2607.01685v1<br>
@@ -179,11 +179,11 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
 - [How classical feedback and joint measurements affect the cost of quantum shadows](https://gjf-web.github.io/Jinfu-Gu-Research/shadow-coherence/)<br>
   How large must a joint measurement be to match coherent sample costs for low-rank states?<br>
   Quantum measurements · 经典阴影与相干性 · arXiv:2610.18031v1<br>
-  Jinfu Gu · Integrated manuscript for review · Revision 10 · 17 December 2026 · [PDF](papers/shadow-coherence-integrated-20261217-v10.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/shadow-coherence/#history)
+  Jinfu Gu · Integrated manuscript for review · Revision 11 · 17 December 2026 · [PDF](papers/shadow-coherence-integrated-20261217-v11.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/shadow-coherence/#history)
 - [Optimal qubit storage in an oscillator with simultaneous loss and Kerr evolution](https://gjf-web.github.io/Jinfu-Gu-Research/strong-kerr-storage/)<br>
   How well can one oscillator store a qubit when Kerr evolution becomes strong?<br>
   Bosonic codes · 强 Kerr 量子存储 · arXiv:1708.05010v3<br>
-  Jinfu Gu · Integrated manuscript for review · Revision 10 · 17 December 2026 · [PDF](papers/strong-kerr-storage-integrated-20261217-v10.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/strong-kerr-storage/#history)
+  Jinfu Gu · Integrated manuscript for review · Revision 11 · 17 December 2026 · [PDF](papers/strong-kerr-storage-integrated-20261217-v11.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/strong-kerr-storage/#history)
 - [Mixed multiphoton and loss errors in heralded photonic Bell-state generation](https://gjf-web.github.io/Jinfu-Gu-Research/heralded-loss/)<br>
   Which heralding errors appear when extra photons and optical loss occur together?<br>
   Photonic quantum information · 光子损耗预示 · arXiv:2608.01549v1<br>
@@ -265,7 +265,7 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
 - [The Laughlin gap on rectangular tori and infinite cylinders](https://gjf-web.github.io/Jinfu-Gu-Research/laughlin-torus-gap/)<br>
   Does the fermionic Laughlin V₁ pseudopotential have a bulk spectral gap at filling 1/3 on large rectangular tori?<br>
   B14 · Laughlin gap · 费米 Laughlin 赝势体谱隙与分数量子霍尔效应<br>
-  Jinfu Gu · Integrated manuscript for review · Revision 10 · 17 December 2026 · [PDF](papers/laughlin-torus-gap-integrated-20261217-v10.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/laughlin-torus-gap/#history)
+  Jinfu Gu · Integrated manuscript for review · Revision 11 · 17 December 2026 · [PDF](papers/laughlin-torus-gap-integrated-20261217-v11.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/laughlin-torus-gap/#history)
 
 - [A Volume-Law Bound for Finite-Dimensional Monitored Haar Random Circuits](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-haar-circuits/)<br>
   Can one prove a volume law for entanglement in monitored Haar random circuits at fixed local dimension?<br>
@@ -318,7 +318,7 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
 - [Weak fields and the stability of rapid mixing in primitive quantum chains](https://gjf-web.github.io/Jinfu-Gu-Research/quadratic-slowdown/)<br>
   Can one fixed local perturbation slow down a chain that mixes rapidly on every interval?<br>
   Open quantum systems · 二次减速 · arXiv:2609.36016v1<br>
-  Jinfu Gu · Integrated manuscript for review · Revision 10 · 17 December 2026 · [PDF](papers/quadratic-slowdown-integrated-20261217-v10.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/quadratic-slowdown/#history)
+  Jinfu Gu · Integrated manuscript for review · Revision 11 · 17 December 2026 · [PDF](papers/quadratic-slowdown-integrated-20261217-v11.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/quadratic-slowdown/#history)
 - [A precision threshold for PEPS approximation of critical ground states](https://gjf-web.github.io/Jinfu-Gu-Research/critical-peps/)<br>
   Can a logarithmic correction to the area law guarantee efficient approximation at every polynomial precision?<br>
   Tensor networks · 临界 PEPS · arXiv:2611.17936v1<br>
@@ -326,7 +326,7 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
 - [Quantum memory in monitored qubit chains with incomplete records](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/)<br>
   Does a volume law survive independent monitoring when every site is a qubit?<br>
   Monitored circuits · 受监测量子比特<br>
-  Jinfu Gu · Integrated manuscript for review · Revision 10 · 17 December 2026 · [PDF](papers/monitored-qubits-integrated-20261217-v10.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/#history)
+  Jinfu Gu · Integrated manuscript for review · Revision 11 · 17 December 2026 · [PDF](papers/monitored-qubits-integrated-20261217-v11.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/#history)
 - [Sharp entanglement scaling for gapped fully connected spin systems](https://gjf-web.github.io/Jinfu-Gu-Research/fully-connected-entropy/)<br>
   How much entanglement can a gapped ground state sustain across a balanced cut?<br>
   Many-body entanglement · 全连接系统纠缠熵 · arXiv:2611.26430v1<br>
@@ -386,7 +386,7 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
 - [Interior absolute continuity for the three-dimensional Anderson model under weak disorder](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/)<br>
   Can the weak-disorder argument for a uniform potential reach the middle of the band?<br>
   Spectral theory · 安德森谱理论<br>
-  Jinfu Gu · Integrated manuscript for review · Revision 10 · 17 December 2026 · [PDF](papers/anderson-interior-integrated-20261217-v10.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/#history)
+  Jinfu Gu · Integrated manuscript for review · Revision 11 · 17 December 2026 · [PDF](papers/anderson-interior-integrated-20261217-v11.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/#history)
 - [Singular controls and strict traps in finite-dimensional quantum dynamics](https://gjf-web.github.io/Jinfu-Gu-Research/singular-controls/)<br>
   Can singular controls create nonglobal maxima at arbitrarily late times for generic pairs?<br>
   Quantum control · 奇异量子控制<br>
