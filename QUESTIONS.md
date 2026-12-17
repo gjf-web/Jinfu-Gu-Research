@@ -171,12 +171,12 @@ Jinfu Gu · Preprint · v0.1.0
 
 Does the fermionic Laughlin V₁ Hamiltonian have a bulk spectral gap on a large rectangular torus at filling 1/3?
 
-For the unshifted full CAR interaction on the plane or a cylinder of fixed circumference, every frustration-free representation has the same spectrum and essential spectrum, equal to the closed union of the finite-particle spectra. This set is closed under addition and the zero eigenspace is infinite dimensional. Gao’s finite-particle bound gives a planar bulk gap of at least 0.2190037845. A cylinder requires a bound at its own circumference. The larger candidate 0.219017035 depends on a separate finite comparison. The spectral identity allows changes of charge.
+For the fermionic V₁ interaction on the infinite cylinder, the gap above the full kernel is asymptotic to 8√(2/π) κ³ exp(−2κ²) as κ = 2π/L tends to infinity. Thus no positive bound works at all circumferences. A rational matrix certificate gives a lower bound of one fiftieth of this scale for every L ≤ 2π/√(log 3). The bounds are uniform in particle number and apply in the full frustration-free representations. The earlier large-circumference estimate remains a separate candidate. Positivity throughout the intervening range is open.
 
 [The Laughlin gap on rectangular tori and infinite cylinders](https://gjf-web.github.io/Jinfu-Gu-Research/laughlin-torus-gap/) <br>
-Jinfu Gu · Integrated manuscript for review · Revision 6 · 17 December 2026
+Jinfu Gu · Integrated manuscript for review · Revision 7 · 17 December 2026
 
-[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/laughlin-torus-gap-integrated-20261217-v6.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/laughlin-torus-gap/#cite) · [Original question · OQP B14](https://openquantumproblems.com/p/B14) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/laughlin-torus-gap/#history)
+[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/laughlin-torus-gap-integrated-20261217-v7.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/laughlin-torus-gap/#cite) · [Original question · OQP B14](https://openquantumproblems.com/p/B14) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/laughlin-torus-gap/#history)
 
 ## B20 · 受监测 Haar 随机电路
 
@@ -446,12 +446,12 @@ Jinfu Gu · Preprint · 13 December 2026
 
 Can the Nagaoka–Hayashi bound exceed five times the Holevo bound in dimension four?
 
-A uniform neighborhood of the maximally mixed qutrit obeys the fourfold bound on the ratio of attainable estimation risks. Directions separated from lower double degeneracy have a strict linear deficit. The proof analyzes all limiting witnesses including singular output Gram matrices. The neighborhood radius is existential. The proof combines the new variation estimate with the previous spectral wedge. General full-rank spectra, including the ratio pattern 1/2, 1, 2, remain open.
+Near the maximally mixed qutrit the ratio of attainable estimation risks has the uniform expansion R(I + tH) = 4 − t(μ₂−μ₁) + O(t²). The first-order deficit is exactly the lower eigenvalue gap of the direction H. The spectrum has trace three in this normalization. The Hermitian direction is traceless with unit Hilbert–Schmidt norm and ordered eigenvalues. The fourfold bound for every full-rank spectrum is open.
 
 [Collective gains in quantum estimation across dimensions and spectra](https://gjf-web.github.io/Jinfu-Gu-Research/four-level-estimation/) <br>
-Jinfu Gu · Integrated manuscript for review · Revision 6 · 17 December 2026
+Jinfu Gu · Integrated manuscript for review · Revision 7 · 17 December 2026
 
-[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/four-level-estimation-integrated-20261217-v6.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/four-level-estimation/#cite) · [Related work · arXiv:2405.09622v2](https://arxiv.org/html/2405.09622v2) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/four-level-estimation/#history)
+[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/four-level-estimation-integrated-20261217-v7.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/four-level-estimation/#cite) · [Related work · arXiv:2405.09622v2](https://arxiv.org/html/2405.09622v2) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/four-level-estimation/#history)
 
 ## Thermal tensor networks · 热态 PEPS 混合
 
@@ -633,12 +633,12 @@ Jinfu Gu · Preprint · 13 December 2026
 
 Can one fixed local perturbation slow down a chain that mixes rapidly on every interval?
 
-For a rapidly mixing translation-invariant random-unitary chain, commuting middle-block slices on one padded zero-field window give O(log⁶ n) diamond mixing under sufficiently small fixed translated Hamiltonian perturbations. The ends may remain noncommutative. The proof controls the total commutator energy during local rounding. The earlier abelian-window result retains O(log³ n). Stability from primitivity and zero-field rapid mixing alone remains open.
+In the translation-invariant random-unitary chain, bounded local diagonal tests that together distinguish all product words on the open chain suffice for O(log⁶ n) diamond mixing under small fixed translated Hamiltonian perturbations. Relative group labels give an example with noncommuting central slices at every padding length. The proof assumes zero-field rapid mixing and a uniform polynomial representation of the tests, including the genuine end tests. The general problem without a separating family or additional gap conditions remains open.
 
 [Weak fields and the stability of rapid mixing in primitive quantum chains](https://gjf-web.github.io/Jinfu-Gu-Research/quadratic-slowdown/) <br>
-Jinfu Gu · Integrated manuscript for review · Revision 6 · 17 December 2026
+Jinfu Gu · Integrated manuscript for review · Revision 7 · 17 December 2026
 
-[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/quadratic-slowdown-integrated-20261217-v6.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/quadratic-slowdown/#cite) · [Related work · arXiv:2609.36016v1](https://arxiv.org/abs/2609.36016v1) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/quadratic-slowdown/#history)
+[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/quadratic-slowdown-integrated-20261217-v7.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/quadratic-slowdown/#cite) · [Related work · arXiv:2609.36016v1](https://arxiv.org/abs/2609.36016v1) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/quadratic-slowdown/#history)
 
 ## Random matrices · 临界 Dyson 随机矩阵
 
@@ -699,12 +699,12 @@ Jinfu Gu · Preprint · 13 December 2026
 
 Does a volume law survive independent monitoring when every site is a qubit?
 
-For sufficiently small fixed monitoring probability p in the open Clifford chain, a missing fraction at least p times the forty-fourth power of log(1/p) suffices for logarithmic entanglement-breaking time with high probability. Full visibility can support exponential storage. The erasures are independent. Chain length must exceed a p-dependent scale. The logarithmic power is a sufficient choice and the exact critical visibility for fixed monitoring probability is unknown.
+In the independent open Clifford chain, forgetting at least p log⁴⁴(1/p) of the outcomes suffices for logarithmic lifetime at sufficiently small fixed monitoring probability p. Counting histories can diverge even after quotienting by all zero-boundary histories of bounded duration. Moving Pauli labels give a logarithmic obstruction to this method. The counting obstruction concerns the first moment of multiplicity and does not imply long memory. The exact last-qubit boundary at fixed monitoring and independent visibility remains open.
 
 [Quantum memory in monitored qubit chains with incomplete records](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/) <br>
-Jinfu Gu · Integrated manuscript for review · Revision 6 · 17 December 2026
+Jinfu Gu · Integrated manuscript for review · Revision 7 · 17 December 2026
 
-[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/monitored-qubits-integrated-20261217-v6.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/#cite) · [Original question · OQP B20](https://openquantumproblems.com/p/B20) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/#history)
+[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/monitored-qubits-integrated-20261217-v7.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/#cite) · [Original question · OQP B20](https://openquantumproblems.com/p/B20) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/#history)
 
 ## Quantum error correction · 量子纠错码距离
 
@@ -787,23 +787,23 @@ Jinfu Gu · Preprint · 13 December 2026
 
 How large must a joint measurement be to match coherent sample costs for low-rank states?
 
-At rank at most two with unknown spectrum, adaptive single-copy projective measurements use O(d/(log d)^A) copies for each fixed A > 0. Repeated random selection preserves the occupied directions. Pure states admit O(d exp(−0.004√log d)) copies. The query is fixed independently of the record and revealed after measurement. Constants depend on accuracy and the chosen logarithmic power. Rank three can defeat the selection step. The gap between the lower exponent 5/6 and the upper exponent 1 remains open.
+For rank at most two with unknown spectrum, adaptive single-copy projective measurements suffice with O(d exp(−c√(log d))) copies at fixed accuracy, for some positive c depending on the accuracy. Three detections balance the two populations. For pure states any fixed 0 < c < √(log 2) works. The observable is fixed independently of the record and revealed after the measurements. The lower bound Ω(d^(5/6)) leaves the optimal adaptive sample cost open. The constants need not be useful at small dimensions.
 
 [How classical feedback and joint measurements affect the cost of quantum shadows](https://gjf-web.github.io/Jinfu-Gu-Research/shadow-coherence/) <br>
-Jinfu Gu · Integrated manuscript for review · Revision 6 · 17 December 2026
+Jinfu Gu · Integrated manuscript for review · Revision 7 · 17 December 2026
 
-[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/shadow-coherence-integrated-20261217-v6.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/shadow-coherence/#cite) · [Related work · arXiv:2610.18031v1](https://arxiv.org/abs/2610.18031v1) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/shadow-coherence/#history)
+[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/shadow-coherence-integrated-20261217-v7.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/shadow-coherence/#cite) · [Related work · arXiv:2610.18031v1](https://arxiv.org/abs/2610.18031v1) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/shadow-coherence/#history)
 
 ## Bosonic codes · 强 Kerr 量子存储
 
 How well can one oscillator store a qubit when Kerr evolution becomes strong?
 
-At the minimum energy budget the exact local stability boundary of the lowest pair ends at loss 0.28232397925 to eleven decimal places. Every global transition away from that pair has a distinct coexisting code. The local and global criteria differ on an explicit rectangle. Above the minimum budget a common variational test gives the local margin. At fixed larger budget, weak loss produces repeated global transitions. Exact global boundaries and competing codes at intermediate loss remain unresolved.
+With simultaneous loss and any fixed nonzero Kerr strength, optimal qubit fidelity approaches its unrestricted value exponentially in the energy budget. A finite budget attains that value whenever transmission is at least (3−√5)/2. In the interval between (√5−1)/4 and (3−√5)/2, a finite budget suffices at small positive strength and fails at sufficiently large strength. The energy bound applies to every logical input, with terminal recovery and no bath record. The result does not identify all transitions at intermediate loss. The minimum-budget classification through one-fifth loss is retained.
 
 [Optimal qubit storage in an oscillator with simultaneous loss and Kerr evolution](https://gjf-web.github.io/Jinfu-Gu-Research/strong-kerr-storage/) <br>
-Jinfu Gu · Integrated manuscript for review · Revision 6 · 17 December 2026
+Jinfu Gu · Integrated manuscript for review · Revision 7 · 17 December 2026
 
-[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/strong-kerr-storage-integrated-20261217-v6.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/strong-kerr-storage/#cite) · [Related work · arXiv:1708.05010v3](https://arxiv.org/html/1708.05010v3) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/strong-kerr-storage/#history)
+[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/strong-kerr-storage-integrated-20261217-v7.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/strong-kerr-storage/#cite) · [Related work · arXiv:1708.05010v3](https://arxiv.org/html/1708.05010v3) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/strong-kerr-storage/#history)
 
 ## Random circuits · 浅层随机电路 Scrooge 系综
 
@@ -831,12 +831,12 @@ Jinfu Gu · Preprint · 13 December 2026
 
 Can the weak-disorder argument for a uniform potential reach the middle of the band?
 
-Independent site potentials with uniformly bounded means and two-sided geometric conditional variance bounds with bounded residuals have locally bounded mean site densities at every positive coupling. The spectrum is almost surely purely absolutely continuous on the deterministic set of positive mean absolutely continuous site density. The site laws may differ. The positivity hypothesis concerns the absolutely continuous part. Weak-disorder positivity on prescribed band interiors for a common law still uses the stated multiscale estimates. Atomic disorder is outside the argument.
+For the three-dimensional Anderson model, an arbitrarily small positive component with the stated disclosure bounds or an absolutely continuous law suffices for absolute continuity of the mean site spectral measures. The rest of the compactly supported site law may include atoms. Joint cyclicity of randomly selected centers transfers the estimates across the lattice. At fixed positive coupling the restriction is almost surely purely absolutely continuous where the expected density of the absolutely continuous part is positive almost everywhere. Positivity on prescribed band interiors for general mixtures and purely atomic disorder remain open.
 
 [Interior absolute continuity for the three-dimensional Anderson model under weak disorder](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/) <br>
-Jinfu Gu · Integrated manuscript for review · Revision 6 · 17 December 2026
+Jinfu Gu · Integrated manuscript for review · Revision 7 · 17 December 2026
 
-[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/anderson-interior-integrated-20261217-v6.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/#cite) · [Original question · OQP PM1](https://openquantumproblems.com/np/PM1) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/#history)
+[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/anderson-interior-integrated-20261217-v7.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/#cite) · [Original question · OQP PM1](https://openquantumproblems.com/np/PM1) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/#history)
 
 ## Tensor networks · 长程基态
 
