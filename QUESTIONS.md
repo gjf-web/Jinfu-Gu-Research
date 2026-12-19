@@ -1,5 +1,7 @@
 # Research questions and source identifiers
 
+[Find a paper by its research question](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [Question and source index (JSON)](https://gjf-web.github.io/Jinfu-Gu-Research/questions/problems.json)
+
 [Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 92 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
 
 Search this page for a problem number, an arXiv identifier or a topic in English or Chinese. The links distinguish original questions from related papers. Each summary describes the authors’ claim. See the linked preprint for assumptions and proof details.

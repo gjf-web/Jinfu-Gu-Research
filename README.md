@@ -1,5 +1,7 @@
 # Jinfu Gu | Research papers
 
+[Find a paper by its research question](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [Question and source index (JSON)](https://gjf-web.github.io/Jinfu-Gu-Research/questions/problems.json)
+
 [Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 92 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
 
 [Browse the publication archive](https://gjf-web.github.io/Jinfu-Gu-Research/) · [Sitemap](https://gjf-web.github.io/Jinfu-Gu-Research/sitemap.xml)
@@ -26,20 +28,28 @@ For papers on arXiv, revisions start from the latest public arXiv version. The t
 Eight analytical preprints for review. [Search this collection](https://gjf-web.github.io/Jinfu-Gu-Research/questions/?q=Q50)
 
 - **#49** [Stationary KPZ density scaling in the coherent XXZ–ASEP chain](https://gjf-web.github.io/Jinfu-Gu-Research/stationary-xxz-asep/) · [PDF](papers/stationary-xxz-asep.pdf) · English<br>
+  Does coherent hopping preserve the stationary KPZ density profile at half filling?<br>
   相干 XXZ–ASEP 链的平稳 KPZ 密度标度
 - **#31** [Constructing grid vertex-minors in random cubic graphs](https://gjf-web.github.io/Jinfu-Gu-Research/cubic-grid-minors/) · [PDF](papers/cubic-grid-minors.pdf) · English<br>
+  Can a polynomial-time algorithm extract a polynomial-sized grid from a random cubic graph?<br>
   随机三正则图态的方格顶点子式提取
 - **#37** [Optimal total query complexity for noncommuting dissipative evolution](https://gjf-web.github.io/Jinfu-Gu-Research/dissipative-query-complexity/) · [PDF](papers/dissipative-query-complexity.pdf) · Chinese<br>
+  Can block encoding the square root of dissipation accelerate noncommuting evolution?<br>
   非对易耗散演化的最优总查询复杂度
 - **#17** [The regularized rate region for distributed compression of bipartite pure-state ensembles](https://gjf-web.github.io/Jinfu-Gu-Research/distributed-pure-states/) · [PDF](papers/distributed-pure-states.pdf) · Chinese<br>
+  Which rates allow two blind senders to compress a bipartite pure-state ensemble for a joint decoder?<br>
   双体纯态系综分布式压缩的正则化率区
 - **#41** [Local projected second designs at every positive Haar injection density](https://gjf-web.github.io/Jinfu-Gu-Research/positive-haar-density/) · [PDF](papers/positive-haar-density.pdf) · Chinese<br>
+  Does every fixed positive density of Haar gates suffice for a local projected second design?<br>
   固定正 Haar 注入浓度与局域投影二阶设计
 - **#38** [Sharp worst-case product-formula error in a ground-energy window](https://gjf-web.github.io/Jinfu-Gu-Research/ground-window-trotter/) · [PDF](papers/ground-window-trotter.pdf) · Chinese<br>
+  How do size and excess energy jointly control one step of a local product formula?<br>
   真实基态能窗的乘积公式最坏误差
 - **#39** [Dimension and precision in quantum convex optimization with a membership oracle and a known inner ball](https://gjf-web.github.io/Jinfu-Gu-Research/convex-membership-queries/) · [PDF](papers/convex-membership-queries.pdf) · English<br>
+  How do dimension and precision interact when a convex body is given by membership queries?<br>
   已知内球的未知凸体成员查询复杂度
 - **#32** [A circuit-level threshold for quasi-single-shot correction with cat qubits on a three-dimensional torus](https://gjf-web.github.io/Jinfu-Gu-Research/cat-quasi-single-shot/) · [PDF](papers/cat-quasi-single-shot.pdf) · Chinese<br>
+  Can finite-window correction tolerate noisy gates and analog readout on a three-dimensional torus?<br>
   猫内码与三维周期表面码的准单次纠错
 
 ## Quantum information
