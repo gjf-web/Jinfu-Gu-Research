@@ -446,75 +446,7 @@ article{margin:24px 0 50px}article .question{font-size:23px}article p{font-size:
 <div class="by">Jinfu Gu <span>13 December 2026</span></div>
 <details><summary>Research question and result</summary><p><strong>How strong a transverse field erases an energy-filter signal from a measured bath?</strong> For a fixed periodic spectral filter and full computational readout on an open chain, the signal vanishes exactly when the chain length times the squared field diverges in the specified weak-field window. The crossover depends on parity.</p><a href="ising-readout-crossover/">Paper details</a></details></div>
 <div class="tools"><a class="pdf" href="papers/ising-readout-crossover.pdf" aria-label="Read Quantum-Fluctuation-Induced Erasure of Hidden Thermal Information — Exact Crossover and Spectral Broadening in the Transverse-Field Ising Chain PDF"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M3 13v4h14v-4"/></svg> PDF</a><a href="ising-readout-crossover/#extension-20261214">Addendum · Dec 14</a><a href="ising-readout-crossover/#cite">Cite</a></div></section>
-<p id="empty" hidden>No papers match these filters. <a href="./">Show all papers</a></p></main><script>
-// Problem search runs locally. Static links remain available without JavaScript.
-const form=document.querySelector('form[role=search]');
-const [query,area]=form.elements;
-const end=document.querySelector('#empty');
-const fold=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[‐‑–—-]/g,' ').replace(/\s+/g,' ').trim();
-const stop=new Set('a an the to of for on is by and or as do i at be has does did if can how what which who where when why this are that with in it into from have any there will would we must could should using then than one its all two how much many only under through between about over without known so also give'.split(' '));
-function terms(s){
- const parts=fold(s).match(/[\p{Script=Han}]+|[a-z0-9]+(?:\.\d+)+|[a-z0-9]+|[α-ω]+/gu)||[];
- return parts.flatMap(t=>{
-  if(/^\p{Script=Han}/u.test(t))return t.length<3?[t]:Array.from({length:t.length-1},(_,i)=>t.slice(i,i+2));
-  if(stop.has(t))return [];
-  if(t.length>4&&!/(ss|is|us|ps|gs)$/.test(t))t=t.replace(/ies$/,'y').replace(/s$/,'');
-  return [t];
- });
-}
-const df=new Map();
-const docs=Array.from(document.querySelectorAll('.row'),(row,ordinal)=>{
- const full=fold(row.textContent+' '+(row.dataset.search||''));
- const topic=fold(row.querySelector('h2').textContent+' '+row.querySelector('.subject').textContent+' '+(row.querySelector('.topic')?.textContent||''));
- const weights=new Map();
- for(const t of terms(full))weights.set(t,1);
- for(const t of terms(topic))weights.set(t,2);
- for(const t of weights.keys())df.set(t,(df.get(t)||0)+1);
- return {row,full,topic,weights,ordinal};
-});
-function filterPapers(){
- const q=fold(query.value);
- const keys=[...new Set(terms(q))].filter(t=>df.has(t));
- const ids=keys.filter(t=>/^(?:[a-z]{1,3}\d{1,3}|\d{4}\.\d{4,5})$/.test(t));
- let best=0,n=0;
- for(const d of docs){
-  const eligible=(!area.value||area.value===d.row.dataset.field);
-  let score=0,hits=0;
-  for(const k of keys){
-   if(!d.weights.has(k))continue;
-   hits++;
-   score+=d.weights.get(k)*Math.log(1+(docs.length+.5)/(df.get(k)+.5));
-  }
-  const literal=q&&d.full.includes(q);
-  if(literal)score+=d.topic.includes(q)?30:15;
-  if(!eligible||(!literal&&keys.length>=4&&hits<2)||ids.some(t=>!d.weights.has(t)))score=0;
-  d.score=q?score:Number(eligible);
-  best=Math.max(best,d.score);
- }
- const ordered=[...docs].sort((a,b)=>b.score-a.score||a.ordinal-b.ordinal);
- for(const d of ordered){
-  d.row.hidden=!d.score||(keys.length>=3&&d.score<.23*best&&!d.full.includes(q));
-  if(!d.row.hidden)n++;
-  if(q||end.dataset.sorted)end.before(d.row);
- }
- end.dataset.sorted=q?'yes':'';
- document.querySelector('#count').textContent='('+n+')';
- end.hidden=n>0;
-}
-const params=new URLSearchParams(location.search);
-query.value=params.get('q')||'';
-function update(){
- filterPapers();
- const url=new URL(location.href);
- url.hash='';
- if(query.value.trim())url.searchParams.set('q',query.value.trim());
- else url.searchParams.delete('q');
- history.replaceState(null,'',url);
-}
-form.addEventListener('submit',e=>{e.preventDefault();update()});
-query.addEventListener('input',update);
-area.addEventListener('change',filterPapers);
-window.addEventListener('pageshow',filterPapers);
-filterPapers();
-</script>
+<p id="empty" hidden>No papers match these filters. <a href="./">Show all papers</a></p></main>
+<script src="search-index.js" defer></script>
+<script src="search.js" defer></script>
 <footer><p>Preprints for scholarly review. Manuscript dates and versions are shown where available. Some cited research files may require access.</p><a href="/">Research directory</a><a href="sitemap.xml">Sitemap</a><a href="./">All papers</a></footer></body></html>
