@@ -1,0 +1,782 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={How close can projective models come to indeterministic vertices?},
+  pdfauthor={Jinfu Gu},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\ifXeTeX
+\special{pdf:trailerid [ <7f2fca452ab1ec8cce9f454ee4cce86c> <7f2fca452ab1ec8cce9f454ee4cce86c> ]}
+\fi
+\ifPDFTeX
+\pdftrailerid{}
+\pdftrailer{/ID [ <7f2fca452ab1ec8cce9f454ee4cce86c> <7f2fca452ab1ec8cce9f454ee4cce86c> ]}
+\fi
+\ifLuaTeX
+\pdfvariable trailerid {[ <7f2fca452ab1ec8cce9f454ee4cce86c> <7f2fca452ab1ec8cce9f454ee4cce86c> ]}
+\fi
+
+\title{How close can projective models come to indeterministic
+vertices?}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Event reuse in finite contextuality scenarios}
+\author{Jinfu Gu}
+\date{Review preprint \quad 26 December 2026}
+
+\widowpenalty=10000 \clubpenalty=10000
+\begin{document}
+\maketitle
+
+\section{Abstract}\label{abstract}
+
+A projective model cannot realize an indeterministic vertex of the
+probability polytope of a contextuality scenario. We ask how fast this
+separation can vanish as the number \(n\) of events grows. If each
+measurement has at most three outcomes, the smallest possible distance
+in the maximum norm is \(2^{-\Theta(n)}\). The upper bound uses real
+projections in dimension seven and vertices whose positive entries stay
+bounded away from zero. To identify the source of the exponential
+dependence we count incidences beyond the first two uses of each event.
+With a budget \(b\) for these incidences, \(0\le b\le n\), the worst
+distance lies between \(c n^{-2}e^{-Cb}\) and \(C'n^{-2}e^{-c'b}\) for
+universal positive constants. The lower bound holds for arbitrary
+measurement sizes. The construction uses only triples, with at most
+three occurrences per event. When every event occurs at most twice and
+every zero of the vertex occurs only once, the minimum distance is
+\(\tan^2(\pi/n)\) for \(n\equiv2\pmod4\), \(n\ge6\), and its leading
+term for arbitrary large \(n\) is \(\pi^2/n^2\).
+
+\section{1. Introduction}\label{introduction}
+
+The budget counts appearances of an event after its second appearance. Thus a bounded budget allows the number of measurements to grow. Theorem 1 gives inverse-square separation in that regime, while a budget proportional to the number of events permits exponentially small separation. Proposition 3 treats the distinct completing events separately, since identifying two such events imposes a common projection in both measurements.
+
+
+Consider a list of complete measurements. A label appearing in two
+measurements denotes exactly the same event. Normalization and
+positivity define a polytope of probability assignments. Projective
+models form a subset with a striking exclusion property. Sujan and
+Kunjwal {[}1, Theorem 2 and Corollary 1{]} rule out every
+indeterministic vertex. This leaves a quantitative question. Does a
+restriction to at most three outcomes per measurement guarantee that at
+least one probability has to change by an inverse polynomial in the
+number of events?
+
+The distinction matters even for vertices with simple rational
+coordinates. We construct an assignment whose internal probabilities are
+thirds. The measurement equations transport a six-dimensional space of
+perturbations without error. At the last step, six independent
+constraints eliminate all perturbations of the assignment. The
+projectors violate none of the measurement equations, yet the effect of
+those last constraints on their probabilities can be exponentially
+small.
+
+The underlying resource is reuse. A long cycle of events used twice can
+spread an angular discrepancy over many measurements. It cannot amplify
+a linear perturbation exponentially. A small number of highly reused
+events changes the conditioning of the equations. We quantify the two
+effects separately and combine them in a single family.
+
+
+\subsection{Main contributions}\label{main-contributions}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2523}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5234}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2243}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Result
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hypotheses and conclusion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Proof
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Uniform separation & Arbitrary row sizes, reuse budget \(b\). Explicit
+bound in Theorem 1. & Section 4 \\
+Matching scales & Triples, degree at most three, real dimension seven.
+Inverse square in \(n\) times exponential in \(b\). & Sections 5--7 \\
+Three-outcome question & Without a reuse cap the worst distance is
+exponential in \(n\). & Corollary 2 \\
+Odd-cycle optimum & Zero budget, each zero used once. Exact optimum for
+\(n\equiv2\pmod4\), leading constant \(\pi^2\) for all large \(n\). &
+Section 7 \\
+\end{longtable}
+}
+
+\subsection{Prior work comparison}\label{prior-work-comparison}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2051}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4188}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3761}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ingredient or earlier conclusion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Role here
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Acín et al.~{[}2{]} & Hypergraph normalization and shared events & We
+vary the incidence counts of a scenario. \\
+Sujan and Kunjwal {[}1{]} & Exact exclusion for projective measurements
+& We estimate the infimum of the distance across scenarios. \\
+Amy et al.~{[}3{]} & Reduction of dyadic denominators & We realize frame
+updates by complete measurements. \\
+Cabello et al.~{[}4, p.~3{]} & Graph bounds for exclusive events & We
+also count all completing outcomes and allow shared labels. \\
+Araújo et al.~{[}5{]} & Sharp quantum bound and rays for an odd cycle &
+We count all completing labels and optimize over the possible cycle
+lengths. \\
+\end{longtable}
+}
+
+\section{2. Mathematical setup}\label{mathematical-setup}
+
+Let \(H=(V,E)\) have \(n\) events and a family of nonempty contexts
+covering \(V\). A context is a set, with no repeated label. Write \(A\)
+for the incidence matrix with rows indexed by contexts. Put \[
+ {\cal G}(H)=\{p\in\mathbb R^V:p\ge 0,\ Ap=\mathbf 1\}.
+\] An indeterministic vertex is an extreme point of this polytope with
+at least one entry in \((0,1)\). Take a finite-dimensional Hilbert
+space, a state \(\rho\) and projections \(P_i\) satisfying
+\(\sum_{i\in e}P_i=I\) for each context \(e\). Define \(\mathcal Q(H)\)
+by all vectors \(q_i=\operatorname{Tr}(\rho P_i)\), allowing any finite
+dimension. Within a row the projections are pairwise orthogonal. Indeed,
+sandwich the normalization by any row projection and use positivity of
+all the other compressed terms. Across rows the same label always uses
+the same projection. Zero projections and coincident projections on
+different labels are permitted, as in {[}1, Definition 7{]}. Definition
+7 does not specify a dimension bound. The finite-dimensional convention
+follows the quantitative question studied here. All lower bounds also
+hold on arbitrary Hilbert spaces for trace-class states, since a density
+operator admits a purification via its countable nonzero spectral
+decomposition and our vector estimates use only finitely many rows. The
+upper bounds still use dimension seven.
+
+Let \(\deg i\) count contexts containing event \(i\), and set \[
+ B(H)=\sum_{i\in V}(\deg i-2)_+,\qquad
+ d(n,b)=\inf_{H,p,q}\|p-q\|_\infty .
+\] Here \(|V|=n\), \(B(H)\le b\), \(p\) is an indeterministic vertex and
+\(q\in\mathcal Q(H)\). We discard empty choices. Let \(d_3(n)\) denote
+the analogous infimum with contexts of size at most three and no
+restriction on \(B(H)\). These definitions make no assumption that the
+optimizing dimension or state exists.
+
+\section{3. Main results and proof
+strategy}\label{main-results-and-proof-strategy}
+
+\textbf{Theorem 1.} For every nonnegative integer budget \(b\), \[
+ d(n,b)\ \ge\
+ \frac{1}{(b+2)^2(1+3b\,3^b)^2(2n+b)^2}.
+ \tag{1}
+\] There are absolute positive constants \(c,C,c',C'\) such that for all
+sufficiently large \(n\), uniformly in the integers \(0\le b\le n\), \[
+ c n^{-2}e^{-Cb}\le d(n,b)\le C'n^{-2}e^{-c'b}.
+ \tag{2}
+\] The upper bound holds even if every row has size three, every column
+has degree at most three, and only real projections in dimension seven
+are allowed.
+
+\textbf{Corollary 2.} For all sufficiently large \(n\), \[
+ \frac{1}{3n^2 3^n}\le d_3(n)\le
+ \frac{4^{1-k}}{18-3\cdot4^{1-k}},
+ \qquad k=\left\lfloor\frac{n-24}{6408}\right\rfloor .
+ \tag{3}
+\] In particular \(d_3(n)=2^{-\Theta(n)}\). This answers the
+inverse-polynomial question in the negative. The question is a
+quantitative extension of {[}1{]}, with the three-outcome restriction
+imposed here.
+
+\textbf{Proposition 3.} For \(r\in\{1,2\}\) let \(d^{(r)}(n,0)\) be the
+infimum defining \(d(n,0)\) with the further restriction that each event
+with \(p_i=0\) belongs to at most \(r\) contexts. Here \(n\) counts all
+events and the context sizes are unrestricted. For every \(n\) admitting
+such a triple \((H,p,q)\), \[
+ d^{(r)}(n,0)\ge\frac{\pi^2}{r n^2},
+ \qquad \lim_{n\to\infty} n^2 d^{(1)}(n,0)=\pi^2.
+ \tag{4}
+\] Moreover, for each odd integer \(M\ge3\), \[
+ d^{(1)}(2M,0)=\tan^2\left(\frac{\pi}{2M}\right).
+\]
+
+The proof of (1) removes the low-degree columns exactly before
+estimating any determinants. The construction for (2) has two lengths.
+The first produces exponentially close directions while preserving the
+dimension of the perturbation space. The second subdivides the small
+angle to gain an inverse square. To prove (3) we can omit the
+subdivision and the degree restriction. The zero-budget geometry in (4)
+also supplies the bounded-budget examples for (2).
+
+\section{4. Stability of the measurement
+equations}\label{stability-of-the-measurement-equations}
+
+\subsection{4.1. The fractional
+coordinates}\label{the-fractional-coordinates}
+
+By the support criterion {[}2, Theorem 2.5.3{]}, at a feasible \(p\) the
+columns indexed by its support are independent exactly when \(p\) is a
+vertex. A nonzero dependence allows small perturbations in both
+directions. Conversely, a convex decomposition must be zero where \(p\)
+is zero and the equations then determine both summands uniquely.
+
+Take the \(s>0\) fractional columns and all \(m\) rows incident with
+them. These columns have full rank, so \(m\ge s\). None of these rows
+contains an entry equal to one. Every row has at least two fractional
+entries and the total number of fractional incidences is at most
+\(2s+b\). Thus each row has at most \(b+2\) fractional entries. Put
+\(a=1/(b+2)\). At least one fractional entry belongs to \([a,1-a]\).
+Otherwise each such row has exactly one entry above \(1-a\), since
+entries below \(a\) cannot sum to one. Rounding these large entries to
+one and the other fractional entries to zero contradicts uniqueness on
+the support.
+
+\subsection{4.2. A sparse inverse
+estimate}\label{a-sparse-inverse-estimate}
+
+The nullity criterion for an unsigned incidence matrix is classical
+{[}6, Proposition 9{]}. For related half-integrality and cycle structure
+in matching scenarios and in the 2Reg construction, see {[}2,
+Proposition 9.4.1(c){]} and {[}7, Theorem 5{]}, respectively. We need
+quantitative control of the inverse after the high-degree columns have
+been separated.
+
+Choose \(s\) independent rows to form a square matrix \(M\) on the
+fractional columns. For a Hilbert-space-valued right hand side \(y\),
+set \(Y=\sum_j\|y_j\|\). We claim \[
+ Mx=y\quad\Longrightarrow\quad
+ \max_i\|x_i\|\le (1+3b\,3^b)Y.
+ \tag{5}
+\]
+
+Call the \(h\) columns of weight \(d_i>2\) heavy. Then \(h\le b\) and
+\(\sum_{\rm heavy}d_i\le 3b\). Interpret each other column as an edge on
+the row vertices if its weight is two and as a half-edge if its weight
+is one. No column vanishes. Within each connected component the number
+of light columns cannot exceed the number of vertices, by independence.
+The possibilities are a tree, a tree with one half-edge, and a unicyclic
+graph without half-edges. An even cycle gives a dependence by
+alternating signs, so only odd cycles occur. Isolated vertices are
+included among the trees.
+
+Each tree with no half-edge contributes one left null vector for the
+light columns, with signs alternating between the two colors. These
+vectors have disjoint supports. The number of such trees is \(h\) by
+counting the deficits of columns in the components. Thus their signed
+sums eliminate all light columns and yield an invertible integer matrix
+\(T\) on the heavy columns. Indeed, the signs span the full left kernel,
+so any kernel vector of \(T\) could be completed with light coefficients
+to a kernel vector of \(M\).
+
+The column one-norms of \(T\) are bounded by \(d_i\). Each cofactor has
+magnitude at most \(\prod_{\rm heavy} d_i\le3^b\), by the determinant
+bound by column lengths and \(d\le3^{d-2}\) for integers \(d\ge3\). The
+determinant of \(T\) has magnitude at least one. The sum of the norms of
+the signed right hand sides is at most \(Y\). Consequently each heavy
+unknown has norm at most \(3^bY\). With the heavy terms moved to the
+right, the total norm is at most \((1+3b\,3^b)Y\).
+
+In a tree, solve towards a root, using the half-edge endpoint as root if
+present. Every edge value is a signed sum over one subtree. The
+half-edge value uses the whole tree. In the remaining case first
+eliminate all trees attached to the cycle. The cycle equations have form
+\(x_{j-1}+x_j=y'_j\) and alternating substitution gives each \(x_j\) as
+half a signed sum of all \(y'_j\). Each such right hand side uses a
+disjoint group of original rows. This proves (5), including \(h=0\) when
+the heavy step is omitted.
+
+\subsection{4.3. From probabilities to
+vectors}\label{from-probabilities-to-vectors}
+
+Purify the state to a unit vector \(\psi\), tensoring the projections
+with an identity. For \(\epsilon=\|q-p\|_\infty\) and the fractional
+columns set \(x_i=(P_i-p_iI)\psi\). Then \[
+ (Mx)_e=-\sum_{i\in e:\,p_i=0} P_i\psi .
+\] Every summand has norm at most \(\sqrt\epsilon\), and there are at
+most \(2n+b\) incidences in total. At the interior entry of Section 4.1,
+\(\|x_i\|\ge a\) by the spectrum of a projection. Applying (5) proves
+(1), hence the lower side of (2) for \(b\le n\).
+
+For rows of size at most three we can take \(a=1/3\) by the same
+rounding proof. Each selected row contains at least two fractional
+labels, leaving at most one zero label. Hence its right hand side has
+norm at most \(\sqrt\epsilon\). Directly bounding every cofactor of
+\(M\) by \(3^{(s-1)/2}\) gives \(1/3\le s3^{(s-1)/2}\sqrt\epsilon\).
+This proves the lower side of (3).
+
+\section{5. Transporting six degrees of
+freedom}\label{transporting-six-degrees-of-freedom}
+
+We now build examples. Work in \(\mathbb R\psi\oplus\mathbb R^6\) with
+state \(\psi\). A main event indexed by a unit direction
+\(u\in\mathbb R^6\) has assigned probability \(1/3\) and projection onto
+\[
+ r_u=\frac{\psi}{\sqrt3}+\sqrt{\frac23}\,u .
+\] Write \(f\) for a homogeneous perturbation of the row equations
+vanishing on every event assigned zero. The test for a vertex is that
+every such \(f\) vanishes. Each auxiliary label introduced below is
+fresh unless sharing is expressly required.
+
+\subsection{5.1. Turning a triangle into complete
+measurements}\label{turning-a-triangle-into-complete-measurements}
+
+If \(u+v+w=0\), the pairwise inner products are \(-1/2\). The three rays
+are orthonormal and their span contains \(\psi\). For each prescribed
+triangle use three new events \(S,T,Z\) and rows \[
+ \{u,v,T\},\quad\{S,T\},\quad\{S,w,Z\}.
+\] Set \(P_S=P_u+P_v\), \(P_T=I-P_S\) and \(P_Z=I-P_S-P_w\), with
+assigned probabilities \(2/3,1/3,0\). The probabilities are exact and
+every row is complete, including on the four-dimensional space
+orthogonal to the three rays. The three equations with \(f(Z)=0\) are
+equivalent to \[
+ f(u)+f(v)+f(w)=0,\quad f(S)=f(u)+f(v),\quad f(T)=-f(S).
+\]
+
+\subsection{5.2. Rigidity of a frame}\label{rigidity-of-a-frame}
+
+For an orthonormal basis \(g_1,\ldots,g_6\), take the 60 normalized
+roots of type \(D_6\), \[
+ u_{ij}(a,b)=(a g_i+b g_j)/\sqrt2,\quad i<j,\quad a,b\in\{-1,1\}.
+\] Use the preceding measurements for each of the 160 relations \[
+ u_{ij}(a,b)+u_{jk}(-b,c)+u_{ik}(-a,-c)=0,\qquad i<j<k.
+\]
+
+\textbf{Lemma 4.} Every permitted perturbation on the main labels has
+the form \(f(u)=\langle z,u\rangle\) for a unique \(z\in\mathbb R^6\).
+
+\emph{Proof.} Write
+\(f(u_{ij}(a,b))=c_{ij}+a x_{ij}+b y_{ij}+ab t_{ij}\). Allow the reverse
+ordering of a pair by exchanging the signs and indices. The relations
+are invariant as a set under permutations of the coordinates, since
+opposite signs meet at each index. Comparing products of two signs gives
+\(t_{ij}=0\). Comparing a single sign shows that its coefficient depends
+only on the coordinate carrying it. It remains to eliminate the
+constants. They satisfy \(c_{ij}+c_{jk}+c_{ik}=0\). Fix distinct
+\(k,l\). For any two other distinct indices \(i,j\), subtracting the two
+triangle equations gives \[
+ c_{ik}-c_{il}=-(c_{jk}-c_{jl}).
+\] At least three other indices are available, so all these differences
+vanish. Symmetry makes every constant equal and the triangle sum makes
+it zero. The remaining single-sign coefficients, multiplied by
+\(\sqrt2\), are the coordinates of \(z\). Every linear functional works
+by construction. \(\square\)
+
+\subsection{5.3. Changing frames}\label{changing-frames}
+
+Start with six labeled orthogonal unit vectors \(e_i\). Choose three
+pairs of coordinates and, within each pair, take \(g\) to be the
+normalized sum and difference of its two \(e\) vectors. The roots
+include \(\pm e_i\) and every vector with four entries \(\pm1/2\) on the
+union of any two pairs and zero elsewhere. We may choose those four
+coordinates at will. Hence the block contains both signs of each vector
+of a new frame obtained by right multiplication by \(DH\), with \(D\)
+any diagonal sign matrix and \(H\) the identity off the four coordinates
+and equal there to \[
+ H_4=\frac12
+ \begin{pmatrix}
+ 1&1&1&1\\
+ 1&1&-1&-1\\
+ 1&-1&1&-1\\
+ 1&-1&-1&1
+ \end{pmatrix}.
+\] We may also omit \(H\). Identify exactly the six positive input
+labels with the selected output frame of the preceding block. Coincident
+directions elsewhere do not entail identification. Lemma 4 forces the
+same \(z\) in all blocks sharing a frame, since six basis values
+determine it. Each block adds exactly \(54+3\cdot160=534\) events.
+
+\subsection{5.4. Small differences in six independent
+directions}\label{small-differences-in-six-independent-directions}
+
+For \(k\ge1\), choose integers \(a,b',c,d\) with
+\(a^2+(b')^2+c^2+d^2=4^k-1\) by Lagrange's four-square theorem. The two
+unit vectors \[
+ 2^{-k}(\pm1,a,b',c,d,0)
+\] differ by \(2^{1-k}e_1\). Each is available after \(k\) frame
+changes. Here is the denominator reduction, adapted from the synthesis
+method of {[}3, Lemmas 1--3{]}.
+
+If \(\|x\|^2=4^j\) for \(x\in\mathbb Z^6\) and \(j>0\), there are zero
+or four odd coordinates by reduction modulo four. In the latter case
+choose \(D\) to make the odd entries congruent to one modulo four. Every
+row of \(2H_4\) then has dot product divisible by four with these
+entries. Hence \(HDx\) is even on all coordinates. With no odd entries
+use \(H=D=I\). Now \(x'=HDx/2\) is integral of squared length
+\(4^{j-1}\), and \[
+ x/2^j=DH(x'/2^{j-1}).
+\] Iterating gives a product of \(k\) frame updates in the order
+recorded, applied to a signed coordinate vector. The last block contains
+either sign.
+
+Permute coordinates and repeat for all six axes. The twelve paths share
+just the initial six labels across paths. Within each path we pass on
+the chosen frame at every step. Their terminal directions satisfy \[
+ u_i-v_i=2^{1-k}e_i,\qquad i=1,\ldots,6 .
+ \tag{6}
+\] All rows so far have exact probabilities, and all permitted
+perturbations use a common \(z\).
+
+\section{6. Closing the paths}\label{closing-the-paths}
+
+\subsection{6.1. A small discrepancy with an exact row
+sum}\label{a-small-discrepancy-with-an-exact-row-sum}
+
+For two distinct nearby directions \(x,y\), put \(D_0=\|x-y\|^2\le1\).
+Let \(\Pi\) project onto the span of \(r_x,r_y\). Introduce three events
+with \[
+ P_W=I-\Pi,\quad P_{Z_x}=\Pi-P_x,\quad P_{Z_y}=\Pi-P_y
+\] and assigned values \(2/3,0,0\), respectively. Use \(\{x,W,Z_x\}\)
+and \(\{y,W,Z_y\}\). Each is a complete measurement. The perturbation
+equations enforce \(f(x)=f(y)=-f(W)\). In particular the labels at the
+ends may have distinct projections.
+
+The ray inner product is \(\lambda=1-D_0/3\). The state has zero overlap
+with the ray difference. Its probability in the plane is
+\(2/[3(1+\lambda)]\) by normalizing the sum. Consequently both zero
+events have the same probability, exactly the amount by which \(W\)
+falls short, \[
+ q_{Z_x}=q_{Z_y}=\frac{2}{3(1+\lambda)}-\frac13
+ =\frac{D_0}{18-3D_0}\le\frac{D_0}{15}.
+ \tag{7}
+\] Apply this closure to (6). It requires \(\langle z,e_i\rangle=0\) for
+all six axes. Thus all perturbations vanish, including the auxiliary
+ones, and the assignment is a vertex. The count is
+\(6+12\cdot534k+18=6408k+24\). The maximum error is (7) with
+\(D_0=4^{1-k}\). Singleton contexts with projection \(I\) and assigned
+value one supply any missing events. This proves the upper side of (3).
+
+\subsection{6.2. Trading length for
+accuracy}\label{trading-length-for-accuracy}
+
+Instead divide the shorter unit-sphere arc between each terminal pair
+into \(T\ge1\) equal pieces. Insert a fresh main event at each internal
+subdivision point and apply the preceding closure to every piece. The
+equalities propagate through the chain, killing the same six
+coordinates. Every new perturbation is uniquely determined. The original
+chord has length \(2^{1-k}\), so the arc length is at most
+\((\pi/2)2^{1-k}\) by the chord formula. The squared chord of a piece
+therefore obeys \[
+ D_0\le\min\{1,\pi^2 4^{-k}/T^2\}.
+\] This proves an error upper bound of \(\pi^2 4^{-k}/(15T^2)\). The
+number of events is now \[
+ 6+6408k+6(T-1)+18T=6408k+24T.
+\] The chain interiors and \(W\) labels occur twice, the zero labels
+once. Each core triangle accounts for eight incidences. The total core
+incidence count is \(12k\cdot160\cdot8=15360k\) and just twelve endpoint
+uses are added to core labels by the chains. Put \(J=15360k+12\). Then
+\(B(H)\le J\).
+
+\subsection{6.3. Bounding both row and column
+sizes}\label{bounding-both-row-and-column-sizes}
+
+Split every label of degree \(h>2\) into \(h\) copies, using one per
+original occurrence. For each consecutive pair introduce a fresh
+complement event and two binary rows, each pairing one copy with that
+complement. Copies inherit the original projection and probability, and
+the complement uses their complements. The equations enforce equal copy
+values. Any perturbation vanishing on the new zero entries descends to
+an old perturbation and is uniquely recovered from it. The two outside
+copies have degree two and internal copies degree three. This preserves
+the excess \(h-2\) and adds \(2(h-1)\) events.
+
+Finally complete each binary row with its own fresh event of value zero
+and projection zero. Fixing all new zeros in a perturbation recovers the
+preceding equations. This preserves the vertex, though allowing the new
+entries to vary need not preserve the entire old polytope. There were
+\(1920k\) original binary rows. To fill out \(n\), use independent
+deterministic triples, or pairs of triples sharing exactly one
+probability-one label, adding three or five labels at a time. Every
+integer at least eight is a sum of threes and fives. Use \(I\) on the
+certain label and zero elsewhere. These blocks add no excess and have no
+perturbation on their supports.
+
+\textbf{Exact count.} For \(k,T\ge1\) the core has \(N=6+12k\cdot54\)
+main labels. In one frame each root occurs in eight triangles, since the
+third index has four choices and its sign has two. Identification of a
+frame preserves all these incidences because the auxiliary labels in
+each triangle are fresh. Including the twelve endpoint uses, the main
+labels have total degree \(D=12k\cdot160\cdot3+12\). They are exactly
+the labels of degree above two. Hence the excess is \(D-2N=4464k\). The
+splitting adds \(2(D-N)\) events and the same number of binary rows.
+After completing those rows and the original \(1920k\) binary rows, the
+exact event count before padding is \[
+ 6408k+24T+4(D-N)+1920k=28776k+24T+24 .
+\] Thus for \(40000\le b\le n\) one can take
+\(k=\lfloor b/40000\rfloor\) and \(T=\lfloor n/128\rfloor\). The excess
+is at most \(b\) and the event count is at most \(0.9069n+24\), leaving
+at least eight slots for padding. Since \(T\ge n/256\), (2) holds with
+\(c'=(\log4)/40000\) after adjusting \(C'\). For \(0\le b<40000\) use
+Section 7 and absorb the factor \(e^{c'b}\le4\) into \(C'\). The
+assertion is asymptotic in \(n\). The padded odd-cycle construction is
+available from \(n=14\) on.
+
+\section{7. Zero excess and the odd-cycle
+optimum}\label{zero-excess-and-the-odd-cycle-optimum}
+
+At \(b=0\), the fractional columns and their incident rows in Section
+4.1 have the same cardinality. All row and column weights in this
+submatrix equal two. Regard each such row as an edge between its two
+fractional events. The components are cycles. An even cycle would admit
+an alternating dependence, so every cycle is odd and its fractional
+probabilities are all \(1/2\).
+
+Fix one cycle of odd length \(m\ge3\), with events indexed modulo \(m\).
+Write \(c_m=\cos(\pi/m)\). We first give a spectral proof of the
+familiar odd-cycle bound, corresponding for \(m\ge5\) to the odd case of
+{[}5, Theorem 3{]} with observables \(2P_j-I\). The argument also covers
+\(m=3\) and projections of arbitrary rank. With the purification of
+Section 4.3 set \[
+ v_j=P_j\psi,\qquad \bar v=m^{-1}\sum_j v_j,\qquad
+ S=\sum_j\|v_j\|^2=\sum_j q_j .
+\] Use the real part of the inner product. Orthogonality in a row gives
+\(\langle v_j,v_{j+1}\rangle=0\). The cycle adjacency matrix has
+eigenvalues \(2\cos(2\pi h/m)\) for \(0\le h<m\), by the discrete
+Fourier basis, so its least eigenvalue is \(-2c_m\). Applying this bound
+to the centered vectors \(v_j-\bar v\) in each coordinate of their
+finite-dimensional span gives \[
+ \begin{aligned}
+ 0=\sum_j\langle v_j,v_{j+1}\rangle
+ &\ge m\|\bar v\|^2-c_m(S-m\|\bar v\|^2)\\
+ &\ge (1+c_m)S^2/m-c_m S .
+ \end{aligned}
+\] The second inequality uses \(\langle\psi,\bar v\rangle=S/m\). Hence
+\(S\le m c_m/(1+c_m)\).
+
+Every other label in these \(m\) rows has \(p_i=0\). Each such
+occurrence contributes at most \(\epsilon=\|p-q\|_\infty\) to the row
+probability, and the \(n-m\) labels outside the cycle account for at
+most \(r(n-m)\) such occurrences. Consequently \[
+ r(n-m)\epsilon\ \ge\ \sum_j (1-q_j-q_{j+1})
+ =m-2S\ \ge\ m\tan^2\left(\frac{\pi}{2m}\right)>0.
+ \tag{8}
+\] In particular \(n=m\) precludes a projective model. Since
+\(\tan x\ge x\) for \(0\le x<\pi/2\) and \(4m(n-m)\le n^2\), (8) gives
+the lower bound in (4).
+
+Suppose \(r=1\) and \(n=2M\) for odd \(M\ge3\). If \(m=M\), (8) gives
+\(\epsilon\ge\tan^2(\pi/(2M))\). Otherwise \(|M-m|\ge2\) and
+\(m(2M-m)\le M^2-4\). Writing \(x=\pi/(2M)\), we obtain \[
+ \epsilon\ge \frac{\pi^2}{4(M^2-4)}
+ >\frac{x^2}{1-x^2}\ge\tan^2 x.
+\] Indeed \(\pi^2/4<4\) and \(\sin^2 x\le x^2<1\). Thus the optimal
+cycle length at this event count must be \(M\) if the bound is attained.
+
+For any odd \(m\ge3\), take one cycle and complete each row with its own
+distinct zero event. Use the standard rays of {[}5, p.~4{]}, permuting
+coordinates and embedding in dimension seven. Put
+\(\theta_j=j(\pi-\pi/m)\) and take unit vectors \[
+ \frac{1}{\sqrt{1+c_m}}(\cos\theta_j,\sin\theta_j,\sqrt{c_m}).
+\] They close after \(m\) steps and successive rays are orthogonal. The
+completing projection is the entire orthogonal complement of each
+neighboring pair. With the third axis as state each main probability is
+\(c_m/(1+c_m)\), so its error is half the probability of the completing
+event. The latter is \[
+ \frac{1-c_m}{1+c_m}=\tan^2\left(\frac{\pi}{2m}\right).
+\] Uniqueness on the odd cycle after fixing the zeros proves
+extremality. Taking \(m=M\) attains the claimed value at \(2M\) events.
+
+For arbitrary \(n\ge14\) take the largest odd \(m\) with \(2m\le n-8\)
+and pad as in Section 6.3. The padding uses every zero label only once.
+Now \(m=n/2+O(1)\), so (4) follows from the lower bound and
+\(\tan x/x\to1\) as \(x\to0\). These examples also give (2) for
+\(b<40000\) on increasing \(C'\) by a constant factor.
+
+\section{8. Discussion and conclusion}\label{discussion-and-conclusion}
+
+Even when every probability at a vertex is a multiple of one third, the
+precision needed to exclude a projective explanation may be exponential
+in the number of events. The lower estimate identifies a structural
+reason. The low-degree part of the equations propagates signed sums
+without exponential amplification. The number of remaining incidences
+controls the determinant estimate. On the construction side, each
+repeated frame update reduces the terminal separation, while subdivision
+distributes the angular mismatch at no additional excess.
+
+For bounded \(b\) the rate is \(\Theta(n^{-2})\). For \(b=O(\log n)\)
+there is a uniform inverse-polynomial lower bound. If
+\(b/\log n\to\infty\) with \(b\le n\), the infimum falls below every
+inverse polynomial. The exponential rates in (2) have different
+constants. Even at \(b=0\) we have only
+\(\pi^2/2\le\liminf n^2 d(n,0)\le\limsup n^2 d(n,0)\le\pi^2\) when
+completing events may be shared. A shared label must use exactly one
+projection in its two rows. The distinct-completion example does not
+settle whether this constraint permits a smaller limiting constant.
+
+\section{Appendix A. Robustness with imperfect
+measurements}\label{appendix-a.-robustness-with-imperfect-measurements}
+
+A model allowing arbitrary effects \(0\le E_i\le I\) can reproduce every
+assignment with \(E_i=p_iI\). An extension thus needs a quantitative
+measure of sharpness. On a purified state let
+\(q_i=\langle E_i\rangle\), \(\nu=\max_i\langle E_i-E_i^2\rangle\) and
+require \(\|(\sum_{i\in e}E_i-I)\psi\|\le\eta\) on each row. Put
+\(a=1/(b+2)\). Then \[
+ \sqrt{(a^2-\nu)_+}\le(1+3b\,3^b)
+ \left[(2n+b)\sqrt{\epsilon}+n\eta\right].
+\] Indeed, the interior coordinate of Section 4.1 has \[
+ \|(E_i-p_i I)\psi\|^2
+ =(1-2p_i)q_i+p_i^2-\langle E_i-E_i^2\rangle\ge a^2-\nu
+\] by minimizing the affine term over \(q_i\in[0,1]\). At zero
+coordinates \(\|E_i\psi\|\le\sqrt\epsilon\) since \(E_i^2\le E_i\). The
+\(s\le n\) selected rows contribute at most \(s\eta\) additional total
+norm in (5). This explains both the vector form of the residual and the
+need for the sharpness correction.
+
+\section{Appendix B. Evidence, formalization and
+disclosure}\label{appendix-b.-evidence-formalization-and-disclosure}
+
+All arguments above are analytic. As a finite check, the matrix of
+triangle relations in Lemma 4 has 160 rows and 60 columns. Integer
+elimination modulo 1009 gives rank 54, matching the six independent
+coordinate functionals. This check is reproducible by creating one row
+with three ones for each index triple and each sign triple in Section
+5.2, and reducing over the prime field. The signed-coefficient proof in
+Lemma 4 does not depend on that calculation.
+
+An independent reconstruction with \(k=2\) and \(T=1\) after splitting
+and completing the rows gives 57,600 events, 31,992 contexts and 29,448
+supported columns. Elimination modulo 1,000,003 gives full column rank
+on this support. The maximum probability error is \(1/69\). The finite
+check and the spectral argument of Section 7 are outside the Lean
+coverage.
+
+The accompanying research archive includes local Lean 4.19 checks in the
+namespace \textbf{SweepEight}. The declarations
+\textbf{inverse\_entry\_bound}, \textbf{separation},
+\textbf{interpolated\_error}, \textbf{single\_degree} and
+\textbf{product\_degrees} address a weighted norm estimate, scalar
+inequalities and degree products. They use propositional extensionality,
+classical choice and quotient soundness. \textbf{Core263.lean} checks
+the triangle gadget and the exact frame characterization from the
+ordered triangle equations, including the elimination of spurious
+constants. The perturbative estimates, realization by measurements,
+gluing and asymptotic theorem remain analytic proofs.
+
+\textbf{AI Use Disclosure.} At Jinfu Gu's direction, OpenAI Codex
+(GPT-6) and parallel Codex agents assisted with the mathematical
+constructions, proof development, literature checks, adversarial review,
+verification scripts and manuscript preparation. Codex agents ran the
+finite checks and the local Lean checks reported in the research
+archive. These checks do not certify the full results. Human author
+review and external peer review are pending.
+
+\section{References}\label{references}
+
+{[}1{]} Sujan V.K and Ravi Kunjwal. \emph{No-go theorem for quantum
+realization of extremal correlations}.
+\href{https://arxiv.org/abs/2509.14879v1}{arXiv:2509.14879v1}, 2025.
+
+{[}2{]} Antonio Acín, Tobias Fritz, Anthony Leverrier and Ana Belén
+Sainz. \emph{A Combinatorial Approach to Nonlocality and Contextuality}.
+\href{https://arxiv.org/abs/1212.4084}{arXiv:1212.4084}, 2012.
+
+{[}3{]} Matthew Amy, Andrew N. Glaudell, Sarah Meng Li and Neil J. Ross.
+\emph{Improved Synthesis of Toffoli-Hadamard Circuits}.
+\href{https://arxiv.org/abs/2305.11305}{arXiv:2305.11305}, 2023.
+
+{[}4{]} Adán Cabello, Simone Severini and Andreas Winter.
+\emph{Graph-Theoretic Approach to Quantum Correlations}.
+\href{https://arxiv.org/abs/1401.7081}{arXiv:1401.7081}, 2014.
+
+{[}5{]} Mateus Araújo, Marco Túlio Quintino, Costantino Budroni, Marcelo
+Terra Cunha and Adán Cabello. \emph{All noncontextuality inequalities
+for the n-cycle scenario}.
+\href{https://arxiv.org/pdf/1206.3212\#page=4}{arXiv:1206.3212, p.~4},
+2012.
+
+{[}6{]} Roger E. Behrend. \emph{Fractional Perfect b-Matching Polytopes.
+I. General Theory}.
+\href{https://arxiv.org/pdf/1301.7356\#page=16}{arXiv:1301.7356,
+Proposition 9}.
+
+{[}7{]} Ravi Kunjwal. \emph{Hypergraph framework for irreducible
+noncontextuality inequalities from logical proofs of the Kochen-Specker
+theorem}.
+\href{https://arxiv.org/pdf/1805.02083\#page=12}{arXiv:1805.02083,
+Theorem 5}.
+
+\end{document}

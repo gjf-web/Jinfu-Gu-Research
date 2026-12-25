@@ -1,0 +1,1150 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={From local tensor inequalities to heralded erasure recovery in PEPS},
+  pdfauthor={Jinfu Gu},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\ifXeTeX
+\special{pdf:trailerid [ <a742e282a33e36ef49065d97ad8df6e0> <a742e282a33e36ef49065d97ad8df6e0> ]}
+\fi
+\ifPDFTeX
+\pdftrailerid{}
+\pdftrailer{/ID [ <a742e282a33e36ef49065d97ad8df6e0> <a742e282a33e36ef49065d97ad8df6e0> ]}
+\fi
+\ifLuaTeX
+\pdfvariable trailerid {[ <a742e282a33e36ef49065d97ad8df6e0> <a742e282a33e36ef49065d97ad8df6e0> ]}
+\fi
+
+\title{From local tensor inequalities to heralded erasure recovery in
+PEPS}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Relative boundary estimates by site percolation}
+\author{Jinfu Gu}
+\date{Review preprint \quad 26 December 2026}
+
+\widowpenalty=10000 \clubpenalty=10000
+\begin{document}
+\maketitle
+
+\section{Abstract}\label{abstract}
+
+When does a projected entangled pair state (PEPS) retain an unknown
+boundary input after erasure of a physical region? We give a sufficient
+condition involving one copy of each local Gram matrix. A product lower
+bound on its virtual legs defines a site percolation process. Connection
+probabilities control a two-sided operator inequality for the boundary
+Gram matrix, uniformly over entangled tests and a choice of positive
+normalization weight. For recovery we need only one direction. Averaging
+the left factors over independent successful cuts yields an exact
+heralded decoder on the retained sites with failure probability at most
+the independent crossing probability. This guarantee holds with an
+arbitrary reference and is sharp among bounds using only the crossing
+probability if the local dimensions are unrestricted. On square lattices
+the failure probability decays exponentially with separation for a fixed
+inner boundary when all local singular value ratios are at least
+\(2/3\). The estimates also admit singular tensors in bounded components
+under a stronger condition on the other sites. A common positive part of
+the reduced states yields dual bounds for a noncommuting filter. For
+explicitly listed rational tensors in the stated classes and fixed bond
+dimension, a deterministic algorithm approximates normalized local
+expectations in time polynomial in the input length and inverse additive
+error.
+
+\section{1. Introduction}\label{introduction}
+
+Two roles of the boundary comparison are worth distinguishing. Exact recovery on a flagged branch uses a lower bound in completely positive order. A certified interval for a normalized local observable needs control in both directions. The former permits a joint operation on the retained sites. The latter requires no implementation of that recovery operation. Neither result addresses arbitrary injective tensors without a quantitative hypothesis.
+
+
+Consider a tensor network with two sets of open legs. If the legs on one
+side carry a quantum input, how much can a distant region reveal about
+that input? One can compare local expectation values for pairs of
+boundary conditions. A recovery problem asks for more. After erasure,
+the surviving sites must return the input intact on a designated success
+branch, even when a reference holds its purification.
+
+The distinction appears already for probabilities. The distributions
+\((1-t,t)\) and \((1-2t,2t)\) approach each other as \(t\) decreases to
+zero, yet their rare events differ by a factor of two. There is a second
+obstruction in quantum systems. A matrix can be nonnegative on every
+product vector and negative on an entangled vector. The swap of two
+qubits gives an example. Our target is a relative operator inequality on
+the entire joint boundary. Section 5 shows how this inequality protects
+a reference and why even a small diamond norm error alone can give zero
+probability of exact recovery.
+
+The proof uses two explorations. From one side we compare how a local
+change affects the weights of two arbitrary tests. From the other side
+we expand the boundary operator into positive terms until a separating
+set appears or the exploration crosses the network. Each separating set
+gives a different product term. The first comparison controls its left
+factor, and an operator bound on the weight of each query controls the
+sum over all such sets.
+
+There is a shorter route when only the success probability is needed. We
+can choose the state appearing in the lower bound. We obtain it by
+sampling cut configurations according to independent site percolation.
+Proving that this choice works requires a comparison of the residual
+operators for a forced closure and a forced opening. The key step in
+Section 5.4 lets a vertex carry its cut matrix even as its open label
+exposes new neighbors.
+
+\subsection{Main Contributions}\label{main-contributions}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2453}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5566}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1981}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Result
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Assumptions and guarantee
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Relative factorization & One product lower bound per regular site. The
+estimate holds for every admissible positive weight, with no boundary
+dimension factor. & Theorem 1, Section 4 \\
+Trace matching & For a nonzero encoding restricted to its support, a
+two-sided channel comparison gives success at least \((1-c)/(1+d)\) when
+\(c<1\). & Theorem 2, Section 5 \\
+Exact recovery on success & Success is at least \(1-\beta\) for
+independent crossing probability \(\beta\). This is sharp over all
+finite networks of unrestricted dimensions. & Corollary 3, Section
+5.4 \\
+Uniform decay & Square lattice with activity at most \(5/9\), or bounded
+singular components and a smaller activity elsewhere. & Section 6 \\
+Certified expectations & Explicit dual intervals for the filter up to
+\(g=3/(5\sqrt5)\). Polynomial bit cost for local expectations at fixed
+bond dimension on the stated promise classes. & Sections 7--8 \\
+\end{longtable}
+}
+
+\subsection{Prior Work Comparison}\label{prior-work-comparison}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2047}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3701}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4252}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Earlier result or method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What changes here
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\href{https://doi.org/10.1214/aop/1176988728}{van den Berg and Maes} &
+Disagreement percolation bounds boundary influence in classical Markov
+fields. & The coupled variables select positive operators. An extra
+exploration treats joint quantum tests. \\
+\href{https://arxiv.org/html/2509.19963v2\#S3}{Harley, Witteveen and
+Malz} & Lemma 5 and Corollary 6 give a gap and local estimation for
+strong injectivity, with a sufficient square-lattice threshold of
+\(0.982\). & For estimation alone a ratio of \(2/3\) suffices here. We
+use no spectral gap along a tensor deformation. \\
+\href{https://arxiv.org/html/2603.17856v1\#S3}{Ono, Zhang and Po} &
+Convex optimization over environments, with explicit relaxations for
+matrix product states. & For a two-dimensional filter we bound the
+entire positive feasible set, including boundaries without
+extensions. \\
+\href{https://arxiv.org/html/2604.21919v2\#S3}{Midha et al.} & Belief
+propagation with cluster corrections for strongly injective tensors. &
+Local order and connectivity give a direct estimate for every positive
+boundary. \\
+\href{https://arxiv.org/abs/2206.05232}{Kukulski, Pawela and Puchała}
+and \href{https://arxiv.org/abs/2405.00105v2}{Hirche} & Probabilistic
+error correction and the quantum Doeblin coefficient. & We bound the
+completely positive replacement weight of the erased output from the
+tensors and geometry. \\
+\end{longtable}
+}
+
+Other nearby results have different quantifiers.
+\href{https://arxiv.org/abs/2612.16862v2}{Cheng} studies a Gaussian
+ensemble with success guarantees over the tensor draw. Here the input
+tensors are fixed. The boundary condition used by
+\href{https://arxiv.org/abs/1709.07691v2}{Kastoryano, Lucia and
+Perez-Garcia} to prove a bulk gap involves compatible factorizations on
+overlapping regions. Our comparison has two groups of ports and does not
+establish those hypotheses.
+
+\section{2. Mathematical setup}\label{mathematical-setup}
+
+All spaces are finite dimensional. Let \(B\) be a finite graph with an
+extra collection of open virtual legs. An internal edge \(e\) of
+dimension \(D_e\) carries the normalized vector \[
+ |\Phi_e\rangle=D_e^{-1/2}\sum_{i=1}^{D_e}|i\rangle|i\rangle .
+\] At site \(v\) a linear map \(A_v\) takes its virtual legs to a
+physical space. Tensoring the input legs with the internal edge vectors
+and applying all the maps defines \(F_B\). Write \[
+ G_v=A_v^\dagger A_v,\qquad
+ Z=F_B^\dagger F_B=J_B^\dagger\Big(\bigotimes_v G_v\Big)J_B,
+\] where \(J_B\) inserts only the edge vectors. In particular the
+contraction preserves positive semidefinite order in each argument when
+all other arguments are positive. Throughout, positive means positive
+semidefinite, and \(\preceq\) denotes this order.
+
+Divide \textbf{all} open legs into spaces \(\mathcal L\) and
+\(\mathcal R\). Let \(L\) and \(R\) denote the respective sets of
+incident sites. Other connections to the exterior must first be included
+in the model. A regular site has \(G_v\succ0\) and a product on its
+individual legs satisfying \[
+ D_v=\bigotimes_{e\ni v}D_{v,e},\qquad D_{v,e}\succ0,\qquad
+ (1-p_v)G_v\preceq D_v\preceq G_v,\qquad 0\le p_v<1.       \tag{1}
+\] A positive scalar multiplier may be included in the product. A defect
+may have any \(G_v\succeq0\). Give it \(p_v=1\) and leave its tensor
+intact. The word \emph{single-copy} refers to (1), which tests \(G_v\)
+itself. It imposes no replica symmetry on a tensor square.
+
+Use independent site percolation on \(B\) with probabilities \(p_v\).
+Paths include both endpoints. Define \[
+ \beta=\Pr(R\leftrightarrow L),\qquad
+ h_E(v)=\Pr(v\leftrightarrow E\text{ with }v\text{ forced open}).
+\] The forced probability is one for \(v\in E\), including a vertex of
+zero activity. On regular sites set \[
+ e_v=\frac{p_v h_L(v)}{2(1-p_v)},\qquad
+ d=\sum_{v\ {\rm regular}}h_R(v)e_v,\qquad c=\beta+d .      \tag{2}
+\] These numbers depend only on the graph and the promised local bounds.
+
+For a weight \(T\succeq0\) on \(\mathcal L\) define \[
+ K_T(X)=\operatorname{Tr}_{\mathcal L}[(T\otimes I)X],\qquad
+ \mu_T=\frac{\operatorname{Tr}_{\mathcal R}Z}{\operatorname{Tr}K_T(Z)},\qquad
+ M_T(X)=\mu_T\otimes K_T(X).                                \tag{3}
+\] We require \(\operatorname{Tr}K_T(Z)>0\). By cyclicity on the traced
+legs, \(K_T\) can be written by sandwiching with \(\sqrt T\) and taking
+a partial trace. In particular, \(M_T\) is a fixed positive linear map
+once \(Z,T\) have been chosen. It preserves \(K_T\) since
+\(\operatorname{Tr}T\mu_T=1\). For \(T=I\), \(M_T(Z)\) is the product of
+the marginals with the original total mass.
+
+\section{3. Main results}\label{main-results}
+
+\textbf{Theorem 1 (weighted boundary comparison).} For every network and
+weight as in Section 2, \[
+ (1-c)Z\preceq(1+d)M_T(Z),\qquad
+ (1-c)M_T(Z)\preceq(1+d)Z .                                \tag{4}
+\] In particular \(\pm(Z-M_T(Z))\preceq c(Z+M_T(Z))\). When \(c<1\), put
+\[
+ \alpha=\frac{1-c}{1+d}.
+\] Then \(\alpha M_T(Z)\preceq Z\preceq\alpha^{-1}M_T(Z)\). The
+comparison includes arbitrary jointly entangled tests on
+\(\mathcal L\otimes\mathcal R\).
+
+For the application, remove a physical region \(U\) from a larger region
+\(S\) and set \(B=S\setminus U\). All exterior legs of \(S\) belong to
+\(B\). The legs of \(B\) facing \(U\) form \(\mathcal L\), and the
+exterior legs form \(\mathcal R\). Assume \(F_S\ne0\) and define \[
+ G_S=F_S^\dagger F_S,\qquad \mathcal A=(\ker G_S)^\perp,\qquad
+ V=F_S G_S^{-1/2}\big|_{\mathcal A}.
+\] The inverse acts on the support. The map \(V\) is an isometry from
+the protected input space \(\mathcal A\) to the physical spaces of \(U\)
+and \(B\). Let \(\mathcal N(X)=\operatorname{Tr}_B VXV^\dagger\) be the
+channel to the erased sites. Write \(\Phi\preceq_{\rm CP}\Psi\) when
+\(\Psi-\Phi\) is completely positive.
+
+\textbf{Theorem 2 (heralded erasure recovery).} If the data for \(B\)
+satisfy \(c<1\), there is a state \(\rho_*\) on \(U\) for which \[
+ \alpha\mathcal R_{\rho_*}\preceq_{\rm CP}\mathcal N
+ \preceq_{\rm CP}\alpha^{-1}\mathcal R_{\rho_*},\qquad
+ \mathcal R_{\rho_*}(X)=\rho_*\operatorname{Tr}X .            \tag{5}
+\] An instrument acting on \(B\) recovers the input exactly on success,
+with input-independent probability at least \(\alpha\), including inputs
+entangled with an arbitrary reference. Its failure probability is at
+most \[
+ 1-\alpha=\frac{\beta+2d}{1+d}\le 2c .
+\] The region \(U\) may be disconnected. The decoder may act jointly on
+all retained sites. The theorem gives no bound on its circuit size.
+
+\section{4. Two explorations and the proof of Theorem
+1}\label{two-explorations-and-the-proof-of-theorem-1}
+
+We first take all Gram matrices positive definite, including those of
+defects. At a regular site expand \(G_v=D_v+E_v\), where
+\(0\preceq E_v\preceq p_vG_v\). Call \(D_v\) the cut choice and \(E_v\)
+the active choice. A defect is always active. Under any positive test on
+the remaining boundary, the two weights add to the parent weight.
+Conditional on a nonzero parent, the active probability is at most
+\(p_v\) by order preservation. This statement holds after any earlier
+choices. The actual labels can be strongly correlated.
+
+\subsection{4.1. The cost of forcing a
+cut}\label{the-cost-of-forcing-a-cut}
+
+Let \(C\) be a set of regular sites already forced to their cut choices.
+Leave the remaining sites unchanged. Denote this boundary matrix by
+\(Z_C\) and the corresponding normalized left factor by \(\mu_{T,C}\),
+using (3) with \(Z_C\). We claim \[
+ \pm(\mu_{T,C}-\mu_T)
+ \preceq \Big(\sum_{v\in C}e_v\Big)(\mu_{T,C}+\mu_T).       \tag{6}
+\]
+
+To add one new cut at \(v\), take any nonzero \(Y\succeq0\) on
+\(\mathcal L\) and set \[
+ q_Y=\frac{\operatorname{Tr}[(Y\otimes I)Z_{C\cup\{v\}}]}
+            {\operatorname{Tr}[(Y\otimes I)Z_C]} .
+\] Both \(q_Y\) and \(q_T\) lie in \([1-p_v,1]\). We prove \[
+ |q_Y-q_T|\le p_v h_L(v).                                  \tag{7}
+\] Keep site \(v\) unexpanded. With the other choices fixed, its local
+map may be taken to be \(\sqrt{G_v}\). The ratio is the expectation on
+this output of \(G_v^{-1/2}D_vG_v^{-1/2}\), whose spectral width is at
+most \(p_v\). Equivalently, the ratio at each node is the average of its
+child ratios using the denominator weights, since numerator and
+denominator each split linearly.
+
+Couple the tests \(Y\) and \(T\) by starting a common queue with \(L\).
+When a new site \(j\ne v\) is queried, use the same fresh uniform random
+number for both tests, comparing it to each test's own conditional
+active probability. A previously forced cut has probability zero of
+activity. Add unqueried neighbors if either side is active. Stop when
+the queue empties or reaches \(v\). Ignore children of zero probability.
+At a joint node, summing over the two labels on the other side leaves
+exactly the correct two child probabilities for the chosen side.
+Induction backwards through this finite tree proves that the mean
+terminal ratio on each side equals its initial ratio, even though the
+query order depends on both histories.
+
+If the queue empties, all \(L\) sites have been queried and each edge
+from the queried set to the unqueried set has a common cut at its
+queried endpoint. Each leg of that cut contributes its own fixed factor.
+The component containing \(v\) therefore has identical weights up to a
+common scalar in the numerator and denominator of each experiment. The
+two terminal ratios agree. If the queue reaches \(v\), their difference
+is at most \(p_v\). Every preceding site of a discovery path then has
+its uniform number at most its own \(p_j\). Presampling one independent
+number per site bounds this event by \(h_L(v)\), proving (7).
+
+The new normalized test value divided by the old one equals \(q_Y/q_T\).
+Writing \(\eta=|q_Y-q_T|\), its relative discrepancy is \[
+ \frac{|q_Y-q_T|}{q_Y+q_T}
+ \le \frac{\eta}{2(1-p_v)+\eta}
+ \le \frac{p_v h_L(v)}{2(1-p_v)+p_v h_L(v)}
+ \le e_v .
+\] The first bound uses the lower of the two probabilities and their
+difference. Thus the penultimate expression may also be used in place of
+\(e_v\) throughout (2)--(6). For positive \(x,y\), the distance
+\(|x-y|/(x+y)\) is \(\tanh(|\log x-\log y|/2)\) and satisfies the
+triangle inequality by the addition formula. Summing the costs of
+successive cuts and testing against every rank-one \(Y\) proves (6).
+This estimate uses the same weight \(T\) in each denominator and costs
+no inverse eigenvalue of a boundary marginal.
+
+\subsection{4.2. Positive operator bounds for stopping
+events}\label{positive-operator-bounds-for-stopping-events}
+
+Now use a single deterministic exploration from \(R\). Query each site
+at most once, adding neighbors only for active choices. Stop with
+failure on an active site of \(L\) and with success when the queue
+empties. Leave unqueried sites at their original values. The positive
+leaf matrices \(Z_\omega\) sum to \(Z\). Denote the failures by
+\(\mathcal F\) and the leaves that queried \(v\) by \(\mathcal Q_v\).
+Then \[
+ \sum_{\omega\in\mathcal F}Z_\omega\preceq\beta Z,\qquad
+ \sum_{\omega\in\mathcal Q_v}Z_\omega\preceq h_R(v)Z.         \tag{8}
+\] Indeed, pair with any positive matrix on the \textbf{joint} boundary.
+After division by the parent weight, the leaf weights form the
+distribution from sequential sampling with each conditional activity at
+most \(p_v\). Failure requires an open crossing in the independent
+dominating process. Querying \(v\) requires an open predecessor path.
+The actual query event need not be increasing, since an earlier failure
+can preempt it. The existence of such a path is increasing. A zero total
+test weight makes all the leaf weights zero. This proves (8) by positive
+cone duality. The same inequalities hold after applying \(M_T\)
+throughout, since its left factor is fixed from the original \(Z\).
+
+To see why the distinction matters, let a root \(r\in R\) have two
+neighbors \(\ell\in L\) and \(v\), querying \(\ell\) first. Take
+\(G_r=I\), \(D_r=3I/4\), \(G_v=D_v=I\). On the left port at \(\ell\) set
+\(D_\ell=\operatorname{diag}(1,2)\) and \(E_\ell\) equal to \(2/9\)
+times the two-by-two all-ones matrix. Tensor these with identities on
+the other legs. The choice \(p_r=p_\ell=1/4\), \(p_v=0\) satisfies (1)
+since \(D_\ell-3E_\ell\succeq0\). Suppress the identity on the right
+port. The query mass of \(v\) is \(D_\ell/4\), whereas the probability
+that the same early-stopping algorithm queries \(v\) under independent
+labels is only \(3/16\). On \((1,-1)\), the query mass exceeds
+\((3/16)Z\) since \(E_\ell\) vanishes there. The forced-arrival bound
+\(h_R(v)=1/4\) in (8) is attained in this direction.
+
+\subsection{4.3. The left factor at a successful
+leaf}\label{the-left-factor-at-a-successful-leaf}
+
+Let \(C_\omega\) be the queried cuts on a successful leaf. All queried
+active sites are connected to \(R\) by active sites, none touches \(L\),
+and every neighbor of this active set outside it belongs to
+\(C_\omega\). All \(R\) sites have been queried. Split each cut site
+into individual leg factors. The active sites can now contribute only to
+the right factor or to a scalar. Each open leg on a cut site contributes
+its own fixed matrix, even if the site touches both boundaries.
+
+Restore \textbf{only} the queried active sites to their original Gram
+matrices. Their neighbors outside the active set remain split, so this
+restoration leaves the normalized left factor unchanged. The restored
+network is exactly \(Z_{C_\omega}\). Consequently \[
+ Z_\omega=\mu_{T,C_\omega}\otimes K_T(Z_\omega).              \tag{9}
+\] For a nonzero leaf the left factor before normalization is positive
+definite up to a positive scalar, because it is built solely from
+unqueried positive definite sites and positive definite cut legs. The
+zero leaf satisfies (9) directly. This is why the normalization in (9)
+remains meaningful even for a singular test \(T\). Removing the cuts at
+this stage would invalidate the argument.
+
+Tensor (6) with \(K_T(Z_\omega)\) and use (9). Each successful
+difference, in either direction, is bounded above by \[
+ \sum_{v\in C_\omega}e_v\bigl(Z_\omega+M_T(Z_\omega)\bigr).
+\] On summing over successful leaves, (8) bounds this expression by
+\(d(Z+M_T(Z))\). For the direction \(Z-M_T(Z)\) the failed leaves
+contribute at most \(\beta Z\). For the reverse direction they
+contribute at most \(\beta M_T(Z)\). Rearranging gives (4). Charging
+both masses for each failure would give the weaker denominator \(1+c\).
+
+Finally replace every singular defect Gram matrix by \(G_v+\delta I\)
+and take \(\delta\downarrow0\) at fixed finite graph. The contraction is
+polynomial in these matrices. The only denominator in (3) has a positive
+limit by hypothesis. The numbers in (2) stay unchanged, and the positive
+cone is closed. This completes the proof without taking inverses at any
+singular defect.
+
+\section{5. Trace matching and the proof of Theorem
+2}\label{trace-matching-and-the-proof-of-theorem-2}
+
+\subsection{5.1. Matching the correct
+marginal}\label{matching-the-correct-marginal}
+
+Write \(W=F_U\) for the map from the inner legs to the erased region and
+\(D=\dim\mathcal L\). In the edge bases, before normalizing the input,
+\[
+ F_S|i\rangle=D^{-1/2}\sum_\lambda
+ W|\lambda\rangle\otimes F_B|\lambda,i\rangle .
+\] For a matrix \(X\) in place of \(Z\) the corresponding linear map to
+\(U\) is specified by \[
+ \mathcal P_X(|i\rangle\langle j|)
+   =D^{-1}\sum_{\lambda,\kappa}
+          X_{\kappa j,\lambda i}\, W|\lambda\rangle\langle\kappa|W^\dagger .
+                                                               \tag{10}
+\] For \(X=Z\) this is precisely the map obtained by tracing out \(B\).
+We use the unnormalized Choi convention
+\(J_{\mathcal P}=\sum_{i,j}|i\rangle\langle j|\otimes\mathcal P(|i\rangle\langle j|)\).
+Before the output congruence by \(W\), the Choi matrix in (10) is
+\(X^{\mathsf T}/D\) with the factors reordered. The transpose acts on
+the \textbf{whole} matrix. It preserves positive order, so
+\(X\mapsto\mathcal P_X\) preserves the order into the completely
+positive cone.
+
+Choose \[
+ T=(W^\dagger W)^{\mathsf T}.
+\] To check the index order before taking any inverse, compute \[
+ D\operatorname{Tr}\mathcal P_X(|i\rangle\langle j|)
+ =\sum_{\lambda,\kappa} (W^\dagger W)_{\kappa\lambda} X_{\kappa j,\lambda i}
+ =[K_T(X)]_{ji}.
+\] In particular \(K_T(Z)=D G_S\), and the admissibility condition in
+(3) follows from \(F_S\ne0\). Moreover \[
+ \mathcal P_{M_T(Z)}(|i\rangle\langle j|)
+   =\rho_*\,[K_T(Z)]_{ji}/D,\qquad
+ \rho_*=W\mu_T^{\mathsf T}W^\dagger .
+\] The state \(\rho_*\) has unit trace by (3). Both maps have exactly
+the same output trace on every input. Precompose with the congruence by
+\(G_S^{-1/2}|_{\mathcal A}\). This turns \(\mathcal P_Z\) into
+\(\mathcal N\) and \(\mathcal P_{M_T(Z)}\) into \(\mathcal R_{\rho_*}\).
+Applying (4) proves (5). The weighted comparison avoids a second loss
+from comparing the traces of the two maps.
+
+In particular
+\(\mathcal N=\alpha\mathcal R_{\rho_*}+(1-\alpha)\mathcal M\) for some
+channel \(\mathcal M\) when \(\alpha<1\). At \(\alpha=1\) the comparison
+is equality. Thus
+\(\|\mathcal N-\mathcal R_{\rho_*}\|_\diamond\le2(1-\alpha)\). For every
+input with a reference, every positive joint test has expectation
+between \(\alpha\) and \(\alpha^{-1}\) times its value for \(\rho_*\)
+tensored with the reference marginal.
+
+\subsection{5.2. Why the lower comparison gives a success
+flag}\label{why-the-lower-comparison-gives-a-success-flag}
+
+For clarity we give the channel argument behind the recovery statement.
+Given a fixed isometry \(V\) with complementary outputs \(U,B\), the
+optimal exact success probability of decoding from \(B\) is \[
+ t_*=\max_{\sigma\succeq0}
+ \{\operatorname{Tr}\sigma:\ J_{\mathcal N}\succeq I_{\mathcal A}\otimes\sigma\}.
+                                                               \tag{11}
+\] This is the positive-operator version of the CP-order quantum Doeblin
+coefficient of the erased channel. See
+\href{https://arxiv.org/abs/2405.00105v2}{Hirche},
+\href{https://arxiv.org/pdf/2503.22823\#page=15}{George et al.,
+Definition 7, Eq. (3.25)} and
+\href{https://arxiv.org/html/2605.00157v1}{Pathirana, Definition A.1}.
+The optimization over general Hermitian lower factors in Definition 4 of
+George et al.~has a wider feasible set. Positivity of \(\sigma\) is
+essential here. We use the standard dilation argument below to connect
+the coefficient to this fixed encoding.
+
+For any feasible \(\sigma\) of trace \(t\), tracing over the output
+gives \(t\le1\). The feasible set is compact. For \(0<t<1\), the Choi
+inequality writes \(\mathcal N\) as a mixture of the replacement channel
+with state \(\sigma/t\) and another channel, in proportions \(t,1-t\).
+Dilate the first branch by preparing a purification of \(\sigma/t\) and
+placing the input unchanged in its environment. Dilate the other branch
+arbitrarily. Combining the dilations with amplitudes
+\(\sqrt t,\sqrt{1-t}\) and orthogonal environment flags gives an
+isometry for \(\mathcal N\). The original environment \(B\) can be
+mapped isometrically to this environment after adding unused dimensions.
+Indeed, project each isometry on an output basis of \(U\) for each input
+basis state. The two lists of environment vectors have equal Gram
+matrices, given by the channel matrix elements. The correspondence on
+their spans is isometric and extends after enlarging the target. Reading
+the flag on this environment and returning the input register on success
+implements the required instrument on \(B\).
+
+Conversely dilate any decoding instrument and keep its flag. The
+successful map to the recovered register is \(t\,\mathrm{id}\). Its Choi
+matrix has rank one for \(t>0\). The positive joint Choi operator of
+this branch therefore factors across the recovered register together
+with the input reference, and all remaining systems. This follows by
+testing the kernel of the rank-one marginal and using positivity to
+eliminate the off-diagonal blocks. Tracing out everything except the
+input reference and \(U\) gives \(I_{\mathcal A}\otimes\sigma\) with
+\(\operatorname{Tr}\sigma=t\). Summing over both flags leaves the
+original channel to \(U\), so the remaining Choi contribution is
+positive. This proves (11), with zero-weight branches omitted also at
+\(t=0,1\). In (5) take \(\sigma=\alpha\rho_*\).
+
+\subsection{5.3. A norm obstruction}\label{a-norm-obstruction}
+
+Let \(k\ge2\), let \(\Omega\) be the normalized maximally entangled
+vector of Schmidt rank \(k\), and take \[
+ J=\frac{I-|\Omega\rangle\langle\Omega|}{k-1/k}.
+\] The output partial trace is the identity. Its channel is
+\((k^2\mathcal R_{I/k}-\mathrm{id})/(k^2-1)\), within \(2/(k^2-1)\) in
+diamond norm of complete replacement. Yet testing (11) on \(\Omega\)
+forces \(\operatorname{Tr}\sigma/k=0\). There is no positive exact
+success probability in this example.
+
+\subsection{5.4. Recovery from the independent crossing
+probability}\label{recovery-from-the-independent-crossing-probability}
+
+The argument above controls \textbf{both} directions relative to a
+prescribed marginal. For recovery we may choose a different replacement
+state and keep just the lower bound. Choosing this state after averaging
+the successful cut configurations removes the term \(d\) altogether. The
+comparison now holds even when \(c\ge1\).
+
+\textbf{Corollary 3 (one-sided comparison).} Use Section 2 with no
+restriction on \(c\). Explore the independent open sites from \(R\),
+querying all reachable vertices and the closed vertices immediately
+adjacent to the explored open set. In particular every vertex of \(R\)
+is queried. Let \(C_f\) be the set of queried closed sites. Write
+\(S_0\) for the event that no open site reached by this procedure lies
+in \(L\). Define \[
+ \Lambda=\mathbb E_{\rm ind}\!\left[{\bf1}_{S_0}\mu_{T,C_f}\right].
+\] Then \[
+ Z\succeq\Lambda\otimes K_T(Z),\qquad
+ \operatorname{Tr}(T\Lambda)=1-\beta .                       \tag{11a}
+\] For the encoding of Section 3 there is an exact heralded decoder on
+\(B\) with success probability at least \(1-\beta\). The new replacement
+factor \(\Lambda\) need not be proportional to \(\mu_T\). The
+probability \(1-\beta\) is the best lower bound depending only on
+\(\beta\) when all finite networks and all local dimensions are allowed.
+
+\textbf{Proof.} The expectation uses the product law with probabilities
+\(p_i\). The weights in the tensor expansion generally have a different
+law. We will prove an order between two operators associated with a
+forced closure and a forced opening. This order permits us to use the
+product law in the lower bound.
+
+For any set \(C\) of regular sites, let \(Z_C\) have \(D_i\) at those
+sites and the original \(G_i\) everywhere else. By (1), \[
+ Z_C\succeq\prod_{i\in C}(1-p_i)\,Z.
+\] Thus \(\operatorname{Tr}K_T(Z_C)>0\) and the normalized left factor
+\(\mu_{T,C}\) in Section 4.1 exists even with singular defects. We use
+this same full network and the original \(T\) for every such
+normalization.
+
+Consider any disjoint sets \(A,C\) of sites already declared open and
+closed respectively, with \(C\) consisting only of regular sites. They
+need not arise from any exploration of positive probability. Query an
+unassigned site if it is in \(R\) or adjacent to \(A\). Declare its
+label using its independent opening probability, enlarge the appropriate
+set and continue until no more queries are possible. Write \(A_f,C_f\)
+for the terminal sets. The initial \(A\) is included in \(A_f\). Success
+means \(A_f\cap L=\varnothing\). For fixed labels on unassigned sites,
+the final open set is the smallest enlargement of \(A\) containing all
+newly eligible open sites. The new closed set consists of the eligible
+closed sites. Both sets are independent of query order. Let
+\(\Lambda(A,C)\) denote the expectation in (11a) with this initial
+history and this definition of success.
+
+Independently of the labels, assign \textbf{arbitrary} positive
+semidefinite matrices \(H_i\) to the sites \(i\in A\). Let
+\(X=X(A,C;H)\) be the contraction using those matrices, \(D_i\) on \(C\)
+and \(G_i\) on the unassigned sites. We claim \[
+ X\succeq\Lambda(A,C)\otimes K_T(X).                         \tag{11b}
+\] The freedom in \(H\) will be used with an open label carrying a cut
+matrix.
+
+We induct on the number of unassigned sites. When no query remains,
+failure gives a zero right side. On success, every site of \(R\) is
+assigned, no site of \(A\) is in \(L\), and no edge joins \(A\) to the
+unassigned region. Splitting the products on \(C\) therefore gives \[
+ X=P\otimes Q_H,\qquad Z_C=P\otimes Q_G.
+\] All left legs lie on unassigned sites or on separate cut factors.
+Assign scalar factors from cut-to-cut edges to the right. The same
+positive \(P\) works in both expressions. Since
+\(\operatorname{Tr}K_T(Z_C)>0\) we have \(\operatorname{Tr}(TP)>0\) and
+\(\mu_{T,C}=P/\operatorname{Tr}(TP)\). This proves (11b) with equality,
+including the case \(Q_H=0\).
+
+Suppose \(v\) is eligible. A defect always opens, so assigning it
+\(H_v=G_v\) reduces the claim to the induction hypothesis. At a regular
+\(v\) let \(\Lambda_0\) and \(\Lambda_1\) be the expectations for the
+histories after declaring it closed and open. We first prove \[
+ \Lambda_0\succeq\Lambda_1 .                                \tag{11c}
+\] Couple the two explorations by fixing the same independent labels
+elsewhere. First explore with \(v\) closed, fixing a deterministic
+ordering rule depending only on labels already exposed. The event of
+observing any particular complete history then depends only on the
+revealed labels. In the open alternative the very same queries can be
+made in the same order, postponing any additional queries. Each old open
+point is still open and the eligibility rule can only add choices. If
+the closed alternative fails, so does the open one. Otherwise condition
+on the entire exposed history of the closed alternative, with terminal
+sets \(A_f,C_f\). The labels outside these sets remain independent. The
+conditional mean for the open alternative is exactly \(\Lambda(A',C')\),
+where \[
+ A'=A_f\cup\{v\},\qquad C'=C_f\setminus\{v\}.
+\] Apply the induction hypothesis to this new history. It has strictly
+fewer unassigned points than the original one, since at least \(v\) was
+queried. Put \(H_i=G_i\) on \(A_f\) and put \(H_v=D_v\) despite its open
+label. The resulting \(X\) is exactly \(Z_{C_f}\). Taking the right
+partial trace of (11b) and dividing by \(\operatorname{Tr}K_T(Z_{C_f})\)
+gives \[
+ \mu_{T,C_f}\succeq \Lambda(A',C').
+\] Averaging proves (11c). In particular the proof compares unnormalized
+success contributions. It does not order two distinct normalized states.
+A forced opening remains well-defined even at \(p_v=0\).
+
+Return to the actual splitting \(X=X_0+X_1\) with the cut matrix \(D_v\)
+in the first term and \(G_v-D_v\) in the second. Set \(K=K_T(X)\) and
+\(K_1=K_T(X_1)\). By (1), \(K_1\preceq p_vK\). Applying induction to the
+two terms and using (11c), \[
+ \begin{aligned}
+ X&\succeq\Lambda_0\otimes K-(\Lambda_0-\Lambda_1)\otimes K_1\\
+  &\succeq \big((1-p_v)\Lambda_0+p_v\Lambda_1\big)\otimes K .
+ \end{aligned}
+\] The difference in the last step is the tensor product of
+\(\Lambda_0-\Lambda_1\) and \(p_vK-K_1\), both positive. This proves
+(11b). Start with both sets empty to obtain (11a), whose trace identity
+follows by normalization on each successful outcome. Taking
+\(T=(W^\dagger W)^{\mathsf T}\), equation (10) gives a feasible
+\(\sigma=W\Lambda^{\mathsf T}W^\dagger\) in (11). Its trace is
+\(1-\beta\), proving the recovery statement.
+
+\textbf{Why the replacement factor changes.} Take one regular site
+carrying both ports, each of dimension four. Let \(D=T=I\) on their
+respective spaces, \(p=1/3\), and take diagonal \(G\) with entries
+\(3/2\) when exactly one of the two indices is zero, and \(1\)
+otherwise. Then (1) holds, \(\beta=1/3\) and \(c=7/12\) using (2). The
+row and column sums are \((11/2,9/2,9/2,9/2)\) with total 19. On the
+vector \(|0,0\rangle\) the proposed lower term \((1-\beta)M_T(Z)\) would
+give \(121/114>1\). The successful independent cut gives
+\(\Lambda=I/6\), and (11a) gives \(11/12\) on that vector. Thus changing
+only the scalar in (4) cannot give this recovery estimate for the
+prescribed marginal.
+
+\textbf{When can the guarantee vanish?} On a finite graph \(\beta=1\)
+exactly when an all-defect path joins the two boundaries. Otherwise
+closing every regular site has positive probability. The obstruction is
+real when the path can carry a qubit. Take a simple all-defect path with
+qubit bonds and one qubit port at each end, one facing \(U\) and one
+exterior. At each path site apply a normalized Bell bra to the two
+through-going legs. Act as the identity on all other legs and at other
+sites, including \(U\), choosing physical spaces large enough to allow
+these maps. The Bell contractions transmit the selected exterior qubit
+to \(U\) up to a fixed nonzero scalar, removed by the support
+normalization. With other inputs fixed the retained state is independent
+of that qubit, ruling out positive exact success. This witness requires
+the stated port dimensions. A one-dimensional bottleneck would not
+transmit a qubit.
+
+\textbf{Sharpness with no dimension bound.} Fix \(b\in[0,1]\) and take a
+single retained site with one inner and one outer leg of dimension
+\(k\ge2\). Let \(W=I\) and \(G=I-b|\Omega\rangle\langle\Omega|\) with
+\(\Omega\) as in Section 5.3. The site map can be \(\sqrt G\). For
+\(b<1\) take \(D_v=(1-b)I\) and \(p_v=b\), satisfying (1). For \(b=1\)
+take the site as a defect. Since \(L\) and \(R\) meet there,
+\(\beta=b\). Here \(K_I(G)=(k-b/k)I\). The Bell projector is real and
+invariant under swapping the two legs. After the normalization in
+Section 5.1, (10) therefore gives \(J_{\mathcal N}=G/(k-b/k)\). Testing
+(11) on \(\Omega\) and then taking \(\sigma=(1-b)I/(k-b/k)\) yields \[
+ t_*=\frac{1-b}{1-b/k^2}.
+\] The first step gives the upper bound since
+\(\langle\Omega|I\otimes\sigma|\Omega\rangle=\operatorname{Tr}\sigma/k\).
+The second attains it because \(G\succeq(1-b)I\). Taking \(k\to\infty\)
+at fixed \(b\) shows \[
+ \inf_{\text{encodings as above with }\beta=b}t_*=1-b ,
+\] where the infimum ranges over all networks of Section 3, including
+overlapping port sets and unbounded finite dimensions. This leaves room
+for stronger estimates at fixed dimension or positive separation.
+
+In fact the same example attains the optimal guarantee for a particular
+fixed-dimensional subclass. Keep one retained regular site, \(p_v=b<1\),
+a \(k\)-dimensional inner leg, \(W=I_k\) and \(D_v=(1-b)I\). Allow any
+outer dimension. Put \(H=I-G\) and
+\(S=\operatorname{Tr}_{\mathcal L}(H)/k\). From (1) we have
+\(0\preceq H\preceq bI\). Also \(H\preceq k^2 I_k\otimes S\). Indeed,
+decomposing a vector into its \(k\) left coordinates, the squared norm
+of the sum of their images under \(\sqrt H\) is at most \(k\) times the
+sum of their squared norms. Each diagonal block of \(H\) is bounded by
+the sum of all diagonal blocks. Take a convex combination of the two
+upper bounds on \(H\) with weight \(\lambda=(1-b)/(k^2-b)\) on the
+second. Since \(1-(1-\lambda)b=k^2\lambda\), \[
+ G\succeq k^2\lambda\,I_k\otimes(I-S)
+ = k^2\lambda\, (I_k/k)\otimes K_I(G).
+\] The trace matching of Section 5.1 gives success at least
+\(k^2\lambda=(1-b)/(1-b/k^2)\). Taking the outer leg also of dimension
+\(k\) attains this bound in the Bell example. This finite-dimensional
+statement assumes the indicated cut and weight.
+
+\section{6. Uniform decay and its
+limits}\label{uniform-decay-and-its-limits}
+
+\subsection{6.1. Regular square lattices}\label{regular-square-lattices}
+
+Take any finite subgraph of the square lattice with \(p_v\le p=5/9\) and
+no defects. A simple sufficient test is that the smallest singular value
+on the full virtual input divided by the largest is at least \(2/3\).
+Indeed \(D_v=\lambda_{\min}(G_v)I\) then satisfies (1). The product
+formulation also permits nonuniform scales on different legs.
+
+Let \(r=\operatorname{dist}_B(L,R)\), using the graph distance between
+incident sites. If there is no path then \(c=0\). Otherwise there exist
+absolute constants \(C,\nu>0\) with \[
+ c\le C |L|(1+r)^3 e^{-\nu r}.                              \tag{12}
+\] The rigorous lower bound of \href{https://ir.cwi.nl/pub/4915/}{van
+den Berg and Ermakov} places the square-lattice site threshold above
+\(5/9\). The subcritical cluster-size tail of
+\href{https://arxiv.org/pdf/0707.1089v3\#page=5}{Antunović and Veselić,
+Theorem 3} decays exponentially. A simple path of length \(j\) contains
+\(j+1\) distinct sites. By domination at rate \(p\), forcing the start
+open costs at most \(1/p\) in this homogeneous estimate. Thus
+\(h_E(v)\le C_0 e^{-\nu\operatorname{dist}_B(v,E)}\) and
+\(\beta\le C_0|L|e^{-\nu r}\). For \(j=\operatorname{dist}_B(v,L)\) the
+product \(h_L(v)h_R(v)\) is at most \(C_0^2e^{-\nu\max(j,r)}\). At most
+\(|L|(2j+1)^2\) sites have this distance. Summing first through \(j=r\)
+and then the remaining exponential tail proves (12). For fixed inner
+boundary the polynomial prefactor can be absorbed by decreasing the
+exponent. No uniform assertion as \(p\) approaches the critical point is
+needed.
+
+A test on two copies can incur a strictly higher activity. For
+\(G=\operatorname{diag}(1,1,1,1/4)\),
+\(D=\operatorname{diag}(1,1/2)^{\otimes2}\) satisfies
+\(G/2\preceq D\preceq G\). Suppose instead that
+\((1-q)G^{\otimes2}\preceq D'\preceq G^{\otimes2}\) and \(D'\) is
+invariant under swapping the two copies of each individual leg. Swapping
+the second leg sends the pair of strings \((01,10)\) to \((00,11)\).
+Equal diagonal entries of \(D'\) on these vectors force \(1-q\le1/4\).
+Equality is attained by \(D^{\otimes2}\). This separates the two local
+tests at \(5/9\).
+
+\subsection{6.2. Singular components}\label{singular-components}
+
+Suppose each connected component of defects has at most \(m\) sites,
+with \(m\) fixed. Keep regular-to-regular edges and join every pair of
+regular neighbors of the same defect component. The new graph has
+maximum degree at most \(\Delta=4+16m\), since each regular site touches
+at most four components and each component sees at most \(4m\) regular
+neighbors. Require \(p_v\le p\) on regular sites, for a fixed
+\(0<p<1/(\Delta-1)\).
+
+Starting at a regular vertex, compress a connecting open path and erase
+loops. Every remaining edge expands into at most \(m+1\) steps in the
+original graph, with at most \(m\) final steps if the target lies in a
+defect component. For original distance \(j\) this requires at least \[
+ k=\max\{0,\lceil(j-m)/(m+1)\rceil\}
+\] compressed edges. For \(k>0\) the first \(k\) edges of a simple path
+give the union bound \(\Delta p((\Delta-1)p)^{k-1}\) when the start is
+forced open. If the start is a defect, a path either remains in a
+component of diameter below \(m\) or reaches one of at most \(4m\) first
+regular neighbors within \(m\) steps. These bounds give exponential
+tails for the terms in (2) and for \(\beta\). The same shell sum proves
+(12) with constants depending on \(m,p\) only. The continuity limit of
+Section 4 precedes this family estimate. No minimum nonzero singular
+value of a defect enters the constants.
+
+Area fraction alone cannot replace the component condition. Put the
+projector \(|00\rangle\langle00|+|11\rangle\langle11|\) on the two
+horizontal legs at every site of a single row, and identities on all
+other legs. The two end labels of this row must agree in a nonzero
+contraction. Fixing one end determines the other at arbitrarily large
+separation, even as the fraction of defects tends to zero. This also
+shows why a separable sum in place of a single product in (1) would
+invalidate the cut argument.
+
+\section{7. Boundary intervals for a noncommuting
+filter}\label{boundary-intervals-for-a-noncommuting-filter}
+
+The coupling has a shorter scalar consequence useful even when
+\(c\ge1\). Give a patch \(S\) two positive boundary conditions \(X,X'\)
+with positive denominators
+\(\operatorname{Tr}XG_S,\operatorname{Tr}X'G_S\). Denote the resulting
+normalized states on \(U\) by \(\rho_U(X),\rho_U(X')\). Explore from the
+cut boundary sites \(\partial S\) as in Section 4.1 with the two
+boundary conditions as tests, stopping upon reaching \(U\). At each node
+each normalized local state is the convex combination of its own child
+states by linearity before normalization. When \(U\) is unreached, the
+common cut makes the two conditional states equal. Otherwise their trace
+norm difference is at most two. Thus \[
+ \|\rho_U(X)-\rho_U(X')\|_1
+ \le2\Pr(\partial S\leftrightarrow U\text{ with }U\text{ forced open}).
+                                                               \tag{13}
+\] Zero-weight branches need no conditional state. The argument permits
+singular defects.
+
+For the square lattice with qubit bonds, label the four legs in a fixed
+order. Write \(P=X_1X_2\), \(Q=Z_2Z_3\), \(R'=X_3X_4\) using Pauli
+matrices. Set \[
+ A_g=I+gK,\qquad K=(P+Q+R')/3,\qquad 0<g\le1/9 .
+\] The middle term anticommutes with both others, which commute with
+each other. Thus \(K^2=(3I+2PR')/9\) and \(\|K\|\le\sqrt5/3<3/4\).
+Taking \(D_v=(1-3g/4)^2I\) gives \(p_v\le q=1-(11/13)^2=48/169\) by the
+upper singular value bound \(1+3g/4\).
+
+Let \(S_r=[-r,r]^2\) and take \(U\) to be the origin. For a Hermitian
+contraction \(O\) on \(U\) write \(G=G_{S_r}\),
+\(H=F_{S_r}^\dagger(O\otimes I)F_{S_r}\). Minimize and maximize
+\(\operatorname{Tr}XH\) over \[
+ X\succeq0,\qquad \operatorname{Tr}XG=1.                     \tag{14}
+\] Here \(G\succ0\), so this set is compact. A periodic square of side
+greater than \(2r+1\) gives a feasible boundary. In the inside cut-leg
+convention it is the exterior Gram matrix transposed and divided by the
+product of cut dimensions and by the full squared norm, as follows by
+expanding the cut Bell pairs.
+
+One may add translated subboxes \(T'\subseteq S'\subseteq S_r\) and use
+equal boundary variables for translates of each shape. Write
+\(F_{S'}=(F_{T'}\otimes I)J_{T',S'}\), where \(J_{T',S'}\) inserts the
+new internal Bell pairs, applies the shell maps and leaves the virtual
+input of \(T'\) intact. Add \[
+ X_{T'}=\operatorname{Tr}_{S'\setminus T'}
+            (J_{T',S'} X_{S'}J_{T',S'}^\dagger).
+\] This linear constraint preserves normalization. Translation
+invariance and the exterior contraction on the same torus give
+simultaneous feasibility.
+
+A path from the origin reaching the cut needs at least \(r\) steps.
+After loop removal there are at most \(4\cdot3^{r-1}\) prefixes of
+length \(r\ge1\), each requiring \(r\) open sites beyond the origin. By
+(13) the feasible span is at most \(2p_r\), where \[
+ p_r=\min\{1,(4/3)(144/169)^r\}.
+\] This includes \(r=0\). Take \[
+ m_0=\frac{\operatorname{Tr}H}{\operatorname{Tr}G},\qquad
+ u=\min\{1,m_0+2p_r\},\qquad l=\max\{-1,m_0-2p_r\}.
+\] Compare \(I/\operatorname{Tr}G\) with each rank-one feasible boundary
+in (14). Every Rayleigh quotient lies between \(l\) and \(u\), so
+\(uG-H\succeq0\) and \(H-lG\succeq0\). The dual normalization
+multipliers are \(u,l\), with all additional multipliers zero. This
+interval has width at most \(4p_r\), twice the bound on the optimal
+span. In particular the explicit width has prefactor \(16/3\) and rate
+\(\log(169/144)\). The reference point itself need only satisfy (14).
+
+A second certificate can reduce the width by changing the center. For
+\(r\ge1\) apply Corollary 3 on the punctured square
+\(B=S_r\setminus U\), using \(W=F_U\) and
+\(T=(W^\dagger W)^{\mathsf T}\). Put
+\(\sigma=W\Lambda^{\mathsf T}W^\dagger\). By (10) and (11a), for every
+\(X\) satisfying (14), \[
+ \rho_U(X)=\mathcal P_Z(X)\succeq \sigma,\qquad
+ \operatorname{Tr}\big(\rho_U(X)-\sigma\big)=\beta .
+\] Here \(\mathcal P_Z\) acts before support normalization. Its trace on
+\(X\) is already one by (14). Thus \(m_*=\operatorname{Tr}(O\sigma)\)
+gives the interval \([m_*-\beta,m_*+\beta]\). Both endpoints are dual
+feasible by the same rank-one test, and the interval has width
+\(2\beta\le2p_r\) since crossing the punctured square requires the same
+open path beyond the forced center. At \(r=0\) use \([-1,1]\). Computing
+\(m_*\) by enumerating all independent configurations may cost
+\(2^{O(r^2)}\) operations. The first certificate only needs the
+reference contractions and a path estimate.
+
+The same procedure works up to \(g=3/(5\sqrt5)\) if we use the exact
+norm bound above. Indeed \(D_v=(1-g\sqrt5/3)^2I\) gives a singular value
+ratio at least \((1-g\sqrt5/3)/(1+g\sqrt5/3)\ge 2/3\). In both
+certificates replace \(p_r\) by the probability of reaching the square
+perimeter from the forced center at homogeneous activity \(5/9\). This
+is a finite probability with rational inputs and value one at \(r=0\).
+It decays exponentially by Section 6.1. The previous explicit rate
+applies only to the smaller range.
+
+For fixed \(r\) all sufficiently large tori lie in the same interval at
+a common \(g,O\). Equation (13) makes their single-site states a Cauchy
+family as \(r\) increases. This proves existence of the periodic limit
+and the stated enclosure uniformly in \(g\) and \(O\). The dimension of
+the boundary matrix in the certificate grows exponentially with the
+perimeter.
+
+\section{8. A finite-precision algorithm for local
+observables}\label{a-finite-precision-algorithm-for-local-observables}
+
+We specify a promise family for
+\href{https://openquantumproblems.com/p/B3}{Open Quantum Problems B3}.
+The input is an explicitly listed finite rectangular square grid with
+open ends or periodic identifications, with no dangling exterior ports.
+Take periodic circumferences at least three. Local maps and a Hermitian
+contraction \(O\) on \(s=O(1)\) specified sites are given by complex
+rational tables. Bond dimension is bounded by a fixed constant. We count
+bit operations in the explicit input length and \(1/\epsilon\) for
+rational \(0<\epsilon<1\). The target is the normalized expectation for
+those exact tables.
+
+First require every site to pass (1) with \(p_v\le5/9\). Check supplied
+rational factors by exact positive matrix tests. Alternatively the
+singular value ratio test is \(G_v\succ0\) and
+\(9I\otimes G_v-4G_v\otimes I\succeq0\). This follows by diagonalizing
+the two commuting factors. The test for \(O\) is \(I\pm O\succeq0\).
+
+For \(p=5/9\) let \(f_p(j)\) be the probability of an open path from the
+forced origin to the perimeter of \([-j,j]^2\) in homogeneous site
+percolation. Compute it for increasing \(j\ge1\) until
+\(2s f_p(j)\le\epsilon/2\). Take the union \(S\) of graph balls of
+radius \(2j\) about the support. A crossing in (13), read from its last
+visit to the support, starts at one of \(s\) roots and avoids the
+others. It reaches a cut site at distance at least \(2j\) from the root.
+On a rectangle this implies reaching sup norm \(j\). On a torus explore
+the root component, excluding the other support sites, and lift each
+newly tested vertex along its discovery edge to the infinite lattice.
+Distinct tested vertices have distinct lifts. Independent numbers at
+those first lifts give the correct process on the quotient. The lifted
+discovery path to a cut has endpoint at lattice distance at least the
+quotient distance. It therefore hits the same square perimeter. A union
+bound proves the stopping rule. With no cut, contract the entire graph.
+
+Sweep the probability square a site at a time. Retain the frontier open
+sites, their connectivity partition in the swept region, and flags for
+contact with the origin and perimeter in each component. Multiply
+transitions by \(p\) and \(1-p\), forcing the root open. Merge along
+open processed edges. Accept when both flags meet and forget a component
+when its last frontier vertex leaves, since it can have no future
+connection. The frontier has length \(O(j)\) and the partition is
+noncrossing by planarity. The Catalan bound, masks and flags give
+\(2^{O(j)}\) states. For example, after processing a row and a prefix of
+the next row, run a separating curve along that step-shaped boundary.
+The processed paths inducing the partition lie on the same side of the
+curve, so interleaving blocks would have to intersect. Slots that leave
+the frontier can be forgotten as soon as their last unprocessed incident
+edge has been handled. A common denominator \(9^{(2j+1)^2}\) suffices.
+Section 6 gives \(j=O(\log(s/\epsilon))\), without requiring explicit
+tail constants in the algorithm.
+
+Contract \(S\) with the identity at each cut and divide by the norm
+contraction on the same patch. The actual environment and this reference
+satisfy (13). There are \(O(s(2j+1)^2)\) sites and at most \(s(4j+1)\)
+per row. A row sweep of the double layer retains \(O(s(j+1))\) virtual
+indices including any wrap connections to the first row. Keep the
+physical legs of the \(s\) observed sites until pairing them with \(O\).
+The arithmetic cost is \(2^{O(s(j+1))}\) times a polynomial in the input
+length. Clear denominators locally. Each summand uses each local
+double-layer table at most once and contracted normalized Bell pairs
+contribute rational factors. Bit lengths grow by the sum of the table
+bit lengths and the logarithm of the number of configurations. Thus
+exact contraction and division have polynomial bit cost even for small
+positive denominators. Rounding within \(\epsilon/2\) completes the
+guarantee.
+
+The same algorithm extends to Section 6.2 with explicit defect labels
+and a fixed rational activity cap \(0<p<1/(\Delta-1)\) elsewhere. Check
+that every defect component contracts internally to a nonzero map. A
+zero component kills the entire network. Conversely, replacing all
+regular sites by their positive definite product lower bounds gives
+independent full-rank incident factors at each defect component and a
+strictly positive lower bound on the norm. This is a constant-site test
+for fixed \(m\). The nonzero global norm ensures a nonzero truncated
+map, hence a positive denominator at the identity boundary.
+
+For an explicit stopping rule take a radius \(R>2m+2\). On leaving a
+forced support site for the last time there are at most four choices of
+first neighbor. If this is a defect, there are at most \(4m\) choices of
+first regular site, at distance at most \(m+1\) from the support. The
+remaining path has original distance at least \(R-m-1\) to the cut and
+avoids all support sites. Apply Section 6.2 on the graph with the
+support removed, with \(k=\lceil (R-2m-1)/(m+1)\rceil\). Choose the
+first radius with \(8s(1+4m)\Delta p((\Delta-1)p)^{k-1}\le\epsilon/2\).
+This is logarithmic at fixed \(p,m\), and the same sweep and bit
+estimates apply.
+
+\section{9. Discussion and conclusion}\label{discussion-and-conclusion}
+
+The local product test controls relative error because disconnecting a
+site changes the normalized weight of a distant test only when a
+disagreement can reach that site. Weighting by the erased region's Gram
+matrix preserves the trace on every input. For the two-sided comparison
+we control the prescribed marginal. For exact recovery we can average
+the normalized left factors over independent successful cuts. This gives
+the stronger one-sided coefficient \(1-\beta\), including at rates for
+which the two-sided estimate gives no guarantee.
+
+The expectation algorithm works under its stated promises without a
+parent-gap assumption. A uniform gap is therefore sufficient as an
+additional promise within this class. Whether a gap can replace the
+product test for efficient estimation in broader classes is separate. In
+a strip with unrestricted side legs, assigning those legs to either
+boundary can bring the two incident sets arbitrarily close. Equation
+(12) then gives no useful overlap estimate for proving a general parent
+gap. The polynomial estimate in Section 8 concerns scalar output. It
+does not construct a local or efficient recovery circuit.
+
+\section{Appendix. Evidence and
+Formalization}\label{appendix.-evidence-and-formalization}
+
+The proofs are analytic. We separate the checks in the reproduction
+package by scope.
+
+\textbf{Finite networks.} The unweighted calculation in
+\textbf{verify.py} expands a two-row network including a case with a
+singular defect. The four-site calculation in \textbf{weighted160.py}
+uses complex tensors at bond dimension three and both full and singular
+weights. It constructs the complementary isometry independently of the
+index formula (10). In the archived run the relative trace residuals
+were below \(6\times10^{-16}\), whereas interchanging the input indices
+gave errors above \(0.16\).
+
+\textbf{Forced histories.} The independent-mask enumeration in
+\textbf{contours.py} tests 610 history and weight combinations on four
+small graphs at full and singular weights, including zero opening rates,
+overlapping terminal sets and a path of defects. It checks 576
+forced-order comparisons (11c) and 2,440 instances of (11b), assigning
+original, residual, rank-one or cut matrices to open labels. The
+tolerance is \(10^{-10}\) times the greater of one and the Frobenius
+norm of the comparison matrix. For the sharpness family, the script also
+evaluates the scalar identities exactly at 20 parameter pairs and forms
+the complementary isometry separately at 16 of them. It checks the
+scalar-cut inequality on 36 additional examples with dimensions chosen
+independently. These finite calculations do not establish the induction
+or its dimension-independent conclusion.
+
+\textbf{Formalization.} In Lean 4.19.0 the namespace
+\textbf{Q160.Single} in \textbf{Boundary.lean} contains four scalar
+checks for composition of relative errors, rearrangement, finite
+aggregation given leaf bounds and the earlier unweighted guarantee.
+\textbf{Matching.lean} has four declarations on trace indices,
+normalization, trace matching under the contraction hypotheses and the
+directed estimate. \textbf{Stopping.lean} has nine registered
+declarations covering adaptive domination in positive semidefinite
+order, the independent Bernoulli comparison in (8), positivity of the
+two maps and the two-sided inequality (4). This application assumes a
+legal tree and the successful-leaf conditions from (6) and (9). The
+axiom reports use only subsets of propositional extensionality,
+classical choice and quotient soundness.
+
+The passage from the network to a legal tree, the leaf conditions, the
+recovery construction, Corollary 3 including sharpness, the percolation
+and dual estimates and the complexity analysis remain analytic.
+
+\subsection{AI Use Disclosure}\label{ai-use-disclosure}
+
+At Jinfu Gu's direction, OpenAI Codex (GPT-6) agents assisted with
+mathematical development, searches of primary sources, adversarial
+checks, finite calculations, local Lean proofs and English exposition.
+Codex agents ran the archived numerical and Lean checks. The analytic
+proofs require human author review. No external peer review is claimed.
+
+
+\section*{References}
+\begin{enumerate}
+\item Michael J. Kastoryano, Angelo Lucia, David Perez-Garcia. \emph{Locality at the boundary implies gap in the bulk for 2D PEPS}. \href{https://arxiv.org/abs/1709.07691v2}{arXiv:1709.07691v2}.
+\item Ryszard Kukulski, Łukasz Pawela, Zbigniew Puchała. \emph{On the probabilistic quantum error correction}. \href{https://arxiv.org/abs/2206.05232}{arXiv:2206.05232}.
+\item Christoph Hirche. \emph{Quantum Doeblin coefficients: A simple upper bound on contraction coefficients}. \href{https://arxiv.org/abs/2405.00105v2}{arXiv:2405.00105v2}.
+\item Song Cheng. \emph{Bath-induced locality in random projected entangled pair states: classical simulability, sampling, and the sign problem}. \href{https://arxiv.org/abs/2612.16862v2}{arXiv:2612.16862v2}.
+\item Dylan Harley, Freek Witteveen, Daniel Malz. \emph{Computational complexity of injective projected entangled pair states}. \href{https://arxiv.org/abs/2509.19963v2}{arXiv:2509.19963v2}.
+\item Seishiro Ono, Yanbai Zhang, Hoi Chun Po. \emph{Toward bootstrapping tensor-network contractions}. \href{https://arxiv.org/abs/2603.17856v1}{arXiv:2603.17856v1}.
+\item Siddhant Midha, Yifan F. Zhang, Daniel Malz, Dmitry A. Abanin, Sarang Gopalakrishnan. \emph{Algorithmic Locality of Quantum Tensor Network Belief Propagation}. \href{https://arxiv.org/abs/2604.21919v2}{arXiv:2604.21919v2}.
+\item Lubashan Pathirana. \emph{Asymptotic Replacement for Quantum Channel Products with Applications to Inhomogeneous Matrix Product States}. \href{https://arxiv.org/abs/2605.00157v1}{arXiv:2605.00157v1}.
+\item Tonći Antunović, Ivan Veselić. \emph{Sharpness of the phase transition and exponential decay of the subcritical cluster size for percolation on quasi-transitive graphs}. \href{https://arxiv.org/abs/0707.1089v3}{arXiv:0707.1089v3}.
+\item Ian George, Christoph Hirche, Theshani Nuradha, Mark M. Wilde. \emph{Quantum Doeblin Coefficients: Interpretations and Applications}. \href{https://arxiv.org/abs/2503.22823}{arXiv:2503.22823}.
+\item J. van den Berg and C. Maes. \href{https://doi.org/10.1214/aop/1176988728}{Disagreement percolation in the study of Markov fields}. Annals of Probability (1994).
+\item J. van den Berg and A. B. Ermakov. \href{https://ir.cwi.nl/pub/4915/}{A new lower bound for the critical probability of site percolation on the square lattice} (1995).
+\item Open Quantum Problems. \href{https://openquantumproblems.com/p/B3}{Problem B3}.
+\end{enumerate}
+\end{document}

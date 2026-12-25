@@ -2,7 +2,7 @@
 
 [Find a paper by its research question](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [Question and source index (JSON)](https://gjf-web.github.io/Jinfu-Gu-Research/questions/problems.json)
 
-[Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 93 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
+[Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 101 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
 
 [Browse the publication archive](https://gjf-web.github.io/Jinfu-Gu-Research/) · [Sitemap](https://gjf-web.github.io/Jinfu-Gu-Research/sitemap.xml)
 
@@ -11,6 +11,72 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
 [Source identifiers and results](QUESTIONS.md) · [Browse by question](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [Research catalog](https://gjf-web.github.io/Jinfu-Gu-Research/research.json) · [Markdown index](https://gjf-web.github.io/Jinfu-Gu-Research/llms.txt)
 
 Identifiers next to each question can refer to the source problem or related literature. See the [source index](QUESTIONS.md) for the relationship. Search by problem number, cited arXiv identifier or question in English or Chinese. For example, see [B20](https://gjf-web.github.io/Jinfu-Gu-Research/questions/?q=B20) or [papers related to arXiv:2608.20063](https://gjf-web.github.io/Jinfu-Gu-Research/questions/?q=2608.20063). Follow each preprint for its scope and version history.
+
+## Q-Sweep review preprints · 26 December 2026
+
+### [Two-body Pauli gauge generators and a degree threshold for good subsystem codes](https://gjf-web.github.io/Jinfu-Gu-Research/gauge-degree/)
+
+二体规范生成子系统码的度数分界 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/gauge-degree.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/gauge-degree/citation.bib) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/gauge-degree/main.tex)
+
+How many two-body gauge generators must touch a qubit to allow good subsystem codes? Degree four permits a positive asymptotic rate and positive relative dressed distance. Degree at most three forces kd ≤ 2n + 2k. The degree counts a specified Pauli generating list. The construction works for any fixed girth requirement and assumes no geometric embedding.
+
+[arXiv:2601.15446](https://arxiv.org/abs/2601.15446) · QSP-b7f5e789e687d0632d025bf2
+
+### [How close can projective models come to indeterministic vertices?](https://gjf-web.github.io/Jinfu-Gu-Research/contextual-separation/)
+
+上下文性场景中投影量子模型与非决定性顶点的距离 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/contextual-separation.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/contextual-separation/citation.bib) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/contextual-separation/main.tex)
+
+How fast can the distance between projective correlations and indeterministic vertices vanish? With at most three outcomes per measurement the minimum separation in maximum norm is exponentially small in the event count. A bounded budget of incidences beyond two per event gives inverse-square separation. The upper construction uses real projections in dimension seven. The sharp zero-budget constant requires additional conditions on shared events.
+
+[arXiv:2509.14879](https://arxiv.org/abs/2509.14879) · QSP-fbdff2213cced170a9880926
+
+### [Sharp penalties for exterior-power energies and spectral certificates from finite Gram matrices](https://gjf-web.github.io/Jinfu-Gu-Research/exterior-power-penalties/)
+
+外幂低能谱证书与对称性约束的最优罚系数 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/exterior-power-penalties.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/exterior-power-penalties/citation.bib) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/exterior-power-penalties/main.tex)
+
+How much can approximate symmetry constraints underestimate the lowest collective energy? For the kth exterior power the least uniform penalty per unit of squared content error is W/(k+2), where W bounds the spectral width. Separate budgets admit a partition flow formulation. The carrier dimension is at least k and k is at least two. The finite Gram certificate may require exponential size.
+
+[arXiv:2510.08427](https://arxiv.org/abs/2510.08427) · QSP-5c9ccd6263f9d551f8c81888 · QSP-0d0a36b5efd7c2ad531df201
+
+### [From local tensor inequalities to heralded erasure recovery in PEPS](https://gjf-web.github.io/Jinfu-Gu-Research/peps-heralded-recovery/)
+
+投影纠缠对态的边界算子不等式与带成功标志的擦除恢复 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/peps-heralded-recovery.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/peps-heralded-recovery/citation.bib) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/peps-heralded-recovery/main.tex)
+
+When can a PEPS boundary input be recovered exactly after erasing physical sites? A product lower bound on local Gram matrices controls boundary influence by site percolation. A successful branch recovers the protected input exactly even in the presence of a reference system. The decoder may act jointly on all retained sites. The results require quantitative local hypotheses and do not give an algorithm for general injective PEPS.
+
+[arXiv:2509.19963](https://arxiv.org/abs/2509.19963) · QSP-cad2ddd8790c73e86f93ed86 · QSP-9f299c6d0d9322946d0d8a14
+
+### [Largest components in dipole-conserving chains at and above critical filling](https://gjf-web.github.io/Jinfu-Gu-Research/dipole-critical-window/)
+
+偶极守恒链的碎裂临界窗与最大连通分量 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/dipole-critical-window.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/dipole-critical-window/citation.bib) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/dipole-critical-window/main.tex)
+
+What fraction of configurations belongs to the largest component near critical filling? For an open pair-splitting chain the limiting fraction has an error-function profile in the joint particle and dipole window. At filling two a separate estimate gives the leading prefactor of the exponentially small missing fraction. The critical estimate is uniform on compact sets of scaled parameters under the stated occupation laws. The filling-two formula uses uniform counting and zero dipole displacement.
+
+[arXiv:2605.18119](https://arxiv.org/abs/2605.18119) · [arXiv:2408.10321](https://arxiv.org/abs/2408.10321) · QSP-67eeb751b9c6556bba2ab63f
+
+### [BQP-hard steady-state observables under uniform photon loss](https://gjf-web.github.io/Jinfu-Gu-Research/uniform-photon-loss/)
+
+全模同速光子损耗下玻色稳态的量子计算复杂性 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/uniform-photon-loss.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/uniform-photon-loss/citation.bib) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/uniform-photon-loss/main.tex)
+
+Can a bosonic steady state encode a quantum computation when every mode loses photons at the same rate? A quartic Hamiltonian with uniform single-photon loss encodes circuit acceptance in steady-state observables. The dynamics converge to a unique normal stationary state from every normal input. The preparation bound starts from vacuum. Convergence from arbitrary normal inputs has no uniform time guarantee.
+
+[arXiv:2611.25519](https://arxiv.org/abs/2611.25519) · QSP-089ef13ae4998ddc58aae38d · QSP-82f0532b7bb10e4a5be666c0
+
+### [Dimension-independent work bounds for approximate simulation of unital channels](https://gjf-web.github.io/Jinfu-Gu-Research/unital-work-bounds/)
+
+保单位信道近似模拟的前置功成本 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/unital-work-bounds.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/unital-work-bounds/citation.bib) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/unital-work-bounds/main.tex)
+
+How does a nonzero diamond error change the up-front work for simulating tensor powers of a qutrit channel? For the Landau–Streater channel with trivial Hamiltonian, the dimensionless cost scales as the minimum of the copy count and the logarithm of inverse error. A general upper bound applies to unital channels of equal input and output dimension. The cost counts the resource supplied up front. The free mixed environment may be large. The error is measured in the full diamond norm.
+
+[arXiv:2612.02405](https://arxiv.org/abs/2612.02405) · [arXiv:1408.6476](https://arxiv.org/abs/1408.6476) · QSP-7877b9facd6b859601ea526c
+
+### [Auxiliary Schmidt spectra and error bounds for photonic Bell measurements](https://gjf-web.github.io/Jinfu-Gu-Research/photonic-bell-spectra/)
+
+光子 Bell 态判别中的辅助施密特谱与误判界 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/photonic-bell-spectra.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/photonic-bell-spectra/citation.bib) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/photonic-bell-spectra/main.tex)
+
+Which auxiliary Schmidt spectra allow deterministic photonic Bell discrimination at rank d? At auxiliary Schmidt rank d the uniform unambiguous success probability is at most (1 + d p_min)/2. Deterministic discrimination requires and admits a flat spectrum. The model uses two photons, passive static optics, vacuum extensions and ideal photon counting. The upper bound need not be tight for every nonuniform spectrum.
+
+[arXiv:2606.24591](https://arxiv.org/abs/2606.24591) · [arXiv:2611.05317](https://arxiv.org/abs/2611.05317) · QSP-867dccf921fa9569fadd695d
 
 ## Q-Sweep · Extensive conservation laws · 开放量子自旋链中广延守恒荷的泛刚性
 

@@ -1,0 +1,985 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt,
+  a4paper,
+]{article}
+\usepackage{xcolor}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{fancyhdr}
+\definecolor{NavyInk}{HTML}{184D6A}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14pt}
+\fancyhead[L]{\small\color{NavyInk}\textsc{Two-body gauge generators}}
+\fancyhead[R]{\small\itshape Jinfu Gu}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\parindent}{0pt}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Two-body Pauli gauge generators and a degree threshold for good subsystem codes},
+  pdfauthor={Jinfu Gu},
+  colorlinks=true,
+  linkcolor={NavyInk},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={NavyInk},
+  pdfcreator={LaTeX via pandoc}}
+
+\ifXeTeX
+\special{pdf:trailerid [ <ab432afb48b98260924439fdb6cdfe92> <ab432afb48b98260924439fdb6cdfe92> ]}
+\fi
+\ifPDFTeX
+\pdftrailerid{}
+\pdftrailer{/ID [ <ab432afb48b98260924439fdb6cdfe92> <ab432afb48b98260924439fdb6cdfe92> ]}
+\fi
+\ifLuaTeX
+\pdfvariable trailerid {[ <ab432afb48b98260924439fdb6cdfe92> <ab432afb48b98260924439fdb6cdfe92> ]}
+\fi
+
+\title{Two-body Pauli gauge generators and a degree threshold for good
+subsystem codes}
+\author{Jinfu Gu}
+\date{Review preprint \quad 26 December 2026}
+
+\widowpenalty=10000 \clubpenalty=10000
+\begin{document}
+\maketitle
+
+\section*{Abstract}\label{abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+A binary subsystem code can have both a positive asymptotic rate and a
+positive relative dressed distance even when every chosen Pauli gauge
+generator has weight two and every qubit participates in at most four
+generators. We construct such codes with no weight-one element in the
+gauge group. For any prescribed constant girth the generating graph can
+be simple and have at least that girth. Conversely, if the degree is at
+most three then \(kd\le 2n+2k\) and \(d\le1+\sqrt{n+1}\). More
+precisely, our upper bounds count the qubits where exactly two out of
+three incident Pauli axes agree, with a separate allowance for
+high-degree qubits. The construction uses pairs of ternary trees to
+preserve the alternating form on bare operators. The converse represents
+bare operators by binary flows and uses their terminal values to find
+short dressed representatives.
+
+\section{Introduction}\label{introduction}
+
+The threshold concerns the degree of a specified generating list. Its two sides use the same convention for counting single-qubit rows. In particular, if \(k/n\) stays bounded below by a positive constant at degree three, the converse bounds \(d\) by a constant. At degree four both \(k\) and \(d\) can grow linearly. The girth is fixed before the family is taken to infinite size.
+
+
+Suppose that the gauge group of a subsystem code on \(n\) qubits is
+generated by Pauli operators of weight at most two. Must the product of
+the number \(k\) of encoded qubits and the dressed distance \(d\) be at
+most a constant times \(n\)?
+
+For CSS subsystem codes, Wang, Liu, Li, Kubica and Gu {[}1, Theorem
+III.14{]} give \(kd\le n\) and \(d\le\sqrt n\). Their argument relates
+the two kinds of gauge checks to the rows and columns of a binary
+matrix, extending the perspective of generalized Bacon--Shor codes
+{[}2{]}. The necessity proof of {[}1, Theorem III.15{]} explicitly
+starts with a CSS code, even though the displayed statement in the first
+preprint does not repeat that restriction. The discussion in {[}1,
+Section VI{]} asks about extension to general codes.
+
+We answer the question in the negative and identify a sharp degree
+threshold. At a single qubit with three distinct axes, the three
+commutation bits form an even-parity triple. This relation allows a
+ternary tree to express a many-body constraint using only two-body
+checks. A single tree can change the number of encoded qubits.
+Duplicating its interior cancels the extra alternating form. A second
+construction distributes repeated local axes while controlling the
+dressed distance. Starting with good binary quantum LDPC codes {[}3{]}
+then gives a family of counterexamples.
+
+The converse has a different mechanism. Away from high-degree sites, the
+same parity triples allow a description by flows on a graph. Closed
+flows have zero mutual pairing. Open flows can carry logical
+information, but three distinct axes contribute nothing to a suitably
+chosen dressed representative along a path. This cancellation permits an
+upper bound in terms of the number of sites where an axis repeats just
+once.
+
+
+\textbf{Main Contributions}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2810}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3967}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3223}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Statement
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Assumptions
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Location
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Positive rate and relative distance with two-body generators and degree
+four & Binary Pauli subsystem codes, no geometry & Theorem 1, Sections
+4--6 \\
+No weight-one gauge element, simple generating graph of prescribed girth
+& Girth fixed before taking the length limit & Sections 5--6 \\
+Two converse bounds counting repeated axes & Arbitrary
+weight-at-most-two presentation, \(k>0\) & Theorem 2, Sections 7--8 \\
+Exact preservation of classwise weights in reducing weight three to two
+& Arbitrary binary subsystem code with a specified generating list &
+Lemma 3, Appendix A \\
+\end{longtable}
+}
+
+\textbf{Prior Work Comparison}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2640}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3760}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3600}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Earlier result
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Scope of the present argument
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Bravyi {[}2{]}, Wang et al.~{[}1{]} & Binary matrix construction and a
+converse for weight-two CSS subsystem codes & Remove the CSS assumption
+and determine a degree threshold \\
+Panteleev and Kalachev {[}3{]} & Good quantum LDPC families over finite
+fields & Use binary seeds and track distance through the reduction \\
+Bacon et al.~{[}4{]} & Circuit constructions of sparse subsystem codes &
+Use commutation bits on paired trees to reach weight two \\
+Suchara, Bravyi and Terhal {[}6{]} & Closed flows in trivalent graphs
+with three distinct axes at every site & Allow repeated axes and free
+terminals, and bound the cost of weighted cuts \\
+Baspin and Williamson {[}5{]} & Weight at most three, degree at most
+three excluding one-body checks, with controlled distance loss & Reach
+weight two with degree four, and prove a converse at degree three \\
+\end{longtable}
+}
+
+\section{Mathematical setup}\label{mathematical-setup}
+
+Work in the binary Pauli space \(V_n=\mathbb F_2^{2n}\), with scalar
+phases suppressed. Write a local Pauli as \(X^xZ^z\) and use the
+alternating form \[
+ [(x,z),(x',z')]=x z'+z x'
+\] on each qubit, summed over qubits. Weight \(|p|\) counts nonzero
+local factors. A generating list spans a gauge space \(G\). Put \[
+ B=G^\perp,\qquad S=G\cap B,\qquad
+ 2k=\dim B-\dim S,\qquad 2r=\dim G-\dim S.
+\] The elements of \(B\) are the bare operators, including the
+stabilizers \(S\). The radical of the form restricted to \(B\) is \(S\),
+so \(B/S\) is a nondegenerate symplectic space. The dressed logical
+space and its distance are \[
+ S^\perp/G,\qquad d=\min\{|p|:p\in S^\perp\setminus G\}.
+\] We assume \(k>0\) when using \(d\). These definitions describe a
+static subsystem code. There is no requirement that the gauge generators
+commute pairwise.
+
+An error \(p\in V_n\) induces a functional on \(B\) by
+\(x\mapsto[p,x]\). The map to \(B^*\) is onto by nondegeneracy of the
+ambient form, with kernel \(B^\perp=G\). It identifies dressed classes
+with functionals that vanish on \(S\). In particular, an error can be
+replaced by any other representative of the same functional. This
+observation is essential because a light dressed logical operator need
+not be bare.
+
+A \textbf{presentation} is a particular generating list with redundant
+rows permitted. Its degree at a qubit counts rows using that qubit,
+including single-qubit rows. A port is the nonidentity axis at one end
+of a row. When all rows have weight two the presentation has a graph on
+the qubits, with one edge for each row. Distinct rows may have the same
+support until simplicity is imposed.
+
+\section{Main results and proof
+strategy}\label{main-results-and-proof-strategy}
+
+\textbf{Theorem 1 (construction).} Fix an integer \(h\ge3\). There is a
+family of binary subsystem codes with \(n\to\infty\) and
+\(k,d=\Theta_h(n)\) satisfying all the following properties.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every row of the specified gauge presentation has weight exactly two.
+  Its graph is simple, has maximum degree at most four and has girth at
+  least \(h\).
+\item
+  No nonidentity element of the entire gauge group has weight one.
+\item
+  The minimum weight of any nonzero bare operator, including any nonzero
+  stabilizer, is at least \(h\).
+\end{enumerate}
+
+In particular, \(kd/n\) is unbounded. A CSS gauge space is the direct
+sum of its pure \(X\) and pure \(Z\) parts. If such a space has any
+weight-two presentation, splitting each row into these parts gives a CSS
+presentation of weight at most two. Theorem III.14 of {[}1{]} therefore
+also rules out equivalence of sufficiently long codes in Theorem 1 to
+CSS gauge spaces under local Clifford transformations and permutations
+of the qubits.
+
+\textbf{Theorem 2 (converse).} For any presentation of row weight at
+most two, write \(H\) for the set of sites of degree at least four and
+\(a=|H|\). Let \(c\) count the sites of degree exactly three at which
+the axis multiplicities are \((2,1)\). Then, writing \(s_+=\max(s,0)\),
+\[
+ (k-2a)_+(d-2)_+\le 2c,\qquad
+ (d-a)_+(d-2)_+\le c .
+ \tag{1}
+\] When \(a<d\), the first factor \((k-2a)_+\) can be replaced by \(k\).
+In particular, for maximum degree at most three, \[
+ kd\le 2c+2k\le 2n+2k,\qquad
+ d\le1+\sqrt{1+c}\le1+\sqrt{1+n}.
+\] At any degree, a family of linear distance with \(k>0\) must have
+linearly many high-degree qubits in every such presentation. Indeed, for
+\(d>2\) the second bound forces \(a\ge d-n/(d-2)\).
+
+We prove Theorem 1 by three transformations. First we replace every
+large check by two copies of a labeled tree. We then bundle repeated
+ports by pairs of auxiliary vertices. Finally we stretch each row into a
+block with two spanning paths. The last two transformations preserve all
+minimal weights of dressed logical classes under the induced
+identification. For Theorem 2 we first find enough path classes by
+isotropy, then extract disjoint cuts representing one nonzero
+functional.
+
+\section{Paired trees for reducing the row
+weight}\label{paired-trees-for-reducing-the-row-weight}
+
+\textbf{Lemma 3.} Let a binary subsystem code have a specified
+presentation with maximum row weight \(w\ge2\). There is a presentation
+of row weight at most two on \[
+ n'=n+2\sum_R(|R|-2)_+
+\] qubits with \(k'=k\), \(r'=r+n'-n\) and \[
+ \frac{d}{\max(1,\lfloor w/2\rfloor)}\le d'\le d .
+ \tag{2}
+\] The new degree at each old qubit is at most twice its original
+degree. If \(w\le3\), under the bare-space identification below the
+minimum weight realizing every functional on \(B\) is preserved.
+
+\emph{Proof.} Keep all rows of weights one and two. For a row
+\(R=P_1\cdots P_s\) of weight \(s\ge3\) on distinct qubits, choose a
+tree with those \(s\) qubits as leaves and all interior vertices of
+degree three. Such a tree is obtained by successively subdividing an
+edge and attaching a new leaf. There are \(s-2\) interior vertices by
+the degree sum. Each interior vertex becomes a new qubit. Label its
+three ports bijectively by \(X,Y,Z\). The port at leaf \(i\) carries
+\(P_i\). The product of the two labels of each edge gives a two-body
+gauge generator. Make two identical copies, sharing just the original
+leaves. All auxiliary qubits are private to their copies and rows.
+Remove \(R\).
+
+For a bare Pauli, the two commutation bits at the ends of any edge must
+agree. At an interior vertex, sending its Pauli \(t\) to
+\(([t,X],[t,Y],[t,Z])\) gives a linear bijection onto the even-parity
+triples. Given the old factors \(x\), the prescribed leaf bits are
+\([x,P_i]\). Cutting any edge and summing the bits on either side shows
+that the edge bit must equal the sum of the leaf bits on that side. The
+two choices agree precisely if \([x,R]=0\). Conversely, when this
+equality holds the cut formula defines every edge bit, and the three
+components around each vertex partition the leaves, so the parity check
+holds. Thus a bare extension exists exactly for old bare operators, and
+is unique.
+
+Call the extension \(E:B\to B'\). The two copies give identical values
+at corresponding vertices. Consequently \[
+ [Ex,Ey]=[x,y]\quad (x,y\in B).
+\] Restriction to old sites is the inverse of \(E\). Hence \(S'=ES\),
+\(k'=k\), and the formula for \(r'\) follows from \(n=k+r+\dim S\). This
+proof also permits redundant and mutually anticommuting seed rows.
+
+Each nonzero single-site error on an interior vertex equals a port axis
+there. Replace it by the product of the old leaf factors on the smaller
+side of the corresponding cut. This product has weight at most
+\(\lfloor s/2\rfloor\) and induces the same functional on \(B\) by the
+edge-bit formula. Retain old-site errors and sum the replacements modulo
+phases. For every new error \(p'\) this gives an old error \(p\)
+satisfying \[
+ [p,x]=[p',Ex]\quad(x\in B),\qquad
+ |p|\le\max(1,\lfloor w/2\rfloor)|p'|.
+ \tag{3}
+\] The replacement need not depend linearly on the physical error. The
+displayed equalities preserve triviality on the radical and
+nontriviality on the bare space. In the other direction every old
+physical string can act unchanged on the original sites. This proves
+both sides of (2) and the classwise statement. \(\square\)
+
+\subsection{Preparing the seed}\label{preparing-the-seed}
+
+Choose a binary family from {[}3, Theorem 2{]}, with positive rate,
+positive relative distance, bounded check weight \(w\) and bounded
+degree. Use its stabilizer space as the initial gauge space. We may
+assume \(d>1\). Remove all single-site stabilizers, including those that
+occur only as products of rows. At such a site every row has either that
+axis or the identity, by commutation. Multiply affected rows by the
+singleton and delete the site. The space splits off a fixed pure
+stabilizer qubit, so \(k,d\) are unchanged. The number of remaining
+sites is at least \(k\), and neither the row weight nor the degree
+increases.
+
+If a row has a nonempty proper subproduct in the stabilizer space, split
+it into that subproduct and its complementary factors. The span stays
+the same and each site of the row occurs only once across the two
+pieces. Repeating terminates, for instance by strict decrease in the sum
+of squared row weights. Discard zero rows. Each site now sees at least
+two axes. Otherwise an unused site would give a weight-one logical, or
+the sole axis there would be bare and therefore a singleton stabilizer.
+
+Apply Lemma 3. An old site has full local bare image, since a proper
+image would have a nonzero local orthogonal axis in the old gauge space.
+This property persists under \(E\). At an interior vertex each of the
+three port functionals is nonzero on the old \(B\). Indeed, each cut
+gives a nonempty proper subproduct, which is outside \(B^\perp\) by the
+splitting procedure. The three functionals sum to zero, so any two are
+independent over \(\mathbb F_2\). The local bare image is again full. We
+now have only two-body rows, bounded degree, no weight-one gauge
+operator and at least two distinct axes at every site. Multiple edges
+are still allowed.
+
+\section{Splitting repeated axes without creating a
+singleton}\label{splitting-repeated-axes-without-creating-a-singleton}
+
+A naive way to copy a commutation bit down a tree is to freeze auxiliary
+sites along a prescribed axis. Such a rule leaves a weight-one gauge
+element at each frozen site. We implement the rule on pairs with a
+shared extra bare coordinate instead.
+
+At a vertex \(i\), group all incidences by their local axis \(P\). If
+the number \(t\) in a group is one, keep the port. If \(t\ge2\), make a
+ternary tree with \(t+1\) external ends. One end attaches to \(i\) by
+the single port \(P\). The other \(t\) ends are stubs that reconnect to
+the former rows. The \(t-1\) interior vertices use \(X\) for every tree
+port. If their number is odd, subdivide any one tree edge once, for
+instance the edge leading to the old site \(i\), with a degree-two
+vertex also using \(X\). Use private vertices for different groups. When
+both ports of an old edge are changed, its two assigned stubs form a
+single edge. Pair the even number of internal vertices of each group
+arbitrarily and add one \(ZZ\) row per pair. This may give a repeated
+support at this stage.
+
+Denote the bare space just before this operation by \(B_0\) and the new
+one by \(B_1\). For fixed old-site values \(x\), propagation on the tree
+forces the \(Z\) exponent at every new site of that group to equal \[
+ f=[x,P_i].
+\] The matching rows enforce equality of the two \(X\) exponents of each
+matched pair. Thus both sites of pair \(j\) have value \(X^{g_j}Z^f\),
+with one freely chosen bit \(g_j\) per pair. The reconnected rows impose
+exactly the old constraints on \(x\). Conversely these assignments solve
+all rows. In particular \[
+ B_1\simeq B_0\oplus\mathbb F_2^p
+\] for \(p\) pairs, and the alternating form in these coordinates is the
+old form plus a zero form. Each added local pairing occurs twice. The
+new radical is exactly the old radical plus all the free bits. The
+number of logical qubits is unchanged. Full old-site image ensures \(f\)
+is a nonzero functional, independently of each free bit, so all new
+local images are full. Thus the gauge group still has no singleton.
+
+Consider an arbitrary error commuting with the new radical. For one pair
+write the error factors as \(X^{a_i}Z^{b_i}\), now indexing the two
+sites by \(i\). The pure free-bit direction is a central \(XX\) on this
+pair, which implies \(\sum b_i=0\) in \(\mathbb F_2\). Hence the pair
+contributes \[
+ f\sum a_i+g_j\sum b_i=f\sum a_i
+\] to the functional on the bare space. A single old port axis raised to
+\(\sum a_i\) realizes the same contribution at no greater weight.
+Applying this per pair and keeping all old-site factors descends every
+zero-syndrome functional. Old strings acting unchanged provide the
+reverse inequality. The minimum weights agree class by class. The
+restriction to zero syndrome is necessary here because the radical has
+grown.
+
+An old site now has at most one row per axis and therefore degree at
+most three. Each new vertex has at most three tree ports and one
+matching port. Every vertex still has at least two axes, and each group
+adds at most \(t\) sites. Thus the total size is linear in the size of
+the seed.
+
+\section{A simple graph of prescribed
+girth}\label{a-simple-graph-of-prescribed-girth}
+
+\subsection{Two spanning paths}\label{two-spanning-paths}
+
+We first construct, on an even number \(M\ge h\) of vertices, two
+Hamilton paths whose union is simple and has girth at least \(h\), with
+the red path's endpoints at distance at least \(h-1\) in the union. It
+suffices to use an even \[
+ M>4\left(1+4\sum_{j=0}^{h-1}3^j\right).
+ \tag{4}
+\] Start with any two Hamilton cycles, red and blue, allowing a shared
+edge as a cycle of length two in the multigraph. Suppose the shortest
+cycle length is \(q<h\). Such a cycle has a blue edge \(ab\) because the
+red cycle alone has length \(M\). The union of the balls of radius \(h\)
+about \(a,b\) contains at most twice the quantity in parentheses in (4),
+by maximum degree four. At most two blue edges per vertex touch these
+balls, so a blue edge \(cd\) has both ends outside. Orient the blue
+cycle so that \(a,b,\dots,c,d,\dots\) occur in that order, naming the
+latter two ends accordingly. Delete \(ab,cd\) and add \(ac,bd\).
+Reversing the intervening segment keeps a single blue Hamilton cycle.
+
+A new cycle using only one added edge must return between vertices at
+old distance greater than \(h\). If it uses both, its other two segments
+either cross between the two distant endpoint sets or connect \(a\) to
+\(b\) and \(c\) to \(d\). In the latter case each remaining path has
+length at least \(q-1\), because closing it with the corresponding
+deleted edge would produce an old cycle. The new cycle then has length
+at least \(2q\). The chosen old shortest cycle has been removed and no
+cycle of length at most \(q\) has been added. The number of shortest
+cycles strictly decreases until the girth increases. Iterating yields
+girth at least \(h\) after finitely many steps. This includes
+elimination of parallel edges. Delete one edge from each color. A
+shorter route between the red endpoints could be closed with the deleted
+red edge to violate the girth. This proves the claim.
+
+\subsection{Replacing each row}\label{replacing-each-row}
+
+Replace each two-body row \(P_i Q_j\) by a private block of \(M\) sites
+carrying the two paths. Write \(s,t\) for the red endpoints. Add
+\(P_i X_s\) and \(X_t Q_j\), put \(XX\) along red edges and \(ZZ\) along
+blue edges. Each block vertex has red degree two counting attachments
+and blue degree at most two. Old degrees stay fixed. Two distinct old
+edges now have distinct blocks, even if their old supports coincided. A
+simple cycle leaving a block through one attachment must use the other
+attachment as well. Its segment in that block has length at least
+\(h-1\), plus two attachment edges. The whole presentation is simple and
+has the required girth.
+
+The bare labels on a block must all be \(X^gZ^f\). The red path forces a
+common \(f=[x,P_i]=[x,Q_j]\), and the blue path forces a common free
+\(g\). The even multiplicity cancels the added alternating form. As in
+Section 5, a zero-syndrome error has even total \(Z\) exponent in each
+block, since the all-\(X\) operator there is the pure free-bit direction
+in the radical. Its remaining pairing is realized by the original port
+axis raised to the sum of its \(X\) exponents. This proves exact
+classwise preservation of dressed minima at this step. The original port
+functional is nonzero and \(g\) is free, ruling out singleton gauge
+elements.
+
+If a bare operator is nonzero on a block, it has weight at least \(M\).
+If every block is zero, both commutation bits from any two distinct axes
+at each old site vanish. Every old site has at least two such axes, so
+the operator is zero. The all-\(X\) operator of a single block attains
+weight \(M\) and is central. In particular the minimum nonzero bare
+weight is exactly \(M\).
+
+Just before the block replacement the degree bound four gives at most
+twice as many rows as qubits. The last length increase is by a factor at
+most \(1+2M\). With \(h\) fixed, all increases are bounded factors and
+the only loss of distance is bounded by (2). The seed parameters were
+linear. This proves Theorem 1. \(\square\)
+
+\section{The flow representation at low
+degree}\label{the-flow-representation-at-low-degree}
+
+The closed-flow description of the all-\(ABC\) case, with no encoded
+qubits, appears in {[}6, Section 3.2, Lemma 3.1{]}. The following
+reduction includes terminals at \(AAB\) and \(AB\) sites and treats the
+high-degree sites separately.
+
+For the rest of the proof fix an arbitrary presentation as in Theorem 2.
+We may suppose \(d\ge3\) since (1) is automatic for \(d\le2\). Denote \[
+ B_H=\{x\in B:x|_H=0\},\qquad S_H=S\cap B_H,\qquad W=B/S .
+\] The image of \(B_H\) in \(W\) has dimension at least \(2k-2a\), by
+the \(2a\) coordinates fixed on \(H\).
+
+\subsection{From commutation to a
+graph}\label{from-commutation-to-a-graph}
+
+For each low-degree site of a bare operator record its commutation bit
+with each incident axis. A two-body row identifies its endpoint bits. A
+single-body row forces its bit to zero, and a row ending on \(H\) has
+bit zero on \(B_H\). An isolated site would give a weight-one logical
+operator. If all ports at a site have the same axis \(A\), the singleton
+\(A\) is bare. Since \(d>1\) it belongs to \(S\). All its port bits
+therefore vanish on \(B\), and the singleton supported at that
+low-degree site belongs to \(S_H\). Set that factor to zero when
+constructing representatives.
+
+At the other low-degree sites, at least two independent axes occur, so
+the port values determine the local Pauli. Make the following graph,
+using distinct letters for distinct axes.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3690}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4881}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Local axes
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Internal nodes
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Free terminals
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(ABC\) & One node of degree three with even parity & None \\
+\(AAB\) & One node joining the two \(A\) ports with even parity & One
+for the \(B\) port \\
+\(AB\) & None & Two separate terminals \\
+\end{longtable}
+}
+
+A two-body row connects the nodes at its two ends. Remove the forced
+zero edges and singleton ports, keeping the remaining parity constraints
+on internal nodes. Delete terminals without edges. In particular an
+\(AAB\) site does \textbf{not} have an edge from its internal node to
+its free terminal. The bits seen by the two different axes are
+independent coordinates. This proves that, apart from the free factors
+in \(S_H\) already described, \(B_H\) is the space of binary edge
+assignments with even parity at internal nodes. Parallel edges are
+harmless.
+
+Let \(T\) record the terminal bits. Its image consists exactly of
+terminal assignments of even total in each connected component.
+Necessity is the sum of all parity equations. For sufficiency, pair the
+occupied terminals in each component and add the indicators of
+connecting paths.
+
+\subsection{Isotropy at zero terminal
+data}\label{isotropy-at-zero-terminal-data}
+
+For \(x,y\in B_H\) with \(Tx=Ty=0\), we claim \([x,y]=0\). At an \(ABC\)
+site the alternating product of the local factors equals the dot product
+of the port bits, as follows from \[
+ xz'+zx'=xx'+zz'+(x+z)(x'+z')\quad\text{over }\mathbb F_2 .
+\] At an \(AAB\) site the terminal bit of the distinct axis vanishes for
+both operators, whether forced or recorded by \(T\). Both factors are
+parallel to that axis, so their pairing is zero. The duplicated bits
+cancel in the dot product. At \(AB\) sites the factors vanish, and at
+single-axis sites the pairing vanishes as well. Summing the port dot
+products gives zero since each unforced edge contributes twice.
+
+Thus the image of \(\ker T\) in \(W\) is isotropic and has dimension at
+most \(k\). Put \[
+ q=\dim(T(B_H)/T(S_H)).
+\] The natural surjection \(B_H/S_H\to T(B_H)/T(S_H)\) has kernel
+\((\ker T+S_H)/S_H\), since a preimage with stabilizer terminal data can
+be adjusted by that stabilizer. It follows that \[
+ q\ge k-2a .
+ \tag{5}
+\] If \(a<d\), then \(B|_H=S|_H\). Otherwise a linear functional on
+these \(a\) sites annihilating \(S|_H\) but detecting \(B|_H\) could be
+realized by an error supported on \(H\), contradicting distance. Every
+bare operator can then be adjusted by a stabilizer to vanish on \(H\).
+Consequently \(B_H\) maps onto \(W\) and \(q\ge k\).
+
+\section{Paths, weighted cuts and the two
+inequalities}\label{paths-weighted-cuts-and-the-two-inequalities}
+
+\subsection{A dressed representative on the repeated
+axes}\label{a-dressed-representative-on-the-repeated-axes}
+
+Let a simple terminal-to-terminal path have nonzero terminal class
+modulo \(T(S_H)\). Its indicator flow defines \(x\in B_H\) outside
+\(S_H\). It therefore belongs to \(S^\perp\setminus G\). For any
+\(y\in B\) write \([x,y]\) as a sum of local alternating products. At
+each low-degree site add the dot product of the port bits of \(x,y\).
+The total added sum is zero even for \(y\) nonzero on \(H\). Indeed,
+\(x\) is zero on all forced edges, and on each path edge the two
+endpoint contributions agree.
+
+This modification removes the contribution of every \(ABC\) site. Sites
+with all path bits zero contribute nothing, since we chose zero for the
+free single-axis factors. The remaining functional can be supported only
+at the two terminals and the \(AAB\) internal nodes traversed by the
+path. At each such site it is a linear functional on the local Pauli,
+hence is represented by a single local factor. If a path visits both the
+terminal and the internal node of one \(AAB\) site, their local
+functionals add over the binary field. Combining them can only reduce
+the weight bound. The combined physical operator has the same pairing as
+\(x\) on \textbf{all} of \(B\), so their difference is in \(G\). Thus
+every path of nonzero terminal class traverses at least \(d-2\) internal
+nodes of type \(AAB\).
+
+In each component with at least two free terminals take a spanning tree
+and walk around it, traversing each edge in both directions. Each
+terminal is a leaf and occurs once in cyclic order. Use the simple tree
+paths between consecutive terminals in that order, including the return
+to the first. Their terminal pairs span the even assignments, since sums
+of consecutive pairs give any pair. Each edge belongs to at most two of
+the paths, as each simple path is contained in the corresponding segment
+of the walk. Select \(q\) paths giving a basis of the quotient in (5).
+Each traversed \(AAB\) internal node has degree at most two, so it is
+traversed at most twice across the selected paths. It follows that \[
+ q(d-2)\le 2c .
+\] This proves the first inequality and its strengthening for \(a<d\).
+Directly charging every internal node twice would fail at trivalent
+vertices. The local cancellation avoids that issue.
+
+\subsection{Weighted cuts with disjoint physical
+supports}\label{weighted-cuts-with-disjoint-physical-supports}
+
+Only \(a<d\) requires proof. Then \(q\ge k>0\). Choose binary terminal
+labels \(\ell\) representing a linear functional that annihilates
+\(T(S_H)\) and is nonzero on \(T(B_H)\). Some component contains both
+labels. Every path between oppositely labeled terminals gives a nonzero
+terminal class since its label sum is one.
+
+Set the cost of entering an \(AAB\) internal node to one and that of
+entering any other node to zero. Let \(D(v)\) be the minimum cost of a
+path from any zero-labeled terminal to \(v\), with value infinity if
+unreachable. A minimum can be attained by a simple path when finite. All
+one-labeled terminals have distance at least \(d-2\) by the preceding
+representative bound.
+
+For each \(j=1,\ldots,d-2\) take the cut out of \(\{v:D(v)<j\}\). Its
+outside endpoint on any crossing edge must be an \(AAB\) internal node
+with distance exactly \(j\). Indeed a single step increases the distance
+by at most its entry cost. On a flow the sum of crossing bits equals the
+sum at the zero-labeled terminals, by the parity checks inside the cut.
+This also equals the sum at the one-labeled terminals, since the total
+is even. Multiply the Pauli labels of the outside ports of the cut edges
+to obtain \(P_j\). Then \[
+ [P_j,x]=\ell\cdot Tx\qquad (x\in B_H).
+ \tag{6}
+\] This formula has so far been proved only on \(B_H\).
+
+The functional \(s\mapsto[P_j,s]\) on \(S\) vanishes on \(S_H\) by (6).
+It factors through \(S|_H\), and a linear extension to all Pauli
+coordinates on \(H\) is represented by some \(U_j\) supported on \(H\).
+Hence \(P_j+U_j\) commutes with \(S\) but still detects an element of
+\(B_H\). It is a nontrivial dressed error and has weight at least \(d\).
+Thus \(|P_j|\ge d-a\).
+
+Each counted physical site gives only one internal node, even if it also
+carries a terminal. Hence the supports of \(P_j\) at different distances
+are disjoint and contained in the \(c\) counted sites. The corrections
+\(U_j\) need not be disjoint. Summing the bounds on \(P_j\) gives
+\((d-a)(d-2)\le c\). This proves Theorem 2. \(\square\)
+
+\section{Discussion and conclusion}\label{discussion-and-conclusion}
+
+The degree threshold concerns the chosen list of gauge generators. At
+degree three any presentation with no \(AAB\) site must have \(d\le2\)
+if \(k>0\). More generally, at linear distance the lower bound on the
+number of degree-four-or-higher sites cannot be evaded by choosing
+another weight-two presentation. By contrast, Theorem 1 permits degree
+four and arbitrary fixed girth with the same asymptotic orders of \(k\)
+and \(d\) as its seed.
+
+Large girth has a specific meaning here. Products along the red paths
+generate additional weight-two gauge operators between vertices far
+apart in the displayed graph. Girth is a property of the presentation
+alone. The absence of singleton gauge elements and the lower bound on
+bare weight are properties of the whole code. The construction uses
+\(M=O(3^h)\) sites per replaced row, and its rate and distance
+guarantees deteriorate as \(h\) increases. In fact, the uniform
+replacement cannot maintain either positive rate or positive relative
+distance as \(h\) diverges. Just before this step a graph with \(N\)
+sites has at least \(N\) rows by the minimum degree bound. Each row adds
+\(M\) sites without changing \(k,d\), both at most \(N\) for a code with
+a logical qubit. Thus \(k/n,d/n\le1/(1+M)\), and \(M\) must diverge to
+accommodate cycles of length at least \(h\). The question for other
+constructions remains open here.
+
+The results impose no Euclidean embedding, measurement order or
+fault-tolerant syndrome extraction procedure. They separate the
+algebraic question of two-body gauge generation from those physical
+implementation problems. The exact constants in the low-degree converse
+and the best distance loss for general higher-weight reductions are
+further questions.
+
+\section*{Appendix A. Small reductions and failure
+cases}\label{appendix-a.-small-reductions-and-failure-cases}
+\addcontentsline{toc}{section}{Appendix A. Small reductions and failure
+cases}
+
+\subsection*{Three factors and the cost of dropping a
+copy}\label{three-factors-and-the-cost-of-dropping-a-copy}
+\addcontentsline{toc}{subsection}{Three factors and the cost of dropping
+a copy}
+
+For \(R=A_iB_jC_l\) the two copies in Lemma 3 have one auxiliary vertex
+each, \(u,v\). Replace the row by \[
+ A_iX_u,\ B_jY_u,\ C_lZ_u,\qquad
+ A_iX_v,\ B_jY_v,\ C_lZ_v .
+\] The product of the three rows incident on either auxiliary equals
+\(R\) up to phase. If there are \(m_3\) such seed rows and all others
+have weight at most two, the parameters become \[
+ [[n,k,r,d]]\longmapsto [[n+2m_3,k,r+2m_3,d]] .
+\] A separate existence proof of the unbounded product \(kd/n\) follows
+by applying {[}5, Theorem 1.1{]} to the seed family of {[}3{]} and then
+this special case. The intermediate subsystem code has linear distance
+and row weight at most three. The degree bound of three in {[}5{]}
+excludes one-body checks. There are at most as many three-body rows as
+sites by incidence counting, so this step at most triples the length.
+Each nonsingleton incidence gives at most two new incidences at the same
+site. Keeping an independent generating set for the single-site rows at
+each site adds at most two to the degree, giving a bound of eight
+overall. Section 2.5 of {[}5{]} also uses trivalent trees and ports. The
+stronger graph conclusions use Sections 4--6.
+
+The need for doubling can be seen exactly for
+\(G=\langle XXX,ZZZ\rangle\). The old bare space is the pair of even
+triples \((x,z)\) of local exponents. In the basis \((1,1,0),(0,1,1)\)
+the ordinary dot product on even triples has matrix
+\(J=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\). The old
+alternating form has off-diagonal blocks \(J\) and diagonal blocks zero.
+A single auxiliary for each row adds the two diagonal blocks \(J\) by
+the three-port identity. The resulting matrix has every block equal to
+\(J\) and has rank two instead of four. The logical dimension in qubits
+drops from two to one. Duplicating the auxiliary vertices cancels both
+extra blocks.
+
+For a sharp example of the distance loss in (2) at \(w=4\), use
+\(G=\langle XXXX,ZZZZ\rangle\) on four qubits. Every single-site error
+has nonzero syndrome, and \(XXII\) is a nontrivial logical. Split the
+first two from the last two leaves in the first tree. A single auxiliary
+error on the separating edge's port has the pairing of \(XXII\) by (3),
+hence is a nontrivial dressed logical of weight one.
+
+\subsection*{Why a simple list can still generate
+singletons}\label{why-a-simple-list-can-still-generate-singletons}
+\addcontentsline{toc}{subsection}{Why a simple list can still generate
+singletons}
+
+An alternative elementary transformation helps distinguish two versions
+of the question. Replace every two-body row \(A_iB_j\) by
+\(A_iX_t,B_jX_t,Z_t\) on a private site \(t\). Its bare value is
+\(Z^{[x,A_i]}\), adding a unique extension with zero extra pairing. A
+local error with nonzero \(X\) exponent there can be replaced by
+\(A_i\), and a local error with zero \(X\) exponent discarded. Thus
+every bare functional retains its minimum weight, and duplicate edges
+have disappeared.
+
+To remove each listed single-site row \(P_b\) use four new sites
+\(u,v,w,x\), the triangle on \(v,w,x\) with \(XX\) on its edges, and
+three more rows \[
+ X_uX_v,\quad Y_uX_w,\quad Z_uX_x .
+\] Attach the block with \(P_bX_u\). The product of the three edges at
+\(u\) within this block gives \(X_vX_wX_x\). Combining it with the
+triangle produces the three singleton \(X\) operators. The block
+therefore generates all axes on \(u\), the three individual \(X\)
+stabilizers and the old \(P_b\). It adds no logical qubit and leaves the
+dressed minima unchanged. This gives a simple two-body list of degree at
+most four if the original degree was at most four. Nevertheless the
+group contains singletons. The paired freedom of Section 5 prevents
+precisely this failure.
+
+
+\section*{Appendix B. Finite checks and
+formalization}\label{appendix-b.-finite-checks-and-formalization}
+\addcontentsline{toc}{section}{Appendix B. Finite checks and
+formalization}
+
+The reproduction package includes \textbf{legacy398.py} and its output
+for an independent three-stage check. Start with the \(3\times3\)
+Bacon--Shor presentation of horizontal neighboring \(XX\) and vertical
+neighboring \(ZZ\). Split each double port with two matched sites. Use
+eight-site blocks with red order \(0,1,\ldots,7\) and blue order
+\(3i\bmod 8\) for \(0\le i<8\). These paths have a simple bipartite
+union and the red endpoints are at distance at least three. This small
+block tests the \(h=4\) construction independently of the sufficient
+size (4).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.3768}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1014}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0870}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1449}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1449}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0725}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0725}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Presentation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Sites
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Rows
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(\dim B\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(\dim S\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(k\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(d\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Seed & 9 & 12 & 6 & 4 & 1 & 3 \\
+Matched ports & 21 & 30 & 12 & 10 & 1 & 3 \\
+Two-path blocks & 261 & 480 & 42 & 40 & 1 & 3 \\
+\end{longtable}
+}
+
+The script computes \(B\) by binary elimination and \(S=(G+B)^\perp\).
+It checks every one- and two-site error by comparing its complete
+pairing signatures on \(B\) and \(S\). The original first column of
+three \(X\) factors supplies a dressed representative at weight three
+throughout. The code also tests for a singleton in the group, checks
+simplicity and maximum degree of the final graph, and verifies the
+all-\(X\) direction in the first block. A separate three-site block test
+allowing repeated supports demonstrates that the all-\(X\) direction
+need not be central for an odd block size. In the separate odd-block
+check in \textbf{verify398.py}, with the old rows \(XX,ZZ\), replace
+only \(XX\) by this odd block. The number of logical qubits increases
+from zero to one. With only the original \(XX\) row it stays one, so
+loss of centrality alone does not determine the change.
+
+For a low-degree example, put the middle site of row \(i\) at column
+\(i\) and the middle site of column \(j\) at row \(j+1\) modulo three,
+with two edges per line. The resulting presentation has maximum degree
+three and \(c=6\), with the same \(k=1,d=3\). This tests a finite case
+of the repeated-axis inequalities. These checks use Python 3.13.7 and
+binary integer arithmetic. The seed in this table is a small subsystem
+code and supplies no asymptotic evidence.
+
+In the 261-site check the extra degree-two site subdivides an outgoing
+stub. A second test starting from the non-CSS five-qubit code subdivides
+the edge to the old site instead. It ends at 757 sites with a simple
+graph of girth four, one logical qubit and dressed distance two.
+
+A further test on 66 sites has two high-degree sites, numbered 0 and 1.
+Fix the same logical functional for both trials. Label all terminals one
+except the first endpoints of the three remaining rows, which get zero.
+The two layers of the cut have supports \(\{5,10,15\}\) and
+\(\{6,11,12\}\). Both syndromes are nonzero. They admit corrections
+\(X_0\) and \(X_1\) respectively. Setting the other components to zero
+instead yields layers of weights nine and five. Testing all sixteen
+Pauli labels on the high sites shows that each correction must occupy
+both sites. The same \(Y_0 Z_1\) works for both, so the corrections need
+not be disjoint.
+
+In \textbf{Q398.lean}, the declarations \textbf{graph},
+\textbf{lift\_radical}, \textbf{lower\_pair}, \textbf{lower\_weight} and
+\textbf{dressed\_threshold} check the three-factor reduction in the
+prescribed formal model. Additional declarations check isotropy and a
+layer count with right side \(n-a\) under their stated assumptions. The
+sharper count using \(c\) remains analytic. The 39 declarations in this
+package do not cover the three-axis reduction or the general
+weighted-cut argument. The Lean 4.19.0 replay logs list only subsets of
+propositional extensionality, classical choice and quotient soundness.
+\textbf{Core398.lean} derives the bare space, radical and
+dressed-distance equivalence for one even block from connectivity and
+port constraints. The arbitrary tree, iterations of the graph
+transformations, the full converse and the asymptotic family use the
+analytic proofs in this manuscript.
+
+
+\subsection*{AI Use Disclosure}\label{ai-use-disclosure}
+\addcontentsline{toc}{subsection}{AI Use Disclosure}
+
+Jinfu Gu directed the problem selection, mathematical extension, review
+and preparation of this work. OpenAI Codex, using GPT-6 in this
+manuscript session, assisted with constructing and testing arguments,
+comparing prior results, developing the finite and partial Lean checks,
+and preparing the English manuscript. The exact service builds for
+earlier agent sessions are not all recorded. Codex agents ran the
+reported checks and performed internal adversarial reviews. No completed
+human line-by-line verification or external peer review is recorded for
+this review preprint.
+
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  L. Wang, A. Z. Liu, R. Li, A. Kubica and S. Gu.
+  \href{https://arxiv.org/html/2601.15446v1}{Check-weight-constrained
+  quantum codes: Bounds and examples}. Section III.3, Theorems
+  III.14--III.15 and Section VI.
+\item
+  S. Bravyi. \href{https://arxiv.org/abs/1008.1029}{Subsystem codes with
+  spatially local generators}. Physical Review A \textbf{83}, 012320
+  (2011).
+\item
+  P. Panteleev and G. Kalachev.
+  \href{https://arxiv.org/abs/2111.03654}{Asymptotically Good Quantum
+  and Locally Testable Classical LDPC Codes}. Theorem 2.
+\item
+  D. Bacon, S. T. Flammia, A. W. Harrow and J. Shi.
+  \href{https://arxiv.org/abs/1411.3334}{Sparse Quantum Codes from
+  Quantum Circuits}.
+\item
+  N. Baspin and D. Williamson.
+  \href{https://arxiv.org/abs/2410.10194}{Wire Codes}. Theorem 1.1.
+\item
+  M. Suchara, S. Bravyi and B. Terhal.
+  \href{https://arxiv.org/pdf/1012.0425\#page=8}{Constructions and noise
+  threshold of topological subsystem codes}. Section 3.2.
+\end{enumerate}
+
+\end{document}

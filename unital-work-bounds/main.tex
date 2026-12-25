@@ -1,0 +1,239 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Dimension-independent work bounds for approximate simulation of unital channels},pdfauthor={Jinfu Gu}}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000 \clubpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mix}{\mathcal E}
+\newcommand{\wh}{\mathcal W}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\title{Dimension-independent work bounds for approximate simulation of unital channels}
+\author{Jinfu Gu}
+\date{\small Review preprint \quad 26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every unital quantum channel on a finite-dimensional system is within diamond distance $8/M$ of a finite uniform mixture of channels of Kraus rank at most $M$. For a system with zero Hamiltonian this costs at most $\beta^{-1}\ln M$ in up-front work, independently of the system dimension. We prove the bound by averaging polar corrections of random Kraus combinations. For $n$ copies of the spin-one Landau--Streater channel the cost at diamond error $0<\eps\le 0.01$ is of order $\beta^{-1}\min\{n,\ln(1/\eps)\}$. Thus the linear exact cost falls to a bounded total cost at fixed positive error. The dimension of the free thermal environment can be large.
+\end{abstract}
+
+\section{Question and results}
+
+A channel can preserve the maximally mixed state and still require a resource for its implementation by a unitary with a maximally mixed environment. For the spin-one Landau--Streater channel, the completely bounded distance obstruction of Haagerup and Musat \cite[Theorem 5.6]{HM} precludes even arbitrarily accurate free simulation. Alexander \cite[Theorem 1]{A} showed that the exact up-front work for $n$ copies with zero Hamiltonian equals $n\beta^{-1}\ln 3$. The robustness bound there applies in an error interval shrinking exponentially with $n$. What does a fixed accuracy cost?
+
+We start with a dimension-independent approximation statement. Throughout, channels act on states, all matrix spaces are finite dimensional, and
+\[
+ \|T\|_\diamond=\sup_{r\ge1}\sup_{\|X\|_1=1}\|(T\otimes\id_r)(X)\|_1.
+\]
+We use the full norm, natural logarithms and inverse temperature $0<\beta<\infty$.
+
+\begin{theorem}\label{thm:unital}
+Let $\Phi$ be a completely positive trace-preserving map on $d\times d$ matrices with $\Phi(I)=I$. For every positive integer $M$ there is a finite uniform mixture $\Psi$ of channels of Kraus rank at most $M$ such that
+\[
+ \|\Psi-\Phi\|_\diamond\le 8/M.
+\]
+\end{theorem}
+
+The rank constraint holds for each branch. The mixture itself can have much higher rank. A single pure register of dimension $M$ suffices for any branch, and a maximally mixed register selects the branch. We give the precise accounting below.
+
+\paragraph{Work convention.}
+We follow \cite[Eqs.~(6)--(8)]{A}. The system Hamiltonian is zero. A protocol supplies a state $\eta$ of a finite auxiliary system $A$ with $[\eta,H_A]=0$. It appends a Gibbs bath, applies a unitary commuting with the total Hamiltonian and discards the auxiliary systems. Write $\tau_A=e^{-\beta H_A}/\tr(e^{-\beta H_A})$. The cost $W^\eps(\Phi)$ is the infimum over protocols within diamond error $\eps$ of
+\[
+ \beta^{-1}D_{\max}(\eta\Vert\tau_A)
+ =\beta^{-1}\ln\min\{c:\eta\preceq c\tau_A\}.
+\]
+No credit is given for resources left over. There is no bound on finite bath dimension. For a pure register of dimension $M$ with zero Hamiltonian the dimensionless cost is $\ln M$. An isometry $\C^d\to\C^M\otimes\C^d$ extends to a unitary on the larger space with this register initialized in a fixed pure state. A uniform mixture of these implementations uses an additional free register with zero Hamiltonian as the control for a block diagonal unitary. Theorem~\ref{thm:unital} thus gives $\beta W^\eps(\Phi)\le\ln\lceil8/\eps\rceil$ for $0<\eps\le2$.
+
+\paragraph{The qutrit family.}
+Let $\mathcal Q_0$ denote the channel of \cite[Eqs.~(14)--(16)]{A} at zero level spacing. Its Kraus operators are
+\[
+ A_0=(E_{00}-E_{22})/\sqrt2,\qquad
+ A_+=(E_{10}+E_{21})/\sqrt2,\qquad A_-=A_+^\dagger ,
+\]
+where $E_{ij}=\ket i\bra j$. Multiplying each on the left by $S=E_{02}-E_{11}+E_{20}$ gives, up to ordering and signs, the three matrices $K_{ij}=(E_{ij}-E_{ji})/\sqrt2$ for $0\le i<j\le2$. The resulting channel is
+\[
+ \wh(X)=\tfrac12\big(\tr(X)I-X^{\mathsf T}\big).
+\]
+The output unitary and its inverse are free. We can therefore work with $\wh^{\otimes n}$ throughout.
+
+\begin{theorem}\label{thm:work}
+Put $w_n(\eps)=\beta W^\eps(\mathcal Q_0^{\otimes n})$. Uniformly in integers $n\ge1$, $0<\eps\le 0.01$ and $\beta>0$,
+\[
+ w_n(\eps)=\Theta\big(\min\{n,\ln(1/\eps)\}\big).
+\]
+In particular,
+\begin{equation}\label{eq:upper}
+ w_n(\eps)\le \min\left\{n\ln3,\ \ln\left\lceil\frac{2(1-2^{-n})}{\eps}\right\rceil\right\}.
+\end{equation}
+\end{theorem}
+
+At one percent error a pure register of dimension $200$ suffices for every $n$. Theorem~\ref{thm:unital} already gives the required order. To obtain the smaller constant in \eqref{eq:upper}, we exploit the symmetries of the qutrit family.
+
+\section{A uniform approximation by low-rank branches}
+
+Write $\Phi(X)=\sum_a K_aXK_a^\dagger$ with a finite list satisfying
+$\sum_a K_a^\dagger K_a=\sum_a K_a K_a^\dagger=I$.
+Let $\xi_{sa}$ be independent copies of $\xi=\sqrt r\,\zeta$, where $\zeta$ is a uniform fifth root of unity independent of $r$, and
+\[
+ \big(\Pr(r=0),\Pr(r=1),\Pr(r=2),\Pr(r=5)\big)=(9,15,5,1)/30.
+\]
+Thus one coefficient can be sampled by a uniform choice among $150$ labels. The phase cancels all unequal exponents and the first four radial moments are $1,2,6,24$, giving
+\begin{equation}\label{eq:wick}
+ \E\bar\xi^p\xi^q=\mathbf1_{p=q}\,p!,\qquad 0\le p,q\le4 .
+\end{equation}
+Define the random matrices
+\[
+ R_s=\sum_a \xi_{sa}K_a,\quad
+ V=M^{-1/2}\sum_{s=1}^M \ket s\otimes R_s,\quad
+ G=V^\dagger V,\quad B=G-I.
+\]
+Here $V$ maps into $\C^M\otimes\C^d$. For every realization take $V=U\sqrt G$ with $U$ isometric. The polar partial isometry extends on $\ker G$ because the codomain has dimension at least $d$. We never invert $G$.
+
+\begin{lemma}\label{lem:moment}
+The Gram matrix satisfies
+\[
+ \E G=I,\qquad \E B^2=I/M,\qquad \E B^4\preceq 9I/M^2 .
+\]
+\end{lemma}
+\begin{proof}
+The second coefficient moment gives $\E R_s^\dagger R_s=I$. For one row, pairing the two conjugated coefficients with the two unconjugated ones gives
+\[
+ \E(R_s^\dagger R_s)^2
+ =I+\sum_a K_a^\dagger\Big(\sum_b K_bK_b^\dagger\Big)K_a=2I .
+\]
+Both pairings count when all labels coincide, as required by \eqref{eq:wick}. Independence gives the second claim.
+
+Expand $M^4\E B^4$ as a sum over $s_1,\ldots,s_4$ of expectations of the ordered products $\prod_{j=1}^4(R_{s_j}^\dagger R_{s_j}-I)$. By independence and \eqref{eq:wick}, a monomial expectation counts bijections from conjugated to unconjugated coefficient slots with matching pairs of labels $(s,a)$. Indeed each repeated label of multiplicity $p$ contributes $p!$ bijections if its counts agree, and zero otherwise. A pairing matching a position to itself produces $\sum_a K_a^\dagger K_a=I$ there. Inclusion-exclusion with the $-I$ terms removes exactly the permutations with a fixed point. The label values may still coincide at distinct positions.
+
+For each remaining permutation $\pi$, the row labels are constant on cycles, giving $M^{\#\mathrm{cycles}(\pi)}$ choices. The contracted Kraus word has operator norm at most one. To see this, read the word from right to left. The first occurrence of a summation variable appends a register by one of the isometries
+\[
+ v\longmapsto\sum_a K_a v\otimes\ket a,\qquad
+ v\longmapsto\sum_a K_a^\dagger v\otimes\ket a .
+\]
+At the second occurrence move that register next to the system and apply the adjoint of the corresponding isometry, leaving all other registers untouched. Each variable occurs once with and once without a dagger. This contracts the required indices even for crossing pairs, without changing the order of the system operators. The three double transpositions and six four-cycles give
+$\|\E B^4\|_\infty\le (3M^2+6M)/M^4\le 9/M^2$. Positivity finishes the proof.
+\end{proof}
+
+\subsection{Cancellation of the first-order error}
+
+For random matrices $H,L$ of the same shape as $V$ define
+\[
+ \mix_{H,L}(X)=\E\,\tr_{\C^M}(HXL^\dagger).
+\]
+For any such pair,
+\begin{equation}\label{eq:cross}
+ \|\mix_{H,L}\|_\diamond
+ \le \|\E H^\dagger H\|_\infty^{1/2}
+      \|\E L^\dagger L\|_\infty^{1/2}.
+\end{equation}
+Indeed stack the matrices vertically with orthogonal sample labels and square-root probability weights. Multiplication on each side of $X$ costs the operator norm of the corresponding stack, also after tensoring with any identity. Tracing out the labels and the row register contracts the trace norm even on non-Hermitian matrices, by duality with the operator-norm isometry $Y\mapsto I\otimes Y$.
+
+By the second coefficient moment $\mix_{V,V}=\Phi$. We implement $\Psi=\mix_{U,U}$. Put $D=U-V$. Functional calculus gives
+\[
+ D^\dagger D=(I-\sqrt G)^2\preceq B^2.
+\]
+This estimate alone allows cross terms of order $M^{-1/2}$. We retain their linear part in $B$ by writing
+\[
+ D=-\tfrac12VB+F,\qquad F=U(I-\tfrac32\sqrt G+\tfrac12G^{3/2}).
+\]
+For $t\ge0$ we have
+\[
+ 0\le 1-\tfrac32\sqrt t+\tfrac12t^{3/2}
+ =\tfrac12(\sqrt t-1)^2(\sqrt t+2)\le(t-1)^2 .
+\]
+Thus $\E F^\dagger F\preceq\E B^4\preceq 9I/M^2$, including at zero eigenvalues. The linear part admits an exact evaluation,
+\[
+ \mix_{VB,V}(X)=M^{-2}\sum_{s,t}\E R_s(R_t^\dagger R_t-I)X R_s^\dagger
+ =\Phi(X)/M .
+\]
+For $s\ne t$ the expectation vanishes. For $s=t$ the two pairings in the positive term give
+\[
+ \sum_{a,b}K_aK_a^\dagger K_b X K_b^\dagger+
+ \sum_{a,b}K_aK_b^\dagger K_b X K_a^\dagger=2\Phi(X).
+\]
+Subtracting $\Phi(X)$ gives the claim. Taking adjoints with $X$ replaced by $X^\dagger$ gives $\mix_{V,VB}=\Phi/M$. As $\|\Phi\|_\diamond=1$ by its isometric dilation and trace preservation, \eqref{eq:cross} now yields
+\[
+ \|\Psi-\Phi\|_\diamond
+ \le\|\mix_{D,D}\|_\diamond+\|\mix_{D,V}\|_\diamond+\|\mix_{V,D}\|_\diamond
+ \le \frac1M+2\left(\frac1{2M}+\frac3M\right)=\frac8M .
+\]
+Every branch traces out $M$ levels and the sample space is finite and uniform. This proves Theorem~\ref{thm:unital}.
+
+\section{A sharper bound from antisymmetric support}
+
+Set $d=3^n$. Use the tensor products of the three matrices $K_{ij}$ from Section~1 as the Kraus list for $\wh^{\otimes n}$. These $d$ matrices are Hilbert--Schmidt orthonormal. Each $K_a^\dagger K_a$ is a projection times $2^{-n}$, so
+$\sum_a(K_a^\dagger K_a)^2=2^{-n}I$.
+Use the same random row construction, now with independent uniform fourth roots of unity. The second moment is unchanged. In the fourth coefficient moment the two pairings count the all-equal term twice, whereas its expectation is one. Subtracting this term gives
+\[
+ \E(R_s^\dagger R_s)^2=(2-2^{-n})I,\qquad
+ \E(G-I)^2=(1-2^{-n})I/M.
+\]
+
+Write $\ket{\Omega_d}=d^{-1/2}\sum_{j=1}^d\ket j\otimes\ket j$ and let $J_T$ denote the normalized Choi matrix $(T\otimes\id_d)(\ket{\Omega_d}\bra{\Omega_d})$. Let $P_-$ project onto the antisymmetric subspace of a pair of qutrits. With outputs and references grouped in pairs, put $P=P_-^{\otimes n}$. Vectorizing the orthonormal Kraus list gives $J_{\wh^{\otimes n}}=P/d$. For a sample isometry $U$ let $\Psi_U(X)=\tr_{\C^M}(UXU^\dagger)$. Each row of $V$ is a linear combination of the Kraus list, so $(I_M\otimes P)(V\otimes I)\ket{\Omega_d}=(V\otimes I)\ket{\Omega_d}$. It follows that
+\[
+ 1-\tr(PJ_{\Psi_U})\le d^{-1}\tr\big((U-V)^\dagger(U-V)\big)
+ \le d^{-1}\tr(G-I)^2 .
+\]
+Fix a sample with leakage $\ell=1-\tr(PJ_{\Psi_U})\le (1-2^{-n})/M$ by averaging.
+
+This leakage bound concerns only one input. To obtain a diamond estimate, average conjugation by $g\otimes g$ over all $48$ signed permutation matrices on a single qutrit. The resulting map $\mathcal T$ satisfies
+\[
+ P_-\mathcal T(X)=\mathcal T(X)P_-=\tr(P_- X)P_-/3.
+\]
+Independent signs separate the two-dimensional spaces spanned by $\ket{ij},\ket{ji}$ for each unordered pair $i\ne j$ from one another and from the diagonal space. The swap of $i,j$ fixes the symmetric vector and negates the antisymmetric one. Permutation averaging therefore removes the cross terms and equalizes the three antisymmetric coefficients. This identity extends by linearity to operators with spectator systems.
+
+Apply the average independently on each pair. On channels it is implemented by averaging $X\mapsto g\Psi_U(g^{\mathsf T}Xg)g^{\mathsf T}$ over tensor products of the real orthogonal matrices. This needs only a free control register. For the resulting channel $\widetilde\Psi$ the identity on each pair implies
+\[
+ J_{\widetilde\Psi}=(1-\ell)P/d+J_\perp,\qquad J_\perp\succeq0,\qquad PJ_\perp=0 .
+\]
+The output partial trace of $J_\perp$ is $\ell I/d$ by trace preservation. For $\ell>0$, $J_\perp/\ell$ is therefore a channel Choi state. The channel mixture gives diamond error at most $2\ell$, and the maximally entangled input attains this value by orthogonality. The same equality holds at $\ell=0$. Choosing $M$ accordingly, or implementing the exact dilation with $d$ levels, proves \eqref{eq:upper}.
+
+\section{Lower bounds with unrestricted finite auxiliaries}
+
+An $n$-copy simulation restricts to $k$ copies for $1\le k\le n$ by supplying $n-k$ maximally mixed inputs and discarding their outputs. These operations are free and contract the diamond error. Thus $w_n(\eps)\ge w_k(\eps)$.
+
+\paragraph{A uniform positive lower bound.}
+By \cite[Theorem 5.6(2)]{HM}, the distance of $\wh$ to factorizable bistochastic maps in completely bounded operator norm is $4/27$. The dual norm identity $\|T\|_\diamond=\|T^\dagger\|_{\rm cb}$ follows by trace duality at each amplification. The map $\wh$ is self-adjoint. Every free simulation on this system has a factorizable adjoint. Indeed, group the thermal auxiliary and bath by total energy. The system Hamiltonian vanishes, so the unitary preserves each bath energy block and the bath state within that block is maximally mixed. The adjoint is a weighted sum of normalized partial traces of unitary conjugations of $X\otimes I$. The direct sum of the block matrix algebras with the thermal weights on their normalized traces gives a tracial factorization. Hence every free simulation has diamond error at least $4/27$.
+
+For an actual resource with $w=D_{\max}(\eta\Vert\tau_A)$ we have $\tau_A\succeq e^{-w}\eta$. Replacing $\eta$ by $\tau_A$ therefore mixes the original channel with another channel of weight $1-e^{-w}$, changing it by at most $2(1-e^{-w})$ in diamond norm. When $w=0$ the two states coincide. Applying this argument after restriction to one copy gives
+\begin{equation}\label{eq:positive}
+ w_n(\eps)\ge -\ln(25/27+\eps/2)>0 \qquad (0<\eps\le0.01).
+\end{equation}
+
+\paragraph{Growth with accuracy.}
+At zero spacing Alexander's theorem \cite[Theorem 1]{A} gives $w_k(0)=k\ln 3$ and
+\[
+ w_k(\eps)\ge k\ln 3+\ln(1-2\cdot 3^{3k}\sqrt\eps)
+ \quad\text{for}\quad 0\le\eps<1/(4\cdot 3^{6k}).
+\]
+Put $L=\ln(1/\eps)$ and $k=\min\{n,\lfloor(L-\ln16)/(6\ln3)\rfloor\}$. If $k\ge1$ then $2\cdot3^{3k}\sqrt\eps\le1/2$, strictly within that theorem's range. Restriction to $k$ copies gives
+\[
+ w_n(\eps)\ge \min\{n\ln3,L/6\}-C,\qquad
+ C=\ln3+\ln2+(\ln16)/6 .
+\]
+When $k=0$ this bound follows from nonnegativity. For $\min\{n,L\}\ge12C$ it yields at least $\min\{n,L\}/12$. For the complementary interval \eqref{eq:positive} supplies a uniform constant. The upper estimate \eqref{eq:upper} is at most $\min\{n\ln3,L+\ln3\}$, completing Theorem~\ref{thm:work}.
+
+\newpage
+\section{Scope}
+
+At fixed positive error in the stated interval, $w_n(\eps)/n\to0$. Taking the zero-error limit first instead gives $\ln3$ per copy. The short restriction in the lower bound keeps these limiting procedures distinct. The estimates do not determine the sharp coefficient throughout the crossover where $\ln(1/\eps)$ is proportional to $n$. The simulation controls only the initial work resource. Even the signed permutation average uses $48^n$ labels. No efficient circuit or bound on the complexity of computing a polar factor is asserted.
+
+\paragraph{Review status and assistance.}
+OpenAI Codex assisted with derivations, drafting and internal checks. This is an analytic review preprint without external peer review. Auxiliary Lean checks cover selected identities for the fourth-root construction. They do not certify the general moment bound, diamond estimates, thermodynamic reduction or either full theorem.
+
+\begin{thebibliography}{9}
+\bibitem{A}
+R. Alexander, \emph{Gibbs-preserving covariant maps requiring large amounts of free energy} (2026), \href{https://arxiv.org/abs/2612.02405}{arXiv:2612.02405}.
+\bibitem{HM}
+U. Haagerup and M. Musat, \emph{An asymptotic property of factorizable completely positive maps and the Connes embedding problem} (2014), \href{https://arxiv.org/abs/1408.6476}{arXiv:1408.6476}.
+\end{thebibliography}
+\end{document}

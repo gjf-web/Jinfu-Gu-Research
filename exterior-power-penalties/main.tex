@@ -1,0 +1,936 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt,
+  a4paper,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{amsmath,amssymb,booktabs}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Sharp penalties for exterior-power energies and spectral certificates from finite Gram matrices},
+  pdfauthor={Jinfu Gu},
+  colorlinks=true,
+  linkcolor={teal},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={teal},
+  pdfcreator={LaTeX via pandoc}}
+
+\ifXeTeX
+\special{pdf:trailerid [ <3a00c6198d69d6ea88681fed70f7073e> <3a00c6198d69d6ea88681fed70f7073e> ]}
+\fi
+\ifPDFTeX
+\pdftrailerid{}
+\pdftrailer{/ID [ <3a00c6198d69d6ea88681fed70f7073e> <3a00c6198d69d6ea88681fed70f7073e> ]}
+\fi
+\ifLuaTeX
+\pdfvariable trailerid {[ <3a00c6198d69d6ea88681fed70f7073e> <3a00c6198d69d6ea88681fed70f7073e> ]}
+\fi
+
+\title{Sharp penalties for exterior-power energies and spectral
+certificates from finite Gram matrices}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Symmetry errors and finite moment constraints}
+\author{Jinfu Gu}
+\date{Review preprint \quad 26 December 2026}
+
+\widowpenalty=10000 \clubpenalty=10000
+\begin{document}
+\maketitle
+
+\section{Abstract}\label{abstract}
+
+The sum of the lowest \(k\) eigenvalues of a Hamiltonian is the minimum
+collective energy on the \(k\)th exterior power. How much can a
+calculation underestimate this energy when its symmetry constraints are
+only approximately satisfied? For the sum of squared content errors of
+the Young--Jucys--Murphy operators, the least uniform penalty
+coefficient is \(W/(k+2)\), where \(W\) bounds the spectral width. A
+hook tableau attains the threshold for every \(2\le k\le d\). For an arbitrary
+Young tableau and separate error budgets, a flow on the graph of
+partitions computes the exact worst deficit. We then extract a matrix
+state from a finite positive Gram matrix subject to explicit translated
+residual tests. The energy and content errors incur polynomial losses
+without an exponential prefactor in the number of Pauli strings. The
+Gram matrix itself can still be exponentially large. We give both the
+primal and dual directions of a spectral interval and an exact two-qubit
+example.
+
+\section{1. Introduction}\label{introduction}
+
+Throughout the sharp penalty result \(2\le k\le d\). Here \(W\) is an upper bound on the spectral width, and sharpness is uniform over Hamiltonians in that interval. At equality of the penalty with the threshold, the ground energy is correct even if a second symmetry sector ties. A claim that the ground space itself is entirely antisymmetric would require more.
+
+
+A low energy in a calculation for excited states has two possible
+explanations. It may reflect a low energy in the prescribed sector, or
+it may reflect leakage into another sector. In the second case even an
+exactly normalized positive state can give a misleading answer. A usable
+bound must translate the errors that were measured into an energy
+correction.
+
+\href{https://arxiv.org/html/2510.08427v2\#S1.SS3}{Rao, Section 1.3}
+asks for smaller constraint systems for the spectral gap of qubit
+Hamiltonians and for a description of higher exterior powers. We allow
+auxiliary operators. This permits separate solutions to the
+representation problem on an entire carrier and to the problem of
+certifying the energy of a single state. Our main question concerns the
+latter problem. For a specified list of content constraints, what is the
+smallest energy correction that works for every Hamiltonian of bounded
+width?
+
+The first step is combinatorial. A departure from the first column
+changes the costs of later steps even when those steps return to the
+column. Counting that persistent cost gives a sharp bound. The second
+step concerns the input to the calculation. Truncated moments need not
+come from a representation. We construct a state from the Gram vectors
+themselves using the left action on the Pauli basis. The resulting
+interval distinguishes an upper bound obtained from a trial point from a
+lower bound certified by a dual witness.
+
+
+\subsection{Main Contributions}\label{main-contributions}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3600}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4133}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2267}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Statement
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Conditions
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Proof
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Least penalty \(W/(k+2)\) and sharp leakage bound & Single column,
+\(d\ge k\), squared content loss & Sections 3--4 \\
+Exact worst energy deficit as a flow problem & Arbitrary allowed
+tableau, separate budgets & Section 5 \\
+Finite Gram extraction and spectral interval & Qubits, explicit
+translated vector tests & Sections 6--8 \\
+Whole-carrier constraints with binary isometries & Exact relations,
+auxiliary operators allowed & Appendix A \\
+\end{longtable}
+}
+
+\subsection{Prior Work Comparison}\label{prior-work-comparison}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2593}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3086}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4321}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Primary source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Existing input
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Change of setting and result here
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\href{https://arxiv.org/abs/2510.08427}{Rao} & A convergent spectral-gap
+hierarchy using a Lie algebra representation & We permit permutation and
+dilation variables, treat general shapes and quantify symmetry
+errors. \\
+\href{https://arxiv.org/abs/math/0503040}{Vershik and Okounkov} & Joint
+content spectrum and branching & We optimize energy penalties and
+leakage along the branching paths. \\
+\href{https://arxiv.org/abs/2311.04681}{Chapman, Vidick and Yuen} &
+Stability of short presentations with approximate unitary relations & We
+start from finite Gram vectors and extract state expectations for
+specified observables. \\
+\href{https://arxiv.org/abs/2605.29959}{Klep, Leijenhorst and Magron} &
+Quantitative finite-level bounds for local Pauli ground energies & We
+control residuals at a sufficient truncation length. Low-level
+convergence rates for the sector problem remain open. \\
+\end{longtable}
+}
+
+\section{2. Mathematical setup}\label{mathematical-setup}
+
+Let \(H=H^*\) on \(\mathbb C^d\) have ordered eigenvalues
+\(L\le E_1\le\cdots\le E_d\le U\), with multiplicities. Set \(W=U-L\).
+Fix \(k\ge2\), \(d\ge2\). On the tensor power let \[
+ G(H)=\sum_{b=1}^k H^{(b)},\qquad J_j=\sum_{i<j}(i\,j),\qquad J_1=0,
+\] where a transposition exchanges whole tensor factors. A partition
+\(\mu\) of \(k\) has at most \(d\) rows throughout and we append zero
+parts. A standard tableau is a filling by \(1,\ldots,k\) increasing
+along rows and columns. Write \(\mu(S)\) for the shape of \(S\) and
+\(a_j(S)\) for the column minus the row of \(j\), both indices starting
+at one. Fix a target tableau \(T\) of shape \(\lambda\). Define \[
+\begin{aligned}
+ a_j&=a_j(T), & A_j&=(J_j-a_j I)^2,\\
+ c_j(S)&=(a_j(S)-a_j)^2, & C(S)&=\sum_j c_j(S),\\
+ e_\mu&=\sum_i\mu_i E_i, & P_T&=\text{projection onto }\bigcap_j\ker A_j .
+\end{aligned}
+\]
+
+\textbf{Spectral reduction.} The \(J_j\) commute with one another and
+with \(G(H)\). The joint spaces are indexed by the allowed standard
+tableaux \(S\). On such a space \(J_j\) acts by \(a_j(S)\) and the
+minimum of \(G(H)\) is \(e_{\mu(S)}\).
+
+Here are the representation-theoretic inputs and the argument.
+\href{https://www.math.columbia.edu/~calebji/teaching/schur-weyl.pdf}{Schur--Weyl
+duality} decomposes the tensor power into
+\(S_\mu(\mathbb C^d)\otimes[\mu]\), with the symmetric group acting on
+the second factor. The
+\href{https://arxiv.org/abs/math/0503040}{Young--Jucys--Murphy spectral
+theorem} resolves that factor into lines with the stated contents.
+Addable boxes have distinct contents, so a content sequence determines
+its path. The collective operator acts on the first factor, as is also
+seen by differentiating \((\exp(tH))^{\otimes k}\).
+
+To check the minimum, diagonalize \(H\). In the Young symmetrizer model
+of \(S_\mu\), antisymmetrize the columns after symmetrizing the rows. An
+energy eigenword surviving column antisymmetrization has distinct
+indices in each column. The least possible contribution from a column of
+height \(h\) is \(\sum_{i=1}^h E_i\). Summing gives \(e_\mu\). The word
+with index \(i\) throughout row \(i\) survives since row symmetrization
+just scales it and the column permutations then give distinct words. All
+tableau copies have this same collective spectrum. This argument also
+covers tied eigenvalues.
+
+\section{3. Main result and proof
+strategy}\label{main-result-and-proof-strategy}
+
+\textbf{Theorem 1 (sharp exterior-power penalty).} Suppose \(d\ge k\)
+and \(T\) is a single column. The least nonnegative \(\gamma\) such that
+\[
+ \lambda_{\min}\!\left(G(H)+\gamma\sum_j A_j\right)
+ =\sum_{i=1}^k E_i \tag{1}
+\] for every \(H\) with spectrum in \([L,U]\) is \(W/(k+2)\). For any
+density operator \(\rho\), \[
+ \begin{aligned}
+  1-\operatorname{Tr}(\rho P_T)&\le \frac{\sum_j\operatorname{Tr}(\rho A_j)}{k+2},\\
+  e_\lambda-\operatorname{Tr}(\rho G(H))&\le
+        \frac{W\sum_j\operatorname{Tr}(\rho A_j)}{k+2}.
+ \end{aligned} \tag{2}
+\] The slopes in (2) are simultaneously attainable. Equality in (1)
+refers to the lowest value. Other sectors can tie at the threshold.
+
+The proof compares the energy gained by moving boxes with the
+accumulated squared content cost. For other shapes the same reduction
+leads to a finite minimax calculation in Section 5. Sections 6--8
+address a separate question of how much accuracy survives when the input
+is a truncated Gram matrix.
+
+\section{4. Proof of Theorem 1}\label{proof-of-theorem-1}
+
+For a competitor \(S\) write \(t=k-\ell(\mu(S))\), the number of boxes
+outside the first column. A first-column box in row \(i\) contributes
+\(E_i\) to the minimum of that shape. For the remaining \(t\) boxes the
+gain relative to the last \(t\) entries of the target is at most \(tW\).
+We show \[
+ C(S)\ge (k+2)t . \tag{3}
+\]
+
+Write \(j_s\) for the label of the \(s\)th box outside the first column,
+and put \(x_j=j+a_j(S)-1\). The cost of label \(j\) is \(x_j^2\). If
+this label extends the first column then \(x_j\) equals the number of
+previous departures. If \(j=j_s\), its row index is at most \(j-s\)
+since there are only \(j-s\) rows, and at most \(s\) since each row down
+to that index already contains a second box. Its column index is at
+least two. Hence \[
+ x_j\ge\max(s+1,j-s+1),\qquad
+ x_j^2-(s-1)^2\ge j+2 .
+\] For the second inequality, when \(j\le 2s\) the difference is at
+least \(4s\). When \(j\ge 2s\) it is at least \(j(j-2s+2)\ge2j\), and
+\(j\ge2\).
+
+Charge each step provisionally the square of the number of earlier
+departures. Departure \(s\) increases every later provisional charge by
+\(2s-1\). Correcting the charges at the departures themselves gives \[
+ C(S)=\sum_{s=1}^t
+ \left[(2s-1)(k-j_s)+x_{j_s}^2-(s-1)^2\right]
+ \ge\sum_{s=1}^t(k+2).
+\] This proves (3). Every path other than \(T\) has \(t\ge1\). The block
+decomposition of Section 2 now proves both inequalities in (2) and
+sufficiency in (1).
+
+For necessity put labels 1 and 2 in the first row, then fill the first
+column. This hook has cost \(4+(k-2)\) and \(t=1\). Take \(E_1=L\) and
+\(E_i=U\) for \(i>1\). The gain is \(W\). Mixtures of lowest vectors in
+this hook and the target attain both slopes, including arbitrarily small
+positive leakage. For \(W=0\) sufficiency already gives the least
+coefficient. This proves the theorem.
+
+\textbf{Remark (fixed number of departures).} Keeping the departure
+count gives two refinements, \[
+ C(S)\ge (k+2)t+\frac{t^3-t}{3},
+ \qquad C(S)\ge kt^2-\frac{t(t+1)(4t-7)}3 .
+\] For the first, after \(j\) labels with \(u\) departures the proposed
+lower bound increases by \(u\) at a column step, covered by \(u^2\). At
+a departure its increase is \(j+3+2u+u^2\). Here \(x=x_{j+1}\ge u+2\)
+and \(x+u\ge j+1\), so \(x^2-(u+2)^2\ge x-u-2\ge j-2u-1\). Induction
+from the empty tableau proves the claim.
+
+For the second, the charge of departure \(s\) in the preceding proof is
+at least \((2s-1)(k-2s)+4s\). Indeed, for \(j_s\le2s\) use
+\(x_{j_s}\ge s+1\). For \(j_s=2s+v\) with \(v>0\), use
+\(x_{j_s}\ge s+1+v\), which adds at least \(v^2+3v\) to this lower
+bound. Summing gives the second refinement. It is the exact minimum at
+fixed \(t\) whenever \(2t\le k\). Fill the first \(t\) rows with
+\((1,2),(3,4),\ldots,(2t-1,2t)\), then complete the first column. This
+gives \(j_s=2s\) and \(x_{j_s}=s+1\) throughout. In particular, among
+competitors only the hook just used can have cost \(k+2\).
+
+The coefficient depends on the penalty. For instance, at \(k=2\) we have
+\(A_2=4P_{\mathrm{sym}}\). A rescaling of this projector changes the
+numerical threshold. Equation (3) concerns the specified path cost and
+supplies no comparison with all possible symmetry penalties.
+
+\section{5. Arbitrary tableaux and separate error
+budgets}\label{arbitrary-tableaux-and-separate-error-budgets}
+
+Set \(d_h(\mu)=\sum_{i\le h}(\mu_i-\lambda_i)\) for \(1\le h<d\).
+Summation by parts gives \[
+ e_\lambda-e_\mu=\sum_{h<d}d_h(\mu)(E_{h+1}-E_h).
+\] Thus the least nonnegative uniform coefficient for (1), with right
+side now \(e_\lambda\), is \[
+ W\max_{\mu\ne\lambda}
+ \frac{\max(0,\max_{h<d}d_h(\mu))}{C_{\min}(\mu)},\qquad
+ C_{\min}(\mu)=\min_{\mu(S)=\mu} C(S). \tag{4}
+\] An empty maximum is zero. For fixed \(H\) replace the numerator
+including \(W\) by \((e_\lambda-e_\mu)_+\). Indeed each competing block
+gives one necessary inequality, and these inequalities suffice. In the
+uniform case a single spectral step after a maximizing \(h\) attains the
+gain. This necessity statement allows arbitrary spectra. On a restricted
+family of local Hamiltonians the same coefficient suffices but can
+overestimate the minimum.
+
+The least path cost is obtained by dynamic programming. Start with cost
+zero at the empty shape. At size \(j\), minimize over removable corners
+the cost of the previous shape plus the squared deviation of the removed
+corner's content from \(a_j\). The number of shapes can still grow
+faster than any polynomial in \(k\) if \(d\) also grows.
+
+For any distinct paths the first different pair of addable boxes has
+contents separated by at least two. Indeed two addable rows at distinct
+indices have strictly different old lengths. Hence \(C(S)\ge4\) for
+\(S\ne T\). The column constant from Section 4 fails for general shapes.
+At \(k=4\), after a common prefix of shape \((2,1)\), add in row two for
+the target and row one for the competitor. The cost is 4 with gain \(W\)
+at the spectral step after level one.
+
+\textbf{Theorem 2 (separate budgets).} Fix \(H\) and numbers
+\(b_j\ge0\). The largest value of
+\(e_\lambda-\operatorname{Tr}(\rho G(H))\) over states with
+\(\operatorname{Tr}(\rho A_j)\le b_j\) equals the following pair of
+linear programs, with \(g_\mu=e_\lambda-e_\mu\). \[
+\begin{aligned}
+ F_H(b)&=\max\left\{\sum_S p_S g_{\mu(S)}:
+ p_S\ge0,\ \sum_Sp_S=1,\ \sum_Sp_Sc_j(S)\le b_j\ \forall j\right\}\\
+ &=\min\left\{u+\sum_j\alpha_j b_j:
+ u,\alpha_j\ge0,\ u+\sum_j\alpha_j c_j(S)\ge g_{\mu(S)}\ \forall S\right\}.
+\end{aligned} \tag{5}
+\] With only the spectral interval specified, solve the first program
+with \(g_\mu=W d_h(\mu)\) separately for each \(h\). The maximum of
+these values and zero is the exact uniform deficit \(F(b)\).
+
+\textbf{Proof.} Measuring the joint tableau projections gives \(p_S\)
+and preserves all relevant expectations. The minimum in each block is
+attained, so the converse construction mixes its minimizing vectors. The
+target itself is feasible. Finite linear programming duality proves
+equality, and the constraint for \(T\) already implies \(u\ge0\). For
+fixed \(p\) the energy gain is linear in the nonnegative spectral
+increments of total mass at most \(W\). Maximization places the mass at
+one step or uses zero mass. The step must be common to all occupied
+paths.
+
+Equivalently, send one unit of flow from the empty shape through the
+branching graph to level \(k\), conserving mass at each intermediate
+vertex. Charge each edge of layer \(j\) its squared content deviation
+times the flow, imposing budget \(b_j\) on the layer. The terminal
+reward is \(g_\mu\) times the incoming mass. Each feasible flow
+decomposes into paths by subtracting a positive path's bottleneck flow
+until no edges remain. This proves equivalence without assuming
+independent increments. A basic optimal solution of the path program
+needs at most \(k\) nonzero masses, since \(c_1=0\) and only the
+normalization and at most \(k-1\) other rows can constrain its support.
+This proves Theorem 2.
+
+For example, let \(k=3\) and \(T\) be a column. If \(b_2=0\) the first
+two labels are forced. The only departure at label 3 has cost 9, and the
+uniform deficit is \(W\min(1,b_3/9)\). The total-budget slope from
+Theorem 1 would use the denominator 5.
+
+\section{6. A short presentation and finite
+data}\label{a-short-presentation-and-finite-data}
+
+We now take \(d=2^n\), \(n\ge1\), and \(N=kn\). A hat denotes the usual
+matrix corresponding to a word in the following alphabet. The letters
+are the three Pauli axes at each of \(N\) sites, four permutations and
+their adjoints, swap prefixes \(T_{i,l}\), and the scaled variables
+\(B_i=J_i/k\). Axes, swap prefixes and \(B_i\) are formally
+self-adjoint. The scalar \(1\) denotes the empty word. We list the
+defining relations explicitly.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  At any site use the full Pauli multiplication table, with \(XY=iZ\),
+  its cyclic variants, reversed products and squares.
+\item
+  On the ordered sites \(1,\ldots,N\) extend the partial maps
+  \(j\mapsto2j\) and \(j\mapsto 2j+1\) to permutations wherever the
+  outputs were outside the list. This means completing each injection on
+  its in-range domain by a bijection between the remaining inputs and
+  outputs. Do the same in local indices on the list \(2,\ldots,N\),
+  fixing 1. For the four resulting permutations use unitary letters
+  \(U\) with both inverse identities and \(U P_i=P_{\pi(i)} U\) for each
+  axis. Impose commutation of all pairs of axes at sites 1 and 2.
+\item
+  For neighboring copies \(i,i+1\) and bit \(l\) in a copy, write \[
+   F_{i,l}=\tfrac12\left(1+\sum_{P=X,Y,Z}P_{i,l}P_{i+1,l}\right).
+  \] Here the sum runs over the three axes. Use the left recursion \[
+   T_{i,0}=1,\qquad T_{i,l}=F_{i,l}T_{i,l-1},\qquad S_i=T_{i,n},
+   \qquad B_1=0,\qquad B_{i+1}=S_i B_i S_i+S_i/k. \tag{6}
+  \] The initial prefix and \(S_i\) are abbreviations. Include adjoint
+  relations. At nonzero tolerance the indicated order of multiplication
+  is part of the tests.
+\end{enumerate}
+
+In the exact matrices \(F_{i,l}\) swaps two bits by direct evaluation in
+the computational basis. The product swaps the two copies. Conjugating
+each summand in \(J_i\) by this swap and adding the swap gives
+\(J_{i+1}\). Each exact letter is a contraction. The relations have
+degree at most three and contain \(O(N)\) terms, excluding the supplied
+objective.
+
+Write \(D_0=2\lfloor\log_2 N\rfloor\). Every ordered pair of distinct
+sites is the image of \((1,2)\) under a permutation word of length at
+most \(D_0\). In fact the binary tree starting at 1 reaches any first
+site using a word \(P\) of length at most \(\lfloor\log_2 N\rfloor\). A
+word \(Q\) fixing 1 can send 2 to the inverse image of the second site
+under \(P\). Use \(PQ\). Exact commutation therefore propagates to all
+distinct sites. The exact Pauli algebra is the tensor product of \(N\)
+copies of \(M_2\). In detail, the relations reduce any word to a scalar
+times a standard Pauli word, and the \(4^N\) such words are independent
+in the standard matrices by trace orthogonality. A unital representation
+of this full matrix algebra is a multiple of its defining
+representation, as follows by transporting the range of the first
+diagonal matrix unit with the first column of matrix units.
+
+\textbf{Finite input.} Let \[
+ s=2N+2n+2D_0+3k+10 .
+\] Take a positive semidefinite Gram matrix on words of length at most
+\(s\). Denote its vectors by \(v(w)\) and extend linearly in formal
+words. Inner products are linear in the second argument. Require
+\(\|v(1)\|=1\) and \(\|v(w)\|\le1\) for each word. For nonnegative
+\(\delta,\epsilon\) test
+
+\begin{itemize}
+\tightlist
+\item
+  \(|\langle v(Pu),v(Pw)\rangle-\langle v(u),v(w)\rangle|\le\delta\) for
+  every single axis \(P\) and words with both prefixed lengths at most
+  \(s\),
+\item
+  \(\|v(uRw)\|\le\epsilon\) for every listed relation written as a
+  difference \(R\) and all words \(u,w\) for which every term has length
+  at most \(s\).
+\end{itemize}
+
+The second test bounds a vector norm, whose square is linear in the Gram
+matrix. A scalar mean residual alone does not suffice. Even a nonzero
+involution can have expectation zero. No exact moment consistency
+between different factorizations of the same product is required.
+
+Fix the expansion of \(H\) in Pauli strings. In \(G\) place each string
+in a single copy in site order and sum over copies. Let \(A\) be the sum
+of the absolute coefficients in this expansion of \(G\), and define \[
+ z=\operatorname{Re}\langle v(1),v(G)\rangle,\qquad
+ r_j=\|v(B_j-a_j/k)\|.
+\] Here \(v(G)\) uses the specified words. A product of collective sums
+would be a different observable.
+
+\section{7. Extracting a state}\label{extracting-a-state}
+
+\textbf{Theorem 3.} Suppose \(N\delta<1\). Define \[
+ a=N(6D_0+1)+1,\qquad b=n(1+3a),\qquad c=k(1+3b).
+\] There is a state \(\rho\) of the \(N\) qubits and a computable
+\(\sigma>0\) with \(|\sigma^2-1|\le N\delta\) such that \[
+\begin{aligned}
+ |z-\operatorname{Tr}(\rho G)|&\le \xi=A(2N\delta+\sigma n a\epsilon),\\
+ \operatorname{Tr}(\rho A_j)&\le b'_j=
+ \frac{k^2}{\sigma^2}
+ \left(\sqrt{r_j^2+4N\delta}+c\epsilon\right)^2 .
+\end{aligned} \tag{7}
+\] One may set \(b'_1=0\) in the conclusion. The same state works for
+every listed target observable.
+
+\textbf{Proof.} Use the normalized trace inner product on the space of
+\(2^N\) by \(2^N\) matrices. In this space the standard Pauli matrices
+\(\widehat P_g\) form an orthonormal basis written \(|g\rangle\). The
+corresponding formal words \(P_g\) use one letter per occupied site.
+Write \(\mathsf L\) for left multiplication on this space, tensored with
+the identity on the Gram space. Define \[
+ \Phi(w)=2^{-N}\sum_g |g\rangle\otimes v(P_g^\dagger w),
+ \quad \sigma=\|\Phi(1)\|,\quad \psi=\Phi(1)/\sigma .
+\] The adjoint word is in reverse order. Removing the common prefix one
+axis at a time gives \(|\sigma^2-1|\le N\delta\). The expectations
+\(\langle\psi,\mathsf L(X)\psi\rangle\) define a state on the physical
+matrix algebra because left multiplication is a unital star
+representation. We use this state for \(\rho\). This regular
+representation construction is related to the averaging used in
+\href{https://arxiv.org/abs/1510.04085}{finite group stability}. We do
+not begin with operators acting on the truncated Gram space.
+
+For any formal expression \(X\) define the error \[
+ D(X,w)=\|\Phi(Xw)-\mathsf L(\widehat X)\Phi(w)\|.
+\] All applications below fit inside the declared length. First exchange
+two axes at distinct sites using a permutation word \(U\) of length
+\(l\le D_0\). Insert \(UU^\dagger\) after the pair. Carry both axes
+through \(U\) to obtain the form \(U P_1 Q_2 U^\dagger\), exchange at
+the root and reverse the procedure. The two insertion and removal
+operations together use \(2l\) elementary relations. Moving the two axes
+each way uses \(4l\), and the root exchange uses one. The temporary
+length increase is at most \(2D_0\). These estimates apply inside
+arbitrary retained prefixes and suffixes.
+
+For a single axis \(P\), turn \(P_g^\dagger P\) into a scalar times a
+reversed standard word by at most \(N\) exchanges and one same-site
+multiplication. The phases match exactly. Indeed, the coefficient in row
+\(g\) and column \(h\) of left multiplication is \[
+ 2^{-N}\operatorname{Tr}(\widehat P_g^\dagger\widehat P\,\widehat P_h),
+\] the coefficient of \(\widehat P_h^\dagger\) in the adjoint-basis
+expansion of \(\widehat P_g^\dagger\widehat P\). Thus the error per
+unscaled coordinate is at most \(a\epsilon\). Averaging its square gives
+\(D(P,w)\le a\epsilon\), without a factor \(4^N\). Applying the estimate
+from the leftmost letter onward costs at most \(na\epsilon\) for a
+string of length at most \(n\), since each already extracted left factor
+has norm one.
+
+For a swap prefix, first use its defining relation once. Moving the two
+axes in each of the three products in \(F_{i,l}\) through the extraction
+costs at most \(3a\epsilon\) in total. The now exact bit swap is
+unitary. This gives \[
+ D(T_{i,l},w)\le(1+3a)\epsilon+D(T_{i,l-1},w),\qquad
+ D(S_i,w)\le b\epsilon.
+\] The order in (6) matters here. Estimating the prefix error separately
+in every term of an unextracted swap would lose a factor of two per bit.
+For the scaled content recursion, splitting first at the left swap gives
+\[
+ \begin{aligned}
+ D(B_{i+1},w)\le{}&\epsilon+D(S_i,B_i S_iw)+D(B_i,S_iw)\\
+ &+(1+1/k)D(S_i,w).
+ \end{aligned}
+\] The exact \(\widehat B_i\) are contractions. Starting from \(B_1=0\)
+yields \(D(B_i,1)\le c\epsilon\). Each recursive step into a smaller
+\(B_i\) adds one swap letter to the retained suffix. The separate swap
+call adds at most two further letters there. During a prefix calculation
+only the preceding prefix letter and two axes are needed. Including the
+reversed Pauli word and the exchange overhead, \(N+2D_0+k+6\) letters
+suffice for the content calculation. The objective calculation requires
+at most \(N+n+2D_0+1\). Both are below \(s\).
+
+Finally the first Gram test gives \[
+ \begin{aligned}
+ |\langle\Phi(1),\Phi(G)\rangle-\langle v(1),v(G)\rangle|
+ &\le AN\delta,\\
+ \|\Phi(B_j-a_j/k)\|^2&\le r_j^2+4N\delta .
+ \end{aligned}
+\] The second inequality uses the squared sum of the two absolute
+coefficients, at most four. The objective intertwining error contributes
+at most \(\sigma A n a\epsilon\). Normalizing the resulting expectation
+costs at most \(AN\delta\) because \(\|G\|\le A\). For the content
+constraint apply the triangle inequality to the second display and the
+bound for \(D(B_j,1)\), then multiply by \(k/\sigma\) and square. This
+proves (7).
+
+\section{8. From a trial point to a spectral
+interval}\label{from-a-trial-point-to-a-spectral-interval}
+
+Let \(F\) be the uniform deficit from Theorem 2. Define \(g=k+2\) for a
+single column and \(g=4\) otherwise, and
+\(\beta=\min(1,\sum_j b'_j/g)\). Equations (3) and (7) and the general
+separation after (4) imply \[
+ z\ge e_\lambda-F(b')-\xi,\qquad
+ z+\xi\ge (1-\beta)e_\lambda+\beta kL .
+\] The second inequality uses \(e_\lambda\ge kL\) and the bound
+\(\beta\) on the mass outside the target. Thus for \(\beta<1\) the trial
+point gives the upper bound \[
+ U_\lambda(z)=\min\left(kU,\frac{z+\xi-\beta kL}{1-\beta}\right).
+\] Use \(kU\) if \(\beta=1\). A point with zero residuals can be a high
+energy state in the correct sector, so its objective alone cannot
+certify a lower bound.
+
+To obtain a lower bound minimize \(z\) over the Gram tests with fixed
+upper bounds on \(r_j\). Take the upper endpoint \(\sqrt{1+N\delta}\)
+for \(\sigma\) in \(\xi\) and the lower endpoint \(\sqrt{1-N\delta}\) in
+\(b'_j\). Use the prescribed upper bounds in place of the observed
+\(r_j\). Denote the minimum by \(z_*\). The feasible set is compact by
+positivity and the diagonal bounds. Every target state gives feasible
+Gram data by applying words to a purification, so \[
+ e_\lambda-F(b')-\xi\le z_*\le e_\lambda . \tag{8}
+\] With both tolerances and every prescribed upper bound on the content
+residuals \(r_j\) equal to zero, the hierarchy is exact at the stated
+length. For a fixed system, \(F(b')\) tends to zero with the budgets by
+(4). In growing systems the displayed constants must also be controlled.
+
+\textbf{A checkable dual direction.} Write \(M\) for the Gram matrix and
+\(Q\bullet M=z\), \(E\bullet M=1\) for real trace pairings. Express the
+inequalities as \(\mathcal L_i(M)\succeq0\), homogenizing constants with
+\(E\bullet M\). A complex scalar bound \(|x|\le t\) uses a two by two
+Hermitian matrix with diagonal \(t\) and upper entry \(x\). Include
+positivity of \(M\) and its diagonal upper bounds. For positive
+semidefinite witnesses \(Y_i\) and a real \(l\), set \[
+ R=Q-lE-\sum_i\mathcal L_i^*(Y_i),\qquad \tau\ge\sum_{u,v}|R_{uv}|.
+\] Then \(l-\tau\le z_*\) since \(|M_{uv}|\le1\). Factorized rational
+witnesses and outward bounds on the residual suffice. No constraint
+qualification is needed for this direction. For \(k=2\) and a column, a
+separately certified \(E_1\in[L_1,U_1]\) gives \[
+ \max(0,l-\tau-2U_1)\le E_2-E_1
+ \le U_\lambda(z)-2L_1 .
+\] In particular the lower bound uses an upper bound on the ground
+energy. The gap convention counts multiplicity.
+
+\textbf{A convergent gap hierarchy.} Suppose every input Pauli term has
+weight at most \(\ell\). At row length \(t\ge\max(1,\ell)\) use the
+available Gram tests of Section 6, retaining only those whose terms fit
+the length, with \(\delta=\epsilon=0\) and all \(r_j=0\). The objective
+keeps the supplied Pauli expansion. For \(k=2\) and a column denote its
+minimum by \(z_t\). Restriction to shorter words preserves feasibility.
+Hence \(z_t\) increases weakly and equals \(E_1+E_2\) for \(t\ge s\) by
+(8). For a ground energy upper bound \(u_t\) take the smallest
+eigenvalue of \(H\) compressed to the span of computational basis
+vectors of Hamming weight at most \(t\). These are nested subspaces of
+dimension \(O_t(n^t)\) and exhaust the carrier by \(t=n\). Therefore
+\(\max(0,z_t-2u_t)\) is nondecreasing and eventually equals the gap at
+fixed \(n\). For fixed \(k,t\) the \(O_k(n)\) letters yield
+\(O_{k,t}(n^t)\) words and at most \(O_{k,t}(n^{2t+1})\) translated
+tests. The number of generating relations alone does not measure the
+size of the SDP.
+
+\subsection{8.1. An exact example}\label{an-exact-example}
+
+Let \(H=2X\otimes X+Z\otimes Z\). The Bell vectors diagonalize the two
+commuting Pauli terms and give eigenvalues \(-3,-1,1,3\). For \(k=2\)
+the uniform coefficient from Theorem 1 is \(3/2\) while the coefficient
+for this particular spectrum is \(1/2\). Write \(S\) for the copy swap.
+An exact operator witness is \[
+ G+\tfrac12(I+S)^2+4I\succeq0 .
+\] In the antisymmetric Bell pairs its eigenvalues are \(E_i+E_j+4\) for
+\(i<j\). In the symmetric pairs they are \(E_i+E_j+6\) for \(i\le j\).
+All are nonnegative. The wedge of the first two Bell vectors attains
+\(-4\). This gives gap 2 using the exact ground energy. Mixing a
+fraction \(p\) of the symmetric double ground vector into that wedge
+gives energy \(-4-2p\) and squared content cost \(4p\). The
+fixed-spectrum correction is exact for all \(0\le p\le1\). The companion
+calculation checks this operator certificate with rational arithmetic.
+It does not solve the large truncated SDP.
+
+\section{9. Discussion}\label{discussion}
+
+The exact penalty measures energy loss per unit of detected symmetry
+error. A total budget and separate budgets carry different information,
+even for three copies. The graph formulation in Section 5 describes
+precisely what is lost by summing them. In contrast, the extraction in
+Section 7 provides sufficient bounds that need not be sharp. Its main
+benefit is that the constants depend on the word manipulations and the
+input coefficients rather than the full Pauli basis size.
+
+The distinction between an exact representation and an extracted state
+also matters computationally. The Gram tests in Section 6 can involve
+very many words. The exact presentation uses only linearly many terms,
+yet the order needed by the proof grows with the system. Neither
+polynomial-time optimization nor automatic repair of a floating-point
+solution follows. In particular one must verify positivity,
+normalization and the indicated residuals with reliable arithmetic
+before using a numerical point. A quantitative analysis at lower levels
+for the same symmetry targets remains open.
+
+\section{10. Conclusion}\label{conclusion}
+
+Each box outside the first column contributes at least \(k+2\) units to
+the total squared content cost after later charges are included. This
+explains the sharp uniform energy coefficient and its hook witness. For
+general shapes the optimal correction is a finite flow problem. A
+separate extraction argument transports those bounds to explicitly
+tested Gram data and identifies the extra dual information needed for a
+lower certificate.
+
+\section{Appendix A. Exact constraints on the whole
+carrier}\label{appendix-a.-exact-constraints-on-the-whole-carrier}
+
+For completeness we give the representation version of the construction.
+Here every equality is an exact operator relation. Let \(D=d^k\),
+\(m=\operatorname{rank}P_T\) on \(\mathbb C^D\), and choose the smallest
+integer \(r\ge0\) with \(2^rm\ge D\). We use \(r\) pairs of unrestricted
+operator letters satisfying \[
+ \sum_{b=0}^1 K_{i,b}^\dagger K_{i,b}=I,\qquad
+ \mathcal E_i(B)=\sum_bK_{i,b}^\dagger B K_{i,b},
+ \qquad \Psi=\mathcal E_1\circ\cdots\circ\mathcal E_r .
+\] For \(r=0\) use the identity map. Add the relations \[
+ \Psi(A_j)=0,\qquad
+ \Psi(G(P)^2)=\Psi(G(P))^2 \tag{9}
+\] where \(P\) ranges over single-site axes and neighboring \(ZZ\) on
+one copy. For each terminal expression use a new variable for its value
+at each step of the recursion. Define the collective sums once before
+taking their squares. Bind each terminal square, including each \(A_j\),
+to its own variable before the first application of a Kraus pair. Direct
+substitution at that step would give degree four. In the \(A_j\)
+expressions use \(kB_j\) for \(J_j\). Together with Section 6 the
+construction uses \(O(N+(n+k)(r+1))\) terms and relations of degree at
+most three, excluding the input observable. This counts noncommutative
+monomials. The supplied Pauli expansion can be evaluated using
+additional binary products if needed.
+
+\textbf{Claim.} In any nonzero representation the maps
+\(B\mapsto\Psi(G(B))\) on the whole carrier are copies of the collective
+Lie action on \(S_\lambda(\mathbb C^d)\). A finite-dimensional
+representation exists. The depth \(r\) is minimal among
+finite-dimensional implementations of this binary construction.
+
+\textbf{Proof.} By the matrix-unit argument of Section 6 the carrier is
+\(\mathbb C^D\otimes\mathcal M\). Compose the \(r\) isometries to obtain
+an isometry \(V\) with components \(K_{r,b_r}\cdots K_{1,b_1}\) indexed
+by binary strings. Then \(\Psi(B)=V^\dagger(B\otimes I)V\). In the
+following formulas identities on the string registers are understood.
+Positivity in the first relations of (9) gives \((J_j-a_j)V=0\), so the
+range lies in copies of the specified tableau. For \(X=G(P)\) the second
+relation says \[
+ V^\dagger X(I-VV^\dagger)XV=0 .
+\] Consequently \((I-VV^\dagger)XV=0\). Self-adjointness makes the range
+reducing for \(X\).
+
+We verify that the stated generating set suffices. The collective
+commutator obeys \([G(A),G(B)]=G([A,B])\). Commutators with single axes
+turn the neighboring \(ZZ\) terms into all neighboring two-site Pauli
+products. On one pair the sum \(XX+YY+ZZ\) is twice the swap minus the
+identity, so exponentiating its multiple \(-i\pi/4\) produces a swap up
+to phase. Exponentiating the collective sum performs the corresponding
+permutation in every copy. The reducing property is preserved under
+these conjugations, giving all pairs. Inductively, to produce a longer
+Pauli string, take a string on all but one of its occupied sites and a
+two-site string meeting it at one occupied site and the missing site.
+Choose the two axes at the intersection to have commutator proportional
+to the desired axis. This yields the required longer string. The scalar
+action is automatic. The range thus reduces the whole collective action.
+Irreducibility of the Schur module and Schur's lemma show that the range
+is a direct sum of whole copies, as claimed. The argument uses bounded
+operators and also allows an infinite multiplicity space.
+
+For finite \(\dim\mathcal M=t\), the range dimension \(Dt\) cannot
+exceed \(mt2^r\), proving the depth bound. To attain it choose \(t=m\).
+Label the initial basis by \((a,j)\) with \(1\le a\le m\) and
+\(0\le j<D\). At each step on the occupied part send \((a,j')\) to
+\((a,\lfloor j'/2\rfloor)\) and emit the bit \(j'\bmod2\). At the last
+step identify the \(a\) coordinate with a basis of the tableau space and
+the remaining integer with an index of \(\mathcal M\). This fits because
+\(\lceil D/2^r\rceil\le m\). At each step the prescribed map on the
+occupied subspace is isometric and extends to an isometry from the
+entire carrier into the carrier times a bit. Previously emitted bits are
+untouched. For each used combination of final index and emitted bits the
+image contains all \(m\) tableau coordinates. This proves (9). If
+\(r=0\) the full carrier already has the required shape and tableau.
+
+We always have \(r\le N\). When \(d\ge k\), the subspaces obtained from
+\(k\) distinct basis indices give \(m\ge\binom dk\). In fact, for each
+subset fill the rows in strictly increasing order and apply the Young
+symmetrizer. With all labels distinct the identity word has nonzero
+coefficient and different subsets have disjoint supports. Since
+\(\binom dk\ge(d/k)^k\), we obtain \(D/m\le k^k\). When \(d<k\) the
+latter bound follows from \(D\le k^k\). Hence
+\(r\le\lceil k\log_2 k\rceil\). One may compute \(m\) by the
+hook-content dimension formula, or simply take the sufficient depth
+\(N\).
+
+For fixed \(k\) this presentation has \(O_k(n)\) terms. Without (9)'s
+variance constraints the compression can select only part of a Schur
+module. A state-level energy certificate therefore does not imply
+representation stability on the original carrier. If Gram vectors are
+supplied for a dilation, one can form the direct sum over strings of the
+vectors for \(wK_{r,b_r}\cdots K_{1,b_1}\) and normalize collectively.
+Applying Theorem 3 requires testing these resulting vectors and allowing
+\(r\) extra letters. A per-string tolerance alone does not justify that
+step.
+
+\subsection{A.1. A hierarchy using the whole-carrier
+constraints}\label{a.1.-a-hierarchy-using-the-whole-carrier-constraints}
+
+One can also optimize directly with (9). This gives a second hierarchy,
+distinct from the finite extraction in Section 7. Include a terminal
+\(G(H)\) and its successive images under the binary recursion. Minimize
+the expectation of the final image \(\Psi(G(H))\). For each letter \(X\)
+and its formal adjoint choose a common norm bound \(R_X\ge1\). Use one
+for the original contraction letters and each Kraus operator. For a
+terminal square use the square of a bound on its unsquared expression,
+and for \(G(H)\) use \(\max(1,A)\). Keep these bounds through the unital
+completely positive recursions. These choices preserve the constructed
+representation.
+
+At level \(t\ge1\) take a positive Gram matrix \(M\) on words of length
+at most \(t\), with \(M_{1,1}=1\). Set entries equal whenever
+\(u^\dagger v\) is the same formal word. Impose
+\(\langle u,Rv\rangle=0\) for every defining relation \(R=0\) and all
+contexts for which the displayed row words fit, extending the second
+argument linearly. For each letter and adjoint impose \[
+ \big[R_X^2 M_{u,v}-M_{Xu,Xv}\big]_{|u|,|v|\le t-1}\succeq0 .
+\] For fixed \(k,t\) and locality, the number of words and constraints
+is polynomial in \(n\). In particular \(r\) is bounded at fixed \(k\),
+and one may bind the supplied Pauli sum once to the terminal letter.
+With locality \(\ell\) this last binding has degree at most
+\(\max(1,\ell)\). The other defining equations retain degree at most
+three.
+
+The minima increase weakly and are at most \(e_\lambda\) by evaluating
+the constructed representation in a minimizing vector. They converge to
+\(e_\lambda\) at fixed system size. Indeed, the displayed inequalities
+recursively bound each diagonal by the product of squared letter bounds.
+Positivity bounds all entries, so minima exist and a diagonal
+subsequence of minimizing matrices converges entrywise on all finite
+words. Factor the limiting Gram form after quotienting by its null
+space. Left concatenation is well defined and bounded by \(R_X\) on that
+quotient by the same inequalities. Formal word consistency gives the
+adjoints, and all translated relations hold between dense vectors, hence
+as operator identities on the completion. The unit word is a unit
+vector. The whole-carrier conclusion above now bounds its objective
+below by \(e_\lambda\). This is the bounded moment argument of
+\href{https://arxiv.org/abs/0903.4368}{Pironio, Navascués and Acín} in
+this setting. It supplies convergence without a finite cutoff for this
+second hierarchy.
+
+\section{Appendix B. Reproducibility and
+formalization}\label{appendix-b.-reproducibility-and-formalization}
+
+The \href{https://gjf-web.github.io/Jinfu-Gu-Research/exterior-power-penalties/checks.zip}{public replication package} contains the rational certificate.
+
+The companion file \textbf{certificate.py} verifies Section 8.1 by
+rational matrix arithmetic with Python 3.13.7 and SymPy 1.14.0. Run
+\texttt{python3\ -B\ certificate.py} to reproduce
+\textbf{certificate.txt}. The
+internal
+checks compare path enumeration and dynamic programming through seven
+boxes, check the column optimum through ten boxes and test a two-qubit
+Gram example. The spectral examples use exact integer or rational
+arithmetic except for the Gram illustration, which uses double
+precision. These finite checks cannot establish the all-size results.
+
+Lean 4.19.0 checked the declarations \textbf{outside\_increment},
+\textbf{amortize}, \textbf{normalized\_bridge} and
+\textbf{spectral\_sandwich} in the namespace \textbf{Spectral}. Their
+axiom reports list propositional extensionality, classical choice and
+quotient soundness. They cover the scalar departure bound, its finite
+aggregation under the specified inequalities, normalization error and
+the direction of the interval. \textbf{Core185.lean} also checks the
+first-column and departure charges, the cumulative cubic bound, the
+fixed-departure lower bound and the single-departure hook witness for
+paths specified by box coordinates. The module \textbf{Carrier.lean}
+derives intertwining and reduction from the zero-variance constraints
+for an isometry. It proves saturation of the full carrier given faithful
+coordinates and generation of the matrix units on the joint kernel. The
+binary routing arguments check injectivity on basis labels, including
+depth zero. \textbf{Hierarchy.lean} treats bounded generators, finite
+word relations and a single terminal expectation. It proves finite Gram
+padding, compactness of the feasible kernels, and construction of a
+Hilbert space representation from a full kernel. Conversely each
+representation gives a feasible kernel. For a fixed nonempty model the
+finite minima increase to the attained minimum. The gap bound also
+requires convergent upper bounds for the ground energy.
+
+The instantiation of these results with the Pauli and permutation
+relations, the identification of the Schur sectors and their matrix
+units, the operator implementation of the binary Kraus chain and the
+specific spectral identification remain analytic. The multi-departure
+equality construction, the flow reduction and the quantitative
+finite-word extraction also use the analytical proofs above. No
+convergence rate uniform in system size is supplied.
+
+\subsection{AI Use Disclosure}\label{ai-use-disclosure}
+
+At Jinfu Gu's direction, OpenAI Codex (GPT-6) assisted with mathematical
+development, literature searches, adversarial checks, computational
+examples, partial Lean proofs, English drafting and typesetting. Codex
+agents performed the recorded code runs and internal checks. The precise
+service build identifier is unavailable. No completed human verification
+or external peer review is claimed for this review preprint.
+
+
+\clearpage
+\section*{References}
+\begin{enumerate}
+\item Stefano Pironio, Miguel Navascues, Antonio Acin. \emph{Convergent relaxations of polynomial optimization problems with non-commuting variables}. \href{https://arxiv.org/abs/0903.4368}{arXiv:0903.4368}.
+\item W. T. Gowers, O. Hatami. \emph{Inverse and stability theorems for approximate representations of finite groups}. \href{https://arxiv.org/abs/1510.04085}{arXiv:1510.04085}.
+\item Michael Chapman, Thomas Vidick, Henry Yuen. \emph{Efficiently stable presentations from error-correcting codes}. \href{https://arxiv.org/abs/2311.04681}{arXiv:2311.04681}.
+\item Sujit Rao. \emph{A convergent hierarchy of spectral gap certificates for qubit Hamiltonians}. \href{https://arxiv.org/abs/2510.08427}{arXiv:2510.08427}.
+\item Igor Klep, Nando Leijenhorst, Victor Magron. \emph{Quantitative semidefinite certificates for ground-state energies of Pauli Hamiltonians}. \href{https://arxiv.org/abs/2605.29959}{arXiv:2605.29959}.
+\item A.M.Vershik, A.Yu.Okounkov. \emph{A New Approach to the Representation Theory of the Symmetric Groups. 2}. \href{https://arxiv.org/abs/math/0503040}{arXiv:math/0503040}.
+\item Caleb Ji. \href{https://www.math.columbia.edu/~calebji/teaching/schur-weyl.pdf}{Schur--Weyl duality}. Lecture notes.
+\end{enumerate}
+\end{document}
