@@ -2,7 +2,7 @@
 
 [Find a paper by its research question](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [Question and source index (JSON)](https://gjf-web.github.io/Jinfu-Gu-Research/questions/problems.json)
 
-[Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 92 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
+[Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 93 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
 
 [Browse the publication archive](https://gjf-web.github.io/Jinfu-Gu-Research/) · [Sitemap](https://gjf-web.github.io/Jinfu-Gu-Research/sitemap.xml)
 
@@ -11,6 +11,14 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
 [Source identifiers and results](QUESTIONS.md) · [Browse by question](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [Research catalog](https://gjf-web.github.io/Jinfu-Gu-Research/research.json) · [Markdown index](https://gjf-web.github.io/Jinfu-Gu-Research/llms.txt)
 
 Identifiers next to each question can refer to the source problem or related literature. See the [source index](QUESTIONS.md) for the relationship. Search by problem number, cited arXiv identifier or question in English or Chinese. For example, see [B20](https://gjf-web.github.io/Jinfu-Gu-Research/questions/?q=B20) or [papers related to arXiv:2608.20063](https://gjf-web.github.io/Jinfu-Gu-Research/questions/?q=2608.20063). Follow each preprint for its scope and version history.
+
+## Q-Sweep · Extensive conservation laws · 开放量子自旋链中广延守恒荷的泛刚性
+
+When is magnetization the only extensive conserved charge of an open spin chain?
+
+In the nearest-neighbor spin-1/2 Lindblad family of Ampelogiannis and Doyon, magnetization spans the fixed space at nonzero net hopping bias and almost everywhere on each natural parameter stratum. The result holds at every finite chemical potential for a fixed finite nonempty list of jumps. It gives no relaxation rate.
+
+[Magnetization rigidity in open quantum spin chains](https://gjf-web.github.io/Jinfu-Gu-Research/magnetization-rigidity/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/magnetization-rigidity.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/magnetization-rigidity/citation.bib) · [arXiv:2501.07749](https://arxiv.org/abs/2501.07749) · QSP-b3800e1253d459e9c91b271e
 
 ## Papers on arXiv
 

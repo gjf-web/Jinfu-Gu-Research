@@ -2,11 +2,19 @@
 
 [Find a paper by its research question](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [Question and source index (JSON)](https://gjf-web.github.io/Jinfu-Gu-Research/questions/problems.json)
 
-[Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 92 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
+[Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 93 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
 
 Search this page for a problem number, an arXiv identifier or a topic in English or Chinese. The links distinguish original questions from related papers. Each summary describes the authors’ claim. See the linked preprint for assumptions and proof details.
 
 [Search the archive](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [Structured records](research.json) · [Paper list](README.md)
+
+## Q-Sweep · Extensive conservation laws · 开放量子自旋链中广延守恒荷的泛刚性
+
+When is magnetization the only extensive conserved charge of an open spin chain?
+
+In the nearest-neighbor spin-1/2 Lindblad family of Ampelogiannis and Doyon, magnetization spans the fixed space at nonzero net hopping bias and almost everywhere on each natural parameter stratum. The result holds at every finite chemical potential for a fixed finite nonempty list of jumps. It gives no relaxation rate.
+
+[Magnetization rigidity in open quantum spin chains](https://gjf-web.github.io/Jinfu-Gu-Research/magnetization-rigidity/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/magnetization-rigidity.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/magnetization-rigidity/citation.bib) · [arXiv:2501.07749](https://arxiv.org/abs/2501.07749) · QSP-b3800e1253d459e9c91b271e
 
 ## Q50 #49 · Stationary transport · 相干 XXZ–ASEP 链的平稳 KPZ 密度标度
 
