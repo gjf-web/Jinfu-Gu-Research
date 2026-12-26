@@ -1,0 +1,209 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Learning spatially varying IXZ chains from a single initial state},pdfauthor={Jinfu Gu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\vac}{\varnothing}
+\newcommand{\tr}{\mathrm{tr}}
+\title{Learning spatially varying IXZ chains from a single initial state}
+\author{Jinfu Gu}
+\date{\small Review preprint \quad 26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reconstruct a generic real open spin chain with independent one-site and nearest-neighbor Pauli coefficients involving only $I,X,Z$. Each run starts in the all-zero state, evolves forward for a chosen duration and returns a computational-basis string. At length at least nine, coefficients through order six in time suffice. Projecting four-site data along two boundary directions and comparing six overlapping windows gives a rational inverse once a sign gauge has been chosen. We prove polynomial resource bounds under independent Gaussian smoothing with a specified coefficient scale. The bounds are existence results with large fixed preprocessing constants.
+\end{abstract}
+
+\section{Access and identifiability}
+On $n$ sites take fields in $X,Z$ and on each open-chain edge allow $XX,XZ,ZX,ZZ$, all with separate real coefficients. We omit the identity coefficient. Conjugation by any product of single-site $Z$ matrices preserves all output probabilities from the all-zero input. Reality of the Hamiltonian also makes time reversal invisible. Gong et al.~\cite[Theorems 6 and 9]{G} treat a homogeneous five-parameter model from zeros and a spatially varying model with access to different computational inputs. We use a fixed input in the spatially varying chain. We observe full output strings, so the cost of estimating short-time probabilities can depend on $n$.
+
+\begin{theorem}
+Outside a proper algebraic exceptional set the output probabilities determine the coefficients modulo the signs above. For $n\ge9$ one needs only Taylor coefficients at zero through degree six of $O(n)$ string probabilities. For shorter chains a larger absolute degree suffices.
+
+Let each coefficient be independently perturbed by $N(0,\sigma^2)$ around unknown centers bounded in absolute value by a known $R_0$, with $\sigma>0$. For $0<\epsilon,\delta<1$ put
+$R=1+R_0+\sigma\sqrt{2\log(48n/\delta)}$.
+With probability at least $1-\delta$ all coefficients can be recovered in one gauge to absolute error $\epsilon$ with experiments, total evolution time and classical work bounded by
+$\widetilde O(\epsilon^{-2}\operatorname{poly}(n,R,1/\sigma,1/\delta))$.
+\end{theorem}
+
+We use generic algebraic identities over characteristic zero. The sampling argument below controls their denominators on real data. No claim is made about the practicality of the fixed elimination problem.
+
+\section{Amplitudes known from probabilities}
+Let $N_i=(I-Z_i)/2$. Subtracting the vacuum diagonal entry gives the equivalent coordinates
+\begin{equation}
+ H=\sum_i(d_iN_i+a_iX_i)+\sum_{i\sim j}u_{ij}N_iX_j+
+ \sum_{\substack{i\sim j\\i<j}}(e_{ij}N_iN_j+b_{ij}X_iX_j).
+ \label{H}
+\end{equation}
+The middle sum is directed. Write $b_i=b_{i,i+1}$, $D_{ij}=d_i+d_j+e_{ij}$ and $r_{ij}=a_j+u_{ij}$. The original $ZZ,Z_iX_j,XX$ coefficients are $e_{ij}/4,-u_{ij}/2,b_{ij}$. The $Z_i,X_i$ fields are $-d_i/2-\sum_{j\sim i}e_{ij}/4$ and $a_i+\sum_{j\sim i}u_{ji}/2$. No independence in these new coordinates is needed.
+
+Label basis vectors by occupied sets $S$ and let
+$A_m(S)=(H^m)_{S,\vac}$ and $p_S(t)=|(e^{-itH})_{S,\vac}|^2$.
+For $n\ge2$ choose $a_i>0$ by local signs and $b_1>0$ by simultaneous time reversal and conjugation by all $Z$'s. Second-order coefficients give $a_i^2,b_i^2$. The two shortest routes to sites $i,i+2$ use either two singles or two overlapping edges in either order, giving
+\[
+ [t^4]p_{\{i,i+2\}}=(a_i a_{i+2}+b_i b_{i+1})^2 .
+\]
+Thus the relative edge signs are known. For interior $i$, the two-step triple amplitude is
+\[
+ T_i=b_{i-1}(a_{i+1}+r_{i,i+1})+b_i(a_{i-1}+r_{i,i-1}).
+\]
+Fourth order gives $T_i^2/4$. On five consecutive sites,
+\begin{equation}
+ A_3([i,i+4])/6=(b_{i+3}T_{i+1}+b_iT_{i+3})/2-b_i b_{i+3}a_{i+2}.
+ \label{five}
+\end{equation}
+Indeed tile the five sites by two edges and a singleton in position one, three or five. Averaging the six orderings, each neighbor of the singleton is occupied with probability one half when flipped, and the rate is additive in these occupations. Summation gives \eqref{five}. The square of its right side is known at sixth order. The two $T$'s are independent linear coordinates given $a,b$, so the four signed choices give pairwise distinct squares generically, using the nonzero constant term. These windows cover all interior centers for $n\ge6$.
+
+For the long-chain proof hold $a,b,T$ fixed. Vary the outgoing rates of each center along one coordinate $U_i$ with
+\begin{equation}
+ \Delta r_{i,i-1}=b_{i-1}\Delta U_i,\qquad
+ \Delta r_{i,i+1}=-b_i\Delta U_i.
+ \label{direction}
+\end{equation}
+Use just the existing direction at either endpoint. Choosing a rational particular solution of each linear equation for $T_i$ gives independent rational coordinates $d_i,U_i,D_{i,i+1}$ together with the known quantities.
+
+\section{Eliminating the exterior of four sites}
+Fix a consecutive four-site window $W$ with endpoints $L,R'$. For each nonempty $S\subset W$ let $m=1$ for a singleton or edge and $m=2$ otherwise. These are the shortest path lengths. The amplitudes $A_m$ are known. The only cases besides those already described are distance-three pairs, an edge plus a separated singleton, and the full window. Their amplitudes are twice the product of the two corresponding flip coefficients.
+
+Define for these fifteen supports
+\begin{align*}
+ Q_S&=(m+1)!(m+2)![t^{2m+2}]p_S\\
+ &=(m+2)A_{m+1}(S)^2-2(m+1)A_m(S)A_{m+2}(S),\\
+ \widetilde Q_S&=(m+1)!(m+2)![t^{2m+2}](p_S/p_\vac)\\
+ &=Q_S+(m+1)^2(m+2)A_m(S)^2\left(\sum_i a_i^2+\sum_i b_i^2\right).
+\end{align*}
+These identities follow by multiplying the two exponential series. The ratio has a local expansion. Give each term in \eqref{H} its own formal variable. If a monomial has a connected support component missing $S$, set every term outside the monomial to zero. Evolution factors across components and its vacuum factor cancels identically from the ratio. Thus only terms within six edges of $S$ can contribute.
+
+For either endpoint $j$ define a known column
+\[
+ (v_j)_S=-2(m+1)A_m(S)\binom{m+2}{3}A_{m-1}(S\triangle\{j\}).
+\]
+Its singleton entries vanish except at $j$, where the entry is $-4a_j$. Use the data
+\[
+ F_{W,S}=\widetilde Q_S-\sum_{j=L,R'}(v_j)_S\widetilde Q_{\{j\}}/(-4a_j).
+\]
+
+\begin{lemma}
+Given $a,b,T$, the projected data $F_W$ depend only on the four pairs $d_i,U_i$ and the three internal $D$'s.
+\end{lemma}
+\begin{proof}
+Vary all exterior unknowns, keeping even the outgoing rates from inside to outside fixed. Project paths onto $W$. An edge crossing the boundary becomes a singleton and a diagonal or wholly exterior step disappears. At most two steps can disappear. Two equal projected singleton flips can also be deleted for parity counting, using up the full two-step surplus.
+
+Consider the left neighbor $s=L-1$ when present. Expand each step into individual terms. An exterior diagonal term needs an occupied exterior site. Since one step already disappears, the only possibility is a crossing and an exterior flip $X_s$, with the diagonal between them. To see the other cases, count crossings at the left boundary. With none, a visit outside and return must use two identical exterior flips. Neither can have a previously occupied exterior control distinct from its target. The exterior dependence can only be $N_s X_L$ between the flips, with $s$ touched by each. With two crossings there is no disappearing step left. Again $N_s X_L$ between them is the only possible exterior dependence. A single crossing requires net exterior flip $\{s\}$ from disappearing steps. Apart from $X_s$ and a possible diagonal, two exterior flips can achieve this only by $X_{s-1}$ and $X_{s-1}X_s$. A further $X_L$ would allow cancellation with the projected crossing and exceed the surplus. Three crossings likewise require at least one disappearing step in addition to a cancellable pair. The same counting excludes simultaneous excursions on the other side in any term containing an exterior unknown.
+
+Each variation therefore occurs at order $m+2$ and consists of a three-step excursion with net flip $L$, interleaved with $m-1$ steps. For $m=2$ the one remaining flip cannot touch $L$ or be the singleton $L+1$, since then $S$ would require at most one step. The edge $(L+1,L+2)$ is allowed. Its effect on the $X_L$ rate is additive and disappears when extracting the exterior control term. For excursions involving a crossing, the crossing coefficient is constant and the exterior terms only see the occupation of $L$ and outside sites. Thus the remaining flip has unchanged weight and may occur in any position. Summing both endpoints yields
+\[
+ \Delta A_{m+2}(S)=\binom{m+2}{3}\sum_{j=L,R'}
+ A_{m-1}(S\triangle\{j\})\,\Delta A_3(\{j\}).
+\]
+Here $\Delta$ compares two assignments of the exterior unknowns. The lower amplitudes are unchanged. The variation of $\widetilde Q$ is consequently in the span of the two columns, as required.
+\end{proof}
+
+\section{Two finite algebraic certificates}
+We give exact reproducible determinants. Number supports by masks $\sum_{i\in S}2^{i-1}$ in the local numbering $1,\ldots,4$. Set exterior and crossing coefficients to zero and use
+\[
+\begin{array}{c|rrrr}
+ i&1&2&3&4\\\hline
+ a_i&137&124&104&115\\
+ b_i&33&25&83&\\
+ u_{i,i-1}&0&8&140&23\\
+ u_{i,i+1}&60&6&192&0\\
+ d_i&71&187&27&160\\
+ e_{i,i+1}&55&191&28&
+\end{array}
+\]
+At an endpoint of this window one can take the outgoing rate on the internal edge as the free coordinate up to a nonzero scaling. This specializes \eqref{direction} without division by a vanishing crossing coefficient.
+
+\paragraph{Finite fibers.}
+Differentiate $Q$ with columns in the order
+\[d_1,U_1,D_{12},d_2,U_2,D_{23},d_3,U_3,D_{34},d_4,U_4,\]
+append $v_L,v_{R'}$, and take rows $1$ through $13$. The determinant modulo $1009$ is $937$. The normalization correction and appended columns are constant along these directions. Projection therefore leaves generic Jacobian rank eleven.
+
+\paragraph{One-site extension.}
+Suppose sites two through four and their internal edges are known. Write $x,u,z$ for changes of $d_1,U_1,D_{12}$. With $W_i=A_2(\{i\})$, $W_{ij}=A_2(\{i,j\})$ for adjacent $i,j$, direct expansion gives
+\begin{align}
+ W_i&=a_i d_i+\sum_{j\sim i} b_{ij}(a_j+r_{ij}),&
+ W_{ij}&=b_{ij}D_{ij}+a_i r_{ij}+a_j r_{ji},\label{W}\\
+ A_3(\{i\})&=d_iW_i+a_iA_2(\vac)+\sum_{j\sim i}(r_{ij}W_{ij}+b_{ij}W_j)+R_i.\notag
+\end{align}
+Here $R_i$ contains flips of nonneighbors and edges missing $i$. They act on known two-step amplitudes, so this remainder depends only on known data. Hence the change at singleton two is linear, $l_1x+l_2u+l_3z$, with $l_3=-4a_2b_1r_{21}$. At the witness $l=(-2242416,342975072,-2373360)$. Since neither boundary column affects this row, eliminate $z=-(l_1x+l_2u)/l_3$.
+
+Every changed term requires site one occupied and leaves that occupation fixed. Therefore it cannot occur first. If $m=2$ and every step after the first were changed, the final support inside the window could consist only of site one with possibly site two, impossible. Thus $A_m,A_{m+1},A_{m+2}$ have respective change degrees at most $0,1,2$, also for $m=1$. After elimination expand the difference of $Q$ in columns $x,u,x^2,u^2,xu$ and append $v_L,v_{R'}$. The determinant on ordered masks $(1,3,5,7,9,11,8)$ is $971$ modulo $1009$. Consequently equal projected data generically force all five monomials and hence $x,u,z$ to vanish. Reflection gives extension in the other direction.
+
+\paragraph{Reproduction algorithm.}
+All operations may be done modulo $1009$. Start from the vacuum column on sixteen masks and apply \eqref{H} four times, evaluating number factors on the input mask and toggling the indicated bits. Form $Q,v_L,v_{R'}$ as above. For each derivative use
+\[
+ [ -f(-3)+9f(-2)-45f(-1)+45f(1)-9f(2)+f(3)]/60,
+\]
+exact through degree six. Changing $d_i$ subtracts the same increment from adjacent $e$'s at fixed $D$. For the second determinant use quadratic interpolation at $(\pm1,0),(0,\pm1),(1,1)$ after subtracting the base value. These finite certificates establish nonvanishing in characteristic zero. They do not by themselves prove global uniqueness.
+
+\section{Ruling out other algebraic branches}
+In a nine-site segment take the six four-site windows. Work over the rational function field $K$ of known coordinates $a,b,T$ in the required neighborhood. Write $y$ for the generic unknowns in the segment and $F$ for the projected data. On each window eleven algebraically independent outputs exist by the Jacobian certificate. Its eleven coordinates are algebraic over its output field by transcendence degree. Hence $K(y)/K(F)$ is finite and separable. Let primes denote images under any embedding fixing $K(F)$ into an algebraic closure.
+
+A primed coordinate is algebraic over the true coordinates of every containing window. Derivations extend uniquely to separable algebraic extensions by differentiating minimal polynomials. Thus a partial derivative outside any such window kills the coordinate. In particular, for sites $4,5,6$ the primed site variables have zero partials outside that site. For edges $45,56$ the only possible dependence is on their own edge and incident sites. In differentiating a central singleton at one of these edges the other neighbor and other edge also have a containing window avoiding the differentiated edge.
+
+Write $\partial=\partial_{D_{ij}}$ for either central edge. Singleton and pair data on the two middle sites of a window are unaffected by projection. Comparing singleton derivatives by \eqref{W} gives
+\[
+ r'_{ij}\partial D'_{ij}=r_{ij},\qquad r'_{ji}\partial D'_{ij}=r_{ji}.
+\]
+Both right sides are nonzero, so $\partial^2D'_{ij}=0$. Put $M=a_i r_{ij}+a_j r_{ji}$ and $b=b_{ij}$. Expanding the pair row gives
+\[
+ Q_{\{i,j\}}=-b^2D_{ij}^2+2bMD_{ij}+3M^2
+ -4b(r_{ij}W_i+r_{ji}W_j+R_{ij}).
+\]
+Indeed the pair diagonal gives $D_{ij}W_{ij}$ in $A_3$. Other than the singleton terms, outward flips act on known two-step amplitudes of triples, separated pairs, the vacuum or two disjoint edges. Their coefficients depend only on known data and rates from $i,j$. Comparing second derivatives gives $(\partial D'_{ij})^2=1$, so both directed rates on each edge acquire the same sign. At site five the known $T_5$ excludes a single sign reversal by nonvanishing of the rates and excludes a double reversal by
+$b_4r_{56}+b_5r_{54}\ne0$.
+This recovers the other outgoing rates at sites four and six by their $T$ equations. Comparing first derivatives recovers both $D$'s.
+
+The remaining pair differences now give
+\[
+ r_{ij}a_i(d'_i-d_i)+r_{ji}a_j(d'_j-d_j)=0.
+\]
+Differentiating both edges in $U_5$ annihilates both $r_{54}(d'_5-d_5)$ and $r_{56}(d'_5-d_5)$ in the sense of zero derivatives. A nonzero diagonal difference would make $r_{54}/r_{56}$ constant in $U_5$, contradicting \eqref{direction} and the same nonvanishing combination. This fixes all three central diagonal energies. The extension certificate propagates uniqueness to both ends. Thus the embedding is the identity and $K(y)=K(F)$.
+
+\section{Chains shorter than nine}
+For $2\le n\le8$ put $d=2^n$. We first justify generic simplicity and absence of equal sums of three eigenvalues except for identical multisets, allowing repetitions. Inductively maintain also that the endpoint $Z$ has nonzero off-diagonal entries and pairwise distinct diagonal entries in the eigenbasis. A single site with nonzero $X,Z$ fields works. Given a tail $B$ with endpoint $Z_*$, let $B_\pm=B\pm vZ_*$ with eigenpairs $(\lambda_i^\pm,w_i^\pm)$. At small nonzero $v$, the cross differences $\lambda_i^+-\lambda_j^-$ are distinct by nonresonance for $i\ne j$ and the distinct slopes $2(Z_*)_{ii}$ for $i=j$. All overlaps $C_{ij}=\langle w_i^+,w_j^-\rangle$ are nonzero since the off-diagonal first derivatives are $2(Z_*)_{ij}/(\lambda_i-\lambda_j)$ at zero.
+
+Prepend a site with block diagonals $B_++hI,B_- -hI$ and off-diagonals $gI$. Write $\Delta_{ij}=2h+\lambda_i^+-\lambda_j^-$. For two triples differing by signed multiplicity counts $c_i^+,c_j^-$, the coefficient of $g^2$ in their sum difference is
+$\sum_{ij}(c_i^+-c_j^-)C_{ij}^2/\Delta_{ij}$
+by simple eigenvalue perturbation. The poles in $h$ are distinct. Vanishing identically forces all counts equal and hence zero. Cross-block entries of the new endpoint $Z$ have linear coefficients $-2C_{ij}/\Delta_{ij}$. Within the plus block the quadratic correction at $i,\ell$ is
+$-2\sum_j C_{ij}C_{\ell j}/(\Delta_{ij}\Delta_{\ell j})$
+by writing $Z=I-2P_-$ and using the first-order opposite-block components. Distinct poles give nonzero off-diagonal corrections and different diagonal corrections. The minus block is analogous and opposite diagonals already differ at order zero. Choose $h$ away from all exceptional zeros and poles and then small nonzero $g$.
+
+The squared product of the distinct triple-sum differences is symmetric in the eigenvalues, giving a nonzero polynomial condition. We may additionally require each basis vector cyclic by nonvanishing of its Krylov determinant. A product of single-site mixed fields with rationally independent strengths witnesses this condition. Thus generically every eigenvector has all components nonzero.
+
+Taylor data through degree $2d^2-1$ distinguish entire probability trajectories by the characteristic recurrence for the direct sum of two commutator maps of dimension $d^2$. Algebraically extend probabilities as $(e^{-itH})_{x0}(e^{itH})_{x0}$ on complex symmetric matrices. The vacuum row has $D=d(d-1)+1$ distinct frequencies. Any competitor needs simple spectrum and the same ordered differences, since even Jordan blocks give only polynomial multiples of exponentials at eigenvalue differences, independent across distinct frequencies.
+
+Write the differences from one candidate eigenvalue as ordered differences of the true spectrum. Any two of these ordered pairs share their first or their last index, since their difference is itself a difference and triple sums are nonresonant. Pairwise sharing forces a common first index or a common last index throughout. Thus spectra agree up to translation and reflection. For each $x$, the nonzero-frequency coefficients are pairwise products $f_i(x)f_j(x)$ of spectral projector entries $f_i(x)=(P_i)_{x0}$. After aligning spectra these determine each row up to one sign by taking three products, with vacuum sign fixed by $\sum P_i=I$. Since the columns span, the competitor is $\tau EHE+cI$ for $\tau=\pm1$ and a diagonal sign matrix $E$. Vacuum centering gives $c=0$. The known $a_i$ force singleton signs $\tau$, and the matrix element between adjacent singletons is the known $b_i$, forcing $\tau=1$. Each adjacent double flip then preserves signs. Such flips generate the even-parity subgroup, so $E=I$.
+
+These coordinates are algebraic over the data and known $a,b$. Indeed the first $2D$ vacuum derivatives give the monic frequency recurrence by an invertible Vandermonde--diagonal--Vandermonde Hankel matrix. Frequencies are algebraic and all weights follow by interpolation. The common shift follows from $\sum_i\lambda_i f_i(0)=0$. Uniqueness again gives a rational inverse. For $n=1$, the flip probability is $a_1^2\sin^2(t\Omega)/\Omega^2$ with $\Omega^2=a_1^2+d_1^2/4$, so orders two and four give both absolute values.
+
+\section{Resources and the coefficient scale}
+Find each rational inverse by enumerating numerator and denominator monomials in the known coordinates and data in increasing degree. Substitute the forward expressions and solve the linear coefficient equations after clearing denominators, keeping a denominator whose substitution is nonzero. Rationality proves termination. Only finitely many fixed neighborhood types occur, including boundaries and the short chains. Evaluate each long-chain coordinate from one containing nine-site window. The extension proof need never be iterated across the chain on estimated continuous values.
+
+A Gaussian union bound gives the stated $R$ except with probability $\delta/4$. For a fixed nonconstant polynomial $P$ of degree $q$ in original coefficients, choose a unit direction $v$ with leading homogeneous part $P_q(v)\ne0$. Condition orthogonally to $v$. The univariate polynomial in a standard Gaussian has leading coefficient $\sigma^q P_q(v)$. Via its complex roots and the normal density bound,
+\[
+ \Pr(|P|\le t)\le 2q(2\pi)^{-1/2}
+ \big(t/|\sigma^qP_q(v)|\big)^{1/q}.
+\]
+Apply this to cleared denominators, nonzero amplitudes and decision gaps, including every local sign choice before conditioning on any choice. Each sign change is invertible, and only constantly many local choices occur per window. The relative sign gap for consecutive edges is $4|a_i a_{i+2}b_i b_{i+1}|$. The gaps from \eqref{five} are nonzero polynomials as shown above. A union bound over $O(n)$ translates ensures inverse-polynomial margins except with probability $\delta/4$. On these events all fixed rational maps and square roots have polynomially bounded local Lipschitz constants by differentiation on neighborhoods retaining half the margins. Only signs propagate along the full chain. Hence Taylor accuracy $\eta=\epsilon/\operatorname{poly}(n,R,1/\sigma,1/\delta)$ suffices.
+
+For completeness set $B=12nR$, bounding twice the original operator norm. Repeated commutators give $|p_S^{(j)}|\le B^j$. Estimate Taylor coefficients up to the fixed maximum order $r$ using $K+1$ Chebyshev roots mapped onto $[0,1/B]$. All times are positive. With node error $\nu$, comparison to the Taylor polynomial of degree $K\ge r$ bounds coefficient error by
+\[
+ 2(K+1)(2B)^r K^{2r}\big(\nu+1/(K+1)!\big).
+\]
+Indeed discrete cosine orthogonality bounds each interpolation coefficient by twice the maximum node discrepancy. Endpoint derivatives satisfy $|T_\ell^{(j)}(-1)|\le\ell^{2j}$ for $j>0$ by differentiating the Chebyshev differential equation. Choosing $K=O_r(1+\log(B/\eta))$ makes the factorial contribution below $\eta/2$. Take $\nu$ to cover the remaining budget. Hoeffding's inequality needs $O(\nu^{-2}\log((K+1)(n+1)/\delta))$ trials per node to control all target strings with failure probability at most $\delta/2$. Timing precision $O(\nu/B)$ suffices. The fixed-degree maps and cosine sums permit logarithmically many guard bits in the polynomial scales above. Abort with arbitrary output on violation of the prescribed arithmetic margins to bound worst-case processing cost. This proves the theorem.
+
+The scale restriction matters. At $n=4$ with fixed small smoothing compared with $\epsilon$, choose the unknown positive $Z_1$ field center uniformly among $M$ alternatives spaced by $10\epsilon$. Recovering the absolute field identifies the center except for the estimation failure and a small Gaussian tail. Conditional on protocol randomness, $T$ trials produce at most $2^{4T}$ transcripts, so success is at most $2^{4T}/M$. Even for known zero centers and arbitrarily large $\sigma$, the half-normal density gives success at most $2^{4T}2\epsilon\sqrt{2/\pi}/\sigma$. Thus no bound polynomial only in $n,\epsilon^{-1},\sigma^{-1},\delta^{-1}$ covers unrestricted scales.
+
+\paragraph{Review and assistance.}
+OpenAI Codex assisted with derivation, exact computations, drafting and internal checks. This preprint has not undergone external peer review. Auxiliary Lean checks do not certify the full reconstruction or complexity proof.
+\begin{thebibliography}{9}
+\bibitem{G} W. Gong, M. Ma, S. Chen, J. Cotler and H.-Y. Huang, Out-of-control Hamiltonian Learning, \href{https://arxiv.org/abs/2610.06709v1}{arXiv:2610.06709v1}.
+\end{thebibliography}
+\end{document}

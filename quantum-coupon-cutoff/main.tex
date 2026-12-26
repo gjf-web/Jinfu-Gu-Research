@@ -1,0 +1,176 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Cutoff profiles for the quantum coupon collector},pdfauthor={Jinfu Gu}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\setlength{\emergencystretch}{2em}
+\title{Cutoff profiles for the quantum coupon collector}
+\author{Jinfu Gu}
+\date{\small Review preprint \quad 26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given identical copies of the uniform superposition on an unknown subset, how abruptly does optimal identification become possible? We determine the limiting success probability throughout the transition, allowing the subset density to vary with system size. At half density the profile is a squared integral involving a modified Bessel function. Away from half density a geometric mixture of Laguerre polynomials replaces that integral. The proof decomposes the Gram matrix according to an auxiliary count of missing labels. Each conditional matrix has the same trace, allowing independent control of two tails before passing to the limit. Strict monotonicity of the profiles gives a second-order term for every fixed interior success quantile.
+\end{abstract}
+
+\section{Identification and the critical window}
+Choose a $k$-element subset $S$ of $[n]=\{1,\ldots,n\}$ uniformly, where $1\le k<n$. Let $P_{n,k}(t)$ denote the maximum average probability of identifying $S$ by an arbitrary joint measurement on $t$ copies of
+\[
+ |\psi_S\rangle=k^{-1/2}\sum_{i\in S}|i\rangle .
+\]
+Only copies are supplied. The measurement has no reflection oracle and must return one label.
+
+Arunachalam et al.~\cite{ACC} established the order of the copy complexity. Bab Hadiashar, Nayak and Sinha \cite{BNS} and Nayak and Sinha \cite{NS} studied the leading term via lower bounds and matching algorithms. Zhou and Leditzky \cite[Example 19]{ZL} relate this ensemble to a dual birth--death chain for the Johnson scheme and discuss cutoff more generally. We study the success probability on the finer scale of $k$ copies. The measurement formula is the standard one for geometrically uniform pure states \cite{ZCCL}. The challenge is controlling its square root when rare eigenspaces carry substantial trace.
+
+Write
+\[
+ d=\min(k,n-k),\qquad h=n-2d,\qquad q_n=d/(n-d).
+\]
+For $u\ge0$ define $I_0(2\sqrt u)=\sum_{m\ge0}u^m/(m!)^2$ and $L_r(-u)=\sum_{m=0}^r\binom rm u^m/m!$. Logarithms are natural.
+
+\begin{theorem}\label{thm}
+Suppose $d\to\infty$ and $q_n\to q\in[0,1]$. For fixed real $c$, set $a=e^{-c}$. Then
+\begin{equation}\label{cut}
+ P_{n,k}(\lfloor k(\log d+c)\rfloor)\longrightarrow G_q(c),
+\end{equation}
+where
+\begin{align*}
+ G_0(c)&=e^{-a},\\
+ G_q(c)&=\left[\sum_{r=0}^\infty(1-q)q^r
+      \sqrt{e^{-a}L_r(-a(1-q)/q)}\right]^2 &&(0<q<1),\\
+ G_1(c)&=\left[\int_0^\infty e^{-z}\sqrt{e^{-a}I_0(2\sqrt{az})}\,dz\right]^2.
+\end{align*}
+Each profile increases continuously and strictly from zero to one. For fixed $0<p<1$,
+\begin{equation}\label{quant}
+ \min\{t:P_{n,k}(t)\ge p\}=k\log d+kG_q^{-1}(p)+o(k).
+\end{equation}
+\end{theorem}
+
+In particular $k=\lfloor n/2\rfloor$ has center $k\log k$ and width $k$. The center is a choice of origin, and the median shift is given by \eqref{quant}. All sequences $k=n/2+o(n)$ share the continuous profile. For $q>0$ the limit strictly exceeds the probability $e^{-a}$ that the auxiliary collection below is complete.
+
+\section{Conditional spectra}
+Put $N=\binom nd$. Let $V$ have columns $v_S=|\psi_S\rangle^{\otimes t}$, with no prior factor, and set $A=V^*V$, $B=VV^*$. All inverses below act on the support. By singular value decomposition $V^*B^{-1/2}V=\sqrt A$. Permutations of the ground set act transitively, so the diagonal entries of $\sqrt A$ all equal $b=\Tr(\sqrt A)/N$. The measurement with effects $B^{-1/2}v_Sv_S^*B^{-1/2}$, completed arbitrarily on the orthogonal complement, has success probability $b^2$. For any $x$,
+\[
+ |\langle v_S,x\rangle|^2
+ \le \|B^{-1/4}v_S\|^2\|B^{1/4}x\|^2
+ =b\langle x,\sqrt B x\rangle .
+\]
+Thus $b\sqrt B/N$ dominates each $v_Sv_S^*/N$. Testing this inequality against each measurement effect and summing bounds the success probability by $b\Tr(\sqrt B)/N=b^2$. We have proved
+\begin{equation}\label{pgm}
+ \sqrt{P_{n,k}(t)}=N^{-1}\Tr\sqrt A .
+\end{equation}
+In particular singularity causes no problem. At $t=0$ all columns coincide and the probability is $1/N$.
+
+Label each column by the $d$-set $X=S$ if $k\le n/2$ and $X=S^c$ otherwise. This relabeling gives
+\[
+ A_{X,Y}=\big((k-d+|X\cap Y|)/k\big)^t .
+\]
+For fixed $X$, sample $t$ times with replacement from its $d$ labels and $k-d$ dummy labels, uniformly among all $k$. The matrix entry is the probability that every observed real label lies in $Y$. Let $M$ count the missing real labels and put $p_m=\Prob(M=m)$. Conditional on $M=m$ the observed real labels form a uniform $(d-m)$-subset of $X$. Write $W_{d,l}(X,Z)=\mathbf1_{\{Z\subseteq X\}}$ for $|Z|=l$. Then
+\[
+ A=\sum_{m=0}^d p_m B_m,\qquad
+ B_m=\frac{W_{d,d-m}W_{d,d-m}^*}{\binom dm}.
+\]
+Each $B_m$ is positive semidefinite with all diagonal entries one. The auxiliary sampling represents a matrix identity. It places no restriction on the joint measurement.
+
+\subsection{An elementary diagonalization}
+On the space $E_i$ of functions on $i$-subsets, with counting inner product, define $U_i:E_i\to E_{i+1}$ by summing over contained $i$-sets. Let $D_{i+1}=U_i^*$ and $D_0=0$. Counting neighbors gives
+\[
+ D_{i+1}U_i-U_{i-1}D_i=(n-2i)I .
+\]
+Indeed the off-diagonal entries agree and the diagonal entries are $n-i$ and $i$. Hence $U_i$ is injective for $i<d$. Write $H_j=\ker D_j$, of dimension $\binom nj-\binom n{j-1}$ with $\binom n{-1}=0$. Omitting level subscripts, induction gives for $f\in H_j$
+\[
+ DU^s f=s(n-2j-s+1)U^{s-1}f .
+\]
+Iterating $E_i=H_i\oplus U_{i-1}E_{i-1}$ gives the direct sum of $U^{d-j}H_j$ at level $d$. These spaces are orthogonal by moving powers of $U$ across the inner product and applying the displayed identity.
+
+Since $W_{d,d-m}=U^m/m!$, put $r=d-j$. On the indicated space $U^m D^m$ vanishes for $m>r$, and otherwise has eigenvalue $\prod_{i=0}^{m-1}(r-i)(r+h+1+i)$. Consequently the eigenvalues of $B_m$ and the normalized multiplicities are
+\begin{equation}\label{eig}
+ \ell_{n,m}(r)=\frac{\binom rm\binom{r+h+m}m}{\binom dm},
+ \qquad
+ \omega_n(r)=\frac{\binom n{d-r}-\binom n{d-r-1}}{\binom nd}.
+\end{equation}
+For $R\sim\omega_n$ we obtain from the separate traces and \eqref{pgm}
+\begin{equation}\label{hell}
+ \E\ell_{n,m}(R)=1,\quad F_n(r)=\sum_m p_m\ell_{n,m}(r),
+ \quad\sqrt{P_{n,k}(t)}=\E\sqrt{F_n(R)} .
+\end{equation}
+The square root acts after the mixture. Interchanging these operations would generally decrease the answer by concavity.
+
+\section{Two truncations and three limits}
+In the window \eqref{cut}, for fixed $s$,
+\[
+ \E\binom Ms=\binom ds(1-s/k)^t\longrightarrow a^s/s!.
+\]
+Indeed $t/k=\log d+c+O(1/k)$ and $\log d/k\to0$. Uniformly in $0\le s\le d$ the expectation is bounded by $(ae)^s/s!$, using $1-s/k\le e^{-s/k}$. Binomial inversion gives
+\[
+ p_m=\sum_{s=m}^d(-1)^{s-m}\binom sm \E\binom Ms
+ \longrightarrow \pi_m=e^{-a}a^m/m!,
+\]
+by summable domination for each fixed $m$. Also $\E M$ stays bounded.
+
+Let $F_{n,J}$ retain the terms $m\le J$. By subadditivity of square roots, Cauchy--Schwarz and \eqref{hell},
+\begin{align}
+ 0\le\E\sqrt{F_n(R)}-\E\sqrt{F_{n,J}(R)}
+ &\le\sqrt{\Prob(M>J)},\label{first}\\
+ \E[\sqrt{F_n(R)}\,\mathbf1_E]&\le\sqrt{\Prob(R\in E)}.\label{second}
+\end{align}
+In the second line $\mathbf1_E$ denotes the indicator of $R\in E$. The same bound holds for the truncated sum. The first estimate controls the missing-label index, the second controls the eigenspace index, and neither assumes a uniform upper bound on individual eigenvalues. Telescoping \eqref{eig} gives
+\begin{equation}\label{tail}
+ \Prob(R\ge r)=\frac{\binom n{d-r}}{\binom nd}
+ =\prod_{i=0}^{r-1}\left(1-\frac{h+2i+1}{d+h+i+1}\right).
+\end{equation}
+
+\subsection{Approach to half density}
+Here $q_n\to1$, so $h=o(d)$. Use the coordinate $z_n(r)=r(r+h)/d$. On $z_n(r)\le A$ for fixed $A$ we have $r\le\sqrt{Ad}$. The subtracted fractions $u_i$ in \eqref{tail} have maximum $o(1)$, sum $z_n(r)+o(1)$ and sum of squares $o(1)$, uniformly in this range. Thus
+\[
+ \log\Prob(R\ge r)=-z_n(r)+o(1).
+\]
+The mesh $(2r+h+1)/d$ tends to zero there. Crossing any fixed threshold with the first lattice point above it proves $z_n(R)\Rightarrow Z$ with $Z$ exponential of mean one.
+
+For fixed $m$ write
+\[
+ \ell_{n,m}(r)=\frac{1}{m!}
+ \prod_{i=0}^{m-1}\frac{(r-i)(r+h+1+i)}{d-i}.
+\]
+Each numerator differs from $r(r+h)$ by $r-ih-i(i+1)=o(d)$ uniformly on the same compact range. This includes the zero factors at $r<m$. Hence $F_{n,J}(r)$ differs uniformly from $\sum_{m\le J}\pi_m z_n(r)^m/m!$ by $o(1)$ for fixed $J$. Take expectations of square roots first on $z_n\le A$, using weak convergence and the absence of an atom at $A$. Then let $A\to\infty$ by \eqref{second} and $\E Z^m=m!$, and finally $J\to\infty$ by \eqref{first} and monotone convergence. This gives the Bessel integral in Theorem~\ref{thm}. Replacing $r(r+h)$ by $r^2$ throughout would fail, for instance when $h=\lfloor d^{3/4}\rfloor$.
+
+\subsection{The discrete and sparse limits}
+When $0<q<1$, \eqref{tail} gives $\Prob(R\ge r)\to q^r$ at fixed $r$. For each such $r$ only $m\le r$ contributes, and
+\[
+ \ell_{n,m}(r)\to\ell_m(r)=\binom rm ((1-q)/q)^m .
+\]
+Under the geometric law $\nu(r)=(1-q)q^r$ the mean of $\ell_m$ is one by the binomial series. Truncate first at fixed $r$ and then let the truncation grow using \eqref{second}. This yields the Laguerre expression.
+
+When $q=0$, $\Prob(R\ge1)=d/(d+h+1)\to0$. Since $F_n(0)=p_0$, \eqref{second} gives $\E\sqrt{F_n(R)}\to\sqrt{\pi_0}$. This separate argument matters because the limiting value at the typical index has lost part of the mean of $F_n$.
+
+\section{Strictness, endpoints and quantiles}
+The case $q=0$ is explicit. For $q>0$ let $\nu$ be the preceding geometric law or the unit exponential law, with $\ell_m(z)=z^m/m!$ in the latter case. Write
+\[
+ f_a=\sum_m\pi_m\ell_m,\qquad H(a)=\int\sqrt{f_a}\,d\nu .
+\]
+Each $\ell_m$ has mean one. Thus $|H(a)-H(b)|$ is bounded by the square root of the $\ell_1$ distance between the Poisson laws of parameters $a,b$. This proves continuity by uniform Poisson tail bounds on compact parameter intervals, including $H(0)=1$. For $a>0$, $f_a$ is strictly increasing in the coordinate and at least $e^{-a}$, strictly larger on a set of positive measure. By strict Jensen and this lower bound, $e^{-a}<H(a)^2<1$.
+
+For $a\to\infty$, on any bounded set $f_a$ tends uniformly to zero. In the discrete case it is $e^{-a}$ times a polynomial of bounded degree there. For $0\le z\le A$ the continuous expression is at most $e^{-a+2\sqrt{aA}}$ by bounding the sum of squared terms by the square of their sum. The remaining integral of $\sqrt{f_a}$ is bounded by the square root of the tail probability under $\nu$, proving $H(a)\to0$.
+
+Under $\ell_m\,d\nu$ the coordinate is a sum of $m+1$ independent unit exponentials in the continuous case, by convolution. In the discrete case its mass at $r\ge m$ equals $\binom rm(1-q)^{m+1}q^{r-m}$, the law of $m$ plus a sum of $m+1$ independent geometric variables of law $\nu$. In both cases increasing $m$ adds a strictly positive increment. For $0<a<b$, obtain a Poisson variable of mean $b$ by adding an independent Poisson increment of mean $b-a$ to one of mean $a$. Using common summands, the coordinate under $f_b\,d\nu$ then dominates that under $f_a\,d\nu$, strictly with positive probability. The square-root tangent inequality gives
+\[
+ H(b)-H(a)\le\tfrac12\int(f_b-f_a)/\sqrt{f_a}\,d\nu<0
+\]
+because $1/\sqrt{f_a}$ is bounded and strictly decreasing. Hence the profiles increase strictly in $c$. One may always discard copies, so evaluating \eqref{cut} at $G_q^{-1}(p)\pm\eta$ and sending $\eta\downarrow0$ proves \eqref{quant}. Two distinct interior quantiles are separated by order $k$, which is $o(k\log d)$.
+
+\paragraph{Scope and review.}
+The statement concerns fixed interior success levels. It does not supply uniform relative errors as the target failure probability vanishes. OpenAI Codex assisted with derivation, drafting and internal checks. Partial Lean checks of auxiliary implications do not certify the full discrimination or limit arguments. There has been no external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{ACC} S. Arunachalam, A. Belovs, A. M. Childs, R. Kothari, A. Rosmanis and R. de Wolf, Quantum Coupon Collector. \href{https://arxiv.org/abs/2002.07688}{arXiv:2002.07688}.
+\bibitem{BNS} S. Bab Hadiashar, A. Nayak and P. Sinha, Optimal lower bounds for Quantum Learning via Information Theory. \href{https://arxiv.org/abs/2301.02227}{arXiv:2301.02227}.
+\bibitem{NS} A. Nayak and P. Sinha, Proper vs Improper Quantum PAC learning. \href{https://arxiv.org/abs/2403.03295}{arXiv:2403.03295}.
+\bibitem{ZCCL} J. Zhou, S. Chessa, E. Chitambar and F. Leditzky, On the distinguishability of geometrically uniform quantum states. \href{https://arxiv.org/abs/2501.12376}{arXiv:2501.12376}.
+\bibitem{ZL} J. Zhou and F. Leditzky, A mixing time method for estimating the sample complexity of quantum state discrimination. \href{https://arxiv.org/abs/2609.40182v1}{arXiv:2609.40182v1}.
+\end{thebibliography}
+\end{document}

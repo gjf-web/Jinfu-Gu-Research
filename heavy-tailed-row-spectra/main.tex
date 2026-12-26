@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Density-free spectral limits for heavy-tailed row-normalized matrices},pdfauthor={Jinfu Gu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\title{Density-free spectral limits for heavy-tailed row-normalized matrices}
+\author{Jinfu Gu}
+\date{\small Review preprint \quad 26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove convergence in probability of the empirical eigenvalue measure of a row-normalized iid matrix with regularly varying radial tail of index $0<\alpha<2$ and convergent angular tail law. This removes the bounded density assumption in the eigenvalue theorem of Heiny and Louvaris. The key estimates use random swaps of disjoint entries inside a row. They leave its Euclidean norm unchanged and yield both a polynomial lower bound for the least singular value at a fixed shift and a logarithmic tail estimate for intermediate singular values. The theorem applies in particular to the signed integer part of an inverse uniform variable.
+\end{abstract}
+
+\section{The law and the obstruction}
+Let $X=(X_{ij})_{1\le i,j\le n}$ have iid real or complex entries of fixed law $\xi$. Write $R_i^2=\sum_j|X_{ij}|^2$ and $Y_{ij}=X_{ij}/R_i$. Replace each zero row independently by a uniformly chosen coordinate unit vector. The probability of any replacement is at most $n\Prob(\xi=0)^n$. Assume
+\begin{equation}
+ F(t)=\Prob(|\xi|>t)=t^{-\alpha}L(t),\qquad
+ {\cal L}(\xi/|\xi|\mid |\xi|>t)\Rightarrow \omega ,
+ \label{tail}
+\end{equation}
+where $0<\alpha<2$, $L$ is slowly varying at infinity and $\omega$ is a probability measure on the unit circle. Write $\mu_Y$ for the uniform measure on eigenvalues with algebraic multiplicity. At a fixed $z\in\C$ let $s_1\ge\cdots\ge s_n$ be the singular values of $A=Y-zI$ and put $\nu_A=n^{-1}\sum_j\delta_{s_j}$.
+
+\begin{theorem}
+Under \eqref{tail}, for each fixed $z$ and each $\epsilon>0$,
+\[
+ \lim_{\delta\downarrow0}\limsup_n\Prob\left\{
+ \int_{[0,\delta]\cup[\delta^{-1},\infty)}|\log s|\,d\nu_A(s)>\epsilon\right\}=0.
+\]
+Here $|\log 0|=\infty$. Moreover, $\mu_Y\Rightarrow\mu^{\rm SN}_\alpha$ weakly in probability, with the same limit as in \cite[Theorem 2.1]{HL}.
+\end{theorem}
+
+For example, if $\xi=\varepsilon\lfloor 1/U\rfloor$ with a fair sign independent of a uniform $U$ on $(0,1)$, then $F(t)=1/(\lfloor t\rfloor+1)$ for $t\ge0$ and the two angles have equal weight. Thus the discrete model gives the limit at $\alpha=1$.
+
+Heiny and Louvaris \cite[Theorem 2.1(i)]{HL} prove the singular value convergence $\nu_A\Rightarrow\nu^{\rm SN}_{\alpha,z}$ in probability under \eqref{tail}. The limit depends only on $\alpha$ and $|z|$. Applying parts (ii) and (iii) of their theorem to the continuous real Pareto density $\alpha x^{-1-\alpha}\one_{x\ge1}$ identifies the finite potential
+\begin{equation}
+ \Phi(z)=\int\log s\,d\nu^{\rm SN}_{\alpha,z}(s),\qquad
+ \Delta\Phi=2\pi\mu^{\rm SN}_\alpha
+ \label{pot}
+\end{equation}
+in distributions. Our task is to transfer the logarithmic limit to laws with atoms. Rows are independent, but a shift before undoing normalization creates a random diagonal coupled to every coordinate of its row. We use the row-distance strategy of heavy-tailed spectral theory \cite{BCC} and the idea of randomizing within a constrained row, familiar in combinatorial matrix problems \cite{N}. All estimates for the dependent rows used here are proved below. Constants $c,C$ may change and may depend on the fixed law and shift.
+
+\section{The least singular value}
+\begin{lemma}\label{least}
+For some fixed $C_0$, $\Prob(s_n<n^{-C_0})=o(1)$. This part only requires a nonconstant law with $F(t)=O(t^{-a})$ for some $a>0$.
+\end{lemma}
+\begin{proof}
+Write $D=\operatorname{diag}(R_i)$ and $B=X-zD$. Except on an event of probability $o(1)$,
+\[
+ \min R_i>0,\qquad \max R_i\le n^M,\qquad \norm{B}_{\rm op}\le n^M
+\]
+for a fixed $M\ge1$, by bounding the largest entry by a union bound and using the Frobenius norm. Then $A=D^{-1}B$.
+
+\paragraph{Two fixed-vector estimates.}
+Choose bounded Borel sets $E_1,E_2$ of probability at least $p>0$ separated by distance $b>0$. For a deterministic unit vector $v$ pick $j$ maximizing $|v_j|$. In row $i$, expose all entries except $X_{ij}$. The sum $Q$ of their squared moduli is at least $cn$ except with exponentially small probability, by counting entries above a positive threshold. On this event the values of $(Bv)_i$ associated with $u\in E_1$ and $u'\in E_2$ differ by at least
+\[
+ b|v_j|-|z||v_i|\frac{\big||u|^2-|u'|^2\big|}{\sqrt{Q+|u|^2}+\sqrt{Q+|u'|^2}}
+ \ \ge\ b|v_j|/2.
+\]
+This includes $i=j$. A disk of radius $b/(8\sqrt n)$ therefore has probability at most $1-p/2$ for all large $n$. For $B^{(i)}$ formed by deleting row $i$, row independence gives, uniformly in $i$,
+\[
+ \Prob(\norm{B^{(i)}v}\le\kappa/\sqrt n)\le e^{-\kappa n}
+\]
+for small $\kappa>0$. For a deterministic unit vector $w$ choose $i$ maximizing $|w_i|$ and expose the other rows. Off coordinate $i$, the remaining random terms in $B^*w$ are independent $\overline X_{ij}w_i$. The random diagonal affects only the discarded coordinate. The same separated sets give $\Prob(\norm{B^*w}\le\kappa/\sqrt n)\le e^{-\kappa n}$.
+
+\paragraph{Excluding almost constant vectors.}
+Set $\eta=n^{-M-3}$, $m=\lfloor c_0 n/\log n\rfloor$, and let $\Sigma_m$ consist of vectors supported on at most $m$ coordinates. With probability $1-o(1)$ both assertions below hold.
+\begin{enumerate}
+\item Every unit vector in any $\ker B^{(i)}$ has distance greater than $\eta$ from $\C\one+\Sigma_m$.
+\item Every unit $w$ with $\norm{B^*w}\le n^{-3}\eta^2$ has distance greater than $\eta$ from $\Sigma_m$.
+\end{enumerate}
+Indeed each test set on the unit sphere admits an $\eta$-net of size at most $\binom nm(1+2/\eta)^{2(m+1)}$ by volume comparison on each support with one added complex direction. A vector within $\eta$ of the set before normalization lies within $3\eta$ of a net point after normalizing the approximant. Since $3n^M\eta=3n^{-3}$, the fixed-vector bounds suffice by a union bound over both nets and all deletions, choosing $c_0$ small after $M$.
+
+\paragraph{Swaps at a random normal.}
+For any unit vector $v$ satisfying the first distance condition, there exist $\lfloor m/2\rfloor$ disjoint pairs $(j,k)$ with $|v_j-v_k|\ge\eta/(2\sqrt n)$. Otherwise the unmatched coordinates of a maximal matching have smaller diameter. Replacing them by one common value moves $v$ by at most $\eta/2$ into $\C\one+\Sigma_m$. The constant direction is essential because swaps preserve a row sum.
+
+For fixed such $v$, draw row $i$, then independently swap within each pair with probability $1/2$. The law and the realized norm are preserved. With failure probability $e^{-cm}$ at least $cm$ pairs satisfy $|X_{ij}-X_{ik}|\ge b$, by independence of the original draws. Conditional on those draws, the row product is a constant plus a fair sign sum with coefficients $(X_{ij}-X_{ik})(v_j-v_k)/2$. At least half the good coefficients have absolute projection on one common real or imaginary axis at least $b\eta/(4\sqrt{2n})$. Absorb the signs of these projections and condition on all other signs. In any interval shorter than twice the minimum projection, the positive-sign subsets form an antichain. Among subsets of $q$ elements such an antichain has size at most $\binom q{\lfloor q/2\rfloor}$, by counting prefixes of a random permutation. Hence
+\begin{equation}
+ \sup_{u\in\C}\Prob\{|B_{i,\cdot}v-u|<c\eta/\sqrt n\}\le C/\sqrt m+e^{-cm}.
+ \label{small}
+\end{equation}
+
+Select a unit $v^{(i)}\in\ker B^{(i)}$ measurably from the other rows by normalizing the first nonzero projected basis vector. If the least singular value of $B$ is at most $n^{-3}\eta^2$, its left unit singular vector has at least $m$ coordinates of modulus at least $\eta/(2\sqrt n)$ on the good event above, by truncation. For each such coordinate,
+\[
+ |w_i||B_{i,\cdot}v^{(i)}|=|w^*Bv^{(i)}|\le n^{-3}\eta^2 .
+\]
+Consequently at least $m$ indices satisfy both the distance test for $v^{(i)}$ and the disk test in \eqref{small} centered at zero. Bound the expectation of their count by conditioning separately on all rows except $i$, without conditioning on the global good event. Markov's inequality gives failure probability at most
+$o(1)+(n/m)(C/\sqrt m+e^{-cm})=o(1)$.
+Dividing by the maximum row norm proves the claim with $C_0=3M+9$.
+\end{proof}
+
+\section{Projection at intermediate codimension}
+\begin{lemma}\label{projection}
+Let $P$ be an orthogonal projection of rank at least $\theta n$ independent of a row $x$ written as a column. Put $R=\norm{x}$ and $D_0=8/\alpha$. Uniformly for $c_1/\log^2 n\le\theta\le\theta_0$ with fixed $c_1>0$ and sufficiently small $\theta_0$, and any $y$ fixed given $P$,
+\[
+ \Prob\{\norm{P(x/R-y)}<\theta^{2D_0+1/2}/8\mid P\}
+ \le C\theta^4+Ce^{-c/\theta}+C/(n\theta^{28}).
+\]
+A zero row may be counted as failure.
+\end{lemma}
+\begin{proof}
+Let $a=\alpha/2$ and $b=\min(3\alpha/2,1+\alpha/2)<2$. Iterating the dyadic tail ratio in \eqref{tail} and using monotonicity gives
+$c(v/u)^{-b}\le F(v)/F(u)\le C(v/u)^{-a}$ for $v\ge u$ sufficiently large. Dyadic summation down from $t$ gives
+$\E|\xi|^2\one_{|\xi|\le t}\le Ct^2 F(t)$ since $\sum_j2^{(b-2)j}<\infty$ and $t^2 F(t)\to\infty$. A union bound above $t$ and Markov's inequality below it give $\Prob(R>t)\le CnF(t)$.
+
+Choose $a_n$ at tail quantile $1/n$. Then $nF(a_n)\to1$ by comparing $F(a_n)$ with $F((1-\epsilon)a_n)$ and letting $\epsilon\downarrow0$. The ratio argument with exponents arbitrarily close to $\alpha$ gives $a_n=n^{1/\alpha+o(1)}$. Put $L_*=a_n\theta^{D_0}$ and $U_*=a_n\theta^{-D_0}$. The lower scale diverges uniformly. For independent copies,
+\[
+ \Prob(R>U_*)\le C\theta^4,\qquad
+ \frac{c}{n\theta^4}\le p=\Prob(|\xi_1-\xi_2|>L_*)\le\frac C{n\theta^{12}} .
+\]
+Use $|\xi_1|>2L_*$ and $|\xi_2|\le L_*$ for the lower estimate, and threshold $L_*/2$ for the upper.
+
+Fix $P$ of rank $r$. The identity
+$\sum_{j<k}\norm{P(e_j-e_k)}^2=nr-\norm{P\one}^2\ge n(r-1)$
+gives a matching with total squared projected length at least $r-1$. Indeed a uniformly random pairing, leaving a uniform singleton for odd $n$, includes each edge with probability at least $1/n$. Keep only pairs with squared length at least $\theta/2$. This loses at most $n\theta/4$, so at least $c n\theta$ pairs remain since each contributes at most two. Fix the matching by a deterministic tie rule.
+
+Write $d_j$ for the projected differences and $D$ for their column matrix. The original differences are orthogonal with norm $\sqrt2$, so $\norm{D^*D}_F^2\le4n$. With $h=\lceil1/\theta\rceil$, at most $Cn\theta^{-4}$ distinct pairs of indices have $|\langle d_j,d_k\rangle|>\theta/(4h)$. Select a column when the corresponding entries of $x$ differ by more than $L_*$. The independent indicators have mean $p$, and their sum has mean at least $c\theta^{-3}\ge 2h$ for small $\theta_0$. The probability of fewer than $h$ successes is at most $e^{-c\theta^{-3}}$ by the binomial lower tail bound. The probability that both ends of any offending pair are selected is at most $Cn\theta^{-4}p^2\le C/(n\theta^{28})$. Thus the first $h$ selected columns have Gram matrix at least $(\theta/4)I$ by diagonal dominance outside these failures.
+
+Now apply independent fair swaps to all matched pairs. Selection and $R$ are invariant. Given the draws and the other swaps, on $R\le U_*$ the $2^h$ configurations differ in projection by at least
+$\sqrt{\theta}L_*/(2U_*)$, since a nonzero coefficient of the difference has modulus at least $L_*/R$. At most one configuration falls in the indicated ball. Adding $2^{-h}$ and the previous failures proves the estimate.
+\end{proof}
+
+\section{Logarithmic tails and the plane limit}
+Put $t=m/n$ between $c_2/\log^2 n$ and a small constant, for fixed $c_2>0$. Keep the first $n-\lfloor m/2\rfloor$ rows of $A$. Conditional on the other retained rows, the projection perpendicular to their span has rank at least $\lfloor m/2\rfloor+1$. Apply Lemma~\ref{projection} with $\theta=t/2$ and center $ze_i$ to row $i$. By Markov's inequality at most $m/4$ rows have distance below $ct^{2D_0+1/2}$ except with probability $Ct^3+C/(nt^{29})$. Delete those bad rows. Each surviving distance can only increase. The resulting $r$-row matrix $A'$ has independent rows in the linear algebra sense and $r\ge n-3m/4$. The diagonal of its inverse row Gram matrix consists of the reciprocal squared row distances by the Schur complement. Hence
+\[
+ (m/4)s_{n-m}(A')^{-2}\le\sum_{j=1}^{r}s_j(A')^{-2}\le Cnt^{-4D_0-1}.
+\]
+Row deletion decreases singular values at fixed index by positive order on the column Gram matrix. Thus $s_{n-m}(A)\ge ct^{2D_0+1}$ outside the stated failure event.
+
+For $m_j=\lfloor n2^{-j}\rfloor$, apply this simultaneously for $J\le j\le J_n=\lfloor2\log_2\log n\rfloor$ and use Lemma~\ref{least}. Failure probability is at most $C2^{-3J}+O((\log n)^{58}/n)+o(1)$. On success, the block $n-m_j<\ell\le n-m_{j+1}$ has $\log^-s_\ell\le C(1+j)$ by the finer bound at $j+1$, with $\log^-x=\max(0,-\log x)$. The last $m_{J_n}$ terms cost $O(\log n)$ each. Hence
+\[
+ n^{-1}\sum_{\ell>n-m_J}\log^-s_\ell\le C\sum_{j\ge J}(1+j)2^{-j}+O(1/\log n).
+\]
+All earlier singular values exceed $c'2^{-(2D_0+1)J}$. First hold $J$ fixed and take the large-$n$ limit with cutoff below that bound, then increase $J$. This proves the lower-tail assertion. The upper tail follows from $n^{-1}\norm A_F^2\le(1+|z|)^2$.
+
+By truncating the logarithm and applying \eqref{pot} and singular value convergence, $\Phi_n(z)=n^{-1}\log|\det(Y-zI)|$ converges in probability to $\Phi(z)$ at each fixed $z$. For integration redefine values at the finitely many roots to be zero. The fixed-shift singularity probability tends to zero. On every disk $D_R$ one has deterministically
+\[
+ \int_{D_R}|\Phi_n(z)|^2\,d^2z\le C_R.
+\]
+Indeed apply Jensen to the average of $\log|z-\lambda_j|$. The squared negative part of each translate is integrable on the translated unit disk, and the squared positive part is bounded by $2(|z|^2+|\lambda_j|^2)$. Schur triangularization gives $\sum_j|\lambda_j|^2\le\norm Y_F^2=n$. Bounded convergence of the pointwise deviation probabilities gives convergence in measure on the product of the probability space and $D_R$. The square bound gives convergence there in $L^1$. Using $\Delta\log|z-\lambda|=2\pi\delta_\lambda$ and \eqref{pot} now yields convergence in $L^1$ of all compactly supported smooth eigenvalue tests. The second moment bound gives tightness, so approximation on disks gives weak convergence in probability. This argument gives no estimate on the spectral radius or on varying indices $\alpha_n$.
+
+\paragraph{Review and assistance.}
+OpenAI Codex assisted with derivation, drafting and internal checks. This preprint has not been externally peer reviewed. Finite tests and auxiliary Lean results do not certify the probabilistic limits.
+\begin{thebibliography}{9}
+\bibitem{HL} J. Heiny and M. Louvaris, Spectrum of non-Hermitian self-normalized random matrices with heavy tails, \href{https://arxiv.org/abs/2611.17064v1}{arXiv:2611.17064v1}.
+\bibitem{BCC} C. Bordenave, P. Caputo and D. Chafa\"i, Spectrum of non-Hermitian heavy tailed random matrices, \href{https://arxiv.org/abs/1006.1713}{arXiv:1006.1713}.
+\bibitem{N} H. H. Nguyen, On the singularity of random combinatorial matrices, \href{https://arxiv.org/abs/1112.0753}{arXiv:1112.0753}.
+\end{thebibliography}
+\end{document}

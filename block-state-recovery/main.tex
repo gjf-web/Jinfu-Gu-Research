@@ -1,0 +1,175 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={State recovery from exact block encodings near the pure-state threshold},pdfauthor={Jinfu Gu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\diag}{diag}
+\setlength{\emergencystretch}{2em}
+\title{State recovery from exact block encodings\\near the pure-state threshold}
+\author{Jinfu Gu}
+\date{\small Review preprint \quad 26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much of a quantum state's spectrum must an algorithm resolve to recover one copy from a block encoding? We determine the worst-case number of forward and inverse queries for fixed trace-norm error, prescribed rank at most half the dimension, and prescribed largest eigenvalue. Near a pure state the cost depends on how much tail mass exceeds half the allowed error. Two different scales arise from the tail rank and the ambient dimension. A positive mixture of odd amplitude rotations implements a spectral filter without controlled oracle access. A matching lower bound hides part of the tail while preserving the exact spectral promises.
+\end{abstract}
+
+\section{Problem and result}
+Let $\rho$ be an unknown state in dimension $d$. Write $\Pi$ for the projection onto the subspace with $a\ge1$ auxiliary qubits in state $0^a$. Under the natural identification of this subspace with the system, a unitary $U$ satisfies
+\[
+ \Pi U\Pi=\rho/\alpha.
+\]
+One query applies the channel of $U$ or $U^\dagger$. Known operations, including classical randomization, are free. We require a single output state $\sigma$ satisfying $\|\sigma-\rho\|_1\le\eps$ for each input, with internal randomness averaged. We use the full trace norm. No eigenbasis, controlled oracle or purification is supplied.
+
+In this model Arihara and Murao \cite[Task 2, Theorem 4 and Corollaries 5--6]{AM} give a search lower bound involving $\alpha\sqrt{d/r}/\lambda$ and recovery results for flat or nearly flat spectra. We determine the worst case over all spectra of rank $r$ and top eigenvalue $\lambda$, including families where the tail mass approaches the allowed statistical error as $d$ grows.
+
+\begin{theorem}\label{thm}
+Fix $0<\eps<1/4$. Suppose $1\le r\le d/2$, $\alpha\ge\lambda$, and all these parameters are known. For $r=1$ take $\lambda=1$, and otherwise $1/r\le\lambda<1$. Define
+\[
+ \beta=\eps/2,\quad \delta=1-\lambda,\quad \Delta=(\delta-\beta)_+ .
+\]
+The optimal worst-case number of queries over all such states and all exact encodings is
+\begin{equation}\label{rate}
+ \Theta_\eps\!\left(\alpha\sqrt d\,
+          \sqrt{1+\min\{r\Delta,d\Delta^2\}}\right).
+\end{equation}
+The lower bound also holds for conditional output on a readable success flag of probability at least a fixed $p_*>0$, with constants then depending on $p_*$.
+\end{theorem}
+For example, at $\lambda=1/2$ the worst cost scales as $\alpha\sqrt{dr}$. This exceeds the search expression above by a factor of order $r$. At $\delta\le\beta$ the cost is of order $\alpha\sqrt d$. Between these regimes, assigning some output probability to the maximally mixed state can reduce the cost of covering the tail. We first construct a general filter and then quantify this reduction.
+
+\section{Odd rotations and a positive spectral filter}
+Let $x_i$ be all eigenvalues, including zeros. For any $A\ge\alpha$ a known extra rotation with acceptance amplitude $\alpha/A$ gives a unitary $B$ with block $\rho/A$ using one query. Extend $\Pi$ to include the new flag. Set $\theta_i=\arcsin(x_i/A)$. For positive odd $j$, the unitary
+\[
+ B_j=\big[(2B\Pi B^\dagger-I)(I-2\Pi)\big]^{(j-1)/2}B
+\]
+has good block with eigenvalues $\sin(j\theta_i)$ in the same basis. Indeed for a good eigenvector $g_i$ the image $Bg_i$ has the form $\sin\theta_i\,g_i+\cos\theta_i\,b_i$ with $b_i$ a bad unit vector. The nonzero bad components are mutually orthogonal by unitarity. On each plane the two reflections increment the angle by $2\theta_i$, and the endpoints follow by direct action. This is the rotation underlying amplitude amplification \cite{AA}. Global phases disappear in the reflections. The cost is $j$ alternating queries.
+
+Apply $B_j$ to half of a maximally entangled pair with clean flags. Keep the acted-on system and trace out the reference. The unnormalized good output is the good block times its adjoint divided by $d$, so the spectral masses and their sum are
+\[
+ m_{ij}=\sin^2(j\theta_i)/d,\qquad p_j=\sum_i m_{ij}.
+\]
+Keeping the reference instead would generally transpose the state.
+
+For any coherent preparation of success probability $p$, take $f>0$ with $fp\le1/16$ and let $l$ be the smallest positive odd integer at least $\sqrt f$. Thin the success flag by amplitude $\sqrt f/l$, then amplify by $l$ calls to the preparation or its inverse, reflecting about the known input and the new success space. This preserves the conditional state and gives probability
+\begin{equation}\label{amp}
+ (1-fp)fp\le \sin^2(l\arcsin(\sqrt{fp}/l))\le fp.
+\end{equation}
+For the upper bound use $|\sin(lu)|\le l|\sin u|$. For the lower bound, with $z=\sqrt{fp}\le1/4$, the angle lies in $[z,2z]$ and $\sin z\ge z-z^3/6$.
+
+Now take $A=16\alpha/\beta$ and define
+\[
+ a_j=\frac{16}{\pi(4j^2-1)},\qquad
+ h_J(x)=A\sum_{\substack{1\le j\le J\\j\ {\rm odd}}}
+ a_j\sin^2(j\arcsin(x/A)).
+\]
+The constant coefficient in the period-$\pi$ cosine series of $|\sin t|$ is $2/\pi$. Integrating against $\cos(2jt)$ gives $-4/(\pi(4j^2-1))$ for $j\ge1$. Absolute uniform convergence permits evaluation at zero, giving
+\[
+ \sin t=\sum_{j\ge1}\frac{8\sin^2(jt)}{\pi(4j^2-1)}
+ \quad(0\le t\le\pi/2).
+\]
+Subtract the identity at $\pi/2-t$ and add one. Even frequencies cancel, and $x/A\le\beta/16$ gives
+\begin{align}
+ x\le h_\infty(x)&=A(1+x/A-\sqrt{1-(x/A)^2})\le(1+\beta/16)x,\label{filter}\\
+ 0\le h_\infty(x)-h_J(x)&\le2A/J.\label{tail}
+\end{align}
+The second bound uses $1/j^2\le a_j\le 2/j^2$.
+
+\begin{lemma}\label{sweep}
+Put $\eta=\beta/1024$. A single randomized sweep produces a flagged output diagonal in the eigenbasis of $\rho$, with unnormalized masses $u_i$ satisfying
+\[
+ (1-10\eta)\eta h_J(x_i)\le u_i\le\eta h_J(x_i).
+\]
+The worst-case cost is $O(J+\sqrt{AdJ})$.
+\end{lemma}
+\begin{proof}
+Group the odd indices into dyadic intervals $[L,2L)$, $L=1,2,4,\ldots\le J$, truncated at $J$. Skip empty groups. With $b_L=A\sum_{j\ {\rm in\ group}} a_j\le2A/L$, independently sample one $j$ per group with probability $Aa_j/b_L$. Apply \eqref{amp} to its preparation with $f_L=\eta d b_L$. Since
+$\sin^2(j\theta_i)\le j\theta_i\le4Lx_i/A$,
+we have $f_Lp_j\le8\eta$. Thus each group's expected masses lie between $1-8\eta$ and one times the corresponding terms of $\eta h_J$. The sum of success probabilities is at most $2\eta$ by \eqref{filter}. Returning the first success ensures that every group is reached with probability at least $1-2\eta$. The group costs are at most $2L(\sqrt{f_L}+2)$, whose geometric sum yields the bound. All random choices can be classical. Each group uses an odd alternating sequence starting and ending with a forward call. Pairs of mutually inverse calls on unused registers pad shorter sequences if fixed query slots are required.
+\end{proof}
+
+\section{A uniform recovery algorithm}
+First choose $J=\lceil64Ar/\beta\rceil$. Since $h_J(0)=0$, summing \eqref{tail} costs only $2Ar/J$. Lemma~\ref{sweep} and \eqref{filter} give
+\[
+ \sum_i|u_i/\eta-x_i|\le\beta/16+\beta/32+20\eta<\beta/8.
+\]
+Normalizing costs at most another copy of this error, by bounding the deviation of the total mass from one. The sweep succeeds with probability at least $\eta(1-\beta/8)$. Repeat independently a fixed $O_\eps(1)$ times to reduce failure to $\beta/8$ and return $I/d$ on total failure. The full trace error is at most $\beta/4+2\beta/8<\eps$. As $\alpha r\ge1$ and $r\le d/2$, the resulting cost is $O_\eps(\alpha\sqrt{dr})$.
+
+\subsection{Covering only the required tail}
+Let $c=\eta/64$ and $\Delta_0=c\beta^2/4$. For $\Delta\ge\Delta_0$ the preceding algorithm suffices since $\min(r\Delta,d\Delta^2)\ge r\min(\Delta_0,2\Delta_0^2)$. Assume henceforth $\Delta<\Delta_0$, so $\delta\le2\beta$ and the top eigenvalue is unique. For a diagonal output of masses $q_i$ the goal is equivalent to $\sum_i\min(q_i,x_i)\ge1-\beta$.
+
+With the original oracle on half a maximally entangled pair the conditional output is $\rho^2/Z$, where $Z=\Tr\rho^2\ge\lambda^2>9/16$. Success has probability $Z/(\alpha^2d)$. Apply \eqref{amp} with $f=\alpha^2d/16$, and repeat to reduce failure to $\beta/32$. This costs $O_\eps(\alpha\sqrt d)$. On failure return $I/d$.
+
+If $\Delta=0$ use just this procedure. Otherwise first attempt one sweep with
+\[
+ T=\left\lceil\min\left(\frac{2r\Delta}{c\beta^2},
+                   \frac{d\Delta^2}{c^2\beta^2}\right)\right\rceil,
+ \qquad J=\lceil AT\rceil .
+\]
+Here $1\le T\le r$ by the first term. If the sweep fails, return $I/d$ with probability $\beta/32$, and otherwise use the squared-state procedure. In both cases $\rho^2/Z$ has total weight at least $1-2\eta-\beta/16\ge1-\beta/8$. Since the tail has squared mass at most $\delta^2$,
+\[
+ q_{\rm top}\ge1-\beta/8-\delta^2/(1-\delta)^2
+ \ge 1-\beta/8-4\delta/9.
+\]
+For $\delta\le\beta$ this already exceeds $1-\beta$. For $\delta>\beta$ it covers $\lambda$ and we need additional overlap $\Delta$.
+
+For $x>0$ take $M=\min(J,\lfloor A/(2x)\rfloor)$. Then $M\ge(A/4)\min(T,1/x)$. Up to $M$ the angles $j\arcsin(x/A)$ are at most one and their sines at least $jx/(2A)$. Counting odd terms gives $h_J(x)\ge\min(Tx^2,x)/32$. Thus the sweep and the independent uniform fallback imply
+\[
+ q_i\ge c\left(d^{-1}+\min(Tx_i^2,x_i)\right).
+\]
+Write $D_{\rm tail}=\sum_{i\ne{\rm top}}\min(x_i,q_i)$. Weighted Cauchy--Schwarz on the positive tail gives
+\[
+ D_{\rm tail}\ge c\sum_{i\ne{\rm top}}\frac{Tx_i^2}{1+Tx_i}
+ \ge \frac{cT\delta^2}{r+T\delta}\ge\frac{cT\beta^2}{2r}.
+\]
+Independently, if $Tx_i\le1$ then $d^{-1}+Tx_i^2\ge2x_i\sqrt{T/d}$. Otherwise the minimum inside the envelope is $x_i$. Since $T\le d$, this gives $D_{\rm tail}\ge c\beta\sqrt{T/d}$. Whichever threshold defines $T$, one of these bounds reaches $\Delta$. The cost $O_\eps(\alpha\sqrt{dT})$ yields the upper bound in \eqref{rate}.
+
+\section{A matching hidden-set bound}
+Use diagonal states encoded at coordinate $x$ by the Hermitian unitary
+\[
+ \begin{pmatrix} x/\alpha&\sqrt{1-(x/\alpha)^2}\\
+ \sqrt{1-(x/\alpha)^2}&-x/\alpha\end{pmatrix}
+\]
+on one auxiliary qubit, extended by the identity on unused auxiliary sectors. Among $D$ candidate coordinates hide a uniform $k$-subset $S$ with mass $\mu$ per coordinate. Other candidates have mass zero, and coordinates outside the candidates are fixed. Zero the hidden entries to obtain a reference oracle, needed only as a unitary. The change on a hidden coordinate has norm $\sqrt{2-2\sqrt{1-(\mu/\alpha)^2}}\le\sqrt2\,\mu/\alpha$.
+
+Purify a $Q$-query algorithm, allowing even controlled calls for this lower bound. Write $\psi_S,\psi_0$ for the final vectors on the true and reference oracles. In the telescoping hybrid argument \cite{BBBV}, the state preceding each differing call uses the reference alone. Its expected squared mass on $S$ is at most $k/D$, giving
+\[
+ \E_S\|\psi_S-\psi_0\|_2\le\sqrt2\, Q(\mu/\alpha)\sqrt{k/D}.
+\]
+For a readable success flag, project and normalize both vectors. The distance grows by at most $2/\sqrt{p_*}$ by the triangle inequality. If the reference projection vanishes use any fixed success vector, since the original distance is at least $\sqrt{p_*}$.
+
+If an output measurement in the coordinate basis must hit $S$ with probability at least $u$, the difference of projected norms and Jensen's inequality give
+\begin{equation}\label{hit}
+ Q(\mu/\alpha)\sqrt{k/D}\gtrsim \sqrt u-\sqrt{k/D}.
+\end{equation}
+Another useful estimate sets $s=k\mu$. If the reference output has mass $b$ outside the candidates, its mean overlap with the target is at most
+$\min(b,1-s)+(1-b)k/D\le1-s+sk/D$.
+The true output distribution is within total variation $\beta$ of the target. Since variation distance is bounded by the Euclidean distance of purifications, we get
+\begin{equation}\label{variation}
+ Q(\mu/\alpha)\sqrt{k/D}\gtrsim s(1-k/D)-\beta .
+\end{equation}
+
+If $\lambda<1/2$ fix one top coordinate and hide $k=r-1$ entries of size $\delta/k\le\lambda$ among $d-1$ candidates. The right side of \eqref{variation} exceeds $1/8$ since $k/D<1/2$. This gives $\Omega(\alpha\sqrt{dr})$.
+
+If $\lambda\ge1/2$, fix the remaining $r-1$ positive masses (equal shares suffice) and hide the top entry among $d-r+1$ positions. For $r=1$ we have $u=\lambda-\beta>7/8$ and $D\ge2$. Otherwise $u>3/8$ and $D\ge3$. Thus \eqref{hit} gives $\Omega(\alpha\sqrt d)$. This suffices when $d\Delta<64$.
+
+Otherwise set $k=\min(r-1,\lfloor d\Delta/32\rfloor)$. Fix one known top entry and $r-1-k$ positive fillers sharing mass $e=\Delta/4$ equally if there are fillers, and take $e=0$ otherwise. Hide the remaining $k$ entries of size $\mu=(\delta-e)/k\le\lambda$ among $D=d-r+k\ge d/2$ positions. The rank and top eigenvalue are exact. We require $u=\delta-e-\beta\ge3\Delta/4$, while $k/D\le\Delta/16$. Since $\mu\le1/k$, \eqref{hit} yields
+\[
+ Q=\Omega(\alpha\sqrt{dk\Delta})
+  =\Omega\left(\alpha\sqrt d\,\sqrt{\min(r\Delta,d\Delta^2)}\right).
+\]
+Combining with the single-entry bound proves Theorem~\ref{thm}.
+
+\paragraph{Scope and review.}
+The constants need not be uniform as $\eps$ tends to zero. Inexact block encodings are outside the theorem. OpenAI Codex assisted with derivation, writing and internal checks. Partial Lean checks of auxiliary inequalities do not certify the oracle construction or the full query bound. This preprint has not undergone external peer review.
+\begin{thebibliography}{9}
+\bibitem{AM} M. Arihara and M. Murao, Sample-Query Interconversion of Block Encoding of Unknown Quantum States. \href{https://arxiv.org/abs/2608.22470v1}{arXiv:2608.22470v1}.
+\bibitem{AA} G. Brassard, P. H{\o}yer, M. Mosca and A. Tapp, Quantum Amplitude Amplification and Estimation. \href{https://arxiv.org/abs/quant-ph/0005055}{arXiv:quant-ph/0005055}.
+\bibitem{BBBV} C. H. Bennett, E. Bernstein, G. Brassard and U. Vazirani, Strengths and Weaknesses of Quantum Computing. \href{https://arxiv.org/abs/quant-ph/9701001}{arXiv:quant-ph/9701001}.
+\end{thebibliography}
+\end{document}

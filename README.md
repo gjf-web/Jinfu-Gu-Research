@@ -2,7 +2,7 @@
 
 [Find a paper by its research question](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [Question and source index (JSON)](https://gjf-web.github.io/Jinfu-Gu-Research/questions/problems.json)
 
-[Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 101 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
+[Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 106 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
 
 [Browse the publication archive](https://gjf-web.github.io/Jinfu-Gu-Research/) · [Sitemap](https://gjf-web.github.io/Jinfu-Gu-Research/sitemap.xml)
 
@@ -13,6 +13,46 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
 Identifiers next to each question can refer to the source problem or related literature. See the [source index](QUESTIONS.md) for the relationship. Search by problem number, cited arXiv identifier or question in English or Chinese. For example, see [B20](https://gjf-web.github.io/Jinfu-Gu-Research/questions/?q=B20) or [papers related to arXiv:2608.20063](https://gjf-web.github.io/Jinfu-Gu-Research/questions/?q=2608.20063). Follow each preprint for its scope and version history.
 
 ## Q-Sweep review preprints · 26 December 2026
+
+### [Density-free spectral limits for heavy-tailed row-normalized matrices](https://gjf-web.github.io/Jinfu-Gu-Research/heavy-tailed-row-spectra/)
+
+逐行归一化重尾随机矩阵的复谱极限 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/heavy-tailed-row-spectra.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/heavy-tailed-row-spectra/citation.bib) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/heavy-tailed-row-spectra/main.tex) · [Finite checks](https://gjf-web.github.io/Jinfu-Gu-Research/heavy-tailed-row-spectra/checks.zip)
+
+Does the spectral limit of row-normalized heavy-tailed matrices require an entry density? Conditional row swaps control the lower singular-value tail. The empirical eigenvalue distribution converges weakly in probability even for discrete entry laws. The entries are independent and identically distributed, with regularly varying radial tails, a limiting angular law and fixed index strictly between zero and two.
+
+[arXiv:2611.17064](https://arxiv.org/abs/2611.17064) · QSP-febda92c5e88e538dbe73141
+
+### [Learning spatially varying IXZ chains from a single initial state](https://gjf-web.github.io/Jinfu-Gu-Research/ixz-single-input/)
+
+从全零初态重建非均匀 IXZ 链的哈密顿量 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/ixz-single-input.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/ixz-single-input/citation.bib) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/ixz-single-input/main.tex) · [Finite checks](https://gjf-web.github.io/Jinfu-Gu-Research/ixz-single-input/checks.zip)
+
+Can one learn a spatially varying IXZ Hamiltonian using only the all-zero initial state? Overlapping nine-site windows give a generic inverse from computational-basis probabilities near time zero through sixth order for open chains of at least nine sites. Recovery is up to local Z conjugations and time reversal, with the identity term omitted. The model uses forward evolution and full bit strings. The smoothed resource bound retains a coefficient scale.
+
+[arXiv:2610.06709](https://arxiv.org/abs/2610.06709) · QSP-c57b9fd5457f3a214a4e2c68
+
+### [Uniform attainment of quantum Fisher information by a single measurement](https://gjf-web.github.io/Jinfu-Gu-Research/uniform-fisher-attainment/)
+
+单份固定测量在全参数域达到量子费舍尔信息的复杂性 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/uniform-fisher-attainment.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/uniform-fisher-attainment/citation.bib) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/uniform-fisher-attainment/main.tex) · [Finite checks](https://gjf-web.github.io/Jinfu-Gu-Research/uniform-fisher-attainment/checks.zip)
+
+How hard is it to decide if one measurement attains the quantum Fisher information over a whole parameter box? For rational models of constant rank over the box, this decision is NP-hard under polynomial-time Turing reductions. The hard family separates uniform attainment from a quantitative deficit at every point. The measurement is a single finite POVM on one copy. Rank can grow across instances. Attaining the information matrix does not supply a globally unbiased estimator.
+
+[arXiv:2609.35975](https://arxiv.org/abs/2609.35975) · QSP-bef4ba891ec75826235d853a
+
+### [State recovery from exact block encodings near the pure-state threshold](https://gjf-web.github.io/Jinfu-Gu-Research/block-state-recovery/)
+
+精确块编码恢复未知量子态的查询复杂度 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/block-state-recovery.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/block-state-recovery/citation.bib) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/block-state-recovery/main.tex) · [Finite checks](https://gjf-web.github.io/Jinfu-Gu-Research/block-state-recovery/checks.zip)
+
+How many queries recover a state from a block encoding when the spectrum is almost pure? A positive spectral filter and a matching hidden-set lower bound give the worst-case query count as a function of rank, dimension, normalization and the promised top eigenvalue. The rank is at most half the dimension. The rank, largest eigenvalue and normalization are known. Queries use the exact encoding and its inverse, with fixed trace-norm tolerance strictly between zero and one quarter.
+
+[arXiv:2608.22470](https://arxiv.org/abs/2608.22470) · QSP-def507816d0e530b84ec5637
+
+### [Cutoff profiles for the quantum coupon collector](https://gjf-web.github.io/Jinfu-Gu-Research/quantum-coupon-cutoff/)
+
+量子集券联合测量的成功率与截止轮廓 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/quantum-coupon-cutoff.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/quantum-coupon-cutoff/citation.bib) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/quantum-coupon-cutoff/main.tex) · [Finite checks](https://gjf-web.github.io/Jinfu-Gu-Research/quantum-coupon-cutoff/checks.zip)
+
+How sharply does the optimal probability of identifying a hidden subset change with the number of copies? For a uniform k-element subset the optimal joint measurement has a cutoff around k log min(k, n − k) with a window of order k. The limiting profile depends on the limiting ratio of the smaller size to the larger one. Both the subset and complement sizes diverge. The model gives copies only, with no reflection oracle.
+
+[arXiv:2609.40182](https://arxiv.org/abs/2609.40182) · [arXiv:2403.03295](https://arxiv.org/abs/2403.03295) · QSP-ebe34ea2987c278942c06559
 
 ### [Two-body Pauli gauge generators and a degree threshold for good subsystem codes](https://gjf-web.github.io/Jinfu-Gu-Research/gauge-degree/)
 

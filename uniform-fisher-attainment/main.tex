@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Uniform attainment of quantum Fisher information by a single measurement},pdfauthor={Jinfu Gu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\tr}{Tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Sym}{Sym}
+\newcommand{\K}{\mathcal K_n}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\F}[1]{\norm{#1}_{\mathrm F}}
+\newcommand{\dd}{\partial}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000 \clubpenalty=10000
+\title{Uniform attainment of quantum Fisher information by a single measurement}
+\author{Jinfu Gu}
+\date{\small Review preprint \quad 26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can one measurement on a single copy recover the entire symmetric logarithmic derivative Fisher matrix at every point of a parameter box? Deciding this property is NP-hard under polynomial-time Turing reductions, even for constant-rank real models given by quadratic rational functions. In the positive instances of our reduction a fixed measurement works throughout the box. In the negative instances a trace deficit of inverse-polynomial size persists at every point for every finite measurement. The construction uses an affine matrix amplitude whose tangent vectors are horizontal everywhere. A real product decomposition of its coefficient Gram matrix gives a common measurement, and a small Fisher deficit at any point yields an approximate product decomposition. We also give a polynomial-time test for full-rank rational models with a fixed number of parameters.
+\end{abstract}
+
+\section{The uniform measurement problem}
+
+A measurement chosen at the true parameter can be useless as a prescription for an experiment with unknown parameter. This distinction already arises in one dimension \cite{BG}. Conlon et al.\ \cite{C} proved hardness of multiparameter attainability at a specified point and asked about global estimation in Section IV. We address the measurement part of that question. Our criterion is equality of two information matrices. It places no global unbiasedness requirement on an estimator.
+
+Let $\rho(\theta)$ be a density matrix on $\mathbb C^D$, smooth and of constant rank in a neighborhood of a box $Q\subset\R^n$. Write $L_i$ for any Hermitian solution of
+\[
+ 2\dd_i\rho=L_i\rho+\rho L_i,\qquad
+ J_{ij}=\operatorname{Re}\tr(\rho L_i L_j).
+\]
+Such a solution exists. In an eigenbasis the equation fixes every entry where the two eigenvalues have positive sum. The derivative vanishes on the kernel-to-kernel block by positivity on a neighborhood and polarization. The free block of $L_i$ does not affect $J$.
+
+A finite positive operator-valued measure (POVM) has effects $E_k\succeq0$ summing to the identity. Its probabilities and Fisher matrix are
+\[
+ p_k=\tr(E_k\rho),\qquad F_{ij}=\sum_{k:p_k>0}\frac{\dd_i p_k\,\dd_j p_k}{p_k}.
+\]
+This is the pointwise score convention, including at a zero of a probability.
+
+\begin{theorem}\label{hard}
+Given a rational model, deciding whether there exists one finite POVM with $F(\theta)=J(\theta)$ for all $\theta\in Q$ is NP-hard under polynomial-time Turing reductions. This holds with $n\ge2$, $Q=[-1/(4n),1/(4n)]^n$, rank $2n+1$, and $J$ positive definite everywhere. Every matrix entry is a real polynomial of total degree at most two divided by a common strictly positive polynomial of degree at most two, with explicitly listed rational coefficients.
+
+The same hardness holds for the promise problem whose positive instances admit such a POVM and whose negative instances satisfy
+\[
+ \tr(J(\theta)-F(\theta))\ge 1/m
+\]
+for every $\theta\in Q$ and every finite POVM, with $m$ a positive integer supplied in unary.
+\end{theorem}
+
+We use the real separability strategy of \cite{C}. The issue for a uniform result is how to integrate the prescribed tangents while keeping a single optimal frame. Sections~\ref{family} and~\ref{equiv} do this using a rectangular affine amplitude. Section~\ref{complex} supplies the rational weak-membership reduction with its precision bounds. Section~\ref{alg} contrasts full rank with constant rank. The number of parameters grows in the hardness construction.
+
+\section{A horizontal family}\label{family}
+Take a rational positive semidefinite matrix $H$ in $\Sym_n(\R)\otimes\Sym_n(\R)$ of trace one. The relevant body is
+\[
+ \K=\operatorname{conv}\{zz^T\otimes ww^T:z,w\in\R^n,\ \norm z=\norm w=1\}.
+\]
+This convex hull is compact by finite-dimensional Carath\'eodory. Factor $H=BB^T$ with $B$ rational of size $n^2\times q$. The factor can be computed in polynomial bit complexity. Symmetric elimination with positive diagonal pivots gives a rational $LDL^T$ factorization after permutations. A zero diagonal forces the corresponding row to vanish. The intermediate Schur entries and multipliers are ratios of minors, with polynomial bit length by clearing denominators and applying Hadamard's bound. For each positive pivot $u/v$, write $uv$ in binary. Each even power of two is a square and each odd power is twice a square. Dividing the resulting square roots by $v$ gives a rational sum of squares for the pivot with polynomially many terms. Absorb these factors into the columns of $L$.
+
+Partition $B$ into row blocks $B_i$ of size $n\times q$. The tensor symmetry and trace give
+\[
+ B_iB_j^T=B_jB_i^T,\qquad \sum_i\F{B_i}^2=1 .
+\]
+On the output space $\mathbb C^{n+1}\oplus\mathbb C^n\oplus\mathbb C^q$ define
+\[
+ T=\operatorname{diag}(1,1+\theta_1,\ldots,1+\theta_n),\quad B_\theta=\sum_i\theta_i B_i,\qquad
+ A=\begin{pmatrix}T&0\\0&I_n\\0&B_\theta^T\end{pmatrix}.
+\]
+Set $\tau=\F A^2$, $W=A/\sqrt\tau$ and $\rho=WW^\dagger$. The matrix $A$ has full column rank on a neighborhood of $Q$. The square root cancels in $\rho$. Since $\F{B_\theta}^2\le\norm\theta^2$, we have
+\[
+ \tau=1+n+\sum_i(1+\theta_i)^2+\F{B_\theta}^2
+ \le 2n+1+\tfrac12+\tfrac1{8n}\le2n+2 .
+\]
+
+The symmetry of $B_\theta B_i^T$ implies $A^\dagger\dd_iA=(\dd_i A)^\dagger A$. Real scalar normalization preserves this horizontality. In particular, if $P=WW^+$ is the range projection and $M_i=2(\dd_iW)W^+$ with $W^+=(W^\dagger W)^{-1}W^\dagger$, then $M_i=M_iP$ and $PM_iP$ is Hermitian by its compression against $W$. Consequently
+\[
+ L_i=M_i+M_i^\dagger-PM_iP,\qquad L_iW=2\dd_iW
+\]
+gives an SLD by differentiating $WW^\dagger$. In direction $u\in\R^n$,
+\[
+ u^TJu=4\F{\dd_uW}^2
+ =\frac4\tau\left(\F{\dd_uA}^2-
+ \frac{|\tr(A^\dagger\dd_uA)|^2}{\tau}\right)
+ \ge \frac{4(n+1)}{\tau^2}\norm u^2 .
+\]
+Indeed the constant entries $1,I_n$ have total squared norm $n+1$ and do not meet any derivative. Cauchy--Schwarz on the remaining entries and $\F{\dd_u T}=\norm u$ prove the bound.
+
+\section{A uniform frame and a pointwise obstruction}\label{equiv}
+\begin{lemma}\label{separate}
+Every finite POVM on this family obeys
+\begin{equation}\label{gap}
+ \tr(J-F)\ \ge\ \frac{4}{9(2n+2)}\dist_{\mathrm F}(H,\K)^2
+\end{equation}
+at every point of $Q$. Conversely, if $H\in\K$, a single finite real POVM gives equality $F=J$ throughout $Q$.
+\end{lemma}
+
+\begin{proof}
+Spectral refinement to effects $v_kv_k^\dagger$ only increases $F$ in positive semidefinite order. This follows in each direction from weighted Cauchy--Schwarz on the merged probabilities, whose zero terms have zero derivatives. For refined effects, let $u_k=W^\dagger v_k$. Then $p_k=\norm{u_k}^2$ and $\dd_i p_k=2\operatorname{Re}\langle u_k,\dd_i u_k\rangle$. Summing over the frame $\sum_k v_kv_k^\dagger=I_D$ gives
+\begin{align}
+ \tr(J-F)&=4\sum_{k,i}\min_{a\in\R}\norm{\dd_i u_k-a u_k}^2 \notag\\
+ &=\frac4\tau\sum_{k,i}\min_{a\in\R}\norm{(\dd_i A)^\dagger v_k-a A^\dagger v_k}^2 .\label{row}
+\end{align}
+These are projections onto real lines in a complex vector space. At $u_k=0$ the entire derivative cost remains. The normalization derivative only shifts the scalar $a$. The same calculation in each direction proves $J-F\succeq0$.
+
+Write $v_k=(t_k,s_k,h_k)$ and $y_k=s_k+B_\theta h_k$. Retaining the last $n$ coordinates in \eqref{row} gives a lower bound $4e^2/\tau$ with
+\[
+ e^2=\sum_{k,i}\min_{a\in\R}\norm{B_i h_k-a y_k}^2.
+\]
+Let $a_{ki}$ attain these minima, taking zero if $y_k=0$. Form matrices $X,X'$ with columns $Bh_k$ and $a_k\otimes y_k$, respectively. Completeness and real orthogonal projection yield
+\[
+ XX^\dagger=H,\qquad \F X=1,\quad
+ \F{X-X'}=e,\quad \F{X'}^2=1-e^2 .
+\]
+The real part of $X'X'^\dagger$ is a sum of real product projectors with nonnegative weights. Each column contributes $a_ka_k^T$ tensored with the sum of the outer products of the real and imaginary parts of $y_k$. Adding $e^2$ times any unit-trace real product projector gives a member of $\K$. Hence
+\[
+ \dist_{\mathrm F}(H,\K)\le
+ \F{XX^\dagger-X'X'^\dagger}+e^2
+ \le e(\F X+\F{X'})+e^2\le3e ,
+\]
+proving \eqref{gap} even for complex POVMs.
+
+For the converse, write $H=CC^T$ with columns $\sqrt{q_\ell}\,z_\ell\otimes w_\ell$ of $C$ from a real product decomposition with positive weights summing to one. The map $B^T x\mapsto C^T x$ is an isometry of the ranges since both squared norms equal $x^THx$. Extend by zero on $\ker B$ to get $U$. With $b_\ell=U^T e_\ell$ we have
+\[
+ \sum_\ell b_\ell b_\ell^T=P_{\operatorname{ran} B^T},\qquad
+ B_i b_\ell=\sqrt{q_\ell}\,z_{\ell i}w_\ell.
+\]
+Choose the paired vectors
+\[
+ v_{\ell,\pm}=2^{-1/2}(0,\sqrt{q_\ell}\,w_\ell,\pm b_\ell).
+\]
+The signs cancel the cross terms. On the last two blocks the effects sum to
+$\sum_\ell q_\ell w_\ell w_\ell^T\oplus P_{\operatorname{ran}B^T}$.
+The first summand has trace one and is bounded by the identity. Complete the frame by a spectral decomposition of its positive remainder, an orthonormal basis of $\ker B$, and the standard basis on the first block.
+
+The variable part of the paired amplitude $A^\dagger v_{\ell,\pm}$ is
+\[
+ \sqrt{q_\ell/2}\,(1\pm z_\ell^T\theta)w_\ell .
+\]
+The scalar in parentheses is at least $1-1/(4\sqrt n)>0$ throughout the box, independently of the decomposition. Thus each derivative is a real multiple of the corresponding amplitude. The completing vectors have constant, identically zero, or positive fixed-direction amplitudes. Equation~\eqref{row} vanishes and matrix equality follows. Identically zero effects on the model can be merged into other outcomes without changing the probabilities.
+\end{proof}
+
+For this family, attainment at even one point implies attainment by one common measurement on the entire box. The construction needs no product decomposition as input to the reduction. The decomposition only witnesses the positive instances.
+
+\section{Rational weak membership and the reduction}\label{complex}
+
+We give details of the source reduction because a real separable body has a smaller affine hull than the usual complex separable body. We use Liu's weak optimization theorem \cite{L} in the formulation of Lee and Watrous \cite[Definitions 5 and 7, Theorem 8 and Remark 9]{LW}. For a sequence of compact convex bodies containing centered balls of inverse-polynomial radius and contained in centered balls of polynomial radius, weak minimization with objective norm at most one reduces to weak membership by polynomial-time Turing queries. Precision is the reciprocal of a unary integer. For precision $\eta$, the positive minimization promise asks for a point whose closed $\eta$-ball lies in the body and whose objective is at most a threshold $t$. The negative promise requires objective at least $t+\eta$ throughout the $\eta$-neighborhood of the body. Membership asks whether a specified closed ball lies inside or is disjoint. Intermediate queries may receive either answer.
+
+\paragraph{Coordinates.}
+Use $E_{ii}$ and $F_{ij}=E_{ij}+E_{ji}$ for $i<j$ as a basis of real symmetric matrices. In their tensor product retain all basis elements containing an $F_{ij}$. For the diagonal terms subtract $E_{nn}\otimes E_{nn}$ from each other diagonal basis element and discard the last one. With the resulting linear map $L$ define
+\[
+ H(y)=I_{n^2}/n^2+Ly,\qquad
+ K=\{y:H(y)\in\K\},\qquad
+ y\in\R^{[n(n+1)/2]^2-1}.
+\]
+The off-diagonal supports are disjoint with squared basis norms at most four. The last diagonal entry of $Ly$ is minus the sum of the other diagonal coordinates. Hence
+$\norm y\le\F{Ly}\le n\norm y$.
+Positivity and trace one imply $\F{H(y)-I_{n^2}/n^2}\le1$ on $K$.
+
+Take the $n^2$ one-site projectors onto the directions $e_i$ and $(e_i\pm e_j)/\sqrt2$, $i<j$. Their sum is $nI_n$. Thus their tensor products average to the center $I_{n^2}/n^2$. Every trace-zero perturbation $A$ in the tensor space has coefficients bounded by $\F A$ in the original tensor basis, since each coefficient is a matrix entry. Replacing each $F_{ij}$ by the difference of the two corresponding projectors uses disjoint lists of indices for distinct original basis elements. Every coefficient in the resulting projector expansion is still bounded in absolute value by $\F A$, and the sum is zero by the trace. For $\F A\le n^{-4}$ these coefficients can be added to the uniform weights without making any negative. This proves the centered inradius $r_0=n^{-5}$ in coordinates. For dimensions outside this family take unit balls and answer membership queries directly.
+
+\paragraph{A separated optimization instance.}
+For a simple graph on $n$ vertices define $c$ by
+\[
+ c^Ty=\frac1n\sum_{\{i,j\}\in E,\,i<j}H(y)_{(i,i),(j,j)}.
+\]
+The only nonzero coefficients are $1/n$ on edge coordinates $F_{ij}\otimes F_{ij}$, so $\norm c\le1$. At a product projector the summands are $z_i z_j w_i w_j$, bounded above by $(z_i^2z_j^2+w_i^2w_j^2)/2$. Equality is possible with $z=w$. Thus the maximum is $1/n$ times the maximum of $\sum_{\{i,j\}\in E}x_i x_j$ over the probability simplex. To see the latter value directly, merge two nonadjacent positive weights onto the vertex with larger total neighbor weight. This preserves or increases the objective and terminates on a clique. On a clique of size $j$, uniform weights maximize $(1-\sum_i x_i^2)/2$. Therefore the maximum of $c^Ty$ is $a_{\omega}$, where $\omega$ denotes clique number and $a_j=(1-1/j)/(2n)$.
+
+Given $2\le k\le n$, let $g=a_k-a_{k-1}\ge1/(2n^3)$ and $\eta=1/(16n^8)$. Minimize $-c^Ty$ with threshold $-a_k+g/2$. When $\omega\ge k$, replacing a maximizer $y_*$ of $c^Ty$ by $(1-\eta/r_0)y_*$ places its entire $\eta$-ball inside $K$ by convexity. The loss is at most $\eta/r_0\le g/8$. When $\omega<k$, the enlarged set has maximum at most $a_{k-1}+\eta\le a_k-g/2-\eta$. These are precisely the two required optimization promises.
+
+\paragraph{Completing the proof of Theorem~\ref{hard}.}
+For a membership query at $y$ of radius $\delta=1/h$, first test $H(y)\succeq0$ by rational elimination. If this fails return a negative answer. Otherwise construct the model of Section~\ref{family}. An interior query gives a common measurement by Lemma~\ref{separate}. For a disjoint query $\dist_{\mathrm F}(H(y),\K)\ge\delta$ by the lower coordinate bound. Equation~\eqref{gap} supplies the promised gap with $m=\lceil9(2n+2)h^2/4\rceil$. Unary encoding is polynomial in the query length and all model coefficients have polynomial bit length. Queries outside the membership promise require no specified answer. This implements the weak optimization reduction from CLIQUE for either a gap oracle or an exact uniform-attainment oracle. The reduction is adaptive. We make no claim of many-one hardness or membership in NP. \hfill$\square$
+
+\section{Decision procedures and a boundary case}\label{alg}
+
+For any rational model without poles and of constant rank on a neighborhood of the box, the existence question is decidable. For a refined frame, the trace deficit is
+\[
+ \sum_{k,i}\min_{a\in\R}\norm{\sqrt{\rho}(L_i v_k-a v_k)}^2.
+\]
+Indeed the derivative of $p_k$ is the real part of the inner product of $\sqrt{\rho}v_k$ and $\sqrt{\rho}L_i v_k$, and completeness recovers the quantum term. The zero-probability convention again keeps the entire tangent cost. Consequently the pointwise equality condition is
+\[
+ \rho(L_i v_k-a_{ki}v_k)=0\qquad (a_{ki}\in\R).
+\]
+The equality survives nonnegative rescaling of each effect. If there are more than $D^2$ nonzero rank-one effects, choose a real linear dependence among them with coefficients $c_k$. Both signs occur by positivity. Rescale the effects by $1-t c_k$ up to the first vanishing coefficient. This preserves the identity resolution and all pointwise equalities. Iteration leaves at most $D^2$ effects.
+
+Pad by zeros and quantify the $D^2$ frame vectors existentially before the universal quantifier on $\theta$. For each $\theta$ quantify the Hermitian SLDs and real $a_{ki}$ existentially, imposing their equations together with the equality condition. Splitting real and imaginary parts and clearing denominators yields a sentence over the real closed field, hence a decision procedure by quantifier elimination.
+
+\begin{theorem}
+For full-rank rational models on boxes of positive side lengths, given by dense polynomial numerators and a common denominator, uniform attainment is decidable in polynomial time at fixed parameter count.
+\end{theorem}
+\begin{proof}
+Full rank makes every nonzero frame vector a common eigenvector of all $L_i(\theta)$ across the entire box. Completeness implies these vectors span, so all SLDs commute across all pairs of points. Conversely a simultaneous eigenbasis gives a fixed projective measurement.
+
+Write $\rho=P/q$ with degrees at most $b$. The matrix of $X\mapsto PX+XP$ has size $D^2$ and degree at most $b$. By the adjugate formula applied to the right hand side $2(q\dd_i P-P\dd_i q)/q$, each SLD has a numerator of degree at most $(D^2+1)b$ over a common nonzero denominator. The commutator $[L_i(\theta),L_j(\vartheta)]$ has the same numerator degree bound in each separate variable after clearing denominators because the point variables are independent. Test all $i,j$ and all pairs of points from a tensor grid with $(D^2+1)b+1$ distinct rational interior nodes per coordinate. Polynomial interpolation proves sufficiency. At fixed parameter count the grid and its square have polynomial cardinality. Equally spaced nodes have polynomial bit length, and determinant bounds ensure polynomial bit complexity of rational linear solves and comparison.
+\end{proof}
+
+For a single parameter, pointwise commutation says nothing about the cross-point test. With Pauli matrices $X,Z$ take $\rho=(I+X/2+\theta Z)/2$ for $|\theta|\le1/4$. This is full rank. Direct substitution gives
+\[
+ L(\theta)=Z+\frac{\theta}{3/4-\theta^2}(X/2+\theta Z-I).
+\]
+The upper off-diagonal entry of $[L(0),L(1/4)]$ is $4/11$. Thus every point admits an optimal measurement, yet no fixed measurement attains the information throughout. The equivalence proved for the hard family needs its particular amplitude structure.
+
+\paragraph{Checks and disclosure.}
+Finite rational calculations test a common frame at 27 points and a real product-free support in dimension nine. The proofs of uniformity and complexity are analytic. Partial Lean checks concern row identities and scalar implications only. OpenAI Codex assisted with derivations, drafting and internal checks. This preprint has not undergone external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{BG} O. E. Barndorff-Nielsen and R. D. Gill, Fisher information in quantum statistics, \href{https://arxiv.org/abs/quant-ph/9808009}{arXiv:quant-ph/9808009}.
+\bibitem{C} L. O. Conlon et al., Deciding the attainability of the multiparameter quantum Fisher information is NP-hard, \href{https://arxiv.org/abs/2609.35975}{arXiv:2609.35975}.
+\bibitem{L} Y.-K. Liu, The complexity of the consistency and N-representability problems for quantum states, Proposition 2.8, \href{https://arxiv.org/abs/0712.3041}{arXiv:0712.3041}.
+\bibitem{LW} C. D.-Y. Lee and J. Watrous, Detecting mixed-unitary quantum channels is NP-hard, \href{https://arxiv.org/abs/1902.03164}{arXiv:1902.03164}.
+\end{thebibliography}
+\end{document}
