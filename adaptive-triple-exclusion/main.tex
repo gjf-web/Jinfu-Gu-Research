@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks
+\author{Jinfu Gu}
+\date{\small Review preprint \quad 26 December 2026}
+\hypersetup{pdftitle={Adaptive channel exclusion with no binary adaptive advantage},pdfauthor={Jinfu Gu}}
+\title{Adaptive channel exclusion with no binary adaptive advantage}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct three affinely independent channels from dimension five to dimension four, each with positive definite Choi matrix. On every binary subfamily, every adaptive experiment can be simulated exactly by parallel queries followed by local processing, at every query count. Yet for exclusion of one of the three equiprobable labels, the optimal adaptive error exponent strictly exceeds the parallel exponent, even allowing entangled parallel probes. The difference can be arbitrarily large at fixed dimensions. The separation uses a common test input whose classical output simulates any specified pair by a pair-dependent channel.
+\end{abstract}
+
+\section{Exclusion and binary simulation}
+
+Choose a label $i\in\{0,1,2\}$ uniformly once and supply $n$ uses of the same memoryless channel $\mathcal N_i$. An experiment must return one label to exclude. The loss equals one exactly when the returned label is $i$. For $s\in\{\mathrm{par},\mathrm{ad}\}$ let
+\[
+ p_n^s=\inf_{\text{experiments in }s}\frac13\sum_{i=0}^2\Pr[\text{return }i\mid i],
+ \qquad E_s=\liminf_{n\to\infty}-n^{-1}\ln p_n^s.
+\]
+Parallel experiments may use any common input on all $n$ ports and a reference, then a joint measurement. Adaptive experiments may process each output with arbitrary quantum memory before the next call. We work with completely positive trace-preserving maps and natural logarithms.
+
+The error criterion is that of quantum hypothesis exclusion \cite{Ji}. Single-use perfect exclusion is studied in \cite{VR}. A binary adaptive discrimination advantage is known both for perfect discrimination \cite{HHLW} and at the level of error exponents \cite{SHW}. One could start with a binary gap and design a third channel while never reporting its label. To isolate a genuinely ternary effect, we require that no binary subexperiment benefits from adaptation.
+
+\begin{theorem}\label{thm}
+For every $0<u\le2^{-96}$ there are three affinely independent channels $\mathcal N_i:\mathcal B(\CC^5)\to\mathcal B(\CC^4)$ with positive definite Choi matrices such that:
+\begin{enumerate}
+\item Given any two labels, any $n$-use adaptive procedure on that pair can be simulated, including its final quantum state, by an $n$-use parallel procedure. The simulator may depend on the pair but not on the true label.
+\item For the full family,
+\[
+ E_{\rm par}\le\ln\frac{448}{1-u}<10\ln 2
+ <\frac{46}{3}\ln 2\le-\frac16\ln(16u)
+ \le E_{\rm ad}\le-\ln u .
+\]
+\end{enumerate}
+\end{theorem}
+
+In particular, the gap is unbounded as a function of the triple, though both exponents are finite for each triple. We first fix $u$ and take the limit inferior in $n$.
+
+\section{A binary building block}
+
+Use the following two channels $A,B$ from two qubits to one, based on \cite[Secs.~3--4]{HHLW} and \cite[Example 5]{SHW}. Measure the first qubit in the computational basis. On outcome 0, ignore the second qubit and output $\ket0$ for $A$ and $\ket+$ for $B$, with $\ket{\pm}=(\ket0\pm\ket1)/\sqrt2$. On outcome 1, $A$ measures the second qubit in the computational basis and outputs $\ket0$ on outcome 0 and $I_2/2$ otherwise. Channel $B$ measures the second qubit in the sign basis and outputs $\ket1$ on outcome $+$ and $I_2/2$ otherwise. An initial $\ket{00}$ followed by feeding the output into the second qubit with the first set to 1 thus identifies two successive uses of $A$ versus two of $B$ perfectly.
+
+\begin{lemma}\label{binary}
+For any joint probe with reference and $m$ parallel uses of $A$ or $B$, the sum of the two conditional discrimination errors is at least $224^{-m}/2$.
+\end{lemma}
+\begin{proof}
+We reproduce the Kraus witness of \cite[Sec.~4, after Eq.~(3)]{HHLW} and use it to retain an explicit exponential bound. In order, take Kraus operators
+\begin{align*}
+ A:\ &\ket0\bra{00},\ \ket0\bra{01},\ \ket0\bra{10},\
+ 2^{-1/2}\ket0\bra{11},\ 2^{-1/2}\ket1\bra{11},\\
+ B:\ &\ket+\bra{00},\ \ket+\bra{01},\ \ket1\bra{1+},\
+ 2^{-1/2}\ket0\bra{1-},\ 2^{-1/2}\ket1\bra{1-}.
+\end{align*}
+Let $c_{11}=c_{22}=\sqrt2$, $c_{35}=c_{43}=1$, $c_{44}=-2\sqrt2$ and set the other entries to zero. Multiplication gives
+\[
+ P=\sum_{j,k}c_{jk}B_j^*A_k
+ = I_2\oplus\begin{pmatrix}1/2&-1/2\\-1/2&3/2\end{pmatrix}
+ \succeq I_4/4,\qquad \sum_{j,k}|c_{jk}|^2=14.
+\]
+Indeed the smaller eigenvalue of the second block is $1-1/\sqrt2$. Purify the probe, retaining the additional reference and extending the measurement by the identity. The two outputs $S_A,S_B$ on the enlarged space satisfy, with tensor-product multi-indices,
+\[
+ \Tr S_A S_B
+ =\sum_{J,K}|\langle\psi|(B_J^*A_K\otimes I)|\psi\rangle|^2
+ \ge\frac{|\langle\psi|(P^{\otimes m}\otimes I)|\psi\rangle|^2}{14^m}
+ \ge224^{-m}.
+\]
+The sum of conditional errors is at least $1-\frac12\|S_A-S_B\|_1$. The trace-distance bound in terms of fidelity \cite{FvdG}, together with $\|\sqrt{S_A}\sqrt{S_B}\|_1^2\ge\Tr S_A S_B$, bounds this below by $1-\sqrt{1-\Tr S_A S_B}\ge\frac12\Tr S_A S_B$. For $m=0$ the sum is one.
+\end{proof}
+
+\section{Construction and pairwise simulation}
+
+The output has basis $0,1,2,F$. Embed the qubit outputs into the first two coordinates, let $F$ also denote the replacer preparing $\ket F$, and set $D(X)=\Tr(X) I_4/4$. Measure the input decomposition $\CC^4\oplus\CC$ and discard the coherence between its two summands. On the first summand use
+\[
+ N_0=(1-u)(A+F)/2+uD,\quad
+ N_1=(1-u)(B+F)/2+uD,\quad
+ N_2=(1-u)(A+B)/2+uD .
+\]
+With $\lambda=1/4$ and $\delta=u/64$, on the one-dimensional test summand prepare the diagonal state with probabilities
+\[
+ p_i(F)=\lambda,\qquad
+ p_i(i)=(1-\lambda)(1-2\delta),\qquad
+ p_i(j)=(1-\lambda)\delta\quad(j\in\{0,1,2\},\ j\ne i).
+\]
+Call the resulting channel $\mathcal N_i$. The Choi matrix in the unnormalized convention is block diagonal. Its first block dominates $u I_{16}/4$ and the test block is positive definite. The test distributions are affinely independent since their pairwise differences are $(1-\lambda)(1-3\delta)$ times differences of distinct coordinate vectors. This proves affine independence of the channels.
+
+Fix two labels $i,j$, and let $k$ be the remaining label. The channels $N_i,N_j$ share a component $T$ of weight $(1-u)/2$: use $F,A,B$ for the pairs $01,02,12$, respectively. Write
+\[
+ c=\lambda+(1-\lambda)\delta<(1-u)/2,\qquad
+ R_l=(N_l-cT)/(1-c),\quad l=i,j .
+\]
+In completely positive order $R_l\succeq uD$. Every channel $R$ on the four-dimensional block satisfies $R\preceq16D$ since its Choi matrix has trace four. With $r=\delta/(1-2\delta)<u/16$, the maps
+\[
+ S_i=(R_i-rR_j)/(1-r),\qquad S_j=(R_j-rR_i)/(1-r)
+\]
+are completely positive and trace preserving.
+
+For each classical sample $z$, define a channel $\mathcal L_z$ using the same input decomposition. On the test summand it prepares $\ket z$. On the first summand it applies $T$ if $z=F,k$, and $S_i,S_j$ respectively if $z=i,j$. Under $p_i$ the first two outcomes together have mass $c$, and the conditional weights for $i,j$ are in ratio $1:r$. Since $(S_i+rS_j)/(1+r)=R_i$ and the swapped equation also holds,
+\[
+ \mathcal N_l=\sum_z p_l(z)\mathcal L_z,\qquad l=i,j .
+\]
+Use $n$ parallel test inputs to draw the entire sequence of independent samples. Then run the adaptive procedure locally, replacing the next call by the channel indexed by the next sample. The displayed identities hold on states entangled with any memory. Successive averaging gives exactly the desired final state for either label. This simulation uses the choice of pair in the definition of $T$ and the residual channels.
+
+\section{The ternary parallel converse}
+
+Fix an arbitrary parallel probe. Measure each input summand before the channels and provide the summand string to the decoder. This additional information can only help, and the distribution of the string is independent of the label. Conditional on any string, suppose there are $m$ four-dimensional inputs and $n-m$ tests. The conditional probe on the former and the reference is common to all labels and may still be entangled.
+
+Retain only the branch on which all tests output $F$, of probability $\lambda^{n-m}$ under every label. On the other positions, retain respectively $A^{\otimes m}, B^{\otimes m}, A^{\otimes m}$ under labels $0,1,2$. Each has conditional mixture weight $[(1-u)/2]^m$. The discarded terms in the error probability are nonnegative. For any exclusion POVM $(M_0,M_1,M_2)$ after fixing the test outputs, the contribution inside the surviving branches involves
+\[
+ \Tr[(M_0+M_2)S_A]+\Tr[M_1 S_B].
+\]
+This is the sum of binary errors when $M_1$ reports $A$ and $M_0+M_2$ reports $B$. Lemma~\ref{binary} therefore yields, also after averaging the input string,
+\[
+ p_n^{\rm par}\ge\frac16\min_{0\le m\le n}
+ \lambda^{n-m}\left(\frac{1-u}{448}\right)^m
+ =\frac16\left(\frac{1-u}{448}\right)^n .
+\]
+The minimum includes every possible allocation between the quantum block and the test.
+
+\section{An adaptive procedure}
+
+Use fresh two-call groups on the four-dimensional block. Send $\ket{00}$, preserving coherence in the output qubit subspace by measuring only the projections onto that subspace, $\ket F$, and $\ket2$. An $F$ causes a vote to exclude 2. Otherwise feed the qubit to the second input of the next call with the first input set to 1. Again $F$ votes to exclude 2. A computational outcome 0 votes to exclude 1, and 1 votes to exclude 0. At either call an outcome 2 may give any vote. If the first call already decides the vote, spend the unused call on a dummy input.
+
+In the absence of depolarizing branches, label 0 produces a flag or two consecutive uses of $A$, and label 1 produces a flag or two consecutive uses of $B$. Label 2 never flags. Thus no noiseless group votes for the true label. Under each hypothesis the probability of such an erroneous vote is at most $2u$.
+
+Run $m=\lfloor n/2\rfloor$ independent groups, discard a leftover call, and exclude the label with the most votes, breaking ties arbitrarily. A loss needs at least $m/3$ erroneous votes. A union bound over subsets gives
+\[
+ p_n^{\rm ad}\le 2^m(2u)^{m/3},
+ \qquad E_{\rm ad}\ge-\tfrac16\ln(16u).
+\]
+Conversely, all three channels share a component of weight $u$ that applies $D$ on the first summand and prepares $\ket F$ on the second, since $\lambda\ge u$. With probability $u^n$ this component acts at every call. The transcript then has identical law under all three labels and the average error is $1/3$. This proves Theorem~\ref{thm}.
+
+A procedure using only two fixed report labels cannot explain the separation. Its risk is one third of the corresponding sum of binary errors. The binary simulation reproduces both errors in parallel, and the unused true label contributes zero under either procedure.
+
+\paragraph{Review and assistance.}
+OpenAI Codex assisted with derivation, drafting and internal checks. Exact finite arithmetic checks the Kraus witness and simulator coefficients. These checks do not certify the argument for arbitrary memory and query count. This review preprint has not been externally peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{Ji} K. Ji, H. K. Mishra, M. Mosonyi and M. M. Wilde, Barycentric bounds on the error exponents of quantum hypothesis exclusion, \ar{2407.13728v4}.
+\bibitem{VR} A. A. Vijayan and N. S. Ragini, Anti-distinguishability of quantum channels, \ar{2611.04105v1}.
+\bibitem{HHLW} A. W. Harrow, A. Hassidim, D. W. Leung and J. Watrous, Adaptive versus non-adaptive strategies for quantum channel discrimination, \ar{0909.0256v1}.
+\bibitem{SHW} F. Salek, M. Hayashi and A. Winter, Usefulness of adaptive strategies in asymptotic quantum channel discrimination, \ar{2011.06569v3}.
+\bibitem{FvdG} C. A. Fuchs and J. van de Graaf, Cryptographic distinguishability measures for quantum-mechanical states, IEEE Trans. Inform. Theory \textbf{45}, 1216--1227 (1999).
+\end{thebibliography}
+\end{document}

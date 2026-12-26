@@ -1,0 +1,202 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks
+\author{Jinfu Gu}
+\date{\small Review preprint \quad 26 December 2026}
+\newcommand{\HS}{\mathrm{HS}}
+\hypersetup{pdftitle={Exact error prefactors for multiple quantum hypothesis testing with noncommuting dominant pairs},pdfauthor={Jinfu Gu}}
+\title{Exact error prefactors for multiple quantum hypothesis testing with noncommuting dominant pairs}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study minimum-error discrimination of a fixed finite ensemble of distinct faithful quantum states from independent copies. If every pair attaining the smallest Chernoff distance is noncommuting, the optimal error agrees with the sum of pairwise harmonic overlaps up to an exponentially smaller additive error. Under a nonlattice condition on those pairs, the leading constants add even when several hardest pairs share a state. The proof lifts a path of positive Gram matrices to an exact measurement and uses singular-value truncation for the converse. It requires no common optimal binary measurement.
+\end{abstract}
+
+\section{Result}
+
+Let $\rho_1,\ldots,\rho_\ell$ be distinct positive definite density matrices on $\CC^d$, with $\ell\ge2$ and fixed positive priors $p_i$ summing to one. Write
+\[
+ P_n^*=\min_{\substack{M_i\succeq0\\\sum_iM_i=I}}
+ \sum_{i=1}^\ell p_i\Tr\big[(I-M_i)\rho_i^{\otimes n}\big].
+\]
+For each $i<j$ define, using natural logarithms,
+\begin{align*}
+ \phi_{ij}(s)&=\ln\Tr\rho_i^s\rho_j^{1-s},\qquad
+ s_{ij}=\arg\min_{0\le s\le1}\phi_{ij}(s),\\
+ V_{ij}&=\phi_{ij}''(s_{ij}),\qquad
+ \xi_{ij}=-\phi_{ij}(s_{ij}),\qquad
+ \xi=\min_{i<j}\xi_{ij}.
+\end{align*}
+Let $\mathcal I$ be the set of minimizing pairs. A pair is nonlattice if the numbers $\ln(r/t)$ for eigenvalues $r,t$ of $\rho_i,\rho_j$ with nonorthogonal spectral subspaces do not lie in any $a+h\mathbb Z$ with $h>0$.
+
+\begin{theorem}\label{main}
+If every pair in $\mathcal I$ is noncommuting and nonlattice, then
+\[
+ \lim_{n\to\infty}\sqrt n\,e^{n\xi} P_n^*
+ =
+ \sum_{(i,j)\in\mathcal I}
+ \frac{p_i^{s_{ij}}p_j^{1-s_{ij}}\pi}
+ {\sin(\pi s_{ij})\sqrt{2\pi V_{ij}}}.
+\]
+In particular, for three equiprobable states with all three distances equal, each pair carries weight $1/3$.
+\end{theorem}
+
+Cheng and Liu \cite[Theorem 5.4]{CL} bound the multiple-testing error up to constant factors on the scale of the dominant pairs. Lee and Lami \cite{LL} study sharp universal pairwise comparisons. Yates \cite[Corollary~2]{Yates} gives an upper bound using a common power parameter across ordered pairs. A related problem studied by DFR \cite{DFR} asks how much pairwise Chernoff information a measurement retains when a pair can be specified after the measurement. Here a single decision among all labels is scored by its Bayes error. Our starting point for the coefficient is the harmonic overlap in the binary analysis of Nuradha et al.\ \cite[Sec.~4.3]{NB}. A pairwise estimate with a fixed multiplicative loss cannot by itself identify the prefactor. We show that the error of replacing the optimum by a sum of harmonic overlaps is exponentially smaller than the optimum. We give the finite-ensemble estimate first.
+
+\section{A Gram estimate for a single ensemble}
+
+For weighted states $A_i$ on any common finite-dimensional space, decompose into distinct positive eigenvalues within each label,
+\[
+ A_i=\sum_{a\in i}d_aU_aU_a^*,
+ \qquad d_a>0,\quad U_a^*U_b=0\quad(a\ne b,\ a,b\in i).
+\]
+The $U_a$ are isometries onto the eigenspaces. The total number $m$ of blocks counts no multiplicities. Form the column operator $V=[\sqrt{d_a}U_a]_a$ and define
+\[
+ G=V^*V,\qquad D=\bigoplus_a d_a I,\qquad
+ K_{ab}=\frac{(G-D)_{ab}}{d_a+d_b}.
+\]
+Then $G=D+DK+KD$, and $K$ is self-adjoint with zero within-label blocks. Denote $F_{ab}=U_a^*U_b$ for different labels. With Schatten norms, define
+\[
+ h=\Tr KDK=\sum_{a<b}\frac{d_ad_b}{d_a+d_b}\|F_{ab}\|_2^2,\qquad
+ q=\max_{a,b}\min(d_a,d_b)\|F_{ab}\|_4^4 .
+\]
+In both expressions involving $F$, only different labels are included. In particular $h$ includes all priors.
+
+\begin{lemma}\label{finite}
+For the minimum error $P^*$ of these weighted states and any $\tau>0$,
+\[
+ \frac{h-m^2 q/\tau^2}{1+m\tau/2}
+ \le P^*\le \left(\sqrt h+2m^2\sqrt{2q}\right)^2.
+\]
+\end{lemma}
+
+\subsection{An exact measurement from a perturbed factor}
+
+Set $Y=\sqrt D(I+K)$ and $H=KDK$. Then $Y^*Y=G+H$. With row blocks grouped by label, the squared Hilbert--Schmidt mass of $Y$ outside the correct label rows is exactly $h$. We correct the Gram matrix without assuming it is invertible.
+
+For $0<u\le1$ put $W(u)=G+uH$. We claim $W(u)\succeq uD/4$. Indeed, for any $v\ne0$ put $x=\sqrt Dv$, $y=\sqrt DKv$ and $r=\|y\|/\|x\|$. If $r\ge1/2$, the bound follows from $G\succeq0$. Otherwise the quadratic form divided by $\|x\|^2$ is at least $1-2r+ur^2\ge u/4$.
+
+Define the positive operator $\mathcal S_W(X)=WX+XW$ on the Hilbert--Schmidt space and put $L(u)=\mathcal S_{W(u)}^{-1}(H)$. This is self-adjoint. Solve the linear differential equation
+\[
+ Z'(u)=Z(u)L(u),\qquad Z(1)=Y.
+\]
+On every compact subinterval $[\epsilon,1]$ the coefficients are continuous. Both $Z^*Z$ and $W$ solve $X'=LX+XL$ with identical terminal data, hence coincide. Put $Q=\langle H,\mathcal S_D^{-1}H\rangle_{\HS}$. Since $\mathcal S_W\succeq(u/4)\mathcal S_D$, inversion reverses the order, giving
+\[
+ \|Z'(u)\|_2^2=\Tr LWL
+ =\tfrac12\langle H,\mathcal S_W^{-1}H\rangle_{\HS}
+ \le 2Q/u .
+\]
+The speed is integrable down to zero, so $Z(0)$ exists, $Z(0)^*Z(0)=G$, and $\|Z(0)-Y\|_2\le2\sqrt{2Q}$. The map $Vv\mapsto Z(0)v$ is a well-defined isometry on the span of the columns of $V$. Pulling back the label projections along this isometry and assigning its unused input complement arbitrarily gives a POVM. Its error is the squared mass of the incorrect label rows in $Z(0)$, so
+\[
+ \sqrt{P^*}\le\sqrt h+2\sqrt{2Q}.
+\]
+
+To bound $Q$, use the block formula
+$Q=\sum_{a,b}\|H_{ab}\|_2^2/(d_a+d_b)$.
+For a nonzero summand $K_{ak}d_kK_{kb}$ of $H_{ab}$ write $x=d_a$, $y=d_b$, $z=d_k$. Schatten H\"older yields
+\begin{align*}
+ \frac{z\|K_{ak}K_{kb}\|_2}{\sqrt{x+y}}
+ &\le\frac{z^2\sqrt{xy}}{(x+z)(y+z)\sqrt{x+y}}
+       \|F_{ak}\|_4\|F_{kb}\|_4\\
+ &\le \sqrt q\,\frac{[\min(x,z)\min(y,z)]^{1/4}}{\sqrt{x+y}}
+ \le\sqrt q .
+\end{align*}
+Here $z\sqrt x/(x+z)\le\sqrt{\min(x,z)}$, and likewise for $y$. Each of the $m^2$ blocks has at most $m$ summands. Thus $Q\le m^4q$, including the diagonal and the within-label blocks of $H$.
+
+\subsection{A converse for every measurement}
+
+Truncate each cross-label overlap $F_{ab}$ by retaining only singular values at most $\tau$ and taking adjoints for the reversed blocks. Use these overlaps in the formula for $K$ to obtain $K_0$, and put $h_0=\Tr K_0DK_0$. Then
+\[
+ 0\le h-h_0\le m^2 q/\tau^2,\qquad
+ \Tr K_0G=2h_0,\qquad
+ \|K_0\|_\infty\le m\tau/2.
+\]
+Indeed each discarded squared singular value is bounded by its fourth power divided by $\tau^2$, and $d_ad_b/(d_a+d_b)\le\min(d_a,d_b)$. Orthogonality of retained and discarded singular directions gives the trace identity. Each block norm is at most $\tau/2$ by the arithmetic-geometric mean inequality, giving the last bound by block row and column sums.
+
+Embed an arbitrary POVM through $v\mapsto(\sqrt{M_i}v)_i$ and write the embedded column operator as $B+R$, retaining in $B$ just the correct label rows of each column block. Since $M_i\preceq I$ and within-label spectral subspaces are orthogonal, $B^*B\preceq D$. Also $\Tr K_0B^*B=0$ and $\|R\|_2^2=P_e$, the error of the POVM. Expand $G=(B+R)^*(B+R)$ to get
+\[
+ 2h_0\le2\|BK_0\|_2\sqrt{P_e}+\|K_0\|_\infty P_e
+ \le 2\sqrt{h_0P_e}+(m\tau/2)P_e .
+\]
+Using $2\sqrt{h_0P_e}\le h_0+P_e$ finishes Lemma~\ref{finite}.
+
+\section{An exponential margin from noncommutativity}
+
+Apply the lemma to $A_i=p_i\rho_i^{\otimes n}$. Counting eigenvalue types gives $m\le\ell(n+1)^d$. For each pair put $s=s_{ij}$. The endpoints of $\phi_{ij}'$ are $-D(\rho_j\|\rho_i)$ and $D(\rho_i\|\rho_j)$, with $D$ here denoting quantum relative entropy. The logarithmic moment representation below gives strict convexity for distinct faithful states. Thus $0<s<1$ and $V_{ij}>0$.
+
+For $a\in i,b\in j$, compressing the product $A_i^{s/4}A_j^{(1-s)/4}$ between the two isometries gives
+\begin{align*}
+ \min(d_a,d_b)\|F_{ab}\|_4^4
+ &\le d_a^s d_b^{1-s}\|F_{ab}\|_4^4\\
+ &\le p_i^s p_j^{1-s}
+ \left(\|\rho_i^{s/4}\rho_j^{(1-s)/4}\|_4^4\right)^n .
+\end{align*}
+For $X=\rho_i^{s/2}$, $Y=\rho_j^{(1-s)/2}$, the single-copy fourth power equals
+\[
+ \Tr XYXY=\Tr X^2Y^2-\tfrac12\|[X,Y]\|_2^2
+ \le e^{-\xi_{ij}}.
+\]
+The inequality is strict on every dominant pair since positive powers retain the spectral projections. All other pairs have $\xi_{ij}>\xi$. Finiteness yields $\Delta>0$ with $q\le e^{-n(\xi+\Delta)}$.
+Also $h=O(e^{-n\xi})$ by $xy/(x+y)\le x^s y^{1-s}$ and summing the spectral overlaps. Taking $\tau=e^{-n\Delta/4}$ in Lemma~\ref{finite}, all polynomial factors can be absorbed in a smaller exponential margin. Hence for some $\delta>0$,
+\[
+ P_n^*=h+O\big(e^{-n(\xi+\delta)}\big).
+\]
+This conclusion does not require a nonlattice assumption.
+
+\section{The coefficient of each dominant pair}
+
+For one pair, take orthonormal eigenbases $u_a,v_b$ of the single-copy states with respective eigenvalues $r_a,t_b$. Assign probability
+\[
+ e^{\xi_{ij}} r_a^s t_b^{1-s}|\langle u_a,v_b\rangle|^2
+\]
+to $(a,b)$ and put $Z=\ln(r_a/t_b)$. Its log moment generating function is $\phi_{ij}(s+\theta)-\phi_{ij}(s)$. A constant $Z$ would force the two states to be proportional by matching each eigenvector only with eigenvectors at the prescribed ratio, hence equal. This proves the strict convexity used above. The mean is zero and the variance is $V_{ij}$.
+
+Expanding the harmonic overlap in tensor eigenbases, summing squared overlaps within each degenerate block, gives the contribution
+\[
+ h_{ij}=p_i^s p_j^{1-s}e^{-n\xi_{ij}}
+ \EE\,g_s\!\left(S_n+\ln(p_i/p_j)\right),\quad
+ g_s(x)=\frac{e^{(1-s)x}}{1+e^x},\quad S_n=\sum_{k=1}^n Z_k
+\]
+with independent copies $Z_k$. We include the nonlattice limit to make explicit why no uniform separation of large Fourier frequencies is necessary.
+
+Let $\chi(t)=\EE e^{itZ}$ and $V=V_{ij}$. For any fixed $b$, Fourier inversion with $\widehat g_s(t)=\int e^{-itx}g_s(x)\,dx$ gives
+\[
+ \sqrt n\,\EE g_s(S_n+b)
+ =\frac{\sqrt n}{2\pi}\int_{\mathbb R}
+ \widehat g_s(t)e^{itb}\chi(t)^n\,dt .
+\]
+The function and its first two derivatives decay exponentially, so $\widehat g_s(t)=O((1+t^2)^{-1})$. At zero $\chi(t)=1-Vt^2/2+O(|t|^3)$. Rescaling $t=y/\sqrt n$ in a sufficiently small fixed neighborhood and using a Gaussian majorant gives the limit $\widehat g_s(0)/\sqrt{2\pi V}$ from that neighborhood.
+
+On compact sets away from zero, nonlattice support implies $\sup|\chi|<1$. For the tails, choose two atoms at distance $a>0$ with masses $b_1,b_2>0$. Then
+\[
+ |\chi(t)|^2\le1-4b_1 b_2\sin^2(at/2).
+\]
+The integral of $|\chi|^n$ on every period of this majorant is bounded by $C/\sqrt n$ by comparison with a Gaussian about the nearest zero of the sine. Thus the scaled integral outside $[-R,R]$ is $O(1/R)$ uniformly in $n$, by summing the supremum of $|\widehat g_s|$ on successive periods. Finally $v=e^x$ and Euler's beta integral give
+$\widehat g_s(0)=\int_0^\infty v^{-s}/(1+v)\,dv=\pi/\sin(\pi s)$.
+Summing the dominant contributions proves Theorem~\ref{main}.
+
+The exponential margin can collapse when a dominant pair becomes commuting. A lattice pair can retain other Fourier peaks. The estimates assume a fixed ensemble and make no uniform claim for varying dimensions, numbers of labels, or priors.
+
+\paragraph{Review and assistance.}
+OpenAI Codex assisted with derivation, drafting and internal checks. Finite numerical tests of singular Gram matrices do not certify the limit. This review preprint has not been externally peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{CL} H.-C. Cheng and P.-C. Liu, Multiple quantum hypothesis testing: One-shot pairwise bounds and sharp asymptotics, \ar{2606.06246v1}.
+\bibitem{LL} K.-Y. Lee and L. Lami, Sharp pairwise reduction for quantum hypothesis testing, \ar{2609.28440v1}.
+\bibitem{NB} T. Nuradha, S. Bhalerao, C. Hirche, M. M. Wilde and M. Xu, Super-multiplicativity of the noncommutative minimum and applications to quantum privacy and hypothesis testing, \ar{2611.30038v1}.
+\bibitem{Yates} B. Yates, A sharp pairwise bound for the error of quantum state discrimination, with an application to center charges in lattice gauge theory, \href{https://doi.org/10.5281/zenodo.25551855}{Zenodo 25551855} (2026).
+\bibitem{DFR} DFR, Exact universal limits of simultaneous quantum observation, \href{https://doi.org/10.5281/zenodo.25634055}{Zenodo 25634055} (2026).
+\end{thebibliography}
+\end{document}

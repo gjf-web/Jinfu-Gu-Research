@@ -1,0 +1,198 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Rational linear programs for diamond distance to the closure of LOCC instruments},pdfauthor={Jinfu Gu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\LO}{\mathrm{LOCC}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\x}{\mathbf x}
+\newcommand{\oo}{\mathbf o}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dn}{\diamond}
+\title{Rational linear programs for diamond distance to the closure of LOCC instruments}
+\author{Jinfu Gu}
+\date{\small Review preprint \quad 26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+DFR previously gave an algorithm for certified diamond-distance approximation using real quantifier elimination. We construct rational linear programs for the distance of a bipartite quantum instrument to the closure of finite-round local operations and classical communication. The norm retains the public outcome and the two quantum outputs. At fixed input and quantum output dimensions the running time is polynomial in the input length and the reciprocal additive precision, with a variable explicitly listed outcome alphabet. The proof averages finite-depth support functions and corrects the curvature of a smoothed average to bound protocols of arbitrary depth. A discretization preserving exact local decompositions and exact trace preservation then gives a finite flow formulation. The resulting certificates decide membership under a positive distance promise.
+\end{abstract}
+
+\section{The distance problem}
+
+Consider a bipartite instrument $T=(T_z)_{z\in Z}$ with local input dimensions $d_A,d_B$ and local quantum output dimensions $a_A,a_B$. Each $T_z$ is completely positive (CP) and $\sum_z T_z$ is trace preserving. We regard $T$ as the channel
+\[
+ \rho\longmapsto \sum_{z\in Z}|z\rangle\langle z|\otimes T_z(\rho).
+\]
+Here $Z$ is a nonempty finite set. We use the full diamond norm, so instruments that always report distinct labels have distance two. We use finite-dimensional local systems, allowing arbitrarily large finite local ancillas, classical randomness and classical messages with finite or countable alphabets. They share no initial entanglement. Write $K$ for the diamond closure of finite-round LOCC in this output format, allowing the parties to forget the private transcript. Shared random choices can be made by one party and broadcast. Thus $K$ is compact and convex.
+
+\begin{theorem}\label{main}
+For rational input instrument $T$ and rational $0<\tau\le1$, a finite rational linear program returns a value $v$ such that
+\[
+ \max(0,v-\tau)\le \dist_\dn(T,K)\le v+\tau.
+\]
+At fixed $d_A,d_B,a_A,a_B$ its size and the time to solve it are polynomial in the binary input length and $1/\tau$, including for variable explicitly listed $Z$. Both bounds admit rational certificates verifiable in the same time regime. In arbitrary finite dimensions this decides the promise $T\in K$ versus $\dist_\dn(T,K)\ge\epsilon$ for any rational $\epsilon>0$.
+\end{theorem}
+
+The positive-gap task of \cite{E4} has a prior solution. DFR \cite[Theorem 1 and Corollary 3]{DFR} gives a uniform $O(\epsilon^{-1}\log(1/\epsilon))$ communication-round bound for fixed finite signature and obtains certified distance intervals for algebraic inputs by real quantifier elimination. We make no priority claim for that decision problem. Our focus is polynomial-time rational linear programming at fixed quantum dimensions, with an explicitly listed variable outcome alphabet. Finite-round implementability, unbounded-round protocols and their closure are distinct operational questions \cite{CLMOW}. Searching successively deeper trees by itself gives no stopping rule on the far side. For classical-output measurements, Abel's abstract \cite{Abel} already describes normalized effect trees, the least separately concave majorant and terminating positive-tolerance procedures. We use the same tree and envelope viewpoint. DFR also treats quantum outputs by smoothing support values. Our self-contained depth estimate uses a finite average and is weaker in its dependence on accuracy. Its cubic bound suffices for the grid and flow construction below. We make no claim of practical efficiency, polynomial dependence on $\log(1/\tau)$, or a test for exact membership at zero gap.
+
+\section{A tree of input effects}\label{tree}
+Write $D=d_A d_B$ and $\D_d$ for the positive semidefinite $d$-by-$d$ matrices of trace one. Use normalized Choi matrices of instruments, obtained from a maximally entangled unit vector on the input and an isomorphic reference. At a node the two local coordinates
+$\x=(x_A,x_B)$ belong to $X=\D_{d_A}\times\D_{d_B}$. The root is $\oo=(I/d_A,I/d_B)$. At a split, one party $i$ chooses a finite decomposition
+$x_i=\sum_l p_l x_{il}$ into states and changes only its own coordinate. Each edge has weight $p_l$. A terminal choice consists of a label $z$ and local positive matrices $J_i$ on reference and output satisfying
+\[
+ \tr_{\rm out} J_i=x_i^{\mathsf T}.
+\]
+The terminal contribution, before weighting by the path probability, is
+$|z\rangle\langle z|\otimes J_A\otimes J_B$, with systems in local order.
+
+\begin{lemma}\label{exact}
+The averages of these contributions over finite trees are precisely the normalized Choi matrices of finite-tree instruments.
+\end{lemma}
+\begin{proof}
+Refine each local operation by its Kraus indices, retaining the option of ignoring those indices in the subsequent protocol. Serialize independent operations. A history has cumulative local operators $M_i$ with effects $E_i=M_i^\dagger M_i$. Its probability on the maximally mixed input is $\prod_i\tr(E_i)/d_i$. Normalize nonzero effects by their traces. At a split the child effects sum to the parent effect, so the normalized effects and the trace ratios give the required decomposition. At a terminal history take the local Choi matrices divided by their traces, retaining the original public label. This factorization uses the maximally mixed input only for the scalar weights. The Choi matrices encode the action on every input.
+
+Conversely maintain a cumulative filter $\sqrt E$ locally, starting at $E=I$. For a decomposition at $x=E/\tr E$ set $E_l=(\tr E)p_l x_l$. The operators $\sqrt{E_l}E^{-1/2}$, with inverse taken on the support, have squared sum equal to the support projection. Complete on the kernel by a zero-probability branch. The new cumulative filters are exactly $\sqrt{E_l}$. For a terminal matrix write $J=\sum_k|B_k\rangle\!\rangle\langle\!\langle B_k|$ with $|B_k\rangle\!\rangle=\sum_j|j\rangle\otimes B_k|j\rangle$. Then $\sum B_k^\dagger B_k=x$. Apply $B_k x^{-1/2}$ on the support and complete to a channel on the kernel. The accumulated Kraus operators are $\sqrt{\tr E}\,B_k$. This reproduces the path contribution and its scalar weight. Mixed $J$ are necessary, for example when the output dimension is below the rank of $x$.
+\end{proof}
+
+Countably branching finite-round trees give the same closure. Keep finitely many children at each retained node, with total discarded probability arbitrarily small on the maximally mixed input. This can be done level by level, assigning a separate error budget to each level. Complete each discarded tail by a local operation with its summed effect followed by arbitrary legal outputs. The replaced positive Choi contributions have the same trace, so the trace-norm error is at most twice their mass. The corresponding diamond error is at most $D$ times this error. Indeed a pure input with a reference of dimension $D$ is a reference filter of operator norm at most $\sqrt D$ applied to the normalized maximally entangled vector. For a Hermiticity-preserving map such pure inputs suffice for the diamond norm \cite{Watrous}. One can also see this by embedding a general trace-norm test in the off-diagonal blocks of a Hermitian test with a doubled reference, taking the spectral decomposition, and compressing each pure vector by its Schmidt decomposition.
+
+\section{A simultaneous bound for all split depths}
+Let $b=\max(d_A,d_B)$ and $m=d_A^2+d_B^2-2$. For a rational $0<\delta\le1$ and $m>0$ define
+\begin{equation}\label{depth}
+ a=\delta/8,\qquad s=\frac{a}{2bm},\qquad
+ L=\left\lceil\frac{576m}{\delta s^2}\right\rceil,\qquad R=L+1.
+\end{equation}
+For $m=0$ take $R=0$. Let $K_R$ be the convex hull of protocols with at most $R$ splits per path. The convex hull allows an initial public coin, and local terminal channels are free.
+
+\begin{lemma}\label{uniform}
+In normalized Choi trace norm $K$ is within $\delta$ of $K_R$. Consequently each element of $K$ has diamond distance at most $D\delta$ from $K_R$.
+\end{lemma}
+\begin{proof}
+For $m=0$ the only choices are mixtures of terminal preparations. Otherwise test a normalized Choi matrix against a Hermitian contraction $H$. Write $h_0(\x)$ for the maximal terminal payoff and $C_i h$ for the supremum of averages of $h$ over the splits of party $i$. The finite-depth support functions satisfy
+\[
+ h_{r+1}=\max(C_A h_r,C_B h_r),\qquad -1\le h_r\le h_{r+1}\le1.
+\]
+At finite depth all maxima exist. Indeed one may reduce any finite decomposition while retaining its barycenter and its payoff by Carathéodory's theorem in the space of a local state and a scalar, keeping at most $d_i^2+1$ children. Retaining a full terminal average instead of a scalar also needs only finitely many children bounded in terms of the dimensions and $|Z|$. Recursion, zero-weight padding and a final convex hull therefore give compact sets. The bounded tree descriptions use polynomial equalities and inequalities on real and imaginary parts. Thus the finite value functions are semialgebraic and measurable by real quantifier elimination. This also applies to finite averages and their one-coordinate concavifications.
+
+Put $u=L^{-1}\sum_{r=0}^{L-1}h_r$. For each coordinate we have pointwise
+\begin{equation}\label{defect}
+ 0\le C_i u-u\le L^{-1}\sum_{r=0}^{L-1}(h_{r+1}-h_r)\le2/L .
+\end{equation}
+The next step converts this uniform defect into exact separate concavity, avoiding an error proportional to the depth of the protocol being bounded.
+
+Use orthonormal Hilbert--Schmidt coordinates on the two traceless Hermitian spaces. Let $k_s$ be the product of $m$ densities $s^{-1}k(t/s)$ with $k(t)=35(1-t^2)_+^3/32$. Direct integration gives $\int k=1$ and $\|k'\|_1=35/16$. The kernel is $C^2$ and $\|k''\|_1\le72$ by the polynomial $35(-6+36t^2-30t^4)/32$ on $[-1,1]$. Every second coordinate derivative of $k_s$ has $L^1$ norm at most $72/s^2$, including mixed derivatives. Every second directional derivative along a unit vector therefore has $L^1$ norm at most $72m/s^2$.
+
+Set $y(\x)=(1-a)\x+a\oo$ and
+\[
+ U(\x)=\int u(y(\x)+z)k_s(z)\,dz .
+\]
+Every perturbation has block operator norms at most $\sqrt m\,s\le a/(2b)$, so $\oo+z/a$ belongs to the relative interior of $X$. This keeps all integrations inside $X$. Replacing $u$ by $C_i u$ in the integral gives a function concave in coordinate $i$ because $C_i u$ is concave there. Extend their difference by zero outside $X$ and differentiate the kernel. By \eqref{defect} all unit second directional derivatives of the smoothed difference have absolute value at most $c=144m/(Ls^2)$, including the factor $(1-a)^2\le1$. Thus $U(\x)-c\|\x-\oo\|_2^2/2$ is separately concave on the relative interior and by continuity on $X$.
+
+At $y(\x)+z$, two successive splits, one in each coordinate, can reach $\x$ with probability at least $(1-a)^2$. This follows from $y(\x)+z=(1-a)\x+a(\oo+z/a)$. The payoff on all other branches is at least $-1$. Hence $h_{r+2}(y(\x)+z)\ge h_0(\x)-4a$ for every $r$. Shifting the average by two costs at most $4/L$, giving $U(\x)\ge h_0(\x)-4a-4/L$.
+
+At the root the noise blocks are independent and centered. For fixed second block, majorize $h_r$ by $C_Ah_r$ and apply Jensen's inequality in the first block. The resulting value is at most $h_{r+1}$ at the centered first block. Repeating in the second block gives $U(\oo)\le h_{L+1}(\oo)$. The noise is supported in the relative interior, where the bounded concave functions of the active coordinate are continuous.
+
+Since $\|\x-\oo\|_2^2\le2$, the separately concave function
+\[
+ V(\x)=U(\x)-c\|\x-\oo\|_2^2/2+c+4a+4/L
+\]
+majorizes $h_0$. Induction gives $h_r\le V$ for all $r$. Equation \eqref{depth} gives $c\le\delta/4$, $4/L\le\delta/4$, $4a=\delta/2$. We obtain $\sup_r h_r(\oo)\le h_R(\oo)+\delta$. These are the supports of $K$ and $K_R$ for the same test. Separation of compact convex sets, using operator norm dual to trace norm, proves the claimed inclusion. The diamond estimate follows from the reference filter bound.
+\end{proof}
+
+\section{A grid that preserves every instrument constraint}
+
+Take $\delta=\tau/(2D)$ in Lemma~\ref{uniform} and use its $R$. Define
+\[
+ t_0=\tau/8,\qquad \eta=t_0/(R+1),\qquad t_j=t_0-j\eta,\quad 0\le j\le R.
+\]
+Choose the smallest positive multiple $H$ of $2D$ with $H\ge4\max_i(d_i^2 a_i)/\eta$. For local dimensions $d,a$ use all states on the grid of denominator $H$ (real and imaginary entries in $H^{-1}\mathbb Z$). At $y$ use every positive terminal $J$ of denominator $aH$ with $\tr_{\rm out} J=y^{\mathsf T}$. Such choices include $y^{\mathsf T}\otimes|0\rangle\langle0|$. The root is on the grid. Both lists are finite since entries have modulus at most one. Positivity can be checked with exact rational arithmetic.
+
+Let $P$ denote the convex hull of trees of depth at most $R$ using these lists and decompositions on the grid with arbitrary real probabilities.
+
+\begin{lemma}\label{grid}
+For each $T_0\in K_R$ there exists $T_g\in P$ such that $T_g-(1-t_0)^2T_0$ is CP on each label. Consequently
+\[
+ P\subset K\subset P+\tau B_\dn,
+\]
+where $B_\dn$ denotes the diamond unit ball.
+\end{lemma}
+\begin{proof}
+Consider one tree. Count the number $j$ of previous splits of the party whose state is $x$, ignoring splits of the other party. Round $(1-t_j)x+t_j I/d$ to $y$ on the grid of denominator $H$. Round diagonal entries down and increase those with the largest fractional remainders by one grid unit until the trace is one. Round real and imaginary off-diagonal parts to nearest and reflect by conjugation. The error $E$ has trace zero, entry moduli at most $1/H$ and operator norm at most $d/H$. Since $t_j\ge\eta$, $y$ is positive. At the root $E=0$.
+
+For a split $x=\sum_l p_l x_l$, round the children using count $j+1$, leaving the idle coordinate unchanged. Put $c_j=(1-t_j)/(1-t_{j+1})$ and $\rho=1-c_j\ge\eta$. Then
+\[
+ y-c_j\sum_l p_l y_l=\rho I/d+E-c_j\sum_l p_l E_l.
+\]
+Each diagonal of this residual is at least $\rho/d-2/H$, covering the sum of the absolute real and imaginary off-diagonal parts in that row, at most $4(d-1)/H$. Realize each off-diagonal real part by twice its absolute value times the projector onto $(|k\rangle\pm |l\rangle)/\sqrt2$ with the appropriate sign. For imaginary parts use $\pm i$ in place of $\pm1$. The remaining diagonal is nonnegative and uses basis projectors. All these states lie on the grid and their weights sum to $\rho$. End the correction branches with arbitrary legal outputs. This gives an exact split with weights $c_jp_l$ on the intended children.
+
+At a leaf with original Choi matrix $J$ form
+\[
+ J_*=(1-t_j)J+(t_jI/d+E)^{\mathsf T}\otimes I_a/a.
+\]
+Its marginal is $y^{\mathsf T}$. In each input block round the $a$ entries with matching output indices as a group to denominator $aH$. Apply the largest-remainder procedure to real and imaginary parts separately to keep their prescribed sums, which are grid numbers. Respect Hermitian reflection, with real diagonal entries. Round the remaining entries to nearest. The error per complex entry is at most $2/(aH)$, so its operator norm is at most $2d/H$. The second term of $J_*$ dominates $(2d/H)I$, since $(t_j/d-d/H)/a\ge2d/H$. Hence the rounded matrix dominates $(1-t_j)J$ even at singular $J$.
+
+Along each intended path the product of the split factors for this party is $(1-t_0)/(1-t_j)$. Terminal dominance supplies the remaining factor $1-t_j$. Taking the tensor product for the two parties and summing with the original labels proves the asserted CP inequality. It persists under initial mixtures. The residual is $1-(1-t_0)^2$ times a channel. Thus the diamond error is at most $2[1-(1-t_0)^2]\le\tau/2$. Lemma~\ref{uniform} supplies the other $\tau/2$.
+\end{proof}
+
+\section{From a tree to a rational program}
+
+\paragraph{Flows.}
+Use a vertex $(l,\x)$ for each depth $0\le l\le R$ and pair of grid states. Inject unit mass only at $(0,\oo)$. Divide inflow into nonnegative masses for each terminal choice $(z,J_A,J_B)$ and for each of the two split actions. At depth $R$ allow only terminals. For mass $b_i$ sent to a split of coordinate $i$, use nonnegative edges with equations and destinations
+\[
+ \sum_y f_{i,y} y=b_i x_i,\qquad
+ (l,\x)\to(l+1,\x[i\leftarrow y]).
+\]
+The trace gives conservation of mass. The output normalized Choi matrix is the sum of the terminal contributions weighted by their masses.
+
+Every tree gives such a flow by adding histories at the same vertex. Conversely, divide the action masses by the inflow at every reached vertex and divide each positive split's edges by its mass. These choices give legal conditional probabilities. A random table of action choices can be drawn before the protocol, since only one vertex per level is visited and the choice there is independent of earlier levels. Once the choices are fixed, the conditional split probabilities are the probabilities on the maximally mixed input of the canonical filters from Lemma~\ref{exact}. Path weights may differ among histories arriving at a vertex, but normalized effects suffice for its future operations. Unrolling the table yields a mixture of trees realizing exactly the flow. Thus the rational constraints describe $P$ after projection, without storing the unrolled protocol.
+
+\paragraph{Tests.}
+Set $h=D^2$, $k=Da_Aa_B$ and $\lambda=\tau/4$. For a difference $\Delta$ of instruments the diamond norm is the maximum of
+\[
+ \sum_{z\in Z}\tr\big[W_z(\id\otimes\Delta_z)(\xi)\big]
+\]
+over states $\xi$ of size $h$ and Hermitian contractions $W_z$ of size $k$. This follows from the pure-input reduction and trace-norm duality in each block. Take all valid states of denominator $\lceil4h^2/\lambda\rceil$ and contractions of denominator $\lceil2k/\lambda\rceil$. The states form a trace-norm $\lambda$-net. To see this, mix in $\lambda/4$ of $I/h$ and round with trace preserved as above. At denominator $M$ the rounding changes operator norm by at most $h/M$ and trace norm by at most $h^2/M$, so positivity survives. Contractions form an operator-norm $\lambda$-net by first shrinking by $1-\lambda/2$ and rounding. The loss from using net states is at most $2\lambda$ by trace-norm contractivity on Hermitian inputs for each channel. The loss from net contractions is at most another $2\lambda$, since the trace norms of the output blocks sum to at most two.
+
+For a flow representing $S\in P$ and each net input and label use a free variable $u_{\xi,z}$. Minimize $v$ subject to the flows and
+\[
+ u_{\xi,z}\ge\tr\big[W(\id\otimes(T_z-S_z))(\xi)\big]\ \text{for every net }W,
+ \qquad \sum_z u_{\xi,z}\le v\ \text{for each }\xi .
+\]
+The conversion from normalized Choi matrices to maps is rational linear, with factor $D$. The inequalities optimize each label separately and do not enumerate joint lists of contractions. At the optimum,
+\[
+ \dist_\dn(T,P)-\tau\le v\le\dist_\dn(T,P).
+\]
+Lemma~\ref{grid} bounds $\dist_\dn(T,P)$ between $\dist_\dn(T,K)$ and $\dist_\dn(T,K)+\tau$, proving the bracket in Theorem~\ref{main}.
+
+\paragraph{Complexity and verification.}
+All denominators and $R$ are polynomial in $1/\tau$ at fixed quantum dimensions. Each grid has cardinality at most a fixed power of its denominator times a dimension-dependent constant. The labels enter through polynomially many terminal choices, variables and inequalities. Matrix positivity on a rational grid can be verified using principal minors. With the dimensions fixed all coefficient lengths are polynomial in the stated parameters. Polynomial-time rational linear programming and rational primal and dual solution bounds \cite{Schrijver} apply. For variable dimensions all enumerations still terminate.
+
+A feasible flow and upper bounds on the finite tests give an upper certificate after adding $\tau$. For clarity we describe a lower certificate. By finite minimax the optimal value equals $\ell(T)-\max_{S\in P}\ell(S)$ for some convex mixture $\ell$ of the net tests. It suffices to specify probabilities on inputs and, for each input and label, masses on contractions summing to the corresponding input probability. Conditional product coupling realizes these marginals. For each vertex use a value $V_{l,\x}$ dominating every terminal payoff of $\ell$ there. For each allowed split require a Hermitian $A_{l,\x,i}$ with
+\[
+ \tr(A_{l,\x,i}x_i)\le V_{l,\x},\qquad
+ \tr(A_{l,\x,i}y)\ge V_{l+1,\x[i\leftarrow y]}\quad\text{for all grid }y.
+\]
+The terminal payoff is the test applied linearly to the normalized terminal contribution, using the same Choi convention. Backward induction proves $\max_P\ell\le V_{0,\oo}$. Equality is available by linear programming duality on the split equations at each vertex. The mixture weights and all these bounds together form a rational program of polynomial size with objective $\ell(T)-V_{0,\oo}$ and optimum $v$. Polynomial bit-length witnesses thus exist. Subtracting $\tau$ transfers this lower certificate to the entire closure, since $\ell$ is a contraction in the dual diamond norm.
+
+Finally take $\tau=\min(1,\epsilon)/4$. Under the promise, comparison of $v$ with $\epsilon/2$ distinguishes the two cases. The dimension-dependent degree and the reciprocal accuracy dependence limit the use of this method for large systems. The program certifies distance even when an optimal instrument in the closure lacks a finite implementation.
+
+\paragraph{Review and assistance.}
+OpenAI Codex assisted with derivation, drafting and internal checks. Finite tests cover grid examples and rounding identities. The uniform depth estimate and asymptotic complexity argument are analytic. This review preprint has received no external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{E4} Open Quantum Problems, \href{https://openquantumproblems.com/p/E4}{E4, Effective membership in LOCC and its closure}.
+\bibitem{CLMOW} E. Chitambar, D. Leung, L. Man\v{c}inska, M. Ozols and A. Winter, Everything You Always Wanted to Know About LOCC (But Were Afraid to Ask), \href{https://arxiv.org/abs/1210.4583}{arXiv:1210.4583}.
+\bibitem{DFR} DFR, Communication-round bounds for approximating LOCC instruments, \href{https://doi.org/10.5281/zenodo.25634244}{Zenodo 10.5281/zenodo.25634244} (2026).
+\bibitem{Abel} S. Abel, Complete Certificates for LOCC State Discrimination and the Exact Domino Value, \href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7573038}{SSRN 7573038} (2026), abstract.
+\bibitem{Watrous} J. Watrous, Semidefinite programs for completely bounded norms, \href{https://arxiv.org/abs/0901.4709}{arXiv:0901.4709}.
+\bibitem{Schrijver} A. Schrijver, \emph{Theory of Linear and Integer Programming}, Wiley, 1986, Chapters 10 and 13.
+\end{thebibliography}
+\end{document}

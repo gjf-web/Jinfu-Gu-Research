@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={A bounded and sometimes oscillating remainder for quantum erasure coding},pdfauthor={Jinfu Gu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\id}{\mathbf 1}
+\title{A bounded and sometimes oscillating remainder for quantum erasure coding}
+\author{Jinfu Gu}
+\date{\small Review preprint \quad 26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For entanglement transmission through independent flagged erasures, the logarithm of the optimal message dimension differs from its Gaussian approximation by a bounded amount at each fixed erasure probability below one half and each fixed error strictly between zero and one. We use Wilde's fixed-count converse outside a narrow transition region. Inside that region the average fidelity above the threshold is controlled by the loss below it for the same code. A strict factor in this comparison follows from the covariance of two disjoint erasure patterns. At erasure probability $1/5$, error $1/2$ and every fixed local dimension at least $64$, the bounded remainder does not converge.
+\end{abstract}
+\section{Model and result}
+Each of $n$ uses transmits a $d$-dimensional input perfectly with probability $q=1-p$ and otherwise outputs an orthogonal flag. The erasures are independent. An arbitrary trace-preserving quantum encoder acts on one half of a maximally entangled state of Schmidt rank $M$. A joint decoder may depend on the flags. There is no feedback or shared entanglement. Success is the probability of passing the rank-one maximally entangled projection on the reference and the decoded output. Let $M^*(n,\varepsilon)$ be the largest $M$ with success at least $1-\varepsilon$. Write $\Phi$ for the standard normal distribution function.
+\begin{theorem}\label{main}
+Fix $d\ge2$, $0<p<1/2$ and $0<\varepsilon<1$. The sequence
+\[
+ R_n=\log_2 M^*(n,\varepsilon)
+ -\big[n(1-2p)+2\sqrt{npq}\,\Phi^{-1}(\varepsilon)\big]\log_2 d
+\]
+is bounded. For $p=1/5$, $\varepsilon=1/2$ and fixed $d\ge64$,
+\[
+ \limsup_n R_n-\liminf_n R_n\ge \tfrac45\log_2 d-\log_2 25>0.
+\]
+\end{theorem}
+Wilde \cite{W} established the second-order expansion and discussed its remainder in Appendix D.5. We retain the fixed-count bound and the achievability estimate from that work. Our contribution is a comparison across different counts, followed by a lattice separation for optimal codes. Neither statement addresses the endpoint $p=1/2$.
+
+\section{Projectors and disjoint counts}
+Write $w_k=\Pr(K=k)$ for $K\sim\mathrm{Bin}(n,p)$. Fix one encoder and optimize the decoder separately for each erased set $E$. The uniform mean success $f_k$ at $|E|=k$ is nonincreasing in $k$. Indeed, for nested patterns a decoder with fewer losses can discard additional positions. Averaging over uniform nested pairs preserves the two uniform marginals.
+
+We specify the inputs from \cite{W}. By Lemmas 4.2 and 4.3 there is a unit vector $\psi$ and a family of orthogonal projections $P_E$ on a common space with success $\norm{P_E\psi}^2$. Each projection is obtained by pulling the Bell test back through a unitary decoder dilation. One uses separate initialized auxiliary registers for every pattern, and purifies the common encoded input once. In particular, for distinct disjoint $E,F$ of sizes $k,j$, the overlap estimate in \cite[Eq.~(4.67)]{W} gives
+\begin{equation}\label{overlap}
+ \norm{P_E P_F}\le \delta_{kj}:=d^{n-k-j}/M .
+\end{equation}
+The common receiver input consists precisely of the $n-k-j$ positions outside $E\cup F$. The reference is the common sender key in that estimate. Equal pattern sizes are not needed for (4.67).
+
+Fix $p<p_0<1/2$. Theorem 5.2, Eq.~(5.15) of \cite{W} gives cutoffs $t_n=O(\log n)$ and $h_n=O_{p_0,d}(\log^2 n)$ such that
+\begin{equation}\label{far}
+ t_n<k\le p_0n,\quad \log_d M\ge n-2k+h_n
+ \quad\Longrightarrow\quad f_k\le 3n^{-2}.
+\end{equation}
+The bound for entanglement generation applies to the encoded half of the Bell pair, including mixed encodings. Conversely for each integer $1\le M\le d^n$ an isometric code exists with success at least
+\begin{equation}\label{ach}
+ \sum_{k=0}^n w_k(1+Md^{2k-n})^{-1}
+\end{equation}
+by \cite[Proposition C.1]{W}.
+
+\begin{lemma}\label{spectrum}
+For uniform ordered disjoint pairs $(E,F)$ of sizes $1\le k,j\le p_0n$, the conditional expectation $T$ from functions of $F$ to functions of $E$ has norm on centered functions at most
+\[
+ r_{kj}=\sqrt{\frac{kj}{(n-k)(n-j)}}\le r_0=p_0/(1-p_0)<1.
+\]
+The bound holds with Hilbert space values.
+\end{lemma}
+\begin{proof}
+On $a$-sets let $U_s^a$ be the span of containment indicators of sets of size at most $s$. For $|S|=s\le j$,
+\[
+ T\id_{\{S\subseteq F\}}=\frac{(j)_s}{(n-k)_s}
+ \sum_{B\subseteq S}(-1)^{|B|}\id_{\{B\subseteq E\}},
+\]
+where $(x)_s$ is the falling factorial. This follows by excluding intersection with $E$ and counting uniform completions. The adjoint for uniform inner products exchanges $j,k$. On $U_s^j/U_{s-1}^j$, $T^*T$ therefore acts by
+$(j)_s(k)_s/((n-k)_s(n-j)_s)$, zero when $s>k$. Self-adjointness gives the same scalar on the orthogonal difference. These spaces exhaust all functions since $U_j^j$ contains every singleton indicator on the layer. The scalars decrease from $s=1$ onward because $j+k<n$. Apply the scalar bound to each component.
+\end{proof}
+
+Put $A_k=\E_{|E|=k}P_E$, $u=P_E\psi$, $v=P_F\psi$, and $V_k=\E\norm{u-\E u}^2=f_k-\norm{A_k\psi}^2$. For the disjoint coupling, expansion and centering give
+\begin{align}
+ 1-f_k-f_j+2\delta_{kj}
+ &\ge \E\norm{\psi-u-v}^2 \nonumber\\
+ &\ge V_k+V_j-2r_0\sqrt{V_kV_j}
+ \ge (1-r_0)(V_k+V_j). \label{var}
+\end{align}
+The upper bound uses \eqref{overlap}. The lower bound drops the nonnegative squared mean and applies Lemma~\ref{spectrum} to the centered cross term. For $k=j$ the two sets are still disjoint. The same estimate holds with any unit vector in place of $\psi$, keeping the projectors fixed. It follows that $\norm{A_k}\le 1/2+\delta_{kk}$.
+
+\section{A strict comparison across the threshold}
+Take an integer $b=np+O(\sqrt n)$, assume $M\ge d^{n-2b}$, and let $T_n=\lceil C\log^2 n\rceil$ with $2T_n\ge h_n$ for large $n$. All constants below are uniform in a fixed central window $|b-np|\le C_0\sqrt n$. For $k=b+i$, $1\le i\le T_n$, we have
+$\norm{A_k}\le 1/2+d^{-2i}\le3/4$.
+Since $A_k^2\le\norm{A_k}A_k$, this implies $V_k\ge f_k/4$.
+Set $a=(1+(1-r_0)/4)^{-1}<1$ and fix $a<\lambda<1$. Apply \eqref{var} at $j=b-\lfloor\lambda i\rfloor$. Both counts lie between $1$ and $p_0n$ eventually. We get
+\begin{equation}\label{compression}
+ f_{b+i}\le a(1-f_{b-\lfloor\lambda i\rfloor})+2a\, d^{-(1-\lambda)i}.
+\end{equation}
+Pairing at equal offsets would leave an error of constant size on every layer. The strict factor $a$ allows shorter offsets while accounting for repetitions.
+
+Write $g_s=1-f_{b-s}$, a nonnegative nonincreasing sequence. Right endpoint sums give
+\[
+ \lambda\sum_{i=1}^{T_n}g_{\lfloor\lambda i\rfloor}
+ \le\int_0^{\lambda T_n}g_{\lfloor x\rfloor}\,dx
+ \le\sum_{s=0}^{T_n}g_s .
+\]
+Across the window of radius $T_n$ around $b$, the maximum and minimum binomial masses have ratio $1+o(1)$ by multiplying $w_{k+1}/w_k=(n-k)p/((k+1)q)$, each factor $1+O(n^{-1/2})$. As $a/\lambda<1$, the weighted sum of the first term of \eqref{compression} is at most $\sum_{s=0}^{T_n} w_{b-s}(1-f_{b-s})$. The geometric errors sum to $O(n^{-1/2})$ since $\max_k w_k=O_p(n^{-1/2})$ by Stirling's formula, with the subscript denoting dependence on $p$. Beyond that window use \eqref{far} up to $p_0n$ and an exponential binomial tail above it. Thus every such code satisfies
+\begin{equation}\label{threshold}
+ F\le \Pr(K\le b)+O(n^{-1/2}).
+\end{equation}
+For $M=d^{n-2b}$ the reverse bound with a minus error follows from \eqref{ach} by summing $w_k d^{2(k-b)}$ for $k\le b$.
+
+Set $z=\Phi^{-1}(1-\varepsilon)$. Take $b_\pm=\lfloor np+\sqrt{npq}\,z\rfloor\pm B$. First fix $C_0=|z|+2$ in the uniform estimates. By the Berry--Esseen inequality the two binomial distribution functions differ from their normal approximations by at most $C_p/\sqrt n$. Since $\Phi'(z)>0$, a sufficiently large fixed integer $B$ makes the upper success bound at $b_-$ strictly less than $1-\varepsilon$ and the lower bound at $b_+$ strictly greater for all large $n$. This brackets $\log_d M^*$ between $n-2b_+$ and $n-2b_-$, proving boundedness.
+
+\section{Separation of two subsequences}
+We give a direct example using only \eqref{ach} on the achievable side. We now fix $p=1/5$, $\varepsilon=1/2$ and $d\ge64$. For $b=\lfloor np\rfloor$ we need the lattice correction
+\begin{equation}\label{lattice}
+ \frac{1/2-\Pr(K<b)}{w_b}=np-b+\tfrac12-\frac{q-p}{6}+o(1).
+\end{equation}
+Here are details of the correction. With $\sigma=\sqrt{npq}$, $u=(k-np)/\sigma$ and $\phi=\Phi'$, Stirling's formula, expanding the log mass to cubic order, gives for $|u|\le\log n$
+\[
+ w_k=\sigma^{-1}\phi(u)
+ \left[1+\frac{q-p}{6\sigma}(u^3-3u)
+       +O_p\big((1+|u|^6)/n\big)\right].
+\]
+Indeed the relative entropy term contributes $(q-p)u^3/(6\sigma)$ and the inverse square-root prefactor contributes $-(q-p)u/(2\sigma)$. The tails are $o(n^{-1})$ by binomial concentration. Summing to $b-1$ by the midpoint rule up to $(b-1/2-np)/\sigma$ costs $O(\sigma^{-2})$ since the second derivatives of the Gaussian terms are integrable. Use $\int_{-\infty}^0(u^3-3u)\phi(u)\,du=\phi(0)$ and $w_b\sim\phi(0)/\sigma$ to obtain \eqref{lattice}.
+
+For $n\equiv2\bmod 5$, the right side tends to $4/5$. With $x=6/25$ and $M=\lfloor x d^{n-2b}\rfloor$, \eqref{ach} gives, after subtracting $\Pr(K<b)$ and dividing by $w_b$, a lower limit at least
+\[
+ (1+x)^{-1}-x/(d^2-1)>4/5.
+\]
+Indeed the ratios $w_{b-i}/w_b$ tend to one for fixed $i$ and are uniformly bounded, so the low-side losses are dominated by a geometric series. Thus $\limsup R_n\ge(4/5)\log_2 d+\log_2 x$.
+
+For $n\equiv0\bmod 5$ the required limiting contribution is $2/5$. Suppose $M\ge A d^{n-2b}$ with $A=6$. We first sharpen the single-layer norm bound. In the disjoint coupling of two sets of equal size $k$, the cross term for any unit vector is at least
+$\norm{A_k\psi}^2-r_{kk}V_k$ by Lemma~\ref{spectrum}, and at most $\delta_{kk} f_k$ by \eqref{overlap} applied between the two projected vectors and Cauchy--Schwarz. Taking a top eigenvector gives
+\[
+ \norm{A_k}\le k/n+(1-k/n)\delta_{kk}.
+\]
+In particular $f_b\le p+q/A$ and for $1\le i\le T_n$,
+$\norm{A_{b+i}}\le p_*+o(1)$ uniformly, where $p_*=p+q/(Ad^2)$.
+
+Pair layer $k=b+i$ with $l=b-1-j$, $j=\lfloor(i-1)/2\rfloor$, and put $f=f_k$, $g=f_l$, $\delta=d^{-(i-1-j)}/A$. Denote the associated projected vectors by $u,v$, respectively. For $\mu\ge0$ the squared residual $\E\norm{\psi-v-\mu u}^2$ is bounded below by $(1-r_{kl}^2)\mu^2 V_k$, by completing the square in $\sqrt{V_l}$ after centering. Its cross term uses $|\E\langle u,v\rangle|\le\delta\sqrt{fg}$. Since $p_*+(1-p_*)(p/q)^2<0.26$, expansion gives for large $n$
+\[
+ 1-g\ge 2\mu(f-\delta\sqrt f)-0.26\mu^2 f .
+\]
+Maximizing yields $\sqrt f\le\delta+\sqrt{0.26(1-g)}$, also valid at $f=0$. For any $\beta>0.26$ weighted Cauchy--Schwarz now gives
+\[
+ f\le\beta(1-g)+\frac{\beta}{\beta-0.26}\delta^2.
+\]
+Use $\beta_1=0.60$ for $i=2j+1$ and $\beta_2=0.35$ for $i=2j+2$. Their sum is strictly below one, so after binomial weighting the two loss terms fit into the loss at $b-1-j$ for all large $n$. The squared errors have factors $d^{-2j}$ and $d^{-2j-2}$. Including the boundary layer $b$ and using \eqref{far} for the tail gives
+\[
+ \limsup\frac{F-\Pr(K<b)}{w_b}
+ \le p+\frac qA+\frac{1}{A^2(1-d^{-2})}
+ \left(\frac{\beta_1}{\beta_1-0.26}
+ +\frac{\beta_2d^{-2}}{\beta_2-0.26}\right)<\frac25 .
+\]
+At $d=64$ the upper bound is $1724987/4511052$ and the earlier achievable expression is $853063/1057875$. Increasing $d$ decreases the former and increases the latter. The floor in the achievable dimension changes its logarithm by $o(1)$ since $n-2b$ grows linearly. By \eqref{lattice} no such code can meet the target eventually on this subsequence. Therefore $\liminf R_n\le\log_2 A$. Taking the difference proves Theorem~\ref{main}. The cutoff $64$ is sufficient and is not asserted to be optimal.
+
+\paragraph{Review and assistance.}
+OpenAI Codex assisted in the derivation, preparation and internal checks. The accompanying Lean file verifies finite scalar inequalities for the comparison and rounding steps. It does not certify the channel model, the spectral argument or the asymptotic conclusions. This review preprint has not been externally peer reviewed.
+\begin{thebibliography}{9}
+\bibitem{W} M. M. Wilde, Second-order asymptotics for the quantum and private capacities of the erasure channel, \href{https://arxiv.org/abs/2611.32395v1}{arXiv:2611.32395v1} (2026).
+\end{thebibliography}
+\end{document}

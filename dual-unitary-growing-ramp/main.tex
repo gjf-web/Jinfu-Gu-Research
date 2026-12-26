@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks
+\author{Jinfu Gu}
+\date{\small Review preprint \quad 26 December 2026}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\FF}{\mathbb F}
+\hypersetup{pdftitle={A growing spectral ramp for dual-unitary qubit circuits with static Haar disorder},pdfauthor={Jinfu Gu}}
+\title{A growing spectral ramp for dual-unitary qubit circuits with static Haar disorder}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a periodic brickwork chain of $2L$ qubits with two fixed interacting dual-unitary gates and independent static single-site Haar disorder in both half steps, we prove that the spectral form factor differs from $t$ by at most $16^t\exp(-cL/t^2)$. This gives uniform convergence to the circular unitary ramp up to $aL^{1/3}$ for sufficiently small gate-dependent $a>0$. We use parity tests on translates of binary words to control approximate invariant operators. A fourth-moment estimate handles full-period words of high cyclic rank. Two complementary Hadamard compressions rule out concentration on the remaining subspace.
+\end{abstract}
+
+\section{Model and quantitative statement}
+
+Use the model of Bertini, Kos and Prosen \cite[Eqs.~(2), (9), (14) and Corollary 1]{BKP} with Haar single-site rotations. Each period acts on a periodic chain of $2L$ qubits by the two alternating nearest-neighbor perfect matchings, with the same ordered two-qubit gate on each bond of a given matching. After each matching apply independent single-site Haar rotations. All $4L$ rotations are independent and sampled once, then reused in every period. Each two-qubit gate is a local-unitary dressing, on the left and right, of
+\[
+ V_J=S\exp(iJZ\otimes Z/4),
+\]
+where $S$ swaps the factors and $Z$ is the Pauli matrix. The two fixed parameters are $J,J'\in(0,\pi]$. Scalar phases have no effect. Write $U_L$ for the period operator and $K(t,L)=\EE|\Tr U_L^t|^2$.
+
+\begin{theorem}\label{main}
+There is a constant $c>0$ depending only on the two gates such that for all positive integers $t,L$,
+\[
+ |K(t,L)-t|\le 16^t\exp(-cL/t^2).
+\]
+Consequently $\sup_{1\le t\le a L^{1/3}}|K(t,L)/t-1|\to0$ over integer times whenever $a>0$ and $a^3\ln16<c$.
+\end{theorem}
+
+In particular, for every $0<\gamma<1/3$ the uniform limit holds on $1\le t\le L^\gamma$, since $L^{\gamma-1/3}\to0$.
+
+The fixed-$t$ limit is Corollary 1 of \cite{BKP}. The issue for growing times is quantitative control of the spectrum outside the translation operators, since the transfer dimension itself grows exponentially with $t$.
+
+\section{Near-peripheral eigenvectors}
+
+We use the folded transfer representation of \cite[Eqs.~(29), (32)--(39)]{BKP}. On the operator space of two tracks $A,B$ of $t$ qubits each, with Hilbert--Schmidt norm $\|\cdot\|_2$, this reads
+\[
+ K(t,L)=\Tr\mathcal T^L,\qquad
+ \mathcal T=\Ad_U P\Ad_W P,\qquad \Ad_U(F)=UFU^* .
+\]
+Here $U,W$ are homogeneous layers of dual gates on the two matchings $(A_j,B_j)$ and $(A_{j+1},B_j)$, indexed modulo $t$. In this representation the average of a static single-site rotation acts on all its time copies together. Thus $P$ is the orthogonal projection given by averaging conjugation by $u^{\otimes t}\otimes v^{\otimes t}$ for independent Haar $u,v\in SU(2)$. The realignment of the bare gate interchanges the two lines and retains their diagonal interaction phase, as follows from the matrix elements $\delta_{il}\delta_{jk}\exp(iJ(-1)^{i+j}/4)$ between $ij$ and $kl$. The four dressing matrices remain single-site factors, possibly transposed, on the dual gate. Their collective conjugations can be absorbed against adjacent projections by Haar invariance, using cyclicity in the trace at the outside. We therefore take the layers bare.
+
+Let $\tau$ shift both tracks by one and put $\mathcal C=\operatorname{span}\{\tau^k:0\le k<t\}$. These operators are independent, as seen on a word with one excitation. They are fixed by each factor and its adjoint, so the orthogonal complement reduces $\mathcal T$. For a unit eigenvector $F$ there with eigenvalue $\lambda$, assume $|\lambda|\ge1/2$ and put $\eta=(1-|\lambda|^2)^{1/2}$. Constants in $O(\cdot)$ are independent of $t$ and $L$.
+The two projection losses have squared sum $\eta^2$. The eigenvector equation also puts $\Ad_{U^*}F$ in the range of $P$. Consequently
+\[
+ \|(I-P)F\|_2\le\eta,\qquad
+ \|(I-P)\Ad_W F\|_2\le2\eta,\qquad
+ (I-P)\Ad_{U^*}F=0 .
+\]
+
+\begin{lemma}\label{layers}
+For either matching, a fixed two-qubit gate $D$ applied homogeneously on that matching satisfies $\|[F,D^{\otimes t}]\|_2=O(\eta)$.
+\end{lemma}
+\begin{proof}
+Write $K_0=SU(2)\otimes SU(2)$ on one bond. The first projection bound controls the commutator with every homogeneous layer from $K_0$ by $2\eta$, because the projected vector commutes exactly. The other bounds give at most $4\eta$ for the conjugate subgroup $V_{J'}^*K_0 V_{J'}$ on the $W$ matching and zero for $V_J K_0 V_J^*$ on the $U$ matching, with the parameters assigned accordingly.
+
+For either matching these two subgroups generate $SU(4)$ by finite products. Indeed the local Lie algebra contains all six single-site directions. Conjugation of a single-site $iX$ by the bare gate or its inverse yields a single-site term with coefficient $\cos(J/2)$ and, up to sign and exchange, $iY\otimes Z$ with coefficient $\sin(J/2)\ne0$, using the relevant parameter. Conjugating further by local unitaries therefore spans the nine two-body directions in addition to the six local directions. Select fifteen independent vectors from the union of these tangent spaces, including the locally conjugated ones. The product of their one-parameter exponentials has full-rank derivative at zero. Thus the subgroup contains an open identity neighborhood, and connectedness gives the full group. Each chosen exponential is a finite product from the original two subgroups.
+
+Up to a scalar, the required $D$ therefore has a fixed finite word independent of $t$. Taking homogeneous layers respects products, and commutators with products of unitaries are bounded by the sum of individual bounds.
+\end{proof}
+
+\section{A family of diagonal tests}
+
+Index basis states by $a,b\in\FF_2^t$ and write $(\tau^j a)_k=a_{k+j}$. For every mask $s\in\FF_2^t$ define a permutation and a diagonal observable by
+\[
+ C_s(a,b)=(a,(b_j+s\cdot\tau^j a)_j),\qquad
+ D_s(a,b)=\sum_j(-1)^{b_j+s\cdot\tau^j a}.
+\]
+We claim
+\begin{equation}\label{test}
+ \|[F,\exp(i\theta D_s)]\|_2=O(t\eta)
+\end{equation}
+uniformly in $s,\theta$. The product $R$ of the two homogeneous swap layers translates the tracks oppositely by one. The two basic controlled-NOT layers from $A$ to $B$ have offsets 0 and 1. Conjugating by $R^k$ produces offsets $2k$ and $2k+1$, choosing the order of the swaps to give the positive sign. These cover all residues also when $t$ is even. Choose one representation for each requested offset. Let $T_k$ be the product of the selected basic layers at $k$, using the identity when neither is needed. The resulting additions commute, and
+\[
+ C_s=\prod_{k=0}^{t-1}R^kT_kR^{-k}
+ =T_0RT_1R\cdots RT_{t-1}R^{-(t-1)} .
+\]
+Only $O(t)$ layers are required. Apply Lemma~\ref{layers} to the fixed swaps and controlled-NOTs, then conjugate the collective $Z$ rotation on $B$ by $C_s$. The rotation itself has commutator norm at most $2\eta$ uniformly in its angle. This proves \eqref{test}, also with the tracks exchanged.
+
+\subsection{Words seen with constant probability}
+
+Call $a$ good if its orbit has size $t$ and the binary rank $d(a)$ of its cyclic shifts is at least $t/6$. Write $\mathcal G$ for these words. With $\chi_x(s)=(-1)^{s\cdot x}$ and the uniform measure on $s$, any real coefficients satisfy
+\begin{equation}\label{fourth}
+ f=\sum_j c_j\chi_{\tau^j a},\quad a\in\mathcal G
+ \quad\Longrightarrow\quad
+ \|f\|_4\le K_0'\|f\|_2,\qquad K_0'=3^{1/4}\sqrt6 .
+\end{equation}
+Indeed choose a basis of $d=d(a)$ shifts and cyclically shift its index set uniformly to get $I$. Every index has inclusion probability $d/t$. For a given $I$ the corresponding characters are independent uniform signs. The restricted sum $f_I$ has fourth moment at most $3(\sum_{j\in I}c_j^2)^2$ by expansion. Since $f=(t/d)\EE_I f_I$, the triangle inequality and concavity of the square root give
+\[
+ \|f\|_4\le 3^{1/4}\frac td\EE_I\Big(\sum_{j\in I}c_j^2\Big)^{1/2}
+ \le 3^{1/4}\sqrt{t/d}\,\|f\|_2 .
+\]
+Here distinct shifts give orthogonal characters.
+
+\begin{lemma}\label{detect}
+If $a$ is good and $(a',b')$ is not a simultaneous translate of $(a,b)$, then $D_s(a,b)\ne D_s(a',b')$ with probability at least $1/432$.
+\end{lemma}
+\begin{proof}
+Denote the two functions by $f,f'$ and put $g=f-f'$, $E_g=\{g\ne0\}$. Any nonzero sum covered by \eqref{fourth} has nonzero probability at least $(K_0')^{-4}=1/108$, by Cauchy--Schwarz applied to its square. If $a'$ is a shift of $a$, the two sums have the same frequencies. Equality of all coefficients would imply the identical shift of $b$, so this bound applies to $g$.
+
+If $a'$ has full period but a different orbit, the two frequency sets are disjoint. Hence
+\[
+ t=\langle g,f\rangle\le\sqrt{2t}\,\|\mathbf1_{E_g} f\|_2
+ \le\sqrt{2t}\,\Pr(E_g)^{1/4} K_0'\sqrt t.
+\]
+This gives $1/432$ without a rank assumption on $a'$. Finally, if $a'$ has period $r<t$, set $h=e_0+e_r$ in the binary mask space. Translation by $h$ fixes $f'$. The difference $g(s+h)-g(s)=f(s+h)-f(s)$ is a nonzero sum on the good orbit, since some shift of $a$ differs at 0 and $r$. Its nonzero probability is at most $2\Pr(E_g)$, proving the claim.
+\end{proof}
+
+Put $P_b$ equal to the projection onto the bad words on one track and $E=P_b\otimes P_b$. Averaging \eqref{test} squared over $\theta$ uniform on $[0,2\pi]$ and over $s$, an entry receives weight twice the probability of unequal scores, since the scores are integers. Use both track orders and interchange rows and columns in Lemma~\ref{detect}. Outside $EFE$ every entry not on a simultaneous translation receives total weight at least $2/432$. It follows that
+\[
+ \|F-EFE-Y\|_2=O(t\eta),\quad
+ Y=\sum_{a\in\mathcal G\ {\rm or}\ b\in\mathcal G}\sum_{k=0}^{t-1}
+ f_k(a,b)\ket{\tau^ka,\tau^kb}\bra{a,b}.
+\]
+These translation coefficients are unambiguous because at least one track has full period.
+
+\section{From translation support to constant coefficients}
+
+Let $N=2^t$ and let $H$ be the normalized binary Hadamard transform on one track. Compress $[Y,I\otimes H]$ on both sides to good first-track words. The term $EFE$ contributes zero there and the squared norm is $O(t^2\eta^2)$. For fixed good $a$ the distinct shifts give distinct output words on the first track. As translations commute with $H$ and every entry of $H$ has modulus $N^{-1/2}$, the squared norm is exactly
+\[
+ \sum_{a\in\mathcal G,k}\frac1N\sum_{b,b'}|f_k(a,b)-f_k(a,b')|^2
+ =2\sum_{a\in\mathcal G,k,b}|f_k(a,b)-u_k(a)|^2,
+\]
+where $u_k(a)$ averages over all $b$. Exchanging tracks gives $v_k(b)$ and the corresponding bound. On the intersection of the two good sets the sum of $|u_k(a)-v_k(b)|^2$ over $a,b,k$ is therefore $O(t^2\eta^2)$. With $c_k$ the mean of $u_k$ over good words, the same sum equals
+\[
+ |\mathcal G|\left(\sum_{a\in\mathcal G,k}|u_k(a)-c_k|^2+
+ \sum_{b\in\mathcal G,k}|v_k(b)-c_k|^2\right).
+\]
+
+To count the exceptional words, a word of cyclic rank $d$ satisfies an order-$d$ binary linear recurrence. Indeed the first dependence of its consecutive shifts gives such a recurrence, and every subsequent shift follows it, so the first dependence occurs at rank $d$. The coefficients and initial $d$ bits yield at most $2^{2d}$ choices, including the zero word for $d=0$. Ranks below $t/6$ therefore account for $O(2^{t/3})$ words. Proper periods divide $t$, so except for the half-period subspace when $t$ is even, the number of periodic words is at most $t2^{t/3}$. In particular $N/|\mathcal G|\le2$ for all sufficiently large $t$. Extending the last two mean-square bounds back over the other track costs at most this ratio. Thus
+\begin{equation}\label{residual}
+ R_0=F-\sum_k c_k\tau^k,\qquad
+ \|R_0-ER_0E\|_2=O(t\eta).
+\end{equation}
+
+\section{Eliminating the exceptional subspace}
+
+Write $S_0=\operatorname{diag}(1,i)^{\otimes t}$. For large $t$ and $x$ supported on bad words,
+\begin{equation}\label{escape}
+ \|P_b Hx\|^2+\|P_b H S_0x\|^2\le\tfrac32\|x\|^2 .
+\end{equation}
+For odd $t$ the Hilbert--Schmidt norm of $P_bHP_b$ is $O(t2^{-t/6})$ by the count above. For even $t$ put $V=\{(z,z):z\in\FF_2^{t/2}\}$. The compression to $V$ is exactly $\ket v\bra v$, where $v$ is uniform and normalized on $V$, since the binary inner products within $V$ vanish. If $b_t=O(t2^{t/3})$ counts bad words outside $V$, the remaining matrix entries have squared Hilbert--Schmidt norm at most
+\[
+ (2\cdot2^{t/2}b_t+b_t^2)/2^t=o(1).
+\]
+The vector $S_0^*v$ is orthogonal to $v$, since its signs are $(-1)^{|z|}$ on doubled strings. Thus the sum of the two squared compressions is bounded by $(1+o(1))\|x\|^2$, proving \eqref{escape}. The first compression alone would miss $v$.
+
+Let $B_0=ER_0E$. Each $Q=H\otimes I$ or $HS_0\otimes I$ commutes with all simultaneous shifts and satisfies $\|[F,Q]\|_2\le2\eta$. By \eqref{residual},
+$\|(I-E)QB_0\|_2\le\|[Q,B_0]\|_2=O(t\eta)$.
+Applying \eqref{escape} columnwise, with the other track unchanged, gives a sum of squared leakage norms at least $\|B_0\|_2^2/2$. Hence $\|B_0\|_2=O(t\eta)$. Orthogonality to $\mathcal C$ gives
+\[
+ 1\le\|R_0\|_2=O(t\eta),\qquad
+ 1-|\lambda|=\eta^2/(1+|\lambda|)\ge c/t^2.
+\]
+
+For clarity, Haar rotations meet the density hypothesis in \cite[Eqs.~(26)--(27)]{BKP}. With Pauli generators, $e^{i\theta\cdot\sigma}$ is Haar on $SU(2)$ for the density $\sin^2 r/(2\pi^2 r^2)$ on the ball $r=|\theta|\le\pi$ in $\mathbb R^3$, by the volume element of the unit three-sphere. Transposition preserves Haar measure, and extra scalar phases cancel in $K$.
+
+For the finitely many smaller $t$, the fixed-time result of \cite[Corollary 1]{BKP} implies no peripheral eigenvalue on the complement. Indeed the trace of powers there tends to zero. If a unit-modulus eigenvalue existed, multiplying by its conjugate power and taking Ces\`aro means would give its positive algebraic multiplicity. We can thus decrease $c$ to include those times and eigenvalues of modulus less than $1/2$. The operator space dimension is $16^t$. The trace of powers counts eigenvalues with algebraic multiplicities even for a nondiagonalizable transfer matrix. This proves the claimed error bound. For $t\le aL^{1/3}$ its logarithm is bounded above by $(a\ln16-c/a^2)L^{1/3}$, proving Theorem~\ref{main}.
+
+The constants need not be uniform as either gate approaches a dressed swap. The proof uses independent Haar rotations on both half steps, static in time. It does not determine the maximal ramp window.
+
+\paragraph{Review and assistance.}
+OpenAI Codex assisted with derivation, drafting and internal checks. Exhaustive small-word tests do not certify the spectral bound. This review preprint has not been externally peer reviewed.
+\begin{thebibliography}{9}
+\bibitem{BKP} B. Bertini, P. Kos and T. Prosen, Random matrix spectral form factor of dual-unitary quantum circuits, \ar{2012.12254v3}.
+\end{thebibliography}
+\end{document}

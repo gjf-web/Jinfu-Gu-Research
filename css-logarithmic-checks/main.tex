@@ -1,0 +1,165 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks
+\author{Jinfu Gu}
+\date{\small Review preprint \quad 26 December 2026}
+\hypersetup{pdftitle={Logarithmic check weight and qubit degree near quantum erasure capacity},pdfauthor={Jinfu Gu}}
+\title{Logarithmic check weight and qubit degree near quantum erasure capacity}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a binary quantum erasure channel of fixed erasure probability $0<p<1/2$, we construct CSS code families of rate at least $1-2p-\varepsilon$ with both check weight and qubit degree $O_p(\log(1/\varepsilon))$. The probability of an uncorrectable erasure pattern is exponentially small in the length at each fixed gap. The check-weight converse of Delfosse and Z\'emor makes the logarithmic dependence optimal in order. The construction combines a high-rate quantum LDPC code with Bell pairs inside the code block and applies a single layer of random binary changes of basis on disjoint blocks. Split pairs control the number of logical representatives that vanish on a prescribed union of blocks.
+\end{abstract}
+
+\section{How sparse can a capacity-approaching code be?}
+
+Fix $0<p<1/2$. Each physical qubit is erased independently with probability $p$ and the receiver knows its location. A pattern fails if erasure of these coordinates admits no exact recovery on the entire code space, including when entangled with a reference. No communication or entanglement between encoder and decoder is provided in advance.
+
+A binary CSS code is specified by commuting $X$-type and $Z$-type generators with binary check matrices $H_X,H_Z$. Rows label generators and columns label physical qubits. Write $w$ for the larger of the maximum row weight and maximum column weight of the vertically stacked matrices. Define $w_*(p,\varepsilon)$ to be the least integer $w$ admitting a sequence of such presentations with lengths tending to infinity, rate of lower limit at least $1-2p-\varepsilon$, vanishing failure probability, and both maxima bounded by $w$. The choice of generators is free.
+
+\begin{theorem}\label{thm}
+For each fixed $p$ as above,
+\[
+ w_*(p,\varepsilon)=\Theta_p\big(\ln(1/\varepsilon)\big)
+ \qquad(\varepsilon\downarrow0).
+\]
+For each sufficiently small fixed $\varepsilon>0$ the upper bound holds with failure probability at most $\exp(-c_{p,\varepsilon}N)$ for some $c_{p,\varepsilon}>0$ at all sufficiently large lengths $N$ in the constructed sequence.
+\end{theorem}
+
+At fixed positive rate gap, Pfister, Sprumont and Z\'emor \cite[Theorem 16]{PSZ} prove achievability with quantum Tanner codes. Mittal et al.\ \cite[Theorem 1.3]{M} give a channel theorem for random quantum LDPC codes. We focus on the dependence of both physical degrees on the rate gap. Our proof uses the good CSS codes of Panteleev and Kalachev \cite{PK} and a counting argument on the physical representatives of logical operators. We do not optimize decoding time or the leading constant.
+
+For the lower bound, write $a=1-2p$ and $z=(1-p)^{w-1}$. The stabilizer converse in \cite[Theorem 3.8]{DZ} implies
+\[
+ a-\varepsilon\le a\frac{1-z}{1-az},
+ \qquad
+ w\ge 1+\frac{\ln(a(2p+\varepsilon)/\varepsilon)}{-\ln(1-p)}.
+\]
+Indeed, exact recovery on the good patterns gives vanishing decoding error. For a lower limit of rates, first use any strictly smaller rate on a tail, then pass to the limit. The converse only needs a bound on row weight.
+
+\section{Balanced checks and a random change of basis}
+
+Use \cite[Theorem 2 and its proof]{PK} over $\mathbb F_2$ at target rate $1-p$. Its chain complex gives CSS codes $[[n,k,d]]$ with $k\ge(1-p)n$, $d\ge d_0n$ for some $0<d_0\le1$, and bounded check weight and qubit degree, all constants depending only on $p$. Form the direct sum with a copy exchanging $X$ and $Z$. Its length is $M=2n$ and both check ranks are $h=n-k\le pM/2$.
+
+Take an even integer $B$, to be chosen independently of $n$, and put $q_*=p+\varepsilon/4<1/2$. Append $L$ Bell pairs, stabilized separately by $XX$ and $ZZ$ on each pair. Choose the smallest nonnegative integer $L$ with
+\[
+ N=M+2L\equiv0\pmod B,\qquad
+ L\ge(q_*M-h)/(1-2q_*).
+\]
+Both qubits of every pair count toward the length and pass through the channel. Each check rank becomes $r=h+L$. Rounding increases $L$ by less than $B/2$ over the real threshold, so for fixed $B,\varepsilon$ and sufficiently large $n$,
+\begin{equation}\label{balance}
+ q_*\le q_N:=r/N\le p+\varepsilon/3,\qquad
+ L/N=q_N-h/N\ge p/2 .
+\end{equation}
+The rate is $1-2q_N\ge1-2p-\varepsilon$. The Bell factors have no logical qubits. Every nontrivial logical Pauli before the change of basis must act logically on at least one original copy, so its weight is at least
+\[
+ d_0 n\ge\delta N,\qquad \delta=d_0(1-2p)/4,
+\]
+using $M/N\ge 1-2q_N\ge(1-2p)/2$ for small enough $\varepsilon$.
+
+Partition the $N$ coordinates uniformly into $m=N/B$ labelled blocks of size $B$. On each block choose $G_j$ independently and uniformly in $\mathrm{GL}(B,2)$. The block diagonal matrix $G$ acts on binary Pauli vectors, written as columns, by
+\[
+ (x,z)\longmapsto (Gx,G^{-T}z).
+\]
+This is induced by the basis permutation $\ket{v}\mapsto\ket{Gv}$, so it preserves the CSS form and the rate. A check can spread only inside blocks it already meets. An output coordinate can participate only in checks touching its block. Consequently both degree bounds become at most $Bw_0$, where $w_0$ bounds both degrees before the change. No row reduction is needed to implement these checks.
+
+\section{A first moment indexed by zero blocks}
+
+Denote the two original check spaces after appending the pairs but before applying $G$ by $S_X,S_Z$. For $X$ errors set $S=S_Z$, $C=S^\perp$, and $\mathcal L=C\setminus S_X$. For $T$ a set of coordinates let $s(T)$ be the dimension of the subspace of $S$ supported in $T$. Write $E$ for the erasures, $e=|E|$ and $e_T=|T\cap E|$.
+
+\begin{lemma}\label{count}
+Conditionally on the partition and $E$, the probability over $G$ of a nontrivial logical $X$ supported in $E$ is at most
+\begin{equation}\label{moment}
+ 2^{e-r}\sum_{\substack{T\text{ a union of blocks}\\ |T|\le(1-\delta)N}}2^{s(T)-e_T}.
+\end{equation}
+The same bound holds for $Z$ with the check spaces exchanged.
+\end{lemma}
+\begin{proof}
+For $x\in\mathcal L$, let $T$ be the union of precisely the blocks on which $x$ vanishes and $t=|T|$. The original distance gives $t\le(1-\delta)N$. If block $j$ contains $e_j$ erased positions, each nonzero restriction is mapped to a uniform nonzero word independently. Thus
+\[
+ \Pr_G[\supp(Gx)\subseteq E]
+ =\prod_{j:\,x_j\ne0}\frac{2^{e_j}-1}{2^B-1}
+ \le 2^{-N+t+e-e_T},
+\]
+where $x_j$ denotes the block restriction. Restricting $S$ to $T^c$ leaves rank $r-s(T)$. Hence the number of words in $C$ vanishing on $T$ is $2^{N-t-r+s(T)}$. This upper bounds the number in $\mathcal L$ with the prescribed exact zero blocks. Multiplication and a union bound give \eqref{moment}. In particular the zero word was excluded before using distance to restrict $T$. For $Z$ the inverses transposed are again independent uniform matrices.
+\end{proof}
+
+Any logical Pauli supported in $E$ has a nontrivial pure component of one of these two types, because the checks are CSS. If neither exists then every Pauli supported in $E$ either anticommutes with a check or acts as a scalar on the code. Its compression is scalar in both cases. Such Paulis span all operators on $E$, so the error-correction criterion \cite{KL} gives exact erasure recovery. The two conditional bounds can therefore be added without assuming independence between the sectors.
+
+\section{A uniform deficit from split pairs}
+
+Fix an information set $I$ of size $h$ for the pertinent check space on the first $M$ coordinates: restriction to $I$ is injective on that space. Choose one for each sector. Direct sums and disjoint pair supports give
+\[
+ s(T)\le f(T):=|I\cap T|+\#\{\text{appended pairs entirely in }T\}.
+\]
+For a fixed subset of block labels, $T$ is a uniform subset of its given size $t$. With $\rho=p\delta/2$ and $t\le(1-\delta)N$, we obtain
+\begin{align}
+ \EE f(T)&=ht/N+Lt(t-1)/(N(N-1))\nonumber\\
+ &=q_Nt-Lt(N-t)/(N(N-1))\le(q_N-\rho)t.\label{split}
+\end{align}
+The negative term comes from pairs cut by the boundary of $T$. Single-qubit ancillas with checks at individual coordinates would contribute linearly in $t$ and lose this margin.
+
+Exchanging an included coordinate with an excluded one changes $f$ by at most one. Indeed removal costs either zero or one and insertion gains either zero or one. Expose the $t$ elements in random order. The conditional means for any two choices of the next element differ by at most one, by matching continuations through transposition of those choices. The Doob increments are thus bounded in magnitude by one. By Azuma's inequality and the binomial Hoeffding bound, respectively,
+\begin{align*}
+ \Pr[f(T)>(q_N-3\rho/4)t]&\le\exp(-\rho^2t/32),\\
+ \Pr[e_T<(p-\rho/4)t]&\le\exp(-\rho^2t/8).
+\end{align*}
+The second estimate also holds conditionally on the partition. For $\varepsilon\le 3\rho/4$, outside the two information-set exceptions and the erasure exception,
+\begin{equation}\label{neg}
+ s(T)-e_T\le(q_N-p-\rho/2)t\le-\rho t/4
+\end{equation}
+in both sectors.
+
+Set $\eta=\varepsilon/64$. Take $B$ to be the least positive even integer satisfying
+\[
+ B\ge64\rho^{-2}\ln(\mathrm e/\eta),\quad
+ B\ge\log_2(\mathrm e/\eta),\quad
+ 2^{-\rho B/4}\le\eta/2 .
+\]
+This gives $B=O_p(\ln(1/\varepsilon))$. For $t=uB\ge\eta N$ the number of block unions of size $t$ is at most
+$\binom{m}{u}\le(\mathrm e/\eta)^u\le\exp(\rho^2t/64)$.
+Summing over $u$, we see that \eqref{neg} holds simultaneously for all $\eta N\le t\le(1-\delta)N$ except with probability at most $3m\exp(-\rho^2\eta N/64)$. We also impose $e\le(p+\varepsilon/16)N$, at an additional failure cost at most $\exp(-\varepsilon^2 N/128)$. Neither condition uses $G$.
+
+\section{Summation and selection of a fixed code}
+
+On this joint good event the part of the sum in \eqref{moment} with $t<\eta N$ is, using $s(T)\le t$, at most
+\[
+ 2^{\eta N}\sum_{u\le\eta m}\binom{m}{u}
+ \le 2^{\eta N+m H_2(\eta)}\le2^{2\eta N},
+\]
+where binary entropy satisfies $H_2(\eta)\le\eta\log_2(\mathrm e/\eta)$. The remaining part is at most
+\[
+ \sum_{u=0}^m\binom mu 2^{-\rho Bu/4}
+ =(1+2^{-\rho B/4})^m\le 2^{\eta N}.
+\]
+Here $\ln(1+x)\le x$ and $m\le N$. Using $e-r\le-3\varepsilon N/16$ from \eqref{balance} and adding both sectors gives
+\[
+ \EE_{\mathrm{partition},G} P_{\mathrm{fail}}
+ \le 3m\exp(-\rho^2\eta N/64)+\exp(-\varepsilon^2N/128)
+       +4\cdot 2^{-5\varepsilon N/32}.
+\]
+For each length one can therefore fix a partition and basis change attaining this bound or better before the erasures occur. At fixed sufficiently small gap the right side decays exponentially. The degree estimate proves Theorem~\ref{thm}.
+
+The constants need not remain bounded as $p$ tends to either endpoint. We use linear distance only before changing basis and do not require every block to have a typical erasure count. At fixed block size, even unerased blocks occur with positive density.
+
+\paragraph{Review and assistance.}
+OpenAI Codex assisted with derivation, drafting and internal checks. The accompanying enumeration checks two eight-qubit examples of the counting step. It does not certify the asymptotic argument. This review preprint has not been externally peer reviewed.
+\begin{thebibliography}{9}
+\bibitem{DZ} N. Delfosse and G. Z\'emor, Upper bounds on the rate of low density stabilizer codes for the quantum erasure channel, \ar{1205.7036v1}.
+\bibitem{PK} P. Panteleev and G. Kalachev, Asymptotically good quantum and locally testable classical LDPC codes, \ar{2111.03654v2}.
+\bibitem{PSZ} H. D. Pfister, O. Sprumont and G. Z\'emor, Classical tensor codes and quantum Tanner codes achieve capacity on erasure channels, \ar{2611.14087v1}.
+\bibitem{M} T. Mittal, S. Srivastava, M. Tulsiani and M. Wootters, Random quantum LDPC codes approaching the Gilbert--Varshamov bound, \ar{2610.02648v1}.
+\bibitem{KL} E. Knill and R. Laflamme, Theory of quantum error-correcting codes, Phys. Rev. A \textbf{55}, 900--911 (1997), \href{https://doi.org/10.1103/PhysRevA.55.900}{doi:10.1103/PhysRevA.55.900}.
+\end{thebibliography}
+\end{document}

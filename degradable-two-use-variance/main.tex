@@ -1,0 +1,276 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,microtype,booktabs}
+\usepackage[margin=23mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Two uses improve the second-order coding bound for a degradable quantum channel},pdfauthor={Jinfu Gu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathcal N}
+\newcommand{\C}{\mathcal C}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\eps}{\varepsilon}
+\title{Two uses improve the second-order coding bound for a degradable quantum channel}
+\author{Jinfu Gu}
+\date{\small Review preprint \quad 26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct one finite-dimensional degradable channel of quantum capacity $5/8$ qubits per use for which the single-use second-order inner bound of Tomamichel, Berta and Renes is strictly improvable at every fixed error in $(0,1)$ except $1/2$. Among inputs maximizing coherent information, two uses admit a smaller variance per use than the one-use minimum and a larger variance per use than the one-use maximum. The mechanism is a covariance between the direction of a signal and the information contributed by a correlated auxiliary input. Opposite routing in one branch limits the variance available to any single-use input. The construction disproves universal second-order tightness while leaving the optimal coefficient open.
+\end{abstract}
+
+\section{Question and result}
+Consider unassisted entanglement transmission through $n$ independent uses of a quantum channel $\C$. Let $M^*(n,\eps)$ be the largest integer $M$ for which encoding half a normalized maximally entangled state of Schmidt rank $M$, followed by transmission and decoding, gives overlap at least $1-\eps$ with the target maximally entangled state. The overlap is the expectation of the target projector. Encoders and decoders are quantum channels. Throughout, logarithms are natural and variances are in squared nats.
+
+For an input to $\C^{\otimes k}$ let $\omega_{RB}$ denote the output with a purifying reference $R$, where $B$ includes all receiver registers, and put $\sigma=I_R\otimes\omega_B$. Write
+\[
+ I_c=\Tr\omega(\ln\omega-\ln\sigma),\qquad
+ V=\Tr\omega(\ln\omega-\ln\sigma-I_c I)^2
+\]
+using support logarithms. Let $V_k^-$ and $V_k^+$ be the minimum and maximum of this \emph{total} variance among all inputs maximizing $I_c$. For a degradable channel write $Q=\max I_c$ for one use, equal to its quantum capacity by the quantum coding theorem and additivity \cite{Dev,DS}. Set $V_1(\eps)=V_1^-$ below $1/2$ and $V_1(\eps)=V_1^+$ above $1/2$.
+
+Tomamichel, Berta and Renes \cite[Theorem 5, Eq.~(15) and Eqs.~(35)--(37)]{TBR} give an inner bound whose first two terms in log-dimension are
+\[
+ nQ+\sqrt{nV_1(\eps)}\,\Phi^{-1}(\eps),
+\]
+where $\Phi$ is the standard normal distribution function. Immediately after Eq.~(15) they conjecture tightness for degradable channels. We address this conjecture in the published formulation. A strict improvement of this inner bound leaves open whether the optimal normalized remainder converges.
+
+\begin{theorem}\label{thm}
+There is a degradable channel of input dimension $2^{24}+2048$ and capacity $Q=5\ln 2/8$ such that
+\[
+ \tfrac12 V_2^-< V_1^- -0.03266,\qquad
+ \tfrac12 V_2^+> V_1^+ +0.10855.
+\]
+For this same channel and every fixed $\eps\in(0,1)\setminus\{1/2\}$,
+\[
+ \liminf_{n\to\infty}\frac{\ln M^*(n,\eps)-nQ}{\sqrt n}
+ >\sqrt{V_1(\eps)}\,\Phi^{-1}(\eps).
+\]
+For $0<\eps<1/2$ the first variance inequality and the operational conclusion already hold for a channel of input dimension $2048$.
+\end{theorem}
+
+We first derive a representation that controls every one-use optimizer. We then use a positive-partial-transpose (PPT) state of the type in \cite{Bad} and an activation input inspired by Smith and Yard \cite{SY}. Here coherent information stays additive. Routing converts the activation effect into a change in variance at the additive optimum.
+
+\section{Spectral variables and routing}
+For any isometry $F\to BE$ and input state, measure the two marginal spectral decompositions jointly in the actual $BE$ output. Denote the observed eigenvalues by $\beta$ on $B$ and $\lambda$ on $E$. Put
+\[
+ X=\ln\lambda-\ln\beta .
+\]
+Zero eigenvalues have probability zero. If the input is purified by $R$, a Schmidt expansion across $RB:E$ gives eigenpairs $(\lambda_i,v_i)$ of $\omega_{RB}$ corresponding to the nonzero environment spectrum. For receiver spectral projections $P_j$ the joint law in these bases is
+\[
+ \Pr(i,j)=\lambda_i\langle v_i|I_R\otimes P_j|v_i\rangle .
+\]
+Expansion of the first two moments gives $\E X=S(B)-S(E)=I_c$ and $\Var X=V$, including the two cross terms by cyclicity of trace. This requires no commutation of $\omega$ and $\sigma$. The moments are continuous even at a change of rank. Indeed, replacing each $\ln t$ by $\ln\max(t,\delta)$ gives continuous moments by functional calculus. The squared $L^2$ error per logarithm is at most the corresponding dimension times $\sup_{0<t<\delta}t\ln^2(t/\delta)$, which tends to zero. Thus all extrema used here exist by compactness.
+
+For an orthogonal direct sum of isometries we embed the mode into orthogonal summands on \emph{both} sides. Partial traces remove all coherences between modes. The spectral law is a mixture of the conditional laws, since each positive mode probability cancels in the eigenvalue ratio. This also holds for coherent inputs across the summands. Even when eigenvalues in different summands coincide, each spectral measurement can be refined by the mode projection without changing its recorded eigenvalue. The joint measurement then has matching mode labels on its two sides. If the maximal coherent information is common to all modes, every occupied mode of an optimal input must be optimal, and the total variance is a convex combination of the conditional variances.
+
+\subsection{A channel with adjustable covariance}
+Pair the isometry on $F$ with a signal register $A$ of dimension $D$, and put $L=\ln D$. Choose $0<a<1$ and $|z|\le 1-a$. A fair sign $s$ sends $B$ to the receiver and $E$ to the environment when positive, and interchanges them when negative. The signal goes to the receiver when $r=1$ and to the environment otherwise. A type $t$ independent of $s$ determines $r$ by
+\[
+\begin{array}{c|ccc}
+t&\text{always}&\text{same}&\text{opposite}\\ \hline
+\Pr(t)&a&(1-a+z)/2&(1-a-z)/2\\
+r&1&s&-s
+\end{array}
+\]
+Use the coherent sum of the resulting register permutations after the isometry, weighted by square roots of probabilities, with copies of $(s,t)$ on both sides in orthogonal registers. The squared weights sum to one. A degrading channel reads the flag, reverses $s$, and discards $A$ only for the always type. In the other types it retains every received register. These are exactly the registers of the opposite-sign environment branch, with the same probability, for every input.
+
+The opposite signs cancel in the entropy difference for each of the last two types. For the first type this gives, with entropies evaluated before routing,
+\[
+ I_c=\tfrac a2\{S(A|B)+S(A|E)\}\le aL .
+\]
+Equality holds precisely when both $AB$ and $AE$ are products of the uniform state on $A$ and their respective other marginal, by the entropy maximum and equality in subadditivity. Independent uniform $A$ and arbitrary $F$ suffice. At every optimizer the spectral variable has law $rL+sX$, with $X$ independent of the flags. Indeed, each relevant marginal projection on a side containing $A$ can be taken as identity on $A$ times the corresponding projection on the other register. The joint measurement therefore only sees the $BE$ marginal once the signal shift is removed, even for correlated $AF$. Since $\E r=a$, $\E s=0$ and $\E rs=z$, we get
+\begin{equation}\label{route}
+ V=B_L+\E X^2+2zL\E X,\qquad B_L=L^2-(aL)^2 .
+\end{equation}
+Direct sums of these channels are degradable by conditioning on the mode. For any two degradable channels, the sum of marginal coherent informations minus the joint coherent information equals $I(B_1:B_2)-I(E_1:E_2)\ge0$ by local degradation and data processing. Product inputs achieve additivity, which also follows for any finite number of uses by iteration.
+
+\section{An auxiliary channel and a correlated input}
+Let $d=16$ or $256$, $b=2d$, and $H_{ij}=(-1)^{i\cdot j}$ with binary strings of length $\log_2d$ and mod-two inner product. We specify $\N_d$ by its normalized Choi state on reference $uJ$ and receiver $vK$, with $u,v$ bits and $J,K$ of dimension $d$. Write $P_\Delta$ for the projection onto the span of $\ket{ii}$ on $JK$. Define
+\[
+ P=I/d^2,\quad T=P_\Delta/d^{3/2},\quad
+ U=\sum_{ij}H_{ij}\ket{ij}\bra{ji},\quad
+ W=d^{-1/2}\sum_{ij}H_{ij}\ket{ii}\bra{jj}.
+\]
+In the order $uv=00,01,10,11$ take the private-state construction \cite[Appendix A]{Bad}
+\begin{equation}\label{choi}
+ \Omega=\frac{1}{2(1+1/\sqrt d)}
+ \begin{pmatrix}
+ P&0&0&PU\\
+ 0&T&TW&0\\
+ 0&TW&T&0\\
+ PU&0&0&P
+ \end{pmatrix}.
+\end{equation}
+$U$ and $W$ are Hermitian involutions on the full and diagonal spaces respectively, the latter by orthogonality of binary characters. Each paired block is proportional on its support space to $\binom{I}{U}(I,U)$ or its $W$ counterpart. Thus $\Omega$ is positive of rank $d^2+d$. Tracing $vK$ gives $I_{uJ}/b$. Partial transpose on $K$ interchanges $PU$ and $TW$, while transposing $v$ exchanges their positions. Hence $\Omega^{\Gamma_{vK}}=\Omega$, so output transpose composed with $\N_d$ is completely positive.
+
+\begin{lemma}\label{tails}
+For any input to $\N_d$, its spectral variable obeys
+\[
+ \E e^{X/2}\le1,\qquad \E e^{-X}\le b,\qquad \E X\le0 .
+\]
+\end{lemma}
+\begin{proof}
+Take a reference of dimension $b$. The state $\omega_{RB}$ is PPT on $B$ and hence also on $R$ by full transpose. Applying the reduction map on $R$ gives $\omega\le\sigma$ because $M\mapsto(\Tr M)I-M^{\mathsf T}$ is completely positive, with Choi matrix equal to identity minus swap. The joint law gives
+\[
+ \E e^{X/2}=\Tr\omega^{3/2}\sigma^{-1/2}
+ \le\Tr\omega=1 .
+\]
+Indeed, inverse square root reverses operator order after adding $\delta I$ on both sides, and then $\delta\downarrow0$ is legitimate since $\operatorname{supp}\omega\subseteq\operatorname{supp}\sigma$. Also $\E e^{-X}=\Tr\Pi_{\operatorname{supp}\omega}\sigma\le\Tr\sigma=b$. Jensen's inequality gives the last assertion.
+\end{proof}
+
+\subsection{The law when a companion register changes hands}
+Set $p=1/(1+\sqrt d)$. Take maximally entangled unit vectors $\phi_g,\phi_h$ pairing the full and diagonal spaces on $JK$ with orthogonal environment sectors of dimensions $d^2,d$. A purification of \eqref{choi} is
+\[
+ \frac1{\sqrt2}\sum_{x=0}^1\ket{x}_u
+ \left(\sqrt{1-p}\ket{x}_v(U^x\otimes I)\phi_g+
+ \sqrt p\ket{1-x}_v(W^x\otimes I)\phi_h\right).
+\]
+Tracing the environment gives the displayed blocks. The reference marginal is uniform, so this specifies an isometry for $\N_d$ by taking the reference basis coefficients times $\sqrt b$. Write the channel input as $\tilde u\tilde J$. Feed it and a companion $wJ$ the joint input
+\[
+ \zeta_d=\tfrac12\sum_{x=0}^1[\ket{x}_{\tilde u}\ket{x}_w\ket{\Phi_d}_{\tilde J J}],
+ \qquad [\psi]=|\psi\rangle\langle\psi|,
+\]
+where $\Phi_d$ is normalized maximally entangled. Conditional on $x$, the parenthesized vector above describes $vK,J$ and the environment. The environment marginal is
+$(1-p)I_{d^2}/d^2\oplus p I_d/d$, independent of $x$ since tracing $v$ kills the cross terms. The receiver $vK$ has $v=x$ with probability $1-p$ and $v=1-x$ otherwise, with uniform $K$ in both cases.
+
+Measure the spectral variable $Z$ in the ordinary direction of $\N_d$, placing the whole companion at one end. If it goes to the receiver, the receiver sees orthogonal $x$ blocks each with half the common environment spectrum by conditional purity. Schmidt pairing gives $Z=\ln2$ with certainty. If it goes to the environment, the receiver averages to $I_b/b$ while the environment has two orthogonal $x$ blocks each with half the conditional receiver spectrum. Thus $Z$ equals $\ln(1-p)$ or $\ln p$ with probabilities $1-p,p$. Under a fair choice of end put
+\begin{align*}
+ h&=-(1-p)\ln(1-p)-p\ln p,\qquad
+ \Delta=(\ln2-h)/2,\qquad \tau=(\ln2+h)/2,\\
+ W_2&=\tfrac12\{\ln^22+(1-p)\ln^2(1-p)+p\ln^2p\}.
+\end{align*}
+Then $\E Z=\Delta$, $\E Z^2=W_2$, and $\tau$ is half the difference between the two conditional means.
+
+\section{Control of all one-use optimizers}
+Use a direct sum of the following four routed modes. In the table $\mathcal T$ is the symmetric erasure isometry on dimension $32$ given by $\ket j\mapsto(\ket{j,*}+\ket{*,j})/\sqrt2$, with $*$ orthogonal to the input basis. The identity mode has a trivial environment.
+\[
+\begin{array}{ccrrrr}
+\toprule
+\text{mode}&\text{auxiliary isometry}&\dim F&D&a&z\\
+\midrule
+ C&\N_{16}^{\,c}&32&32&1/8&7/8\\
+ T&\mathcal T&32&32&1/8&7/8\\
+ N&\N_{256}&512&2^{14}&5/112&107/112\\
+ I&\mathrm{id}_{512}&512&2^{14}&5/112&-13/28\\
+\bottomrule
+\end{array}
+\]
+Here the superscript $c$ interchanges the two outputs. Each mode has $aL=Q=5\ln2/8$. The input dimensions sum to $2^{24}+2048$. Write $\ell=\ln32$, $L=14\ln2$ in the remainder, and put
+\[
+ B_\ell=\ell^2-Q^2,\quad B_L=L^2-Q^2,\qquad
+ c=L-Q,\quad y=(13/2)\ln2 .
+\]
+
+\paragraph{Modes $C,T$.}
+In $C$, $\E X\ge0$ by sign reversal in Lemma~\ref{tails}. In $T$, $\E X=0$ by symmetry. Hence the minimum is $B_\ell$ by \eqref{route}, attained with pure $F$ since paired Schmidt eigenvalues agree. For a state of dimension $m\ge5$ the expectation of the squared log eigenvalue is at most $\ln^2m$. Indeed $f(t)=t\ln^2t$ with $f(0)=0$ is concave up to $1/\mathrm e$ and convex thereafter. Its tangent at $1/m$ dominates it also at $1$ by $\ln m\ge2(1-1/m)$, hence everywhere. Sum this tangent over the spectrum. The two marginal logs are nonpositive, so their squared difference is bounded by the sum of their squares. Using $\E X\le\ln272$ in $C$ gives
+\[
+ V_C\le B_\ell+\ln^2272+\ln^232+\tfrac74\ell\ln272<91,
+ \qquad V_T\le B_\ell+2\ln^233<91 .
+\]
+
+\paragraph{Mode $N$.}
+Here $V_N-B_L=\E(X^2+2cX)$. Set $R_0=16$. We claim
+\begin{equation}\label{scalar}
+ x^2+2cx\le4c(e^{x/2}-1)\qquad(x\ge-R_0).
+\end{equation}
+For $x\ge0$ the quadratic Taylor lower bound suffices since $c>2$. For $x=-u<0$ use
+\[
+ \frac{e^{-u/2}-1+u/2}{u^2}
+ =\tfrac14\int_0^1(1-t)e^{-tu/2}\,dt,
+\]
+which decreases in $u$. At $R_0$ the desired inequality follows from $R_0^2-2cR_0+4c<0$. For $u>R_0$ the excess of the left side of \eqref{scalar} over its right side is at most $u^2-2cu+4c\le u(u-R_0)$ by the same endpoint inequality and $2c>R_0$. Define
+\[
+ G(t)=e^{-t}(t/\mathrm e+4/\mathrm e^2).
+\]
+For $u\ge t\ge0$, $u(u-t)e^{-u}\le G(t)$ by maximizing $v e^{-v}$ and $v^2e^{-v}$ separately for $v=u-t$. Both inequalities of Lemma~\ref{tails} now give
+\[
+ V_N-B_L\le4c(\E e^{X/2}-1)+G(R_0)\E e^{-X}
+ \le512G(R_0)<0.00038 .
+\]
+On the other hand $|\E X|=|S(B)-S(E)|\le S(BE)\le\ln512<c$ by Araki--Lieb. Thus $V_N\ge B_L+\ln^2512-2c\ln512>17$ by Jensen's inequality.
+
+\paragraph{Mode $I$.}
+Now $X$ is the self-information of an input eigenvalue, so $X\ge0$ and $\E e^X=\operatorname{rank}\rho_F\le512$. Consequently
+\[
+ -y^2\le V_I-B_L=\E X(X-2y)\le512G(2y)<0.24102,
+ \qquad B_L-y^2>70 .
+\]
+The upper bound drops the terms with $X<2y$. Combining the four modes, with $93.98<B_L<93.99$, gives
+\begin{equation}\label{single}
+ V_1^-=B_\ell\in(11.82364,11.82365),\qquad
+ V_1^+\le B_L+\max\{512G(16),512G(2y)\} .
+\end{equation}
+
+\section{Two correlated uses}
+In both constructions the signals are independent uniform states, independent of the two auxiliary inputs. Subscripts $0,1$ index the two uses. The routing labels on different uses are independent.
+
+\subsection{Below the single-use minimum}
+Use modes $C,T$ with auxiliary input $\zeta_{16}$. The second isometry is fixed pointwise by interchange of its outputs. Its erasure flag is readable at both ends, producing exactly the fair choice of companion placement described above. As the first isometry is complementary, the total spectral difference has law
+\[
+ Y_-=(r_0+r_1)\ell-s_0Z,\qquad p=1/5 ,
+\]
+with $Z$ independent of the routing flags. Indeed, reversing the first output direction alone is equivalent to reversing both, since the second output is symmetric. Thus $\E Y_-=2Q$, the additive maximum. Since $\E r_0s_0=7/8$ and $\E r_1s_0=0$,
+\[
+ v_-:=\tfrac12\Var Y_-= B_\ell+\tfrac12 W_2-\tfrac78\ell\Delta
+ \in(11.79098,11.79099),\qquad B_\ell-v_->0.03266 .
+\]
+These modes alone give the smaller channel asserted in Theorem~\ref{thm}.
+
+\subsection{Above the single-use maximum}
+Use modes $N,I$ with $\zeta_{256}$. The identity supplies the companion to the ordinary receiver of $\N_{256}$ precisely when $s_0=s_1$. In the frame of this ordinary receiver set $p=1/17$. Then
+\begin{align*}
+ Y_+&=(r_0+r_1)L+s_0 Z,\\
+ \mathcal L(Z\mid s_0,s_1)&=
+ \begin{cases}
+ \delta_{\ln2},&s_0=s_1,\\
+ (1-p)\delta_{\ln(1-p)}+p\delta_{\ln p},&s_0\ne s_1 .
+ \end{cases}
+\end{align*}
+The two types do not affect $Z$ conditional on the signs. Simultaneous sign reversal gives $\E s_0 Z=0$, so again $\E Y_+=2Q$. The dependence matters in the cross term. In fact $\E Z=\Delta$ and $\E s_0s_1 Z=\tau$. Since $\E(r_i\mid s_i)=a+z_i s_i$,
+\[
+ v_+:=\tfrac12\Var Y_+=B_L+c\Delta-y\tau+\tfrac12 W_2
+ \in(94.33069,94.33070).
+\]
+With the unrounded upper bound in \eqref{single}, $v_+-V_1^+>0.10855$. The negative contribution $-y\tau$ is necessary. Setting $z_I=0$ would eliminate that cost but allow $B_L+\ln^2512$ already in one use by a uniform auxiliary input, defeating this comparison.
+
+\paragraph{Arithmetic of the strict bounds.}
+All displayed decimal comparisons can be obtained with rational arithmetic. After extracting powers of two, for $1\le q\le2$ use $t=(q-1)/(q+1)$ and bound $\ln q$ by
+\[
+ 2\sum_{j=0}^{34}\frac{t^{2j+1}}{2j+1}
+ \quad\text{with nonnegative remainder at most}\quad
+ \frac{2t^{71}}{71(1-t^2)} .
+\]
+In $G(2y)$ use $e^{-2y}=2^{-13}$ exactly. In the other inverse powers of $\mathrm e$ substitute the lower bound $\sum_{j=0}^{12}1/j!$ for the base to obtain an upper bound. Since both witnesses maximize coherent information, $V_2^-/2\le v_-$ and $V_2^+/2\ge v_+$. This proves the variance assertions.
+
+\section{Operational consequence}
+For either witness, purify the fixed input to $\C^{\otimes2}$. Both $v_\pm$ are positive. Apply Can and Wilde \cite[Theorem 6.3, Eq.~(6.13)]{CW} to $m$ repetitions of this block channel. Their entanglement transmission bound allows an arbitrary fixed pure reference--input state with positive coherent-information variance. The auxiliary reference marginal need not equal the marginal of the maximally entangled logical state. Converting bits to nats multiplies the mean by $\ln2$ and the variance by $(\ln2)^2$. For $v=v_-$ below $1/2$ and $v=v_+$ above $1/2$ this gives
+\[
+ \ln M^*(2m,\eps)\ge 2mQ+\sqrt{2mv}\,\Phi^{-1}(\eps)-O_\eps(\ln m).
+\]
+Here the channel and input are fixed before $m$ grows. An odd final use may be ignored at a cost of $Q$ in the centering. Therefore the liminf in Theorem~\ref{thm} is at least $\sqrt v\,\Phi^{-1}(\eps)$. For the negative quantile the smaller standard deviation improves the bound, and for the positive quantile the larger one does. This finishes the proof.
+
+The improvement is of order $\sqrt n$ in total log-dimension. The single-use achievability statement remains valid. We obtain neither an exact dispersion nor a failure of convergence. No conclusion follows at $\eps=1/2$, where the Gaussian term vanishes. The dimensions are fixed but large, and the argument gives no useful finite threshold for the improvement.
+
+\paragraph{Disclosure.}
+OpenAI Codex assisted with derivation, drafting and internal checks. This review preprint has not undergone external peer review. Finite computations check selected matrices and scalar comparisons. The general channel inequalities and the reduction to coding rely on the analytical arguments and the cited coding theorem.
+
+\begin{thebibliography}{9}
+\bibitem{TBR} M. Tomamichel, M. Berta and J. M. Renes,
+Quantum coding with finite resources,
+\href{https://doi.org/10.1038/ncomms11419}{Nature Communications \textbf{7}, 11419 (2016)}.
+\bibitem{Dev} I. Devetak, The private classical capacity and quantum capacity of a quantum channel, \href{https://arxiv.org/abs/quant-ph/0304127}{arXiv:quant-ph/0304127}.
+\bibitem{DS} I. Devetak and P. W. Shor, The capacity of a quantum channel for simultaneous transmission of classical and quantum information, \href{https://arxiv.org/abs/quant-ph/0311131}{arXiv:quant-ph/0311131}.
+\bibitem{Bad} P. Badzi\k{a}g, K. Horodecki, M. Horodecki, J. Jenkinson and S. J. Szarek,
+Bound entangled states with extremal properties,
+\href{https://arxiv.org/abs/1309.7992v2}{arXiv:1309.7992v2}.
+\bibitem{SY} G. Smith and J. Yard, Quantum communication with zero-capacity channels,
+\href{https://arxiv.org/abs/0807.4935v2}{arXiv:0807.4935v2}.
+\bibitem{CW} M. Can and M. M. Wilde, One-shot entanglement generation and distillation via Petz recovery and binary hypothesis testing,
+\href{https://arxiv.org/abs/2610.31501v1}{arXiv:2610.31501v1} (2026).
+\end{thebibliography}
+\end{document}

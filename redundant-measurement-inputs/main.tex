@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={A logarithmic cost of redundant inputs in the Gaussian approximation for measurement channels},pdfauthor={Jinfu Gu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\id}{\mathbf 1}
+\title{A logarithmic cost of redundant inputs in the Gaussian approximation for measurement channels}
+\author{Jinfu Gu}
+\date{\small Review preprint \quad 26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a measurement channel that can transmit every one of its $d$ labels without error, the optimal entanglement-assisted message count depends only on $d$, the blocklength and the error tolerance. Its optimized single-use Gaussian approximation can nevertheless detect a redundant input dimension. With natural logarithms and $z=\Phi^{-1}(\varepsilon)>0$, whenever the input dimension $m$ exceeds $d$, the total excess is $(z^2/4)\ln n+O(1)$. Its leading coefficient is independent of the number and the action of the extra directions. At minimal input dimension the excess is bounded. We prove the upper bound for arbitrary purifications by charging the spectral variance to the mutual information deficit.
+\end{abstract}
+
+\section{The distinction between the two optimizations}
+Let $E_1,\ldots,E_d$ be a positive operator valued measure on $\mathbb C^m$, $d\ge2$, and $\mathcal N$ its channel with classical outcome $Y$. Assume each $E_y$ has eigenvalue one. There are then orthonormal vectors $e_y$ with $E_x e_y=\delta_{xy}e_y$, since all other effects annihilate an eigenvector of eigenvalue one. In particular $m\ge d$. We allow arbitrary action on the orthogonal complement.
+
+Use natural logarithms, $0<\varepsilon<1$ fixed, and $z=\Phi^{-1}(\varepsilon)$ for the standard normal distribution function $\Phi$. On a purification of each single-use input $\rho$ let $\omega_{RY}$ be the reference--output state, $\tau=\omega_R\otimes\omega_Y$, and write
+\[
+ I=\tr\omega(\log\omega-\log\tau),\qquad
+ V=\tr\omega(\log\omega-\log\tau-I\id)^2,\qquad
+ G_n=\sup_\rho\{nI+z\sqrt{nV}\}.
+\]
+Logarithms are evaluated on supports and extended by zero on kernels. Fang and Song \cite[Theorem 1.1]{FS} compare this optimization with the logarithm of the entanglement-assisted message count to accuracy $O(\ln n)$. We determine the difference to bounded error for the class above. The reference in $G_n$ purifies the actual input. Replacing coherent combinations of input letters by independent classical labels can change the answer.
+
+\begin{theorem}\label{main}
+For $n$ independent parallel uses and average error at most $\varepsilon$, the optimal message count with preshared entanglement satisfies
+\[
+ M_{\rm ea}^*(n,\varepsilon)=\left\lfloor \frac{d^n}{1-\varepsilon}\right\rfloor .
+\]
+With $z_+=\max(z,0)$,
+\[
+ \ln M_{\rm ea}^*(n,\varepsilon)-G_n
+ =-\id_{\{m>d\}}\,\frac{z_+^2}{4}\ln n+O_{m,d,\varepsilon}(1).
+\]
+In particular two channels that simulate each other by local input preprocessing can have different logarithmic corrections relative to $G_n$.
+\end{theorem}
+
+For the count, write $B_{a,y}$ for Bob's subnormalized state given message $a$ and outcome string $y$. Absence of signalling before receiving $y$ gives $\sum_y B_{a,y}=B$ independent of $a$. Thus for each decoding measurement $\{D_{a|y}\}_a$,
+$\sum_a\tr D_{a|y}B_{a,y}\le\tr B=1$. Summing over strings bounds average success by $d^n/M$. Transmit $d^n$ messages perfectly using the deterministic directions and always decode among those messages. This attains the bound for $M\ge d^n$. The channel can be obtained by first measuring locally and submitting a deterministic letter to a noiseless $d$-letter measurement channel. Conversely the latter can be simulated using the $e_y$.
+
+\section{The information deficit controls the second moment}
+Write $\omega=\bigoplus_y A_y$ on the reference, $B=\sum_y A_y$, $p_y=\tr A_y$. We may take $\dim R=m$. For positive eigenpairs $A_y u=\lambda u$ and $Bv=\mu v$, assign mass $\lambda|\langle u,v\rangle|^2$ to $(y,u,v)$, using orthonormal eigenbases. These masses sum to one since $\operatorname{supp}A_y\subseteq\operatorname{supp}B$. Put $Z=\ln(\mu/\lambda)$, $L_y=\ln(dp_y)$ on this probability space. Expansion under the trace, including both orders of the mixed term in the square, gives
+\[
+ I=\ln d-\E Z-\E L_Y,\qquad V=\operatorname{Var}(Z+L_Y).
+\]
+This calculation does not require simultaneous diagonalization.
+Since $A_y\le B$, we have $A_yB^{-1}A_y\le A_y$ on the support of $B$ by squaring $B^{-1/2}A_y B^{-1/2}\le \id$. Consequently
+\[
+ \E e^{-Z}=\sum_y\tr A_yB^{-1}A_y\le1,\qquad
+ 0\le\E f(Z)\le h:=\E Z,\quad f(x)=x+e^{-x}-1 .
+\]
+The deficit is $\delta=\ln d-I=h+D(p\|\mathrm{unif})\ge0$. Uniform deterministic letters yield $I=\ln d,V=0$, settling $z\le0$.
+
+\begin{lemma}\label{moment}
+For fixed $m,d$ there exists $C$ such that for every input and $T\ge2$,
+\[
+ V\le (T+C)\delta + CT e^{-T}.
+\]
+\end{lemma}
+\begin{proof}
+For $x\le 0$ we have $x^2\le 2f(x)$. On $[0,2]$ the ratio extends continuously. For $x\ge2$, $x^2\le(x+2)(x-1)\le(x+2) f(x)$. Hence
+\[
+ x^2\le(T+C_0) f(x)+(x-T)_+ f(x)
+\]
+with an absolute constant. For $Z>T$, $\lambda=\mu e^{-Z}\le e^{-Z}$ and $f(Z)\le Z$. Each spectral term in the expectation of the last summand is bounded by $\sup_{x>T}e^{-x}(x-T)x=O(Te^{-T})$. There are at most $dm^2$ terms. This bounds $\E Z^2$ by $(T+C_0)h+O_{m,d}(Te^{-T})$.
+
+To keep the coefficient of $T$ equal to one, use the first absolute moment for the mixed term. On $|x|\le1$ we have $|x|\le C_1\sqrt{f(x)}$, and outside it $|x|\le C_1 f(x)$. Thus $\E|Z|\le C_1(\sqrt h+h)$. For small $\delta$, Pinsker's inequality implies $\max_y|L_y|\le C_d\sqrt\delta$ since $p$ lies near the uniform distribution. Both $\E L_Y^2$ and $|\E Z L_Y|$ are then $O_d(\delta)$. For $\delta$ bounded away from zero the entire variance is uniformly bounded, by the preceding second-moment estimate at $T=2$, $h\le\ln d$ and boundedness of $p\ln^2(dp)$ for $0\le p\le1$ with the continuous extension. Enlarging $C$ proves the claim.
+\end{proof}
+
+Let $z>0$. With $T=\ln n$ and $u=n\delta$, Lemma~\ref{moment} gives
+\[
+ G_n-n\ln d\le\sup_{u\ge0}\{-u+z\sqrt{(T+C)u+CT}\}
+ \le \tfrac{z^2}4(T+C)+\frac{CT}{T+C}.
+\]
+The second inequality is completion of the square. For $m=d$ the measurement is projective in the basis $e_y$. Each nonzero $A_y$ has rank one, so $\lambda=p_y$ and $Z+L_y=\ln(d\mu)$. The marginal of $\mu$ weights each eigenvalue by itself. Here $I=S(B)$ and $\delta=D(B\|\id/d)$. The same local logarithm estimate for the eigenvalue vector gives $V\le C_d\delta$ globally, proving $G_n-n\ln d=O(1)$ in this case.
+
+\section{A matching purification}
+For $m>d$, choose a unit vector $e_*$ perpendicular to all $e_y$ and put $r_y=\langle e_*|E_y|e_*\rangle$. Relabel so that $r_1=\min_y r_y$. Thus $r=1-r_1\ge1-1/d$. Prepare
+\[
+ d^{-1/2}\left(\ket{1}_R\big(\sqrt{1-t}\ket{e_1}+\sqrt t\ket{e_*}\big)
+ +\sum_{j=2}^d\ket{j}_R\ket{e_j}\right).
+\]
+All cross terms between the deterministic directions and the complement vanish under each effect. The reference is uniform on its $d$-dimensional support. The joint law of the reference label and the output has mass $(1-tr)/d$ at $(1,1)$, $tr_y/d$ at $(1,y)$ for $y\ne1$, and $1/d$ at $(j,j)$ for $j\ge2$.
+
+Put $w=tr/d$. The rare events have total mass $w$ and conditional law $q_y=r_y/r$ for $y\ne1$. There $Z=\ln(1/w)-\ln d-\ln q_y$ almost surely. The last two terms have uniformly bounded first and second moments since $\sum_{q_y>0}q_y\ln^2 q_y\le 4(d-1)/e^2$. On other events $Z=O(w)$ and $L_y=O(w)$ everywhere. Therefore
+\[
+ \delta=w\ln(1/w)+O(w),\qquad V=w\ln^2(1/w)+O(w\ln(1/w)).
+\]
+Taking $w=z^2/(4n)$, feasible for all sufficiently large $n$, gives
+$nI+z\sqrt{nV}=n\ln d+(z^2/4)\ln n+O(1)$.
+This proves Theorem~\ref{main}. Even repeating one noiseless letter as an extra input direction has the stated effect. The correction measures the choice of Gaussian benchmark and entails no gain in the operational count.
+
+\paragraph{Review and assistance.}
+OpenAI Codex assisted with the derivation, drafting and internal checks. The finite tests address the spectral representation and the example, not the uniform asymptotic estimate. This review preprint has not undergone external peer review.
+\begin{thebibliography}{9}
+\bibitem{FS} K. Fang and Z. Song, Second-order entanglement-assisted classical capacity, \href{https://arxiv.org/abs/2612.20511v1}{arXiv:2612.20511v1}, Theorem 1.1.
+\end{thebibliography}
+\end{document}

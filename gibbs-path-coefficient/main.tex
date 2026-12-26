@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=26mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={The leading conditional mutual information coefficient along quantum Gibbs paths},pdfauthor={Jinfu Gu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\M}{\mathcal M}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\I}{I(A:C\mid B)}
+\title{The leading conditional mutual information coefficient along quantum Gibbs paths}
+\author{Jinfu Gu}
+\date{\small Review preprint \quad 26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Wada proved that conditional mutual information can vanish to arbitrarily high order along paths whose distance to exact Markov states is linear. We compute its first nonzero term for Gibbs paths with two binary endpoints coupled to orthogonal subspaces of a finite-dimensional quantum system. If the first nonzero matrix amplitude between the subspaces occurs in the $\ell$th power of the middle Hamiltonian, the order is exactly $2\ell+4$. The coefficient is a positive scalar integral times the squared Hilbert--Schmidt norm of this amplitude divided by the middle dimension. Destructive interference can raise the order above the prediction from the underlying graph. A commutator test gives a quantitative trace-distance lower bound against all exact Markov decompositions.
+\end{abstract}
+
+\section{The question and a family of paths}
+Write $S(\rho)=-\tr\rho\log\rho$ with natural logarithms. On fixed finite-dimensional systems let
+\[
+ I_\rho=\I_\rho=S(AB)+S(BC)-S(B)-S(ABC),\qquad
+ \Delta(\rho)=\inf_{\sigma\in\M}\tfrac12\norm{\rho-\sigma}_1 ,
+\]
+where $\M$ consists of states on these same systems with $I_\sigma=0$.
+Small $I_\rho$ controls the fidelity of recovery from a marginal \cite{FR}. The output of a recovery map need not itself belong to $\M$. Ibinson, Linden and Winter \cite{ILW} studied the separation from the relative entropy distance to Markov chains. Here the metric is trace distance and the issue is whether any power works in every dimension. Salzmann, Bergh and Datta \cite[Eq.~(8.1)]{SBD} asked about a power bound with polynomial dimension dependence. Wada \cite[Theorem 2.1]{Wada} answered this question negatively, even allowing arbitrary dimension-dependent prefactors. The later metadata record of He \cite{He} concerns a positive modulus at fixed dimension.
+
+Our main result is Theorem~\ref{expansion} in Section~4. It identifies the order and coefficient from the first nonzero propagation amplitude. Appendix A of \cite{Wada} reports coefficients for three small path sizes and mentions a separate sharp-path manuscript, which we have not been able to consult. Our analysis treats arbitrary finite self-adjoint hopping matrices and orthogonal endpoint subspaces, including cancellation between paths. We make no priority claim for the special path coefficients. Sections~1--3 revisit Wada's path obstruction with weighted hopping, retaining the cut argument of \cite{Wada} and giving explicit constants from a dynamical commutator. We include the negative answer below as context for the sharper expansion.
+
+Let $A,C$ be bits represented by qubits in their standard bases, $Z=\operatorname{diag}(1,-1)$, and $B=\mathbb C^m$ with basis $|j\rangle$, $1\le j\le m$. Suppress identity factors. Set
+\[
+ P_j=|j\rangle\langle j|,\quad
+ T=\sum_{j=1}^{m-1}\frac{\sqrt{j(m-j)}}{m}
+ (|j\rangle\langle j+1|+|j+1\rangle\langle j|),\quad
+ H=Z_A P_1+T+P_m Z_C.
+\]
+\begin{theorem}\label{main}
+Let $m\ge2$, $D=4m$, $r=1/16$, and $\rho_m(t)=e^{tH}/\tr e^{tH}$. For $0<t\le r/2$,
+\begin{equation}\label{bounds}
+ \Delta(\rho_m(t))\ge \frac{t}{16D(6+2\pi m)},\qquad
+ I_{\rho_m(t)}\le 8(t/r)^{2m+2}.
+\end{equation}
+For fixed $m$ the two orders at zero are exactly $1$ and $2m+2$, respectively.
+\end{theorem}
+
+\begin{corollary}\label{neg}
+Even on these full-rank states, no $\alpha>0$ and function $K$ finite at every dimension satisfy $\Delta(\rho)\le K(D)I_\rho^\alpha$ universally.
+\end{corollary}
+\begin{proof}
+Choose $m$ with $(2m+2)\alpha>1$, fix it, divide the proposed inequality by $t$, and take $t\downarrow0$ in \eqref{bounds}. The left side stays bounded away from zero and the right side tends to zero. No bound on the growth of $K$ has been used.
+\end{proof}
+
+\section{A quantitative version of the cut argument}
+Give the left endpoint term, the $m-1$ hopping terms and the right endpoint term independent real coefficients $x_0,\ldots,x_m$ in the exponent. The resulting conditional mutual information is real analytic near the origin since all marginals there are positive definite.
+It vanishes if any one coefficient is zero. Removing an endpoint makes that bit independent. Removing an internal edge splits $B$ as a direct sum. In the left block $C$ is independent, and in the right block $A$ is independent. The block label belongs to $B$, so its Shannon entropy cancels from the four entropies.
+
+By strong subadditivity the function is nonnegative on both sides of each of these coordinate hyperplanes. Its normal derivative therefore also vanishes on each hyperplane. Every nonzero Taylor monomial contains $\prod_{j=0}^m x_j^2$. Setting all coefficients to $t$ gives the required order of vanishing.
+
+For the uniform constant let $\tau$ denote normalized trace, and let $\mathcal E_X$ trace out the complement of $X$ with normalized trace. The maximum absolute row sum gives $\norm H\le2$, where the norm without subscript is the operator norm. On $|z|\le r$ put
+\[
+ L_X(z)=\frac{\mathcal E_X(e^{zH})}{\tau(e^{zH})},\qquad u=e^{2r}-1<1/7 .
+\]
+The numerator and denominator differ from their values at zero by at most $u$, by contractivity of normalized partial trace. Thus $\norm{L_X-\id}\le 2u/(1-u)<1/3$. On the real axis the entropy is $\log d_X-\tau_X(L_X\log L_X)$, where $d_X=\dim X$. The power series for the logarithm extends the second term analytically to the disk with modulus bounded by $(4/3)\log(3/2)<1$. The four constant logarithms cancel. Cauchy's estimate with bound $4$ and the geometric tail for $t/r\le1/2$ give \eqref{bounds} for $I$.
+
+\section{One test for all Markov decompositions}
+For a Hermitian $K$ on $ABC$ form three operators on $B$,
+\[
+ B_K=\mathcal E_B(K),\qquad X_K=\mathcal E_B(Z_A K),\qquad
+ Y_K=\mathcal E_B(Z_C K).
+\]
+Each map contracts the operator norm. The following identity tests the exact structure even when the competing state is quantum at both endpoints.
+\begin{lemma}\label{comm}
+For $K=\log\sigma$ with $\sigma\in\M$ of full rank and every $s\in\mathbb R$,
+\[
+ [e^{is B_K}X_K e^{-is B_K},Y_K]=0 .
+\]
+\end{lemma}
+\begin{proof}
+By the equality structure in \cite[Theorem 6]{HJPW},
+$B=\bigoplus_b L_b\otimes R_b$ and
+$\sigma=\bigoplus_b p_b\sigma_{A L_b}\otimes\sigma_{R_b C}$.
+In each block the logarithm is a scalar plus the two local logarithms. Since $\tr Z=0$, $X_K$ acts only on $L_b$ and $Y_K$ only on $R_b$. The two summands of $B_K$ apart from the scalar act on separate factors. Consequently the conjugation preserves the left algebra in each block.
+\end{proof}
+
+Consider more generally a fixed self-adjoint $T$ on $B$ and two orthogonal projections $P,Q$ with $PQ=0$. Write $\rho(t)$ for the normalized exponential of $t(T+Z_A P+QZ_C)$. For its logarithm the three operators are $tT$ plus a scalar, $tP$, and $tQ$. For any fixed real $v$ define
+\[
+ \kappa(v)=\norm{[e^{ivT}P e^{-ivT},Q]} .
+\]
+\begin{lemma}\label{distance}
+If $\kappa(v)>0$, then for $t>0$ sufficiently small,
+\[
+ \Delta(\rho(t))\ge \frac{\kappa(v)t}{8D(6+2|v|)} .
+\]
+It suffices that $t\le1$ and $\lambda_{\min}(\rho(t))\ge1/(2D)$.
+\end{lemma}
+\begin{proof}
+Let $\epsilon=\frac12\norm{\rho(t)-\sigma}_1$ for $\sigma\in\M$. If $\epsilon<1/(8D)$, the operator norm difference is at most $2\epsilon$, so $\sigma\ge\id/(4D)$. Put $h=\norm{\log\rho(t)-\log\sigma}$. Subtract the integral representations of the logarithms and use the resolvent identity to get
+\[
+ h\le2\epsilon\int_0^\infty(1/(4D)+x)^{-2}\,dx=8D\epsilon.
+\]
+Each logarithmic coefficient changes by at most $h$. For $h\le t$ choose $s=v/t$. Duhamel's integral bounds the change of the conjugating unitary by $|s|h$. Conjugating $tP$ first and then replacing it changes the evolved coefficient by at most $(1+2|v|)h$. The competing evolved coefficient has norm at most $2t$. Subtracting the zero commutator from Lemma~\ref{comm} gives
+\[
+ t^2\kappa(v)\le 2t(1+2|v|)h+4th .
+\]
+This proves the claim. For $h>t$ the logarithm estimate suffices directly. For $\epsilon\ge1/(8D)$ the conclusion follows from $\kappa(v)\le 2$ and $t\le1$. This last case covers all singular competitors.
+\end{proof}
+
+For the path, identify $|j\rangle$ with the normalized symmetric vector of weight $j-1$ on $m-1$ bits. Flipping one bit between consecutive weights has matrix element $\sqrt{j(m-j)}$ for the sum of the bit flips, by counting the $m-j$ possible upward and $j$ downward flips. Thus $mT$ is the restriction of $\sum_i X_i$, with $X_i$ a Pauli flip. The flips commute and hence
+\[
+ |\langle m|e^{im\theta T}|1\rangle|^2=\sin^{2(m-1)}\theta.
+\]
+Choose $\theta\in(0,\pi/2)$ making this probability $1/2$. The commutator of two rank-one projections with squared overlap $q$ has norm $\sqrt{q(1-q)}$, by restriction to their span. Taking $v=m\theta$ gives $\kappa(v)=1/2$. Since $\rho_m(t)\ge e^{-4t}\id/D$, Lemma~\ref{distance} proves the first inequality in \eqref{bounds}. Perfect transfer would give a zero commutator. The choice of an intermediate overlap is essential. The maximally mixed state belongs to $\M$ and gives the upper bound $\Delta=O_m(t)$ by differentiability.
+
+\section{The first nonzero entropy coefficient}
+The exponent can be computed even when amplitudes along paths of equal length cancel. Write $\norm{\cdot}_2$ for the Hilbert--Schmidt norm and $[u^a]$ for Taylor coefficient extraction.
+\begin{theorem}\label{expansion}
+For the general $T,P,Q$ above let $\ell=\min\{j\ge1:PT^jQ\ne0\}$. If no such $j$ exists then $\rho(t)\in\M$ for all real $t$. Otherwise $\Delta(\rho(t))=\Theta(t)$ as $t\downarrow0$, and
+\begin{align}
+ I_{\rho(t)}&=\frac{\norm{PT^\ell Q}_2^2}{m}\,c_{\ell+2}\,t^{2\ell+4}
+       +O(t^{2\ell+5}),\label{leading}\\
+ c_n&=\int_0^1\left([u^n]\frac{e^u-1}{1+s(e^u-1)}\right)^2ds>0 .
+\end{align}
+The constants in these asymptotics may depend on $T,P,Q,m$.
+\end{theorem}
+\begin{proof}
+If all the powers vanish between the two subspaces, the span of the images of $T^jQ$, $j\ge0$, reduces $T$ and is orthogonal to the image of $P$. Splitting off this subspace gives one independent endpoint in each block. Otherwise $Pe^{-ivT}Q$ has a nonzero leading coefficient of degree $\ell$, so its norm lies strictly between zero and one for small enough nonzero $v$. Two commuting projections have a product of norm zero or one. Thus $\kappa(v)>0$ and the distance assertion follows from Lemma~\ref{distance} and comparison with the maximally mixed state.
+
+For the expansion, take independent uniform signs $a,b$ and put
+$K=zT$, $V=e^{K+axP+byQ}$, $f(U)=\tr U\log U$.
+In the endpoint basis the four blocks are $V/(4\E\tr V)$. Computing the marginal entropies gives
+\begin{equation}\label{diff}
+ (\E\tr V)I=\E f(V)-\E_b f(\E_a V)-\E_a f(\E_b V)+ f(\E V).
+\end{equation}
+All normalization terms cancel. The right side is even in $x,y$ separately and vanishes on either coordinate axis. Its Taylor coefficients are sums of traces of words in $T,P,Q$ by the convergent series at the identity. Each nonzero cyclic word involving both projections needs a run of at least $\ell$ copies of $T$ in each direction between them. The only possible monomial at the lowest total degree is $x^2y^2z^{2\ell}$.
+
+Set $E=e^K$, $L=D\exp_K$, $J=D\log_E=L^{-1}$ and $U_R=D^2\exp_K[R,R]/2$. Use the bilinear pairing $\langle X,Y\rangle=\tr(XY)$. The derivatives $L,J$ are self-adjoint for this pairing, and $\langle X,D^2\exp_K[Y,Z]\rangle$ is symmetric in all three arguments by differentiation of $\tr e^K$. Put
+$V_b=e^{K+byQ}$ and $B_b=D\exp_{K+byQ}[P]$.
+Since $D^2 f_V[H,H]=\langle H,D\log_V[H]\rangle$, the quadratic coefficient in $x$ on the right of \eqref{diff} is
+\[
+ \tfrac12\left(\E_b\langle B_b,P\rangle-
+ \langle \E_b B_b,D\log_{\E_b V_b}[\E_b B_b]\rangle\right).
+\]
+Indeed the first derivative terms from second-order variations cancel in each sign average, and $D\log_{V_b}[B_b]=P$.
+Write $\E_b B_b=LP+y^2 B_2+O(y^4)$. Since $\log(\E_b V_b)=K+y^2 JU_Q+O(y^4)$, differentiating the inverse operator gives
+\[
+ D\log_{\E_b V_b}=J-y^2 J D^2\exp_K[JU_Q,J(\,\cdot\,)]+O(y^4).
+\]
+The two cross terms in the quadratic form give $2\langle P,B_2\rangle$ and the inverse variation gives $-2\langle U_P,JU_Q\rangle$. Hence the coefficient of $x^2y^2$ is
+\begin{equation}\label{pair}
+ \langle U_P,JU_Q\rangle-\tfrac12\langle P,B_2\rangle
+ =\langle U_P,JU_Q\rangle-[x^2y^2]\tr e^{K+xP+yQ},
+\end{equation}
+using $\partial_x\tr e^{K+xP+yQ}=\tr(Pe^{K+xP+yQ})$.
+
+For commuting left and right multiplication by $K$, the symbol of $L$ is
+$D(u,v)=(e^u-e^v)/(u-v)$, with its removable singularity filled in. Define
+\[
+ R(u,v)=\sum_{i,j\ge0}\frac{u^iv^j}{(i+j+2)!}.
+\]
+Words in $U_P$ are $K^i P K^h P K^j/(i+h+j+2)!$. At degree $2\ell$ in $z$, any $h>0$ leaves too few letters for the two crossings. Keeping $h=0$ replaces $U_P$ by $R$ applied to $P$, since $P^2=P$. The same holds for $Q$. Moving the left and right multiplications across the trace interchanges them and preserves $R$. Thus the first term in \eqref{pair} contributes
+\[
+ \norm{PT^\ell Q}_2^2 [u^\ell v^\ell] R(u,v)^2/D(u,v).
+\]
+In the second term the only contributing words are the $2\ell+4$ distinct rotations of $P^2T^\ell Q^2T^\ell$. Their total contribution before subtraction is $\norm{PT^\ell Q}_2^2/(2\ell+3)!$.
+
+Use $uvR=1+uD-e^u=1+vD-e^v$. Multiplying the two expressions and dividing by $D$ gives a term $uvD$ whose coefficient at $u^{\ell+2}v^{\ell+2}$ cancels the rotation contribution. The terms $u(1-e^v)+v(1-e^u)$ have zero coefficient there. What remains is the same coefficient of $(e^u-1)(e^v-1)/D$. Finally
+\[
+ D(u,v)^{-1}=\int_0^1\frac{ds}{(1+s(e^u-1))(1+s(e^v-1))}
+\]
+by the divided difference of the logarithm. The denominators stay uniformly away from zero near the origin. Extracting coefficients inside the integral gives $c_{\ell+2}$, positive since the squared polynomial has value $1/((\ell+2)!)^2$ at $s=0$. Set $x=y=z=t$ and divide by $\E\tr V=m+O(t)$ to obtain \eqref{leading}.
+\end{proof}
+
+For the path, $\ell=m-1$ and $\norm{P_1T^{m-1}P_m}_2^2=((m-1)!/m^{m-1})^2$, by multiplying the successive weights. This completes Theorem~\ref{main}. Along this curve alone $\Delta=\Theta_m(I^{1/(2m+2)})$. An optimal exponent valid on the whole state space in each fixed dimension remains undetermined.
+
+\paragraph{Cancellation check.}
+On four vertices use endpoints $1,4$ and symmetric hoppings $T_{12}=T_{13}=T_{24}=1$, $T_{34}=-1$, with $T_{22}=1/3$ and other unspecified entries zero. The two length-two walks cancel and $(T^3)_{14}=1/3$. The first term is $t^{10}/1209600$. This example distinguishes matrix propagation from graph distance.
+
+\paragraph{Review and assistance.}
+OpenAI Codex assisted with the derivations, drafting and internal checks. Finite rational series checks do not establish the all-dimension argument. This review preprint has not undergone external peer review.
+\begin{thebibliography}{9}
+\bibitem{HJPW} P. Hayden, R. Jozsa, D. Petz and A. Winter, Structure of states which satisfy strong subadditivity of quantum entropy with equality, \href{https://arxiv.org/abs/quant-ph/0304007}{arXiv:quant-ph/0304007}.
+\bibitem{ILW} B. Ibinson, N. Linden and A. Winter, Robustness of quantum Markov chains, \href{https://arxiv.org/abs/quant-ph/0611057}{arXiv:quant-ph/0611057}.
+\bibitem{FR} O. Fawzi and R. Renner, Quantum conditional mutual information and approximate Markov chains, \href{https://arxiv.org/abs/1410.0664}{arXiv:1410.0664}.
+\bibitem{SBD} R. Salzmann, B. Bergh and N. Datta, Robustness of fixed points of quantum channels and application to approximate quantum Markov chains, \href{https://arxiv.org/abs/2405.01532}{arXiv:2405.01532}.
+\bibitem{Wada} K. Wada (Zenodo attribution), No Dimension-Uniform H\"older Stability for Exact Quantum Markov Chains, research draft, 14 November 2026, \href{https://doi.org/10.5281/zenodo.24219307}{doi:10.5281/zenodo.24219307}.
+\bibitem{He} Z. He, An effective dimension-dependent H\"older modulus for distance to exact quantum Markov states, \href{https://api.datacite.org/dois/10.5281/zenodo.24699613/activities}{DataCite metadata history for 10.5281/zenodo.24699613}. The publicly retained abstract is cited for the question only.
+\end{thebibliography}
+\end{document}
