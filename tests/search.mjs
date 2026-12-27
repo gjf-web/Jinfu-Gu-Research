@@ -24,6 +24,8 @@ for (const r of catalog) {
   test('Titles',r.title,r.slug);
   test('ZH topics',p.subject_zh,r.slug);
   // Short file labels are indexed as body text, so this measures lookup, not generalization.
+  test('Paper URL',r.url,r.slug);
+  test('PDF URL',r.url.split(r.slug+'/')[0]+'papers/'+r.slug+'.pdf',r.slug);
   test('Slug words',r.slug.replaceAll('-',' '),r.slug);
 }
 for (const [slug,en,zh] of queries) {

@@ -47,3 +47,12 @@ The two original examples, `Q999 quantum` and `9999.99999 quantum`, each returne
 - The separate arXiv entry `2612.13091` has no local paper slug in arxiv.json. It remains accessible from the home page's arXiv section and is outside the 92 searchable entries.
 - Text ranking uses inverse document frequency, term coverage, topic and title weights, ordered phrases in the abstract and a bilingual vocabulary. The hand-written queries in the two TSV files have three columns in order, the target slug, English and Chinese. The fragment check uses the first five qualifying words from each abstract. Short labels are indexed as ordinary words.
 - After a catalog update, align the static rows, research.json, questions/problems.json and arxiv.json. Run `node scripts/build-search.mjs`, add paraphrases for any new slugs, then rerun the checks. Commit the generated search-index.js with the metadata change. Keep source identifiers in structured fields. Abstract text and equation labels cannot establish a problem number.
+
+## Discovery links and domain directory
+
+After updating the catalog, subject pages and bilingual query examples, run
+`python3 scripts/discovery.py --root ../root-site` with the separate domain repository
+checked out there. Omit --root to build only the archive. Repeat with --check
+to detect stale outputs. Review and deploy the archive before the domain homepage.
+The Chinese directory reuses the Chinese query fixtures as navigation hints. They
+are regression examples and cannot independently measure external search visibility.

@@ -1,5 +1,7 @@
 # Jinfu Gu | Research papers
 
+[按中文问题查找论文](https://gjf-web.github.io/Jinfu-Gu-Research/zh/)
+
 [PDF directory and academic records](https://gjf-web.github.io/Jinfu-Gu-Research/papers/)
 
 [Browse quantum open problems by topic](https://gjf-web.github.io/Jinfu-Gu-Research/topics/)

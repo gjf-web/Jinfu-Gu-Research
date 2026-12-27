@@ -189,7 +189,9 @@
   }
 
   function rank(raw) {
-    const {ids,text} = parse(raw);
+    // A pasted archive permalink or PDF identifies one record, even with a fragment.
+    const link = fold(raw).match(/^(?:https?:\/\/gjf-web\.github\.io\/jinfu-gu-research\/)?(?:papers\/([a-z0-9-]+)\.pdf|([a-z0-9-]+)\/(?:index\.html|record\.json)?)(?:[?#].*)?$/);
+    const {ids,text} = parse(link ? link[1] || link[2] : raw);
     const phrase = literal(text);
     const keys = terms(text);
     const needle = phrase.split(' ').filter(t=>!stop.has(t));
@@ -225,7 +227,7 @@
       }
       // A multiword phrase can normalize to a single concept (e.g. PEPS).
       if (matched && needle.length>=3) score *= phraseWeight(d.tokens,needle);
-      const exact = phrase && d.labels.includes(phrase);
+      const exact = phrase && (phrase===literal(d.row.id) || d.labels.includes(phrase));
       if (exact) score += 100;
       else if (phrase.length>=4 && d.labels.some(s=>s.includes(phrase))) score += 4;
       // IDs determine membership; text only breaks ties among their records.
