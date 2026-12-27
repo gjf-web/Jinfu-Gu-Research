@@ -59,7 +59,11 @@ for line in git('log','--reverse','--first-parent','--format=%H %cI','origin/mai
             else:
                 tag=re.search(r'<meta [^>]*name="citation_pdf_url"[^>]*>',raw)
                 if tag:
-                    url=BeautifulSoup(tag[0],'html.parser').meta['content']
+                    meta=BeautifulSoup(tag[0],'html.parser').meta
+                    url=meta['content']
+                    # A colocated mirror is metadata, not a new manuscript edition.
+                    if url==base+k+'/paper.pdf' and meta.get('data-edition-url'):
+                        url=meta['data-edition-url']
                     if url!=front.get(k):changed[k]=url
     for k,paths in pdfs.items():
         if k not in front and k not in changed and 'papers/'+k+'.pdf' in paths:

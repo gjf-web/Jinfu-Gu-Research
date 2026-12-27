@@ -70,3 +70,18 @@ events unmatched. Do not infer a research date from either timestamp.
 Review source roles in research.json before classifying a direct problem entry.
 Check author order against the preprint and validate CITATION.cff against
 the CFF 1.2.0 schema when changing the catalogue citation.
+
+## Ordinary evidence releases
+
+Run `python3 scripts/evidence.py` after preparing public manuscript pages and
+their histories. Repeat with `--check` and run `python3 scripts/timeline.py --check`
+with full history after pushing. Keep the original file in papers/ and the
+catalogue URL. The local paper.pdf is an identical mirror for citation metadata.
+Do not treat a mirror as a manuscript revision. An external arXiv edition
+retains its versioned URL. Historical authors and versions can differ.
+
+Verify the per-paper bundles with `(cd evidence && shasum -a 256 -c bundles.sha256)`.
+Use an ordinary GitHub release at the verified commit. Attach the manifest,
+bundle checksums, consolidated archive and release checksums. Compare uploaded
+asset digests to local files before publishing. Issue a new tag for a new
+snapshot. Do not backdate the release or publish analytics or private inputs.

@@ -30,7 +30,7 @@ selected={
         'qutrit-propagators':'A fixed-rank example tests the continuity of intermediate maps on the full space.',
         'rank-five-collisions':'The inverse problem asks exactly which spectra produce the same observations.'}}
 def page(route,title,desc,body):
-    nav=''.join(f'<a href="../{r}/">{v}</a>' for r,v in [('featured','Selected papers'),('origins','Problem sources'),('timeline','Timeline'),('cite','Cite')] if route!=r)
+    nav=''.join(f'<a href="../{r}/">{v}</a>' for r,v in [('featured','Selected papers'),('origins','Problem sources'),('timeline','Timeline'),('evidence','Version evidence'),('cite','Cite')] if route!=r)
     write(route+'/index.html',f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} | Jinfu Gu</title>
 <link rel="canonical" href="{base}{route}/"><meta name="description" content="{e(desc)}">
