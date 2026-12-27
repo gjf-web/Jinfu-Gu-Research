@@ -682,7 +682,7 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
 - [Interior absolute continuity for the three-dimensional Anderson model under weak disorder](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/) · [Paper guide](anderson-interior/)<br>
   Can the weak-disorder argument for a uniform potential reach the middle of the band?<br>
   Spectral theory · 安德森谱理论<br>
-  Jinfu Gu · Integrated manuscript for review · Revision 11 · 17 December 2026 · [PDF](papers/anderson-interior-integrated-20261217-v11.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/#history)
+  Jinfu Gu · Integrated manuscript for review · Revision 11 · 17 December 2026 · [PDF](papers/anderson-interior-integrated-20261217-v11.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/#history) · [Uniform disorder companion, 27 December 2026](https://gjf-web.github.io/Jinfu-Gu-Research/papers/anderson-interior-accretive-20261227.pdf)
 - [Long-time quantum control landscapes and straight-line ascent](https://gjf-web.github.io/Jinfu-Gu-Research/singular-controls/) · [Paper guide](singular-controls/)<br>
   Can singular controls create nonglobal maxima at arbitrarily late times for generic pairs?<br>
   Quantum control · 奇异量子控制<br>

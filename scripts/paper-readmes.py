@@ -21,6 +21,7 @@ for p in json.loads(Path('research.json').read_text())['records']:
     assert Path('papers',key+'.pdf').exists()
     edition=p['identifiers']['arxiv']
     source=f' · [arXiv {edition}](https://arxiv.org/abs/{edition})' if edition else ''
+    companions=''.join(f"\n\n[Companion preprint · {md(a['title'])}]({a['url']})" for a in p.get('addenda',[]) if a.get('role')=='companion')
     save(file,f"""{header}
 # {md(p['question'])}
 
@@ -30,7 +31,7 @@ for p in json.loads(Path('research.json').read_text())['records']:
 
 {md(', '.join(p['authors']))} · Research preprint{source}
 
-[Read the PDF]({pdf}) · [Cite this preprint]({url}#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
+[Read the PDF]({pdf}) · [Cite this preprint]({url}#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json){companions}
 
 ## Result
 

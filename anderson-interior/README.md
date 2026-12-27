@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/anderson-interior.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+[Companion preprint · Accretive stability on interior bands of the three-dimensional Anderson model with uniform disorder](https://gjf-web.github.io/Jinfu-Gu-Research/papers/anderson-interior-accretive-20261227.pdf)
+
 ## Result
 
 For iid Anderson disorder in any dimension, an atomless component of positive weight implies almost sure simplicity of the singular spectrum. For every nonconstant site law, including Bernoulli, the active sites of a singular spectral fiber of finite multiplicity at least two have zero lower density almost everywhere.
