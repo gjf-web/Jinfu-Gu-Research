@@ -100,9 +100,27 @@ from collections import Counter
 print(len(papers),len(notes),len(seen),Counter(i['type'] for v in events.values() for i in v))
 print('No summary',[(k,i['time'][:10]) for k in papers for i in events[k] if i['type']!='companion_update' and not i.get('summary_at_display')][:12])
 
-policy=('Dates are committer timestamps on the public display repository main branch, UTC+08:00. '
+evidence=json.loads(P('deployments.json').read_text())
+def attach(x):
+    commit=x['commit'].split('/')[-1]
+    target=evidence['later_snapshot'].get(commit,commit)
+    proof=evidence['deployments'].get(target)
+    if not proof:
+        x['pages']={'match':'unverified'}
+        return
+    if target!=commit:
+        git('merge-base','--is-ancestor',commit,target)
+        if not x['files']:
+            path=x['snapshot'].split(commit+'/',1)[1]
+            assert path.startswith('notes/')
+            assert note_body(git('show',commit+':'+path).decode())==note_body(git('show',target+':'+path).decode())
+        for file in x['files']:
+            assert hashlib.sha256(git('show',target+':'+file['path'])).hexdigest()==file['sha256']
+    assert proof['deployed_commit']==target
+    x['pages']={'match':'same_commit' if target==commit else 'later_same_pdf' if x['files'] else 'later_same_note_body',**proof}
+policy=('Event times are committer timestamps on the public display repository main branch, UTC+08:00. '
         'They describe archive editions and companions. They do not establish discovery dates, '
-        'deployment times, proof validity or priority. Each summary belongs to its linked snapshot.')
+        'proof validity or priority. Pages times separately record GitHub deployment success. A later deployment with identical PDF bytes or unchanged note body (excluding display dates) is labelled explicitly.')
 labels={'first_display':'First display','edition_update':'Display edition updated',
         'companion_update':'Companion added or revised','editorial_update':'Editorial revision',
         'external_edition':'Selected arXiv edition changed'}
@@ -119,6 +137,7 @@ def link(f):
 def row(k):
     hist=events[k]
     for x in hist:
+        attach(x)
         if x['type']=='edition_update':
             if x.get('selected_pdf','').startswith('https://arxiv.org/'):
                 x['type']='external_edition'
@@ -171,8 +190,8 @@ a{{color:#1554a1;text-underline-offset:.2em}}article{{border-top:1px solid #b8c7
 article:target{{background:#edf5ff}}h1,h2,h3{{line-height:1.25}}h1{{font-size:clamp(2rem,6vw,3.1rem)}}
 time{{font-variant-numeric:tabular-nums}}li{{margin:.8em 0}}p{{margin:.5em 0}}ol{{padding-left:1.5em}}
 summary{{cursor:pointer;color:#1554a1}}input{{font:inherit;padding:.65em;width:100%;box-sizing:border-box}}small{{color:#475d70}}</style></head>
-<body id="top"><nav><a href="../">Papers</a> · <a href="../questions/">Questions</a> · <a href="#notes">Notes and review</a> · <a href="../timeline.json">JSON</a></nav>
-<h1>Public edition timeline</h1><p lang="zh-Hans">展示稿时间线按最近更新排序。时间取自公开展示仓库的提交记录，采用北京时间。各版结果以对应的历史快照为准。补充稿和编辑修订单独标记。</p>
+<body id="top"><nav><a href="../">Papers</a> · <a href="../questions/">Questions</a> · <a href="#notes">Notes and review</a> · <a href="../timeline.json">JSON</a> · <a href="../origins/">Problem sources</a> · <a href="../featured/">Selected papers</a></nav>
+<h1>Public edition timeline</h1><p lang="zh-Hans">展示稿时间线按最近更新排序。时间取自公开展示仓库的提交记录，采用北京时间。各版结果以对应的历史快照为准。部署成功时间来自 GitHub Pages。后续部署的同一 PDF 或相同札记正文单独标注，不能据此推断更早的上线时间。</p>
 <p>{policy}</p><input type="search" aria-label="Filter public editions" placeholder="Filter by topic, question, ID or date" oninput="for(let a of document.querySelectorAll('article'))a.hidden=!a.textContent.toLowerCase().includes(this.value.toLowerCase())">
 '''
 for group,title in [(papers,'Preprints'),(notes,'Notes and review manuscript')]:
@@ -188,6 +207,11 @@ for group,title in [(papers,'Preprints'),(notes,'Notes and review manuscript')]:
         html+=f'<p>First display <b>{p["first_display"][:10]}</b> · Last update <b>{p["latest_display_update"][:10]}</b> · <a href="../{k}/display-history.json">JSON</a></p><ol>'
         for x in p['events']:
             html+=f'<li>{stamp(x["time"])} · <b>{labels[x["type"]]}</b> · <a href="{x["commit"]}">Commit</a> · <a href="{x["snapshot"]}">Snapshot</a>'
+            evidence_item=x['pages']
+            if evidence_item['match']!='unverified':
+                tag='Pages deployment' if evidence_item['match']=='same_commit' else 'Later deployment · identical PDF' if evidence_item['match']=='later_same_pdf' else 'Later deployment · unchanged note body'
+                html+=f'<p><small>{tag} · {stamp(evidence_item["success_at"])} · <a href="{evidence_item["log"]}">Build log</a> · <a href="{evidence_item["statuses"]}">GitHub status</a></small></p>'
+            else:html+='<p>Deployment unverified</p>'
             if x.get('revision_note'):html+='<p>'+e(x['revision_note'])+'</p>'
             if x.get('summary_at_display'):
                 html+=f'<details><summary>{e(x["title"])}</summary><p>{e(x["summary_at_display"])}</p></details>'

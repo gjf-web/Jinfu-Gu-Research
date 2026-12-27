@@ -1,5 +1,9 @@
 # Research questions and source identifiers
 
+[Selected papers · 代表作](https://gjf-web.github.io/Jinfu-Gu-Research/featured/) · [Find by source · 原题反查](https://gjf-web.github.io/Jinfu-Gu-Research/origins/) · [How to cite · 引用](https://gjf-web.github.io/Jinfu-Gu-Research/cite/)
+
+Use the individual preprint citation for a result. The catalogue citation covers the collection. The [source index](https://gjf-web.github.io/Jinfu-Gu-Research/origins.json) distinguishes problem entries from related literature. The [timeline](https://gjf-web.github.io/Jinfu-Gu-Research/timeline.json) separates repository dates from Pages deployment evidence.
+
 [Public edition timeline · 展示稿时间线](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/) · [Timeline JSON](https://gjf-web.github.io/Jinfu-Gu-Research/timeline.json)
 
 [Find a paper by its research question](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [Question and source index (JSON)](https://gjf-web.github.io/Jinfu-Gu-Research/questions/problems.json)

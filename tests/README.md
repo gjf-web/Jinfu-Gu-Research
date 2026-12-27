@@ -56,3 +56,17 @@ checked out there. Omit --root to build only the archive. Repeat with --check
 to detect stale outputs. Review and deploy the archive before the domain homepage.
 The Chinese directory reuses the Chinese query fixtures as navigation hints. They
 are regression examples and cannot independently measure external search visibility.
+
+## Public evidence and reading routes
+
+Run `python3 scripts/timeline.py` with complete public Git history, then
+`python3 scripts/curate.py`. Repeat both with `--check` to detect drift.
+For new display revisions, look up the public commit in the repository's
+GitHub Pages deployments. Store its full SHA, the successful status timestamp
+(with UTC offset), job URL and statuses API URL in `deployments.json`.
+If only a later build is available, the explicit later_snapshot mapping
+requires a descendant commit with an identical paper PDF or unchanged note body excluding display dates. Leave unverified
+events unmatched. Do not infer a research date from either timestamp.
+Review source roles in research.json before classifying a direct problem entry.
+Check author order against the preprint and validate CITATION.cff against
+the CFF 1.2.0 schema when changing the catalogue citation.

@@ -1,5 +1,9 @@
 # Jinfu Gu | Research papers
 
+[Selected papers · 代表作](https://gjf-web.github.io/Jinfu-Gu-Research/featured/) · [Find by source · 原题反查](https://gjf-web.github.io/Jinfu-Gu-Research/origins/) · [How to cite · 引用](https://gjf-web.github.io/Jinfu-Gu-Research/cite/)
+
+Use the individual preprint citation for a result. The catalogue citation covers the collection. The [source index](https://gjf-web.github.io/Jinfu-Gu-Research/origins.json) distinguishes problem entries from related literature. The [timeline](https://gjf-web.github.io/Jinfu-Gu-Research/timeline.json) separates repository dates from Pages deployment evidence.
+
 [Public edition timeline · 展示稿时间线](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/) · [Timeline JSON](https://gjf-web.github.io/Jinfu-Gu-Research/timeline.json)
 
 [Eight English preprints · 八篇英文预印本](https://gjf-web.github.io/Jinfu-Gu-Research/notes/)
