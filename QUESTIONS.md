@@ -1212,12 +1212,12 @@ Jinfu Gu · Preprint · 13 December 2026
 
 Can singular controls create nonglobal maxima at arbitrarily late times for generic pairs?
 
-Assuming the index estimate, a fixed finite set of smooth modes gives exact local corrections with a square-root cost bound on bounded-energy terminal windows. The unrestricted generic argument remains a candidate. The finite-mode result is conditional and requires the energy bound.
+For all sufficiently long times we propose local openness at every control, excluding suboptimal local maxima. For fixed initial density and observable we also obtain a straight ascent direction of order two or four at every suboptimal critical control. The proposed proof treats unrestricted real L² fields. Selected steps have Lean checks. The full theorems remain under review.
 
-[Singular controls and strict traps in finite-dimensional quantum dynamics](https://gjf-web.github.io/Jinfu-Gu-Research/singular-controls/) <br>
-Jinfu Gu · Integrated manuscript for review · 16 December 2026
+[Long-time quantum control landscapes and straight-line ascent](https://gjf-web.github.io/Jinfu-Gu-Research/singular-controls/) <br>
+Jinfu Gu · Revised preprint for review · 27 December 2026
 
-[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/singular-controls-integrated-20261216.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/singular-controls/#cite) · [Original question · OQP PO5](https://openquantumproblems.com/np/PO5) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/singular-controls/#history)
+[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/singular-controls-20261227.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/singular-controls/#cite) · [Original question · OQP PO5](https://openquantumproblems.com/np/PO5) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/singular-controls/#history)
 
 ## Equilibrium ensembles · 伊辛模型读出交叉
 

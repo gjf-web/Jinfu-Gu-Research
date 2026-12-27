@@ -653,10 +653,10 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
   Can the weak-disorder argument for a uniform potential reach the middle of the band?<br>
   Spectral theory · 安德森谱理论<br>
   Jinfu Gu · Integrated manuscript for review · Revision 11 · 17 December 2026 · [PDF](papers/anderson-interior-integrated-20261217-v11.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/#history)
-- [Singular controls and strict traps in finite-dimensional quantum dynamics](https://gjf-web.github.io/Jinfu-Gu-Research/singular-controls/)<br>
+- [Long-time quantum control landscapes and straight-line ascent](https://gjf-web.github.io/Jinfu-Gu-Research/singular-controls/)<br>
   Can singular controls create nonglobal maxima at arbitrarily late times for generic pairs?<br>
   Quantum control · 奇异量子控制<br>
-  Jinfu Gu · Integrated manuscript for review · 16 December 2026 · [PDF](papers/singular-controls-integrated-20261216.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/singular-controls/#history)
+  Jinfu Gu · Revised preprint for review · 27 December 2026 · [PDF](papers/singular-controls-20261227.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/singular-controls/#history)
 
 
 ## Data access
