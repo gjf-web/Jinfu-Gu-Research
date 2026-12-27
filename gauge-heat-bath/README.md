@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/gauge-heat-bath.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/gauge-heat-bath/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-27 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#gauge-heat-bath)
+
 ## Result
 
 Exponential point-to-set decay and a uniform single-edge gap are equivalent to magnetization of the dual Ising model. The gap vanishes at criticality.

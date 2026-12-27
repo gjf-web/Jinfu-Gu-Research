@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/pauli-corner.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/pauli-corner/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-27 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#pauli-corner)
+
 ## Result
 
 For h = 1 − 2pZ &gt; 0 and pX + pY ≤ h⁴/84², the optimal coherent information per use equals 1 − H(p) at every block length.

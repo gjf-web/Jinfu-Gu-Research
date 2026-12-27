@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/commuting-realification.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/commuting-realification/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-27 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#commuting-realification)
+
 ## Result
 
 For translation-invariant two-dimensional families with unique product ground states, the minimum uniform radii for realification, stoquasticity and diagonalization are comparable to the maximum tileable square size.

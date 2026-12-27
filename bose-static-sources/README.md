@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/bose-static-sources.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/bose-static-sources/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-27 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#bose-static-sources)
+
 ## Result
 
 Complementary cuts compare the entire long-path factorial kernel with a mixed coefficient of a grand partition function. The bound has no extra permutation factorial.

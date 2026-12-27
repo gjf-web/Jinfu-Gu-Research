@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/zak-noise.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/zak-noise/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-27 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#zak-noise)
+
 ## Result
 
 For fixed mean photon budget E ≥ 4, the negative logarithm of optimal entanglement infidelity has order min(q⁻¹, b⁻¹ᐟ³), with loss probability q and angular variance b.

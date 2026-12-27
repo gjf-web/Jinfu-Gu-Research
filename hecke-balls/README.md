@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/hecke-balls.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/hecke-balls/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-27 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#hecke-balls)
+
 ## Result
 
 For each fixed β below 1/3, the normalized mass converges uniformly to one down to frequency to the power −β. With the center integrated, the maximal estimate extends to every β below one.

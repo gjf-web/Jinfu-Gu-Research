@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/lovasz-gap.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/lovasz-gap/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-27 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#lovasz-gap)
+
 ## Result
 
 A polynomial-time algorithm constructs n-vertex graphs with ratio at least n^(1/2 − o(1)) by controlling two principal submatrices on the same vertices.
