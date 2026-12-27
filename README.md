@@ -1,5 +1,7 @@
 # Jinfu Gu | Research papers
 
+[Research notes and a review manuscript · 七篇研究札记与一篇审阅稿](https://gjf-web.github.io/Jinfu-Gu-Research/notes/)
+
 [Subscribe to preprints and revisions (Atom)](https://gjf-web.github.io/Jinfu-Gu-Research/atom.xml)
 
 [按中文问题查找论文](https://gjf-web.github.io/Jinfu-Gu-Research/zh/)
