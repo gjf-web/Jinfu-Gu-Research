@@ -8,7 +8,7 @@ Use the individual preprint citation for a result. The catalogue citation covers
 
 [Find a paper by its research question](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [Question and source index (JSON)](https://gjf-web.github.io/Jinfu-Gu-Research/questions/problems.json)
 
-[Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 132 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
+[Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 131 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
 
 Search this page for a problem number, an arXiv identifier or a topic in English or Chinese. The links distinguish original questions from related papers. Each summary describes the authors’ claim. See the linked preprint for assumptions and proof details.
 
@@ -477,17 +477,6 @@ An explicit construction matches the exponential lower bound on the number of ro
 Xingze Qiu, Jinfu Gu · arXiv 2612.13231v1 · 8 December 2026
 
 [PDF](https://arxiv.org/pdf/2612.13231v1) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/weak-coin-flipping/#cite) · [Original question · OQP A55](https://openquantumproblems.com/p/A55) · [arXiv:2612.13231v1](https://arxiv.org/abs/2612.13231v1) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/weak-coin-flipping/#history)
-
-## PA11 · 量子部分搜索最优性
-
-How many queries can be saved if only the block containing a marked item is needed?
-
-The saving achieved by the Grover–Radhakrishnan–Korepin construction is optimal at leading order, even with arbitrary inter-query operations and ancillary systems. The block size tends to infinity before the number of blocks.
-
-[Optimal Quantum Partial Search via Reference-Space Transport Geometry](https://gjf-web.github.io/Jinfu-Gu-Research/partial-search/) <br>
-Jinfu Gu · Preprint · v0.1.0
-
-[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/partial-search.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/partial-search/#cite) · [Original question · OQP PA11](https://openquantumproblems.com/np/PA11)
 
 ## B14 · Laughlin gap · 费米 Laughlin 赝势体谱隙与分数量子霍尔效应
 

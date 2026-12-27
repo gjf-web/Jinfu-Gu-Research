@@ -11,6 +11,8 @@ Jinfu Gu · Research preprint
 
 First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#hamiltonian-learning)
 
+[Result chronology](https://gjf-web.github.io/Jinfu-Gu-Research/priority/#hamiltonian-learning)
+
 ## Result
 
 Two predetermined forward evolution times suffice for simultaneous estimation of all coefficients in a known bounded-incidence Pauli dictionary. The total evolution time scales inversely with precision and logarithmically with system size at fixed failure probability. The lower bound concerns simultaneous recovery.

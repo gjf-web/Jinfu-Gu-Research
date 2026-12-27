@@ -22,6 +22,10 @@ assert git('rev-parse','--is-shallow-repository').strip()==b'false'
 assert 'gjf-web/Jinfu-Gu-Research' in git('remote','get-url','origin').decode()
 catalog=json.loads(P('research.json').read_text())
 papers={p['slug']:p for p in catalog['records']}
+# Retain historical records after removal from the live catalogue.
+archived={k:json.loads(P(k,'record.json').read_text()) for k in ['partial-search']}
+assert not papers.keys() & archived.keys()
+papers.update(archived)
 notes={str(f.parent):BeautifulSoup(f.read_text(),'html.parser').h1.get_text(strip=True) for f in P('notes').glob('*/index.html')}
 events={k:[] for k in [*papers,*notes]}
 pages={k+'/index.html':k for k in events}
@@ -204,6 +208,7 @@ for group,title in [(papers,'Preprints'),(notes,'Notes and review manuscript')]:
         k=p['slug']
         if k not in group:continue
         html+=f'\n<article id="{k}"><h3><a href="{p["url"]}">{e(p["title"])}</a></h3>'
+        if k in archived:html+='<strong>Historical record · excluded from the current catalogue</strong>'
         if k in papers:
             x=papers[k]
             ids=[s.get('identifier') for s in x['sources'] if isinstance(s,dict) and s.get('identifier','') and s['identifier'].startswith(('OQP','QIQCOP'))]
@@ -232,7 +237,7 @@ for file in ['index.html','questions/index.html','zh/index.html']:
     if base+'timeline/"' not in s:
         s=s.replace('</nav>',f'<a href="{base}timeline/">{"展示稿时间线" if file.startswith("zh") else "Timeline"}</a></nav>',1)
     if file=='questions/index.html':
-        for p in papers.values():
+        for p in catalog['records']:
             k=p['slug'];x=p['display_history']
             pos=s.index('id="'+k+'"')
             end=s.index('</h2>',pos)+5

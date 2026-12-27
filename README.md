@@ -1,5 +1,7 @@
 # Jinfu Gu | Research papers
 
+[Five result chronologies and the A43 citation · 五项成果时间证据与外部引用](https://gjf-web.github.io/Jinfu-Gu-Research/priority/) · [JSON](https://gjf-web.github.io/Jinfu-Gu-Research/priority/records.json)
+
 [Public version evidence · 逐篇证据包](https://gjf-web.github.io/Jinfu-Gu-Research/evidence/) · [Manifest](https://gjf-web.github.io/Jinfu-Gu-Research/evidence/manifest.json) · [Releases](https://github.com/gjf-web/Jinfu-Gu-Research/releases)
 
 [Selected papers · 代表作](https://gjf-web.github.io/Jinfu-Gu-Research/featured/) · [Find by source · 原题反查](https://gjf-web.github.io/Jinfu-Gu-Research/origins/) · [How to cite · 引用](https://gjf-web.github.io/Jinfu-Gu-Research/cite/)
@@ -20,7 +22,7 @@ Use the individual preprint citation for a result. The catalogue citation covers
 
 [Find a paper by its research question](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [Question and source index (JSON)](https://gjf-web.github.io/Jinfu-Gu-Research/questions/problems.json)
 
-[Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 132 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
+[Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 131 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
 
 [Browse the publication archive](https://gjf-web.github.io/Jinfu-Gu-Research/) · [Sitemap](https://gjf-web.github.io/Jinfu-Gu-Research/sitemap.xml)
 
@@ -568,10 +570,6 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
   What is the optimal round complexity of quantum weak coin flipping as the bias tends to zero?<br>
   A55 · Q08 · 量子弱抛硬币轮数复杂度 · Related literature — arXiv:2612.13231v1<br>
   Xingze Qiu, Jinfu Gu · arXiv 2612.13231v1 · 8 December 2026 · [PDF](https://arxiv.org/pdf/2612.13231v1) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/weak-coin-flipping/#history)
-- [Optimal Quantum Partial Search via Reference-Space Transport Geometry](https://gjf-web.github.io/Jinfu-Gu-Research/partial-search/) · [Paper guide](partial-search/)<br>
-  Is the Grover–Radhakrishnan–Korepin algorithm optimal for quantum partial search at leading order?<br>
-  PA11 · 量子部分搜索最优性<br>
-  Jinfu Gu · v0.1.0 · [PDF](papers/partial-search.pdf) · [15 Dec 2026 All error budgets](papers/partial-search-extension-20261215-7.pdf) · [Supplement](papers/partial-search-supplement.pdf) · [14 Dec 2026 addendum](papers/partial-search-extension-20261214.pdf)
 - [Learning Extensive Local Hamiltonians with Two Long Evolution Times](https://gjf-web.github.io/Jinfu-Gu-Research/hamiltonian-learning/) · [Paper guide](hamiltonian-learning/)<br>
   Is efficient local Hamiltonian learning possible with a fixed minimum evolution time?<br>
   A52 · 哈密顿量学习<br>

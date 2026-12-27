@@ -10,6 +10,7 @@ def md(s):
 base='https://gjf-web.github.io/Jinfu-Gu-Research/'
 index=Path('README.md')
 text=index.read_text()
+chronology={r['slug']:r['kind'] for r in json.loads(Path('priority/records.json').read_text())['records']}
 for p in json.loads(Path('research.json').read_text())['records']:
     key,url=p['slug'],p['url']
     assert url==base+key+'/'
@@ -24,6 +25,9 @@ for p in json.loads(Path('research.json').read_text())['records']:
     companions=''.join(f"\n\n[Companion preprint · {md(a['title'])}]({a['url']})" for a in p.get('addenda',[]) if a.get('role')=='companion')
     dates=p.get('display_history')
     history=(f"First displayed {dates['first_display'][:10]} · Last update {dates['latest_display_update'][:10]} (UTC+8) · [Public edition history]({dates['timeline']})\n\n" if dates else "")
+    if key in chronology:
+        label='External citation' if chronology[key]=='external_citation' else 'Result chronology'
+        history+=f'[{label}]({base}priority/#{key})\n\n'
     save(file,f"""{header}
 # {md(p['question'])}
 

@@ -59,6 +59,8 @@ def mirror(k, url, data, local):
     return dest
 
 papers = json.loads(P('research.json').read_text())['records']
+archived={'partial-search'}
+papers += [json.loads(P(k,'record.json').read_text()) for k in sorted(archived)]
 records = []
 for p in sorted(papers,key=lambda r:r['slug']):
     k = p['slug']
@@ -107,7 +109,7 @@ save('evidence/bundles.sha256',''.join(f'{x["bundle_sha256"]}  {x["slug"]}.zip\n
 rows = []
 for x in sorted(records,key=lambda r:r['title'].casefold()):
     k = x['slug']
-    rows.append(f'''<li id="{k}"><a href="../{k}/">{escape(x['title'])}</a>
+    rows.append(f'''<li id="{k}">{"Historical record · " if k in archived else ""}<a href="../{k}/">{escape(x['title'])}</a>
 <br><small>First display {x['first_display'][:10]} · Selected edition since {x['current_edition_since'][:10]}</small>
 <br><a href="{k}.zip" download>Evidence ZIP</a> · <a href="../timeline/#{k}">Timeline</a> · <a href="{x['selected_pdf']}">Selected PDF</a></li>''')
 save('evidence/index.html',f'''<!doctype html><html lang="en"><meta charset="utf-8">

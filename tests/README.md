@@ -1,6 +1,6 @@
 # Archive search regression tests
 
-Both the [archive](../index.html) and the [question page](../questions/index.html) load the same local index and ranking code. The 92 paper sections, PDF and citation links remain in static HTML. Search runs in the browser without a remote search service.
+Both the [archive](../index.html) and the [question page](../questions/index.html) load the same local index and ranking code. The active paper sections, PDF and citation links remain in static HTML. Search runs in the browser without a remote search service.
 
 ## Reproduce
 

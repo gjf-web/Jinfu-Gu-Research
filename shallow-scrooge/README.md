@@ -11,6 +11,8 @@ Jinfu Gu · Research preprint
 
 First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#shallow-scrooge)
 
+[External citation](https://gjf-web.github.io/Jinfu-Gu-Research/priority/#shallow-scrooge)
+
 ## Result
 
 Two square-region families violate the entropy component of the joint shallow-circuit conjecture. Weak boundary gates obstruct the confidence scale even when a rank count alone is inconclusive.
