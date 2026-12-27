@@ -11,7 +11,7 @@ Jinfu Gu · Research preprint
 
 [Companion preprint · A linear window for the critical temperature of a three-dimensional dilute Bose gas](https://gjf-web.github.io/Jinfu-Gu-Research/papers/bose-static-sources-linear-window-20261228.pdf)
 
-First displayed 2026-12-27 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#bose-static-sources)
+First displayed 2026-12-27 · Last update 2026-12-28 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#bose-static-sources)
 
 ## Result
 
