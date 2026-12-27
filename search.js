@@ -9,7 +9,7 @@
   function canonicalId(id) {
     return fold(id).replace(/^10\.48550\/arxiv\./,'').replace(/^qt[- ]?(?=p\d)/,'')
       .replace(/^([a-z]{1,3}|#)0+(?=\d)/,'$1')
-      .replace(/^((?:hexagon )?\d{4}\.\d{4,5}|quant-ph\/\d{7})v\d+$/,'$1');
+      .replace(/^((?:hexagon )?\d{4}\.\d{4,5}|(?:quant-ph|math-ph|math)\/\d{7})v\d+$/,'$1');
   }
   function parse(raw) {
     let text = fold(raw.replace(/\bGAP\b/g,'GAP ensemble'))
@@ -22,7 +22,7 @@
       .replace(/\bq50\s*(?:[-:#/]\s*|\s+)(\d+)\b(?!\.\d)/g,'q50 #$1')
       .replace(/\bqt[ -]?p(\d+)\b/g,'p$1');
     const ids = new Set();
-    const pattern = /(?<![a-z0-9])(?:hexagon \d{4}\.\d{4,5}(?:v\d+)?|10\.\d{4,9}\/[a-z0-9./()_+-]+|quant-ph\/[a-z0-9]+|[0-9]{4}\.[0-9]{4,}[a-z0-9]*|chalmers \d+|qsp-[a-z0-9]+|op_[a-z0-9]+|#\s*\d+|[a-z]{1,3}\d+)(?![a-z0-9])/g;
+    const pattern = /(?<![a-z0-9])(?:hexagon \d{4}\.\d{4,5}(?:v\d+)?|10\.\d{4,9}\/[a-z0-9./()_+-]+|(?:quant-ph|math-ph|math)\/[a-z0-9]+|[0-9]{4}\.[0-9]{4,}[a-z0-9]*|chalmers \d+|qsp-[a-z0-9]+|op_[a-z0-9]+|#\s*\d+|[a-z]{1,3}\d+)(?![a-z0-9])/g;
     text = text.replace(pattern,id => {
       // Common physical notation (e.g. Laughlin V₁) is not a problem code.
       if (/^(?:v|u|su|so|sp|z)[123]$/.test(id)) return id;

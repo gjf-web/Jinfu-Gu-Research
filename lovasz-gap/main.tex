@@ -1,0 +1,172 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\capstar}{\Theta_*}
+\newtheorem{theorem}{Theorem}
+\title{A near-square-root gap between the Lov\'asz number and entanglement-assisted Shannon capacity}
+\author{Jinfu Gu}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every sufficiently large integer $n$ we give a deterministic polynomial-time construction of an $n$-vertex graph $G$ for which
+$\ln(\vartheta(G)/\Theta_*(G))\ge \tfrac12\ln n-\sqrt{5\ln n}-O(\ln\ln n)$.
+We select a small induced subgraph of the complement of a binary distance graph.
+A fitting matrix bounds capacity on the entire cube. To retain a large theta value on the selected vertices, we preserve the positive spectral tails and control the middle spectrum and its row Gram matrix on the same principal submatrix. Conditional expectations computed from pairs of Hamming distances avoid enumeration of the cube.
+\end{abstract}
+
+\section{The separation}
+We regard a finite simple graph as a confusability graph. Write $\alpha_*(G)$ for the largest one-use zero-error message count with shared finite-dimensional entanglement. In the matrix formulation~\cite{Li2026}, each message $i$ determines positive semidefinite matrices $\rho_{i,x}$ indexed by inputs $x$, summing over $x$ to a common density matrix. For distinct messages $i,j$ require $\rho_{i,x}\rho_{j,y}=0$ whenever $x=y$ or $xy$ is an edge. We use the nonlogarithmic capacity
+\[
+ \capstar(G)=\sup_{r\ge1}\alpha_*(G^{\boxtimes r})^{1/r},
+\]
+where distinct strings are adjacent in the strong power exactly when their entries are equal or adjacent in every coordinate. Extension by zero gives monotonicity under induced subgraphs. For the Lov\'asz number we use
+\[
+ \vartheta(G)=\max\{\langle J,X\rangle:X\succeq0,\ \tr X=1,\ X_{xy}=0\ \text{for }xy\in E(G)\},
+\]
+where $J$ is the all-ones matrix. All logarithms below are natural.
+
+\begin{theorem}\label{thm}
+There is a deterministic algorithm using a polynomial number of bit operations in $n$ which, for every sufficiently large $n$, outputs a simple graph on $n$ vertices satisfying
+\[
+ \ln\frac{\vartheta(G)}{\capstar(G)}
+ \ge \tfrac12\ln n-\sqrt{5\ln n}-O(\ln\ln n).
+\]
+\end{theorem}
+
+Strict separations are known from the finite examples in
+\cite{SMC2026,IC2026,ICpoint2026,Li2026}. Li's fitting-matrix estimate supplies our capacity bound.
+For example, Li's equation (20) gives $\vartheta=55$ and $\capstar\le(133+4\sqrt{33})/5$ on the $275$-vertex McLaughlin graph. Strong powers therefore already yield a gap with exponent $\ln(275/(133+4\sqrt{33}))/\ln 275$ along a subsequence. Indeed, tensor products of feasible theta matrices preserve feasibility, and the capacity of a fixed graph raised to its $r$th strong power is its capacity raised to $r$, by grouping channel uses into blocks.
+
+The closest methodological precedent is Correia~\cite[Theorem 2, Corollary 2.1 and Remark 3.5]{Correia2026}.
+For complements of distance graphs on the even subcube, that work gives logarithmic capacity bounds and a theta lower bound with a power exceeding $0.1$ for a suitable fixed relative distance.
+This already yields a polynomial gap. We let the relative distance approach one half and retain only a sparse, explicitly selected set of vertices. The exponent in Theorem~\ref{thm} refers to the size of this set. We obtain $\capstar(G)\le\exp(O(\sqrt{\ln n}))$ and make no assertion of vertex transitivity. The extremal exponent remains open. Separations for the unassisted capacity, for instance those discussed in~\cite{Linz2024}, do not by themselves bound $\capstar$ from above.
+
+\section{Spectral estimates on the ambient cube}
+Let $l=\ln n$, fix $a=2/\sqrt5$, and choose $m$ with $\ln m=a\sqrt l+O(1)$. Put $M=2^m$, $v_j=\binom mj$, and choose
+\[
+ k=\min\{j:v_j\ge n\},\qquad
+ d=2\left\lfloor\frac{m/2-\sqrt{km}}{2}\right\rfloor,\qquad \rho=v_d/M .
+\]
+For large $n$, $k=O(\sqrt l)$ by $v_j\ge(m/j)^j$ with $j=\lceil 2\sqrt l/a\rceil$. In particular $M\ge100n$, $k=o(m)$ and $d/m\to1/2$ from below.
+Let $A$ be the adjacency matrix of the distance-$d$ graph on $\{0,1\}^m$ and $H$ its complement.
+
+\paragraph{Capacity.}
+The real symmetric matrix $F_{xy}=1-\operatorname{dist}(x,y)/d$ has diagonal one and vanishes on distinct nonadjacent pairs of $H$. With $s_i(x)=(-1)^{x_i}$,
+\[
+ F=(1-m/(2d))J+(2d)^{-1}\sum_{i=1}^m s_i s_i^\top .
+\]
+The constant vector and these $m$ sign vectors are orthogonal. Thus $\operatorname{rank} F\le m+1$ and $|F|=(F^2)^{1/2}$ has every diagonal entry equal to $m/d-1$. By \cite[Theorem 7 and Proposition 9, Eq.~(16)]{Li2026},
+\begin{equation}\label{cap}
+ \capstar(H[S])\le\capstar(H)\le(m+1)(m/d-1)
+\end{equation}
+for every vertex set $S$. The diagonal calculation is made before restriction.
+
+\paragraph{The positive part that we retain.}
+As in the Hamming analysis of~\cite{Correia2026}, the Walsh characters $x\mapsto(-1)^{u\cdot x}$ of weight $j=|u|$ diagonalize $A$ with eigenvalue
+\[
+ K_d(j)=\sum_b(-1)^b\binom jb\binom{m-j}{d-b}.
+\]
+Counting pairs of subsets of sizes $j,d$ with the sign of their intersection parity gives $v_jK_d(j)=v_dK_j(d)$. For $x=m-2d$, differentiation of $(1-z)^d(1+z)^{m-d}$ gives
+\[
+ (i+1)K_{i+1}(d)=xK_i(d)-(m-i+1)K_{i-1}(d)
+\]
+with $K_0(d)=1$ and $K_{-1}(d)=0$. The determinant recurrence identifies $j!K_j(d)$ with the characteristic polynomial at $x$ of the $j$ by $j$ zero-diagonal tridiagonal matrix with successive off-diagonal entries $\sqrt{(i+1)(m-i)}$, $0\le i\le j-2$. When $1\le j<k$, its maximum absolute row sum is at most $2\sqrt{(j-1)m}<x$.
+Consequently $K_d(j)>0$ for $j<k$, including $j=0$. Complementing the character support gives $K_d(m-j)=K_d(j)$ since $d$ is even.
+
+Write $A=P+T$ by keeping the levels $j<k$ or $j>m-k$ in $P$ and all remaining levels in $T$. The constant character alone contributes $\rho J$, so $P\succeq\rho J$. Moreover,
+\begin{equation}\label{bounds}
+ 0\le P_{xx}\le 2\sqrt{n\rho},\qquad
+ \|T\|^2\le M^2\rho/n,\qquad (T^2)_{xx}\le M\rho.
+\end{equation}
+Indeed, $\operatorname{rank} P=2\sum_{j<k}v_j\le4n$ since $v_{k-1}<n$ and successive ratios going backwards are at most $1/2$ for large $n$. Translation invariance and Cauchy--Schwarz give $P_{xx}=\tr(P)/M\le\sqrt{\operatorname{rank}(P)\tr(A^2)}/M$. Here $\tr(A^2)=M^2\rho$. Every retained level of $T$ has multiplicity at least $n$ and $T^2\preceq A^2$, proving the other estimates.
+
+\section{Selecting a common principal submatrix}
+Choose a power of two $\Lambda$ with $\sqrt{n\rho}\le\Lambda<2\sqrt{n\rho}$. Put
+\[
+ D_1=-T/\Lambda,\qquad D_2=T^2/(M\rho).
+\]
+Both diagonals are bounded above by $2$ since $T_{xx}=-P_{xx}$. From \eqref{bounds}, $0\preceq D_2\preceq(M/n)I$ and
+\begin{equation}\label{gram}
+ D_i^2/M\preceq D_2/n,\qquad i=1,2.
+\end{equation}
+General principal submatrix bounds~\cite{Ravichandran2017} motivate the existence question. Our computational problem is that $M$ grows faster than every polynomial in $n$. We use an inverse-trace potential in the spirit of~\cite{BSS}, controlling both matrices on the same indices. The second matrix keeps track of cross terms between previously selected rows.
+
+Write $D[S]$ for a principal submatrix, $t=|S|$ and $b_t=1000(1+t/n)$. Starting from $S=\varnothing$, maintain
+\begin{equation}\label{inv}
+ b_t I-D_i[S]\succ0,\qquad \tr(b_t I-D_i[S])^{-1}\le t/100,\quad i=1,2 .
+\end{equation}
+For $t<n$ define $R_i=(b_{t+1} I-D_i[S])^{-1}$. The decrease $\delta_i$ in inverse trace when moving the barrier from $b_t$ to $b_{t+1}$ is at least $(1000/n)\tr R_i^2$, by subtracting reciprocals for each eigenvalue. Allow empty matrices at $t=0$.
+
+For a uniformly random word $x$ set $v_i=D_i[S,x]$. Equation~\eqref{gram} gives $\E v_i v_i^\top\preceq D_2[S]/n\preceq(2000/n)I$. Define
+\[
+ Z(x)=100\mathbf1_{\{x\in S\}}+
+ \sum_{i=1}^2\left(v_i^\top R_i v_i+
+ \frac{v_i^\top R_i^2v_i}{\delta_i+1/100}\right).
+\]
+The first quadratic form for each $i$ has expectation at most $(2000/n)(t/100)\le20$, and the fraction has expectation at most $2$ by the trace decrease. The penalty contributes at most one. Hence $\E Z\le45$.
+
+Any word with $Z(x)\le45$ is new. Its Schur complement in the enlarged barrier matrix satisfies
+\[
+ h_i=b_{t+1}-(D_i)_{xx}-v_i^\top R_i v_i
+ \ge 1000-2-45 > 100+45\ge
+ \frac{1+v_i^\top R_i^2v_i}{\delta_i+1/100}.
+\]
+Thus the enlarged matrix is positive definite. The block inverse formula gives its inverse trace as
+$\tr R_i+(1+v_i^\top R_i^2v_i)/h_i\le (t+1)/100$.
+This proves \eqref{inv} by induction.
+
+\section{Derandomization and bit cost}
+The kernels depend only on distance $r$. Summing the character projections at each weight gives
+\[
+ D_1(r)=-\frac{\sum_{j=k}^{m-k}K_d(j)K_j(r)}{M\Lambda},
+ \qquad
+ D_2(r)=\frac{\sum_{j=k}^{m-k}K_d(j)^2K_j(r)}{M^2\rho}.
+\]
+Tabulate both kernels for $0\le r\le m$. Reveal one bit at a time, always taking the smaller conditional expectation of $Z$ (breaking ties by zero). Each step preserves the upper bound 45 since the two branch expectations average to the current one.
+
+Suppose $r$ bits remain free. For two previously chosen words let $d_1,d_2$ be their distances to the fixed prefix on the revealed coordinates, and let $h$ count their disagreements on the remaining coordinates. The two final distances have joint law
+\[
+ (d_1+u+v,\ d_2+u+h-v)
+ \quad\text{with weight}\quad
+ 2^{-r}\binom{r-h}{u}\binom hv,
+ \quad 0\le u\le r-h,\quad 0\le v\le h.
+\]
+Indeed, $u$ counts flips on common bits and $v$ counts disagreements with the first word on the other bits. This evaluates every product of two kernel entries occurring in a quadratic form. The conditional collision probability is the number of selected words with the prescribed prefix divided by $2^r$.
+
+Kernel entries have rational representations of $O(m+\ln n)$ bits by the binomial formulas. Rebuild the two inverses at each barrier from the chosen indices. Clearing denominators and bounding determinants of minors gives polynomial bit lengths for the inverses. Exact elimination and the polynomially many rational terms in each conditional average therefore take polynomial bit time in $n,m$. To choose $m$, approximate $a\sqrt l/\ln 2$ within $1/4$ by a rational number and take $m$ to be two raised to the floor of that approximation. For instance, write $n=2^q y$ with $1\le y<2$ and evaluate $\ln y$ and $\ln 2$ by the series $2\sum_{j\ge0}z^{2j+1}/(2j+1)$ with $z=(y-1)/(y+1)$ and $z=1/3$, respectively. Polynomially many bits suffice, with square roots obtained by bisection. Squared integer comparisons determine $d$ and $\Lambda$. Since $m=n^{o(1)}$, the cost is polynomial in the output vertex count. One may output an edgeless graph on the finite exceptional inputs failing the size, distance or rank conditions above.
+
+\section{Reading off the gap}
+For the resulting $n$ words let $G=H[S]$. By \eqref{inv},
+\[
+ A[S]+2000\Lambda I\succeq P[S]\succeq\rho J .
+\]
+Dividing the left side by $2000n\Lambda$ gives a feasible matrix of trace one, because $A[S]$ is zero on the edges of $G$. Thus
+\[
+ \vartheta(G)\ge\frac{n\rho}{2000\Lambda}\ge\frac{\sqrt{n\rho}}{4000}.
+\]
+To estimate the loss, $l\le k\ln m$ and $(k-1)\ln(m/(k-1))<l$ by minimality of $k$, for $k>1$. The preliminary $O(\sqrt l)$ bound yields $k=\sqrt l/a+O(\ln l)$. Write $s=1/2-d/m=\sqrt{k/m}+O(1/m)$. Stirling's formula, uniformly for $s\to0$, gives
+\[
+ \ln(1/\rho)=\tfrac12\ln m+2ms^2+O(1+ms^4)
+ =\tfrac12\ln m+2k+O(1+k^2/m+\sqrt{k/m}).
+\]
+Combining this with \eqref{cap} gives
+\[
+ \ln\frac{\vartheta(G)}{\capstar(G)}
+ \ge \tfrac12 l-(5a/4+1/a)\sqrt l-O(\ln l).
+\]
+The choice $a=2/\sqrt5$ minimizes the displayed loss within this construction and proves Theorem~\ref{thm}.
+
+\paragraph{Scope and verification.}
+The result is a lower bound for the maximum ratio on $n$ vertices. It leaves open a matching universal upper bound. Small exact-arithmetic checks of the selection rule test the conditional averages and barrier invariants. They do not probe the asymptotic separation.
+
+\paragraph{AI assistance.}
+OpenAI Codex assisted with mathematical development, literature searches, internal proof checks, implementation and manuscript preparation. The finite checks cover only the selection routine.
+
+\bibliographystyle{plain}
+\input{main.bbl}
+\end{document}

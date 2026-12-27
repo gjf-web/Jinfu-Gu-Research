@@ -1,0 +1,151 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,fontspec,microtype,xcolor,booktabs}
+\setmainfont[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]{texgyrepagella}
+\definecolor{ink}{HTML}{173C61}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\title{\color{ink}Exponential parallel repetition for three-player entangled games with connected question support}
+\author{Jinfu Gu}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a three-player game, join two question triples if they differ at a single site. Suppose the game still has an entangled value gap when the referee announces the connected component of the questions. We prove exponential decay of the probability of winning every copy under parallel repetition. The exponent is quadratic in the announced-game gap at fixed support gap and answer alphabet. Three independently randomized rates for retaining question references let us apply conditional relative entropy estimates to one common postselected vector. This construction accommodates correlated questions and arbitrary predicates.
+\end{abstract}
+
+\section{Question support and the bound}
+A referee draws $e=(e_1,e_2,e_3)$ from a distribution $\mu$ on a finite set $F$ of positive-probability triples. Player $j$ learns $e_j$ and returns an element of a finite alphabet $\mathcal A_j$. Fix a Boolean acceptance predicate and let $\omega^*$ denote the supremum success probability over finite-dimensional shared states and local measurements. In $G^{\otimes n}$ the referee draws independent triples, players receive their respective strings and answer jointly across coordinates, and every coordinate must pass.
+
+Write $K(e)$ for the component of $e$ in the graph of the abstract. The game $G^+$ also reveals $K(e)$ to all players. On $L^2(\mu)$ let $P_j$ condition on $e_{-j}$ and let $\lambda$ be the smallest positive eigenvalue of $\sum_j(I-P_j)$, or one if this operator vanishes. Its kernel consists of componentwise constants, since zero conditional variance means equality along every edge. Set $L=\log\prod_j|\mathcal A_j|$, using natural logs.
+\begin{theorem}
+If $\eps=1-\omega^*(G^+)>0$, then for every $n\ge1$,
+\[
+ \omega^*(G^{\otimes n})\le
+ \exp\left\{-\frac{\eps^2 n}{48(3+4482/\lambda)(1+L)}\right\}.
+\]
+For connected support one may use $1-\omega^*(G)$ for $\eps$.
+\end{theorem}
+
+The general three-player question is recorded in \cite{pn}. Chung, Wu and Yuen treat free entangled games \cite{1501.00033}. The support operator here has the classical expanding-game precedent of Dinur et al.\ \cite{1610.08349}. Classical multiplayer repetition \cite{2612.19512} allows deterministic response tables after conditioning on shared randomness. Entangled strategies require local quantum decoders. We use Jain's two-player marginal replacement \cite[Lemma 4.2]{2610.21410}. The difficulty is that three individually useful allocations of the purifying references need not describe a single shared state. We construct a common allocation first, then bound the three costs together. We make no assertion for general disconnected support when announcing the component removes the gap.
+
+\section{A budget after successful checks}
+Fix any finite strategy. Give a purification to one player and implement all measurements by local isometries controlled by question strings, keeping answer registers. Fix $t<n$ checked coordinates $C$, write $J=[n]\setminus C$, and suppose the checks succeed with probability $p>0$. Draw the questions $h_0$ on $C$ classically. Prepare the other questions as
+\[
+ \sum_{x_J}\sqrt{\mu^{\otimes J}(x_J)}\,|x_J\rangle_Q |x_J\rangle_R .
+\]
+The registers $Q$ remain as controls, with $R$ untouched. Copy checked answers in the computational basis into temporary registers and read them as $z$. Given $g=(h_0,z)$, the remaining state $\phi_g$ is pure. Let $\psi_{h_0}$ be the mixture over all outcomes before conditioning on success and $w_g$ the posterior weights given success. We also use a pure vector to denote its projector.
+
+Since $\psi_{h_0}\ge\Pr(z|h_0)\phi_g$, operator monotonicity of the logarithm gives
+\[
+ \E_w D(\phi_g\Vert\psi_{h_0})\le \E_w[-\log\Pr(z|h_0)]
+ \le B:=\log(1/p)+tL .
+\]
+Indeed the posterior conditional entropy of $z$ costs at most $tL$. The other term is $\log(1/p)$ minus the divergence of the posterior law of $h_0$ from its prior. Measuring the references of $\psi_{h_0}$ gives the product prior. Thus if $q_{ig}$ is the conditional law at $i\in J$, data processing and the chain rule give
+\begin{equation}\label{budget}
+ \sum_{i\in J}\E_w d_{ig}\le B,\qquad d_{ig}=D(q_{ig}\Vert\mu).
+\end{equation}
+
+\section{One allocation for three cuts}
+Choose $i\in J$. Independently draw $p_1,p_2,p_3$ uniformly on $[1/3,2/3]$. Conditional on them, draw independent bits $h_{\ell r}$ of means $p_\ell$ for each player and $r\in J\setminus\{i\}$. For bit one, keep the question and its reference together at player $\ell$. For bit zero, isometrically replace the matching pair $|a,a\rangle$ by $|a,a,a\rangle$, one record per player. The new vector is
+\[
+ |\Phi\rangle=\sum_e\sqrt{q_{ig}(e)}\,|e\rangle_{Q_i}|e\rangle_{R_i}
+ |\phi_e\rangle_{A_1 A_2 A_3}.
+\]
+The $A_j$ include original workspaces and allocated registers. Choose arbitrary unit vectors on zero-weight terms. This defines a vector for a later construction of a shared state. It is not a communication step in the game. The conditional answer statistics at $i$ are unchanged.
+
+Let $K_j^0$ in the original system consist of the other two players' questions and workspaces, with no references. For subsets of the reference positions put
+\[
+ f_j(S)=D((\phi_g)_{K_j^0R_S}\Vert(\psi_{h_0})_{K_j^0R_S}).
+\]
+This is increasing by data processing and bounded above by the full divergence. Include $(\ell,r)$, $r\ne i$, in $S_j$ when $h_{\ell r}=1$ for $\ell\ne j$ or $h_{jr}=0$ for $\ell=j$. Set $T_i=\{1,2,3\}\times\{i\}$ and
+\[
+ b_{ij}=f_j(S_j\cup T_i)-f_j(S_j).
+\]
+These are precisely the relative entropy increments on adjoining $R_i$ to $Q_{-j,i}A_{-j}$ in the new system. Indeed, hidden labels on the retained side keep both copies and hidden labels on the discarded side lose both. A visible label on the retained side loses its reference and a visible one on the discarded side loses its question. Each leaves a dephased copy which can be isometrically duplicated on the retained side. The same identifications hold for the comparison state, with or without $R_i$.
+
+\begin{lemma}\label{sum}
+$\sum_i \E_{w,h}\sum_j b_{ij}\le243B$.
+\end{lemma}
+\begin{proof}
+Fix $j,g$. Write $u_j=1-p_j$, $u_\ell=p_\ell$ otherwise. These parameters are still independent uniforms. Let $F_j(u)$ be the expectation of $f_j$ when all positions, including column $i$, are included independently with row probabilities $u_\ell$. Differentiating the finite polynomial gives
+$\partial_{u_\ell}F_j=\sum_i\E\Delta_{\ell i}f_j$,
+where the difference forces just that bit on and off. Every summand is nonnegative. Fill the empty column in a fixed order. At any step the prescribed pattern of the other two bits has conditional probability at least $1/9$. Thus the cost of that step is at most nine times the unrestricted average difference conditional on the other columns. Summing gives
+$\sum_i\E[b_{ij}|u,g]\le9\sum_\ell\partial_{u_\ell}F_j$.
+Integrating each derivative costs at most three times the full divergence, by the length of the interval and the endpoint difference. Sum over three rows and three cuts and average over $g$.
+\end{proof}
+
+\section{Coherent alignment}
+Fix $i,g,h$ and write $q=q_{ig}$, $d=d_{ig}$. For cut $j$ set $x=e_{-j}$, $y=e_j$, $R=R_i$, $K'=Q_{-j,i}A_{-j}$. Write $\rho,\nu$ for the target and comparison marginals on $RK'$. In $\nu$, tracing out player $j$ cancels that player's controlled isometry because its question is also traced and checked answers have been summed. Consequently the block between $x,x'$ is diagonal in the reference $y$ and proportional to
+$\sqrt{\mu(y|x)\mu(y|x')}$ times a block independent of $y$. Equivalently a purification has the form
+\[
+ \sum_{x,y}\sqrt{\mu_X(x)\mu(y|x)}\,|xx\rangle|yy\rangle|\xi_x\rangle .
+\]
+One can purify before applying player $j$'s isometry, retaining the other players' copied checks. The allocations away from $i$ do not affect this conditional form.
+
+Apply \cite[Lemma 4.2 and the proof of Lemma 4.1]{2610.21410} to these matching-copy states. The replacement comparison has marginal $\rho^{K'}$ and root fidelity at least $\exp(-b_{ij}/2)$ with $\rho$, by the measured relative entropy bound. In detail the replacement averages conjugation on $K'$ by
+$(\rho^{K'})^{(1+is)/2}(\nu^{K'})^{-(1+is)/2}$
+against $\pi/[2(1+\cosh\pi s)]\,ds$. Both marginals are block diagonal in $x$, preserving the displayed conditional form. Inverses are taken on support, permitted by finite divergence. The new question weights are $r(x,y)=q_X(x)\mu(y|x)$.
+
+Both states are classical on the reference $y$. Uhlmann's theorem applied to each entire coherent $x$ block supplies isometries $W^j_y$ on $A_j$ and unit vectors $\chi^j_x$ with
+\[
+ \operatorname{Re}\sum_e\sqrt{q(e)r(e)}
+ \langle\chi^j_x|(I\otimes W^j_y)|\phi_e\rangle\ge e^{-b_{ij}/2}.
+\]
+Finite padding gives common output spaces. The squared difference of the amplitude vectors is at most $b_{ij}$. Changing their weights separately to $\mu$ costs at most $d$ each in squared norm, since $2-2\sum\sqrt{uv}\le D(u\Vert v)$ and $D(r\Vert\mu)\le d$. Hence
+\[
+ \sum_e\mu(e)\|(I\otimes W^j_y)\phi_e-\chi^j_x\|^2\le 3b_{ij}+6d.
+\]
+Apply the other two isometries to both vectors. The comparison still depends only on $x$. For $v_e=(\bigotimes_j W^j_{e_j})\phi_e$, orthogonal projection onto functions of $x$, followed by the support gap inequality, yields
+\[
+ \|v-\E[v|K]\|_2^2\le\lambda^{-1}\sum_j\|(I-P_j)v\|_2^2
+ \le(3\sum_j b_{ij}+18d)/\lambda .
+\]
+The zero-operator convention works because the left side then vanishes.
+
+\section{A legal single-copy strategy}
+For each component $k$ pre-share a separate state
+$\tau_k=\sum_{K(e')=k}\mu(e'|k)|v_{e'}\rangle\langle v_{e'}|$.
+Upon announcement use its designated registers. Each player reverses $W^j_{e_j}$ on its image, mapping the complement to a fixed state, and reads the original answer at $i$. No player learns $e'$ or needs another player's question.
+
+Let $T_e$ be the rejection effect of this decoding and $\ell_{ig}$ the conditional rejection probability at $i$. Then $\sum_e q(e)\|\sqrt{T_e}v_e\|^2=\ell_{ig}$. For two independent draws conditional on the same component,
+$\E\|v_{e'}-v_e\|^2=2\|v-\E[v|K]\|_2^2$.
+In the rejection amplitude first replace $v_{e'}$ by $v_e$, then replace $\sqrt{\mu(e)}$ by $\sqrt{q(e)}$. Squaring the three terms with factor three and using $0\le T_e\le I$ gives
+\[
+ \eps\le3\ell_{ig}+3d+(18\sum_j b_{ij}+108d)/\lambda.
+\]
+Averaging over the unchecked coordinate, posterior and allocations and using \eqref{budget} and Lemma~\ref{sum} gives
+\[
+ \eps\le 3\E_{i,g}\ell_{ig}+M\frac{\log(1/p)+tL}{n-t},
+ \qquad M=3+4482/\lambda.
+\]
+Put $\theta=\eps/[8M(1+L)]$, $c=\theta\eps/6$. If the all-win probability exceeded $e^{-cn}$, every check set with $t<\theta n$ would have $\log(1/p)<cn$. The second term would be less than $\eps/2$, so some fixed remaining coordinate would have conditional rejection probability at least $\eps/6$. Add such a coordinate repeatedly. After $\lceil\theta n\rceil$ checks the probability is at most $(1-\eps/6)^{\lceil\theta n\rceil}\le e^{-cn}$, a contradiction. This selection depends on the strategy and check set, never on the realized answers. Taking the supremum proves the theorem.
+\hfill$\square$
+
+\paragraph{Boundary of the hypothesis.}
+For example, take independent fair bits $a,b$, give the players $(a,b,a\oplus b)$ and require the first player to guess $b$. The unannounced value is $1/2$ by no signalling. Every component is a singleton and announcing it gives value one. The estimate therefore becomes vacuous even though independent guessing has optimal all-win probability $2^{-n}$. Small positive mass on the other triples connects the support, but the spectral gap tends to zero, as seen by testing a function separating two original atoms and extending it boundedly.
+
+\paragraph{Disclosure.} OpenAI Codex assisted with mathematical development, literature searches, internal checks and preparation of the manuscript. This preprint has not undergone external peer review or full formal verification.
+\small\begin{thebibliography}{99}
+\bibitem{pn} Jean-Philippe Bruneton. Exponential parallel repetition for three-player entangled games. \href{https://openquantumproblems.com/np/PN3}{Open Quantum Problems, PN3}.
+\bibitem{1501.00033} Kai-Min Chung, Xiaodi Wu and Henry Yuen. Parallel repetition for entangled $k$-player games via fast quantum search. \href{https://arxiv.org/abs/1501.00033}{arXiv:1501.00033}.
+\bibitem{1610.08349} Irit Dinur, Prahladh Harsha, Rakesh Venkat, Henry Yuen. Multiplayer parallel repetition for expander games. \href{https://arxiv.org/abs/1610.08349}{arXiv:1610.08349}.
+\bibitem{2612.19512} Kunal Mittal. Exponential Parallel Repetition for All Multiplayer Games: An Exposition. \href{https://arxiv.org/abs/2612.19512}{arXiv:2612.19512}.
+\bibitem{2610.21410} Rahul Jain. Parallel Repetition for Entangled Games via Conditional Relative Entropy. \href{https://arxiv.org/abs/2610.21410}{arXiv:2610.21410}.
+\end{thebibliography}
+\end{document}

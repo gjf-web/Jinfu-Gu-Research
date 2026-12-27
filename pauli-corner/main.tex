@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,fontspec,microtype,xcolor,booktabs}
+\setmainfont[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]{texgyrepagella}
+\definecolor{ink}{HTML}{173C61}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\title{\color{ink}An all-block hashing region near complete qubit dephasing}
+\author{Jinfu Gu}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For independent uses of a qubit Pauli channel, put $h=1-2p_Z>0$. We prove that $p_X+p_Y\le h^4/84^2$ ensures optimality of the maximally mixed input at every block length. The quantum capacity then equals $1-H(p)$. Together with the known local obstruction this places the first departure from hashing at order $h^4$. A labelled Pauli measurement separates a collision comparison for the environment from a relative entropy comparison for the receiver with quantum side information.
+\end{abstract}
+
+\section{The high-noise corner}
+Write $P_0=I$, $(P_1,P_2,P_3)=(X,Y,Z)$ and $\mathcal N(\rho)=\sum p_iP_i\rho P_i$. Put $\eps=p_1+p_2$, $p_3=(1-h)/2$, $p_0=(1+h)/2-\eps$. Logs are binary except for $\ln$. For the complement $\mathcal E$ use the isometry $\sum_i\sqrt{p_i}P_i\otimes|i\rangle$. Write $\pi=I/2$ and $\gamma=\diag p$. The coherent information is receiver entropy minus environment entropy.
+\begin{theorem}
+For $0<h\le1$ and $0\le\eps\le h^4/84^2$,
+\[
+ n^{-1}\max_\rho I_c(\rho,\mathcal N^{\otimes n})=Q(\mathcal N)=1-H(p)
+ \qquad (n\ge1).
+\]
+The maximization includes entangled inputs and capacity is unassisted.
+\end{theorem}
+For fixed $\theta\in[0,1]$ set $(p_1,p_2)=\eps(\theta,1-\theta)$. The infimum of legal $\eps$ with $Q>1-H(p)$ is $\Theta(h^4)$ as $h\downarrow0$. We spell out the implication of the known instability criterion at the end. The leading threshold constant and the shape of the improvement set remain undetermined.
+
+The low-noise results of \cite{mao,2612.22841} and the code-restricted comparisons of \cite{2612.20408} address different regimes or optimizations. Here the total nonidentity probability approaches one half. We use the positive-test tensorization of \cite[Lemma 7]{2612.22841} and the smoothing principle for pairs of channels in \cite[Supplement, Eqs.~(S115)--(S116)]{2612.25093}. The additional step is a choice of an intermediate measurement for which two different comparison arguments work simultaneously.
+
+For a channel $\mathcal T$ write
+$D_{\mathcal T}^{(n)}=D(\mathcal T^{\otimes n}\rho\Vert\mathcal T(\pi)^{\otimes n})$.
+The diagonal of the environment in the error basis is $p^{\otimes n}$ for every input. Unitality therefore gives
+\[
+ I_c-n[1-H(p)]=D_{\mathcal E}^{(n)}-D_{\mathcal N}^{(n)} .
+\]
+Consider the measurement $\mathcal M$ with labelled effects $q_i\Pi_{is}=q_i(I+sP_i)/2$ for $1\le i\le3$, $s=\pm1$ and positive weights summing to one. We will prove
+\begin{equation}\label{chain}
+ D_{\mathcal E}^{(n)}\le D_{\mathcal M}^{(n)}\le D_{\mathcal N}^{(n)}.
+\end{equation}
+The labels are used only in the proof. Define
+$\lambda_i=2(p_0+p_i)-1$ and $a_i=2(\sqrt{p_0p_i}+\sqrt{p_jp_k})$
+for $\{i,j,k\}=\{1,2,3\}$.
+
+\section{Receiver comparison with quantum memory}
+Let $D_B$ be the divergence of a joint state on a qubit and finite memory $R$ from $\pi\otimes\rho_R$, and $D_i$ the same deficit for the classical bit obtained on axis $i$. Set $f(t)=1-H_2((1+t)/2)$ with binary entropy $H_2$. We claim
+\[
+ D_i((\mathcal N\otimes\id)\rho)\ge f(\lambda_i)D_i(\rho).
+\]
+Indeed let $S=\rho_R$, $T=\tr_B[(P_i\otimes I)\rho]$, so $-S\le T\le S$. Work on the support of $S$. For $|t|<1$ put
+\[
+ F(t)=\tfrac12\sum_\pm\tr[(S\pm tT)\ln(S\pm tT)]-\tr S\ln S.
+\]
+The two deficits times $\ln2$ are $F(\lambda_i)$ and $F(1)$. For left and right multiplication define $J_u(Y)=(1-u)L_Y+uR_Y$. Diagonalization gives the logarithm derivative $\int_0^1J_u(Y)^{-1}T\,du$ by the scalar divided difference. With $K=J_u(S)^{-1/2}J_u(T)J_u(S)^{-1/2}$, $v=J_u(S)^{-1/2}T$,
+\[
+ F''(t)=\int_0^1\langle v,(I-t^2K^2)^{-1}v\rangle_{\rm HS}\,du,\qquad -I\le K\le I .
+\]
+The two resolvents average to the displayed inverse. Integrating twice from zero, where $F=F'=0$, gives a positive mixture of $(\ln2)f(tb)/b^2$ over eigenvalues $b$ of $K$, with limit $t^2/2$ at zero. Endpoint values follow by monotone convergence and continuity. The coefficients of $f(t)=\sum_{k\ge1}t^{2k}/[(\ln2)2k(2k-1)]$ sum to one. The two decreasing sequences $t^{2k},b^{2k}$ have nonnegative covariance, so $f(tb)\ge f(t)f(b)$. This proves the claim without simultaneous diagonalization of $S,T$.
+
+For distinct axes, $D_B\ge D_i+D_j$ by the memory uncertainty relation \cite{0909.0950}. Indeed $D_B-D_i=D(\rho\Vert\Delta_i\rho)$ for dephasing $\Delta_i$. Apply $\Delta_j$ and use $\Delta_j\Delta_i\rho=\pi\otimes S$. Average the two pairs $XZ,YZ$ at the output. Thus the right comparison holds with any memory if
+\begin{equation}\label{rhs}
+ q_1\le f(\lambda_1)/2,\qquad q_2\le f(\lambda_2)/2,\qquad q_3\le f(\lambda_3).
+\end{equation}
+The labelled deficit is exactly $\sum_iq_iD_i$. Replace sites in sequence, taking the remaining outputs as memory. In each divergence the term for the memory relative to its product reference cancels, proving the right side of \eqref{chain}.
+
+\section{The environment and a classical reference}
+For Hermitian $A$, direct expansion in the error basis gives
+\[
+ F_a(A):=\tr[(\gamma^{-1/4}\mathcal E(A)\gamma^{-1/4})^2]
+ =(\tr A)^2+\sum_i a_i(\tr P_i A)^2 .
+\]
+The ordered pair $j,k$ contributes $\sqrt{p_jp_k}|\tr P_jAP_k|^2$. Inverses act on support. If $\sum_i a_i\le1$, this is a positive sum of squared positive tests, using the identity test with coefficient $1-\sum_i a_i$ and $I+sP_i$ with coefficients $a_i/2$.
+
+Write $\Pi_{is}=|e_{is}\rangle\langle e_{is}|$ and dilate $\mathcal M$ by
+$V=\sum_{i,s}\sqrt{q_i}|i,s\rangle_C|i,s\rangle_F\langle e_{is}|$.
+For arbitrary $W\ge0$ on $CF$ put $A=V^*WV$, $c_{is}=\langle i,s|\tr_F W|i,s\rangle$. We need
+\begin{equation}\label{collision}
+ F_a(A)\le G(W):=\sum_{i,s}c_{is}^2/(q_i/2).
+\end{equation}
+Both quadratic forms are sums of squares of positive linear functionals on $W$. Thus the inequality persists under tensor powers. Fix the tests on all other factors and partially evaluate against them, leaving a positive single-site matrix. Apply \eqref{collision}, sum with positive weights and iterate. The left product is the weighted environment square after compression by $V^{\otimes k}$, by polarization on Hermitian inputs.
+
+For clarity fix $n,\rho$ before repeating the block $m$ times, $k=nm$. Keep classical output strings whose log likelihood ratio against $\mathcal M(\pi)^{\otimes k}$ is at most $mD_{\mathcal M}^{(n)}+m^{2/3}$. The removed mass is $O(m^{-1/3})$ by finite variance. Project the isometric output on these $C$ strings and renormalize to $W$. Its distance from the original output tends to zero in trace norm by projecting a purification. Thus compression back to the input gives $\nu$ of trace $b=1-o(1)$ with $\|\nu/b-\rho^{\otimes m}\|_1=o(1)$. The classical weighted square is bounded by the maximum retained likelihood ratio after normalization. The order-two sandwiched Rényi upper bound gives
+\[
+ D(\mathcal E^{\otimes k}(\nu/b)\Vert\gamma^{\otimes k})
+ \le\log G^{\otimes k}(W)-2\log b\le mD_{\mathcal M}^{(n)}+o(m).
+\]
+By entropy subadditivity the left side dominates the sum of $m$ block divergences. Each is $D_{\mathcal E}^{(n)}+o(1)$ uniformly by trace contraction and continuity on the fixed block reference support. Division by $m$ proves the left comparison. The projection need not preserve the image of $V$.
+
+\section{A certificate for the measurement weights}
+Normalize $\tr A=1$ by homogeneity, the zero case being immediate. Put $x_i=\tr P_iA$, $z=x_3$, $t=z^2$, $B=I+zZ$, $D=\diag(\ell_{is})\otimes I_F$ for positive $\ell_{is}$. Completing squares gives
+\[
+ G(W)\ge2\tr DW-\sum_{i,s}(q_i/2)\ell_{is}^2,\qquad
+ D\ge V(2B-BV^*D^{-1}VB)V^* .
+\]
+The latter remainder is $(D-VBV^*)D^{-1}(D-VBV^*)$. Now
+$d_{is}=\tr[AB(I+sP_i)B]$ equals $(1+sz)^3$ for $i=3$ and $1+3t+s(1-t)x_i$ otherwise. Minimize $2d_{is}/\ell_{is}+\ell_{is}^2$ at $d_{is}^{1/3}$ by a limit if necessary. With $q_1=q_2=q/2$, $q_3=1-q$ this gives
+\[
+ G(W)\ge1+t+\tfrac q2\sum_{i=1}^2\Delta(t,x_i^2),\quad
+ \Delta(t,r)=3\left[1+t-\tfrac12\sum_{\pm}(1+3t\pm(1-t)\sqrt r)^{2/3}\right].
+\]
+All nonconstant coefficients in the power series in $r$ are nonnegative by the binomial formula, with endpoints obtained by continuity. By convexity it suffices to bound $\Delta$ at $r=(x_1^2+x_2^2)/2\le(1-t)/2$.
+
+\begin{lemma}
+On this triangle $\Delta(t,r)\ge r/3-7t/2$.
+\end{lemma}
+\begin{proof}
+Set $d=(1+3t)(1+t)\ge(1+3t)^{4/3}$. The function $3[1+2t-(1+3t)^{2/3}]$ vanishes to second order at zero and its second derivative on $[0,t]$ is at least $6/d$. Keeping the first two powers of $r$ therefore reduces the claim to
+\[
+ P=\tfrac t2+3t^2/d-\frac{2(3+t)t}{3d}r+
+ \frac{7(1-t)^4}{81d(1+3t)^2}r^2\ge0 .
+\]
+If $t\le1/32$, completing the square costs at most $9(3+t)^2t^2(1+3t)/[7(1-t)^4]$, less than $t/2$ for $t>0$ by checking the increasing ratio at $1/32$. Otherwise $2(3+t)t/3\ge7(1-t)^5/[81(1+3t)^2]$ by monotonicity and the left endpoint. Thus $P$ decreases in $r$. At $(1-t)/2$, multiplying by $324d(1+3t)^2$ gives
+\[
+ 7-204t+969t^2+10012t^3+20193t^4+5304t^5+7t^6 .
+\]
+Replace the cubic and quartic by their tangents at $1/20$ and drop higher powers. The resulting $969t^2-237627t/2000+658941/160000$ has negative discriminant.
+\end{proof}
+Consequently $G(W)\ge1+(1-7q/2)t+(q/6)(x_1^2+x_2^2)$. Choose $q=h^2/7$. Cauchy--Schwarz gives $a_{1,2}\le2\sqrt\eps\le q/6$, while
+$a_3\le\sqrt{1-h^2}+\eps\le1-h^2/2-h^4/8+\eps\le1-7q/2$.
+This proves \eqref{collision} and $\sum a_i\le1$. Also $\lambda_{1,2}\ge h-2\eps\ge3h/4$, so $f(\lambda_{1,2})\ge9h^2/32\ge q$. Finally $1-f(\lambda_3)=H_2(\eps)\le4\sqrt\eps\le q$ by $\sqrt x(1-\ln x)\le2$ and $\ln2\ge1/2$. Thus \eqref{rhs} holds. Equality in the coherent information bound occurs at $\pi^{\otimes n}$ and the coding theorem \cite{dev} gives the stated capacity.
+\hfill$\square$
+
+\section{Where the argument must stop}
+The local Pauli obstruction of Das \cite[Supplement, Sec.~G and the Pauli criterion]{2612.25093} gives a gain when $a_i>\lambda_i^2$. Here is a direct check including boundary probabilities. Perturb $\pi^{\otimes n}$ to $(I+sP_i^{\otimes n})/2^n$. The receiver divergence has second derivative $\lambda_i^{2n}/\ln2$ at zero. Pair error words $w$ by multiplying each letter by $P_i$ modulo phase, writing $w'$ for the partner and $p_w$ for its product weight. The environment perturbation connects partners with modulus $\sqrt{p_wp_{w'}}$. On equal positive weight pairs its two eigenvalues are $p_w(1\pm s)$. Other blocks contribute nonnegative curvature by convexity. Thus environment curvature is at least $\sum_{p_w=p_{w'}>0}p_w/\ln2$.
+
+For $n=2m$ sample letters with weights $\sqrt{p_jp_{j'}}/a_i$. This law is partner symmetric. The probability that the second half has the partnered type of the first is the sum of squared type probabilities, at least $(m+1)^{-4}$. Those words have equal product weights and their original mass is at least $a_i^n(m+1)^{-4}$. A sufficiently large even block therefore gives a strictly positive gain for small $s$. Along $\eps=Ch^4$, $a_1/h^2\to\sqrt{2C}(\sqrt\theta+\sqrt{1-\theta})$ and $\lambda_1/h\to1$. Thus every $C>1/[2(1+2\sqrt{\theta(1-\theta)})]$ supplies the other side of the order estimate. No monotonicity in $\eps$ is needed.
+
+\paragraph{Disclosure.} OpenAI Codex assisted with mathematical development, literature searches, internal checks and preparation of the manuscript. This preprint has not undergone external peer review or full formal verification.
+\small\begin{thebibliography}{99}
+\bibitem{mao} Hongyu Mao and Kun Fang. Quantum capacity of all low-noise channels: exact solution and high orders. \href{https://arxiv.org/abs/2612.20522v2}{arXiv:2612.20522v2}.
+\bibitem{2612.22841} Sujeet Bhalerao, Ludovico Lami, Felix Leditzky, Debbie Leung, Francesco Anna Mele, Graeme Smith, Marco Tomamichel. Single-letter quantum capacity of low-noise channels. \href{https://arxiv.org/abs/2612.22841}{arXiv:2612.22841}.
+\bibitem{2612.20408} Jiaxin Lyu, Guanghui He. The Capacity of CSS and Stabilizer Codes over Pauli Channels. \href{https://arxiv.org/abs/2612.20408}{arXiv:2612.20408}.
+\bibitem{2612.25093} Siddhartha Das. Single-letter quantum capacity and the limits of local analysis. \href{https://arxiv.org/abs/2612.25093}{arXiv:2612.25093}.
+\bibitem{0909.0950} Mario Berta, Matthias Christandl, Roger Colbeck, Joseph M. Renes, Renato Renner. The Uncertainty Principle in the Presence of Quantum Memory. \href{https://arxiv.org/abs/0909.0950}{arXiv:0909.0950}.
+\bibitem{dev} Igor Devetak. The private classical capacity and quantum capacity of a quantum channel. \href{https://arxiv.org/abs/quant-ph/0304127}{arXiv:quant-ph/0304127}.
+\end{thebibliography}
+\end{document}
