@@ -1,5 +1,7 @@
 # Jinfu Gu | Research papers
 
+[Browse quantum open problems by topic](https://gjf-web.github.io/Jinfu-Gu-Research/topics/)
+
 [Find a paper by its research question](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [Question and source index (JSON)](https://gjf-web.github.io/Jinfu-Gu-Research/questions/problems.json)
 
 [Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 120 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
@@ -239,6 +241,20 @@ When is magnetization the only extensive conserved charge of an open spin chain?
 In the nearest-neighbor spin-1/2 Lindblad family of Ampelogiannis and Doyon, magnetization spans the fixed space at nonzero net hopping bias and almost everywhere on each natural parameter stratum. The result holds at every finite chemical potential for a fixed finite nonempty list of jumps. It gives no relaxation rate.
 
 [Magnetization rigidity in open quantum spin chains](https://gjf-web.github.io/Jinfu-Gu-Research/magnetization-rigidity/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/magnetization-rigidity.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/magnetization-rigidity/citation.bib) · [arXiv:2501.07749](https://arxiv.org/abs/2501.07749) · QSP-b3800e1253d459e9c91b271e
+
+## Browse by topic
+
+- [PEPS, area laws and spectral gaps](https://gjf-web.github.io/Jinfu-Gu-Research/topics/peps/)
+- [Entanglement distillation, catalysis and squashing](https://gjf-web.github.io/Jinfu-Gu-Research/topics/entanglement/)
+- [Quantum Gibbs sampling and thermalization](https://gjf-web.github.io/Jinfu-Gu-Research/topics/gibbs/)
+- [Quantum code distance, decoding and memory](https://gjf-web.github.io/Jinfu-Gu-Research/topics/codes/)
+- [Quantum tomography, estimation and Hamiltonian learning](https://gjf-web.github.io/Jinfu-Gu-Research/topics/tomography/)
+- [Scrooge ensembles, random circuits and bath measurements](https://gjf-web.github.io/Jinfu-Gu-Research/topics/ensembles/)
+- [Quantum repeaters, photon loss and Bell measurements](https://gjf-web.github.io/Jinfu-Gu-Research/topics/photons/)
+- [Bell nonlocality, self-testing and contextuality](https://gjf-web.github.io/Jinfu-Gu-Research/topics/foundations/)
+- [Quantum spin chains, transport and information backflow](https://gjf-web.github.io/Jinfu-Gu-Research/topics/dynamics/)
+- [Quantum query complexity, simulation and QAOA](https://gjf-web.github.io/Jinfu-Gu-Research/topics/algorithms/)
+- [Quantum channels, hypothesis testing and coding](https://gjf-web.github.io/Jinfu-Gu-Research/topics/channels/)
 
 ## Papers on arXiv
 
