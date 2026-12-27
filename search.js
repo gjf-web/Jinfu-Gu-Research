@@ -223,7 +223,8 @@
       if (!ids.length && concepts.length>=3) {
         score *= concepts.filter(t=>d.words.has(t)).length / concepts.length;
       }
-      if (matched>=2) score *= phraseWeight(d.tokens,needle);
+      // A multiword phrase can normalize to a single concept (e.g. PEPS).
+      if (matched && needle.length>=3) score *= phraseWeight(d.tokens,needle);
       const exact = phrase && d.labels.includes(phrase);
       if (exact) score += 100;
       else if (phrase.length>=4 && d.labels.some(s=>s.includes(phrase))) score += 4;
