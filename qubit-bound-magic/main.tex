@@ -1,0 +1,281 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,microtype}
+\usepackage[margin=24mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{164F83}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Superactivation of bound magic in qubit systems},pdfauthor={Jinfu Gu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\D}{D_{\mathrm{tr}}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\T}{\mathsf T}
+\newcommand{\st}{\mathrm{STAB}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.4em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title{Superactivation of bound magic in qubit systems}
+\author{Jinfu Gu}
+\date{\small Preprint \quad 27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct two fixed full-rank multiqubit states that are individually undistillable and jointly distillable under stabilizer operations. For either state alone, every fixed pure nonstabilizer qubit has a positive trace-distance gap from all outputs, uniformly over the number of copies and all positive-probability postselections. Together the states yield arbitrarily accurate copies of the positive Hadamard eigenstate without a catalyst. The proof expresses the Pauli expectations of a postselected branch in terms of random sets of input blocks. Independent thinning and a bound on the probability of including any prescribed blocks give a uniform obstruction to distillation. A Bell projection with the other state overcomes that obstruction. The construction uses 8 and 1,327,105 qubits and gives no positive-rate guarantee.
+\end{abstract}
+
+\section{Can two undistillable resources distill together?}
+For a fixed state $\tau$, let $\mathcal R(\tau)$ consist of the single-qubit outputs obtainable from any finite number of independent copies of $\tau$ by a finite stabilizer protocol. We allow stabilizer ancillas, Clifford gates, adaptive Pauli measurements, classical randomness, discarding, and conditioning on any event of positive probability. The free states $\st$ are the convex hull of pure stabilizer states. No additional resource is supplied. We use $\D(A,B)=\tfrac12\norm{A-B}_1$.
+
+Call $\tau$ \emph{undistillable} if the closure of $\mathcal R(\tau)$ contains no pure nonstabilizer state, and call it \emph{bound magic} if in addition $\tau\notin\st$. Each target is fixed before the protocol and its input size are varied.
+
+\begin{theorem}\label{thm}
+There exist fixed full-rank states $\rho$ on eight qubits and $\sigma$ on $1\,327\,105$ qubits, both outside $\st$, with the following properties.
+\begin{enumerate}
+\item For every pure nonstabilizer qubit $\psi$, write $a\ge b\ge c$ for its absolute Bloch coordinates in decreasing order. Then
+\[
+ \D(\omega,\psi)\ \ge\ (a+b-1)/4>0
+ \qquad(\omega\in\mathcal R(\rho)\cup\mathcal R(\sigma)).
+\]
+\item For each $\eps>0$, a finite protocol using copies of both states produces an output within $\eps$ of $H_+=(I+(X+Z)/\sqrt2)/2$ with positive probability. Both inputs are consumed.
+\end{enumerate}
+\end{theorem}
+
+Campbell \cite{C} distinguished single-use activation from asymptotic protocols in which the activating resource can vary. Kitzinger, Eisert and Kunjwal \cite{KEK} proved the existence of multi-qubit bound magic using a tensor-closed family of outputs of PPT Pauli channels and their convex mixtures. Two members of that family cannot give the separation in Theorem~\ref{thm}.
+
+Prakash \cite[Supplement S4, Lemma S5 and Corollary S1]{P} already established superactivation in every odd prime dimension, including an explicit qutrit example, and related it to nonconvexity. The odd-dimensional construction exploits Wigner positivity. Our result concerns local dimension two. The main issue is to certify undistillability of the second state even on exceptionally rare branches. We use the thinning theorem of Fang and Wang \cite[Theorem 1.2]{FW} to convert a bound on prescribed subsets into bounds for all increasing families. The new step is to obtain the needed probability law and its subset bounds from the same quantum protocol.
+
+\section{The two states and a Pauli test}\label{states}
+On eight qubits take the sixteen Hermitian Pauli words
+\[
+ \Gamma_{2j-1}=Z^{\otimes(j-1)}\otimes X\otimes I^{\otimes(8-j)},\qquad
+ \Gamma_{2j}=Z^{\otimes(j-1)}\otimes Y\otimes I^{\otimes(8-j)}
+ \quad(1\le j\le8).
+\]
+They anticommute in pairs. With $G=\sum_{\ell=1}^{16}\Gamma_\ell$, we have $G^2=16 I$ and $\Tr G=0$. Set
+\begin{equation}\label{rho}
+ \rho=(I+G/12)/256,\qquad E_\pm=I/2\pm G/32 .
+\end{equation}
+The effects $E_\pm$ describe choosing a fresh uniform axis and measuring its sign. The two eigenvalues of $\rho$ are $1/384$ and $1/192$. Each axis has expectation $1/12$ on $\rho$, hence the probability of a plus sign is $13/24$. By contrast, if the sum of the absolute expectations is at most one, that probability is at most $17/32$. The difference is only $1/96$.
+
+Use one such test on each of $N=165\,888$ blocks. Let $P$ be the effect of at least $h=88\,992$ plus signs. Equivalently,
+\begin{align}
+ P_0(j)&=\ind_{\{j>0\}},&
+ P_{r+1}(j)&=E_-\otimes P_r(\max\{j-1,0\})+E_+\otimes P_r(j),\nonumber\\
+ P&=P_N(76\,897),&d&=2^{8N}.\label{screen}
+\end{align}
+Indeed $N-h=76\,896$. With transpose in the computational basis, define
+\begin{equation}\label{sigma}
+ L(x)=\frac{I+x(X+Z)}2,\qquad Q=L(7/10),\qquad
+ \sigma=\frac{I_{2d}+16 P^\T\otimes Q}{2d+16\Tr P}.
+\end{equation}
+Here $0\preceq P\preceq I$ by the measurement description, and $Q$ is a density matrix since $2(7/10)^2<1$. Thus $\sigma$ is normalized and positive definite. The transpose in \eqref{sigma} compensates for a Bell contraction below.
+
+\begin{lemma}\label{tail}
+If before each test the conditional plus probability is at most $17/32$ on every positive-probability history, the probability of passing is at most $\delta=1/4096$. On $\rho^{\otimes N}$ the pass probability $u=\Tr(P\rho^{\otimes N})$ is at least $1-\delta$.
+\end{lemma}
+\begin{proof}
+For indicators with conditional probabilities at most $p$, let $S$ be their sum. Iterating the one-step conditional moment bound gives $\EE(49/48)^S\le(1+p/48)^N$. Consequently
+\[
+ \Pr(S\ge k)\le(1+p/48)^N(48/49)^k.
+\]
+Use plus signs with $(p,k)=(17/32,h)$, then minus signs on the product input with $(p,k)=(11/24,76\,896)$. The latter event includes rejection. For exact arithmetic, $N=192\cdot864$, and
+\[
+ (1+p/48)^{192}(48/49)^r<100/101
+ \quad ((p,r)=(17/32,103),(11/24,89)),\quad
+ (100/101)^{864}<1/4096 .
+\]
+These are integer comparisons after clearing denominators. No independence across blocks is required for the first bound.
+\end{proof}
+
+\section{How much can a postselected branch reveal?}\label{support}
+Let the output have any finite number of qubits. Refine the classical choices, ancilla decompositions, measurement results and computational-basis readouts of discarded qubits. Fixing the record removes adaptivity. Apply the resulting map to one half of a maximally entangled pair for each of the $n$ input blocks. The normalized joint state $s$ of references and output on a nonzero branch is a pure stabilizer state. Indeed Bell pairs and the resolved ancillas are stabilizer states, Clifford gates preserve them, and a Pauli projection with nonzero probability preserves the stabilizer property. For a random outcome choose generators so that only one anticommutes with the measured word, then replace it by the signed measured word. A deterministic measurement leaves the state unchanged.
+
+Write $s(B)=\Tr(sB)$, suppressing identity factors. For a Hermitian output Pauli $A$, its expectation on the actual branch is
+\begin{equation}\label{choi}
+ \av A_{\rm out}=
+ \frac{s((\tau^\T)^{\otimes n} A)}{s((\tau^\T)^{\otimes n})}.
+\end{equation}
+This follows by expanding the normalized Bell vector $D^{-1/2}\sum_j\ket{j,j}$ in each input dimension $D$. Conversely one can prepare $s$ for free and project any subset of its references against actual inputs onto Bell pairs. Each projection inserts a factor $\tau^\T/D$ on the corresponding reference under the partial trace. This converse will let us count how many resource copies remain in an induction. Coarser success events mix fine outputs with their actual conditional weights, so convex inequalities for the fine outputs suffice.
+
+Suppose $\tau^\T$ is proportional to $I+cD_0$, with $c>0$ and $0\preceq D_0\preceq I$. Let $D_i$ denote this effect on reference block $i$. Define a probability law $\mu$ on subsets of $[n]$ by
+\begin{equation}\label{mu}
+ Z_0=s\Big(\prod_{i=1}^n(I+cD_i)\Big),\qquad
+ \mu(S)=\frac{c^{|S|}}{Z_0}s\Big(\prod_{i\in S}D_i\Big).
+\end{equation}
+The factors on distinct blocks commute, so all weights are nonnegative and $Z_0\ge1$. The label $S$ is an expansion index. A protocol need not have access to it.
+
+Let $\cE_A$ be the increasing family of $S$ for which some element of the stabilizer of $s$ has output part $A$ up to sign and input support contained in $S$. Then
+\begin{equation}\label{paulibound}
+ |\av A_{\rm out}|\le\mu(\cE_A).
+\end{equation}
+To see this, expand the numerator of \eqref{choi} as in \eqref{mu}. Outside $\cE_A$, every term in the stabilizer expansion of $s$ vanishes by Pauli orthogonality on the output or on an unused input block. Inside $\cE_A$, use $-I\preceq A\preceq I$ and positivity of $\prod_{i\in S}D_i$ on the separate references. This also accounts for zero-weight terms.
+
+If $A$ and $B$ anticommute, every member of $\cE_A$ intersects every member of $\cE_B$. Disjoint input supports would force the two witnessing stabilizers to anticommute. Let $\pi_b$ denote the product law with each point included with probability $b$. Suppose $\mu(\cE)\le\pi_{1/m}(\cE)$ for every increasing family $\cE$. Color each input independently and uniformly with one of $m$ colors. For pairwise anticommuting $A_1,\dots,A_r$, $r\le m$, at most one color class $i$ can belong to $\cE_{A_i}$. Each class has law $\pi_{1/m}$. Taking expectations gives
+\begin{equation}\label{axis}
+ \sum_{i=1}^r|\av{A_i}_{\rm out}|\le
+ \sum_{i=1}^r\pi_{1/m}(\cE_{A_i})\le1 .
+\end{equation}
+
+\subsection{The independent deletion already present in the branch}
+Introduce a second law on subsets,
+\begin{equation}\label{tilt}
+ \lambda(J)=\frac{(1+c)^{|J|}}{Z_0}
+ s\Big(\prod_{i\in J}D_i\prod_{i\notin J}(I-D_i)\Big).
+\end{equation}
+At each position $(1+c)D_i+(I-D_i)=I+cD_i$, proving normalization. Draw $J\sim\lambda$ and independently $V\sim\pi_t$, where $t=c/(1+c)$. Then
+\begin{equation}\label{thin}
+ J\cap V\sim\mu .
+\end{equation}
+Indeed a retained position contributes $(1+c)tD_i=cD_i$, and the total contribution from a position that is absent or removed is $I-D_i+(1+c)(1-t)D_i=I$.
+
+For $\rho$ take $D_0=I/2+G^\T/8$, a projection, and $c=1$. Since $J\cap V\subseteq V$ and $t=1/2$, the two-axis bound in \eqref{axis} holds for every pair of anticommuting axes and every number of copies. For $\sigma$, $c=16$ and $t=16/17$, so this direct comparison is too weak.
+
+\begin{lemma}[Fang and Wang {\cite[Theorem 1.2]{FW}}]\label{fw}
+Let $0<t,q,b<1$. If $\Pr(T\subseteq J)\le q^{|T|}$ for every $T$ and $V\sim\pi_t$ is independent of $J$, then $\Pr(J\cap V\in\cE)\le\pi_b(\cE)$ for every increasing family whenever $tq(1-b)\le b(1-t)$.
+\end{lemma}
+\begin{proof}
+We include the finite kernel argument of \cite{FW} to track the constant. Put $f=\ind_{\cE}$, $\phi_p(x)=(x-p)/\sqrt{p(1-p)}$, and
+\[
+ K(x,w)=1+\frac{(x-t)(w-b)}{b(1-t)}
+       =1+\gamma\phi_t(x)\phi_b(w),\qquad
+ \gamma=\sqrt{\frac{t(1-b)}{b(1-t)}} .
+\]
+Each row has mean one under $\mathrm{Bernoulli}(b)$ and $K(1,0)=0$. If $f(J\cap v)=1$, every nonzero product below forces $W$ to contain $J\cap v$, hence $f(W)=1$ on that support. For fixed $J,v$ this proves
+\[
+ f(J\cap v)\le
+ \left(\EE_{W\sim\pi_b}\Big[f(W)\prod_{i\in J}K(v_i,W_i)\Big]\right)^2 ,
+\]
+since the right side is one in that case, and always nonnegative. This use of the square is important when $K(0,1)<0$.
+Write $\widehat f_b(T)=\EE_{\pi_b}[ f(W)\prod_{i\in T}\phi_b(W_i)]$. The product expansion inside the square has coefficients $\gamma^{|T|}\widehat f_b(T)$ for $T\subseteq J$ in the orthonormal product basis at bias $t$. Orthogonality in $V$ followed by averaging in $J$ gives
+\[
+ \EE f(J\cap V)\le
+ \sum_T\Pr(T\subseteq J)\gamma^{2|T|}\widehat f_b(T)^2
+ \le\sum_T\widehat f_b(T)^2=\EE_{\pi_b} f^2 .
+\]
+The second inequality uses $q\gamma^2\le1$.
+\end{proof}
+
+\section{Why the second state cannot pass its own test reliably}\label{ind}
+\begin{lemma}\label{strong}
+For every finite number of copies of $\sigma$, every positive-probability stabilizer output satisfies $\sum_i|\av{A_i}_{\rm out}|\le1$ for every collection of at most sixteen pairwise anticommuting Hermitian Pauli words.
+\end{lemma}
+\begin{proof}
+We induct strongly on the number $n$ of copies, leaving the output width unrestricted. At $n=0$ a pure stabilizer state has nonzero expectation on at most one word in any such collection. Convexity handles mixtures.
+
+Fix $n>0$ and a fine branch as in Section~\ref{support}. By \eqref{sigma}, $c=16$ and $D_i=P_i\otimes Q_i$, since $Q^\T=Q$. For nonempty $T\subseteq[n]$ write $B=\prod_{j\notin T}(I+16D_j)$. Summing \eqref{tilt} and using positivity on distinct registers gives
+\begin{align}
+ \Pr(T\subseteq J)
+ &=17^{|T|}\frac{s(B\prod_{i\in T}D_i)}
+                      {s(B\prod_{i\in T}(I+16D_i))}\nonumber\\
+ &\le17^{|T|}\frac{s(B\prod_{i\in T}(P_i\otimes I))}{s(B)} .
+ \label{charge}
+\end{align}
+The denominator was decreased to $s(B)\ge1$ and the numerator increased using $Q_i\preceq I$. Neither step requires commutation with $s$.
+
+The ratio on the last line is a probability for a protocol using only $n-|T|$ copies of $\sigma$. Prepare $s$ and insert actual copies by Bell projection on the references outside $T$ as in \eqref{choi}. The success weight is a strictly positive multiple of $s(B)$. Keep the reference blocks in $T$. Their joint state has expectations $s(BC)/s(B)$ for operators $C$ on them. Measure the test of Section~\ref{states} on each of those blocks, ignoring the final qubit of each.
+
+Fix any positive-probability history just before choosing a fresh axis. The next eight qubits are still obtainable from fewer than $n$ copies. The inductive bound on the sixteen $\Gamma_\ell$ therefore gives a conditional plus probability at most $17/32$. Lemma~\ref{tail} applies to each full test after any preceding positive-probability history. The chain rule bounds the probability of passing them all by $\delta^{|T|}$, even for entangled reference blocks. Histories of zero probability add nothing. Thus
+\[
+ \Pr(T\subseteq J)\le (17\delta)^{|T|},
+\]
+also true for $T=\varnothing$. Taking $q=17/4096$, $t=16/17$, $b=1/16$ in Lemma~\ref{fw} works because
+\[
+ \frac{tq(1-b)}{b(1-t)}=\frac{4080}{4096}<1 .
+\]
+By \eqref{thin} and the coloring argument, \eqref{axis} holds at size $n$. The outer inequality is convex in the output state and therefore survives mixing the successful branches.
+\end{proof}
+
+\paragraph{Why the last qubit must be removed from the estimate.}
+Conditioning on $Q$ in \eqref{charge} would invalidate the induction. On a Bell pair the ratio of the expectations of $Q\otimes(X+Z)$ and $Q\otimes I$ is $7/5$, although a single stabilizer qubit has $\av{X+Z}\le1$. Only the factor $P$ is used as a stabilizer test. The random set $J$ never serves as a measurement record.
+
+\paragraph{From two axes to a metric gap.}
+For either input alone, every output qubit has the sum of any two absolute Bloch coordinates at most one. A pure nonstabilizer target has $b>0$ and $(a+b)^2-1=2ab-c^2>0$. On at least one of the two largest target coordinates the error is at least $(a+b-1)/2$. Trace distance is half the Euclidean distance of the Bloch vectors, as follows by diagonalizing their traceless matrix difference. This proves part 1 of Theorem~\ref{thm}. The lower bound can approach zero as the target approaches a Pauli eigenstate.
+
+\section{Combining the resources}\label{joint}
+Take $A=\rho^{\otimes N}$ and project it together with the first $8N$ qubits of $\sigma$ onto $d^{-1/2}\sum_j\ket{j,j}$. The projection is a product of pairwise Bell projections $(I+X\otimes X)(I+Z\otimes Z)/4$. By the identity $\bra{\Phi}A\otimes P^\T\ket{\Phi}=\Tr(AP)/d$, the unnormalized last qubit is
+\begin{equation}\label{seed}
+ R_0=\frac{I+16uQ}{d(2d+16\Tr P)}
+     =m_0L(x_0),\qquad
+ m_0=\frac{2+16u}{d(2d+16\Tr P)},\qquad
+ x_0=\frac7{10}\frac{16u}{2+16u}.
+\end{equation}
+Here $u>5/16$ by Lemma~\ref{tail}, so $1/2<x_0<1/\sqrt2$. Omitting the transpose in \eqref{sigma} would change the single-block plus probability to $1/2$, because exactly eight axes reverse sign under transpose. In that case the pass probability is at most $(N/4)/(h-N/2)^2=1/882$ by Chebyshev's inequality.
+
+\subsection{A finite successful circuit for each accuracy}
+We give the seven-qubit distillation calculation along the Hadamard direction \cite{R}. Let $C$ be the binary linear span of the seven-bit masks $15,51,85$, with the least significant bit on wire zero. Put $\mathbf e=(1,\dots,1)$ and define
+\[
+ U\ket{b}=8^{-1/2}\sum_{v\in C}\ket{v+b\mathbf e},\qquad b\in\{0,1\}.
+\]
+The two cosets are disjoint. An encoder starts with $\ket{b}\ket{+}^{\otimes3}\ket{0}^{\otimes3}$ and applies the following CNOTs in order, each pair denoting control and target.
+\[
+\begin{gathered}
+ (3,6),(3,4),(3,1),(2,6),(2,3),(2,0),(1,6),(1,5),(1,4),\\
+ (1,0),(4,1),(0,6),(0,5),(0,4),(0,3),(0,2),(0,1).
+\end{gathered}
+\]
+Binary addition sends the four variable input bits to the masks $127,15,51,85$, respectively. The reverse circuit with postselection of the last six wires on $\ket{+}^{\otimes3}\ket{0}^{\otimes3}$ implements $U^\dagger$.
+
+Set $D(x)=1+14x^4$ and $F(x)=7x^3+8x^7$. For seven independent inputs,
+\begin{equation}\label{dec}
+ U^\dagger L(x)^{\otimes7}U=
+ \frac1{128}\begin{pmatrix}D(x)+F(x)&F(x)\\ F(x)&D(x)-F(x)\end{pmatrix}.
+\end{equation}
+Here is a count of the contributing words. $C$ is self-orthogonal, its seven nonzero words have weight four, and two distinct such words overlap in two places. Thus $C^\perp=C\cup(C+\mathbf e)$. The code projector is the average of $X^v Z^w$ over $v,w\in C$, using binary masks for the two Pauli strings. These operators fix both logical states, and their common fixed space has dimension $2^7/64=2$. Since $\av Y=0$, only disjoint masks contribute to the trace, giving one identity and fourteen weight-four terms. For logical $X$, shift the first mask by $\mathbf e$. If $v=0$, only $w=0$ contributes, of weight seven. If $v\ne0$, $w$ may be zero or $v$, giving weights three and seven. This yields $F(x)/64$. Interchanging the two masks gives the same result for logical $Z$, and reality gives zero logical $Y$. This proves \eqref{dec}.
+
+A depth-$k+1$ trial runs seven depth-$k$ trials on disjoint independent inputs and requires all seven successes before decoding. The unnormalized inputs therefore form $R_k^{\otimes7}$. Writing $R_k=m_k L(x_k)$ gives
+\begin{equation}\label{iter}
+ m_{k+1}=m_k^7 D(x_k)/64,\qquad
+ x_{k+1}=F(x_k)/D(x_k).
+\end{equation}
+Equal one-site marginals would not suffice. For example adding a sufficiently small nonzero multiple of $Z^{\otimes7}$ to $L(x)^{\otimes7}$ for $|x|<1/\sqrt2$ preserves positivity and every proper marginal but changes the decoded matrix, since $U^\dagger Z^{\otimes7} U=Z$.
+
+For $1/2<x<1/\sqrt2$,
+\[
+ F(x)-xD(x)=x(4x^2-1)(1-2x^2)(1-x^2)>0 .
+\]
+The next qubit is full rank since the input is positive definite and $U$ is an isometry. Thus its coordinate remains strictly below $1/\sqrt2$. The increasing sequence has a limit, which by the factorization must equal $1/\sqrt2$. In particular $\D(L(x_k),H_+)=|x_k-1/\sqrt2|/\sqrt2$ tends to zero. Each finite depth uses $N7^k$ copies of $\rho$ and $7^k$ copies of $\sigma$, with $0<m_k\le m_0^{7^k}$ and $m_0\le9/d^2$. Unused copies can be discarded if inputs arrive as pairs. The conditioning is performed at finite depth, before taking the limit.
+
+If either state belonged to $\st$, we could freely prepare all its copies and run this same protocol using only the other state, contradicting part 1. Both are therefore bound magic. This completes Theorem~\ref{thm}.
+
+\begin{corollary}
+For qubits, undistillable states are neither closed under tensor products nor convex, with the latter failure already at a fixed finite width.
+\end{corollary}
+\begin{proof}
+For tensor products use $\rho\otimes\sigma$. For convexity use the flag argument of \cite{P}. Pad the smaller input with stabilizer qubits to the width of the larger. Append $\ket0$ to one and $\ket1$ to the other. Each remains undistillable. On independent copies of their equal mixture one may postselect any prescribed finite string of flags, obtaining the required inputs to any finite depth of \eqref{iter}.
+\end{proof}
+
+\section{Scope of the formal verification}\label{scope}
+Lean 4 proves \texttt{Q79.Wire.fixed\_pair\_trace} in \texttt{ActivationMetric.lean}. The statement fixes the resource matrices before the accuracy is chosen. It proves separation in half trace norm on the individual sides and approximation in that same metric on the joint side. We detail the interpretation because an overly narrow impossibility model or an overly broad achievability model would defeat the conclusion.
+
+\paragraph{Individual inputs.}
+The predicate \texttt{Forward} quantifies over arbitrary finite copy counts, widths, and programs with Clifford gates, Pauli tests, classical coins, rejection and terminal readout. The workspace carries an unnormalized identity, whose common factor cancels in conditional outputs. A spare qubit can always be read as $I/2$. A physical output uses the three Pauli axes on one qubit. The formal upper bound allows any triple of pairwise anticommuting signed Pauli axes, so it covers a larger set of readouts. For example $(X,-Y,Z)$ gives the coordinates of a transpose. Only inclusion of the physical outputs is needed.
+
+To embed ordinary finite protocols, allocate registers for all possible histories in advance. Prepare any specified pure stabilizer ancillas by postselecting their commuting generators on separate maximally mixed registers. These preparations can all precede the first branch, so their common success factor preserves the relative branch weights. Use coins for mixtures, leave discarded wires untouched, and use fresh registers for resets. Thus each physical success event has a representative with the same conditional coordinates. This paragraph supplies the operational comparison by hand.
+
+The formal proof uses positive functionals with no simultaneous nonzero moments on anticommuting Pauli words. It derives that property along the fine paths and implements the induction in Section~\ref{ind} by passing linear inequalities through the effects $P$. This avoids postselection on the auxiliary law \eqref{tilt}. The numerical gap in Theorem~\ref{thm} is explicit in the argument above. The formal endpoint asks for a positive target-dependent gap.
+
+\paragraph{Joint inputs.}
+The predicate \texttt{JointSuccess} uses an explicit Bell network and the matrix recursion of Section~\ref{joint}. It includes the gate realization, independent tensor powers, positive success mass and approximation to the fixed pure target at each prescribed accuracy. The scalar convergence is proved in \texttt{ActivationSteane.lean}. In the Bell contraction one may omit the second copy of the projector inside the partial trace by cyclicity on the traced registers and idempotence. This identifies the matrix expression with the physical postselection. The joint circuit is specified separately from the single-input program language. The proof does not require a compiler between them. The deduction that neither state is free and the flag corollary are analytical consequences.
+
+\paragraph{Reproducibility and assistance.}
+The \href{https://gjf-web.github.io/Jinfu-Gu-Research/qubit-bound-magic/checks.zip}{verification archive} contains the sources, dependency lock, build and kernel replay script, and exact finite checks. OpenAI Codex assisted with the construction, proofs, formalization, literature checks, drafting and internal review. This preprint has not undergone external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{C} E. T. Campbell, Catalysis and activation of magic states in fault tolerant architectures, \emph{Phys. Rev. A} \textbf{83}, 032317 (2011), \arx{1010.0104}.
+\bibitem{KEK} J. Kitzinger, J. Eisert and R. Kunjwal, Bound magic in multi-qubit systems, \arx{2611.34872v1} (2026).
+\bibitem{P} S. Prakash, Contextuality suffices for quantum computation with noncontextual ancillas, \arx{2612.13818v1} (2026).
+\bibitem{FW} X. Fang and T. Wang, A note on a result of Chen Li: the thinning problem via the kernel method, \arx{2609.18458v2} (2026).
+\bibitem{R} B. W. Reichardt, Improved magic states distillation for quantum universality, \arx{quant-ph/0411036} (2004).
+\end{thebibliography}
+\end{document}
