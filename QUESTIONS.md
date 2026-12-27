@@ -368,12 +368,12 @@ Jinfu Gu, Chenxu Wang, Xingze Qiu · arXiv 2612.22293v1 · 14 December 2026
 
 Does splitting the conditioning system change the minimum cost of suppressing correlations?
 
-The two costs can differ even for a pair of qubits. The proof relates equality on a swap eigenspace to the existence of an optimal classical extension. For the antisymmetric state of two four-level systems, the gap is at least 1/6,800,000 bits.
+Squashed entanglement and CEMI coincide exactly when a finite classical record attains squashed entanglement. For two qubits, every mixed entangled state exhibits strict separation.
 
-[Separating Squashed Entanglement from Conditional Entanglement of Mutual Information by Redundant Quantum Recovery](https://gjf-web.github.io/Jinfu-Gu-Research/squashed-entanglement/) <br>
-Jinfu Gu · Preprint · 8 December 2026
+[Separating Squashed Entanglement from Conditional Entanglement of Mutual Information](https://gjf-web.github.io/Jinfu-Gu-Research/squashed-entanglement/) <br>
+Xingze Qiu, Yunguang Han, Jinfu Gu · arXiv 2612.39274v1 · 23 December 2026
 
-[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/squashed-entanglement.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/squashed-entanglement/#cite) · [Related work · arXiv:2608.20063](https://arxiv.org/abs/2608.20063)
+[PDF](https://arxiv.org/pdf/2612.39274v1) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/squashed-entanglement/#cite) · [Related work · arXiv:2608.20063](https://arxiv.org/abs/2608.20063)
 
 ## A55 · Q08 · 量子弱抛硬币轮数复杂度
 
@@ -401,7 +401,7 @@ Jinfu Gu · Preprint · v0.1.0
 
 Does the fermionic Laughlin V₁ Hamiltonian have a bulk spectral gap on a large rectangular torus at filling 1/3?
 
-For the fermionic V₁ interaction on the infinite cylinder, the gap above the full kernel, minimized over particle numbers, is locally Hölder continuous with exponent 1/2. Relative to a zero of the gap, the exponent improves to 2/3. Along a compact interval starting from a gapped point, a one-sector test with threshold proportional to the inverse square root of the particle number characterizes uniform positivity. The test still uses infinitely many orbitals and has not been verified across the intermediate circumferences. The particle-number independent gap remains open there.
+For the fermionic V₁ interaction on the infinite cylinder, the gap above the full kernel, minimized over particle numbers, is locally Hölder continuous with exponent 1/2. Relative to a zero of the gap, the exponent improves to 2/3. Along a compact interval starting from a gapped point, a one-sector test with threshold proportional to the inverse square root of the particle number characterizes uniform positivity. The test still uses infinitely many orbitals and has not been verified across the intermediate circumferences. This manuscript does not establish a uniform gap in that range.
 
 [The Laughlin gap on rectangular tori and infinite cylinders](https://gjf-web.github.io/Jinfu-Gu-Research/laughlin-torus-gap/) <br>
 Jinfu Gu · Integrated manuscript for review · Revision 11 · 17 December 2026
@@ -1028,7 +1028,7 @@ Jinfu Gu · Integrated manuscript for review · Revision 11 · 17 December 2026
 
 How well can one oscillator store a qubit when Kerr evolution becomes strong?
 
-For simultaneous photon loss and Kerr evolution, at every fixed transmission strictly between zero and one, sufficiently weak positive Kerr strength admits optimal codes of finite energy. A shared random phase with photon-number dependence of power 3/2 controls the channel comparison at arbitrary energy. Every optimal squared singular-value pair approaches the same balanced limit. The estimates are uniform on compact transmission intervals in the interior. The energy ceiling is sufficient. The first and last boundaries of finite attainment at low transmission need not be assumed equal, and the intermediate phase diagram remains open.
+For simultaneous photon loss and Kerr evolution, at every fixed transmission strictly between zero and one, sufficiently weak positive Kerr strength admits optimal codes of finite energy. A shared random phase with photon-number dependence of power 3/2 controls the channel comparison at arbitrary energy. For the witness matrix M in Section XVIII, the optimal squared singular values approach the same balanced limit. The estimates are uniform on compact transmission intervals in the interior. The energy ceiling is sufficient. The first and last boundaries of finite attainment at low transmission need not be assumed equal, and the intermediate phase diagram remains open.
 
 [Optimal qubit storage in an oscillator with simultaneous loss and Kerr evolution](https://gjf-web.github.io/Jinfu-Gu-Research/strong-kerr-storage/) <br>
 Jinfu Gu · Integrated manuscript for review · Revision 11 · 17 December 2026

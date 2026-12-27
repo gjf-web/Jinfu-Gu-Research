@@ -260,7 +260,9 @@ In the nearest-neighbor spin-1/2 Lindblad family of Ampelogiannis and Doyon, mag
 
 ## Papers on arXiv
 
-For papers on arXiv, revisions start from the latest public arXiv version. The title, author order, PDF and citation below follow the version checked on 16 December 2026. Earlier manuscripts retain their own dates and authorship.
+The selected arXiv versions, titles and author order were checked on 27 December 2026. Dates refer to the arXiv submissions. Earlier manuscripts retain their own dates and authorship.
+
+- [Separating Squashed Entanglement from Conditional Entanglement of Mutual Information](https://arxiv.org/abs/2612.39274v1) · Xingze Qiu, Yunguang Han, Jinfu Gu · [arXiv:2612.39274v1 PDF](https://arxiv.org/pdf/2612.39274v1)
 
 - [Universality and Uniqueness of Scrooge Ensembles from Local Measurements](https://arxiv.org/abs/2612.22372v1) · Chenxu Wang, Jinfu Gu, Xingze Qiu · [arXiv:2612.22372v1 PDF](https://arxiv.org/pdf/2612.22372v1)
 - [No Finite Reversible Entanglement-Generating Set for Three-Qubit Pure States](https://arxiv.org/abs/2612.22293v1) · Jinfu Gu, Chenxu Wang, Xingze Qiu · [arXiv:2612.22293v1 PDF](https://arxiv.org/pdf/2612.22293v1)
@@ -316,10 +318,10 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
   Does a finite minimal reversible entanglement generating set (MREGS) exist for three qubits?<br>
   E7 · 三量子比特可逆纠缠生成集 MREGS<br>
   Jinfu Gu, Chenxu Wang, Xingze Qiu · arXiv 2612.22293v1 · 14 December 2026 · [PDF](https://arxiv.org/pdf/2612.22293v1) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/three-qubit-entanglement/#history)
-- [Separating Squashed Entanglement from Conditional Entanglement of Mutual Information by Redundant Quantum Recovery](https://gjf-web.github.io/Jinfu-Gu-Research/squashed-entanglement/)<br>
+- [Separating Squashed Entanglement from Conditional Entanglement of Mutual Information](https://gjf-web.github.io/Jinfu-Gu-Research/squashed-entanglement/)<br>
   Is conditional entanglement of mutual information (CEMI) equal to squashed entanglement for all quantum states?<br>
-  CEMI · 条件互信息纠缠与压缩纠缠 · arXiv:2608.20063<br>
-  Jinfu Gu · 8 December 2026 · [PDF](papers/squashed-entanglement.pdf) · [15 Dec 2026 Equality criterion](papers/squashed-entanglement-extension-20261215-6.pdf) · [14 Dec 2026 addendum](papers/squashed-entanglement-extension-20261214.pdf)
+  CEMI · 条件互信息纠缠与压缩纠缠 · Related work: arXiv:2608.20063<br>
+  Xingze Qiu, Yunguang Han, Jinfu Gu · 23 December 2026 · [arXiv:2612.39274v1](https://arxiv.org/abs/2612.39274v1) · [PDF](https://arxiv.org/pdf/2612.39274v1)
 - [Passive quantum certification with known and unknown Born weights](https://gjf-web.github.io/Jinfu-Gu-Research/passive-certification/)<br>
   What changes when the probabilities of the observed labels are unknown?<br>
   P10 · 被动认证<br>
