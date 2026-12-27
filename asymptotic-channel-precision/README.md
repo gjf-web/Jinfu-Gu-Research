@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/asymptotic-channel-precision.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/asymptotic-channel-precision/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#asymptotic-channel-precision)
+
 ## Result
 
 For joint estimation of rotation and interior damping with dephasing probability 1/4, parallel probes and general normalized process matrices attain the same leading inverse-query cost. The result distinguishes the many-use limit from a known two-query advantage.

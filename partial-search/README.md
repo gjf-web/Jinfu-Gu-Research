@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/partial-search.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/partial-search/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#partial-search)
+
 ## Result
 
 The saving achieved by the Grover–Radhakrishnan–Korepin construction is optimal at leading order, even with arbitrary inter-query operations and ancillary systems. The block size tends to infinity before the number of blocks.

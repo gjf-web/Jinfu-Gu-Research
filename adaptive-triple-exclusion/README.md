@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/adaptive-triple-exclusion.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/adaptive-triple-exclusion/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-26 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#adaptive-triple-exclusion)
+
 ## Result
 
 Three full-Choi-rank channels have an arbitrarily large exclusion exponent gap at fixed input and output dimensions.

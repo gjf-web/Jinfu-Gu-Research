@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/degradable-two-use-variance.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/degradable-two-use-variance/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#degradable-two-use-variance)
+
 ## Result
 
 For one channel of capacity 5/8, two uses improve the achievable Gaussian term at every fixed error except one half.

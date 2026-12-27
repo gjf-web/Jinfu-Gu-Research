@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/stationary-xxz-asep.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/stationary-xxz-asep/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-16 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#stationary-xxz-asep)
+
 ## Result
 
 For J = 1, Δ = 1/2 and jump rates 1 and 1/2, the normalized two-time covariance converges in tempered distributions on the scale (T/√2)^(2/3).

@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/dissipative-query-complexity.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/dissipative-query-complexity/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-16 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#dissipative-query-complexity)
+
 ## Result
 
 For a = αL t, b = αH t and R = log(1/ε), a normalization-one block encoding uses O(√(aR) + b + R/log(e + R/(a+b))) total queries.

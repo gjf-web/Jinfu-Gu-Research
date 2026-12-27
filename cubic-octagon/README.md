@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/cubic-octagon.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/cubic-octagon/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-15 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#cubic-octagon)
+
 ## Result
 
 Under the stated arithmetic model, a 288-vertex graph defeats every tree-optimal schedule. A second graph with 73,400,328 vertices falls below the same benchmark even after optimizing its own angles.

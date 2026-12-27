@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/measurement-visible-transport.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/measurement-visible-transport/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#measurement-visible-transport)
+
 ## Result
 
 The visible weight in a Poisson Haar circuit obeys diffusion with loss. For product inputs mixed by a uniform global Clifford, convergence of each fixed local moment of order at least two requires and is achieved by a diverging number of T states.

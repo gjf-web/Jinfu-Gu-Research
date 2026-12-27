@@ -9,6 +9,8 @@ Chenxu Wang, Jinfu Gu, Xingze Qiu · Research preprint · [arXiv 2612.22372v1](h
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/scrooge-heredity.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/scrooge-heredity/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-16 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#scrooge-heredity)
+
 ## Result
 
 For invariant preparations with an identical-site product bath mean, the spectral ratios linked by local measurements determine convergence to the Scrooge ensemble. The paper also proves hereditary uniqueness on separable Hilbert spaces.

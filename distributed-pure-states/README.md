@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/distributed-pure-states.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/distributed-pure-states/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-16 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#distributed-pure-states)
+
 ## Result
 
 A regularized entropy characterization gives necessary and sufficient rate inequalities for every finite i.i.d. bipartite pure-state ensemble under average squared block fidelity.

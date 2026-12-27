@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/ising-gibbs-sampling.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/ising-gibbs-sampling/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#ising-gibbs-sampling)
+
 ## Result
 
 In the fault-line regime at fixed field and inverse temperature, an upper bound matches the surface-order exponent from the earlier bottleneck argument. The logarithm of mixing time grows linearly in the side length.

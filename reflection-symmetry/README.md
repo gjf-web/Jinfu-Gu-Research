@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/reflection-symmetry.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/reflection-symmetry/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#reflection-symmetry)
+
 ## Result
 
 For a critical open Ising chain, the measured trace distance vanishes in both extreme temperature regimes. It stays bounded away from zero when the ratio of inverse temperature to chain length tends to a positive finite value.

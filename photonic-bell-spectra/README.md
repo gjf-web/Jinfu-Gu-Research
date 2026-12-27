@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/photonic-bell-spectra.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/photonic-bell-spectra/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-26 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#photonic-bell-spectra)
+
 ## Result
 
 At auxiliary Schmidt rank d the uniform unambiguous success probability is at most (1 + d p\_min)/2. Deterministic discrimination requires and admits a flat spectrum.

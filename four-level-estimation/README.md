@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/four-level-estimation.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/four-level-estimation/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#four-level-estimation)
+
 ## Result
 
 For a full-rank qutrit state, the square of every traceless Hermitian matrix lies on the boundary of a common cone. A strict violation of the fourfold bound would require a residual second moment in its interior. This excludes seven independent outputs at a violating maximum and reduces the universal question to semidefinite tests of order 21.

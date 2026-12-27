@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/binary-triangle-ball.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/binary-triangle-ball/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-15 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#binary-triangle-ball)
+
 ## Result
 
 Every distribution within total variation distance 5 × 10⁻⁷ of the noisy W distribution at visibility 1249/2000 admits a quantum realization and excludes independent classical sources. The ball includes asymmetric perturbations.

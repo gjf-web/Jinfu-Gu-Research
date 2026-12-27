@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/photonic-ghz-exponent.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/photonic-ghz-exponent/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#photonic-ghz-exponent)
+
 ## Result
 
 A count is conclusive when it leaves one complementary pair of optical inputs. For the periodic g₂ wiring, a nine-state process counts those records and gives an asymptotic success factor of 0.61316162 per photon.

@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/ground-window-trotter.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/ground-window-trotter/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-16 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#ground-window-trotter)
+
 ## Result
 
 With τ = g abs(t) and d = min(N, Δ/g), the worst-case error scales as min(1, √(N(1+d)) τ^r + N τ^s), omitting the last term when its order is absent.

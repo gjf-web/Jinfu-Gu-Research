@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/pure-loss-hard-budget.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/pure-loss-hard-budget/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-26 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#pure-loss-hard-budget)
+
 ## Result
 
 Binomial photon loss in a fixed-number sector gives the optimal Gaussian term up to a logarithmic remainder.

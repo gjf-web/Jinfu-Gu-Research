@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/monitored-qubits.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#monitored-qubits)
+
 ## Result
 
 For an open monitored Clifford chain at fixed monitoring probability between zero and one and independent visibility, an exponential channel lifetime is equivalent to maintaining linear logical distance with high probability throughout an exponentially long interval from a suitable one-qubit label space. Stopping at any sublinear distance preserves the lifetime exponent.

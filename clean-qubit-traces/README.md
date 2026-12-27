@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/clean-qubit-traces.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/clean-qubit-traces/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#clean-qubit-traces)
+
 ## Result
 
 With two separate address registers charged to the purity budget, the query cost is exponential in the shortage of clean qubits up to polynomial factors. A reversible scan over the mixed part of a buffer matches a one-sparse lower bound.

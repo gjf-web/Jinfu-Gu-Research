@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/switch-self-testing.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/switch-self-testing/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#switch-self-testing)
+
 ## Result
 
 In a two-setting experiment with four independent sources and common reference measurements, the normalized Choi state has purified-distance error of square-root order. The exponent is sharp for both specified wirings.

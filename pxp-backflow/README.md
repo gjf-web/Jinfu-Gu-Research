@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/pxp-backflow.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/pxp-backflow/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#pxp-backflow)
+
 ## Result
 
 Three sites determine the instantaneous sources in a PXP chain, but no fixed order of initial marginals suffices for exact prediction. For three preparations on 25 sites, a 136-dimensional model comes with explicit error bounds throughout the tested time interval.

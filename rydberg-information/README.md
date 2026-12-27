@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/rydberg-information.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/rydberg-information/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#rydberg-information)
+
 ## Result
 
 In the projected-flip model an exact balance separates blockade and coherence terms. A population-based bound quantifies what can be inferred about local Holevo information from published measurements.

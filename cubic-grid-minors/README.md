@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/cubic-grid-minors.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/cubic-grid-minors/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-16 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#cubic-grid-minors)
+
 ## Result
 
 With high probability the algorithm constructs a square grid of side at least n^δ for every fixed rational 0 &lt; δ &lt; 1/4 with adaptive labels, or δ &lt; 1/12 with labels prescribed in advance.

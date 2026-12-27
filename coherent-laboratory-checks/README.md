@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/coherent-laboratory-checks.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/coherent-laboratory-checks/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#coherent-laboratory-checks)
+
 ## Result
 
 For specified time-dependent implementations of local channels, three qubit laboratories can pass the checks with vanishing failure probability while the unchecked process stays separated from quantum control of causal order.

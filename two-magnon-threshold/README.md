@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/two-magnon-threshold.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/two-magnon-threshold/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#two-magnon-threshold)
+
 ## Result
 
 Taking the anisotropy derivative first gives a finite-ring spectral formula for transverse magnetization, with a subleading correction and a crossover at times quadratic in the length.

@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/critical-peps.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/critical-peps/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#critical-peps)
+
 ## Result
 
 In fixed dimension at least two, a periodic critical model needs exponential bond dimension at global vector error 1/L but admits polynomial dimension at error 1/√L. A rare sector carries many Bell pairs across a cut.

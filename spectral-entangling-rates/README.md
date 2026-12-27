@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/spectral-entangling-rates.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/spectral-entangling-rates/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#spectral-entangling-rates)
+
 ## Result
 
 For every finite order above one half, a two-qubit product interaction attains the optimal rate over all finite dimensions and ancillary systems. Pairing the two Schmidt weights in the entropy derivative gives the sharp upper bound.

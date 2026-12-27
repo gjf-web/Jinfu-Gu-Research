@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/hidden-spectrum-stability.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/hidden-spectrum-stability/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-13 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#hidden-spectrum-stability)
+
 ## Result
 
 Near the uniform spectrum, the sharp inverse Hölder exponent for Hellinger distance is 1/19 for arbitrary pairs. Fixing the uniform reference changes the exponent to 1/2. This companion paper addresses local inversion at rank five.

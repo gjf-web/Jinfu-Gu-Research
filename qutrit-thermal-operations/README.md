@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/qutrit-thermal-operations.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-thermal-operations/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#qutrit-thermal-operations)
+
 ## Result
 
 With distinct positive energy gaps, positive rates on every transition and finite positive temperature, resonant collisions can be calibrated to match the populations. A final correction matches all three coherences simultaneously.

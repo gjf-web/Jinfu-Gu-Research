@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/redundant-measurement-inputs.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/redundant-measurement-inputs/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-26 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#redundant-measurement-inputs)
+
 ## Result
 
 If the input dimension exceeds the number of outcomes, the operational log count minus the optimized single-use Gaussian benchmark is −max(z,0)² ln(n)/4 up to bounded error, where z is the normal error quantile.

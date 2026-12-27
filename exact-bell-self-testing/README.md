@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/exact-bell-self-testing.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/exact-bell-self-testing/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-15 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#exact-bell-self-testing)
+
 ## Result
 
 The preprint proposes an exact test for every finite-dimensional multipartite pure state. For measurements, certifying an effect on the occupied support and certifying its action on the state lead to different criteria.

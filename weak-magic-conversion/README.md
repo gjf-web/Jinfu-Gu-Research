@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/weak-magic-conversion.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/weak-magic-conversion/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-27 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#weak-magic-conversion)
+
 ## Result
 
 For fixed target infidelity q, the optimal rate divided by the binary entropy of the source infidelity tends to the reciprocal of the binary entropy of q. The limit is uniform in the source phase. Single-excitation states on 2^k qubits have the corresponding leading yield k divided by the binary entropy of q.

@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/physical-edge-area-law.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/physical-edge-area-law/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-15 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#physical-edge-area-law)
+
 ## Result
 
 With bounded fibres and edge stretch, a unique ground state and a uniform global gap, entropy is at most a constant times the number of physical cut edges. A two-layer construction shows why a single auxiliary lattice placement can overcount the cost.

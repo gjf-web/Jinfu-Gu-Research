@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/critical-dyson.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/critical-dyson/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#critical-dyson)
+
 ## Result
 
 At the spectral center the unfolded Kronecker sum starts from unit Poisson statistics. A fixed critical coupling produces finite-time Dyson evolution, with its far-field drift controlled by conditional variance estimates.

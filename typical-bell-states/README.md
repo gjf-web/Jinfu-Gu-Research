@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/typical-bell-states.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/typical-bell-states/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#typical-bell-states)
+
 ## Result
 
 Three binary settings per party suffice for known Haar-typical qubit targets up to synchronized conjugation. The guarantee is probabilistic and permits exponential classical preprocessing.

@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/block-state-recovery.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/block-state-recovery/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-26 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#block-state-recovery)
+
 ## Result
 
 A positive spectral filter and a matching hidden-set lower bound give the worst-case query count as a function of rank, dimension, normalization and the promised top eigenvalue.

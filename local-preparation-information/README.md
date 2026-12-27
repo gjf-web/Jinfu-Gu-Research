@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/local-preparation-information.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/local-preparation-information/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#local-preparation-information)
+
 ## Result
 
 A spectral threshold characterizes zero leakage for product states. For a uniform visible factor and for a rotationally invariant spin pair, the minimum accessible information has an explicit formula.

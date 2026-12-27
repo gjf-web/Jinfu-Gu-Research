@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/boundary-adiabatic-entropy.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/boundary-adiabatic-entropy/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#boundary-adiabatic-entropy)
+
 ## Result
 
 Under bounds on spectral-entangling strength and the first two derivatives, the change in ground-state entropy is at most linear in the ratio of boundary strength to gap. Independent pairs show that the linear order is necessary.

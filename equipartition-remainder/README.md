@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/equipartition-remainder.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/equipartition-remainder/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#equipartition-remainder)
+
 ## Result
 
 At fixed local dimension and testing error, convex permutation-invariant hypotheses satisfying tensor closure for the families and their positive polars, with exponential domination and trace bounds, have a two-sided square-root remainder.

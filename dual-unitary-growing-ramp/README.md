@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/dual-unitary-growing-ramp.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/dual-unitary-growing-ramp/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-26 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#dual-unitary-growing-ramp)
+
 ## Result
 
 The form-factor error is at most 16^t exp(−cL/t²). This gives a uniform ramp through a small constant times L^(1/3).

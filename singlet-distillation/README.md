@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/singlet-distillation.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/singlet-distillation/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#singlet-distillation)
+
 ## Result
 
 The spectral width of the interaction across the cut bounds the excess over the representation-space yield. Coherence between spin sectors gives a strict finite-size gain, while the leading logarithmic term survives in the high-temperature chain.

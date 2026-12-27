@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/fermionic-formation.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/fermionic-formation/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#fermionic-formation)
+
 ## Result
 
 Under fermion parity superselection the restriction can incur a strict cost per copy. With maximally mixed local marginals the two regularized quantities coincide exactly when the cross covariance is a partial isometry.

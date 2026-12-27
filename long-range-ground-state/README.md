@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/long-range-ground-state.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/long-range-ground-state/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#long-range-ground-state)
+
 ## Result
 
 With fixed physical bounds, inverse-power decay exponent above two, rational complex input and a unique uniformly gapped ground state, a deterministic algorithm approximates the global state by a matrix product state.

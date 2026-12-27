@@ -9,6 +9,8 @@ Xingze Qiu, Yunguang Han, Jinfu Gu · Research preprint · [arXiv 2612.39274v1](
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/squashed-entanglement.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/squashed-entanglement/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#squashed-entanglement)
+
 ## Result
 
 Squashed entanglement and CEMI coincide exactly when a finite classical record attains squashed entanglement. For two qubits, every mixed entangled state exhibits strict separation.

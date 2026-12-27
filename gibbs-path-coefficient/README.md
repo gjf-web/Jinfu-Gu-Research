@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/gibbs-path-coefficient.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/gibbs-path-coefficient/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-26 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#gibbs-path-coefficient)
+
 ## Result
 
 For two orthogonal endpoint projections, the first nonzero amplitude PT^ℓQ gives order 2ℓ+4. Its squared Hilbert–Schmidt norm enters the coefficient through a positive integral.

@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/local-product-errors.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/local-product-errors/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#local-product-errors)
+
 ## Result
 
 A bond-resolved bound depends on the more distant endpoint. In an open XXZ helix the endpoint trace distance starts at cubic order in time and the linear entropy at quartic order.

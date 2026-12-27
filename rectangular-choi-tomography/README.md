@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/rectangular-choi-tomography.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/rectangular-choi-tomography/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#rectangular-choi-tomography)
+
 ## Result
 
 Pauli channels on an L by L grid can have exact rectangular Markov conditions and still require at least order 2ᴸ copies for fixed global accuracy. Repeated Bell labels encode a hidden distribution while keeping the input marginal maximally mixed.

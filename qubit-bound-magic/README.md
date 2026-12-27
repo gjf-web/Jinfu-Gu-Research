@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/qubit-bound-magic.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/qubit-bound-magic/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-27 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#qubit-bound-magic)
+
 ## Result
 
 Yes. Each state alone stays a positive trace distance from every fixed pure magic qubit, even with arbitrarily many copies and postselection. Joint Bell projections and seven-qubit distillation approach the positive Hadamard eigenstate.

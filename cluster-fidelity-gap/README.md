@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/cluster-fidelity-gap.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/cluster-fidelity-gap/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#cluster-fidelity-gap)
+
 ## Result
 
 For open rectangles with the last column retained, the gap is between one quarter and one half. On squares it approaches one half exponentially fast. Single-site Pauli errors attain the gap through a binary return probability.

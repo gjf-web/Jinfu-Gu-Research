@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/curie-weiss-davies.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/curie-weiss-davies/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#curie-weiss-davies)
+
 ## Result
 
 At fixed positive transverse field and finite positive inverse temperature, exact Davies dynamics with longitudinal couplings mixes in polynomial time when bath rates have a positive floor on a sufficiently wide fixed band.

@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/scrooge-stability.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/scrooge-stability/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#scrooge-stability)
+
 ## Result
 
 In fixed complex dimension d, the distance to the Scrooge ensemble is controlled by the information excess raised to the power 1/(2d). The exponent is optimal even for smooth perturbations near the uniform measure. The addendum treats dimension three.

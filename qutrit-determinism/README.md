@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/qutrit-determinism.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-determinism/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#qutrit-determinism)
+
 ## Result
 
 For qutrit graph computations with a prescribed order, a finite intersection test characterizes strong determinism at each measurement prefix, allowing unknown inputs and fixed Weyl measurements.

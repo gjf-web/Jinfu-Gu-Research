@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/gauge-degree.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/gauge-degree/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#gauge-degree)
+
 ## Result
 
 Degree four permits a positive asymptotic rate and positive relative dressed distance. Degree at most three forces kd ≤ 2n + 2k.

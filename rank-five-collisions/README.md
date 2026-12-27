@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/rank-five-collisions.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/rank-five-collisions/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#rank-five-collisions)
+
 ## Result
 
 There are two exceptional pairs up to permutation. Every spectrum with repetitions is identifiable. The classification combines Mellin inversion with a computer-assisted enumeration of signed distances.

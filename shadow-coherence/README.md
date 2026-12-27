@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/shadow-coherence.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/shadow-coherence/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-17 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#shadow-coherence)
+
 ## Result
 
 For pure inputs in even dimension n at fixed accuracy, the optimal adaptive single-copy budget for a delayed shadow query agrees up to constant factors with the cost of finding one direction of squared overlap at least 1/√n with a Haar input, with probability at least two thirds. The reduction uses a random projection and permits a change of measurement strategy.

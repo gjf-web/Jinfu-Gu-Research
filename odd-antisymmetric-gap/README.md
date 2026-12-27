@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/odd-antisymmetric-gap.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/odd-antisymmetric-gap/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-26 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#odd-antisymmetric-gap)
+
 ## Result
 
 A finite descent gives a positive improvement over log₂(1+2/d) uniform in the extension for every odd d ≥ 3.

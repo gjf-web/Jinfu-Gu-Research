@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/petz-channel-chain-rule.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/petz-channel-chain-rule/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#petz-channel-chain-rule)
+
 ## Result
 
 A spectral formula gives the optimal probe and a sharp chain rule for orders from zero to two excluding one. It proves additivity at order one half for channels with nested adjoint images and faithful outputs on the identity.

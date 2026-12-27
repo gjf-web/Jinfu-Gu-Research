@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/quantum-coupon-cutoff.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/quantum-coupon-cutoff/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-26 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#quantum-coupon-cutoff)
+
 ## Result
 
 For a uniform k-element subset the optimal joint measurement has a cutoff around k log min(k, n − k) with a window of order k. The limiting profile depends on the limiting ratio of the smaller size to the larger one.

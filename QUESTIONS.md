@@ -1,5 +1,7 @@
 # Research questions and source identifiers
 
+[Public edition timeline · 展示稿时间线](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/) · [Timeline JSON](https://gjf-web.github.io/Jinfu-Gu-Research/timeline.json)
+
 [Find a paper by its research question](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [Question and source index (JSON)](https://gjf-web.github.io/Jinfu-Gu-Research/questions/problems.json)
 
 [Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 124 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)

@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/repeater-multiplexing.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/repeater-multiplexing/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#repeater-multiplexing)
+
 ## Result
 
 In an ideal slotted model, changing the allocation at just one inventory count improves the long-run Werner weight by 106/5145 for four chips. A finite criterion tests optimality for any even number of chips.

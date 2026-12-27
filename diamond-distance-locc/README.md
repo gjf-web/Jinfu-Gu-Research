@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/diamond-distance-locc.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/diamond-distance-locc/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-26 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#diamond-distance-locc)
+
 ## Result
 
 After the decision result of DFR, we give a rational linear program with explicit certificates. Its size is polynomial in the input length and reciprocal additive precision at fixed quantum dimensions.

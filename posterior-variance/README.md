@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/posterior-variance.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/posterior-variance/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#posterior-variance)
+
 ## Result
 
 At a maximizing metric parameter, a subspace selected by the imaginary part of a Gram matrix determines which posterior-mean operators matter. Attainment is equivalent to their simultaneous normality and commutation. A joint eigenbasis gives the measurement.

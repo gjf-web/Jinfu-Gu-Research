@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/ising-readout-crossover.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/ising-readout-crossover/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#ising-readout-crossover)
+
 ## Result
 
 For a fixed periodic spectral filter and full computational readout on an open chain, the signal vanishes exactly when the chain length times the squared field diverges in the specified weak-field window. The crossover depends on parity.

@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/thermal-information.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/thermal-information/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#thermal-information)
+
 ## Result
 
 For an open Ising chain with concentrated wall density, a conditional second moment approaches its canonical value exactly when the distribution of wall counts becomes invariant under shifts by two in total variation.

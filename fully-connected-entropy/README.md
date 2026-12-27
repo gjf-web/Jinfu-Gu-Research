@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/fully-connected-entropy.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/fully-connected-entropy/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#fully-connected-entropy)
+
 ## Result
 
 At fixed local dimension and interaction exponent strictly between one half and one, bounded on-site terms and pair strengths of order n to the power minus κ allow worst-case entropy of order n to the power 2−2κ times log n. The construction uses signed interactions.

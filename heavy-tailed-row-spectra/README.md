@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/heavy-tailed-row-spectra.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/heavy-tailed-row-spectra/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-26 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#heavy-tailed-row-spectra)
+
 ## Result
 
 Conditional row swaps control the lower singular-value tail. The empirical eigenvalue distribution converges weakly in probability even for discrete entry laws.

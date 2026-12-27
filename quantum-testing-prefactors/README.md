@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/quantum-testing-prefactors.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/quantum-testing-prefactors/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-26 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#quantum-testing-prefactors)
+
 ## Result
 
 Pairwise harmonic overlaps add up to exponentially smaller error. In the nonlattice case their leading constants add.

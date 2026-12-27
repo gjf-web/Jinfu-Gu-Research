@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/constant-barrier-memory.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/constant-barrier-memory/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#constant-barrier-memory)
+
 ## Result
 
 A planar code coupled to a specified local thermal bath has logarithmic recoverable lifetime at fixed positive temperature. All three logical Pauli barriers stay constant. The lifetime depends on the allowed transitions of this bath.

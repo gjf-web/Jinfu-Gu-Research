@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/quantum-code-distance.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/quantum-code-distance/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#quantum-code-distance)
+
 ## Result
 
 The limiting upper relative distance is below 0.316985 for exact binary codes of dimension at least two. The shadow polynomial argument requires neither positive rate nor a stabilizer assumption.

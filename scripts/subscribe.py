@@ -1,5 +1,5 @@
 """After committing public record changes run python3 scripts/subscribe.py from the site root."""
-import json, hashlib, re, subprocess, sys
+import json, hashlib, re, sys
 from html import escape
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -20,12 +20,9 @@ tag(feed,'title',title)
 tag(feed,'id',base+'atom.xml')
 tag(feed,'link',rel='self',href=base+'atom.xml')
 tag(feed,'link',rel='alternate',href=base)
-tag(feed,'subtitle','Research questions, results and scope. Update times refer to public catalog records.')
-updates={}
-for line in subprocess.check_output(['git','log','--format=%cI','--name-only','--','*/record.json'],text=True).splitlines():
-    if line.endswith('/record.json'): updates.setdefault(line.split('/')[0],stamp)
-    elif line: stamp=line
+tag(feed,'subtitle','Research questions, results and scope. Dates refer to the public display repository, including later companion updates.')
 papers=json.loads(Path('research.json').read_text())['records']
+updates={p['slug']:p['display_history']['latest_display_update'] for p in papers}
 papers.sort(key=lambda p:updates[p['slug']],reverse=True)
 tag(feed,'updated',updates[papers[0]['slug']])
 def meta(f,t,desc,url,kind):
@@ -43,6 +40,8 @@ for p in papers:
     tag(item,'id',p['url'])
     tag(item,'title',p['title'])
     tag(item,'updated',updates[s])
+    tag(item,'published',p['display_history']['first_display'])
+    tag(item,'link',rel='related',href=p['display_history']['timeline'])
     for name in p['authors']: tag(tag(item,'author'),'name',name)
     tag(item,'link',rel='alternate',href=p['url'])
     tag(item,'link',rel='enclosure',type='application/pdf',href=base+'papers/'+s+'.pdf')

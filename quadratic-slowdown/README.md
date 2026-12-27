@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/quadratic-slowdown.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/quadratic-slowdown/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-17 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#quadratic-slowdown)
+
 ## Result
 
 For a translation-invariant open random-unitary chain initially mixing in time o(log² n), a fixed subset of jumps with a uniform commutator gap and bounded commutant dimension suffices for stability under small translated Hamiltonian changes. Two boundary strips detect the relevant modes. The diamond mixing time is O(log⁵ n), or O(log³ n) under a polynomial bound on inverse trace weights.

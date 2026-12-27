@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/effective-interaction-divergence.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/effective-interaction-divergence/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#effective-interaction-divergence)
+
 ## Result
 
 A bounded finite-range square-lattice interaction has divergent unweighted interaction norm along a sequence of temperatures tending to infinity. The example uses a fixed, spatially nonuniform coupling pattern and the common site-labelled expansion.

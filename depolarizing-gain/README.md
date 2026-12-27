@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/depolarizing-gain.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/depolarizing-gain/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-27 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#depolarizing-gain)
+
 ## Result
 
 With L = ln d and t = max(0, (1 − 2p)L), the gain in nats per use multiplied by L ln L approaches −t ln(1 − exp(−4t)) uniformly in the replacement probability p, with value zero at t = 0. Its maximum tends to (ln 2)²/4. Symmetric side assistance contributes a smaller-order correction.

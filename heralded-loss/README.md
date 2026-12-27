@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/heralded-loss.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/heralded-loss/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#heralded-loss)
+
 ## Result
 
 The mixed fidelity response is evaluated for the specified five- and six-mode Fourier circuits. In six modes a photon added to one herald port can be hidden by loss at another.

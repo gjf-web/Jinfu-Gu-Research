@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/universal-stein-testing.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/universal-stein-testing/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#universal-stein-testing)
+
 ## Result
 
 For faithful qubit marginals and every fixed block length of at least two, equality holds exactly for commuting marginals. The proof compresses all admissible preparations with a common channel before analyzing equality.

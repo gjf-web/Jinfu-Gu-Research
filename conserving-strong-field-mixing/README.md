@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/conserving-strong-field-mixing.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/conserving-strong-field-mixing/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-26 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#conserving-strong-field-mixing)
+
 ## Result
 
 A filtered sampler has a uniform spectral gap and logarithmic mixing time in volume at sufficiently large field.

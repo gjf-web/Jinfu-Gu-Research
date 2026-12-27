@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/ghz-formation.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/ghz-formation/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-27 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#ghz-formation)
+
 ## Result
 
 For trace-preserving separable operations the asymptotic cost equals the regularized relative entropy of entanglement with respect to fully separable states. For at least 24 W targets the optimal squared fidelity equals the smaller of one and 2^k (4/9)^n, with k inputs and n targets. LOCC achieves more than 0.77240915896 W states per GHZ state.

@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/continuous-monitoring.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/continuous-monitoring/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#continuous-monitoring)
+
 ## Result
 
 At unit detection efficiency the forward generator couples projective harmonic orders at most two steps apart. The structure of the outer couplings gives a criterion for stationarity of the Haar measure.

@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/coherent-dephasing.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/coherent-dephasing/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#coherent-dephasing)
+
 ## Result
 
 For commuting nearest-neighbor jumps given by sums of Pauli X operators, the conditional mutual information is exponentially bounded at every positive time. A three-state memory explains the bound. A separate joint limit recovers the algebraic response.

@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/monitored-haar-circuits.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-haar-circuits/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#monitored-haar-circuits)
+
 ## Result
 
 For local dimension 512 and monitoring probability at most 1/64, the mean half-chain entropy grows at least linearly with chain length at every fixed depth at least as large as the chain. A separate bound controls early loss of min-entropy from a maximally mixed input.

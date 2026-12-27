@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/qutrit-propagators.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-propagators/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#qutrit-propagators)
+
 ## Result
 
 A Heisenberg evolution on three levels stays at rank three on a compact interval. Yet at an interior time every full-space propagator from a preceding time in that interval remains at completely bounded distance two from the identity.

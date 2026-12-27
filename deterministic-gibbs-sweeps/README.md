@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/deterministic-gibbs-sweeps.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/deterministic-gibbs-sweeps/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#deterministic-gibbs-sweeps)
+
 ## Result
 
 A product equilibrium with growing on-site fields separates the two mixing times even for bounded generators. A uniform local domination inequality restores entropy contraction for every order under bounded dimension and noncommutation degree.

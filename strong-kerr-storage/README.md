@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/strong-kerr-storage.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/strong-kerr-storage/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-17 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#strong-kerr-storage)
+
 ## Result
 
 For simultaneous photon loss and Kerr evolution, at every fixed transmission strictly between zero and one, sufficiently weak positive Kerr strength admits optimal codes of finite energy. A shared random phase with photon-number dependence of power 3/2 controls the channel comparison at arbitrary energy. For the witness matrix M in Section XVIII, the optimal squared singular values approach the same balanced limit.

@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/purification-order.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/purification-order/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#purification-order)
+
 ## Result
 
 For ideal Werner chains with virtual self-purification, projecting a schedule onto each link preserves resource counts and can only raise conditional fidelity. The success probability may fall, so a fixed throughput floor changes the answer.

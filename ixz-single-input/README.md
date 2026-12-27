@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/ixz-single-input.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/ixz-single-input/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-26 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#ixz-single-input)
+
 ## Result
 
 Overlapping nine-site windows give a generic inverse from computational-basis probabilities near time zero through sixth order for open chains of at least nine sites.

@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/dephased-bell-squashing.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/dephased-bell-squashing/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#dephased-bell-squashing)
+
 ## Result
 
 A periodized hyperbolic secant gives the optimizing measure. The entanglement equals half a bit at coherence 2/π.

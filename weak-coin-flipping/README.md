@@ -9,6 +9,8 @@ Xingze Qiu, Jinfu Gu · Research preprint · [arXiv 2612.13231v1](https://arxiv.
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/weak-coin-flipping.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/weak-coin-flipping/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-16 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#weak-coin-flipping)
+
 ## Result
 
 An explicit construction matches the exponential lower bound on the number of rounds. For bias ε, the logarithm of the optimal round count grows as Θ(1/√ε). The same protocol uses at most (7/2) log₂(1/ε) + O(1) qubits during honest execution.

@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/stabilizer-fusion.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/stabilizer-fusion/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#stabilizer-fusion)
+
 ## Result
 
 Binary linear erasure codes characterize the optimal success families in a lossless model with fixed Pauli readout on failure. For two logical qubits and at least four physical pairs, no strategy can guarantee recovery from every pair of successes.

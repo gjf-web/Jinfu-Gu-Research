@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/gaussian-tomography.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/gaussian-tomography/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#gaussian-tomography)
+
 ## Result
 
 Already for two modes and trace distance 1/32, any finite number of copies gives worst-case success probability with infimum zero. The lower bound allows classical feedback and arbitrary single-copy measurements on full-rank centred states.

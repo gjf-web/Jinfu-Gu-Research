@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/shared-stabilizers.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/shared-stabilizers/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#shared-stabilizers)
+
 ## Result
 
 A maximal commuting environment readout leaves a common Pauli family with branch-dependent signs. Counting the surviving moment sectors gives a lower bound on distance from the complex Haar moment.

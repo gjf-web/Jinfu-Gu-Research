@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/query-transport.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/query-transport/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#query-transport)
+
 ## Result
 
 The finite-query problem reduces to transport along a path of representation levels. In the limit of large database size followed by large marked-set size, the optimal zero-error query count divided by √(Nk) tends to one.

@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/laughlin-torus-gap.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/laughlin-torus-gap/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-14 · Last update 2026-12-17 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#laughlin-torus-gap)
+
 ## Result
 
 For the fermionic V₁ interaction on the infinite cylinder, the gap above the full kernel, minimized over particle numbers, is locally Hölder continuous with exponent 1/2. Relative to a zero of the gap, the exponent improves to 2/3. Along a compact interval starting from a gapped point, a one-sector test with threshold proportional to the inverse square root of the particle number characterizes uniform positivity.

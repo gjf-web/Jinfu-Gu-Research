@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/singular-controls.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/singular-controls/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#singular-controls)
+
 ## Result
 
 For all sufficiently long times we propose local openness at every control, excluding suboptimal local maxima. For fixed initial density and observable we also obtain a straight ascent direction of order two or four at every suboptimal critical control.

@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/gaussian-block-threshold.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/gaussian-block-threshold/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-15 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#gaussian-block-threshold)
+
 ## Result
 
 For each fixed m ≥ 2 and trace distance accuracy at most 1/32, the minimum is 2m − 1 copies per block when only classical information passes between blocks. With fewer copies per block, every finite protocol has worst-case success infimum zero even on faithful inputs.

@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/ppt-catalysis.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/ppt-catalysis/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#ppt-catalysis)
+
 ## Result
 
 A conversion from two qutrits to two qubits passes every test yet fails with exact catalyst return. For a fixed forbidden pair, the logarithm of the required local catalyst dimension grows inversely with the allowed marginal return error.

@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/collective-pulse-learning.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/collective-pulse-learning/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#collective-pulse-learning)
+
 ## Result
 
 On one edge a singlet phase preserves the smoothed Hamiltonian law and commutes with every allowed pulse. The resulting obstruction forces inverse-square evolution time for adaptive learning at fixed smoothing and confidence.

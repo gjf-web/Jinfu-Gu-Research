@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/long-range-gibbs.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/long-range-gibbs/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-16 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#long-range-gibbs)
+
 ## Result
 
 For pair decay faster than inverse distance squared, a deterministic construction at fixed positive temperature controls global error with polynomial bond dimension and bit complexity.

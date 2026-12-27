@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/css-logarithmic-checks.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/css-logarithmic-checks/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-26 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#css-logarithmic-checks)
+
 ## Result
 
 Both maximum check weight and maximum qubit degree can be kept logarithmic in the inverse rate gap. The larger of the two has optimal order.

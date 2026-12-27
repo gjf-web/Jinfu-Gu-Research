@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/passive-certification.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/passive-certification/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#passive-certification)
+
 ## Result
 
 For a single announced observable on k copies, a passive source with m labels requires Θ(m/log m) samples at fixed accuracy when the weights are unknown. Known weights give Θ(m^(1−1/k)) in the stated accuracy range. Both lower bounds allow joint measurements.

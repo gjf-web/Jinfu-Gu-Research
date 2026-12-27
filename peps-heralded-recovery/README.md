@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/peps-heralded-recovery.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/peps-heralded-recovery/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-26 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#peps-heralded-recovery)
+
 ## Result
 
 A product lower bound on local Gram matrices controls boundary influence by site percolation. A successful branch recovers the protected input exactly even in the presence of a reference system.

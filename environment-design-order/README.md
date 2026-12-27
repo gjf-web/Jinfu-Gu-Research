@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/environment-design-order.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/environment-design-order/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#environment-design-order)
+
 ## Result
 
 At fixed moment order k, full environment designs of order 2k−1 can have an unbiased mean and nonvanishing per-basis error. Order 2k suffices with vanishing purity and sufficiently many outcomes.

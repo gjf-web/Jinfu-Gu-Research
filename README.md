@@ -1,5 +1,7 @@
 # Jinfu Gu | Research papers
 
+[Public edition timeline · 展示稿时间线](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/) · [Timeline JSON](https://gjf-web.github.io/Jinfu-Gu-Research/timeline.json)
+
 [Research notes and a review manuscript · 七篇研究札记与一篇审阅稿](https://gjf-web.github.io/Jinfu-Gu-Research/notes/)
 
 [Subscribe to preprints and revisions (Atom)](https://gjf-web.github.io/Jinfu-Gu-Research/atom.xml)

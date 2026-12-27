@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/magnetization-rigidity.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/magnetization-rigidity/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-26 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#magnetization-rigidity)
+
 ## Result
 
 In the nearest-neighbor spin-1/2 Lindblad family of Ampelogiannis and Doyon, magnetization spans the fixed space at nonzero net hopping bias and almost everywhere on each natural parameter stratum.

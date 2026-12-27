@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/cat-quasi-single-shot.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/cat-quasi-single-shot/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-16 · Last update 2026-12-16 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#cat-quasi-single-shot)
+
 ## Result
 
 A two-layer overlapping decoder with one round of look-ahead admits a positive circuit-level threshold under a specified local stochastic noise model with orthogonal cat qubits.

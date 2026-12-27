@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/unital-work-bounds.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/unital-work-bounds/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-26 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#unital-work-bounds)
+
 ## Result
 
 For the Landau–Streater channel with trivial Hamiltonian, the dimensionless cost scales as the minimum of the copy count and the logarithm of inverse error. A general upper bound applies to unital channels of equal input and output dimension.

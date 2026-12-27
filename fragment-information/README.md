@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/fragment-information.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/fragment-information/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#fragment-information)
+
 ## Result
 
 Disjoint column supports characterize preservation for a fixed readout. Two exact fragment averages distinguish splitting labels from adding empty labels, including a fluctuation weighted by the inverse visible state.

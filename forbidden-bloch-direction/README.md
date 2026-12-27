@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/forbidden-bloch-direction.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/forbidden-bloch-direction/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#forbidden-bloch-direction)
+
 ## Result
 
 For the reported stripe input and readout the ideal exchange model forces a zero logical X component in the single-excitation sector. Published figure values test this restriction without assigning a cause to the device discrepancy.

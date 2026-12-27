@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/gibbs-peps-mixtures.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/gibbs-peps-mixtures/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#gibbs-peps-mixtures)
+
 ## Result
 
 A bounded-strength square-lattice construction forces the logarithm of the bond dimension to grow at least as the square root of the side length divided by its logarithm. The construction allows nonuniform interactions on up to four sites.

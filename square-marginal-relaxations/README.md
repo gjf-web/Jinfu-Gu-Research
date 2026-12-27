@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/square-marginal-relaxations.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/square-marginal-relaxations/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#square-marginal-relaxations)
+
 ## Result
 
 For sufficiently weak coupling the energy error per site decays exponentially with the square side length, uniformly for tori at least four times as wide. Local positive operators certify the bound without assuming a global extension of the marginals.

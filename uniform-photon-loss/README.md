@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/uniform-photon-loss.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/uniform-photon-loss/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-26 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#uniform-photon-loss)
+
 ## Result
 
 A quartic Hamiltonian with uniform single-photon loss encodes circuit acceptance in steady-state observables. The dynamics converge to a unique normal stationary state from every normal input.

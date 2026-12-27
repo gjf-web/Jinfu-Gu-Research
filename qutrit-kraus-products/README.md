@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/qutrit-kraus-products.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-kraus-products/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-15 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#qutrit-kraus-products)
+
 ## Result
 
 For a primitive qutrit channel of index N, a product of length 3N can reach any target from any nonzero input. Explicit primitive channels fail this property in every dimension from four onward.

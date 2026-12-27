@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/erasure-coding-remainder.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/erasure-coding-remainder/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-26 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#erasure-coding-remainder)
+
 ## Result
 
 The remainder is bounded and need not converge. At erasure probability 1/5 and error 1/2, two subsequences separate for d ≥ 64.

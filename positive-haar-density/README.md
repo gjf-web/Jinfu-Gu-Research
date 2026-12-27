@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/positive-haar-density.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/positive-haar-density/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-16 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#positive-haar-density)
+
 ## Result
 
 In a one-dimensional Poisson circuit of Clifford and Haar gates, the expected trace-norm error of the Born-weighted second moment tends to zero for every fixed positive Haar probability p.

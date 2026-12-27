@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/contextual-separation.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/contextual-separation/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-26 · Last update 2026-12-26 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#contextual-separation)
+
 ## Result
 
 With at most three outcomes per measurement the minimum separation in maximum norm is exponentially small in the event count. A bounded budget of incidences beyond two per event gives inverse-square separation.

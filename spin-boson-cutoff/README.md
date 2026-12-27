@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/spin-boson-cutoff.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/spin-boson-cutoff/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#spin-boson-cutoff)
+
 ## Result
 
 The operator-norm bound is independent of the number of bath modes and the softest frequency. After continuum refinement, the leading error is inversely proportional to the number of retained levels per oscillator and comes from the zero Matsubara component.
