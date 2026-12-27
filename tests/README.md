@@ -85,3 +85,9 @@ Use an ordinary GitHub release at the verified commit. Attach the manifest,
 bundle checksums, consolidated archive and release checksums. Compare uploaded
 asset digests to local files before publishing. Issue a new tag for a new
 snapshot. Do not backdate the release or publish analytics or private inputs.
+
+Run `python3 scripts/discoverability.py` after updating the timeline, evidence
+and curated pages. Run it again with `--check`. This updates only presentation,
+HTML digest records and the comparison against the first public evidence release.
+Its fixed commit and SHA-256 refer to the original released manifest. Keep the
+original release and tag intact. Recheck scope before adding a problem label.
