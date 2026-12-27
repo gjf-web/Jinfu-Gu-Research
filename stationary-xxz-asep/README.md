@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/stationary-xxz-asep.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/stationary-xxz-asep/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+[Companion preprint · Stationary KPZ density scaling in the coherent XXZ–ASEP chain](https://gjf-web.github.io/Jinfu-Gu-Research/papers/stationary-xxz-asep-submission-20261228.pdf)
+
 First displayed 2026-12-16 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#stationary-xxz-asep)
 
 ## Result

@@ -9,6 +9,8 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/monitored-qubits.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+[Companion preprint · A volume law and a fixed quantum memory in monitored Haar qubit chains](https://gjf-web.github.io/Jinfu-Gu-Research/papers/monitored-qubits-submission-20261228.pdf)
+
 First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#monitored-qubits)
 
 ## Result

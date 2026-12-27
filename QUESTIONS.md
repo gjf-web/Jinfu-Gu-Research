@@ -334,6 +334,8 @@ For J = 1, Δ = 1/2 and jump rates 1 and 1/2, the normalized two-time covariance
 
 [Stationary KPZ density scaling in the coherent XXZ–ASEP chain](https://gjf-web.github.io/Jinfu-Gu-Research/stationary-xxz-asep/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/stationary-xxz-asep.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/stationary-xxz-asep/citation.bib) · [arXiv:2611.06369](https://arxiv.org/html/2611.06369v1) · QSP-edce5860ebc4744d26b55d0d
 
+[English submission draft · Stationary KPZ density scaling in the coherent XXZ–ASEP chain · 17 pages](https://gjf-web.github.io/Jinfu-Gu-Research/stationary-xxz-asep/submission-20261228/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/stationary-xxz-asep-submission-20261228.pdf)
+
 ## Q50 #31 · Graph states · 随机三正则图态的方格顶点子式提取
 
 Can a polynomial-time algorithm extract a polynomial-sized grid from a random cubic graph?
@@ -1015,6 +1017,8 @@ Jinfu Gu · Preprint · 13 December 2026
 
 [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/critical-peps.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/critical-peps/#cite) · [Related work · arXiv:2611.17936v1](https://arxiv.org/html/2611.17936v1)
 
+[English submission draft · The sharp PEPS cost of a local ground state obeying a strict area law · 10 pages](https://gjf-web.github.io/Jinfu-Gu-Research/critical-peps/submission-20261228/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/critical-peps-submission-20261228.pdf)
+
 ## Monitored circuits · 受监测量子比特
 
 Does a volume law survive independent monitoring when every site is a qubit?
@@ -1025,6 +1029,8 @@ For an open monitored Clifford chain at fixed monitoring probability between zer
 Jinfu Gu · Integrated manuscript for review · Revision 11 · 17 December 2026
 
 [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/monitored-qubits-integrated-20261217-v11.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/#cite) · [Original question · OQP B20](https://openquantumproblems.com/p/B20) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/#history)
+
+[English submission draft · A volume law and a fixed quantum memory in monitored Haar qubit chains · 8 pages](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/submission-20261228/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/monitored-qubits-submission-20261228.pdf)
 
 ## Quantum error correction · 量子纠错码距离
 
