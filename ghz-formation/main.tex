@@ -1,0 +1,476 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,microtype,booktabs,tabularx}
+\usepackage[margin=24mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{164F83}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Multipartite GHZ formation and the LOCC yield of W states},pdfauthor={Jinfu Gu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\LOCC}{\mathrm{LOCC}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.4em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title{Multipartite GHZ formation and the LOCC yield of W states}
+\author{Jinfu Gu}
+\date{\small Preprint \quad 27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many copies of a multipartite pure state can one prepare from standard GHZ states? We show that under trace-preserving separable operations the GHZ cost of every fixed finite-dimensional pure state equals its regularized relative entropy of entanglement with respect to fully separable states. For three parties and at least 24 target W states we attain the geometric upper bound on squared fidelity for every input size, including the exact preparation threshold. The construction completes coherent sums of product vectors to channels on the entire input space. Under local operations and classical communication we obtain a vanishing-error yield strictly above 0.77240915896 W states per GHZ state. A coherent code for mixed states allows the purifying party to change between successive decompositions. We use this freedom to reverse a sequence of weak measurements in the preparation order and to exploit two nonorthogonal product vectors. The optimal yield under local operations and classical communication remains open.
+\end{abstract}
+
+\section{Introduction}
+A coherent label shared by several laboratories can be spent in two ways. It can index a sum of product vectors in a Kraus operator, or it can tell each laboratory which of several locally prepared registers to use. The first approach must satisfy trace preservation on inputs that need never occur. The second must prevent the unselected registers from revealing which term was chosen. We use both approaches to study formation from Greenberger--Horne--Zeilinger (GHZ) states.
+
+The concrete rate question in the QIQCOP Zoo \cite{Zoo} asks how many copies of
+\[
+ \ket W=(\ket{100}+\ket{010}+\ket{001})/\sqrt3
+\]
+can be obtained per copy of $(\ket{000}+\ket{111})/\sqrt2$ by local operations and classical communication (LOCC). The error is measured on the entire unconditional output. Success on a rare branch, allowed in stochastic conversions \cite{VC}, would change the problem. The bounds from Yang and Jeong \cite[Secs.~III and IV.A]{YJ} give the interval $[1/\log 3,1/\log(9/4)]$, with logarithms to base two.
+
+There is a stronger baseline from the coherent preparation of pure-state ensembles by Gu, Wang and Qiu \cite[Supplement S6.2, Eqs.~(S263)--(S267)]{GWQ}. For a two-party marginal $\omega$, their construction uses $S(\omega)$ GHZ states and the bipartite entanglement cost of $\omega$ in Bell pairs per copy of a purification. For $W$ the marginal is
+\[
+ \rho=\tfrac13\proj{00}+\tfrac23\proj{\psi^+},\qquad
+ \ket{\psi^+}=(\ket{01}+\ket{10})/\sqrt2.
+\]
+Its equal mixture of the two vectors $(\ket{00}\pm\sqrt2\ket{\psi^+})/\sqrt3$ gives a Bell cost at most $h_2((3-\sqrt5)/6)$ by pure-state dilution. Indeed the two squared Schmidt coefficients of each vector have product $1/9$. Measuring one GHZ qubit in the Hadamard basis and correcting a sign gives a Bell pair on the other two sites. This yields at least $1/[h_2(1/3)+h_2((3-\sqrt5)/6)]\simeq0.68104$ W states per GHZ state.
+
+Zhang and Cui \cite[Theorems 1--3]{ZC} proved the finite-input fidelity upper bound used below, asymptotic saturation by LOCC at high output rates, a converse for a silent party and communication bounds. Their upper-bound proof already applies to separable channels. We address exact saturation by those channels and give a different LOCC construction in the vanishing-error regime.
+
+\medskip\noindent\textbf{Main contributions.}\par\nobreak\smallskip\noindent
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Setting & Result and proof location\\\midrule
+Separable channels & Pure-state formation cost for any fixed number of parties (\S\ref{sec:sep}).\\
+Finite W targets & Exact fidelity and trace distance at all input sizes for $n\ge24$ (\S\ref{sec:w}).\\
+Three-party LOCC & Mixed-state coding, weak measurements and a certified achievable rate (\S\S\ref{sec:code}--\ref{sec:rate}).\\\bottomrule
+\end{tabularx}
+
+\medskip\noindent\textbf{Prior work comparison.}\par\nobreak\smallskip\noindent
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Earlier result & Distinction relevant to formation\\\midrule
+Brand\~ao and Plenio \cite{BP} & They study the same regularized measure for asymptotically non-entangling maps. We exhibit a product Kraus representation and use multipartite GHZ as the source.\\
+Zhu, Chen and Hayashi \cite{ZCH}, Zhang and Cui \cite{ZC} & Product overlap gives a converse. We correlate product columns to meet it at finite size under separable operations.\\
+Gu, Wang and Qiu \cite{GWQ} & We extend coherent list preparation to mixed letters. The cost of the label is the Holevo information, and each letter can itself be prepared by a separate protocol.\\\bottomrule
+\end{tabularx}
+
+\section{Model and results}
+Fix $r\ge2$ laboratories and finite local dimensions per target copy. Regroup all copies held by a laboratory. Write
+\[
+ \ket{g_D}=D^{-1/2}\sum_{i=1}^D\ket i^{\otimes r},\qquad
+ G_D=\proj{g_D},\qquad \Pi_D=\sum_i(\proj i)^{\otimes r}.
+\]
+The input consists of $k$ standard GHZ states, so $D=2^k$. Free local ancillas and classical communication are allowed, with no other shared resource, catalyst or postselection. A separable channel (SEP) has Kraus operators $\bigotimes_a A_{a,j}$ with the sum of their effects equal to the identity. All our LOCC protocols have finite depth at each block length. Upper bounds from SEP cover LOCC and its closure, since the fully separable cone of Choi matrices across the local input-output pairs is closed in finite dimensions.
+
+For a unit vector $\phi$ write $\Phi=\proj\phi$. We use squared fidelity $F(\omega,\phi)=\bra\phi\omega\ket\phi$ and $T(\omega,\eta)=\norm{\omega-\eta}_1/2$. The cost $C_{\mathcal A}(\phi)$ is the infimum of $\limsup_n k_n/n$ over protocols in class $\mathcal A$ with $T(\Lambda_n(G_{2^{k_n}}),\Phi^{\otimes n})\to0$. Write $S$ for von Neumann entropy, $h_2$ for binary entropy and $\DD(\omega\Vert\eta)=\Tr\omega(\log\omega-\log\eta)$ on nested supports, infinite otherwise. Define
+\[
+ E_R(\omega)=\inf_{\sigma\ \mathrm{fully\ separable}}\DD(\omega\Vert\sigma).
+\]
+
+\begin{theorem}\label{thm:sep}
+For every fixed multipartite pure target,
+\[
+ C_{\SEP}(\phi)=E_R^\infty(\Phi)=\inf_{m\ge1}m^{-1}E_R(\Phi^{\otimes m}).
+\]
+\end{theorem}
+The infimum equals the limit by subadditivity. Local factors of the comparison state may involve several copies jointly.
+
+\begin{theorem}\label{thm:w}
+Set $R_n=(9/4)^n$ and $D=2^k$. For every $n\ge24$ and every integer $k\ge0$, the best squared fidelity and the least half trace distance for $W^{\otimes n}$ under SEP are
+\[
+ F_{\SEP}^*(k,n)=\min\{1,D/R_n\},\qquad T_{\SEP}^*(k,n)=1-F_{\SEP}^*(k,n).
+\]
+For $D<R_n$ these formulas already hold for $n\ge8$. The exact cost for $n\ge24$ is $\lceil n\log(9/4)\rceil$ GHZ states, and $C_{\SEP}(W)=\log(9/4)$.
+\end{theorem}
+
+\begin{theorem}\label{thm:locc}
+Let $R_{\LOCC}$ be the supremum of rates $s$ for which $k$ input GHZ states can yield $\lfloor sk\rfloor$ copies of $W$ by LOCC with trace norm error tending to zero as $k\to\infty$. Then
+\[
+ 0.77240915896<R_{\LOCC}\le 1/\log(9/4).
+\]
+\end{theorem}
+The upper bound is known \cite{YJ,ZC}. Theorem~\ref{thm:w} shows why any tighter converse must use a restriction beyond membership in SEP.
+
+\section{Completing product columns to a channel}\label{sec:sep}
+Set $J_D=DG_D-\Pi_D$ and take $D\ge2$. We first build two families of product operators. The weights below multiply the squared Kraus amplitudes. Neither family needs to be a channel by itself.
+
+\paragraph{Input averaging.}
+For each label $i$, the first $r-1$ parties choose independent uniform cube roots of unity. The last takes the conjugate of their product. Choices are independent between labels. The resulting product diagonal unitary $U$ fixes $g_D$. Averaging $U^\dagger M U$ preserves the diagonal and the entries between constant strings only. Indeed strings $i,j$ have the same character precisely if
+\[
+ e_{i_a}-e_{i_r}=e_{j_a}-e_{j_r}\pmod 3\qquad(1\le a<r)
+\]
+for coordinate vectors $e_i$. A nonzero difference fixes the ordered pair of labels, then all remaining indices. If all differences vanish both strings are constant.
+
+\paragraph{Columns and completion.}
+Take unit product vectors $X_i=\bigotimes_a x_{a,i}$ with unit local factors, including their phases. Set $K=\bigotimes_a[x_{a,1},\ldots,x_{a,D}]$. All columns of $K$ have norm one. If $\EE\langle X_i,X_j\rangle=\gamma$ is the same for every $i\ne j$, then
+\begin{equation}\label{eq:effect}
+ \EE (KU)^\dagger KU=I+\gamma J_D,\qquad
+ \EE KU G_D U^\dagger K^\dagger=D^{-1}\EE\proj{\sum_i X_i}.
+\end{equation}
+Here the outer product is unnormalized. A second family $LU$ has all $X_i$ proportional to one fixed unit product vector, with phases a uniform permutation of the $D$th roots of unity on the first site. The sum vanishes. The sum of the off-diagonal inner products is $-D$, giving $\gamma=-1/(D-1)$. Thus this family has zero output on $G_D$ and can balance a positive $\gamma$ in \eqref{eq:effect}.
+
+\begin{lemma}\label{lem:iid}
+Suppose a finitely supported random unit product vector $X$ satisfies $\EE X=\phi/\sqrt R$. Put $\Sigma=\EE\proj X$. There is a SEP channel with
+\[
+ \Lambda(G_D)=\frac{D\Phi+(R\Sigma-\Phi)}{D+R-1},\qquad
+ T(\Lambda(G_D),\Phi)\le \frac{R-1}{D+R-1}.
+\]
+\end{lemma}
+\begin{proof}
+Take independent copies $X_i$. Then $\gamma=1/R$ and the second expression in \eqref{eq:effect} is $\Sigma+(D-1)\Phi/R$. Give this family weight $\lambda=R/(D+R-1)$ and the zero-sum family weight $1-\lambda$. The effects sum to $I$ on the entire input space. More explicitly, multiply each operator by the square root of the product of its family weight and its sampling probability, placing the scalar on any one factor. A first-family sample of probability $p$ therefore occurs on the given input with probability $\lambda p\norm{\sum_i X_i}^2/D$. These probabilities sum to one. The covariance inequality $R\Sigma-\Phi\ge0$ and its trace $R-1$ give the distance bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sep}]
+First suppose $\Phi\le R\sigma$ for a fully separable state $\sigma=\sum_i p_i\proj{u_i}$ with finitely many unit product vectors. Such finite decompositions suffice by finite-dimensional convexity. Let $V$ have columns $\sqrt{p_i}u_i$ and put $b=V^\dagger\sigma^+\phi$ using the inverse on the support. Since $VV^\dagger=\sigma$, domination implies
+\[
+ Vb=\phi,\qquad \norm b^2=\bra\phi\sigma^+\ket\phi\le R
+\]
+by conjugating the order inequality with the inverse square root. Sample $b_i u_i/|b_i|$ with probability $\sqrt{p_i}|b_i|/\sqrt R$ for nonzero $b_i$. The total is at most one by Cauchy--Schwarz. Split the remaining probability equally between a product vector and its negative. This realizes the mean in Lemma~\ref{lem:iid}.
+
+Fix $m$, a fully separable $\sigma$ with $d=\DD(\Phi^{\otimes m}\Vert\sigma)<\infty$, and $\delta>0$. In an eigenbasis of $\sigma$ on its support, the random variable $-\log\lambda_j$ with probabilities $|\langle j|\phi^{\otimes m}\rangle|^2$ is bounded and has mean $d$. On $\ell$ blocks retain the spectral strings of total self-information at most $\ell(d+\delta)$. Their projector $P$ loses $o(1)$ mass on the pure target by the law of large numbers. The normalized projected pure state $\Phi'$ is within the square root of the lost mass in $T$, and
+\[
+ \Phi'\le P\le 2^{\ell(d+\delta)}\sigma^{\otimes\ell}.
+\]
+The projection defines a target vector and need never be implemented. Use the preceding construction with $R=2^{\ell(d+\delta)}$ and $k=\lceil\ell(d+2\delta)\rceil$. The total error tends to zero. For arbitrary $n$ set $\ell=\lceil n/m\rceil$ and discard surplus copies locally. Taking the infimum after this limit proves achievability without a uniform estimate in $m$.
+
+Conversely, $\Pi_D/D$ is fully separable and $\DD(G_D\Vert\Pi_D/D)=\log D$. Data processing and preservation of full separability bound $E_R$ of the output by $k$. In dimension $d_0$ the range of $E_R$ is contained in $[0,\log d_0]$, using the maximally mixed comparison. For any mixture its value is at most the average by joint convexity and at least the average minus the Shannon entropy of the weights. For the latter, expand each relative entropy against the same comparison state. The difference is the entropy gain on mixing, at most that Shannon entropy. If $T(\omega,\eta)=t>0$, write $\omega-\eta=t(\tau_+-\tau_-)$ with normalized positive and negative parts. Applying both bounds to
+\[
+ (\omega+t\tau_-)/(1+t)=(\eta+t\tau_+)/(1+t)
+\]
+in both orders gives
+$|E_R(\omega)-E_R(\eta)|\le t\log d_0+(1+t)h_2(t/(1+t))$.
+The output dimension has logarithm $O(n)$, so the cost loss is $o(n)$. This proves the converse.
+\end{proof}
+
+\section{Exact fidelity for W targets}\label{sec:w}
+\begin{proof}[Proof of Theorem~\ref{thm:w}]
+Write $\phi=W^{\otimes n}$ and $R=R_n$. The maximum product overlap is $(2/3)^n$ \cite[Theorem 5 and Proposition 12]{ZCH}. For completeness take nonnegative coordinates on one copy, as absolute values can only help. In the interior the overlap is
+\[
+ \frac{x+y+z}{\sqrt{3(1+x^2)(1+y^2)(1+z^2)}}
+\]
+in terms of the three local slopes. A boundary with a local basis vector gives at most $1/\sqrt3$ by the largest remaining Schmidt coefficient. At stationarity $x+1/x=y+1/y=z+1/z=x+y+z$. Distinct slopes would be reciprocal, forcing the third to vanish. Equal slopes give $x=1/\sqrt2$ and the maximum $2/3$. Split each local vector for $n$ copies by its first bit. Bound each remaining contraction by the induction hypothesis times the three slice norms. The pairs of slice norms are unit vectors, so the one-copy bound applies. Products give equality even with the enlarged local spaces. Since $G_D\le\Pi_D$, separability of $\Lambda(\Pi_D/D)$ gives the known $F\le D/R$ \cite{ZC}. Measuring the target projector gives $T\ge1-F$.
+
+For $|z|=1$ put
+\[
+ v(z)=(\sqrt2\ket0+z\ket1)/\sqrt3,\qquad X(z)=\bar z\,v(z)^{\otimes3}.
+\]
+Then $\langle W|X(z)\rangle=2/3$. Each column $X_i$ will be a tensor product of $n$ such vectors. Write $Y=\sum_i X_i$, $A=\norm Y^2\ge D^2/R$. Uniformly permuting the columns in \eqref{eq:effect} gives
+\[
+ \gamma=\frac{A-D}{D(D-1)},\qquad
+ \text{output}=\proj{Y}/D,\qquad
+ \text{target expectation}=D/R.
+\]
+For $D>1$ two cases suffice.
+\begin{itemize}
+\item If $A\le D$, give this family weight $1/(1-\gamma)$ and a family repeating the first column weight $-\gamma/(1-\gamma)$. Repetition gives coefficient $1$ in the effect and the same target expectation, so the sum is trace preserving and attains $D/R$.
+\item If $Y=(D/\sqrt R)\phi$ and $D\ge R$, give the permuted family weight $D/A=R/D$ and the zero-sum family the remaining weight. The equality $(D/A)\gamma=(1-D/A)/(D-1)$ gives trace preservation and the output is $\Phi$.
+\end{itemize}
+For $D=1$ prepare a single column. All outputs are supported on the tensor product of the one-copy symmetric subspaces. On each copy independently let all three parties apply $\operatorname{diag}(1,\zeta)$ for a common uniform cube root of unity $\zeta$. Within the symmetric subspace the sector of excitation number $1$ modulo $3$ is spanned by $W$. This average makes $\phi$ an eigenvector with its expectation unchanged, giving $T=1-F$.
+
+It remains to supply the required columns. For $1\le k\le n$, use all sign choices $z=\pm1$ on the first $k$ copies and set the other phases to $1$. Since $\langle X(1)|X(-1)\rangle=-1/27$, we have $A/D=(26/27)^k$. For $k>n$ put $t=2^{k-n}$. Use all $2^n$ sign strings $s$ together with $0\le l<t$, setting $z_j=s_j e^{i\pi l/t}$. The sign average is
+\[
+ \frac{X(z)+X(-z)}2=\frac23\ket W+\frac{z^2}{3\sqrt3}\ket{111}.
+\]
+Averaging over $l$ retains only terms with a multiple of $t$ occurrences of $\ket{111}$. Distinct position sets are orthogonal, hence
+\begin{equation}\label{eq:grid}
+ A/D=a(n,t):=t(8/9)^n\sum_{\substack{0\le j\le n\\t\mid j}}\binom nj12^{-j}.
+\end{equation}
+If $t>n$ only the target remains, so one of the two completions always applies.
+
+For $2\le t\le n$, retain $t$ and increase $n,k$ by one together. Tensor the entire old list with the two columns $X(1),X(-1)$ before permuting and completing. The ratio $A/D$ is multiplied by $26/27$. Thus a single starting list with $A/D\le1$ suffices for every larger $n$ with that $t$. The following strict inequalities follow by multiplying \eqref{eq:grid} by $9^{n_0}12^{n_0}$ and comparing integers.
+\[
+\begin{array}{c|rrrrr}
+ t&2&4&8&16&32\\
+ n_0&8&12&18&24&32\\
+ \text{upper bound on }a(n_0,t)&0.934&0.997&0.961&0.948&0.739
+\end{array}
+\]
+For $t\ge32$ take $n_0=t$, since $a(t,t)=t(8/9)^t(1+12^{-t})$ decreases with $t$ by the ratio bound $(1+1/t)8/9<1$. For $t=4,8,16$ one has $t(8/9)^{n_0-1}>1$ in each case. Thus $D/R=t(8/9)^n<1$ with $n\ge8$ implies $n\ge n_0$ in the remaining range. For $n\ge24$ all starts are covered whenever $t\le n$. This proves the formulas, and the threshold and limiting cost follow directly.
+\end{proof}
+
+The starts are sufficient conditions. At $(n,t)=(7,2)$ the list has $A>D$ despite $D<R$, and at $(23,16)$ a nonzero orthogonal term survives despite $D>R$. These examples test the construction only.
+
+\section{Coherent coding with mixed letters}\label{sec:code}
+For the remainder write $C(\psi)=C_{\LOCC}(\psi)$ for a three-party pure state. For a two-party state $\omega$ let $C(\omega)$ denote the cost of a purification held jointly by those parties and a third party, Alice, who holds the entire purifying register. Purifications differ by local isometries after padding. A permutation of all three roles preserves cost by symmetry of the source. For two qubits at Bob and Charlie, $C(\omega)\le2$ since Alice can prepare the state and teleport both qubits.
+
+\begin{lemma}\label{lem:code}
+For any fixed finite ensemble $\sigma=\sum_j p_j\tau_j$ of two-party states,
+\begin{equation}\label{eq:code}
+ C(\sigma)\le S(\sigma)-\sum_j p_j S(\tau_j)+\sum_j p_j C(\tau_j).
+\end{equation}
+If $\sigma$ is a mixture of local unitary images of $\omega$, then $C(\omega)\le C(\sigma)$.
+\end{lemma}
+
+\begin{proof}
+For the second assertion choose a purification of the mixture with an orthogonal flag at Alice. She measures it and broadcasts the result. The other parties undo the corresponding local unitaries, leaving a fixed purification after a local adjustment at Alice.
+
+For \eqref{eq:code}, omit zero weights and let $d$ be the alphabet size, $\bar S=\sum_j p_j S(\tau_j)$, $\chi=S(\sigma)-\bar S$. Fix $\delta>0$. We need a list of $M=2^{\lceil m(\chi+3\delta)\rceil}$ words whose mean state approaches $\sigma^{\otimes m}$ and in which every word uses at most $n_j=\lceil m(p_j+\delta)\rceil$ letters of type $j$. We give the covering argument explicitly, cf.\ \cite{CG}.
+
+Draw the words independently with independent letters of law $p$. One word has state $X=\bigotimes_{i=1}^m\tau_{j_i}$ of mean $\sigma^{\otimes m}$. Delete eigenvalues larger than $2^{-m(\bar S-\delta)}$ to get $X'$. Sampling a letter and then one of its positive eigenvalues according to its spectral weight gives self-information of mean $\bar S$. The law of large numbers gives $\EE\norm{X-X'}_1=o(1)$. Let $P$ select the eigenvalues of $\sigma^{\otimes m}$ at least $2^{-m(S(\sigma)+\delta)}$, and put $Y=PX'P$. Since $0\le X'\le X$,
+\[
+ \EE\Tr((I-P)X')\le\Tr((I-P)\sigma^{\otimes m})=o(1).
+\]
+Projecting a subnormalized purification and expanding the difference of the two outer products gives $\norm{X'-Y}_1\le 2\sqrt{\Tr((I-P)X')}$. This works without commutation of the truncations.
+
+With bars denoting empirical means, independence cancels the centered cross terms in the squared Hilbert--Schmidt norm. Consequently
+\[
+ \EE\norm{\overline Y-\EE Y}_1
+ \le \sqrt{\operatorname{rank}(P)\,\EE\Tr(Y^2)/M}\le 2^{-m\delta/2},
+\]
+since $\Tr Y\le1$ and $\norm Y_\infty\le2^{-m(\bar S-\delta)}$. Adding the truncation errors for both means gives $\EE\norm{\overline X-\sigma^{\otimes m}}_1=o(1)$. Replace each word violating any count bound by a fixed admissible word, which exists since $\sum n_j\ge m$. The expected violating fraction tends to zero by the law of large numbers for each of finitely many counts. The trace norm change is at most twice that fraction. We may therefore fix a deterministic list with error $\eps_m=\norm{\overline X-\sigma^{\otimes m}}_1=o(1)$ after replacement and all counts bounded.
+
+Before forming any coherent label, prepare $n_j$ copies of a purification of each $\tau_j$, costing at most $\lceil n_j(C(\tau_j)+\delta)\rceil$ GHZ states for large $m$. By the cost definition and the finite alphabet, the joint trace norm error is $o(1)$. Pad the registers to common sizes. Another $\log M$ GHZ states give the coherent index of the word. Use the same controlled permutation of slots at all three sites. On ideal inputs this yields
+\[
+ M^{-1/2}\sum_l\ket{l,l,l}\ket{\Phi_l}_{ABC}\ket{r_l}_{A'B'C'},\qquad
+ \Tr_A\proj{\Phi_l}=X_l .
+\]
+There are $\sum n_j-m\le d(m\delta+1)$ unused slots. Discarding them could multiply the off-diagonal entries by $\langle r_{l'}|r_l\rangle$. Instead teleport all unused Bob and Charlie registers to Alice at a cost of at most $b$ GHZ states per unused slot, where $b$ is their combined padded width in qubits. Teleportation preserves coherence with the label and all reference systems. Alice can now map each known pure $r_l$ to the same zero state by a label-controlled unitary.
+
+Bob and Charlie measure their labels in the Hadamard basis and send the outcomes to Alice. She cancels the phase determined by their bitwise sum modulo two. Every branch leaves $M^{-1/2}\sum_l\ket l_A\ket{\Phi_l}$, a purification of the empirical state. After padding, Alice can choose the canonical purification of the empirical state by a local isometry. For clarity, let $A$ and $B$ be the positive square roots of the empirical and desired marginals. The canonical purifications are their vectorizations, with the column index at Alice. For $L=A-B$, trace norm duality gives
+\[
+ \eps_m=\norm{A^2-B^2}_1\ge \Tr[\operatorname{sgn}(L)(AL+LB)]
+ =\Tr[|L|(A+B)]\ge\Tr L^2.
+\]
+The last inequality holds in an eigenbasis of $L$ since the sum of the two nonnegative diagonal entries dominates their absolute difference. Hence the vectors are within $\sqrt{\eps_m}$ in norm and the pure states within $2\sqrt{\eps_m}$ in trace norm. Another isometry at Alice puts the desired purification in the requested registers. The earlier preparation error adds $o(1)$ by contractivity. No communication or measurement inside a letter preparation has been coherently controlled.
+
+The total cost per copy is at most
+\[
+ \chi+3\delta+\sum_j(p_j+\delta)(C(\tau_j)+\delta)+bd\delta+O(1/m).
+\]
+Taking $m\to\infty$ for fixed $\delta$ and then $\delta\downarrow0$ proves the claim.
+\end{proof}
+
+Two uses of this lemma are important. First, $C-S$ is convex on two-party states for any chosen purifying party. Second, if one party measures a pure state $\psi$ with one Kraus operator per outcome, write $p_j,\psi_j$ for the probabilities and normalized outputs and $\omega,\omega_j$ for the marginals of the other two parties. Since $\omega=\sum p_j\omega_j$, the cost satisfies
+\begin{equation}\label{eq:reverse}
+ C(\psi)\le\sum_jp_j\big[C(\psi_j)+\DD(\omega_j\Vert\omega)\big].
+\end{equation}
+This follows by expanding the relative entropies. The measurement specifies a decomposition. In formation the children are prepared first, then combined by coding. The next decomposition may use a different purifying party.
+
+
+\section{Changing the purifying party by weak measurements}\label{sec:weak}
+In the basis $e_0=\ket{00},e_1=\ket{\psi^+}$ of a two-dimensional support put
+\[
+ Y(t,h)=\begin{pmatrix}1-t&h\\h&t\end{pmatrix},
+ \quad
+ \ket{\Psi_B}=\frac{B\ket{000}+\ket{100}+\ket{010}+\ket{001}}{\sqrt{3+B^2}},
+ \quad B\in\mathbb R .
+\]
+The two-party marginal of $\Psi_B$ on any pair is
+$\rho_B=Y(t_0,h_0)$ with $t_0=2/(3+B^2)$ and $h_0=Bt_0/\sqrt2$. In particular $\rho_0=\rho$.
+
+\begin{lemma}\label{lem:weak}
+Let $0<t<1$, $h=B(t+t_0)/(2\sqrt2)$ and $h^2<t(1-t)$. For $Y=Y(t,h)$,
+\begin{equation}\label{eq:weak}
+ C(\Psi_B)\le C(Y)+\DD(Y\Vert\rho_B).
+\end{equation}
+\end{lemma}
+\begin{proof}
+A single outcome $1$ should move the marginal from $\rho_B$ to $Y$ to leading order. The more probable outcome $000$ will return the original pure state exactly. To realize both requirements put
+\[
+ \alpha=\sqrt2h/t-B,\quad
+ \beta=\sqrt{2/t-2-(B+\alpha)^2},\quad
+ \Delta=1-\alpha^2-\beta^2,\quad
+ K=\begin{pmatrix}1&\alpha\\0&\beta\end{pmatrix},\quad q=t_0/t.
+\]
+Then $\beta^2=2[t(1-t)-h^2]/t^2>0$, $\alpha=B(q-1)/2$, and
+$\Delta=3-2/t+B^2+2B\alpha=3(1-q)$, so $6\alpha=-B\Delta$.
+Acting with $K$ at Alice replaces the vacuum and first excitation coefficients $B,1$ by $B+\alpha,\beta$. The squared norm becomes
+$[(B+\alpha)^2+\beta^2+2]/(3+B^2)=q$, and the normalized marginal has entries $t$ and $(B+\alpha)t/\sqrt2=h$ in its second column.
+
+For sufficiently small $\eps>0$ set
+\[
+ r=1+\eps\Delta/2,\quad v=B(r-1)/3=-\eps\alpha,\quad
+ M_0=\sqrt{1-\eps}\begin{pmatrix}1&v\\0&r\end{pmatrix},\qquad
+ M_1^\dagger M_1=I-M_0^\dagger M_0 .
+\]
+The last effect divided by $\eps$ has upper left entry $1$, off-diagonal entry $(1-\eps)\alpha$ and lower right entry
+$\alpha^2+\beta^2+\eps[\Delta-(1-\eps)(\alpha^2+\Delta^2/4)]$.
+It tends to $K^\dagger K>0$. Its upper triangular Cholesky factor is $K+O(\eps)$, which we take as $M_1/\sqrt\eps$.
+
+Apply \eqref{eq:reverse} successively at Alice, Bob and Charlie for this instrument. Along any of the eight paths the total surcharge is the sum of three relative entropies, each for the two parties idle at that step. On path $000$ the vacuum coefficient becomes $B+3v=Br$ and all three excitations acquire factor $r$, apart from the common $(1-\eps)^{3/2}$. Thus the state returns exactly, with probability
+\[
+ p_0=(1-\eps)^3r^2=1-3q\eps+O(\eps^2).
+\]
+Each path with exactly one outcome $1$ has probability $q\eps+O(\eps^2)$, since removing $\sqrt\eps$ from that operator gives $K+O(\eps)$ and both other factors are $I+O(\eps)$. The coefficient $q$ can exceed one. Paths with two or more such outcomes have total probability $O(\eps^2)$.
+
+We justify the cost estimates after normalization. Removing scalar factors, every local matrix tends to $I$ or the invertible $K$. The initial state has Schmidt rank two across each single-site cut, and each limiting prefix retains these ranks. There are finitely many prefixes, so the two positive Schmidt probabilities are uniformly bounded below for small $\eps$ at fixed $B,t$. Across a single local step, the marginal of the idle pair has the same support before and after the step because the acting matrix is invertible. This support may vary between steps. On each such support the spectra stay uniformly away from zero. An outcome $0$ changes the marginal by $O(\eps)$ and costs $O(\eps^2)$ in relative entropy. Indeed the first derivative at equality in a trace-zero direction vanishes and the second derivative is bounded on the indicated positive spectral interval. Every outcome $1$ costs $O(1)$. When it is the only one, that cost tends to $\DD(Y\Vert\rho_B)$ by symmetry and continuity. One may extend the logarithm continuously across the unused spectral gap to handle moving supports.
+
+The preparation cost on each path with exactly one $1$ is at most $C(Y)+O(\eps)$. To see this, start at the limiting pure state, a purification of $Y$ up to permuting roles. Replace its three local factors one at a time by the actual scaled factors. Each replacement is a local invertible filter $I+O(\eps)$ followed by normalization. Let $\omega,\omega'$ be the idle marginals for this replacement. On their common support $\omega\ge\mu I$ for a fixed $\mu>0$ by the same finite-prefix argument. Set $a=\norm{\omega'-\omega}_\infty/\mu=O(\eps)$. For $0<a<1$,
+\[
+ \omega'=(1-a)\omega+a\eta,\qquad
+ \eta=\omega+(\omega'-\omega)/a\ge0,\qquad \Tr\eta=1 .
+\]
+For $a=0$ nothing changes. Convexity of $C-S$, $0\le C,S\le2$ on two qubits and smoothness of entropy on the common support imply $C(\omega')\le C(\omega)+O(\eps)$. In particular the auxiliary endpoint $\eta$ can always be prepared by teleportation. This argument avoids assuming general continuity of multipartite cost.
+
+Summing the eight bounds with their actual probabilities, and using $C\le2$ on the remaining leaves, gives
+\[
+ (1-p_0) C(\Psi_B)
+ \le 3q\eps\,[C(Y)+\DD(Y\Vert\rho_B)+o(1)]+O(\eps^2).
+\]
+Divide by $1-p_0$ and send $\eps$ to zero. The strict determinant condition was needed for the uniform spectral estimates.
+\end{proof}
+
+\paragraph{The first step from W.}
+We use the same lemma with initial vacuum parameter zero and final population $t_0$ of the desired intermediate state. This gives
+\[
+ C(W)\le C(Y(t_0,0))+\DD(Y(t_0,0)\Vert\rho).
+\]
+The average of $\rho_B$ and its conjugate by $Z\otimes Z$, $Z=\operatorname{diag}(1,-1)$, is $Y(t_0,0)$. By \eqref{eq:code},
+$C(Y(t_0,0))\le C(\rho_B)+S(Y(t_0,0))-S(\rho_B)$.
+Since $\log\rho$ is diagonal the entropy difference combines with the preceding relative entropy to give $\DD(\rho_B\Vert\rho)$. Using Lemma~\ref{lem:weak} again at parameter $B$ yields
+\begin{equation}\label{eq:two}
+ C(W)\le C(Y)+P,\qquad P=\DD(\rho_B\Vert\rho)+\DD(Y\Vert\rho_B).
+\end{equation}
+The two charges come from separate preparations. Relative entropy need not satisfy a triangle inequality.
+
+\paragraph{Finite protocols.}
+For fixed small $\eps$, unfolding the returning path to depth $N$ and paying two GHZ states per terminal copy gives a geometric sum with a final term $2p_0^N$. The single-outcome perturbations can use the explicit endpoint mixtures in the proof. Thus for any strict cost slack, first choose both measurement strengths small, then both depths large, then the coding slacks at the finitely many nodes small. Only after these choices do the block lengths grow. Every nonzero fixed letter probability gives a growing child block, and at each fixed node the preparation errors add by contractivity. This order needs no uniform coding estimate as the depth diverges.
+
+\section{Two nonorthogonal product vectors and the rate}\label{sec:rate}
+Put $H(d)=h_2((1+d)/2)$. Take unit qubit vectors $u,v$ with real inner product $\sqrt x$, $0<x<1$, and write $U=u^{\otimes2}, V=v^{\otimes2}$. Define
+\[
+ \sigma=\tfrac12(\proj U+\proj V),\qquad
+ \tau_\pm=\sigma\pm i\kappa(\ket U\bra V-\ket V\bra U),\qquad |2\kappa|<1.
+\]
+The coefficient matrices have eigenvalues $1/2\pm\kappa$ and the imaginary cross term has trace zero. The product of the two positive eigenvalues of $\tau_\pm$ equals the product of the determinants of the coefficient and Gram matrices, $(1/4-\kappa^2)(1-x^2)$. Consequently
+\[
+ S(\sigma)=H(x),\qquad S(\tau_\pm)=H(d),\qquad
+ d=\sqrt{x^2+4\kappa^2(1-x^2)} .
+\]
+Using the two product letters in \eqref{eq:code} gives $C(\sigma)\le H(x)$. The real inner product ensures that swapping $u,v$ preserves their Gram matrix and hence extends to a unitary. Applying that swap at both sites interchanges $\tau_+$ and $\tau_-$. Since their mean is $\sigma$, Alice can measure the flag of a purification and both sites can correct the negative branch. Thus $C(\tau_+)\le H(x)$ without learning a nonorthogonal label. By \eqref{eq:code}, any mixture $X$ of local unitary images of $\tau_+$ satisfies
+\begin{equation}\label{eq:orbit}
+ C(X)\le S(X)+H(x)-H(d).
+\end{equation}
+
+\paragraph{The marginal to be matched.}
+Extend the basis by $e_2=\ket{11}$. Rotate both sites of $Y$ by the same real rotation through $\theta_0\in(0,\pi/4)$ with $\sin^2(2\theta_0)=z$, then average the rotated state with its $Z\otimes Z$ conjugate. With $c=\sqrt{1-z}$ and $s=\sqrt{z/2}$ the rotated first two basis vectors have coordinates
+\[
+ v_0=((1+c)/2,s,(1-c)/2)^\mathsf T,\qquad
+ v_1=(-s,c,s)^\mathsf T .
+\]
+Retaining the same-parity entries of
+$(1-t)v_0v_0^\mathsf T+tv_1v_1^\mathsf T+h(v_0v_1^\mathsf T+v_1v_0^\mathsf T)$ gives
+\begin{equation}\label{eq:X}
+ X=\begin{pmatrix}A&0&g\\0&b&0\\g&0&f\end{pmatrix},\qquad
+ \begin{aligned}
+ b&=t+(1-3t)z/2+2hsc,\\
+ L&=A-f=(1-t)c-2hs,\qquad A+f=1-b,\\
+ g&=(1-3t)z/4+hsc .
+ \end{aligned}
+\end{equation}
+Since this is an average of local unitary images of $Y$, the flag procedure gives $C(Y)\le C(X)$. Averaging away $h$ before rotating would remove all of its contributions in \eqref{eq:X}.
+
+\paragraph{Matching the three diagonal entries.}
+Take $0<a<1$, $a^2<x<1$, $p=(1+a)/2$ and $p'=1-p$. Choose
+\[
+ \cos\theta=1-\frac{1-x}{2pp'},\;0<\theta<\pi,\;
+ \xi=e^{i\theta},\quad e^{i\varphi}=(p+p'\xi)/\sqrt x,\quad
+ u=\binom{\sqrt p}{\sqrt{p'}},\quad
+ v=e^{-i\varphi}\binom{\sqrt p}{\xi\sqrt{p'}}.
+\]
+These vectors have the desired inner product. The coordinates of $U$ are $w=(p,\sqrt{2pp'},p')$, and those of $V$ are $w_j e^{i(j\theta-2\varphi)}$, $j=0,1,2$. Thus the diagonal of $\tau_+$ is $w_j^2[1+2\kappa\sin(j\theta-2\varphi)]$. Using
+$\sin(\theta-2\varphi)=a\sin\theta/x$ and $2pp'\sin\theta=\sqrt{(1-x)(x-a^2)}$ gives
+\begin{align*}
+ (\tau_+)_{00}-(\tau_+)_{22}&=a-4\kappa pp'\sin\theta,\\
+ (\tau_+)_{11}&=2pp'+4\kappa pp'a\sin\theta/x,\\
+ (\tau_+)_{02}&=pp'\bar\xi[\cos\theta+2\kappa\sin(\theta-2\varphi)] .
+\end{align*}
+Equating the first two expressions to $L,b$ requires
+\[
+ 2\kappa=\frac{a-L}{\sqrt{(1-x)(x-a^2)}},\qquad
+ b=(1-a^2)/2+a(a-L)/x .
+\]
+We use the root
+\begin{equation}\label{eq:a}
+ a=\frac{L+\sqrt{L^2-x(2-x)(1-2b)}}{2-x}
+\end{equation}
+and verify its domain separately. Trace one then fixes all diagonal entries.
+
+\paragraph{Matching the last coherence.}
+The formula for $(\tau_+)_{02}$ becomes $-G\bar\xi$ with $G=(1-b-x)/2$. For $G>|g|$ choose $\lambda^2=-\bar\xi$. A common phase gate $\operatorname{diag}(1,\lambda)$ on the two sites takes this entry to $G$. Use $\lambda$ with probability $(1+g/G)/2$ and $i\lambda$ otherwise, and independently multiply the chosen phase by a uniform sign. The sign removes the odd differences of excitation number, leaving exactly \eqref{eq:X}. Applying \eqref{eq:orbit} and \eqref{eq:two} yields
+\begin{equation}\label{eq:cost}
+ C(W)\le U_*:=P+S(X)+H(x)-H(d).
+\end{equation}
+In preparation order, the product ensemble is encoded first. The flag correction is complete before the four unitary images are used as letters. After that coding step the rotation flag is measured and undone, and the two weak-measurement decompositions are assembled in reverse order.
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:locc}]
+Use the exact inputs
+\[
+ (B,t,z,x)=10^{-9}(-257344024,595557971,193358452,323712078).
+\]
+We detail a numerical certificate for the strict inequality. The following open enclosures use \eqref{eq:X} and \eqref{eq:a} with $h=B(t+t_0)/(2\sqrt2)$.
+\[
+\begin{array}{c|c@{\qquad}c|c}
+ t(1-t)-h^2 &(0.227,0.229)&L^2-x(2-x)(1-2b)&(0.140,0.141)\\
+ a &(0.482,0.483)&x-a^2 &(0.090,0.091)\\
+ 2\kappa &(0.196,0.197)&G-|g| &(0.040,0.041)
+\end{array}
+\]
+For reproduction let $d_0=\sqrt{(1-2t_0)^2+4h_0^2}$, $d_1=\sqrt{(1-2t)^2+4h^2}$ and $d_2=\sqrt{L^2+4g^2}$. The two support eigenvalues of $\rho_B$ are $\lambda_\pm=(1\pm d_0)/2$, and the weight of $Y$ on the larger eigenvalue is
+\[
+ w=\frac{(1-t)(1-t_0)+tt_0+2hh_0-\lambda_-}{d_0}
+\]
+by the formula for its spectral projector. Therefore
+\begin{align*}
+ \DD(\rho_B\Vert\rho)&=\log 3-t_0-H(d_0),\\
+ \DD(Y\Vert\rho_B)&=-H(d_1)-w\log\lambda_+-(1-w)\log\lambda_-,\\
+ S(X)&=h_2(b)+(1-b)H(d_2/(1-b)).
+\end{align*}
+The entries in the second column below are strict lower bounds. Adding $10^{-16}$ to each gives a strict upper bound.
+\[
+ \begin{array}{lr}
+ \toprule
+ \DD(\rho_B\Vert\rho)&0.0430891984494240\\
+ \DD(Y\Vert\rho_B)&0.0103956114551132\\
+ S(X)&1.2152367702449654\\
+ H(x)-H(d)&0.0259290443276077\\\midrule
+ U_*&1.2946506244771104\\
+ 1/U_*&0.7724091589604606\\
+ \bottomrule
+ \end{array}
+\]
+These enclosures can be checked with rational interval operations. Round arithmetic and square roots outward to multiples of $2^{-200}$, using integer square roots. For each positive logarithm argument, scale each interval endpoint by a power of two to $u\in[1,2]$. With $y=(u-1)/(u+1)$, evaluate
+\[
+ \ln u=2\sum_{j=0}^{79}\frac{y^{2j+1}}{2j+1}+E,\qquad
+ 0\le E\le\frac{2(1/3)^{161}}{161(1-1/9)}<2^{-200}.
+\]
+Use the same series for $\ln 2$, divide and restore the integer shift. The final two rows use the unrounded intermediate intervals. In particular $1/U_*>0.77240915896$. For any $0<s<1/U_*$ choose a cost strictly between $U_*$ and $1/s$. For all sufficiently large $k$ that cost allows $\lfloor sk\rfloor$ targets from at most $k$ inputs, with vanishing whole-block error. The converse follows from the finite-input upper bound in Theorem~\ref{thm:w}.
+\end{proof}
+
+\section{Discussion and verification scope}
+The separable construction uses correlations across columns before enforcing trace preservation. It supplies a precise threshold even when the input count differs from $n\log(9/4)$ by a bounded amount. The LOCC protocol uses a different freedom, choosing the purifying site anew at each decomposition. The two relative entropies in \eqref{eq:two} sum to about $0.053485$, below the direct $\DD(Y\Vert\rho)\simeq0.053911$. Neither the four parameters nor the measurement sequence have been proved optimal. The open question is whether arbitrary LOCC reaches the SEP yield, or incurs a positive extra cost per W state.
+
+\clearpage
+\paragraph{Verification.}
+The \href{https://gjf-web.github.io/Jinfu-Gu-Research/ghz-formation/checks.zip}{verification archive} includes the source checks. The fixed inputs were selected by numerical search. The rate certificate was evaluated independently of the search with \texttt{python-flint} 0.9.0 ball arithmetic at 192 and 320 bits in \texttt{check27\_synthesis.py}. It also reconstructs the complex matrices and checks the feasibility margins. Matrix equalities are proved algebraically above. A separate integer interval computation using the logarithm series above verifies the displayed bounds. The companion \texttt{PhaseGrid.lean} verifies the five integer comparisons for \eqref{eq:grid}, the three preceding thresholds and the scalar tail step.
+
+In \texttt{RoundTen.lean}, Lean 4.19.0 with mathlib checks the scalar weight identities in \texttt{RoundTen.balance} given the stated hypotheses on $A,D,R$, and the vacuum and local effect identities in \texttt{RoundTen.weakStep} given $6\alpha=-B\Delta$ and $\Delta=1-\alpha^2-\beta^2$. Their reported axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The channel constructions, entropy arguments, coding, branch estimates, limits and operational theorems are analytic proofs outside this formalization.
+
+\paragraph{AI use disclosure.}
+OpenAI Codex assisted with developing the constructions and proofs, numerical search, verification scripts, Lean algebra, literature comparison, drafting and internal adversarial review. The preprint has not undergone external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{Zoo} Quantum Information and Quantum Computation Open Problem Zoo, \href{https://qiqc-op.com/problem/op_fcdb7b87c7c5a06d/}{Distillable tripartite W states from tripartite GHZ states by LOCC}, Eq.~(1) (2026).
+\bibitem{VC} P. Vrana and M. Christandl, Asymptotic entanglement transformation between W and GHZ states, \arx{1310.3244v2} (2014).
+\bibitem{YJ} S. Yang and H. Jeong, Relation between the Greenberger-Horne-Zeilinger entanglement cost of preparing a multipartite pure state and its quantum discord, \arx{1504.03604v2} (2015).
+\bibitem{GWQ} J. Gu, C. Wang and X. Qiu, No finite reversible entanglement-generating set for three-qubit pure states, \arx{2612.22293v1} (2026).
+\bibitem{ZC} X. Zhang and Z. Cui, \href{https://github.com/DelicateNorman/pc-90322/blob/fc531494255642a508699f4c2f697683dca2f29f/submission/proof.md}{GHZ to W: optimal fidelity at high output rates and a communication converse}, Physics Commons PC-90322, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/3128}{submission 3128} (18 December 2026).
+\bibitem{BP} F. G. S. L. Brand\~ao and M. B. Plenio, A reversible theory of entanglement and its relation to the second law, \arx{0710.5827v3} (2010).
+\bibitem{ZCH} H. Zhu, L. Chen and M. Hayashi, Additivity and non-additivity of multipartite entanglement measures, \arx{1002.2511v5} (2010).
+\bibitem{CG} H.-C. Cheng and L. Gao, Error exponent and strong converse for quantum soft covering, \arx{2202.10995v1} (2022).
+\end{thebibliography}
+\end{document}
