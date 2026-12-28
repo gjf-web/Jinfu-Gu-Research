@@ -89,7 +89,7 @@ save(Path('zh/index.html'),page+'\n</main></body></html>\n')
 
 if args.root:
     f=args.root/'index.html'
-    s=f.read_text()
+    s=f.read_text().replace('href="/sitemap.xml">Sitemap', 'href="/research-pages.xml">Sitemap')
     links=f'<a href="{base}zh/" lang="zh-Hans">中文问题索引</a><a href="{base}topics/">Topics</a>'
     if base+'zh/' not in s:
         s=s.replace('</nav>',links+'</nav>',1)
@@ -105,3 +105,25 @@ if args.root:
     urls+= [n.text for n in ET.parse('sitemap.xml').findall('.//{*}loc') if n.text.endswith('/')]
     assert all(p['url'] in urls for p in papers)
     save(f,f.read_text().split('  <url>')[0]+''.join(f'  <url>\n    <loc>{e(u)}</loc>\n  </url>\n' for u in dict.fromkeys(urls))+'</urlset>\n')
+
+    # Keep the original endpoints available. The host advertises a fresh HTML-only
+    # feed, with page revisions distinct from the manuscripts' disclosure dates.
+    host=base.split('Jinfu-Gu-Research/')[0]
+    primary='research-pages.xml'
+    active={p['url'] for p in papers}
+    dates={entry.findtext('{*}loc'):entry.findtext('{*}lastmod') for entry in ET.parse('papers.xml').getroot()}
+    assert set(dates)==active
+    directory=sorted(set(urls)-active)
+    assert all(u.startswith(host) and u.endswith('/') for u in directory)
+    tree=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+    for u in sorted(active)+directory:
+        row=ET.SubElement(tree,'url')
+        ET.SubElement(row,'loc').text=u
+        if dates.get(u):
+            ET.SubElement(row,'lastmod').text=dates[u]
+    ET.indent(tree)
+    save(args.root/primary,'<?xml version="1.0" encoding="UTF-8"?>\n'+ET.tostring(tree,encoding='unicode')+'\n')
+    robots=args.root/'robots.txt'
+    managed={'Sitemap: '+host+primary,'Sitemap: '+host+'sitemap.xml','Sitemap: '+base+'papers.xml'}
+    rules=[line for line in robots.read_text().splitlines() if line not in managed]
+    save(robots,'\n'.join(['Sitemap: '+host+primary,*rules])+'\n')

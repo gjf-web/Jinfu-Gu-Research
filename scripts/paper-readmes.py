@@ -28,6 +28,8 @@ for p in json.loads(Path('research.json').read_text())['records']:
     if key in chronology:
         label='External citation' if chronology[key]=='external_citation' else 'Result chronology'
         history+=f'[{label}]({base}priority/#{key})\n\n'
+    if key=='laughlin-torus-gap':
+        history+=f'[Dave Goel, Hexagon v1, reference 9](https://hexagonmath.org/2612.06458v1) cites [revision 11]({base}papers/laughlin-torus-gap-integrated-20261217-v11.pdf). The contributor reports mixed human and AI authorship and no human verification.\n\n'
     save(file,f"""{header}
 # {md(p['question'])}
 

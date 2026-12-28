@@ -67,7 +67,9 @@ for p in catalog:
     route=origins.get(k,'../questions/#'+k)
     origin=f' · <a href="{route}">{e(short)}</a>' if short else ''
     block=f'<!-- cite identity --><aside style="margin:1rem 0;padding:.8rem 1rem;border-left:3px solid #357694;overflow-wrap:anywhere"><strong>This preprint</strong> · {ref}{origin} · <a href="../cite/#{k}">Cite this version</a> · <a href="../timeline/#{k}">Display history</a><br><small>Identifiers in the references belong to the cited works.</small></aside><!-- /cite identity -->'
-    marker=re.search(r'<h2[^>]*class="question"|<h2[^>]*id="abstract"|<h2[^>]*id="sources"',html)
+    if k=='laughlin-torus-gap':
+        block=block.replace('</aside>', '<br><small>External citation · <a href="https://hexagonmath.org/2612.06458v1">Dave Goel, Hexagon v1, reference [9]</a> cites <a href="../papers/laughlin-torus-gap-integrated-20261217-v11.pdf">revision 11 (17 December 2026)</a>. The contributor reports mixed human and AI authorship and no human verification.</small></aside>')
+    marker=re.search(r'<div class="links"|<h2[^>]*id="abstract"|<h2[^>]*id="sources"',html)
     assert marker,k
     html=html[:marker.start()]+block+html[marker.start():]
     save(f,html)
