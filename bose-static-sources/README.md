@@ -9,8 +9,6 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/bose-static-sources.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/bose-static-sources/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
-[Companion preprint · A linear window for the critical temperature of a three-dimensional dilute Bose gas](https://gjf-web.github.io/Jinfu-Gu-Research/papers/bose-static-sources-linear-window-20261228.pdf)
-
 First displayed 2026-12-27 · Last update 2026-12-28 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#bose-static-sources)
 
 ## Result
@@ -19,6 +17,6 @@ Complementary cuts compare the entire long-path factorial kernel with a mixed co
 
 ## Scope
 
-Finite Dirichlet boxes. Exponential bounds in the order hold for hard cores and for extensive soft-core arrays of bounded local multiplicity. The finite-volume comparison alone does not establish a temperature window. A separate companion proposes a two-sided estimate.
+Finite Dirichlet boxes. Exponential bounds in the order hold for hard cores and for extensive soft-core arrays of bounded local multiplicity. The proposed two-sided critical-temperature shift remains unproved.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#bose-static-sources) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#bose-static-sources) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)

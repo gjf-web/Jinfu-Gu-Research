@@ -31,7 +31,14 @@ events={k:[] for k in [*papers,*notes]}
 pages={k+'/index.html':k for k in events}
 front={};old={};seen=set();summaries={}
 tz=timezone(timedelta(hours=8))
+# Preserve display dates without publishing links to withdrawn editions.
+withdrawn = {
+    ('bose-static-sources', '5d0399ccdd406b00a125549523b8cbfe3ae3339a'),
+    ('notes/bose-temperature', '5ea5c3aa13cd42fffe417510341da7224a13d91e'),
+}
 def note_body(html):
+    # Removing a link to a withdrawn note does not create a new edition.
+    html=re.sub(r'<p><a href="[^"]*/5ea5c3aa13cd42fffe417510341da7224a13d91e/notes/bose-temperature/index.html">Earlier snapshot</a></p>', '', html)
     return re.sub(r'<!-- display dates -->.*?<!-- end dates -->','',html,flags=re.S).strip()
 def owner(path):
     if path.startswith('notes/'):return str(P(path).parent)
@@ -144,7 +151,10 @@ def link(f):
         save(f,s.replace('\n\n','\n\n[Public edition timeline · 展示稿时间线]('+base+'timeline/) · [Timeline JSON]('+base+'timeline.json)\n\n',1))
 def row(k):
     hist=events[k]
-    for x in hist:
+    for i,x in enumerate(hist):
+        if (k,x['commit'].rsplit('/',1)[-1]) in withdrawn:
+            hist[i]=dict(time=x['time'], type=x['type'], withdrawn=True, files=[])
+            continue
         attach(x)
         if x['type']=='edition_update':
             if x.get('selected_pdf','').startswith('https://arxiv.org/'):
@@ -171,7 +181,7 @@ def row(k):
         'Sections 2–6 present the alternative proof in the 27 December edition.')
     block=f'''<section id="display-history" style="margin:1.5em 0;line-height:1.6;overflow-wrap:anywhere"><h2>Public edition history</h2>
 <p>First displayed {stamp(data['first_display'])} · Current edition {stamp(data['current_edition_since'])} (UTC+8).</p>'''
-    if data['latest_display_update']!=data['current_edition_since']:
+    if data['latest_display_update']!=data['current_edition_since'] and not hist[-1].get('withdrawn'):
         block+=f'<p>Latest companion update {stamp(data["latest_display_update"])} (UTC+8).</p>'
     block+=f'<a href="{data["timeline"]}">View all public versions and evidence ({len(hist)})</a> · <a href="display-history.json">History JSON</a></section>'
     save(f,insert(s,'</article>' if k in papers else '</body>',block))
@@ -215,6 +225,9 @@ for group,title in [(papers,'Preprints'),(notes,'Notes and review manuscript')]:
             html+=f'<small>{e(" · ".join([x["topic_zh"],x["topic"],*ids]))}</small><p>{e(p["question"])}</p>'
         html+=f'<p>First display <b>{p["first_display"][:10]}</b> · Last update <b>{p["latest_display_update"][:10]}</b> · <a href="../{k}/display-history.json">JSON</a></p><ol>'
         for x in p['events']:
+            if x.get('withdrawn'):
+                html+=f'<li>{stamp(x["time"])} · Withdrawn</li>'
+                continue
             html+=f'<li>{stamp(x["time"])} · <b>{labels[x["type"]]}</b> · <a href="{x["commit"]}">Commit</a> · <a href="{x["snapshot"]}">Snapshot</a>'
             evidence_item=x['pages']
             if evidence_item['match']!='unverified':

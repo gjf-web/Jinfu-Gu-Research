@@ -18,11 +18,9 @@ Search this page for a problem number, an arXiv identifier or a topic in English
 
 ### [From equal-time open paths to static sources in a repulsive Bose gas](https://gjf-web.github.io/Jinfu-Gu-Research/bose-static-sources/)
 
-[Companion preprint · A linear window for the critical temperature of a three-dimensional dilute Bose gas](https://gjf-web.github.io/Jinfu-Gu-Research/bose-static-sources/critical-window/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/bose-static-sources-linear-window-20261228.pdf)
-
 排斥玻色气的等时长开弧与静态源比较 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/bose-static-sources.pdf) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/bose-static-sources/source.zip) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/bose-static-sources/citation.bib) · [Prior work](https://gjf-web.github.io/Jinfu-Gu-Research/bose-static-sources/#sources)
 
-Complementary cuts compare the entire long-path factorial kernel with a mixed coefficient of a grand partition function. The bound has no extra permutation factorial. Finite Dirichlet boxes. Exponential bounds in the order hold for hard cores and for extensive soft-core arrays of bounded local multiplicity. The finite-volume comparison alone does not establish a temperature window. A separate companion proposes a two-sided estimate.
+Complementary cuts compare the entire long-path factorial kernel with a mixed coefficient of a grand partition function. The bound has no extra permutation factorial. Finite Dirichlet boxes. Exponential bounds in the order hold for hard cores and for extensive soft-core arrays of bounded local multiplicity. The proposed two-sided critical-temperature shift remains unproved.
 
 ### [Exponential parallel repetition for three-player entangled games with connected question support](https://gjf-web.github.io/Jinfu-Gu-Research/three-player-repetition/)
 
