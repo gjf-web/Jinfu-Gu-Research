@@ -376,7 +376,7 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
 - **#49** [Stationary KPZ density scaling in the coherent XXZ–ASEP chain](https://gjf-web.github.io/Jinfu-Gu-Research/stationary-xxz-asep/) · [Paper guide](stationary-xxz-asep/) · [PDF](papers/stationary-xxz-asep.pdf) · English<br>
   Does coherent hopping preserve the stationary KPZ density profile at half filling?<br>
   相干 XXZ–ASEP 链的平稳 KPZ 密度标度<br>
-  [English submission draft · Stationary KPZ density scaling in the coherent XXZ–ASEP chain · 17 pages](https://gjf-web.github.io/Jinfu-Gu-Research/stationary-xxz-asep/submission-20261228/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/stationary-xxz-asep-submission-20261228.pdf)
+  [Revised 29 December 2026 · Stationary KPZ density scaling in the coherent XXZ–ASEP chain · 18 pages](https://gjf-web.github.io/Jinfu-Gu-Research/stationary-xxz-asep/submission-20261229/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/stationary-xxz-asep-submission-20261229.pdf) · [28 December edition](https://gjf-web.github.io/Jinfu-Gu-Research/stationary-xxz-asep/submission-20261228/)
 - **#31** [Constructing grid vertex-minors in random cubic graphs](https://gjf-web.github.io/Jinfu-Gu-Research/cubic-grid-minors/) · [Paper guide](cubic-grid-minors/) · [PDF](papers/cubic-grid-minors.pdf) · English<br>
   Can a polynomial-time algorithm extract a polynomial-sized grid from a random cubic graph?<br>
   随机三正则图态的方格顶点子式提取
@@ -741,7 +741,7 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
 - [Interior absolute continuity for the three-dimensional Anderson model under weak disorder](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/) · [Paper guide](anderson-interior/)<br>
   Can the weak-disorder argument for a uniform potential reach the middle of the band?<br>
   Spectral theory · 安德森谱理论<br>
-  Jinfu Gu · Integrated manuscript for review · Revision 11 · 17 December 2026 · [PDF](papers/anderson-interior-integrated-20261217-v11.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/#history) · [Uniform disorder companion, 27 December 2026](https://gjf-web.github.io/Jinfu-Gu-Research/papers/anderson-interior-accretive-20261227.pdf)
+  Jinfu Gu · Integrated manuscript for review · Revision 11 · 17 December 2026 · [PDF](papers/anderson-interior-integrated-20261217-v11.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/#history) · [Uniform disorder · revised 29 December 2026 · 20 pages](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/submission-20261229/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/anderson-interior-submission-20261229.pdf) · [Uniform disorder companion, 27 December 2026](https://gjf-web.github.io/Jinfu-Gu-Research/papers/anderson-interior-accretive-20261227.pdf)
 - [Long-time quantum control landscapes and straight-line ascent](https://gjf-web.github.io/Jinfu-Gu-Research/singular-controls/) · [Paper guide](singular-controls/)<br>
   Can singular controls create nonglobal maxima at arbitrarily late times for generic pairs?<br>
   Quantum control · 奇异量子控制<br>

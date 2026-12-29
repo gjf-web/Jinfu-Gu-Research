@@ -332,7 +332,7 @@ For J = 1, Δ = 1/2 and jump rates 1 and 1/2, the normalized two-time covariance
 
 [Stationary KPZ density scaling in the coherent XXZ–ASEP chain](https://gjf-web.github.io/Jinfu-Gu-Research/stationary-xxz-asep/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/stationary-xxz-asep.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/stationary-xxz-asep/citation.bib) · [arXiv:2611.06369](https://arxiv.org/html/2611.06369v1) · QSP-edce5860ebc4744d26b55d0d
 
-[English submission draft · Stationary KPZ density scaling in the coherent XXZ–ASEP chain · 17 pages](https://gjf-web.github.io/Jinfu-Gu-Research/stationary-xxz-asep/submission-20261228/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/stationary-xxz-asep-submission-20261228.pdf)
+[Revised 29 December 2026 · Stationary KPZ density scaling in the coherent XXZ–ASEP chain · 18 pages](https://gjf-web.github.io/Jinfu-Gu-Research/stationary-xxz-asep/submission-20261229/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/stationary-xxz-asep-submission-20261229.pdf) · [28 December edition](https://gjf-web.github.io/Jinfu-Gu-Research/stationary-xxz-asep/submission-20261228/)
 
 ## Q50 #31 · Graph states · 随机三正则图态的方格顶点子式提取
 
@@ -1149,7 +1149,7 @@ For iid Anderson disorder in any dimension, an atomless component of positive we
 [Interior absolute continuity for the three-dimensional Anderson model under weak disorder](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/) <br>
 Jinfu Gu · Integrated manuscript for review · Revision 11 · 17 December 2026
 
-[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/anderson-interior-integrated-20261217-v11.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/#cite) · [Original question · OQP PM1](https://openquantumproblems.com/np/PM1) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/#history)
+[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/anderson-interior-integrated-20261217-v11.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/#cite) · [Original question · OQP PM1](https://openquantumproblems.com/np/PM1) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/#history) · [Uniform disorder · revised 29 December 2026 · 20 pages](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/submission-20261229/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/anderson-interior-submission-20261229.pdf)
 
 ## Tensor networks · 长程基态
 

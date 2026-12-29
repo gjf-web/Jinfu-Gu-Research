@@ -26,6 +26,10 @@ for p in json.loads(Path('research.json').read_text())['records']:
     revised={a['revision_of'] for a in items if a.get('revision_of')}
     def companion_link(a):
         suffix=' · '+a['posted'] if a.get('revision_of') or a.get('landing_page') in revised else ''
+        if a['url'] in revised and not suffix:
+            events=json.loads((folder/'display-history.json').read_text())['events']
+            suffix=' · '+next(event['time'][:10] for event in events
+                              if any(base+f['path']==a['url'] for f in event['files']))
         return f"\n\n[Companion preprint · {md(a['title'])}{suffix}]({a['url']})"
     companions=''.join(map(companion_link, reversed(items) if revised else items))
     dates=p.get('display_history')
