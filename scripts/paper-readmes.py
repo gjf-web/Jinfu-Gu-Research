@@ -22,7 +22,12 @@ for p in json.loads(Path('research.json').read_text())['records']:
     assert Path('papers',key+'.pdf').exists()
     edition=p['identifiers']['arxiv']
     source=f' · [arXiv {edition}](https://arxiv.org/abs/{edition})' if edition else ''
-    companions=''.join(f"\n\n[Companion preprint · {md(a['title'])}]({a['url']})" for a in p.get('addenda',[]) if a.get('role')=='companion')
+    items=[a for a in p.get('addenda',[]) if a.get('role')=='companion']
+    revised={a['revision_of'] for a in items if a.get('revision_of')}
+    def companion_link(a):
+        suffix=' · '+a['posted'] if a.get('revision_of') or a.get('landing_page') in revised else ''
+        return f"\n\n[Companion preprint · {md(a['title'])}{suffix}]({a['url']})"
+    companions=''.join(map(companion_link, reversed(items) if revised else items))
     dates=p.get('display_history')
     history=(f"First displayed {dates['first_display'][:10]} · Last update {dates['latest_display_update'][:10]} (UTC+8) · [Public edition history]({dates['timeline']})\n\n" if dates else "")
     if key in chronology:

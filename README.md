@@ -676,12 +676,12 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
   Can a logarithmic correction to the area law guarantee efficient approximation at every polynomial precision?<br>
   Tensor networks · 临界 PEPS · Related literature — arXiv:2611.17936v1<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/critical-peps.pdf) · [15 Dec 2026 Area law and PEPS cost](papers/critical-peps-extension-20261215-6.pdf) · [14 Dec 2026 addendum](papers/critical-peps-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/critical-peps-extension-20261214-2.pdf)<br>
-  [English submission draft · The sharp PEPS cost of a local ground state obeying a strict area law · 10 pages](https://gjf-web.github.io/Jinfu-Gu-Research/critical-peps/submission-20261228/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/critical-peps-submission-20261228.pdf)
+  [Revised 29 December 2026 · The sharp PEPS cost of a local ground state obeying a strict area law · 15 pages](https://gjf-web.github.io/Jinfu-Gu-Research/critical-peps/submission-20261229/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/critical-peps-submission-20261229.pdf) · [28 December edition](https://gjf-web.github.io/Jinfu-Gu-Research/critical-peps/submission-20261228/)
 - [Quantum memory in monitored qubit chains with incomplete records](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/) · [Paper guide](monitored-qubits/)<br>
   Does a volume law survive independent monitoring when every site is a qubit?<br>
   Monitored circuits · 受监测量子比特<br>
   Jinfu Gu · Integrated manuscript for review · Revision 11 · 17 December 2026 · [PDF](papers/monitored-qubits-integrated-20261217-v11.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/#history)<br>
-  [English submission draft · A volume law and a fixed quantum memory in monitored Haar qubit chains · 8 pages](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/submission-20261228/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/monitored-qubits-submission-20261228.pdf)
+  [Revised 29 December 2026 · A volume law and a fixed quantum memory in monitored Haar qubit chains · 14 pages](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/submission-20261229/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/monitored-qubits-submission-20261229.pdf) · [28 December edition](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/submission-20261228/)
 - [Sharp entanglement scaling for gapped fully connected spin systems](https://gjf-web.github.io/Jinfu-Gu-Research/fully-connected-entropy/) · [Paper guide](fully-connected-entropy/)<br>
   How much entanglement can a gapped ground state sustain across a balanced cut?<br>
   Many-body entanglement · 全连接系统纠缠熵 · Related literature — arXiv:2611.26430v1<br>

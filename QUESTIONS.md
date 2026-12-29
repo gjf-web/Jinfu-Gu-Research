@@ -1004,7 +1004,7 @@ Jinfu Gu · Preprint · 13 December 2026
 
 [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/critical-peps.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/critical-peps/#cite) · [Related work · arXiv:2611.17936v1](https://arxiv.org/html/2611.17936v1)
 
-[English submission draft · The sharp PEPS cost of a local ground state obeying a strict area law · 10 pages](https://gjf-web.github.io/Jinfu-Gu-Research/critical-peps/submission-20261228/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/critical-peps-submission-20261228.pdf)
+[Revised 29 December 2026 · The sharp PEPS cost of a local ground state obeying a strict area law · 15 pages](https://gjf-web.github.io/Jinfu-Gu-Research/critical-peps/submission-20261229/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/critical-peps-submission-20261229.pdf) · [28 December edition](https://gjf-web.github.io/Jinfu-Gu-Research/critical-peps/submission-20261228/)
 
 ## Monitored circuits · 受监测量子比特
 
@@ -1017,7 +1017,7 @@ Jinfu Gu · Integrated manuscript for review · Revision 11 · 17 December 2026
 
 [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/monitored-qubits-integrated-20261217-v11.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/#cite) · [Original question · OQP B20](https://openquantumproblems.com/p/B20) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/#history)
 
-[English submission draft · A volume law and a fixed quantum memory in monitored Haar qubit chains · 8 pages](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/submission-20261228/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/monitored-qubits-submission-20261228.pdf)
+[Revised 29 December 2026 · A volume law and a fixed quantum memory in monitored Haar qubit chains · 14 pages](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/submission-20261229/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/monitored-qubits-submission-20261229.pdf) · [28 December edition](https://gjf-web.github.io/Jinfu-Gu-Research/monitored-qubits/submission-20261228/)
 
 ## Quantum error correction · 量子纠错码距离
 

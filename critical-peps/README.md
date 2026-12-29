@@ -9,7 +9,9 @@ Jinfu Gu · Research preprint
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/critical-peps.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/critical-peps/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
-[Companion preprint · The sharp PEPS cost of a local ground state obeying a strict area law](https://gjf-web.github.io/Jinfu-Gu-Research/papers/critical-peps-submission-20261228.pdf)
+[Companion preprint · The sharp PEPS cost of a local ground state obeying a strict area law · 2026-12-29](https://gjf-web.github.io/Jinfu-Gu-Research/papers/critical-peps-submission-20261229.pdf)
+
+[Companion preprint · The sharp PEPS cost of a local ground state obeying a strict area law · 2026-12-28](https://gjf-web.github.io/Jinfu-Gu-Research/papers/critical-peps-submission-20261228.pdf)
 
 First displayed 2026-12-13 · Last update 2026-12-28 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#critical-peps)
 
