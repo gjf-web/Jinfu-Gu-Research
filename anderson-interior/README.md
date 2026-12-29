@@ -13,7 +13,7 @@ Jinfu Gu · Research preprint
 
 [Companion preprint · Accretive stability on interior bands of the three-dimensional Anderson model with uniform disorder · 2026-12-27](https://gjf-web.github.io/Jinfu-Gu-Research/papers/anderson-interior-accretive-20261227.pdf)
 
-First displayed 2026-12-13 · Last update 2026-12-27 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#anderson-interior)
+First displayed 2026-12-13 · Last update 2026-12-29 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#anderson-interior)
 
 ## Result
 
