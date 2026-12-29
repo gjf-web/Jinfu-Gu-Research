@@ -50,8 +50,11 @@ for line in git('log','--reverse','--first-parent','--format=%H %cI','origin/mai
     h,stamp=line.split()
     date=datetime.fromisoformat(stamp).astimezone(tz).isoformat()
     tree={}
+    # Skip withdrawn papers even when replaying an older public snapshot.
     for row in git('ls-tree','-r',h).decode().splitlines():
         info,path=row.split('\t',1)
+        if path == 'papers/anderson-interior.pdf' or path.startswith('papers/anderson-interior-'):
+            continue
         if path in pages or path=='research.json' or (path.startswith(('notes/','papers/')) and path.endswith('.pdf')):
             tree[path]=info.split()[-1]
     def content(path):return git('cat-file','blob',tree[path])

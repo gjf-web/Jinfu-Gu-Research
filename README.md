@@ -738,10 +738,6 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
   What happens when the Gaussian interaction is exactly of inverse subsystem size?<br>
   Random matrices · 临界 Dyson 随机矩阵 · Related literature — arXiv:2510.02198v3<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/critical-dyson.pdf) · [15 Dec 2026 Mesoscopic fluctuations](papers/critical-dyson-extension-20261215-9.pdf)
-- [Interior absolute continuity for the three-dimensional Anderson model under weak disorder](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/) · [Paper guide](anderson-interior/)<br>
-  Can the weak-disorder argument for a uniform potential reach the middle of the band?<br>
-  Spectral theory · 安德森谱理论<br>
-  Jinfu Gu · Integrated manuscript for review · Revision 11 · 17 December 2026 · [PDF](papers/anderson-interior-integrated-20261217-v11.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/#history) · [Uniform disorder · revised 29 December 2026 · 20 pages](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/submission-20261229/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/anderson-interior-submission-20261229.pdf) · [Uniform disorder companion, 27 December 2026](https://gjf-web.github.io/Jinfu-Gu-Research/papers/anderson-interior-accretive-20261227.pdf)
 - [Long-time quantum control landscapes and straight-line ascent](https://gjf-web.github.io/Jinfu-Gu-Research/singular-controls/) · [Paper guide](singular-controls/)<br>
   Can singular controls create nonglobal maxima at arbitrarily late times for generic pairs?<br>
   Quantum control · 奇异量子控制<br>

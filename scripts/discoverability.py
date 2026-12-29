@@ -90,6 +90,10 @@ changes=[]
 for k in sorted(old.keys()|new.keys()):
     before=old.get(k,{})
     after=new.get(k,{})
+    if before and not after:
+        # Keep the removal auditable without republishing withdrawn download URLs.
+        changes.append(dict(slug=k, removed=True, prior_bundle_sha256=before['bundle_sha256']))
+        continue
     if before!=after:
         changes.append(dict(slug=k,changed_fields=sorted(a for a in set(before)|set(after) if before.get(a)!=after.get(a)),before=before,after=after))
 save(P('evidence/release-diff.json'),json.dumps(dict(baseline=rev,baseline_release='evidence-2026-12-28',baseline_manifest_sha256=hashlib.sha256(raw).hexdigest(),current_manifest_sha256=digest(P('evidence/manifest.json')),changes=changes),indent=2,ensure_ascii=False)+'\n')

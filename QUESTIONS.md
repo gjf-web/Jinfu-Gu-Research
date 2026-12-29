@@ -1140,17 +1140,6 @@ Jinfu Gu · Preprint · 13 December 2026
 
 [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/curie-weiss-davies.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/curie-weiss-davies/#cite) · [Related work · arXiv:2611.34682v1](https://arxiv.org/html/2611.34682v1)
 
-## Spectral theory · 安德森谱理论
-
-Can the weak-disorder argument for a uniform potential reach the middle of the band?
-
-For iid Anderson disorder in any dimension, an atomless component of positive weight implies almost sure simplicity of the singular spectrum. For every nonconstant site law, including Bernoulli, the active sites of a singular spectral fiber of finite multiplicity at least two have zero lower density almost everywhere. This support restriction allows simple and infinite-multiplicity singular spectrum. It does not settle spectral purity in the three-dimensional weak Bernoulli bulk.
-
-[Interior absolute continuity for the three-dimensional Anderson model under weak disorder](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/) <br>
-Jinfu Gu · Integrated manuscript for review · Revision 11 · 17 December 2026
-
-[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/anderson-interior-integrated-20261217-v11.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/#cite) · [Original question · OQP PM1](https://openquantumproblems.com/np/PM1) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/#history) · [Uniform disorder · revised 29 December 2026 · 20 pages](https://gjf-web.github.io/Jinfu-Gu-Research/anderson-interior/submission-20261229/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/anderson-interior-submission-20261229.pdf)
-
 ## Tensor networks · 长程基态
 
 Can the ground state of a long-range chain be constructed in polynomial bit complexity?
