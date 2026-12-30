@@ -20,3 +20,10 @@ A maximal commuting environment readout leaves a common Pauli family with branch
 A maximal commuting environment readout leaves a common Pauli family with branch-dependent signs. Counting the surviving moment sectors gives a lower bound on distance from the complex Haar moment.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#shared-stabilizers) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#shared-stabilizers) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Core theorems checked in Lean 4.19.0（`主稿核心已核` · `3` module(s)）
+- **Scope & limits**: Lean 4.19.0 core-theorem audit (3 module(s), 15 checked declarations) verifies the main core statements listed in MANIFEST.json. Exact scope and remaining boundaries (original audit note): 任意固定极大对易 Pauli 联合本征基下由非零复振幅推出共同对易标签维数 ≥ c=(a−ν)₊ 和各分支符号，证明全部分支落在 2^c 个等维正交扇区的并中。由归一化振幅推出任意正整数阶 Haar 矩迹距离下界及二阶简式。推论 2 已从任意有限 Clifford 与单轴旋转序列推出。b≥a 时构造同一个稳定子态同时达到所有阶下界。第 3 节从三比特态和正交稳定子基推出四个等概率分支，无共同非平凡 Pauli，δ₂=1/6<1/3。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `ac66de5a2f776366f5a382b5fc38e693c3002fce77dd5793aebdc5f4f1dbe9bf`

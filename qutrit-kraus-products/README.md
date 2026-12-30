@@ -20,3 +20,10 @@ For a primitive qutrit channel of index N, a product of length 3N can reach any 
 For a primitive qutrit channel of index N, a product of length 3N can reach any target from any nonzero input. Explicit primitive channels fail this property in every dimension from four onward.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#qutrit-kraus-products) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#qutrit-kraus-products) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Core theorems checked in Lean 4.19.0（`主稿核心已核` · `2` module(s)）
+- **Scope & limits**: Lean 4.19.0 core-theorem audit (2 module(s), 20 checked declarations) verifies the main core statements listed in MANIFEST.json. Exact scope and remaining boundaries (original audit note): 定理 1 的全部 d ≥ 4 反例。保迹、精确严格正性指数（四维 2，更高维 3）、任意长度乘积不可达 Bell 目标。三维 3N 和统一 24 步单乘积可达性均从 N 步严格正性推出。引理 3 只证明所需包含关系，未另证一般 Wielandt 不等式或第 7 节示例。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `47841ad7ad26372f940fbb66335c2a0a83ad004646b3153f63071eeea9b419e0`

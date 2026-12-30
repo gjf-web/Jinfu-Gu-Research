@@ -20,3 +20,10 @@ The saving achieved by the Grover–Radhakrishnan–Korepin construction is opti
 ## Scope
 
 The saving achieved by the Grover–Radhakrishnan–Korepin construction is optimal at leading order, even with arbitrary inter-query operations and ancillary systems. The block size tends to infinity before the number of blocks.
+
+## Lean 4 Verification
+
+- **Audit level**: Core theorems checked in Lean 4.19.0（`主稿核心已核` · `9` module(s)）
+- **Scope & limits**: Lean 4.19.0 core-theorem audit (9 module(s), 17 checked declarations) verifies the main core statements listed in MANIFEST.json. Exact scope and remaining boundaries (original audit note): 主稿定理 1 的固定 K 及迭代极限、定理 2 的两级有限下界（含 b=1）。增补联合极限及第 3 页标度律均已核。普通与扩张硬预算分别取最小值，阈值对 0≤δ≤δ₀<1 一致。未主张有限整数最优或 δ₀→1 的一致性。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `5d23b881f42b99d1bb23f1f61703a08508b6da008f94de6e757ecbe5f9e021b7`

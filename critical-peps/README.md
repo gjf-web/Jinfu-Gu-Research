@@ -24,3 +24,10 @@ In fixed dimension at least two, a periodic critical model needs exponential bon
 In fixed dimension at least two, a periodic critical model needs exponential bond dimension at global vector error 1/L but admits polynomial dimension at error 1/√L. A rare sector carries many Bell pairs across a cut.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#critical-peps) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#critical-peps) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Substantial Lean 4.19.0 audit (Round 1–59)（`增补局部 + Round 28–59 深度闭合` · `117` module(s)）
+- **Scope & limits**: Lean 4.19.0 audit (117 modules: StripRouting plus Rounds 28–59) checks strip routing, unconditional torus rate and sharp √L lower bounds, §4.2 filled-sea moment compression and renyi_network, and §4.1 selector_identity and lattice_phase without extra premises. Full continuum/global closure beyond the checked interfaces remains analytic.
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `f04a2a9c1e934abd590fe9f664ee127d01a6811fd2d8661f2bf83bc68aa394b0`

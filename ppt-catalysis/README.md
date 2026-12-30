@@ -20,3 +20,10 @@ A conversion from two qutrits to two qubits passes every test yet fails with exa
 A conversion from two qutrits to two qubits passes every test yet fails with exact catalyst return. For a fixed forbidden pair, the logarithm of the required local catalyst dimension grows inversely with the allowed marginal return error.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#ppt-catalysis) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#ppt-catalysis) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Partial Lean 4.19.0 audit (supplementary lemmas)（`增补局部` · `1` module(s)）
+- **Scope & limits**: Partial Lean 4.19.0 audit (1 module(s), 1 checked declarations) checks selected supplementary or bridge lemmas; main theorems remain analytic. Exact scope and remaining gaps: 有限时域重启界；量子催化主结论未接。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `177f009ab2b87d4f7cf1d529bcfa45ec38eba01d0447fac831030c0688ead4a5`

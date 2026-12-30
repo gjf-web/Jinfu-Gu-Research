@@ -20,3 +20,10 @@ At fixed local dimension and interaction exponent strictly between one half and 
 At fixed local dimension and interaction exponent strictly between one half and one, bounded on-site terms and pair strengths of order n to the power minus κ allow worst-case entropy of order n to the power 2−2κ times log n. The construction uses signed interactions.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#fully-connected-entropy) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#fully-connected-entropy) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Partial Lean 4.19.0 audit (supplementary lemmas)（`增补局部` · `1` module(s)）
+- **Scope & limits**: Partial Lean 4.19.0 audit (1 module(s), 2 checked declarations) checks selected supplementary or bridge lemmas; main theorems remain analytic. Exact scope and remaining gaps: 给定配分函数估计后的熵尾界。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `0d97d9f63b36c422ab8129dcb8e6b23891cf56a59f6815731f94b4b23adbc416`

@@ -20,3 +20,10 @@ For ideal Werner chains with virtual self-purification, projecting a schedule on
 For ideal Werner chains with virtual self-purification, projecting a schedule onto each link preserves resource counts and can only raise conditional fidelity. The success probability may fall, so a fixed throughput floor changes the answer.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#purification-order) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#purification-order) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Core theorems checked in Lean 4.19.0（`主稿核心已核` · `1` module(s)）
+- **Scope & limits**: Lean 4.19.0 core-theorem audit (1 module(s), 9 checked declarations) verifies the main core statements listed in MANIFEST.json. Exact scope and remaining boundaries (original audit note): 静态 Werner 递归模型。从单边二叉树证明前移、资源保持、严格性、Bell 基半正定序、固定宽度最优值、两链路吞吐量分离与均匀衰减分类。以文中交换和纯化公式为模型定义。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `8c3f75c6377dd9d695a3704e2def11e5a78964b4301e7813f0dedcb2b9d8f048`

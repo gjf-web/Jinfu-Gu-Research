@@ -24,3 +24,10 @@ For J = 1, Δ = 1/2 and jump rates 1 and 1/2, the normalized two-time covariance
 The state is grand canonical. The limit concerns tested two-point functions, with no claim of pointwise or process convergence.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#stationary-xxz-asep) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#stationary-xxz-asep) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Partial Lean 4.19.0 audit (Round 28–59 bridges)（`Round 28–59 核心桥接` · `25` module(s)）
+- **Scope & limits**: Lean 4.19.0 audit (25 modules from Rounds 28–59) checks smoothed pulse-schedule variance bounds, smoothing-parameter removal, finite-ring ASEP current-variance time-reversal symmetry, and dimensionless diffusive/KPZ scaling bridges. Full physical derivation and external review remain analytic.
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `24cd5d83be32f5cef76ba9289cdfa9130322b19381685966f3b8a8c6abb87240`

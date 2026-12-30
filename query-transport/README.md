@@ -20,3 +20,10 @@ The finite-query problem reduces to transport along a path of representation lev
 The finite-query problem reduces to transport along a path of representation levels. In the limit of large database size followed by large marked-set size, the optimal zero-error query count divided by √(Nk) tends to one.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#query-transport) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#query-transport) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Partial Lean 4.19.0 audit (main-text lemmas)（`原文局部` · `1` module(s)）
+- **Scope & limits**: Partial Lean 4.19.0 audit (1 module(s), 88 checked declarations) checks selected main-text lemmas while leaving remaining steps analytic. Exact scope and remaining gaps: 已覆盖切片的一步充分性和定权读出。全局强逆与连续输运成本未接。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `d9cb1ff2d699e21d681bc69d9531d5ed76c8a9565216704b8f31af66aad7a8bd`

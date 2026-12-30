@@ -20,3 +20,10 @@ For all sufficiently long times we propose local openness at every control, excl
 The argument allows all real L² controls for fixed N ≥ 3 and almost every controllable pair. No amplitude or bandwidth cutoff is imposed. The two theorems have partial Lean checks and await independent expert review.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#singular-controls) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#singular-controls) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Related Lean 4.19.0 modules checked（`关联版本` · `2` module(s)）
+- **Scope & limits**: Related Lean 4.19.0 audit (2 module(s), 78 checked declarations) checks related version/witness constructions rather than the full displayed theorem. Exact scope and remaining gaps: 奇异控制和强驱动模块，需核对展示版总定理。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `ad607539fb78b236e3d32e567d924a34028bd5e3d8a3a7f35b5c8731cacd52e3`

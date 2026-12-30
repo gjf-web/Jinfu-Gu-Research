@@ -20,3 +20,10 @@ For a critical open Ising chain, the measured trace distance vanishes in both ex
 For a critical open Ising chain, the measured trace distance vanishes in both extreme temperature regimes. It stays bounded away from zero when the ratio of inverse temperature to chain length tends to a positive finite value.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#reflection-symmetry) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#reflection-symmetry) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Partial Lean 4.19.0 audit (main-text lemmas)（`原文局部` · `1` module(s)）
+- **Scope & limits**: Partial Lean 4.19.0 audit (1 module(s), 43 checked declarations) checks selected main-text lemmas while leaving remaining steps analytic. Exact scope and remaining gaps: 需核对临界窗口和实际测量模型。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `2599836ff7a09415d1733367a63abd9dbe042608a599b344a0a80cd405ea20b7`

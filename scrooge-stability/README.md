@@ -20,3 +20,10 @@ In fixed complex dimension d, the distance to the Scrooge ensemble is controlled
 In fixed complex dimension d, the distance to the Scrooge ensemble is controlled by the information excess raised to the power 1/(2d). The exponent is optimal even for smooth perturbations near the uniform measure. The addendum treats dimension three.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#scrooge-stability) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#scrooge-stability) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Partial Lean 4.19.0 audit (main-text lemmas)（`原文局部` · `1` module(s)）
+- **Scope & limits**: Partial Lean 4.19.0 audit (1 module(s), 30 checked declarations) checks selected main-text lemmas while leaving remaining steps analytic. Exact scope and remaining gaps: 谐波积分、输运估计与最优阶构造仍需证明。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `233a86389be1df39cbd6e5611d577953ada2e410b5311d9e04274c981cc8fa4f`

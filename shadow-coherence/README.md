@@ -20,3 +20,10 @@ For pure inputs in even dimension n at fixed accuracy, the optimal adaptive sing
 For pure states in even dimension at fixed accuracy, Section XVI relates the optimal single-copy budget to finding a direction of squared overlap at least 1/√n with a Haar input (pp. 89–92). The conversion may change the strategy. The bounds on the optimal copy count still have a polynomial gap (pp. 45, 79–81, 92).
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#shadow-coherence) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#shadow-coherence) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Partial Lean 4.19.0 audit (supplementary lemmas)（`增补局部` · `1` module(s)）
+- **Scope & limits**: Partial Lean 4.19.0 audit (1 module(s), 2 checked declarations) checks selected supplementary or bridge lemmas; main theorems remain analytic. Exact scope and remaining gaps: 高交换估计的代数部分。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `a47b22ef2b1094918226aadc01e0562329d75ebeef20029fb444c2ba066e46c5`

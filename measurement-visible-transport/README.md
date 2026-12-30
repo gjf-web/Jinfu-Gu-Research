@@ -20,3 +20,10 @@ The visible weight in a Poisson Haar circuit obeys diffusion with loss. For prod
 The visible weight in a Poisson Haar circuit obeys diffusion with loss. For product inputs mixed by a uniform global Clifford, convergence of each fixed local moment of order at least two requires and is achieved by a diverging number of T states.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#measurement-visible-transport) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#measurement-visible-transport) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Partial Lean 4.19.0 audit (main-text lemmas)（`原文局部` · `1` module(s)）
+- **Scope & limits**: Partial Lean 4.19.0 audit (1 module(s), 22 checked declarations) checks selected main-text lemmas while leaving remaining steps analytic. Exact scope and remaining gaps: 需接通随机线路、可见输运与 magic 阈值。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `efc8b8d676ab296ff917126aacb6db96e8e542c35f1996c5536a38eeb62d2650`

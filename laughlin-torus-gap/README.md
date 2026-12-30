@@ -22,3 +22,10 @@ For the fermionic V₁ interaction on the infinite cylinder, the gap above the f
 Section 21 proposes a particle-number criterion and local Hölder estimates for the infinite-cylinder gap above the full kernel. The criterion still involves infinitely many orbitals. This manuscript does not verify the criterion throughout the intermediate range. Seidel and Tang separately report an all-circumference bound in their fermionic cylinder manuscript (commit 59d97f2, Theorem 1). The torus estimates here are separate candidate bounds.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#laughlin-torus-gap) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#laughlin-torus-gap) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Core gap lower-bound step checked in Lean 4.19.0（`新增核心` · `1` module(s)）
+- **Scope & limits**: Lean 4.19.0 core-bound audit (1 module(s), 1 checked declaration(s)) verifies the binomial-weight negative-tail bound (≤ 0.00424) yielding the > 3/50 gap margin. Exact scope and boundaries: 由二项式最大权重证明负尾可和且 ≤ 0.00424，扣除论文给出的固定损耗后余量 > 3/50。未证明更精确小数、矩阵证书及环面转移。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `1f9edcf6a92fc71cfb176e6f1b4614fa02c0ec23f8ecf846e3622c2fdf7bb7d4`

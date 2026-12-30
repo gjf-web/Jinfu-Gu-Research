@@ -20,3 +20,10 @@ For simultaneous photon loss and Kerr evolution, at every fixed transmission str
 For a fixed transmission strictly between zero and one, Theorem 8 proposes finite-energy attainment at sufficiently weak positive Kerr strength. The balanced squared singular values are those of the witness matrix M in Section XVIII, not those of the encoding isometry. The sufficient energy ceiling is O(r⁻² log(2/r)) as the strength r tends to zero, uniformly on compact interior transmission intervals. The intermediate-strength phase diagram remains unresolved in this work.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#strong-kerr-storage) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#strong-kerr-storage) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Partial Lean 4.19.0 audit (supplementary lemmas)（`增补局部` · `1` module(s)）
+- **Scope & limits**: Partial Lean 4.19.0 audit (1 module(s), 2 checked declarations) checks selected supplementary or bridge lemmas; main theorems remain analytic. Exact scope and remaining gaps: 弱损耗标度末步的标量不等式。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `e250a17f38ff401eaa3625320fb99226404b3bffc835adf5996be4982529c145`

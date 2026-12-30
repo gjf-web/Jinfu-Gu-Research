@@ -20,3 +20,10 @@ At fixed moment order k, full environment designs of order 2k−1 can have an un
 At fixed moment order k, full environment designs of order 2k−1 can have an unbiased mean and nonvanishing per-basis error. Order 2k suffices with vanishing purity and sufficiently many outcomes.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#environment-design-order) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#environment-design-order) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Partial Lean 4.19.0 audit (main-text lemmas)（`原文局部` · `1` module(s)）
+- **Scope & limits**: Partial Lean 4.19.0 audit (1 module(s), 5 checked declarations) checks selected main-text lemmas while leaving remaining steps analytic. Exact scope and remaining gaps: 环境设计阶数的操作模型待接。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `221069b41f4e91bd327293f8d3c23a33155da8c2a812728b8809291cc6cdf4bf`

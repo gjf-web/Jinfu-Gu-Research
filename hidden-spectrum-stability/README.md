@@ -20,3 +20,10 @@ Near the uniform spectrum, the sharp inverse Hölder exponent for Hellinger dist
 Near the uniform spectrum, the sharp inverse Hölder exponent for Hellinger distance is 1/19 for arbitrary pairs. Fixing the uniform reference changes the exponent to 1/2. This companion paper addresses local inversion at rank five.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#hidden-spectrum-stability) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#hidden-spectrum-stability) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Core theorems checked in Lean 4.19.0（`主稿核心已核` · `33` module(s)）
+- **Scope & limits**: Lean 4.19.0 core-theorem audit (33 module(s), 152 checked declarations) verifies the main core statements listed in MANIFEST.json. Exact scope and remaining boundaries (original audit note): 定理 2.1 已证。Born 加权归一化矩阵律、正迹一有序五点谱、允许重根和任意小割线。均匀谱邻域内 H≥c·gap¹⁹，局部单射，统一逆指数 1/19 可取且最优。固定均匀参考的最优逆指数为 1/2，半径 1/40 内已证全方向二次双边界。采用有限截断和切向二阶正性证明。未逐式验证原文解析弧间距首项 3/5、固定参考 H² 系数 3/104 及附录完整密度展开。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `839418f9d94b30b201267aa46e7089242b293060da64334f48f0bca90e713dd4`

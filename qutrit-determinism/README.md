@@ -20,3 +20,10 @@ For qutrit graph computations with a prescribed order, a finite intersection tes
 For qutrit graph computations with a prescribed order, a finite intersection test characterizes strong determinism at each measurement prefix, allowing unknown inputs and fixed Weyl measurements.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#qutrit-determinism) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#qutrit-determinism) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Core theorems checked in Lean 4.19.0（`主稿核心已核` · `1` module(s)）
+- **Scope & limits**: Lean 4.19.0 core-theorem audit (1 module(s), 25 checked declarations) verifies the main core statements listed in MANIFEST.json. Exact scope and remaining boundaries (original audit note): 定理 1。固定串行次序，含未知输入参考、任意非零轴和归一化本征基、固定与独立变相位测量。存在逐前缀强确定性 Weyl 反馈树当且仅当每步未来修正交集非空，任取共同生成元即可。以图态重叠直接提升所需标签。未另证一般稳定子空间等式 (3) 或偏序扩展。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `60b5ce11d0f6884855b6e702777ab9d9ccd4b083242fb44c09b66dabc6db821c`

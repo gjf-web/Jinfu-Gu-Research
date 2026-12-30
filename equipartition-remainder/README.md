@@ -22,3 +22,10 @@ At fixed local dimension and testing error, convex permutation-invariant hypothe
 At fixed local dimension and testing error, convex permutation-invariant hypotheses satisfying tensor closure for the families and their positive polars, with exponential domination and trace bounds, have a two-sided square-root remainder.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#equipartition-remainder) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#equipartition-remainder) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Partial Lean 4.19.0 audit (supplementary lemmas)（`增补局部` · `1` module(s)）
+- **Scope & limits**: Partial Lean 4.19.0 audit (1 module(s), 3 checked declarations) checks selected supplementary or bridge lemmas; main theorems remain analytic. Exact scope and remaining gaps: 协方差与分离子列步骤。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `9f155ab8612fd9fcaedd91e0584e09ea8b5d2cb9b91b10375666013f072a0607`

@@ -20,3 +20,10 @@ For the reported stripe input and readout the ideal exchange model forces a zero
 For the reported stripe input and readout the ideal exchange model forces a zero logical X component in the single-excitation sector. Published figure values test this restriction without assigning a cause to the device discrepancy.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#forbidden-bloch-direction) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#forbidden-bloch-direction) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Partial Lean 4.19.0 audit (main-text lemmas)（`原文局部` · `1` module(s)）
+- **Scope & limits**: Partial Lean 4.19.0 audit (1 module(s), 5 checked declarations) checks selected main-text lemmas while leaving remaining steps analytic. Exact scope and remaining gaps: 理想模型局部步骤，实验归因另需证据。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `1f2ef250772d61b2e9e00ecb8d4e428277d46005b5d3c68ea9c259ba02dce879`

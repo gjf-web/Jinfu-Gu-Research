@@ -20,3 +20,10 @@ An explicit construction matches the exponential lower bound on the number of ro
 The space bound refers to honest execution of the protocol.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#weak-coin-flipping) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#weak-coin-flipping) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Core circuit-model bounds checked in Lean 4.19.0（`电路模型核心已核` · `1` module(s)）
+- **Scope & limits**: Lean 4.19.0 circuit-model core audit (1 module(s), 4 checked declarations) checks the minimum message-round exponential bounds and 7/2 logarithmic peak-space bound in finite quantum-instrument circuits. Exact scope and boundaries: 定理 1 的最小消息数双边指数界和同一协议的 7/2 对数峰值空间界，含 S16 固定预算推论。适用于有限量子仪器电路；一般协议归约需单独核对。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `741272e6eaefe43adf93f8d797f26d2a762ea99bbba8b7269793060f03cbf1fe`

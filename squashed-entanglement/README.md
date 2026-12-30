@@ -20,3 +20,10 @@ Squashed entanglement and CEMI coincide exactly when a finite classical record a
 The equality criterion holds in finite dimensions. The pure-or-separable classification applies to two qubits. The stability bound is independent of the two memory dimensions.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#squashed-entanglement) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#squashed-entanglement) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Partial Lean 4.19.0 audit (main-text lemmas)（`原文局部` · `2` module(s)）
+- **Scope & limits**: Partial Lean 4.19.0 audit (2 module(s), 15 checked declarations) checks selected main-text lemmas while leaving remaining steps analytic. Exact scope and remaining gaps: 四维态分解和带前提的分离。恢复、广播提取及全部有限扩展上的误差控制待接。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `ee17978546726107beb5f3cf9d96ef5c8efaa3cad49844548d400d0f25957fac`

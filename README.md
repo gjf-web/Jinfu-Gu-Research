@@ -32,6 +32,10 @@ Preprints by Jinfu Gu and collaborators. The linked editions include author list
 
 Identifiers next to each question can refer to the source problem or related literature. See the [source index](QUESTIONS.md) for the relationship. Search by problem number, cited arXiv identifier or question in English or Chinese. For example, see [B20](https://gjf-web.github.io/Jinfu-Gu-Research/questions/?q=B20) or [papers related to arXiv:2608.20063](https://gjf-web.github.io/Jinfu-Gu-Research/questions/?q=2608.20063). Follow each preprint for its scope and version history.
 
+## Lean 4 Verification Archive
+
+As of **2026-12-30**, **48** preprints in this showcase repository carry machine-checked **Lean 4.19.0** verification artifacts (zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`, with explicit per-paper scope and analytic boundaries): **9** previously hosted directly in the showcase plus **39** newly synced from the companion research archive ([`portfolio-lean-20261230`](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230), covering **384** `.lean` source modules through Round 59, including **14** core-theorem audits, **3** deep Round 28–59 formalization tracks for `critical-peps`, `three-player-repetition`, and `stationary-xxz-asep`, and **22** partial/supplementary/related audits). See the machine-readable index in [`lean-audits.json`](lean-audits.json) and each paper's `#verification` section / `<slug>/lean/lean-audit.zip` bundle.
+
 ## Quantum information and mathematical physics · 27 December 2026
 
 ### [From equal-time open paths to static sources in a repulsive Bose gas](https://gjf-web.github.io/Jinfu-Gu-Research/bose-static-sources/) · [Paper guide](bose-static-sources/)

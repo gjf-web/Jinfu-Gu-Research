@@ -20,3 +20,10 @@ Three sites determine the instantaneous sources in a PXP chain, but no fixed ord
 Three sites determine the instantaneous sources in a PXP chain, but no fixed order of initial marginals suffices for exact prediction. For three preparations on 25 sites, a 136-dimensional model comes with explicit error bounds throughout the tested time interval.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#pxp-backflow) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#pxp-backflow) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Partial Lean 4.19.0 audit (main-text lemmas)（`原文局部` · `1` module(s)）
+- **Scope & limits**: Partial Lean 4.19.0 audit (1 module(s), 62 checked declarations) checks selected main-text lemmas while leaving remaining steps analytic. Exact scope and remaining gaps: 有限系统到动力学闭合的桥接待核对。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `fb5585a659711e78b333d20e9d99cebd59d728e6b2e0e4499ec5748d810b1da2`

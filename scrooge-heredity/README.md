@@ -20,3 +20,10 @@ For invariant preparations with an identical-site product bath mean, the spectra
 The joint paper includes the F20 heredity result. The earlier manuscript by Jinfu Gu has a separate citation and public history.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#scrooge-heredity) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#scrooge-heredity) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Partial Lean 4.19.0 audit (main-text lemmas)（`原文局部` · `3` module(s)）
+- **Scope & limits**: Partial Lean 4.19.0 audit (3 module(s), 29 checked declarations) checks selected main-text lemmas while leaving remaining steps analytic. Exact scope and remaining gaps: 已核展示版定理 1.1 与 3.1。有限维 Haar 加权律等于相同协方差的高斯调整投影律，混合方向导数给出任意 m≥2 阶矩。可分复 Hilbert 空间的射线与球面两版遗传唯一性覆盖无限秩。第 2 节增长维数下信息与矩的分离尚未完整形式化。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `51a4bf72fd82fe7c7b6ddfa8e54345e848cd4793032ede5a4257393a58e1e01f`

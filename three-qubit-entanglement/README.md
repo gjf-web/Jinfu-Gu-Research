@@ -24,3 +24,10 @@ Any M tripartite pure resources can reversibly generate at most M members of a c
 The counting bound allows arbitrary finite local dimensions and persists at fixed joint trace-distance error below one.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#three-qubit-entanglement) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#three-qubit-entanglement) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Related Lean 4.19.0 modules checked（`关联版本` · `2` module(s)）
+- **Scope & limits**: Related Lean 4.19.0 audit (2 module(s), 27 checked declarations) checks related version/witness constructions rather than the full displayed theorem. (See also the E7 upgrade-r2 dual-audit archive in the upstream research repository.) Exact scope and remaining gaps: 4.36 的见证是 d ≥ 3 的反对称纯化，尚不能推出展示稿定理 1 的三量子比特 χp 全区间排除，亦未覆盖 N 方推论。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `38e271e4fd9c84f44cec6cdabf4f9962674deadab4de9de4a86ab3561fd848a2`

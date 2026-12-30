@@ -22,3 +22,10 @@ Two predetermined forward evolution times suffice for simultaneous estimation of
 Two predetermined forward evolution times suffice for simultaneous estimation of all coefficients in a known bounded-incidence Pauli dictionary. The total evolution time scales inversely with precision and logarithmically with system size at fixed failure probability. The lower bound concerns simultaneous recovery.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#hamiltonian-learning) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#hamiltonian-learning) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Partial Lean 4.19.0 audit (main-text lemmas)（`原文局部` · `92` module(s)）
+- **Scope & limits**: Partial Lean 4.19.0 audit (92 module(s), 240 checked declarations) checks selected main-text lemmas while leaving remaining steps analytic. Exact scope and remaining gaps: 定理 2 逆界已在自适应测量树上独立证明。定理 3 已从局部强度推出双时长协议的误差、失败率与多项式查询时间上界。初始化在所有记录上与有理实现等价，已核行列式递推的整除、运算数及中间位长。整数调度、阈值取整及所有记录上的反馈、角度、切片数和容差已核。已核固定角度旋转综合、单及双比特门精确分解与反馈控制总门数。已核 Bell 制备、含相位的受控探针、两支概率和全记录已知门数界。从原始测量位到全部坐标的初始化、逐轮反馈估计、测量前旋转指令选择及累计布尔门数已核。Pell 表生成、带符号寻址、整树构造步数与多轮选择门数已核。经典位运算总成本待核。定理 1 已核式（1）局域截断、Bell 随机轴共享采样及联合误差界，缺引理 4、线性偏差、局域设计与多轮协议衔接。增补精确模型的时间和失败率已核。原稿引理 5 和增补有限精度实现未核。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `6ada560c7448b061255409c0c7dcead395b8ac028a3e9b9947c7268a82529269`

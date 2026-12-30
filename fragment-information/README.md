@@ -20,3 +20,10 @@ Disjoint column supports characterize preservation for a fixed readout. Two exac
 Disjoint column supports characterize preservation for a fixed readout. Two exact fragment averages distinguish splitting labels from adding empty labels, including a fluctuation weighted by the inverse visible state.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#fragment-information) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#fragment-information) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Core theorems checked in Lean 4.19.0（`主稿核心已核` · `3` module(s)）
+- **Scope & limits**: Lean 4.19.0 core-theorem audit (3 module(s), 8 checked declarations) verifies the main core statements listed in MANIFEST.json. Exact scope and remaining boundaries (original audit note): 固定基下归一化输入的无标签系综、二阶矩与行支撑判据。定理 1 两个精确平均式覆盖均匀置换与独立公平符号。二元仿射替代实现及第 3 节互信息推论未核。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `29c823c9940838b907c9b39c9eb7d712958acb04f0227fb6e485b0b0ddd14cdd`

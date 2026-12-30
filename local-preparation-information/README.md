@@ -20,3 +20,10 @@ A spectral threshold characterizes zero leakage for product states. For a unifor
 A spectral threshold characterizes zero leakage for product states. For a uniform visible factor and for a rotationally invariant spin pair, the minimum accessible information has an explicit formula.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#local-preparation-information) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#local-preparation-information) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Partial Lean 4.19.0 audit (main-text lemmas)（`原文局部` · `1` module(s)）
+- **Scope & limits**: Partial Lean 4.19.0 audit (1 module(s), 13 checked declarations) checks selected main-text lemmas while leaving remaining steps analytic. Exact scope and remaining gaps: 制备约束与泄漏刻画待接。
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **SHA-256 (`lean-audit.zip`)**: `e4019b55e2ef2be2096e413fa50106547b39ab3456404ceb7098ab7b297a022f`
