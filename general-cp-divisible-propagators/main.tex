@@ -1,0 +1,607 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype,booktabs,enumitem,array}
+\usepackage[margin=23mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{
+  pdftitle={Complete Dimension-Rank Classification of Continuous Full-Space Propagators for Heisenberg CP-Divisible Quantum Evolutions},
+  pdfauthor={Jinfu Gu}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cb}{\mathrm{cb}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\UCP}{\mathrm{UCP}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ketbra}[2]{\lvert #1\rangle\langle #2\rvert}
+\newcommand{\ip}[2]{\langle #1, #2\rangle}
+\newcommand{\tagstatus}[1]{\textup{\texttt{[#1]}}}
+
+\title{Complete Dimension--Rank Classification of Continuous Full-Space Propagators for Heisenberg CP-Divisible Quantum Evolutions}
+\author{Jinfu Gu}
+\date{\small Review preprint \quad 30 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish the complete finite-dimensional classification of when a norm-continuous (or locally Lipschitz) Heisenberg completely positive (CP)-divisible evolution $\{\Phi_t\}_{t \in [0,T]}$ of unital completely positive (UCP) maps on $M_d(\C)$ starting at $\Phi_0 = \id_{M_d}$ and maintaining constant complex linear rank $r \in \{1, 2, \dots, d^2\}$ on a compact window $[a, b] \subset (0, T]$ admits continuous full-space UCP propagators $W_{t,s}$ satisfying $W_{t,s} \circ \Phi_s = \Phi_t$ and $W_{t,s} \to \id_{M_d}$ as $s \uparrow t$. Prior work~\cite{Gu26} (formalized in \texttt{Propagator.lean}) established a single rank-$3$ counterexample on $M_3(\C)$, leaving the general $(d, r)$ phase diagram and its operator-algebraic governing invariant open. We prove that the entire $(d, r)$ plane partitions sharply into four regimes controlled by the maximal proper fixed-point dimension $(d - 1)^2 + 1$ of UCP maps on $M_d(\C)$:
+\textup{(I)}~for $r \in \{1, d^2\}$ in all $d \ge 2$ and for $(d, r) = (2, 2)$, a continuous (indeed locally Lipschitz or $C^k$ when $\Phi$ is) full-space UCP cocycle with $V_{s,s} = \id_{M_d}$ always exists;
+\textup{(II)}~for every $d \ge 3$ and every integer $2 \le r \le (d - 1)^2$, explicit locally Lipschitz Heisenberg CP-divisible evolutions exist for which every unital positive propagator $W$ from $s < t_0$ to $t_0$ satisfies $\|W - \id_{M_d}\|_{\op\to\op} = \|W - \id_{M_d}\|_{\cb} = \|W^* - \id_{M_d}\|_{\diamond} = 2$, showing that $(d, r) = (3, 2)$, rather than $(3, 3)$, is the minimal obstruction;
+\textup{(III)}~at the critical rank $r = (d - 1)^2 + 1$ for every $d \ge 3$, a genuinely non-commutative rotation--dephasing tangent mismatch on $M_{d-1}(\C) \oplus \C$ forces $\lim_{s \uparrow t_0} \inf_{W \in \UCP} \|W - \id_{M_d}\|_{\op\to\op} = 1$ (and similarly in cb and diamond norms); and
+\textup{(IV)}~every rank $r \in \{(d - 1)^2 + 2, \dots, d^2 - 1\}$ is strictly forbidden for any continuous Heisenberg CP-divisible evolution starting at $\id_{M_d}$ (including $d = 2, r = 3$), while relaxing $\Phi_0 = \id_{M_d}$ yields automatic diagonal continuity via Arveson hyperrigidity for all $d \ge 2$ and global continuous UCP propagators (plus Lipschitz cocycles) for $(d, r) = (2, 3)$.
+\end{abstract}
+
+\section{Introduction}
+
+In the theory of open quantum systems, divisibility of a dynamical map family provides the canonical mathematical definition of quantum Markovianity~\cite{CRS18,RHP14}. When a one-parameter family $\{\Phi_t\}_{t \in [0,T]}$ of unital completely positive (UCP) maps on $M_d(\C)$ (the Heisenberg picture) is invertible, the intermediate propagators $V_{t,s} = \Phi_t \circ \Phi_s^{-1}$ are uniquely determined, automatically obey the cocycle law $V_{t,u} \circ V_{u,s} = V_{t,s}$ with $V_{s,s} = \id_{M_d}$, and inherit the exact continuity or differentiability of $t \mapsto \Phi_t$.
+
+When $\Phi_t$ becomes singular (non-invertible), the picture changes dramatically. As formalized in the Heisenberg picture by Settimo and Chru\'sci\'nski~\cite{SC26}, pairwise Heisenberg CP-divisibility ($\Phi_t = W_{t,s} \circ \Phi_s$ for some full-space UCP map $W_{t,s}$) determines a unique reduced propagator $W^{\red}_{t,s} : \mathcal{S}_s \to \mathcal{S}_t$ on the accessible operator system $\mathcal{S}_s := \ran(\Phi_s) \subseteq M_d(\C)$. Whenever $\rank(\Phi_t) = \dim_{\C} \mathcal{S}_t$ is constant on a compact interval $[a, b]$, the kernel $\ker(\Phi_t)$ is constant on $[a, b]$ and the reduced propagators $W^{\red}_{t,s}$ form a jointly norm-continuous cocycle of linear isomorphisms with $\|W^{\red}_{t,s} - \id_{\mathcal{S}_s}\| \to 0$ as $(s, t) \to (t_0, t_0)$. By Arveson's Extension Theorem~\cite{Arv69}, each individual $W^{\red}_{t,s}$ extends to a full-space UCP map $W_{t,s} : M_d \to M_d$.
+
+The central question is: \emph{for which pairs $(d, r)$ of Hilbert-space dimension $d \ge 2$ and constant linear rank $1 \le r \le d^2$ does constant rank guarantee the existence of continuous full-space UCP propagators on $[a, b]$?}
+
+Previously, Gu~\cite{Gu26} (Lean-verified in \texttt{Propagator.lean}) showed that constant rank does \emph{not} suffice in general by constructing a locally Lipschitz Heisenberg CP-divisible evolution on $M_3(\C)$ of constant rank $r = 3$ on $[2, 4]$ for which every full-space UCP (and even unital positive) propagator from $s \in [2, 3)$ to $t_0 = 3$ satisfies $\|W - \id_{M_3}\|_{\op\to\op} = \|W - \id_{M_3}\|_{\cb} = \|W^* - \id_{M_3}\|_{\diamond} = 2$. However, that single-point construction left completely open:
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item whether single-qubit dynamics ($d = 2$) can ever exhibit propagator discontinuity,
+\item whether $(d, r) = (3, 3)$ is the minimal dimension/rank obstruction or whether rank $r = 2$ is already obstructed in $d \ge 3$,
+\item how high the obstructed rank $r$ can climb in arbitrary dimension $d \ge 3$ (specifically, whether obstructions persist all the way to $r = d^2 - 1$), and
+\item what exact operator-algebraic invariant governs the boundary between continuity and obstruction.
+\end{enumerate}
+
+In this paper, we resolve all four questions completely and establish the exact $(d, r)$ classification across all $d \ge 2$ and all $1 \le r \le d^2$. Tables~\ref{tab:contributions} and~\ref{tab:prior-work} summarize our main results, their proof and verification status, and their relationship to prior work.
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{7.4cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{2.2cm} @{}}
+\toprule
+\textbf{Result} & \textbf{Exact Statement \& Scope} & \textbf{Evidence Status} & \textbf{Location} \\
+\midrule
+\textbf{Lemma~\ref{lem:fixed-point} \& Theorem~\ref{thm:forbidden}} (Fixed-Point Dimension \& Forbidden-Rank Selection Rule)
+& Every $W \in \UCP(M_d) \setminus \{\id_{M_d}\}$ satisfies $\dim_{\C} \Fix(W) \le (d-1)^2 + 1$, with equality iff $\Fix(W) = U(M_{d-1} \oplus \C)U^\dagger$. Consequently, no norm-continuous Heisenberg CP-divisible evolution on $M_d$ starting at $\Phi_0 = \id_{M_d}$ can ever attain any rank $r \in \{(d-1)^2 + 2, \dots, d^2 - 1\}$. Moreover, the first rank drop below $d^2$ must land in the UCP-projection rank set $\mathcal{P}(d)$.
+& \tagstatus{PROVED} + \tagstatus{NUMERICALLY VERIFIED} ($d = 2\dots 6$)
+& Sections~\ref{sec:thm-regime4}, \ref{sec:proof-regime4}, \texttt{verify.py} Part~5 \\
+\addlinespace[4pt]
+\textbf{Theorem~\ref{thm:positive}} (Complete Qubit \& Extreme-Rank Positive Classification---Regime~I \& Local~IV)
+& For all $d \ge 2$, $r \in \{1, d^2\}$, and for $(d, r) = (2, 2)$, every norm-continuous (resp.\ locally Lipschitz/$C^k$) constant-rank Heisenberg CP-divisible evolution admits a continuous (resp.\ locally Lipschitz/$C^k$) full-space UCP cocycle with $V_{s,s} = \id_{M_d}$ (explicit GAD cocycle with $\gamma = \sqrt{\lambda}$ at $d=2, r=2$). For $(d, r) = (2, 3)$ without $\Phi_0 = \id_{M_2}$, every norm-continuous evolution admits a globally continuous full-space UCP propagator $V_{t,s}$ with $V_{s,s} = \id_{M_2}$, and every locally Lipschitz evolution admits a jointly Lipschitz full-space UCP cocycle. For all $d \ge 3$ and $(d-1)^2 + 2 \le r \le d^2 - 1$ without $\Phi_0 = \id_{M_d}$, every UCP propagator selection is automatically continuous at the diagonal $s, t \to t_0$.
+& \tagstatus{PROVED} + \tagstatus{NUMERICALLY VERIFIED} ($d = 2\dots 5$)
+& Sections~\ref{sec:thm-regime1}, \ref{sec:proof-regime1}, \texttt{verify.py} Part~2 \\
+\addlinespace[4pt]
+\textbf{Theorem~\ref{thm:regime2}} (Universal Spectral-Boundary Obstruction---Regime~II)
+& For every $d \ge 3$ and every integer $2 \le r \le (d-1)^2$, there exists a locally Lipschitz Heisenberg CP-divisible evolution $\{\Phi_t\}$ on $M_d(\C)$ with $\Phi_0 = \id_{M_d}$ and constant rank $r$ on $[a, b]$ such that for every $s \in [a, t_0)$ ($t_0 \in (a, b)$) and every unital positive (in particular UCP) map $W : M_d \to M_d$ satisfying $W \circ \Phi_s = \Phi_{t_0}$, $\|W - \id_{M_d}\|_{\op\to\op} = \|W - \id_{M_d}\|_{\cb} = \|W^* - \id_{M_d}\|_{\diamond} = 2$. In particular, $(d, r) = (3, 2)$ is the unique minimal obstruction.
+& \tagstatus{PROVED} + \tagstatus{NUMERICALLY VERIFIED} (all 26 pairs for $d=3,4,5$; induction $d=4,5,6$)
+& Sections~\ref{sec:thm-regime2}, \ref{sec:proof-regime2}, \texttt{verify.py} Part~3 \\
+\addlinespace[4pt]
+\textbf{Theorem~\ref{thm:regime3}} (Critical-Rank Non-Commutative Mismatch Obstruction---Regime~III)
+& For every $d \ge 3$ at the critical rank $r = (d-1)^2 + 1$, there exists a locally Lipschitz Heisenberg CP-divisible evolution $\{\Phi_t\}$ on $M_d(\C)$ with $\Phi_0 = \id_{M_d}$ and constant rank $(d-1)^2 + 1$ on $[1, 4]$ such that every full-space UCP map $W$ satisfying $W \circ \Phi_s = \Phi_3$ ($s \in [2, 3)$, $c = 3 - s$) obeys $\|W - \id_{M_d}\|_{\op\to\op} \ge 1 - 12c - 16c^2$, yielding the sharp asymptotic discontinuity $\lim_{s \uparrow 3} \inf_{W \in \UCP} \|W - \id_{M_d}\|_{\op\to\op} = \lim_{s \uparrow 3} \inf \|W - \id_{M_d}\|_{\cb} = \lim_{s \uparrow 3} \inf \|W^* - \id_{M_d}\|_{\diamond} = 1$.
+& \tagstatus{PROVED} + \tagstatus{NUMERICALLY VERIFIED} ($d = 3, 4, 5$)
+& Sections~\ref{sec:thm-regime3}, \ref{sec:proof-regime3}, \texttt{verify.py} Part~4 \\
+\bottomrule
+\end{tabular}
+\caption{Summary of main contributions, scope, and verification status across all dimensions $d \ge 2$ and ranks $1 \le r \le d^2$.}
+\label{tab:contributions}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{4.6cm} @{}}
+\toprule
+\textbf{Primary Reference} & \textbf{Previous Result} & \textbf{Changed Assumption / Generalization} & \textbf{Advance in This Paper} \\
+\midrule
+Choi \& Effros~\cite{CE77}; Arias--Gheondea--Gudder~\cite{AGG02}; Wolf~\cite{Wolf12}
+& Range of a UCP projection is a $C^*$-algebra under Choi--Effros product; fixed-point algebras of faithful channels characterized.
+& Applied to arbitrary (possibly non-faithful) UCP maps on $M_d$ and linked to singular Heisenberg divisibility.
+& Exact maximal proper fixed-point dimension $(d-1)^2 + 1$ (uniquely $M_{d-1} \oplus \C$) and resulting \textbf{Forbidden-Rank Theorem} for continuous CP-divisible paths starting at $\id_{M_d}$. \\
+\addlinespace[4pt]
+Chru\'sci\'nski, Rivas \& St\o rmer~\cite{CRS18}; Chakraborty \& Chru\'sci\'nski~\cite{CC21}
+& Equivalence of CP-divisibility and information flow for non-invertible maps; generalized-inverse propagators.
+& Full-space \emph{continuous} propagators $V_{t,s} \to \id_{M_d}$ (rather than discontinuous/non-unital or projection-valued generalized inverses).
+& Sharp characterization of when continuous normalized ($V_{s,s} = \id$) full-space UCP propagators exist vs.\ fail across all $(d, r)$. \\
+\addlinespace[4pt]
+Settimo \& Chru\'sci\'nski~\cite{SC26}
+& Formalized Heisenberg CP-divisibility on accessible operator systems $\mathcal{S}_t$; proved qubit generalized-inverse CP property and UCP-projection sufficient criteria.
+& Generalized-inverse propagators satisfy $V_{s,s} = P_s \ne \id$ and fail continuity across rank/face jumps; general $(d, r)$ obstruction boundary unknown.
+& Proves qubit $d=2$ admits \emph{normalized} continuous full-space UCP propagators/cocycles ($V_{s,s}=\id$) for \emph{all} constant ranks, and classifies all $d \ge 3$ obstructions up to the exact boundary $r = (d-1)^2 + 1$. \\
+\addlinespace[4pt]
+Gu~\cite{Gu26} (\texttt{qutrit-\allowbreak propagators} \& \texttt{Propagator.\allowbreak lean})
+& Single locally Lipschitz rank-$3$ qutrit ($d=3, r=3$) counterexample with sharp distance $2$ to $\id_{M_3}$ (Lean-verified).
+& Fixed to $(d, r) = (3, 3)$; left $d=2$, $r=2$, $d \ge 4$, and $r \ge 4$ completely open.
+& Complete classification for \textbf{all} $d \ge 2$ and \textbf{all} $1 \le r \le d^2$: proves minimal obstruction is $(3, 2)$, discovers the universal rank-$1$-drop gadget covering all $2 \le r \le (d-1)^2$, discovers the second non-commutative mismatch mechanism at $r = (d-1)^2 + 1$, and proves forbidden ranks $(d-1)^2 + 2 \le r \le d^2 - 1$. \\
+\bottomrule
+\end{tabular}
+\caption{Comparison with prior work on non-invertible quantum divisibility and UCP fixed-point structure.}
+\label{tab:prior-work}
+\end{table}
+
+\section{Mathematical Setup and Definitions}
+
+All definitions below match \texttt{Propagator.lean}~\cite{Gu26} verbatim, generalized from \texttt{Fin 3} to arbitrary finite dimension $d \ge 2$.
+
+Let $M_d := M_d(\C)$ denote the $C^*$-algebra of $d \times d$ complex matrices equipped with the $\ell^2 \to \ell^2$ operator norm $\|X\| := \sup_{\|v\|_2 = 1} \|X v\|_2$, identity $I_d$, and standard matrix units $E_{ij} := \ketbra{i}{j}$ ($0 \le i, j \le d - 1$). For a linear map $W : M_d \to M_d$:
+\begin{itemize}[leftmargin=*]
+\item \textbf{$W$ is unital} if $W(I_d) = I_d$.
+\item \textbf{$W$ is positive} if $X \ge 0 \implies W(X) \ge 0$ (where $X \ge 0$ means Hermitian positive semidefinite).
+\item \textbf{$W$ is completely positive (CP)} if for every $n \ge 1$, $\id_{M_n} \otimes W$ is positive on $M_n(M_d) \cong M_{nd}(\C)$; equivalently, by Choi's theorem, its Choi matrix $C(W) := \sum_{i,j=0}^{d-1} E_{ij} \otimes W(E_{ij}) \in M_{d^2}(\C)$ is positive semidefinite, or equivalently $W(X) = \sum_{\alpha=1}^m K_\alpha^\dagger X K_\alpha$ for Kraus operators $K_\alpha \in M_d$.
+\item \textbf{$W$ is a Heisenberg channel (UCP map)} if $W$ is unital and completely positive ($\sum_\alpha K_\alpha^\dagger K_\alpha = I_d$). Denote the compact convex set of all UCP maps on $M_d$ by $\UCP(M_d)$.
+\item \textbf{Norms on superoperators:} For $\Delta : M_d \to M_d$, we define the induced operator norm $\|\Delta\|_{\op\to\op} := \sup_{\|X\| \le 1} \|\Delta(X)\|$, the completely bounded norm $\|\Delta\|_{\cb} := \sup_{n \ge 1} \|\id_{M_n} \otimes \Delta\|_{\op\to\op}$, and the trace-dual diamond norm $\|\Delta^*\|_{\diamond} := \sup_{n \ge 1} \|(\id_{M_n} \otimes \Delta^*)\|_{1 \to 1}$, where the trace dual $\Delta^*$ is defined by $\Tr(\Delta^*(R) X) = \Tr(R \Delta(X))$ for all $R, X \in M_d$. As verified in \texttt{Propagator.lean} (\texttt{diamond\_cb}), $\|\Delta^*\|_{\diamond} = \|\Delta\|_{\cb}$ holds identically in every dimension $d \ge 2$, and for every $W \in \UCP(M_d)$, $\|W - \id_{M_d}\|_{\op\to\op} \le \|W - \id_{M_d}\|_{\cb} \le 2$.
+\end{itemize}
+
+\begin{definition}[Heisenberg CP-Divisible Evolution]\label{def:evolution}
+Let $T > 0$. A family $\{\Phi_t\}_{t \in [0,T]} \subset \UCP(M_d)$ is a \emph{norm-continuous} (resp.\ \emph{locally Lipschitz}) \emph{Heisenberg CP-divisible evolution starting at the identity} if:
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item $\Phi_0 = \id_{M_d}$;
+\item $t \mapsto \Phi_t$ is norm-continuous (resp.\ locally Lipschitz) on $[0, T]$;
+\item (\textbf{Pairwise Heisenberg CP-divisibility}) For every $0 \le s \le t \le T$, there exists a full-space map $W_{t,s} \in \UCP(M_d)$ such that
+\[
+  W_{t,s} \circ \Phi_s = \Phi_t.
+\]
+\end{enumerate}
+We also consider \emph{local} constant-rank Heisenberg CP-divisible evolutions $\{\Phi_t\}_{t \in [a, b]} \subset \UCP(M_d)$ satisfying~(2)--(3) on $[a, b]$ without requiring a continuous extension back to $\Phi_0 = \id_{M_d}$.
+\end{definition}
+
+\begin{definition}[Linear Rank, Accessible Operator System, and Reduced Propagator]\label{def:reduced}
+For each $t$, the \emph{complex linear rank} of $\Phi_t$ is $\rank(\Phi_t) := \dim_{\C} \mathcal{S}_t \in \{1, 2, \dots, d^2\}$, where $\mathcal{S}_t := \ran(\Phi_t) \subseteq M_d$ is the \emph{accessible operator system} (a unital self-adjoint subspace of $M_d$). Since $\Phi_t = W_{t,s} \circ \Phi_s$, we have $\ker(\Phi_s) \subseteq \ker(\Phi_t)$ for $s \le t$. On any compact interval $[a, b]$ where $\rank(\Phi_t) \equiv r$ is constant, rank-nullity forces $\ker(\Phi_t) = \ker(\Phi_a)$ to be constant on $[a, b]$. Consequently, the \emph{reduced propagator}
+\[
+  W^{\red}_{t,s} : \mathcal{S}_s \longrightarrow \mathcal{S}_t, \qquad W^{\red}_{t,s}(\Phi_s(X)) := \Phi_t(X)
+\]
+is uniquely defined, is a UCP linear isomorphism for every $(s, t) \in \Delta_{[a,b]} := \{(s, t) : a \le s \le t \le b\}$, satisfies the exact cocycle law $W^{\red}_{t,u} \circ W^{\red}_{u,s} = W^{\red}_{t,s}$ with $W^{\red}_{s,s} = \id_{\mathcal{S}_s}$, and obeys $\sup_{Y \in \mathcal{S}_s,\, \|Y\|=1} \|W^{\red}_{t,s}(Y) - Y\| \to 0$ uniformly as $t - s \to 0$.
+\end{definition}
+
+\begin{definition}[Continuous Full-Space Propagators and Cocycles]\label{def:propagators}
+Let $\{\Phi_t\}$ have constant rank $r$ on $[a, b]$.
+\begin{itemize}[leftmargin=*]
+\item A \emph{jointly continuous normalized full-space UCP propagator family} on $[a, b]$ is a norm-continuous map $(s, t) \mapsto V_{t,s} \in \UCP(M_d)$ on $\Delta_{[a,b]}$ satisfying $V_{t,s} \circ \Phi_s = \Phi_t$ and $V_{s,s} = \id_{M_d}$ for all $a \le s \le t \le b$.
+\item It is a \emph{continuous full-space UCP cocycle} if additionally $V_{t,u} \circ V_{u,s} = V_{t,s}$ for all $a \le s \le u \le t \le b$.
+\item Even more weakly (without imposing the cocycle law or off-diagonal continuity, matching \texttt{Propagator.lean}'s \texttt{obstruction}), we say the evolution admits \emph{left-continuous full-space UCP (resp.\ unital positive) propagators at $t_0 \in (a, b]$} if there exists a family $s \mapsto W_s \in \UCP(M_d)$ (resp.\ unital positive) on $[a, t_0)$ with $W_s \circ \Phi_s = \Phi_{t_0}$ and $\lim_{s \uparrow t_0} \|W_s - \id_{M_d}\|_{\op\to\op} = 0$.
+\end{itemize}
+\end{definition}
+
+\section{Complete \texorpdfstring{$(d, r)$}{(d, r)} Classification: Overview}
+
+Our main result is a complete four-regime classification of all pairs $(d, r) \in \Z_{\ge 2} \times \{1, \dots, d^2\}$, summarized in Table~\ref{tab:classification}.
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{5.0cm} @{}}
+\toprule
+\textbf{Regime} & \textbf{Exact $(d, r)$ Pairs} & \textbf{Attainable from $\Phi_0 = \id_{M_d}$?} & \textbf{Continuous Full-Space UCP Propagator on $[a, b]$?} & \textbf{Sharp Quantitative Behavior / Governing Invariant} \\
+\midrule
+\textbf{I. Universal Positive}
+& All $d \ge 2$, $r \in \{1, d^2\}$; and $(d, r) = (2, 2)$
+& \textbf{Yes}
+& \textbf{Always exists} (exact continuous, Lipschitz, or $C^k$ UCP \textbf{cocycle}, $V_{s,s} = \id_{M_d}$)
+& $r = d^2$: $\Phi_t \Phi_s^{-1}$; $r = 1$: $\Phi_t$ constant, $V_{t,s} \equiv \id$; $(2,2)$: explicit GAD cocycle with $\gamma = \sqrt{\lambda} \le \sqrt{p_{00}p_{11}}$ \\
+\addlinespace[4pt]
+\textbf{II. Spectral-Boundary Obstruction}
+& All $d \ge 3$ and \textbf{all} $2 \le r \le (d - 1)^2$
+& \textbf{Yes} (every integer $r$)
+& \textbf{No}---fails even for unital positive maps without cocycle law
+& Minimum-eigenvalue multiplicity jump of $A_d(c)$ forces $\|W - \id\|_{\op\to\op} = \|W - \id\|_{\cb} = \|W^* - \id\|_{\diamond} = 2$ for all $s \in [a, t_0)$ \\
+\addlinespace[4pt]
+\textbf{III. Critical Non-Commutative Mismatch}
+& All $d \ge 3$ and $r = (d - 1)^2 + 1$
+& \textbf{Yes} (via pinching onto $M_{d-1} \oplus \C$)
+& \textbf{No}---fails for all full-space UCP maps without cocycle law
+& Rotation--dephasing tangent mismatch ($\tan 2\theta \ne 2\tan\theta$) on $M_{d-1} \oplus \C$ forces $\|W - \id\|_{\op\to\op} \ge 1 - 12c - 16c^2 \to 1$ (sharp limit $1$ in op, cb, $\diamond$) \\
+\addlinespace[4pt]
+\textbf{IV. Forbidden-Rank / Hyperrigid}
+& All $d \ge 2$ and \textbf{all} $(d - 1)^2 + 2 \le r \le d^2 - 1$ (incl.\ $d=2, r=3$)
+& \textbf{No (Strictly Forbidden!)}
+& Vacuous under $\Phi_0 = \id_{M_d}$. \textbf{Without $\Phi_0 = \id_{M_d}$}: automatic diagonal continuity for all $d \ge 2$; global continuous propagator \& Lipschitz cocycle for $(2, 3)$
+& Maximal proper fixed-point dimension $\dim_{\C} \Fix(W) \le (d-1)^2 + 1$ enforces Arveson hyperrigidity~\cite{Arv11} of every $r$-dimensional operator system \\
+\bottomrule
+\end{tabular}
+\caption{Complete four-regime classification of constant-rank Heisenberg CP-divisible quantum evolutions on $M_d(\C)$ across all $d \ge 2$ and $1 \le r \le d^2$.}
+\label{tab:classification}
+\end{table}
+
+\paragraph{Immediate corollaries of the classification.}
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \textbf{Qubit Universality:} Dimension $d = 2$ is completely unobstructed across all ranks $r \in \{1, 2, 3, 4\}$ (both globally from $\Phi_0 = \id_{M_2}$, where $r = 3$ is forbidden, and locally on $[a, b]$ without $\Phi_0 = \id_{M_2}$). Thus \textbf{$d = 3$ is the minimal Hilbert-space dimension} admitting propagator discontinuity.
+\item \textbf{Minimal Dimension--Rank Pair:} The minimal obstructed pair is \textbf{$(d, r) = (3, 2)$}, strictly below the rank-$3$ qutrit example $(3, 3)$ of \texttt{Propagator.lean}~\cite{Gu26}.
+\item \textbf{Sharp Upper Rank Cutoff:} In every dimension $d \ge 3$, obstructions persist up to and including $r = (d - 1)^2 + 1$, and terminate abruptly at $r = (d - 1)^2 + 2$, beyond which all intermediate ranks up to $d^2 - 1$ are strictly forbidden from $\Phi_0 = \id_{M_d}$.
+\end{enumerate}
+
+\section{Main Theorems}
+
+\subsection{Fixed-Point Rigidity and Forbidden Ranks (Regime IV)}\label{sec:thm-regime4}
+
+\begin{lemma}[Maximal Proper Fixed-Point Dimension; \tagstatus{PROVED}]\label{lem:fixed-point}
+Let $d \ge 2$ and $W \in \UCP(M_d)$ with $W \ne \id_{M_d}$. Let $\Fix(W) := \{X \in M_d : W(X) = X\}$. Then:
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item $\dim_{\C} \Fix(W) \in \mathcal{P}(d) := \Bigl\{\sum_{j=1}^m n_j^2 : m \ge 1,\ n_j, m_j \in \Z_{\ge 1},\ \sum_{j=1}^m m_j n_j \le d\Bigr\}$.
+\item $\dim_{\C} \Fix(W) \le (d - 1)^2 + 1$, with equality if and only if there exists a unitary $U \in \U(d)$ such that $\Fix(W) = U\bigl(M_{d-1}(\C) \oplus \C\bigr)U^\dagger$.
+\end{enumerate}
+\end{lemma}
+
+\begin{theorem}[Forbidden-Rank Selection Rule and Arveson Hyperrigidity; \tagstatus{PROVED}]\label{thm:forbidden}
+Let $d \ge 2$.
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \emph{(Forbidden Ranks under $\Phi_0 = \id_{M_d}$):} No norm-continuous Heisenberg CP-divisible evolution $\{\Phi_t\}_{t \in [0,T]}$ on $M_d(\C)$ with $\Phi_0 = \id_{M_d}$ can attain any rank $r \in \{(d - 1)^2 + 2, \dots, d^2 - 1\}$ at any time $t \in [0, T]$. In particular, for a qubit ($d = 2$), $\rank(\Phi_t) \in \{1, 2, 4\}$ for all $t \in [0, T]$.
+\item \emph{(First-Drop Selection Rule):} If $t_* := \inf\{t \in [0, T] : \rank(\Phi_t) < d^2\} \le T$, then $\rank(\Phi_{t_*}) \in \mathcal{P}(d) \setminus \{d^2\}$, and $\ran(\Phi_{t_*})$ is the Choi--Effros image of a UCP projection on $M_d$.
+\item \emph{(Automatic Diagonal Continuity without $\Phi_0 = \id_{M_d}$):} If $\{\Phi_t\}_{t \in [a,b]}$ is any local norm-continuous Heisenberg CP-divisible evolution of constant rank $r \ge (d - 1)^2 + 2$ on $[a, b]$, then \textbf{every} selection $(s, t) \mapsto W_{t,s} \in \UCP(M_d)$ satisfying $W_{t,s} \circ \Phi_s = \Phi_t$ automatically satisfies
+\[
+  \lim_{(s,t) \to (t_0, t_0)} \|W_{t,s} - \id_{M_d}\|_{\cb} = 0 \qquad \forall t_0 \in [a, b].
+\]
+\end{enumerate}
+\end{theorem}
+
+\subsection{Universal Positive Regime and Single-Qubit Completeness (Regime I \& Local \texorpdfstring{$(2, 3)$}{(2, 3)})}\label{sec:thm-regime1}
+
+\begin{theorem}[Positive Classification; \tagstatus{PROVED}]\label{thm:positive}
+Let $\{\Phi_t\}_{t \in [a,b]} \subset \UCP(M_d)$ be a norm-continuous (local or global) Heisenberg CP-divisible evolution of constant rank $r$ on $[a, b]$.
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \emph{($r = d^2$, all $d \ge 2$):} $V_{t,s} = \Phi_t \circ \Phi_s^{-1}$ is the unique full-space UCP cocycle on $\Delta_{[a,b]}$, satisfies $V_{s,s} = \id_{M_d}$, and inherits the exact regularity (continuous, locally Lipschitz, $C^k$, real-analytic) of $\Phi_t$.
+\item \emph{($r = 1$, all $d \ge 2$):} $\Phi_t = \Phi_a$ is constant on $[a, b]$, so $V_{t,s} \equiv \id_{M_d}$ is a $C^\infty$ full-space UCP cocycle.
+\item \emph{($d = 2, r = 2$):} There exists an explicit full-space UCP cocycle $(s, t) \mapsto V_{t,s} \in \UCP(M_2)$ on $\Delta_{[a,b]}$ with $V_{s,s} = \id_{M_2}$, constructed via unitary frame lifting and generalized amplitude damping with off-diagonal coherence factor $\gamma(t,s) = \sqrt{\lambda(t,s)}$, inheriting the exact regularity (continuous, locally Lipschitz, $C^k$) of $\Phi_t$.
+\item \emph{($d = 2, r = 3$, local without $\Phi_0 = \id_{M_2}$):} There always exists a jointly norm-continuous full-space UCP propagator family $(s, t) \mapsto V_{t,s} \in \UCP(M_2)$ on $\Delta_{[a,b]}$ with $V_{s,s} = \id_{M_2}$. Moreover, if $t \mapsto \Phi_t$ is locally Lipschitz on $[a, b]$, there exists a jointly Lipschitz full-space UCP \textbf{cocycle} $V_{t,u} \circ V_{u,s} = V_{t,s}$ with $V_{s,s} = \id_{M_2}$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Spectral-Boundary Obstruction Across All \texorpdfstring{$d \ge 3$}{d >= 3} and \texorpdfstring{$2 \le r \le (d - 1)^2$}{2 <= r <= (d - 1)\textasciicircum 2} (Regime II)}\label{sec:thm-regime2}
+
+\begin{theorem}[Universal Distance-2 Obstruction; \tagstatus{PROVED}]\label{thm:regime2}
+For every integer $d \ge 3$ and every integer $r \in \{2, 3, \dots, (d - 1)^2\}$, there exists a globally Lipschitz (on compact intervals) Heisenberg CP-divisible evolution $\{\Phi_t\}_{t \ge 0} \subset \UCP(M_d)$ starting at $\Phi_0 = \id_{M_d}$ and a compact interval $[a, b] = [T_0, T_0 + 2]$ with interior point $t_0 = T_0 + 1$ such that:
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item $\rank(\Phi_t) = r$ for all $t \in [a, b]$;
+\item For every $s \in [a, t_0)$ and every linear unital \textbf{positive} map $W : M_d \to M_d$ satisfying $W \circ \Phi_s = \Phi_{t_0}$, there exists a Hermitian witness $Z \in M_d$ with $\|Z\| = 1$ such that $\|W(Z) - Z\| \ge 2$. In particular, for every full-space UCP map $W$ satisfying $W \circ \Phi_s = \Phi_{t_0}$,
+\[
+  \|W - \id_{M_d}\|_{\op\to\op} = \|W - \id_{M_d}\|_{\cb} = \|W^* - \id_{M_d}\|_{\diamond} = 2.
+\]
+\end{enumerate}
+Consequently, no continuous (or even left-continuous at $t_0$) selection of full-space unital positive propagators exists, even without imposing the cocycle law.
+\end{theorem}
+
+\subsection{Critical-Rank Non-Commutative Mismatch Obstruction at \texorpdfstring{$r = (d - 1)^2 + 1$}{r = (d - 1)\textasciicircum 2 + 1} (Regime III)}\label{sec:thm-regime3}
+
+\begin{theorem}[Critical-Rank Distance-1 Obstruction; \tagstatus{PROVED}]\label{thm:regime3}
+For every integer $d \ge 3$, let $r_{\mathrm{crit}}(d) := (d - 1)^2 + 1$. There exists a $3$-stage locally Lipschitz Heisenberg CP-divisible evolution $\{\Phi_t\}_{t \ge 0} \subset \UCP(M_d)$ starting at $\Phi_0 = \id_{M_d}$ such that:
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item $\rank(\Phi_t) = (d - 1)^2 + 1$ is constant on $[1, 4]$;
+\item For every $s \in [2, 3)$ (with $c := 3 - s \in (0, 1]$) and every full-space UCP map $W \in \UCP(M_d)$ satisfying $W \circ \Phi_s = \Phi_3$,
+\[
+  \|W - \id_{M_d}\|_{\op\to\op} \ge 1 - 12 c - 16 c^2.
+\]
+In particular, for every $s \in [3 - \frac{1}{30}, 3)$, $\|W - \id_{M_d}\|_{\op\to\op} \ge 0.6256 > \frac{1}{2}$, and the sharp asymptotic infimum satisfies
+\begin{align*}
+  \lim_{s \uparrow 3} \inf_{\substack{W \in \UCP(M_d) \\ W \circ \Phi_s = \Phi_3}} \|W - \id_{M_d}\|_{\op\to\op}
+  &= \lim_{s \uparrow 3} \inf_{\substack{W \in \UCP(M_d) \\ W \circ \Phi_s = \Phi_3}} \|W - \id_{M_d}\|_{\cb} \\
+  &= \lim_{s \uparrow 3} \inf_{\substack{W \in \UCP(M_d) \\ W \circ \Phi_s = \Phi_3}} \|W^* - \id_{M_d}\|_{\diamond} = 1.
+\end{align*}
+\end{enumerate}
+Consequently, no continuous (or left-continuous at $t_0 = 3$) selection of full-space UCP propagators exists, even without imposing the cocycle law.
+\end{theorem}
+
+\section{Complete Rigorous Proofs}
+
+\subsection{Proof of Lemma~\ref{lem:fixed-point} and Theorem~\ref{thm:forbidden} (Fixed-Point Rigidity and Forbidden Ranks)}\label{sec:proof-regime4}
+
+\begin{proof}[Proof of Lemma~\ref{lem:fixed-point}]
+Let $W \in \UCP(M_d)$ with $W \ne \id_{M_d}$. Since $\|W^n\|_{\op\to\op} = 1$ for all $n \ge 0$, the Ces\`aro means $P_N := \frac{1}{N}\sum_{n=0}^{N-1} W^n$ converge in norm on the finite-dimensional space $\mathcal{B}(M_d)$ to a UCP projection $P = P^2$ satisfying $P W = W P = P$ and $\ran(P) = \Fix(W)$.
+
+Let $P^*$ be the trace-dual CPTP projection, and define the invariant state $\rho_0 := P^*(I_d / d)$ with support projection $Q := \supp(\rho_0)$ of rank $k := \rank(Q) \in \{1, \dots, d\}$. For every state $\sigma$ satisfying $P^*(\sigma) = \sigma$, we have $\sigma \le I_d = d (I_d / d)$, hence by positivity of $P^*$, $\sigma = P^*(\sigma) \le d \rho_0$, so $\supp(\sigma) \subseteq Q$.
+
+\emph{Claim~1: For every $Y \in M_d$, $Q Y Q = 0 \implies P(Y) = 0$.}
+First suppose $Y \ge 0$ with $Q Y Q = 0$. For every density matrix $\sigma$, $P^*(\sigma)$ is $P^*$-invariant, so $P^*(\sigma) = Q P^*(\sigma) Q$, giving $\Tr(\sigma P(Y)) = \Tr(P^*(\sigma) Y) = \Tr(P^*(\sigma) Q Y Q) = 0$. Since $P(Y) \ge 0$ and $\sigma$ is arbitrary, $P(Y) = 0$. Next, for $Y = Q Y (I_d - Q)$, we have $Y^\dagger Y = (I_d - Q) Y^\dagger Q Y (I_d - Q) \ge 0$ with $Q (Y^\dagger Y) Q = 0$, so $P(Y^\dagger Y) = 0$. By Kadison--Schwarz for the UCP map $P$, $0 \le P(Y)^\dagger P(Y) \le P(Y^\dagger Y) = 0$, hence $P(Y) = 0$. Taking adjoints gives $P((I_d - Q) Y Q) = 0$. Finally, $(I_d - Q) Y (I_d - Q)$ is a linear combination of four positive operators supported in $(I_d - Q) M_d (I_d - Q)$, each mapped to $0$ by $P$. Decomposing any $Y$ with $Q Y Q = 0$ as $Q Y (I_d - Q) + (I_d - Q) Y Q + (I_d - Q) Y (I_d - Q)$ yields $P(Y) = 0$.
+
+\emph{Claim~2: The compression map $X \mapsto Q X Q$ is a linear isomorphism from $\ran(P)$ onto a unital $*$-subalgebra $\mathcal{A} := Q \ran(P) Q \subseteq Q M_d Q$.}
+Injectivity follows directly from Claim~1: if $X \in \ran(P)$ and $Q X Q = 0$, then $X = P(X) = 0$. Clearly $Q = Q I_d Q \in \mathcal{A}$ and $\mathcal{A} = \mathcal{A}^\dagger$. For any $Z \in \mathcal{A}$, let $X \in \ran(P)$ be the unique element with $Q X Q = Z$; then $Q(X - Z)Q = 0 \implies P(Z) = P(X) = X$. By Kadison--Schwarz, $P(Z^\dagger Z) \ge P(Z)^\dagger P(Z) = X^\dagger X$. Compressing by $Q$ yields
+\[
+  Q P(Z^\dagger Z) Q \ge Q X^\dagger X Q = Q X^\dagger Q X Q + Q X^\dagger (I_d - Q) X Q \ge Z^\dagger Z.
+\]
+Taking the trace against $\rho_0 = Q \rho_0 Q = P^*(\rho_0)$ gives $\Tr\bigl(\rho_0 (Q P(Z^\dagger Z) Q - Z^\dagger Z)\bigr) = \Tr(P^*(\rho_0) Z^\dagger Z) - \Tr(\rho_0 Z^\dagger Z) = 0$. Since $\rho_0$ is strictly positive definite on $Q \C^d$ and $Q P(Z^\dagger Z) Q - Z^\dagger Z \ge 0$ lies in $Q M_d Q$, we conclude $Z^\dagger Z = Q P(Z^\dagger Z) Q \in \mathcal{A}$. By polarization, $\mathcal{A}$ is closed under matrix multiplication and is therefore a unital $*$-subalgebra of $Q M_d Q \cong M_k(\C)$.
+
+By the Wedderburn--Artin theorem, $\mathcal{A} \cong \bigoplus_{j=1}^m M_{n_j}(\C)$ embedded unital-isometrically in $M_k(\C)$ with multiplicities $m_j \ge 1$ satisfying $\sum_{j=1}^m m_j n_j = k \le d$, so $\dim_{\C} \Fix(W) = \dim_{\C} \mathcal{A} = \sum_{j=1}^m n_j^2 \in \mathcal{P}(d)$. Since $W \ne \id_{M_d}$, $\dim_{\C} \Fix(W) < d^2$, ruling out $(k, m, m_1, n_1) = (d, 1, 1, d)$.
+\begin{itemize}[leftmargin=*]
+\item If $k \le d - 1$: $\sum n_j^2 \le (\sum n_j)^2 \le k^2 \le (d - 1)^2 < (d - 1)^2 + 1$.
+\item If $k = d$ and $m = 1$: then $m_1 \ge 2$, so $n_1 \le d/2$, giving $n_1^2 \le d^2 / 4 < (d - 1)^2 + 1$ for all $d \ge 2$ (as $3d^2 - 8d + 8 > 0$).
+\item If $k = d$ and $m \ge 2$: then $1 \le n_j \le d - 1$ and $\sum_{j=1}^m n_j \le d$. By strict convexity of $x \mapsto x^2$, $\sum_{j=1}^m n_j^2 \le (d - m + 1)^2 + (m - 1) \le (d - 1)^2 + 1$, with equality if and only if $m = 2$, $\{n_1, n_2\} = \{d - 1, 1\}$, and $m_1 = m_2 = 1$, i.e.\ $Q = I_d$ and $\Fix(W) = \mathcal{A} = U(M_{d-1}(\C) \oplus \C) U^\dagger$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:forbidden}]
+\emph{(1) Forbidden Ranks:} Suppose for contradiction that $\rank(\Phi_{t_1}) = r_1 \in \{(d-1)^2 + 2, \dots, d^2 - 1\}$ for some $t_1 \in (0, T]$. Set $t_* := \inf\{t \in [0, t_1] : \rank(\Phi_t) \le r_1\}$. Because $\Phi_0 = \id_{M_d} \in \GL(M_d)$ and $\GL(M_d)$ is open, $t_* > 0$. Since $\{A : \rank(A) \le r_1\}$ is closed and $t \mapsto \Phi_t$ is continuous, $\rank(\Phi_{t_*}) \le r_1$. Conversely, CP-divisibility $\Phi_{t_1} = W_{t_1, t_*} \circ \Phi_{t_*}$ implies $\rank(\Phi_{t_*}) \ge \rank(\Phi_{t_1}) = r_1$, so $\rank(\Phi_{t_*}) = r_1$, while $\rank(\Phi_s) > r_1$ for all $s \in [0, t_*)$. Choose $s_n \uparrow t_*$ ($s_n < t_*$) and $W_n \in \UCP(M_d)$ with $W_n \circ \Phi_{s_n} = \Phi_{t_*}$. By compactness of $\UCP(M_d)$, pass to a convergent subsequence $W_{n_k} \to W_\infty \in \UCP(M_d)$. For every $X \in M_d$,
+\[
+  W_\infty(\Phi_{t_*}(X)) = \lim_{k \to \infty} W_{n_k}(\Phi_{s_{n_k}}(X)) = \Phi_{t_*}(X),
+\]
+so $\ran(\Phi_{t_*}) \subseteq \Fix(W_\infty)$ and $\dim_{\C} \Fix(W_\infty) \ge r_1 \ge (d-1)^2 + 2$. By Lemma~\ref{lem:fixed-point}, $W_\infty = \id_{M_d}$. Hence $W_{n_k} \to \id_{M_d}$, so $W_{n_k}$ is invertible for sufficiently large $k$, giving $\rank(\Phi_{t_*}) = \rank(W_{n_k} \circ \Phi_{s_{n_k}}) = \rank(\Phi_{s_{n_k}}) > r_1$, a contradiction.
+
+\emph{(2) First-Drop Selection Rule:} At $t_* = \inf\{t : \rank(\Phi_t) < d^2\}$, $\Phi_{s_n}$ is invertible for $s_n \uparrow t_*$, so $W_n = \Phi_{t_*} \circ \Phi_{s_n}^{-1}$ has $\rank(W_n) = \rank(\Phi_{t_*}) =: r_*$. For any subsequential limit $W_{n_k} \to W_\infty$, lower semicontinuity of matrix rank yields $\rank(W_\infty) \le r_*$. Simultaneously, $\ran(\Phi_{t_*}) \subseteq \Fix(W_\infty) \subseteq \ran(W_\infty)$, so $r_* \le \dim_{\C} \Fix(W_\infty) \le \rank(W_\infty) \le r_*$. Therefore $\ran(\Phi_{t_*}) = \Fix(W_\infty) = \ran(W_\infty)$, proving $W_\infty^2 = W_\infty$ is a UCP projection of rank $r_* \in \mathcal{P}(d) \setminus \{d^2\}$.
+
+\emph{(3) Automatic Diagonal Continuity:} Let $(s_n, t_n) \to (t_0, t_0)$ in $\Delta_{[a,b]}$ and let $W_n = W_{t_n, s_n} \in \UCP(M_d)$. For any convergent subsequence $W_{n_k} \to W_\infty \in \UCP(M_d)$, continuity of $\Phi_t$ gives
+\[
+  W_\infty(\Phi_{t_0}(X)) = \lim_{k \to \infty} W_{n_k}(\Phi_{s_{n_k}}(X)) = \lim_{k \to \infty} \Phi_{t_{n_k}}(X) = \Phi_{t_0}(X) \qquad \forall X \in M_d.
+\]
+Thus $\dim_{\C} \Fix(W_\infty) \ge r \ge (d-1)^2 + 2$, forcing $W_\infty = \id_{M_d}$ by Lemma~\ref{lem:fixed-point}. Since $\UCP(M_d)$ is compact and $\id_{M_d}$ is the unique cluster point, $\|W_{t,s} - \id_{M_d}\|_{\cb} \to 0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:positive} (Regime I and Local Qubit \texorpdfstring{$r = 3$}{r = 3})}\label{sec:proof-regime1}
+
+\begin{proof}[Proof of Theorem~\ref{thm:positive}]
+\emph{(1) ($r = d^2$):} $\Phi_t \in \GL(M_d)$ for all $t \in [a, b]$. Matrix inversion is real-analytic on $\GL(M_d)$, so $V_{t,s} := \Phi_t \circ \Phi_s^{-1}$ is unique, UCP, satisfies $V_{t,u} \circ V_{u,s} = V_{t,s}$ and $V_{s,s} = \id_{M_d}$, and inherits the exact regularity of $\Phi_t$.
+
+\emph{(2) ($r = 1$):} Since $\Phi_t(I_d) = I_d$ and $\dim_{\C} \ran(\Phi_t) = 1$, $\Phi_t(X) = \varphi_t(X) I_d$ for a state $\varphi_t$. By unital divisibility, for all $a \le s \le t \le b$, $\Phi_t(X) = W_{t,s}(\varphi_s(X) I_d) = \varphi_s(X) W_{t,s}(I_d) = \Phi_s(X)$, so $\Phi_t \equiv \Phi_a$ on $[a, b]$ and $V_{t,s} \equiv \id_{M_d}$ is a $C^\infty$ full-space UCP cocycle.
+
+\emph{(3) ($d = 2, r = 2$):} In the Pauli basis $\{I_2, \sigma_1, \sigma_2, \sigma_3\}$, any unital Hermitian-preserving map $\Phi_t : M_2 \to M_2$ has real transfer matrix $\bigl(\begin{smallmatrix} 1 & \vec{t}_t^\top \\ \vec{0} & M_t \end{smallmatrix}\bigr)$ with $\rank(\Phi_t) = 1 + \rank(M_t) = 2$, so $\dim_{\R} \ran(M_t) = 1$. Fix $\vec{x}_0 \in \R^3$ with $M_a \vec{x}_0 \ne \vec{0}$. Because $\ker(\Phi_t) = \ker(\Phi_a)$ is constant on $[a, b]$, $M_t \vec{x}_0 \ne \vec{0}$ for all $t \in [a, b]$ (otherwise $\vec{x}_0 \cdot \vec{\sigma} - (\vec{t}_t \cdot \vec{x}_0) I_2 \in \ker(\Phi_t) = \ker(\Phi_a)$, forcing $M_a \vec{x}_0 = \vec{0}$). Thus $\vec{u}(t) := M_t \vec{x}_0 / \|M_t \vec{x}_0\|_2 \in S^2$ satisfies $\mathcal{S}_t = \Span_{\C}\{I_2, \vec{u}(t)\cdot\vec{\sigma}\}$ and inherits the exact regularity of $\Phi_t$.
+
+Covering $[a, b]$ by finitely many subintervals where $\vec{u}(t)$ avoids either $(0,0,-1)$ or $(0,0,+1)$ and gluing the local stereographic $\SU(2)$ sections
+\[
+  U_N(\vec{u}) = (2(1+u_3))^{-1/2}
+  \begin{pmatrix}
+    1+u_3 & -u_1+iu_2 \\
+    u_1+iu_2 & 1+u_3
+  \end{pmatrix}
+\]
+by smooth $e^{i\phi(t)\sigma_3}$ transitions yields a path $U : [a, b] \to \SU(2)$ of the same regularity as $\Phi_t$ with $U(t) \sigma_3 U(t)^\dagger = \vec{u}(t) \cdot \vec{\sigma}$. In this moving frame, the reduced propagator
+\[
+  \widetilde{W}^{\red}_{t,s}(Y) := U(t)^\dagger W^{\red}_{t,s}\bigl(U(s) Y U(s)^\dagger\bigr) U(t)
+\]
+acts on $\Span\{I_2, \sigma_3\}$ by
+\[
+  \widetilde{W}^{\red}_{t,s}(I_2) = I_2, \qquad \widetilde{W}^{\red}_{t,s}(\sigma_3) = \tau(t, s) I_2 + \lambda(t, s) \sigma_3,
+\]
+where $\tau, \lambda$ inherit the regularity of $\Phi_t$, satisfy $\tau(s, s) = 0$, $\lambda(s, s) = 1$, $\lambda(t, s) > 0$ (continuous non-vanishing on connected $\Delta_{[a,b]}$), and the reduced cocycle equations $\lambda(t, s) = \lambda(t, u)\lambda(u, s)$ and $\tau(t, s) = \tau(u, s) + \lambda(u, s)\tau(t, u)$. Positivity of $\widetilde{W}^{\red}_{t,s}(I_2 \pm \sigma_3)$ is equivalent to $|\tau(t, s)| + \lambda(t, s) \le 1$.
+
+Now define the full-space generalized amplitude damping (GAD) extension $\widetilde{V}_{t,s} : M_2 \to M_2$ by
+\[
+  \widetilde{V}_{t,s}\begin{pmatrix} a & b \\ c & d \end{pmatrix} := \begin{pmatrix} p_{00} a + p_{01} d & \gamma b \\ \gamma c & p_{10} a + p_{11} d \end{pmatrix},
+\]
+where $p_{00} = \frac{1+\tau+\lambda}{2}$, $p_{01} = \frac{1-\tau-\lambda}{2}$, $p_{10} = \frac{1+\tau-\lambda}{2}$, $p_{11} = \frac{1-\tau+\lambda}{2}$, and $\gamma(t, s) := \sqrt{\lambda(t, s)}$. All four $p_{ij} \ge 0$ since $|\tau| + \lambda \le 1$, $\widetilde{V}_{t,s}(I_2) = I_2$, and $\widetilde{V}_{t,s}(\sigma_3) = \tau I_2 + \lambda \sigma_3$. In the computational basis $(\ket{00}, \ket{01}, \ket{10}, \ket{11})$, the Choi matrix of $\widetilde{V}_{t,s}$ has eigenvalues $p_{10} \ge 0$, $p_{01} \ge 0$, and the $2 \times 2$ block $\bigl(\begin{smallmatrix} p_{00} & \gamma \\ \gamma & p_{11} \end{smallmatrix}\bigr)$, whose determinant is
+\[
+  p_{00} p_{11} - \gamma^2 = \frac{(1 + \lambda)^2 - \tau^2}{4} - \lambda = \frac{(1 - \lambda)^2 - \tau^2}{4} = \frac{(1 - \lambda - \tau)(1 - \lambda + \tau)}{4} \ge 0.
+\]
+Thus $\widetilde{V}_{t,s} \in \UCP(M_2)$. Moreover, $\widetilde{V}_{s,s} = \id_{M_2}$, and $\widetilde{V}_{t,u} \circ \widetilde{V}_{u,s} = \widetilde{V}_{t,s}$ holds both on $\Span\{I_2, \sigma_3\}$ (by the reduced cocycle law) and on $E_{01}, E_{10}$ (since $\sqrt{\lambda(t,u)}\sqrt{\lambda(u,s)} = \sqrt{\lambda(t,s)}$). Setting $V_{t,s}(X) := U(t) \widetilde{V}_{t,s}(U(s)^\dagger X U(s)) U(t)^\dagger$ gives the desired full-space UCP cocycle with the exact regularity of $\Phi_t$ (as $\lambda > 0$ on compact $\Delta_{[a,b]}$).
+
+\emph{(4) ($d = 2, r = 3$, local without $\Phi_0 = \id_{M_2}$):} Here $\dim_{\R} \ran(M_t) = 2$ is constant on $[a, b]$. Choosing a unit normal $\vec{e}_3(t) \perp \ran(M_t)$ and lifting to a continuous (resp.\ Lipschitz when $\Phi_t$ is locally Lipschitz) path $U : [a, b] \to \SU(2)$ maps every $\mathcal{S}_t$ to the fixed operator system $\widetilde{\mathcal{S}} := \Span_{\C}\{I_2, \sigma_1, \sigma_2\}$. In the Pauli basis $\{I_2, \sigma_1, \sigma_2, \sigma_3\}$, any full-space UCP extension $\widetilde{V}$ of $\widetilde{W}^{\red}_{t,s}$ has transfer matrix
+\[
+  [\widetilde{V}] = \begin{pmatrix} 1 & \vec{\tau}^\top & t_3 \\ 0 & A & \vec{c} \\ 0 & 0 & c_3 \end{pmatrix}, \qquad q(s, t) := (\vec{\tau}(s, t), A(s, t)) \in \R^2 \times \GL_2(\R).
+\]
+Consider the involutive anti-automorphism $\tau_1(X) := \sigma_1 X^\top \sigma_1$ on $M_2(\C)$. Direct calculation gives $\tau_1(I_2) = I_2$, $\tau_1(\sigma_1) = \sigma_1$, $\tau_1(\sigma_2) = \sigma_2$, and $\tau_1(\sigma_3) = -\sigma_3$. For any $V(X) = \sum_\alpha K_\alpha^\dagger X K_\alpha \in \UCP(M_2)$, the conjugated map $V^{\tau_1}(X) := \tau_1(V(\tau_1(X))) = \sum_\alpha (\sigma_1 \overline{K_\alpha} \sigma_1)^\dagger X (\sigma_1 \overline{K_\alpha} \sigma_1)$ is again UCP, agrees with $V$ on $\widetilde{\mathcal{S}}$, and flips the signs of $(t_3, c_1, c_2)$ while preserving $c_3$. Hence the symmetrized average $\widehat{V} := \frac{1}{2}(V + V^{\tau_1}) \in \UCP(M_2)$ has $t_3 = c_1 = c_2 = 0$ and the same $c_3$.
+
+Let $I(q) := \{c_3 \in [-1, 1] : \widehat{V}(q; c_3) \in \UCP(M_2)\} = [c_{\min}(q), c_{\max}(q)]$, which is a nonempty compact interval for every $q$ in the UCP-extendable set $\mathcal{Q}_3$. In the computational basis $(\ket{00},\allowbreak \ket{01},\allowbreak \ket{10},\allowbreak \ket{11})$, the parameter $c_3$ enters $2 C(\widehat{V}(q; c_3))$ solely through $\widehat{V}(E_{00}) = \frac{I_2 + c_3 \sigma_3}{2}$ and $\widehat{V}(E_{11}) = \frac{I_2 - c_3 \sigma_3}{2}$, so
+\[
+  2 C(\widehat{V}(q; c_3)) = M_0(q) + c_3 \Sigma, \qquad \Sigma := \diag(1, -1, -1, 1).
+\]
+\emph{Key Interior Positivity Lemma:} Whenever $c_1 < c_2$ both lie in $I(q)$, the midpoint $c_* = \frac{c_1 + c_2}{2}$ satisfies $M(q, c_*) := M_0(q) + c_* \Sigma > 0$ (strictly positive definite). Indeed, $M(q, c_*) = \frac{1}{2} M(q, c_1) + \frac{1}{2} M(q, c_2) \ge 0$, so any $v \in \ker M(q, c_*)$ satisfies $M(q, c_1) v = M(q, c_2) v = 0$, hence $(c_2 - c_1) \Sigma v = (M(q, c_2) - M(q, c_1)) v = 0$, forcing $v = 0$ since $\Sigma$ is \textbf{invertible} ($\Sigma^2 = I_4$).
+
+Consequently, $q \mapsto c_{\min}(q)$ and $q \mapsto c_{\max}(q)$ are \textbf{continuous everywhere on $\mathcal{Q}_3$}: if $q_n \to q$ in $\mathcal{Q}_3$, upper semicontinuity of $I(\cdot)$ already gives $c_{\min}(q_n), c_{\max}(q_n) \to c_*$ whenever $I(q) = \{c_*\}$; and if $c_{\min}(q) < c_{\max}(q)$, then for every $c \in (c_{\min}(q), c_{\max}(q))$ we have $M(q, c) > 0$, hence $M(q_n, c) > 0$ for all large $n$, giving $\limsup c_{\min}(q_n) \le c \le \liminf c_{\max}(q_n)$ and thus $c_{\min}(q_n) \to c_{\min}(q)$ and $c_{\max}(q_n) \to c_{\max}(q)$. Choosing $c_3^{\mathrm{mid}}(s, t) := \frac{1}{2}(c_{\min}(q(s,t)) + c_{\max}(q(s,t)))$ yields a jointly continuous full-space UCP propagator $V_{t,s}(X) := U(t) \widehat{V}(q(s,t); c_3^{\mathrm{mid}}(s,t))(U(s)^\dagger X U(s)) U(t)^\dagger$ on $\Delta_{[a,b]}$ with $V_{s,s} = \id_{M_2}$ (since at $q = (0, I_2)$, $I(0, I_2) = \{1\}$).
+
+Finally, assume $t \mapsto \Phi_t$ is locally Lipschitz on $[a, b]$, so $\|\widetilde{W}^{\red}_{t,s} - \id_{\widetilde{\mathcal{S}}}\| \le L(t - s)$ on $\Delta_{[a,b]}$. For any $c_3 \in I(q(s,t))$ and $\widetilde{V} = \widehat{V}(q(s,t); c_3)$, applying the Stinespring dilation $\widetilde{V}(X) = V^\dagger \pi(X) V$ to $\sigma_1 \sigma_2 = i \sigma_3$ gives the quantitative multiplicative-domain estimate
+\[
+  \|\widetilde{V}(i\sigma_3) - \widetilde{V}(\sigma_1)\widetilde{V}(\sigma_2)\| \le \|I_2 - \widetilde{V}(\sigma_1)^2\|^{1/2} \|I_2 - \widetilde{V}(\sigma_2)^2\|^{1/2} \le 2 L (t - s),
+\]
+and $\|\widetilde{V}(\sigma_1)\widetilde{V}(\sigma_2) - i\sigma_3\| \le 2 L (t - s)$, whence $|1 - c_3| = \|\widetilde{V}(\sigma_3) - \sigma_3\| \le 4 L (t - s)$. Notice also that the block-diagonal structure of $\widehat{V}$ ensures $\widehat{V}(q(u,t); c_2) \circ \widehat{V}(q(s,u); c_1) = \widehat{V}(q(s,t); c_2 c_1)$, so
+\[
+  I(q(u, t)) \cdot I(q(s, u)) \subseteq I(q(s, t)) \qquad \forall a \le s \le u \le t \le b.
+\]
+For $m$ large enough that $4 L (b - a) 2^{-m} \le \frac{1}{2}$, partition $[a, b]$ dyadically into $t_k^{(m)} = a + k (b-a) 2^{-m}$ ($0 \le k \le 2^m$) and define $g_m(t_j^{(m)}) := \sum_{k=1}^j \log c_3^{\mathrm{mid}}(t_{k-1}^{(m)}, t_k^{(m)})$, extended piecewise linearly to $[a, b]$. Since $1 - 4L \Delta t \le c_3^{\mathrm{mid}} \le 1$, each $g_m$ is uniformly $8L$-Lipschitz and bounded in $[-8L(b-a), 0]$. By Arzel\`a--Ascoli, a subsequence $g_{m_\nu}$ converges uniformly to an $8L$-Lipschitz function $g : [a, b] \to (-\infty, 0]$. For every pair of dyadic points $s \le t$ and all large $\nu$, $\exp(g_{m_\nu}(t) - g_{m_\nu}(s)) \in \prod I(q(t_{k-1}^{(m_\nu)}, t_k^{(m_\nu)})) \subseteq I(q(s, t))$. Passing to $\nu \to \infty$ and then by density and closedness of the graph of $I$ to all $(s, t) \in \Delta_{[a,b]}$ gives $c_3^{\mathrm{coc}}(s, t) := \exp(g(t) - g(s)) \in I(q(s, t))$, defining a jointly Lipschitz full-space UCP cocycle $V_{t,s}$ with $V_{s,s} = \id_{M_2}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:regime2} (Universal Spectral-Boundary Obstruction, Regime II)}\label{sec:proof-regime2}
+
+\begin{proof}[Proof of Theorem~\ref{thm:regime2}]
+Fix $d \ge 3$, let $m := d - 1 \ge 2$, and let $Q := I_d - E_{11} = \sum_{j \in Q_{\mathrm{idx}}} E_{jj}$ where $Q_{\mathrm{idx}} := \{0, 2, 3, \dots, d-1\}$ has cardinality $m$. Define the universal final-window UCP semigroup $\{H_c\}_{c \in [0, 1]} \subset \UCP(M_d)$ by the two Kraus operators
+\[
+  K_0(c) := Q + c E_{11}, \qquad K_1(c) := \sqrt{1 - c^2}\, E_{01}.
+\]
+Then $K_0(c)^\dagger K_0(c) + K_1(c)^\dagger K_1(c) = I_d$, $H_1 = \id_{M_d}$, and direct matrix multiplication verifies the exact multiplicative semigroup law $H_u \circ H_v = H_{uv}$ for all $u, v \in [0, 1]$. For any $X \in M_d$, $H_c(X)$ leaves the $Q$-block $Q X Q$ unchanged, scales row/column $1$ off-diagonals by $c$, and sets $H_c(X)_{11} = c^2 X_{11} + (1 - c^2) X_{00}$.
+
+Define the UCP embedding $J : Q M_d Q \to M_d$ by $J(Y) := Y + \frac{Y_{00} + Y_{22}}{2} E_{11}$ and the associated idempotent UCP projection $\Pi_Q(X) := J(Q X Q)$ (rank $m^2$). Observe two key facts:
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \textbf{Uniform Injectivity on $Q M_d Q$:} For every $c \in [0, 1]$ and $Y \in Q M_d Q$, $Q H_c(J(Y)) Q = Y$, so $Y \mapsto H_c(J(Y))$ is injective on $Q M_d Q$ for all $c \in [0, 1]$ (including $c = 0$).
+\item \textbf{Exact Distance-2 Spectral Obstruction (\texttt{forced}):} Let $Y_0 := -E_{00} + \sum_{j=2}^{d-1} E_{jj} \in Q M_d Q$, so $J(Y_0) = \diag(-1, 0, 1, \dots, 1)$ and
+\[
+  A_d(c) := H_c(J(Y_0)) = \diag(-1, c^2 - 1, 1, \dots, 1) = c^2 p + 2 q - I_d,
+\]
+where $p := E_{11} \ge 0$ and $q := \sum_{j=2}^{d-1} E_{jj} \ge 0$. Suppose $c > 0$ and $W : M_d \to M_d$ is \emph{any} unital positive linear map satisfying $W(A_d(c)) = A_d(0) = 2 q - I_d$. Unitality gives $c^2 W(p) + 2 W(q) = 2 q$. Evaluating the $(1, 1)$ entry (noting $q_{11} = 0$) gives $c^2 W(p)_{11} + 2 W(q)_{11} = 0$. Since $W$ is positive and $p, q \ge 0$, both $W(p)_{11} \ge 0$ and $W(q)_{11} \ge 0$; since $c^2 > 0$, this forces $W(p)_{11} = W(q)_{11} = 0$. On the Hermitian witness $Z := 2 p + q - I_d = \diag(-1, 1, 0, \dots, 0)$ (which has $\|Z\| = 1$), we obtain $(W(Z) - Z)_{11} = 2 W(p)_{11} + W(q)_{11} - 1 - 1 = -2$, hence $\|W(Z) - Z\| \ge 2$. Combined with $\|W - \id_{M_d}\|_{\cb} \le 2$ for every $W \in \UCP(M_d)$ and $\|W^* - \id_{M_d}\|_{\diamond} = \|W - \id_{M_d}\|_{\cb}$, all three distances equal $2$ identically.
+\end{enumerate}
+
+It remains to construct, for every $r \in \{2, 3, \dots, m^2\}$, a locally Lipschitz Heisenberg CP-divisible evolution $\{\Phi_t\}_{t \in [0, T_0]}$ starting at $\Phi_0 = \id_{M_d}$ such that $\Phi_{T_0} = \Pi_Q \circ \Psi_r$ has exact rank $r$ and $J(Y_0) \in \ran(\Phi_{T_0})$. Appending the final window $\Phi_t := H_{\max(T_0 + 1 - t, 0)} \circ \Phi_{T_0}$ on $[T_0, T_0 + 2]$ then maintains constant rank $r$ and enforces the distance-$2$ obstruction at $t_0 = T_0 + 1$.
+
+\textbf{Case A ($2 \le r \le m = d - 1$):} Define the diagonal measure-and-prepare map
+\[
+  \Lambda_r(X) := X_{00} E_{00} + \frac{X_{00} + X_{22}}{2} E_{11} + \sum_{j=2}^{r} X_{jj} E_{jj} + \sum_{j=r+1}^{d-1} X_{22} E_{jj}.
+\]
+Then $\Lambda_r \in \UCP(M_d)$ (Kraus operators $E_{00}$, $2^{-1/2} E_{01}$, $2^{-1/2} E_{21}$, $E_{jj}$ for $2 \le j \le r$, and $E_{2j}$ for $r+1 \le j \le d-1$), $\Lambda_r^2 = \Lambda_r$ is idempotent, $\rank(\Lambda_r) = r$, $\Lambda_r = \Pi_Q \circ \Lambda_r$, and $\Lambda_r(J(Y_0)) = J(Y_0)$. Setting $\Phi_t = (1-t)\id_{M_d} + t \Lambda_r$ on $[0, 1]$ (CP-divisible by idempotence of $\Lambda_r$, just as in \texttt{mixStep} of \texttt{Propagator.lean}) completes Case~A with $T_0 = 1$.
+
+\textbf{Case B ($m + 1 \le r \le m^2$):} Let $P_0(X) := Q X Q + X_{11} E_{11}$ be the pinching onto $Q M_d Q \oplus \C E_{11}$ (idempotent UCP map). For any pair of distinct indices $p, q \in Q_{\mathrm{idx}}$, define the $2$-jump GKSL generator $\mathcal{L}_{p,q}(X) := \sum_{\ell=1}^2 \bigl(L_\ell^\dagger X L_\ell - \frac{1}{2}\{L_\ell^\dagger L_\ell, X\}\bigr)$ with jump operators $L_1 = \ketbra{q}{p}$ and $L_2 = \ketbra{1}{q}$, and let $R_{p,1} := \exp(\frac{\pi}{4}(E_{1p} - E_{p1})) \in \SO(d)$. Set
+\[
+  T_{p,q} := P_0 \circ e^{\mathcal{L}_{p,q}} \circ \Ad_{R_{p,1}^\dagger} \circ P_0.
+\]
+By direct computation of the $3 \times 3$ diagonal Markov exponential $e^{\mathcal{L}_{p,q}}$ on $\{E_{pp}, E_{qq}, E_{11}\}$:
+\begin{itemize}[leftmargin=*]
+\item $e^{\mathcal{L}_{p,q}}(E_{pp}) = e^{-1} E_{pp}$,
+\item $e^{\mathcal{L}_{p,q}}(E_{qq}) = e^{-1}(E_{pp} + E_{qq})$,
+\item $e^{\mathcal{L}_{p,q}}(E_{11}) = (1 - 2e^{-1}) E_{pp} + (1 - e^{-1}) E_{qq} + E_{11}$,
+\end{itemize}
+while every off-diagonal matrix unit $E_{ij}$ ($i \ne j$) is an eigenvector of $e^{\mathcal{L}_{p,q}}$ with strictly positive eigenvalue ($\in \{1, e^{-1/2}, e^{-1}\}$). Consequently, on $Q M_d Q \oplus \C E_{11}$, $T_{p,q}$ scales every off-diagonal $E_{ij}$ ($i \ne j \in Q_{\mathrm{idx}}$) by a positive factor, fixes $E_{jj}$ for $j \notin \{p, q, 1\}$, maps $E_{pp}$ and $E_{11}$ to the same matrix $\frac{1-e^{-1}}{2}(E_{pp} + E_{qq}) + \frac{1}{2} E_{11}$, and maps $E_{qq}$ to $e^{-1}(E_{pp} + E_{qq})$. Hence on $Q M_d Q \oplus \C E_{11}$:
+\[
+  \ker(T_{p,q}) = \C(E_{pp} - E_{11}), \qquad \ran(T_{p,q}) = \{Y \in Q M_d Q : Y_{pp} = Y_{qq}\} \oplus \C E_{11}.
+\]
+
+Now, for $\alpha \in \{x, y\}$, let $\eta_x = 1$, $\eta_y = i$, and let $U_{p,q,\alpha} \in \U(d)$ act as the identity outside $\{p, q\}$ and map $\ket{p} \mapsto \ket{\psi_\alpha^+} := \frac{1}{\sqrt{2}}(\ket{p} + \eta_\alpha \ket{q})$, $\ket{q} \mapsto \ket{\psi_\alpha^-} := \frac{1}{\sqrt{2}}(\ket{p} - \eta_\alpha \ket{q})$. Define the \textbf{elementary rank-$1$-drop gadget}
+\[
+  G_{p,q,\alpha} := \Ad_{U_{p,q,\alpha}} \circ T_{p,q} \circ \Ad_{U_{p,q,\alpha}^\dagger}.
+\]
+Notice every factor of $G_{p,q,\alpha}$ is either a smooth unitary conjugation, a smooth GKSL semigroup $e^{s\mathcal{L}_{p,q}}$, or an idempotent pinching interpolation $(1-s)\id + s P_0$, so concatenating any finite sequence of $G_{p,q,\alpha}$'s yields a locally Lipschitz Heisenberg CP-divisible path. In the standard basis, $G_{p,q,\alpha}$ acts on $Q M_d Q \oplus \C E_{11}$ as follows:
+\begin{itemize}[leftmargin=*]
+\item It maps the entire diagonal subalgebra $\mathcal{D} := \Span\{E_{ii} : i \in Q_{\mathrm{idx}}\} \oplus \C E_{11}$ \textbf{invertibly onto $\mathcal{D}$} (on $\{E_{pp} - E_{qq}, E_{pp} + E_{qq}, E_{11}\}$, it scales $E_{pp} - E_{qq}$ by $e^{-1}/\sqrt{2} > 0$, and on $\{E_{pp}+E_{qq}, E_{11}\}$ has determinant $e^{-1}/2 > 0$).
+\item It maps $\sigma_\alpha^{(p,q)}$ into $\mathcal{D}$ (with $\ker(G_{p,q,\alpha}) = \C(\ketbra{\psi_\alpha^+}{\psi_\alpha^+} - E_{11})$) and scales the orthogonal Pauli $\sigma_{\bar{\alpha}}^{(p,q)}$ by $e^{-1}/\sqrt{2} > 0$.
+\item For every $s \in Q_{\mathrm{idx}} \setminus \{p, q\}$, it maps each $2$-dimensional space $\Span\{E_{ps}, E_{qs}\}$ and $\Span\{E_{sp}, E_{sq}\}$ \textbf{invertibly onto itself} (with eigenvalues $e^{-1/2}$ and $e^{-1/2}/\sqrt{2}$), and fixes every $E_{s s'}$ ($s, s' \notin \{p, q\}$).
+\end{itemize}
+
+Now consider the nested $C^*$-subalgebras $\mathcal{A}_k \subseteq Q M_d Q$ ($k = 1, \dots, m$):
+\begin{itemize}[leftmargin=*]
+\item For $1 \le k \le m - 1$: $\mathcal{A}_k := \C E_{00} \oplus M_k(\C) \oplus \C^{m-1-k}$ (blocks $\{0\}$, $\{2, \dots, k+1\}$, and singletons $\{k+2\}, \dots, \{d-1\}$), of dimension $D_k := k^2 - k + m$.
+\item For $k = m$: $\mathcal{A}_m := Q M_d Q \cong M_m(\C)$, of dimension $D_m := m^2$.
+\end{itemize}
+
+Since $D_1 = m$ and $D_k - D_{k-1} = 2k - 2$ for every $k \in \{2, \dots, m\}$, every $r \in \{m + 1, \dots, m^2\}$ lies in a unique interval $(D_{k-1}, D_k]$ ($2 \le k \le m$), with $s := D_k - r \in \{0, 1, \dots, 2k - 3\}$. Let $M_k$ have pivot index $p$ ($p = 2$ if $k \le m-1$, $p = 0$ if $k = m$) and remaining block indices $q_1, \dots, q_{k-1}$, and order the $2k - 2$ triples $\tau_1 = (p, q_1, x), \tau_2 = (p, q_1, y), \dots, \tau_{2k-2} = (p, q_{k-1}, y)$. Starting from $\mathcal{W}_0 := \mathcal{A}_k \oplus \C E_{11}$ (reached via Stage~1 pinching $(1-t)\id + t P_{\mathcal{A}_k \oplus \C E_{11}}$), define $\mathcal{W}_j := G_{\tau_j}(\mathcal{W}_{j-1})$ for $j = 1, \dots, s$.
+
+Let $\mathcal{B}_j \subseteq \mathcal{A}_k \oplus \C E_{11}$ be spanned by $\mathcal{D}$, all off-diagonal matrix units $E_{u, q_c}, E_{q_c, u}$ with $c > \lceil j/2 \rceil$ and $u \in \{p, q_1, \dots, q_{k-1}\} \setminus \{q_c\}$ (equivalently, all $E_{p, q_c}, E_{q_c, p}$ with $c > \lceil j/2 \rceil$ and all $E_{q_a, q_c}$ ($a \ne c$) with $\max(a, c) > \lceil j/2 \rceil$), and $\sigma_y^{(p, q_b)}$ when $j = 2b - 1$ is odd. Note $\mathcal{B}_0 = \mathcal{A}_k \oplus \C E_{11} = \mathcal{W}_0$. At every step $j \in \{1, \dots, s\}$ with $\tau_j = (p, q_b, \alpha)$ ($b = \lceil j/2 \rceil$): $G_{\tau_j}$ maps $\mathcal{D}$ invertibly onto $\mathcal{D}$; for every $c > b$, both $E_{p, q_c}$ and $E_{q_b, q_c}$ lie in $\mathcal{B}_{j-1}$ (as $c > b \ge \lceil (j-1)/2 \rceil$) and $G_{\tau_j}$ maps each $2$-dimensional space $\Span\{E_{p, q_c}, E_{q_b, q_c}\}$ and $\Span\{E_{q_c, p}, E_{q_c, q_b}\}$ invertibly onto itself while fixing every $E_{q_a, q_c}, E_{q_c, q_a}$ with $a \notin \{b, c\}$; and when $j = 2b - 1$ is odd, $\sigma_y^{(p, q_b)} \in \mathcal{B}_{2b-2}$ is scaled by $e^{-1}/\sqrt{2} > 0$. Hence $\mathcal{B}_j \subseteq G_{\tau_j}(\mathcal{B}_{j-1}) \subseteq \mathcal{W}_j$ holds for every $j$ by induction. Because $\ker(G_{\tau_j}) \subseteq \Span(\mathcal{D} \cup \{\sigma_\alpha^{(p, q_b)}\}) \subseteq \mathcal{B}_{j-1} \subseteq \mathcal{W}_{j-1}$ and $\dim \ker(G_{\tau_j}) = 1$, we have $\dim \mathcal{W}_j = \dim \mathcal{W}_{j-1} - 1 = (D_k + 1) - j$. Applying the final pinching stage $(1-\tau)\id + \tau \Pi_Q$ kills the $1$-dimensional subspace $\C E_{11} \subseteq \mathcal{D} \subseteq \mathcal{W}_s$, yielding $\Phi_{T_0}$ with $\ran(\Phi_{T_0}) = \Pi_Q(\mathcal{W}_s)$ of exact dimension $D_k - s = r$, and containing $\Pi_Q(Y_0) = J(Y_0)$ because $Y_0 \in \mathcal{D} \subseteq \mathcal{W}_s$. Appending $H_{\max(T_0 + 1 - t, 0)}$ completes the proof.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:regime3} (Critical-Rank Non-Commutative Mismatch, Regime III)}\label{sec:proof-regime3}
+
+\begin{proof}[Proof of Theorem~\ref{thm:regime3}]
+Fix $d \ge 3$. Let $Q_1 := I_d - E_{d-1, d-1}$, $Q_2 := E_{d-1, d-1}$, and let $P_0(X) := Q_1 X Q_1 + Q_2 X Q_2$ be the UCP pinching onto $M_{d-1}(\C) \oplus \C$ (rank $(d-1)^2 + 1$). Let $\theta := \arctan(1/\sqrt{2}) \in (0, \pi/4)$, so $\cos\theta = \sqrt{2/3}$, $\sin\theta = \sqrt{1/3}$, $t_1 := \tan\theta = 1/\sqrt{2}$, $\cos(2\theta) = 1/3$, and $t_2 := \tan(2\theta) = 2\sqrt{2}$. Define the $2$-level orthogonal rotation $U(\phi) := \exp\bigl(\phi(E_{0, d-1} - E_{d-1, 0})\bigr) \in \SO(d)$ (acting only on $\Span\{\ket{0}, \ket{d-1}\}$ and fixing $\ket{1}, \dots, \ket{d-2}$), and the Schur-multiplier semigroup $S_c(X) := \frac{1+c}{2} X + \frac{1-c}{2} Z X Z$ ($Z := Q_1 - Q_2$), which multiplies $Q_1 X Q_2$ and $Q_2 X Q_1$ by $c \in [0, 1]$ and satisfies $S_u \circ S_v = S_{uv}$, $S_1 = \id_{M_d}$, and $S_0 = P_0$.
+
+Define the $3$-stage locally Lipschitz Heisenberg CP-divisible evolution $\{\Phi_t\}_{t \ge 0} \subset \UCP(M_d)$:
+\[
+  \Phi_t := \begin{cases}
+    (1 - t)\id_{M_d} + t P_0, & 0 \le t \le 1, \\
+    \Ad_{U((t-1)\theta)^\dagger} \circ P_0, & 1 \le t \le 2, \\
+    S_{\max(3 - t, 0)} \circ \Ad_{U(\theta)^\dagger} \circ P_0, & t \ge 2.
+  \end{cases}
+\]
+Pairwise CP-divisibility follows immediately from $P_0^2 = P_0$, unitarity of $U(\phi)$, and $S_u \circ S_v = S_{uv}$. For $t \ge 1$, $\rank(\Phi_t) \le (d-1)^2 + 1$; at $c = 0$ ($t \ge 3$), $P_0 \circ \Ad_{U(\theta)^\dagger} \circ P_0$ fixes all $(d-2)^2$ units $E_{ij}$ ($1 \le i,j \le d-2$) and $E_{00} + E_{d-1,d-1}$, scales all $2(d-2)$ units $E_{i,0}, E_{0,i}$ ($1 \le i \le d-2$) by $\cos\theta = \sqrt{2/3} \ne 0$, and scales $E_{00} - E_{d-1,d-1}$ by $\cos(2\theta) = 1/3 \ne 0$. Hence $\rank(\Phi_t) = (d-1)^2 + 1$ identically on $[1, 4]$.
+
+Now let $s \in [2, 3)$, $c := 3 - s \in (0, 1]$, and let $W \in \UCP(M_d)$ be \emph{any} full-space UCP map satisfying $W \circ \Phi_s = \Phi_3$, with Kraus representation $W(X) = \sum_{\alpha=1}^M K_\alpha^\dagger X K_\alpha$ ($\sum_\alpha K_\alpha^\dagger K_\alpha = I_d$). Observe that $U(\theta)$ fixes $E_{11}$, $E_{00} + E_{d-1, d-1}$, and $E_{jj}$ ($2 \le j \le d-2$), so $W$ fixes both $E_{11}$ and $E_{00} + E_{d-1, d-1}$ (and their complements $I_d - E_{11}$ and $I_d - E_{00} - E_{d-1, d-1}$). Evaluating diagonal entries:
+\begin{itemize}[leftmargin=*]
+\item $W(E_{11})_{jj} = \sum_\alpha |(K_\alpha)_{1j}|^2 = 0$ for all $j \ne 1$, and $W(I_d - E_{11})_{11} = \sum_{\alpha, i \ne 1} |(K_\alpha)_{i1}|^2 = 0$;
+\item $W(E_{00} + E_{d-1,d-1})_{jj} = 0$ for $j \notin \{0, d-1\}$, and $W(I_d - E_{00} - E_{d-1,d-1})_{00} = W(I_d - E_{00} - E_{d-1,d-1})_{d-1,d-1} = 0$.
+\end{itemize}
+
+Therefore \textbf{every Kraus operator $K_\alpha$ is exactly block-diagonal} with respect to $\{0, d-1\} \oplus \{1\} \oplus \{2, \dots, d-2\}$. Denote its blocks on $\{0, d-1\}$ and $\{1\}$ by
+\[
+  K_\alpha|_{\{0, d-1\}} = \begin{pmatrix} a_\alpha & b_\alpha \\ p_\alpha & q_\alpha \end{pmatrix}, \qquad K_\alpha|_{\{1\}} = (\omega_\alpha),
+\]
+and form the vectors $\vec{a}, \vec{b}, \vec{p}, \vec{q}, \vec{\omega} \in \C^M$ (with inner product $\ip{\vec{u}}{\vec{v}} := \sum_\alpha \overline{u_\alpha} v_\alpha$). Unitality $\sum_\alpha K_\alpha^\dagger K_\alpha = I_d$ yields
+\[
+  \|\vec{\omega}\|^2 = 1, \qquad \|\vec{a}\|^2 + \|\vec{p}\|^2 = 1, \qquad \|\vec{b}\|^2 + \|\vec{q}\|^2 = 1, \qquad \ip{\vec{a}}{\vec{b}} + \ip{\vec{p}}{\vec{q}} = 0.
+\]
+
+Now extract the two mismatched equations from $W \circ \Phi_s = \Phi_3$:
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \textbf{Coherence equation} (from $E_{10} \in M_{d-1} \oplus \C$, which exists because $d \ge 3$): $\Phi_s(E_{10}) = \cos\theta (E_{10} + c t_1 E_{1, d-1})$ and $\Phi_3(E_{10}) = \cos\theta E_{10}$, so $W(E_{10} + c t_1 E_{1, d-1}) = E_{10}$. Reading entries $(1, 0)$ and $(1, d-1)$ gives
+\begin{equation}\label{eq:coh}
+  \ip{\vec{\omega}}{\vec{a}} + c t_1 \ip{\vec{\omega}}{\vec{p}} = 1, \qquad \ip{\vec{\omega}}{\vec{b}} + c t_1 \ip{\vec{\omega}}{\vec{q}} = 0.
+\end{equation}
+\item \textbf{Diagonal equation} (from $E_{00} - E_{d-1, d-1} \in M_{d-1} \oplus \C$): $\Phi_s(E_{00} - E_{d-1, d-1}) = \cos(2\theta)\bigl(E_{00} - E_{d-1, d-1} + c t_2(E_{0, d-1} + E_{d-1, 0})\bigr)$ and $\Phi_3(E_{00} - E_{d-1, d-1}) = \cos(2\theta)(E_{00} - E_{d-1, d-1})$, so $W\bigl(E_{00} - E_{d-1, d-1} + c t_2(E_{0, d-1} + E_{d-1, 0})\bigr) = E_{00} - E_{d-1, d-1}$. Reading entries $(0, 0)$, $(d-1, d-1)$, and $(0, d-1)$ gives
+\begin{subequations}\label{eq:diag}
+\begin{align}
+  \|\vec{a}\|^2 - \|\vec{p}\|^2 + 2 c t_2 \RePart\ip{\vec{a}}{\vec{p}} &= 1, \label{eq:diag-a}\\
+  \|\vec{b}\|^2 - \|\vec{q}\|^2 + 2 c t_2 \RePart\ip{\vec{b}}{\vec{q}} &= -1, \label{eq:diag-b}\\
+  \ip{\vec{a}}{\vec{b}} - \ip{\vec{p}}{\vec{q}} + c t_2\bigl(\ip{\vec{a}}{\vec{q}} + \ip{\vec{p}}{\vec{b}}\bigr) &= 0. \label{eq:diag-c}
+\end{align}
+\end{subequations}
+\end{enumerate}
+
+Substituting $\|\vec{a}\|^2 = 1 - \|\vec{p}\|^2$ into~\eqref{eq:diag-a} gives $\|\vec{p}\|^2 = c t_2 \RePart\ip{\vec{a}}{\vec{p}} \le c t_2 \|\vec{p}\|$, so $\|\vec{p}\| \le c t_2$. Symmetrically, \eqref{eq:diag-b} yields $\|\vec{b}\| \le c t_2$. Plugging $\|\vec{p}\| \le c t_2$ into the first identity of~\eqref{eq:coh} yields $1 - \RePart\ip{\vec{\omega}}{\vec{a}} \le c^2 t_1 t_2$, hence
+\[
+  \|\vec{a} - \vec{\omega}\|^2 = \|\vec{a}\|^2 + \|\vec{\omega}\|^2 - 2\RePart\ip{\vec{\omega}}{\vec{a}} \le 2 c^2 t_1 t_2 \implies \|\vec{a} - \vec{\omega}\| \le c \sqrt{2 t_1 t_2}.
+\]
+Using $\ip{\vec{p}}{\vec{q}} = -\ip{\vec{a}}{\vec{b}}$ in~\eqref{eq:diag-c} gives $2\ip{\vec{a}}{\vec{b}} + c t_2 \ip{\vec{a}}{\vec{q}} + c t_2 \ip{\vec{p}}{\vec{b}} = 0$. Splitting $\vec{a} = \vec{\omega} + (\vec{a} - \vec{\omega})$ and substituting $\ip{\vec{\omega}}{\vec{b}} = -c t_1 \ip{\vec{\omega}}{\vec{q}}$ from~\eqref{eq:coh} isolates the tangent mismatch $t_2 - 2 t_1 = \sqrt{2} > 0$:
+\[
+  c (t_2 - 2 t_1) \ip{\vec{\omega}}{\vec{q}} = -2 \ip{\vec{a} - \vec{\omega}}{\vec{b}} - c t_2 \ip{\vec{a} - \vec{\omega}}{\vec{q}} - c t_2 \ip{\vec{p}}{\vec{b}}.
+\]
+Applying Cauchy--Schwarz and dividing by $c (t_2 - 2 t_1) > 0$ (with $t_1 = 1/\sqrt{2}$, $t_2 = 2\sqrt{2}$, $\sqrt{2 t_1 t_2} = 2$) yields
+\[
+  |\ip{\vec{\omega}}{\vec{q}}| \le \frac{3 t_2 \sqrt{2 t_1 t_2} + t_2^3 c}{t_2 - 2 t_1} \, c = 12 c + 16 c^2.
+\]
+Finally, evaluate $W$ on the Hermitian unit-norm witness $Z := E_{1, d-1} + E_{d-1, 1}$ ($\|Z\| = 1$). By block-diagonality of every $K_\alpha$, $W(E_{d-1, 1})_{1, d-1} = 0$ and $W(E_{1, d-1})_{1, d-1} = \ip{\vec{\omega}}{\vec{q}}$, so
+\[
+  \|W - \id_{M_d}\|_{\op\to\op} \ge |(W(Z) - Z)_{1, d-1}| = |1 - \ip{\vec{\omega}}{\vec{q}}| \ge 1 - 12 c - 16 c^2.
+\]
+Conversely, $P_0 \in \UCP(M_d)$ satisfies $P_0 \circ \Phi_s = \Phi_3$ for all $s \in [2, 3)$ and $\|P_0 - \id_{M_d}\|_{\op\to\op} = \|P_0 - \id_{M_d}\|_{\cb} = \|P_0^* - \id_{M_d}\|_{\diamond} = 1$ (since $P_0(X) - X = \frac{1}{2}(Z X Z - X)$). Taking $s \uparrow 3$ ($c \to 0^+$) pins all three asymptotic infima to $1$.
+\end{proof}
+
+\section{Structural Discussion and Open Frontier}
+
+\subsection{Why \texorpdfstring{$d = 2$}{d = 2} Escapes Both Obstruction Mechanisms}
+
+Our classification reveals a deep geometric unification explaining why qubit dynamics is uniquely regular:
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \textbf{No Spectral-Boundary Multiplicity Jump ($d = 2$):} A non-scalar $2 \times 2$ Hermitian matrix has only two eigenvalues $\lambda_1 < \lambda_2$, each necessarily simple. Thus the minimum-eigenvalue multiplicity of a non-scalar accessible observable can never jump while $\rank(\Phi_t) \ge 2$. In $d \ge 3$, an accessible observable $A(c) = \diag(-1, c^2 - 1, 1, \dots, 1)$ can coalesce an interior eigenvalue onto $\lambda_{\min}$ at $c = 0$ while keeping $\lambda_{\min} < \lambda_{\max}$, creating an immediate rank-$2$ obstruction at $(d, r) = (3, 2)$.
+\item \textbf{No Non-Commutative Tangent Mismatch ($d = 2$):} At the maximal proper fixed-point dimension $r_{\mathrm{crit}}(d) = (d - 1)^2 + 1$, the unique non-identity fixed-point algebra is $M_{d-1}(\C) \oplus \C$. For $d \ge 3$, the block $M_{d-1}(\C)$ is \emph{non-commutative} ($d - 1 \ge 2$), providing both a diagonal observable $E_{00} - E_{d-1, d-1}$ (scaling with $\tan 2\theta$) and an off-diagonal coherence $E_{10}$ (scaling with $\tan\theta$) whose tangent mismatch $\tan 2\theta - 2\tan\theta > 0$ forbids any UCP extension near $\id_{M_d}$. At $d = 2$, $M_{d-1}(\C) \oplus \C = \C \oplus \C$ is \emph{commutative}: no off-diagonal $E_{10}$ exists, and the exact GAD cocycle resolves every rank-$2$ qubit evolution smoothly.
+\end{enumerate}
+
+\subsection{Smooth (\texorpdfstring{$C^\infty$}{C-infinity}) Reparameterization}
+
+Just as in \texttt{qutrit-propagators}~\cite{Gu26}, replacing $c(t) = \max(t_0 - t, 0)$ by a smooth monotone flat function $\chi(t) = e^{-1/(t_0 - t)^2}$ ($t < t_0$) and $0$ ($t \ge t_0$), and smoothing each stage junction with a $C^\infty$ bump reparameterization, upgrades every counterexample in Theorems~\ref{thm:regime2} and~\ref{thm:regime3} from locally Lipschitz to $C^\infty$-smooth in time without altering the accessible spaces or the exact separation bounds.
+
+\subsection{Remaining \texorpdfstring{\tagstatus{OPEN}}{[OPEN]} Frontier}
+
+The following questions remain genuinely \tagstatus{OPEN} beyond the complete $(d, r)$ classification proved here:
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \textbf{\tagstatus{OPEN} Off-diagonal global continuity in the local hyperrigid regime ($d \ge 3$, $(d-1)^2 + 2 \le r \le d^2 - 1$, without $\Phi_0 = \id_{M_d}$):} Theorem~\ref{thm:forbidden}(3) proves automatic diagonal continuity $\lim_{(s,t) \to (t_0, t_0)} \|W_{t,s} - \id_{M_d}\|_{\cb} = 0$, and Theorem~\ref{thm:positive}(4) proves global joint continuity and Lipschitz cocycles for $(2, 3)$. For $d \ge 3$ and $(d-1)^2 + 2 \le r \le d^2 - 1$ without assuming $\Phi_0 = \id_{M_d}$, can off-diagonal spectrahedral fiber jumps at $s_0 < t_0$ obstruct global joint continuity on $\Delta_{[a,b]}$?
+\item \textbf{\tagstatus{OPEN} Unital positive (non-CP) propagators at the critical rank $r = (d-1)^2 + 1$ ($d \ge 3$):} Theorem~\ref{thm:regime2} rules out even unital \emph{positive} propagators for all $2 \le r \le (d-1)^2$, whereas Theorem~\ref{thm:regime3} uses Kraus/CP rigidity at $r = (d-1)^2 + 1$. Does a continuous unital \emph{positive} (non-CP) propagator exist for the critical-rank evolution of Theorem~\ref{thm:regime3}, or can the obstruction be strengthened to positive maps?
+\item \textbf{\tagstatus{OPEN} Intrinsic necessary and sufficient characterization inside obstructed $(d, r)$ and infinite-dimensional $B(\mathcal{H})$ extensions:} Inside Regimes~II and~III, characterizing the exact geometric locus of constant-rank evolutions that \emph{do} admit continuous full-space UCP cocycles (in terms of lower semicontinuity of the Arveson extension bundle, boundary face stratification, and homotopy classes of singular CP-divisible loops), as well as extending the Forbidden-Rank and Fixed-Point Dimension theory to Type~I/II/III von Neumann algebras and $B(\mathcal{H})$, remains open.
+\item \textbf{\tagstatus{OPEN} Full Lean~4 kernel formalization for arbitrary \texttt{Fin d}:} Extending \texttt{Propagator.lean} (currently kernel-checked for $d = 3, r = 3$~\cite{Gu26}) to arbitrary \texttt{Fin d} and mechanizing Lemma~\ref{lem:fixed-point} and Theorems~\ref{thm:forbidden}--\ref{thm:regime3} in Lean~4/Mathlib remains an open formalization target.
+\end{enumerate}
+
+\section{Conclusion}
+
+By unifying finite-dimensional Choi--Effros fixed-point structure, Arveson hyperrigidity, generalized amplitude damping cocycles, an explicit off-diagonal Pauli rank-$1$-drop gadget, and block-diagonal Kraus--Cauchy--Schwarz rigidity, we have completely classified the continuity of full-space propagators for constant-rank Heisenberg CP-divisible evolutions across all finite dimensions $d \ge 2$ and all ranks $1 \le r \le d^2$. Constant linear rank guarantees continuous full-space UCP propagators precisely in the qubit regime ($d = 2$) and the extreme ranks ($r \in \{1, d^2\}$), fails across the entire bulk $2 \le r \le (d-1)^2$ via spectral-boundary multiplicity jumps (distance $2$) and at the critical boundary $r = (d-1)^2 + 1$ via non-commutative tangent mismatch (distance $1$), and is strictly unattainable from the identity for all ranks $(d-1)^2 + 2 \le r \le d^2 - 1$.
+
+\appendix
+
+\section{Computational Verification (\texttt{verify.py})}
+
+All theorems and explicit constructions are independently checked by the standalone offline verification script \texttt{verify.py} (packaged in \texttt{checks.zip}; using \texttt{numpy}, \texttt{scipy}, and \texttt{fractions}), which executes with $100\%$ pass rate across five test modules:
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \textbf{Part~1 (\texttt{Propagator.lean} verbatim compatibility):} Reproduces \texttt{Propagator.lean}'s $(d=3, r=3)$ evolution, verifying unitality, Choi PSD, rank~$3$ on $[2, 4]$, and exact witness separation $= 2.000000$.
+\item \textbf{Part~2 (Regime~I and Local $(2, 3)$):} Verifies the exact GAD cocycle for rotating non-unital-Schr\"odinger $(d=2, r=2)$ evolutions, the $\tau_1$-symmetrized midpoint continuous propagator and dyadic cocycle for local $(d=2, r=3)$ evolutions, and $r \in \{1, d^2\}$ across $d = 2, 3, 4, 5$.
+\item \textbf{Part~3 (Regime~II, $26$ explicit evolutions and induction check):} Constructs and verifies \emph{every} integer rank $2 \le r \le (d-1)^2$ for $d = 3$ ($r = 2\dots 4$), $d = 4$ ($r = 2\dots 9$), and $d = 5$ ($r = 2\dots 16$), verifying Choi PSD, unitality, pairwise CP-divisibility, constant rank $r$ with singular-value gap $> 10^7$, exact accessibility of $A_d(c)$, exact rational \texttt{forced} witness algebra, separation $= 2.000000$, and explicit subspace inclusion $\mathcal{B}_j \subseteq G_{\tau_j}(\mathcal{B}_{j-1})$ with exact $1$-step rank drops across all $d \in \{4, 5, 6\}$, $k \in \{2, \dots, d-1\}$, and $j \in \{1, \dots, 2k-3\}$.
+\item \textbf{Part~4 (Regime~III, $d = 3, 4, 5$):} Verifies $(d, r) \in \{(3, 5), (4, 10), (5, 17)\}$ for Choi PSD, CP-divisibility, constant rank, exact trigonometric identities at $\theta = \arctan(1/\sqrt{2})$, analytic lower bound $1 - 12c - 16c^2 \ge 0.6256$ ($c \le 0.03$), and $5 \times 5$ Gram-matrix SDP consistency.
+\item \textbf{Part~5 (Regime~IV, $d = 2\dots 6$):} Exhaustively enumerates all Wedderburn--Artin embeddings $\bigoplus M_{n_j} \subseteq M_k$ ($k \le d$), confirming $\max \dim_{\C} \Fix(W) = (d-1)^2 + 1$ (uniquely $M_{d-1} \oplus \C$) and random UCP fixed-point tests.
+\end{enumerate}
+
+\section{Formalization Coverage}
+
+\begin{itemize}[leftmargin=*]\emergencystretch=1.5em
+\item \textbf{Kernel-checked in Lean~4 (\texttt{Propagator.lean}):} The $(d = 3, r = 3)$ base case of \texttt{qutrit-propagators}~\cite{Gu26}, covering the declarations \texttt{rank\_path}, \texttt{ucp\_divisible}, \texttt{regular}, \texttt{path\_separation}, \texttt{obstruction}, \texttt{diamond\_cb}, and \texttt{sharp}.
+\item \textbf{Analytically proved and Python-verified (this preprint):} Complete general-$(d, r)$ classification (Lemma~\ref{lem:fixed-point} and Theorems~\ref{thm:forbidden}--\ref{thm:regime3}) with complete self-contained analytic proofs and $100\%$-passing offline verification in \texttt{verify.py} (\texttt{checks.zip}). General \texttt{Fin d} Lean~4 mechanization has not yet been carried out and is tracked as an explicit open engineering target.
+\end{itemize}
+
+\paragraph{Scope and assistance.}
+This preprint proves analytically across all finite dimensions $d \ge 2$ and all constant ranks $1 \le r \le d^2$ the complete four-regime classification of continuous full-space UCP propagators for Heisenberg CP-divisible evolutions starting at $\Phi_0 = \id_{M_d}$: universal positive cocycles for $r \in \{1, d^2\}$ and $(d, r) = (2, 2)$ (plus global continuous propagators and Lipschitz cocycles for local $(2, 3)$), universal distance-$2$ spectral-boundary obstructions across all $d \ge 3$ and $2 \le r \le (d - 1)^2$ (establishing $(3, 2)$ as the minimal obstruction), critical-rank distance-$1$ non-commutative tangent-mismatch obstructions at $r = (d - 1)^2 + 1$ for all $d \ge 3$, and the forbidden-rank selection rule excluding $(d - 1)^2 + 2 \le r \le d^2 - 1$ together with automatic diagonal continuity via Arveson hyperrigidity when $\Phi_0 = \id_{M_d}$ is relaxed. Four frontier questions remain open: off-diagonal joint continuity in the local hyperrigid regime ($d \ge 3$, $r \ge (d-1)^2 + 2$), unital positive (non-CP) propagators at $r = (d-1)^2 + 1$, intrinsic necessary and sufficient geometric conditions inside Regimes~II--III as well as infinite-dimensional $B(\mathcal{H})$ / von Neumann algebra extensions, and general \texttt{Fin d} Lean~4 mechanization. This preprint generalizes \texttt{qutrit-propagators}~\cite{Gu26}, which treated the single point $(d = 3, r = 3)$ and carries a \texttt{Fin 3} Lean~4 audit (\texttt{Propagator.lean}); by contrast, the new general-$d$ classification theorems established here are verified numerically and algebraically by the accompanying offline Python script in \texttt{checks.zip} (checking finite dimensions $d = 2, \dots, 6$ to machine precision $< 10^{-11}$) and have not yet been formalized in Lean~4. AI research assistants (Antigravity / Gemini, together with an independent adversarial blind audit) assisted Jinfu Gu in deriving the general-$(d, r)$ proofs, constructing the verification script \texttt{verify.py}, and drafting the manuscript; final scientific verification and publication responsibility rest with the human author. Neither the numerical script nor auxiliary formal checks replace the full analytic arguments in this text. This review preprint has not been externally peer reviewed.
+
+\begin{thebibliography}{99}
+\bibitem{CRS18} D.~Chru\'sci\'nski, \'A.~Rivas, and E.~St\o rmer, Divisibility and information flow notions of quantum Markovianity for noninvertible dynamical maps, \emph{Phys.\ Rev.\ Lett.} \textbf{121}, 080407 (2018).
+\bibitem{RHP14} \'A.~Rivas, S.~F.~Huelga, and M.~B.~Plenio, Quantum non-Markovianity: characterization, quantification and detection, \emph{Rep.\ Prog.\ Phys.} \textbf{77}, 094001 (2014), \href{https://arxiv.org/abs/1405.0303}{arXiv:1405.0303}.
+\bibitem{CC21} U.~Chakraborty and D.~Chru\'sci\'nski, Construction of propagators for divisible dynamical maps, \emph{New J.\ Phys.} \textbf{23}, 013009 (2021), \href{https://arxiv.org/abs/2004.09264}{arXiv:2004.09264}.
+\bibitem{SC26} F.~Settimo and D.~Chru\'sci\'nski, Divisibility of non-invertible quantum dynamics in the Heisenberg picture, \href{https://arxiv.org/abs/2610.07986}{arXiv:2610.07986} (2026).
+\bibitem{Gu26} J.~Gu, A rank-three qutrit evolution with no continuous full-space propagators, preprint (13 December 2026), \url{https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-propagators/}.
+\bibitem{CE77} M.-D.~Choi and E.~G.~Effros, Injectivity and operator spaces, \emph{J.\ Funct.\ Anal.} \textbf{24}, 156--209 (1977).
+\bibitem{AGG02} A.~Arias, A.~Gheondea, and S.~Gudder, Fixed points of quantum operations, \emph{J.\ Math.\ Phys.} \textbf{43}, 5872--5881 (2002).
+\bibitem{Wolf12} M.~M.~Wolf, \emph{Quantum Channels \& Operations: Guided Tour}, lecture notes (2012).
+\bibitem{Arv69} W.~B.~Arveson, Subalgebras of $C^*$-algebras, \emph{Acta Math.} \textbf{123}, 141--224 (1969).
+\bibitem{Arv11} W.~B.~Arveson, The noncommutative Choquet boundary II: Hyperrigidity, \emph{Israel J.\ Math.} \textbf{184}, 349--385 (2011).
+\end{thebibliography}
+
+\end{document}

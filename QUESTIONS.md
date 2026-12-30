@@ -1295,3 +1295,69 @@ For a fixed periodic spectral filter and full computational readout on an open c
 Jinfu Gu · Preprint · 13 December 2026
 
 [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/ising-readout-crossover.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/ising-readout-crossover/#cite)
+
+## UP26-001 · Arbitrary-dimension squashed entanglement · 任意维退相位最大纠缠与广义 Bell 对角态压缩纠缠
+
+How do exact affinity-Holevo duality, strict double separation, and partition renormalization govern squashed entanglement in arbitrary dimension d ≥ 2?
+
+Across all dimensions d ≥ 2, squashed entanglement of dephased maximally entangled states obeys a d-ary quantum affinity-Holevo duality and a universal double strict separation E_D = E_R < E_sq < E_F via twirled Petz recovery and (d+1)-dimensional coherent extensions, together with a Mobius partition-renormalization cocycle and Weyl-Heisenberg convolution bounds. Analytically proved for arbitrary finite d ≥ 2 dephased maximally entangled, maximally correlated, isotropic, and Weyl-Heisenberg Bell-diagonal families; S_d-covariant mixed bulk tightening is numerically verified (Table 1). Exact optimal measures for d ≥ 3, near-pure logarithmic prefactors, and no-cardinality bounds for d ≥ 3 remain open.
+
+[Exact Affinity-Holevo Duality, Universal Double Separation, Partition Renormalization, and Weyl-Heisenberg Squashing Bounds for Arbitrary-Dimension Dephased Maximally Entangled and Bell-Diagonal States](https://gjf-web.github.io/Jinfu-Gu-Research/general-dephased-squashing/) <br>
+Jinfu Gu · Review preprint · 30 December 2026
+
+[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/general-dephased-squashing.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/general-dephased-squashing/#cite)
+
+## UP26-002 · Arbitrary-rank hidden spectrum inversion · Born 加权量子比特系综中任意有限秩隐藏谱的可辨识性与逆稳定性
+
+Which arbitrary-rank hidden spectra collide under Born-weighted qubit readout, and how does local inverse Holder stability scale with rank r ≥ 2?
+
+For every finite rank r ≥ 2, uniform-reference recovery has universal exponent α_ref(r) = 1/2 with exact Bloch-ball constant 3/(2(r-1)(2r+3)), single-gap geometric collisions occur in exactly floor((r-2)^2/4) disjoint pairs, two-level spectra are globally identifiable across all ranks, exact local exponents for r = 2..5 are (1/2, 1/5, 1/11, 1/19), and degree-4 p = 0 annihilation forces α(r) ≤ 1/(2*floor((r+3)/2)+5) = O(1/r) → 0. Applies to Born-weighted normalized 2x2 complex product-covariance Wishart (qubit-ensemble) laws of arbitrary finite positive rank r ≥ 2. Matching lower bounds for the sharp conjecture α(r) = 1/(4r-1) at r ≥ 6, non-single-gap global collision classification at r ≥ 6, and higher visible readout dimension d_Q ≥ 3 remain open.
+
+[Universal Identifiability, Collision Families, and Local Inverse Holder Stability for Arbitrary-Rank Hidden Spectra in Born-Weighted Qubit Ensembles](https://gjf-web.github.io/Jinfu-Gu-Research/arbitrary-rank-hidden-spectra/) <br>
+Jinfu Gu · Review preprint · 30 December 2026
+
+[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/arbitrary-rank-hidden-spectra.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/arbitrary-rank-hidden-spectra/#cite)
+
+## UP26-003 · Non-uniform and noisy quantum partial search · 非均匀分块、多目标与含噪预言机下的量子部分搜索输运几何
+
+How do non-uniform block partitions, multiple targets, and faulty oracles modify the transport lower bound and phase transitions of quantum partial search?
+
+Multi-target partitions collapse exactly to effective block sizes N_eff_k = N_k/m_k, obeying a K-block orthogonal speed law and a non-asymptotic fractional-knapsack barrier matched by a zero-query Householder-reweighted RBM-GRK schedule with a dominant-block phase transition at N_eff_max = N_eff/2 and a faulty-oracle quadratic-to-linear collapse at p_c = Theta((N_eff - N_eff_max)^(-1/2)). Proved for arbitrary finite non-uniform block partitions (N_1,...,N_K), arbitrary per-block target counts (m_1,...,m_K), x-independent mixed noise, and unflagged stochastic faulty oracles. Closing the O(1) constant gap on dispersed multi-tier partitions, exact integer optimality on irregular finite partitions, and the full-register depolarizing linear-branch prefactor remain open.
+
+[Generalized Reference-Space Transport Geometry for Non-Uniform, Multi-Target, and Noisy Quantum Partial Search](https://gjf-web.github.io/Jinfu-Gu-Research/general-partial-search/) <br>
+Jinfu Gu · Review preprint · 30 December 2026
+
+[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/general-partial-search.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/general-partial-search/#cite)
+
+## UP26-004 · Arbitrary-dimension CP-divisible propagators · 任意维数与常秩 Heisenberg CP 可除演化连续全空间传播子的完备分类
+
+For which finite dimensions d ≥ 2 and constant ranks 1 ≤ r ≤ d^2 do continuous Heisenberg CP-divisible evolutions from the identity admit continuous full-space UCP propagators?
+
+All pairs (d, r) partition into four regimes: (I) r in {1, d^2} and all qubit ranks (d = 2) are unobstructed; (II) every d ≥ 3 and 2 ≤ r ≤ (d-1)^2 admits a locally Lipschitz counterexample with every unital positive propagator at distance 2 from id (minimal obstruction (3, 2), not (3, 3)); (III) critical rank r = (d-1)^2 + 1 exhibits a non-commutative tangent mismatch forcing UCP distance infimum 1; (IV) ranks (d-1)^2 + 2 ≤ r ≤ d^2 - 1 are strictly forbidden from Φ_0 = id by the maximal proper fixed-point dimension bound (d-1)^2 + 1. Complete classification across all finite d ≥ 2 and 1 ≤ r ≤ d^2 starting from Φ_0 = id. Off-diagonal spectral-polytope fiber jumps when relaxing Φ_0 = id, whether non-CP unital positive propagators can bypass the critical-rank mismatch at r = (d-1)^2 + 1, exact geometric characterization inside Regimes II/III, and infinite-dimensional B(H) extensions remain open.
+
+[Complete Dimension-Rank Classification of Continuous Full-Space Propagators for Heisenberg CP-Divisible Quantum Evolutions](https://gjf-web.github.io/Jinfu-Gu-Research/general-cp-divisible-propagators/) <br>
+Jinfu Gu · Review preprint · 30 December 2026
+
+[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/general-cp-divisible-propagators.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/general-cp-divisible-propagators/#cite)
+
+## UP26-005 · General graph-state and 3D RHG MBQC fidelity gap · 一般图态、高维簇态格点与三维 RHG 架构 MBQC 保真度算符普适谱隙分类
+
+Which finite graph states, D-dimensional cluster lattices, and 3D RHG fault-tolerant architectures sustain a size-independent spectral gap for the average MBQC fidelity operator?
+
+Universal stabilizer diagonalization establishes a uniform-marginal dichotomy V_0(G, O) = {emptyset} strictly separated from XY-gflow by a 7-vertex witness, a universal size-independent XY-gflow sandwich (1 - η)^2/4 ≤ Δ ≤ (1 - η_min)/2 with no degree or planarity restriction, D-dimensional Pascal-Lucas stretched-exponential convergence 2^(-Omega(L^(log_2 D))), a complete 3D RHG classification (syndrome-retained q_v ≡ 0 and isolated cell Δ_6 ≈ 0.48771838), and four sharp collapse obstructions including degree-3 planar bipartite trees with Δ ≤ (2/π)^k → 0. Covers arbitrary finite simple graphs G = (V, E), output subsets O, D-dimensional hypercubic cluster lattices, 3D RHG lattices, and reflection-invariant angle measures. Single-site localization on non-XY-gflow uniform-marginal graphs (150/150 numerical zero-counterexample), thermodynamic-limit physical bulk gap on fully measured 3D RHG, and adaptive or non-Pauli coherent noise extensions remain open.
+
+[Universal Spectral Gap Classification of the Average Measurement-Based Fidelity Operator on General Graph States, Higher-Dimensional Cluster Lattices, and 3D RHG Fault-Tolerant Architectures](https://gjf-web.github.io/Jinfu-Gu-Research/general-graph-mbqc-gap/) <br>
+Jinfu Gu · Review preprint · 30 December 2026
+
+[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/general-graph-mbqc-gap.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/general-graph-mbqc-gap/#cite)
+
+## UP26-006 · Noisy and decohering quantum repeater scheduling · 含噪退相干多跳量子中继的纯化-交换顺序、排队控制优序与非对称复用相界
+
+How do noisy two-qubit gates, finite memory coherence T_2 < ∞, and asymmetric links govern purification-vs-swapping order and FIFO/LIFO multiplexing phase boundaries in multi-hop quantum repeaters?
+
+Noisy gates and memory decay break ideal Werner monotonicity at an exact quartic gate threshold p_g^inf ≈ 0.95320890 and golden-ratio coherence horizon γ_crit(1) = (3/4)(sqrt(5)-1), reversing PtS and StP; every causal pairing policy satisfies sample-path majorization FIFO ≺ σ ≺ LIFO with dilute LIFO breakdown γ_c^LIFO(M) → 3/7 and cutoff-driven LIFO↔FIFO transitions, mapped onto trapped-ion, neutral-atom, and NV/SiV platforms with a two-branch 5σ experimental falsification protocol. Covers noisy two-qubit depolarizing gates, finite exponential memory decoherence γ = exp(-Δt/T_2), arbitrary memory multiplicity M, asymmetric links (p_L, p_R), and Pauli-twirled chain/tree repeater protocols. Arbitrary 2D non-tree routing networks, continuous-time joint MDPs with finite classical latency, and untwirled anisotropic or non-Markovian stretched-exponential phase boundaries remain open.
+
+[Exact Scheduling Phase Boundaries in Noisy and Decohering Multi-Hop Quantum Repeaters: Purification Order, Queueing Majorization, and Asymmetric Multiplexing](https://gjf-web.github.io/Jinfu-Gu-Research/noisy-repeater-scheduling/) <br>
+Jinfu Gu · Review preprint · 30 December 2026
+
+[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/noisy-repeater-scheduling.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/noisy-repeater-scheduling/#cite)

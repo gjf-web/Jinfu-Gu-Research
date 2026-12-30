@@ -1,0 +1,687 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype,booktabs,enumitem,array,tabularx}
+\usepackage[margin=23mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{
+  pdftitle={Universal Spectral Gap Classification of the Average Measurement-Based Fidelity Operator on General Graph States, Higher-Dimensional Cluster Lattices, and 3D RHG Fault-Tolerant Architectures},
+  pdfauthor={Jinfu Gu}
+}
+\emergencystretch=1.2em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Odd}{\operatorname{Odd}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\CZ}{\mathrm{CZ}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\braket}[2]{\langle #1 \vert #2\rangle}
+\newcommand{\ketbra}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\Ophys}{\Omega^{\mathrm{phys}}}
+\newcommand{\lphys}{\lambda^{\mathrm{phys}}}
+\newcommand{\Fmbqc}{\bar{F}_{\mathrm{MBQC}}}
+\newcommand{\btheta}{\boldsymbol{\theta}}
+\newcommand{\bmvec}{\mathbf{m}}
+\newcommand{\brvec}{\mathbf{r}}
+\newcommand{\bxvec}{\mathbf{x}}
+\newcommand{\byvec}{\mathbf{y}}
+\newcommand{\bzvec}{\mathbf{z}}
+\newcommand{\bavec}{\mathbf{a}}
+\newcommand{\bvvec}{\mathbf{v}}
+\newcommand{\bone}{\mathbf{1}}
+\newcommand{\tagproved}{\textup{[\textsc{Proved}]}}
+\newcommand{\tagnum}{\textup{[\textsc{Numerically Verified}]}}
+\newcommand{\tagopen}{\textup{[\textsc{Open}]}}
+
+\title{Universal Spectral Gap Classification of the Average Measurement-Based Fidelity Operator on General Graph States, Higher-Dimensional Cluster Lattices, and 3D RHG Fault-Tolerant Architectures}
+\author{Jinfu Gu}
+\date{\small Review preprint \quad 30 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The average measurement-based quantum computation (MBQC) fidelity operator $\Ophys_{G,O,\mu}$ relates the resource-state fidelity of a noisy graph state $\ket{G}$ to its output-averaged computational fidelity under single-qubit measurements on $M = V \setminus O$ with retained output qubits $O \subseteq V$. Prior exact spectral-gap analyses were restricted to one-dimensional chains ($\Delta = 1/4$; Stephen and Foss-Feig, 2026) and two-dimensional open rectangular cluster grids with last-column outputs and uniform $XY$-plane measurement angles ($\Delta \in [1/4, 1/2]$, converging to $1/2$ as $2^{-\lfloor L/4\rfloor - 3}$ on $L \times L$ squares; Gu, 2026, formalized in \texttt{Cluster.lean}). Here we establish a comprehensive mathematical classification of the spectral gap $\Delta(G, O, \mu) = 1 - \lambda_2(\Ophys_{G,O,\mu})$ across arbitrary finite simple graphs $G = (V, E)$, arbitrary output subsets $O \subseteq V$, arbitrary $D$-dimensional hypercubic cluster lattices, three-dimensional Raussendorf--Harrington--Goyal (RHG) fault-tolerant cluster lattices, and non-uniform or correlated measurement-angle distributions $\mu$.
+
+First (\textbf{Theorem~\ref{thm:diag}}, \textup{[PROVED]}), we show that for \emph{every} finite graph $(G, O)$ and \emph{every} coordinate-reflection-invariant joint angle distribution $\mu$ (allowing arbitrary inter-site correlations and nontrivial bulk parity-check stabilizers $\mathcal{V}_0(G,O) \neq \{\emptyset\}$), $\Ophys_{G,O,\mu}$ commutes with the entire stabilizer group and diagonalizes identically in the graph-state basis $\{Z(s)\ket{G}\}$. We characterize uniform ideal outcome marginals by the exact algebraic dichotomy $\mathcal{V}_0(G,O) = \{\emptyset\}$, prove it is strictly weaker than $XY$-generalized flow ($XY$-gflow) via an explicit 7-vertex witness, and derive exact $\F_2$-linear-image and disjoint-subcube formulas for all eigenvalues under independent reflection-invariant angles $c_v = \E[\cos^2\theta_v]$. Second (\textbf{Theorem~\ref{thm:gflow}}, \textup{[PROVED]}), we prove that on \emph{every} finite $XY$-gflow graph $(G, O)$ (unrestricted degree or topology) and every product reflection-invariant distribution with bias $\eta = \max_{v \in M} \lvert\E[\cos 2\theta_v]\rvert < 1$, single-site $X_v/Y_v$ Pauli errors strictly attain the spectral gap and satisfy the sharp, size-independent sandwich $\frac{(1-\eta)^2}{4} \le \Delta(G,O,\mu) \le \min_{v \in M}\min(c_v, 1-c_v)$ (specializing to $\frac{1}{4} \le \Delta \le \frac{1}{2}$ at uniform angles $\eta = 0$). On $D$-dimensional hypercubic cluster lattices $L^{\times D}$ ($D \ge 2$), a multidimensional Pascal--Lucas moving-front injectivity theorem yields stretched-exponential convergence $\frac{1-\eta}{2} - \Delta(L^{\times D}, O, \mu) \le \frac{1-\eta}{2}\bigl(\frac{1+\eta}{2}\bigr)^{\Omega(L^{\log_2 D})}$, revealing dimensional acceleration governed by the Sierpinski--Lucas exponent $\log_2 D$. On the 3D RHG fault-tolerant cluster lattice, we prove that syndrome-retained architectures ($O = O_{\mathrm{final}} \cup O_{\mathrm{anc}}$) and single-layer open slabs ($T_z = 1$) achieve exact zero return probability $q_v \equiv 0$ and the optimal size-independent gap $\Delta \equiv (1-\eta)/2$ ($\equiv 1/2$ at uniform angles with zero finite-size deficit), whereas all-bulk-measured slabs ($T_z \ge 2$, $O = O_{\mathrm{final}}$) generate pure-$X$ topological 3-cell stabilizers in $\mathcal{V}_0$; on the isolated 6-face RHG unit cell, we compute the exact closed-form gap $\Delta_{\mathrm{RHG\text{-}cell}} = \sum_{n=0}^{\infty}(\mu_n - \mu_{n+1})(\mu_n^5 - \mu_{n+1}^5) \approx 0.48771838$, proving spontaneous $X/Y$ spectral splitting even under uniform $XY$-angles. Third (\textbf{Theorem~\ref{thm:obstructions}}, \textup{[PROVED]}), we construct sharp gap-closing obstructions demonstrating that angle concentration ($\eta \to 1$), blind disconnected components, high-degree output hubs ($K_{1,k}$), and even connected, planar, bipartite, maximum-degree-3 comb trees $F_k$ collapse the spectral gap exponentially as $\Delta \le (2/\pi)^k \to 0$. These results establish $XY$-gflow and non-degenerate equatorial angle spread as the sharp structural foundation of scale-uniform MBQC fidelity certification.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+In measurement-based quantum computation (MBQC), universal quantum processing is driven by adaptive single-qubit measurements on an entangled stabilizer resource state $\ket{G}$ associated with a finite simple graph $G = (V, E)$, leaving an unmeasured output register $O \subseteq V$ while measuring $M = V \setminus O$ in the equatorial ($XY$) plane of the Bloch sphere. A central benchmarking question---formulated in exact operator form by Stephen and Foss-Feig~\cite{SF26}---is how tightly the standard resource-state fidelity $F_S(\rho) = \bra{G}\rho\ket{G}$ of a noisy state $\rho$ controls its average MBQC output fidelity $\Fmbqc(\rho) = \Tr(\rho\,\Ophys_{G,O,\mu})$.
+
+Because $\Ophys_{G,O,\mu}$ is positive semidefinite with $0 \preceq \Ophys_{G,O,\mu} \preceq I$ and top eigenstate $\ket{G}$ of eigenvalue $1$, the resource and computational fidelities satisfy the exact two-sided spectral comparison
+\[
+F_S(\rho) \;\le\; \Tr\!\left(\rho\,\Ophys_{G,O,\mu}\right) \;\le\; F_S(\rho) + (1 - \Delta)\big(1 - F_S(\rho)\big),
+\]
+where $\Delta(G, O, \mu) := 1 - \lambda_2(\Ophys_{G,O,\mu})$ is the spectral gap below $1$. Equivalently,
+\[
+1 - \Fmbqc(\rho) \;\ge\; \Delta(G, O, \mu)\,\big(1 - F_S(\rho)\big).
+\]
+A uniform, system-size-independent gap $\Delta \ge \Delta_0 > 0$ guarantees that computational infidelity scales within a constant factor of resource infidelity across all noisy states, whereas a collapsing gap $\Delta \to 0$ signals the existence of orthogonal error states that become asymptotically invisible to the averaged MBQC fidelity benchmark.
+
+Prior work left the general graph-theoretic, higher-dimensional, fault-tolerant, and non-uniform-angle classification completely open:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item Stephen and Foss-Feig~\cite{SF26} derived the fidelity operator framework and proved $\Delta = 1/4$ on 1D cluster chains of length $N > 2$ under uniform $XY$-plane angles.
+\item Gu~\cite{Gu26} (\texttt{cluster-fidelity-gap}, formalized in Lean~4 in \texttt{Cluster.lean}) solved open 2D $n \times m$ rectangular cluster grids with last-column output $O$ and uniform angles, proving $1/4 \le \Delta_{n,m} \le 1/2$ via single-site $X$-error localization and exponential convergence $0 \le \frac{1}{2} - \Delta_{L,L} \le 2^{-\lfloor L/4\rfloor - 3}$ on $L \times L$ squares.
+\end{itemize}
+
+Both prior proofs relied heavily on one-dimensional column-by-column recurrence symmetries specific to rectangular open grids and uniform $c_v = 1/2$ angle weights, leaving three decisive mathematical questions unanswered:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+\item \textbf{Arbitrary Graphs and Non-Uniform Angles:} Does a uniform spectral gap survive on arbitrary graph topologies (unbounded degree, non-planar, non-layered) with arbitrary output sets $O$ and biased or correlated angle distributions $\mu$? What is the exact graph-theoretic criterion separating constant-gap regimes from gap collapse?
+\item \textbf{Higher-Dimensional and Fault-Tolerant 3D RHG Lattices:} How does the gap converge on $D$-dimensional hypercubic cluster lattices ($D \ge 3$), and what happens on the three-dimensional Raussendorf--Harrington--Goyal (RHG) topological fault-tolerant cluster lattice~\cite{RHG06,RHG07}, where bulk 6-qubit cell stabilizers violate uniform measurement marginals?
+\item \textbf{Sharp Breakdown Boundaries:} Can a connected, bounded-degree graph family under uniform $XY$-plane measurements experience exponential gap collapse $\Delta \to 0$ once $XY$-gflow fails?
+\end{enumerate}
+
+This paper resolves all three questions with complete proofs and identifies the exact remaining open frontier. Tables~\ref{tab:contributions} and~\ref{tab:prior} summarize our main contributions and compare them directly against prior work.
+
+\begin{table}[p]
+\centering
+\caption{Summary of main results, exact hypotheses, and verification status.}
+\label{tab:contributions}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.55cm}>{\raggedright\arraybackslash}p{2.65cm}@{}}
+\toprule
+\textbf{Result} & \textbf{Exact Mathematical Statement} & \textbf{Hypotheses / Scope} & \textbf{Status \& Location} \\
+\midrule
+\textbf{Theorem~\ref{thm:diag}(a)} & Universal stabilizer commutation $K(a)\Ophys_{G,O,\mu}K(a) = \Ophys_{G,O,\mu}$ and exact graph-basis diagonalization & Any finite simple graph $G$, any $O \subseteq V$, any coordinate-reflection-invariant joint distribution $\mu$ (allowing correlations and $\mathcal{V}_0 \neq \{\emptyset\}$) & \textup{[PROVED]} Sec.~\ref{sec:proof-thm1}; \texttt{verify.py} Test~02 \\
+\addlinespace
+\textbf{Theorem~\ref{thm:diag}(b)--(c)} & Exact dichotomy $p_{\bmvec}^{\mathrm{ideal}} \equiv 2^{-\lvert M\rvert} \Leftrightarrow \mathcal{V}_0(G,O) = \{\emptyset\} \Leftrightarrow \rank(H(D)^T)=\lvert M\rvert\,\forall D$; strict separation $XY\text{-gflow} \subsetneq \{\mathcal{V}_0 = \{\emptyset\}\}$ (7-vertex witness); exact $\lambda(s)=\Prob_D(s\in \im(H(D)^T))$ and disjoint-subcube formula for $q_v(\mu)$; exact variational upper bound for $r_v \neq 0$ & Arbitrary $(G,O)$ with $\mathcal{V}_0(G,O)=\{\emptyset\}$; independent $\mu_v$ with $r_v = 0$ (and arbitrary $r_v \neq 0$ for upper bound) & \textup{[PROVED]} Sec.~\ref{sec:proof-thm1}; \texttt{verify.py} Tests~01, 03, 04 \\
+\addlinespace
+\textbf{Theorem~\ref{thm:gflow}(a)} & Universal $XY$-gflow single-site localization $\Delta(G,O,\mu) = \min_{v\in M}\min(c_v,1-c_v)(1-q_v(\mu))$, universal return bound $q_v(\mu) \le (1+\eta)/2$, and sharp size-independent sandwich $\frac{(1-\eta)^2}{4} \le \Delta \le \min_{v\in M}\min(c_v,1-c_v)$ (recovering $\frac{1}{4} \le \Delta \le \frac{1}{2}$ at $\eta = 0$) & Any finite simple graph $(G, O)$ admitting an $XY$-gflow $(g, \prec)$ (arbitrary degree/topology); independent $\mu_v$ with $r_v = 0$, $\eta < 1$ & \textup{[PROVED]} Sec.~\ref{sec:proof-thm2a}; \texttt{verify.py} Test~05 \\
+\addlinespace
+\textbf{Theorem~\ref{thm:gflow}(b)} & Stretched-exponential dimensional acceleration on $D$-dimensional hypercubic cluster lattices $L^{\times D}$: $q_{\brvec,t}(\mu) \le \bigl(\frac{1+\eta}{2}\bigr)^{\max(\lfloor L/4\rfloor+2,\, D^{\lfloor\log_2\lfloor(L+1)/8\rfloor\rfloor})}$ ($L \ge 7$), giving $\frac{1-\eta}{2}-\Delta(L^{\times D},O,\mu) \le \frac{1-\eta}{2}\bigl(\frac{1+\eta}{2}\bigr)^{((L+1)/16)^{\log_2 D}}$ & Any $D \ge 2$, open hypercubic cluster $L^{\times D}$ with face output $O=\{t=L-1\}$, product symmetric $\mu$ ($\eta < 1$) & \textup{[PROVED]} Sec.~\ref{sec:proof-thm2b}; \texttt{verify.py} Test~06 \\
+\addlinespace
+\textbf{Theorem~\ref{thm:gflow}(c)} & Exact 3D RHG classification: (i)~syndrome-retained RHG ($O=O_{\mathrm{final}}\cup O_{\mathrm{anc}}$) and $T_z=1$ open RHG satisfy $q_v \equiv 0$ and $\Delta \equiv \frac{1-\eta}{2}$ ($\equiv 1/2$ at $\eta=0$, zero finite-size deficit); (ii)~multi-layer bulk-measured RHG ($T_z \ge 2, O=O_{\mathrm{final}}$) has $\mathcal{V}_0 \neq \{\emptyset\}$ causing exponential divergence of naive $\widetilde{\Omega}$; (iii)~isolated 6-face RHG cell has exact closed-form gap $\Delta_{\mathrm{RHG\text{-}cell}} = \sum_{n\ge 0}(\mu_n-\mu_{n+1})(\mu_n^5-\mu_{n+1}^5) \approx 0.48771838$, spontaneous $X/Y$ splitting, and near-$X$ slope $\frac{5}{6}\delta$; (iv)~18-qubit $\mathcal{L}_{\mathrm{RHG}}(1,1,2)$ cell-induced gap depression to $0.254 \pm 0.013$ with $>5\sigma$ $X/Y$ split & 3D RHG lattice $\mathcal{L}_{\mathrm{RHG}}(L_x, L_y, T_z)$ across all three operational regimes & \textup{[PROVED]} (i)--(iii), \textup{[NUMERICALLY VERIFIED]} (iv), Sec.~\ref{sec:proof-thm2c}; \texttt{verify.py} Test~07 \\
+\addlinespace
+\textbf{Theorem~\ref{thm:obstructions}} & Four sharp gap-closing obstructions: (a)~deterministic/concentrated equatorial angle $\Delta = 0$ whenever $\deg_G(v) \ge 1$ or $\phi_0 \notin \{0, \pi\}\pmod{2\pi}$ (including pure-$X$ RHG $\Delta = 0$), and $\Delta \le \min_v \frac{1-\lvert\E[e^{2i\theta_v}]\rvert}{2} \to 0$ under $\mathcal{V}_0 = \{\emptyset\}$; (b)~blind disconnected components ($\Delta = 0$); (c)~star hub $K_{1,k}$ collapse $\Delta \le (2/\pi)^k$; (d)~connected, planar, bipartite, max-degree-3 comb tree $F_k$ collapse $\Delta \le (2/\pi)^k$ (with exact $k=1$ equality $1-\lambda(Z_w) = 2/\pi$) & Arbitrary $(G,O)$ (with $\deg_G(v) \ge 1$ or $\phi_0 \notin \{0,\pi\}\pmod{2\pi}$ in (a)); uniform $XY$-angles on $K_{1,k}$ and $F_k$ for (c)--(d) & \textup{[PROVED]} Sec.~\ref{sec:proof-thm3}; \texttt{verify.py} Test~08 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Comparison with primary prior literature.}
+\label{tab:prior}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.35cm}>{\raggedright\arraybackslash}p{3.65cm}>{\raggedright\arraybackslash}p{3.55cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Primary Source} & \textbf{Prior Result} & \textbf{Restricted Assumption(s)} & \textbf{Advance in This Paper} \\
+\midrule
+Stephen \& Foss-Feig (2026)~\cite{SF26} & Introduced $\Omega(\btheta)$, spectral bounds on $F_S(\rho)$ vs.\ $\Fmbqc(\rho)$, exact $\Delta = 1/4$ for 1D cluster chains ($N > 2$) & 1D cluster chains; uniform $XY$-plane angles; uniform-marginal regime $\mathcal{V}_0 = \{\emptyset\}$ & Full general-graph classification (Theorems~\ref{thm:diag}--\ref{thm:obstructions}), non-uniform/correlated angles, $D$-dimensional lattices, 3D RHG, and bounded-degree obstructions \\
+\addlinespace
+Gu (2026), \texttt{cluster-fidelity-gap} (\texttt{Cluster.lean})~\cite{Gu26} & Stabilizer diagonalization, single-site $X$-error attainment, $\Delta_{n,m} \in [1/4, 1/2]$ on open 2D $n \times m$ rectangles, and $0 \le \frac{1}{2}-\Delta_{L,L} \le 2^{-\lfloor L/4\rfloor-3}$ & Locked to 2D open rectangular grids, last-column output, and uniform $c_v = 1/2$ angles & Extends single-site attainment and sharp bounds to \emph{all} finite $XY$-gflow graphs and biased angles $\eta < 1$; accelerates 2D rate to $2^{-\Omega(L^{\log_2 D})}$ in $D$ dimensions; classifies 3D RHG and degree-3 collapse \\
+\addlinespace
+Browne--Kashefi--Mhalla--Perdrix (2007)~\cite{BKMP07}; Mhalla--Perdrix (2008)~\cite{MP08} & Characterized $XY$-gflow as necessary and sufficient for uniformly stepwise deterministic $XY$-MBQC & Focused on determinism of quantum computation, not spectral gaps of averaged fidelity operators & Proves $XY$-gflow is a universal \emph{spectral-gap guarantee} ($\Delta \ge (1-\eta)^2/4$), separates $XY$-gflow strictly from uniform marginals $\mathcal{V}_0=\{\emptyset\}$, and links gflow failure to exponential gap collapse \\
+\addlinespace
+Raussendorf--Harrington--Goyal (2006, 2007)~\cite{RHG06,RHG07} & Introduced 3D RHG fault-tolerant cluster state and bulk 6-qubit topological cell checks & Studied fault-tolerant thresholds under fixed $X$/$Z$ measurements, not averaged $XY$-MBQC fidelity gap & Resolves exact spectral gap across syndrome-retained RHG ($\equiv (1-\eta)/2$), isolated 6-face cell ($\approx 0.487718$), pure-$X$ limit ($\Delta=0$), and multi-cell $X/Y$ splitting \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Mathematical Setup and Notation}\label{sec:setup}
+
+Let $G = (V, E)$ be a finite simple undirected graph with vertex set $V$ ($\lvert V\rvert = N$) and symmetric zero-diagonal adjacency matrix $A \in \F_2^{V \times V}$. For any subset $U \subseteq V$, denote its odd neighborhood by $\Odd_G(U) := \{v \in V : \lvert N_G(v) \cap U\rvert \equiv 1 \pmod 2\} = \supp(A \bone_U)$. Let $O \subseteq V$ be the set of unmeasured \textbf{output qubits} and $M := V \setminus O$ the set of \textbf{measured qubits} ($M \neq \emptyset$). We partition $A$ into blocks
+\[
+A = \begin{pmatrix} A_{MM} & A_{MO} \\ A_{OM} & A_{OO} \end{pmatrix}.
+\]
+
+\subsection{Graph States and Stabilizer Basis}\label{sec:setup-basis}
+
+Let $q(x) := \sum_{\{u,v\} \in E} x_u x_v \pmod 2$ for $x \in \F_2^V$, and let $U_G := \prod_{\{u,v\} \in E} \CZ_{u,v} = \diag((-1)^{q(x)})$ in the computational basis. The ideal graph state is
+\[
+\ket{G} := U_G \ket{+}^{\otimes V} = \frac{1}{\sqrt{2^N}} \sum_{x \in \F_2^V} (-1)^{q(x)} \ket{x}.
+\]
+Its stabilizer generators are $K_v := X_v \prod_{u \in N_G(v)} Z_u = U_G X_v U_G^\dagger$ ($v \in V$), and for every $a \in \F_2^V$ the stabilizer element
+\[
+K(a) := \prod_{v \in V} K_v^{a_v} = U_G X(a) U_G^\dagger = (-1)^{q(a)} Z(Aa) X(a)
+\]
+is Hermitian, unitary, and satisfies $K(a)K(b) = K(a+b)$ and $K(a)\ket{G} = \ket{G}$. At each vertex $v \in V$, the local Pauli factor of $K(a)$ is determined by $(a_v, (Aa)_v) \in \F_2^2$: $(0,0) \mapsto I_v$, $(0,1) \mapsto Z_v$, $(1,0) \mapsto X_v$, and $(1,1) \mapsto Y_v$ (up to the real global phase $\epsilon(a) \in \{\pm 1\}$ fixed by $K(a) = \epsilon(a) \bigotimes_{v \in V} P_v(a_v, (Aa)_v)$).
+
+The \textbf{graph-state orthonormal basis} of $(\C^2)^{\otimes V}$ is $\{\ket{G_s} := Z(s)\ket{G} : s \in \F_2^V\}$. Each basis vector satisfies the exact eigenvalue relation
+\[
+K(a) \ket{G_s} = (-1)^{s \cdot a} \ket{G_s} \qquad (\forall a, s \in \F_2^V),
+\]
+and single-site Pauli errors at $v \in V$ act as basis permutations up to global phase:
+\[
+Z_v \ket{G} = \ket{G_{e_v}}, \qquad X_v \ket{G} = \ket{G_{A e_v}}, \qquad Y_v \ket{G} = i \ket{G_{A e_v + e_v}}.
+\]
+This matches {\small\texttt{Cluster.graph}}, {\small\texttt{Cluster.basis}}, {\small\texttt{Cluster.K}}, {\small\texttt{Cluster.site\_K}}, and {\small\texttt{Cluster.X\_graph}} in {\small\texttt{Cluster.lean}}~\cite{Gu26} verbatim.
+
+\subsection{The Physical Average MBQC Fidelity Operator}\label{sec:setup-op}
+
+Each measured qubit $v \in M$ is measured along an equatorial ($XY$-plane) axis at angle $\theta_v \in [0, 2\pi)$, with observable $O_v(\theta_v) := \cos\theta_v\, X_v + \sin\theta_v\, Y_v$ and outcome projectors $\Pi_{m_v}(\theta_v) := \frac{1}{2}\bigl(I_v + (-1)^{m_v} O_v(\theta_v)\bigr)$ for $m_v \in \F_2$. For an outcome string $\bmvec \in \F_2^M$, write $\Pi_{\bmvec}(\btheta) := \bigl(\bigotimes_{v \in M} \Pi_{m_v}(\theta_v)\bigr) \otimes I_O$.
+
+On the ideal graph state $\ket{G}$, outcome $\bmvec$ occurs with probability $p_{\bmvec}^{\mathrm{ideal}}(\btheta) := \bra{G} \Pi_{\bmvec}(\btheta) \ket{G}$, preparing the normalized pure output state $\ket{\psi_{\bmvec}^{\mathrm{ideal}}(\btheta)} = (p_{\bmvec}^{\mathrm{ideal}}(\btheta))^{-1/2} \braket{\bmvec(\btheta)}{G}$ on $O$ whenever $p_{\bmvec}^{\mathrm{ideal}}(\btheta) > 0$. For an arbitrary noisy resource state $\rho$ on $V$, the outcome-averaged output fidelity at fixed angles $\btheta$ is
+\[
+F_{\mathrm{MBQC}}(\rho; \btheta) = \sum_{\bmvec:\, p_{\bmvec}^{\mathrm{ideal}}(\btheta) > 0} \bra{\psi_{\bmvec}^{\mathrm{ideal}}(\btheta)} \bra{\bmvec(\btheta)} \rho \ket{\bmvec(\btheta)} \ket{\psi_{\bmvec}^{\mathrm{ideal}}(\btheta)} = \Tr\!\left(\rho\,\Ophys_{G, O}(\btheta)\right),
+\]
+where the \textbf{physical MBQC fidelity operator} at fixed angles $\btheta$ is
+\[
+\Ophys_{G, O}(\btheta) := \sum_{\bmvec \in \F_2^M:\, p_{\bmvec}^{\mathrm{ideal}}(\btheta) > 0} \frac{1}{p_{\bmvec}^{\mathrm{ideal}}(\btheta)}\, \Pi_{\bmvec}(\btheta) \ketbra{G} \Pi_{\bmvec}(\btheta).
+\]
+Because the terms in this sum are mutually orthogonal rank-$1$ projectors onto the unit vectors $(p_{\bmvec}^{\mathrm{ideal}})^{-1/2} \Pi_{\bmvec}(\btheta)\ket{G}$, we have $0 \preceq \Ophys_{G,O}(\btheta) \preceq I$ and $\Ophys_{G,O}(\btheta)\ket{G} = \ket{G}$ for \emph{every} $(G, O, \btheta)$.
+
+Given any probability distribution $\mu$ on $[0, 2\pi)^M$, the \textbf{averaged physical MBQC fidelity operator} is
+\[
+\Ophys_{G, O, \mu} := \E_{\btheta \sim \mu}\!\left[\Ophys_{G, O}(\btheta)\right],
+\]
+and its \textbf{spectral gap} is
+\[
+\Delta(G, O, \mu) := 1 - \max_{\ket{\psi} \perp \ket{G},\, \|\psi\|=1} \bra{\psi} \Ophys_{G, O, \mu} \ket{\psi} \;\in\; [0, 1].
+\]
+We contrast $\Ophys_{G, O, \mu}$ with the \textbf{naive uniform-marginal operator}
+\[
+\widetilde{\Omega}_{G, O, \mu} := \E_{\btheta \sim \mu}\!\left[2^{\lvert M\rvert} \sum_{\bmvec \in \F_2^M} \Pi_{\bmvec}(\btheta) \ketbra{G} \Pi_{\bmvec}(\btheta)\right],
+\]
+which coincides identically with $\Ophys_{G,O,\mu}$ if and only if $p_{\bmvec}^{\mathrm{ideal}}(\btheta) = 2^{-\lvert M\rvert}$ $\mu$-almost surely.
+
+For an independent product distribution $\mu = \bigotimes_{v \in M} \mu_v$, we define the single-site trigonometric moments
+\[
+c_v := \E_{\mu_v}[\cos^2\theta_v], \qquad 1 - c_v = \E_{\mu_v}[\sin^2\theta_v], \qquad r_v := \E_{\mu_v}[\cos\theta_v \sin\theta_v],
+\]
+the per-site equatorial concentration $\eta_v := \lvert\E_{\mu_v}[e^{2i\theta_v}]\rvert = \sqrt{(2c_v - 1)^2 + 4 r_v^2} \in [0, 1]$, and the global angle concentration
+\[
+\eta := \max_{v \in M} \eta_v, \qquad \eta_{\min} := \min_{v \in M} \eta_v.
+\]
+When $\mu_v$ is reflection-invariant ($\theta_v \stackrel{d}{=} -\theta_v$), $r_v = 0$ and $\eta_v = \lvert 2c_v - 1\rvert = \lvert\E_{\mu_v}[\cos 2\theta_v]\rvert$.
+
+\subsection{Blind Stabilizers and $XY$-Generalized Flow ($XY$-Gflow)}\label{sec:setup-gflow}
+
+We define the \textbf{valid stabilizer support set} and the \textbf{blind bulk stabilizer set}:
+\begin{align*}
+\mathcal{V}(G, O) &:= \bigl\{ a \in \F_2^V : \forall v \in M,\; a_v = 0 \implies (Aa)_v = 0 \bigr\},\\
+\mathcal{V}_0(G, O) &:= \bigl\{ U \subseteq M : \Odd_G(U) \subseteq U \bigr\} \;\cong\; \bigl\{ a \in \mathcal{V}(G, O) : a_O = 0 \text{ and } (Aa)_O = 0 \bigr\}.
+\end{align*}
+Following Browne--Kashefi--Mhalla--Perdrix~\cite{BKMP07}, the pair $(G, O)$ admits an \textbf{$XY$-generalized flow ($XY$-gflow)} $(g, \prec)$ if there exist a map $g : M \to 2^V$ and a strict partial order $\prec$ on $V$ such that for every $v \in M$:
+\begin{itemize}[leftmargin=2.4em,itemsep=2pt]
+\item[\textbf{(G1)}] $w \in g(v) \implies v \prec w$ (hence $v \notin g(v)$);
+\item[\textbf{(G2)}] $w \in \Odd_G(g(v)) \setminus \{v\} \implies v \prec w$;
+\item[\textbf{(G3)}] $v \in \Odd_G(g(v))$.
+\end{itemize}
+A \textbf{causal flow} $(f, \prec)$ (Danos and Kashefi~\cite{DK06}) is the special case $\lvert g(v)\rvert = 1$, $g(v) = \{f(v)\}$.
+
+\section{Main Results}\label{sec:results}
+
+\begin{theorem}[Universal Stabilizer Diagonalization \& Syndrome Reduction for Arbitrary $(G, O, \mu)$; \textup{[PROVED]}]\label{thm:diag}
+Let $G = (V, E)$ be any finite simple graph and $O \subseteq V$ any output subset with $M = V \setminus O \neq \emptyset$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=4pt]
+\item \textbf{Universal Symmetry Diagonalization (Correlated $\mu$ and Arbitrary $\mathcal{V}_0$).} Suppose $\mu$ is any probability distribution on $[0, 2\pi)^M$ that is \textbf{coordinate-reflection invariant}, i.e., for every $a \in \F_2^M$, the reflected random vector $((-1)^{a_v}\theta_v)_{v \in M}$ has the same joint law $\mu$ as $(\theta_v)_{v \in M}$ (allowing arbitrary correlations among magnitudes $\lvert\theta_v\rvert$ and arbitrary $\mathcal{V}_0(G, O)$). Then for every $a \in \F_2^V$,
+\[
+K(a)\,\Ophys_{G, O, \mu}\,K(a) = \Ophys_{G, O, \mu}.
+\]
+Consequently, $\Ophys_{G, O, \mu}$ is \textbf{exactly diagonal} in the graph-state orthonormal basis $\{\ket{G_s}\}_{s \in \F_2^V}$, with eigenvalues
+\[
+\lphys_{G, O, \mu}(s) = \E_{\btheta \sim \mu}\!\left[\sum_{\bmvec:\, p_{\bmvec}^{\mathrm{ideal}}(\btheta) > 0} \frac{\bigl\lvert\bra{G} Z(s)\,\Pi_{\bmvec}(\btheta) \ket{G}\bigr\rvert^2}{p_{\bmvec}^{\mathrm{ideal}}(\btheta)}\right] \;\in\; [0, 1], \qquad \lphys_{G, O, \mu}(0) = 1.
+\]
+
+\item \textbf{Exact Uniform-Marginal Dichotomy and Separation from $XY$-Gflow.} The following three conditions are equivalent:
+\begin{enumerate}[label=\textup{\arabic*.},leftmargin=1.8em,itemsep=2pt]
+\item $p_{\bmvec}^{\mathrm{ideal}}(\btheta) = 2^{-\lvert M\rvert}$ for every $\bmvec \in \F_2^M$ and every $\btheta \in [0, 2\pi)^M$ (so $\Ophys_{G, O, \mu} = \widetilde{\Omega}_{G, O, \mu}$ for every $\mu$);
+\item $\mathcal{V}_0(G, O) = \{\emptyset\}$;
+\item For every $D \in \F_2^M$, the $\lvert V\rvert \times \lvert M\rvert$ matrix $H(D)^T := \begin{pmatrix} A_{MM} + \diag(D) \\ A_{OM} \end{pmatrix}$ has full column rank $\lvert M\rvert$ over $\F_2$.
+\end{enumerate}
+Every $(G, O)$ admitting an $XY$-gflow satisfies $\mathcal{V}_0(G, O) = \{\emptyset\}$, whereas the converse fails strictly: there exists a $7$-vertex graph with $\lvert O\rvert = 2$ satisfying $\mathcal{V}_0(G, O) = \{\emptyset\}$ that admits no $XY$-gflow.
+
+\item \textbf{Exact Combinatorial Spectrum, Disjoint-Subcube Formula, and Non-Symmetric Upper Bound.} Assume $\mathcal{V}_0(G, O) = \{\emptyset\}$ and let $\mu = \bigotimes_{v \in M} \mu_v$ be an independent product distribution.
+\begin{enumerate}[label=\textup{\arabic*.},leftmargin=1.8em,itemsep=3pt]
+\item If $r_v = 0$ for all $v \in M$, let $D_v \sim \mathrm{Bernoulli}(1 - c_v)$ be independent binary random variables ($v \in M$). Then $\Ophys_{G, O, \mu}$ is diagonal in $\{\ket{G_s}\}$ with exact eigenvalues
+\[
+\lambda_{G, O, \mu}(s) = \Prob_{D \sim \mu}\!\left(s \in \im\big(H(D)^T\big)\right) \qquad (\forall s \in \F_2^V).
+\]
+For every $v \in M$, the single-site return probability $q_v(\mu) := \Prob_{D \sim \mu}\bigl(e_v \in \im(H(D)^T)\bigr)$ is independent of $D_v$, satisfies the exact pairwise-disjoint subcube sum (over $\mathcal{F}_v := \{\emptyset \neq U \subseteq M \setminus \{v\} : \Odd_G(U) \setminus U = \{v\}\}$)
+\[
+q_v(\mu) = \sum_{\substack{\emptyset \neq U \subseteq M \setminus \{v\} \\ \Odd_G(U) \setminus U = \{v\}}} \prod_{\substack{u \in U:\\ \deg_{G[U]}(u) \text{ even}}} c_u \prod_{\substack{u \in U:\\ \deg_{G[U]}(u) \text{ odd}}} (1 - c_u),
+\]
+and yields the exact single-site Pauli eigenvalues
+\[
+\lambda(Z_v\ket{G}) = q_v(\mu), \qquad 1 - \lambda(X_v\ket{G}) = (1 - c_v)\bigl(1 - q_v(\mu)\bigr), \qquad 1 - \lambda(Y_v\ket{G}) = c_v\bigl(1 - q_v(\mu)\bigr).
+\]
+\item For \emph{arbitrary} (possibly non-symmetric, $r_v \neq 0$) independent $\mu_v$, set $\phi_v := \frac{1}{2}\arg\E_{\mu_v}[e^{2i\theta_v}]$; then the single-site equatorial test state $O_v(\phi_v)\ket{G} \perp \ket{G}$ yields the exact variational upper bound
+\[
+\Delta(G, O, \mu) \;\le\; \min_{v \in M} \frac{1 - \eta_v}{2}\Bigl(1 - \E_{\mu}\bigl[P_v(\btheta_{M \setminus \{v\}})\bigr]\Bigr) \;\le\; \min_{v \in M} \frac{1 - \eta_v}{2},
+\]
+where $P_v(\btheta_{M \setminus \{v\}}) := \bra{G} Z_v\,\Ophys_{G,O}(\btheta)\,Z_v \ket{G} \in [0, 1]$ is independent of $\theta_v$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Universal Constant Spectral Gap on Arbitrary $XY$-Gflow Graphs, Higher-Dimensional Cluster Lattices, and 3D RHG Classification; \textup{[PROVED]} for \textup{(a)}, \textup{(b)}, \textup{(c.1)--(c.3)}; \textup{[NUMERICALLY VERIFIED]} for \textup{(c.4)}]\label{thm:gflow}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=4pt]
+\item \textbf{Universal $XY$-Gflow Localization and Sharp Size-Independent Bounds \textup{[PROVED]}.} Let $(G, O)$ be \emph{any} finite simple graph admitting an $XY$-gflow $(g, \prec)$ (no restriction on vertex degree, planarity, bipartiteness, or output geometry) and let $\mu = \bigotimes_{v \in M} \mu_v$ be any independent distribution with $r_v = 0$ and $\eta = \max_{v \in M} \lvert 2c_v - 1\rvert < 1$. Then:
+\begin{enumerate}[label=\textup{\arabic*.},leftmargin=1.8em,itemsep=2pt]
+\item \emph{(Single-site Pauli attainment)} The spectral gap is strictly attained by a single-site $X_v$ or $Y_v$ Pauli error:
+\[
+\Delta(G, O, \mu) = \min_{v \in M} \min(c_v, 1 - c_v)\,\bigl(1 - q_v(\mu)\bigr).
+\]
+\item \emph{(Universal return bound)} For every $v \in M$, either $S_g(e_v) := \{u \in M : v \in g(u)\} = \emptyset$ and $q_v(\mu) = 0$, or every $\prec$-maximal vertex $u^*(v) \in S_g(e_v)$ belongs to $\bigcap_{U \in \mathcal{F}_v} U$ and enforces
+\[
+q_v(\mu) \;\le\; \max\!\bigl(c_{u^*(v)},\, 1 - c_{u^*(v)}\bigr) \;\le\; \frac{1 + \eta}{2}.
+\]
+\item \emph{(Sharp universal gap interval)} Independently of $\lvert V\rvert$, maximum degree, or graph topology,
+\[
+\frac{(1 - \eta)^2}{4} \;\le\; \Delta(G, O, \mu) \;\le\; \min_{v \in M} \min(c_v, 1 - c_v) \;\le\; \frac{1 - \eta_{\min}}{2}.
+\]
+Both bounds are sharp: the lower bound is attained on every 1D cluster chain $P_L$ ($L \ge 3$) with uniform $c_v \equiv (1+\eta)/2$, and the upper bound on depth-$1$ graphs and syndrome-retained 3D RHG lattices. In particular, at uniform angles ($\eta = 0$), \textbf{every finite $XY$-gflow graph satisfies} $\frac{1}{4} \le \Delta(G, O, \mathrm{unif}) \le \frac{1}{2}$.
+\end{enumerate}
+
+\item \textbf{Dimensional Acceleration on $D$-Dimensional Hypercubic Cluster Lattices $L^{\times D}$ \textup{[PROVED]}.} Let $D \ge 2$ and let $G = [0, L-1]^{D-1} \times [0, L-1]$ be the $D$-dimensional open hypercubic cluster lattice with output face $O = \{(\bxvec, L-1)\}$ and independent symmetric angles $\mu$ ($\eta < 1$). Then for every measured site $(\brvec, t) \in M$ ($0 \le t \le L-2$),
+\[
+q_{\brvec, t}(\mu) \;\le\; \left(\frac{1 + \eta}{2}\right)^{\lvert\mathcal{A}(\brvec, t)\rvert},
+\]
+where for all $L \ge 7$ (and with $\lvert\mathcal{A}(\brvec, t)\rvert \ge \lfloor L/4\rfloor + 2$ for all $L \ge 2$, recovering \texttt{Cluster.lean} at $D=2, \eta=0$), the Pascal--Lucas moving-front index set satisfies
+\[
+\lvert\mathcal{A}(\brvec, t)\rvert \;\ge\; \max\!\left(\lfloor L/4\rfloor + 2,\; D^{\lfloor \log_2 \lfloor (L+1)/8 \rfloor \rfloor}\right) \;>\; \left(\frac{L + 1}{16}\right)^{\log_2 D}.
+\]
+Consequently, for homogeneous bias $c_v \equiv (1 \pm \eta)/2$, the spectral gap converges stretched-exponentially to its optimal ceiling $\frac{1-\eta}{2}$ with Sierpinski--Lucas dimensional exponent $\log_2 D$:
+\[
+0 \;\le\; \frac{1 - \eta}{2} - \Delta(L^{\times D}, O, \mu) \;\le\; \frac{1 - \eta}{2}\left(\frac{1 + \eta}{2}\right)^{((L+1)/16)^{\log_2 D}} \qquad (L \ge 7).
+\]
+In particular, at uniform angles ($\eta = 0$), $0 \le \frac{1}{2} - \Delta(L^{\times 3}, O, \mathrm{unif}) \le \frac{1}{2} \cdot 2^{-\Omega(L^{\log_2 3})}$ in 3D ($\log_2 3 \approx 1.585$) and $2^{-\Omega(L^2)}$ in 4D.
+
+\item \textbf{Exact Spectral Gap Classification of the 3D RHG Fault-Tolerant Cluster Lattice.} Let $\mathcal{L}_{\mathrm{RHG}}(L_x, L_y, T_z)$ be the open 3D Raussendorf--Harrington--Goyal cluster lattice on integer coordinates $(x, y, z) \in [0, 2L_x] \times [0, 2L_y] \times [0, T_z]$ with $(x\bmod 2)+(y\bmod 2)+(z\bmod 2) \in \{1, 2\}$ and nearest-neighbor $\ell_1$-distance-$1$ edges. Partition vertices into final time slice $O_{\mathrm{final}} = \{z = T_z\}$, intra-slice syndrome ancillas $O_{\mathrm{anc}} = \{(x,y,z) \equiv (1,1,0) \text{ or } (0,0,1) \pmod 2\}$, and inter-slice data qubits $V_{\mathrm{data}} = V \setminus O_{\mathrm{anc}}$.
+\begin{enumerate}[label=\textup{\arabic*.},leftmargin=1.8em,itemsep=3pt]
+\item \emph{(Syndrome-Retained \& Single-Layer RHG---Exact Zero-Deficit Optimal Gap, \textup{[PROVED]})} For every $L_x, L_y, T_z \ge 1$ with $O = O_{\mathrm{final}} \cup O_{\mathrm{anc}}$, and also for every single-layer open slab $T_z = 1$ with $O = O_{\mathrm{final}}$, the graph admits an exact causal flow, satisfies $q_v(\mu) \equiv 0$ identically for every $v \in M$, and achieves
+\[
+\Delta(\mathcal{L}_{\mathrm{RHG}}, O, \mu) = \min_{v \in M}\min(c_v, 1 - c_v) = \frac{1 - \eta}{2}
+\]
+(identically $\Delta \equiv 1/2$ at uniform angles for all lattice sizes, with zero finite-size deficit).
+\item \emph{(All-Bulk-Measured Multi-Layer RHG---Topological Cell Obstruction, \textup{[PROVED]})} For $T_z \ge 2$ and $O = O_{\mathrm{final}}$, closed bulk primal $6$-face cubes and dual $6$-edge cubes (plus boundary-truncated dual cells at $T_z = 2$) generate pure-$X$ stabilizers $K(C) = \bigotimes_{v \in C} X_v \in \mathcal{V}_0(\mathcal{L}_{\mathrm{RHG}}, O_{\mathrm{final}})$. The naive operator $\widetilde{\Omega}$ is invalid with exponentially diverging top eigenvalue $\lambda_{\max}(\widetilde{\Omega}) \ge (1 + c^6)^{N_{\mathrm{disj\text{-}cells}}}$, whereas $\Ophys$ remains graph-basis-diagonal by Theorem~\ref{thm:diag}(a).
+\item \emph{(Isolated $6$-Face 3D RHG Unit Cell---Exact Closed-Form Spectrum \& Spontaneous $X/Y$ Splitting, \textup{[PROVED]})} On an isolated $k$-face pure-$X$ cell ($\lvert M\rvert = k$ faces, $\lvert O\rvert$ edges each bordering two faces, $\ker(A_{OM}) = \{0, \bone_M\}$; $k = 6$ for the 3D RHG primal/dual cube) under uniform $XY$-angles, letting $\mu_n := 4^{-n}\binom{2n}{n}$, the exact single-site Pauli eigenvalues are
+\begin{align*}
+\lphys(X_f) &= 1 - \sum_{n=0}^{\infty}(\mu_n - \mu_{n+1})\bigl(\mu_n^{k-1} - \mu_{n+1}^{k-1}\bigr),\\
+\lphys(Y_f) &= \sum_{n=0}^{\infty}(\mu_n - \mu_{n+1})\mu_n^{k-1}, \qquad \lphys(Z_f) = \sum_{n=0}^{\infty}(\mu_n - \mu_{n+1})\mu_{n+1}^{k-1},
+\end{align*}
+and the exact spectral gap is strictly attained by a single-site $X_f$ error:
+\[
+\Delta_k = \sum_{n=0}^{\infty}(\mu_n - \mu_{n+1})\bigl(\mu_n^{k-1} - \mu_{n+1}^{k-1}\bigr) \;\in\; \left(\frac{1}{2} - \frac{1}{2^k},\, \frac{1}{2}\right).
+\]
+For the $6$-face 3D RHG cell ($k = 6$), $\Delta_{\mathrm{RHG\text{-}cell}} = \Delta_6 \approx 0.4877183839 \in (31/64, 1/2)$, with strict spontaneous $X/Y$ spectral splitting $\lphys(X_f) \approx 0.51228162 > \lphys(Y_f) \approx 0.50457183 > \lphys(Z_f) \approx 0.01685344$ even at uniform $XY$-angles. In the near-$X$ fault-tolerant limit ($\theta_v \in \{-\epsilon, +\epsilon\}$, $\delta = \sin^2\epsilon \to 0$), the cell parity check reduces the gap by the exact factor $\frac{k-1}{k}$: $\Delta_k(\delta) = \frac{k-1}{k}\delta + O(\delta^2)$ ($\frac{5}{6}\delta$ for $k = 6$).
+\item \emph{(Multi-Cell $18$-Qubit RHG Numerical Benchmark, \textup{[NUMERICALLY VERIFIED]})} On all-bulk-measured $\mathcal{L}_{\mathrm{RHG}}(1, 1, 2)$ ($N = 18, \lvert O\rvert = 5, \dim\ker A_{V,M} = 4$), $120$ antithetic uniform-$XY$ samples yield $1 - \lphys(X_{(1,0,0)}) = 0.2539 \pm 0.0132$ versus $1 - \lphys(Y_{(1,0,0)}) = 0.3654 \pm 0.0120$---nearly halving the gap relative to syndrome-retained RHG ($1/2$) with a $>5\sigma$ ($5.1\sigma$) spontaneous $X/Y$ spectral split.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sharp Gap-Closing Obstructions and Breakdown of Constant-Gap Certification; \textup{[PROVED]}]\label{thm:obstructions}
+The spectral gap $\Delta(G, O, \mu)$ collapses to zero along four sharp structural boundaries:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=4pt]
+\item \textbf{Equatorial Angle Concentration ($\eta \to 1$).} For any $(G, O)$ and any vertex $v \in M$ measured at a deterministic equatorial angle $\theta_v \equiv \phi_0$ ($\eta_v = 1$) such that \textbf{$\deg_G(v) \ge 1$ or $\phi_0 \notin \{0, \pi\} \pmod{2\pi}$}, one has $\Ophys_{G,O}(\btheta)(O_v(\phi_0)\ket{G}) = O_v(\phi_0)\ket{G}$ identically and $\lvert\bra{G} O_v(\phi_0) \ket{G}\rvert = \lvert\cos\phi_0\rvert\,\bone_{\deg_G(v)=0} < 1$, so the unit orthogonal component of $O_v(\phi_0)\ket{G}$ against $\ket{G}$ (namely $O_v(\phi_0)\ket{G}$ itself whenever $\deg_G(v) \ge 1$, and $\pm Y_v\ket{G}$ when $\deg_G(v) = 0$, $\phi_0 \notin \{0,\pi\}\pmod{2\pi}$) is a $+1$-eigenstate of $\Ophys_{G,O,\mu}$ orthogonal to $\ket{G}$, giving $\Delta(G, O, \mu) = 0$ identically (in particular, on every graph without isolated measured vertices---including all connected graphs and all 3D RHG lattices---the pure-$X$ measurement point $\theta_v \equiv 0$ has $\Delta = 0$). The guard is sharp: for an isolated measured vertex ($\deg_G(v) = 0$) at $\phi_0 \in \{0, \pi\} \pmod{2\pi}$, $O_v(\phi_0)\ket{G} = \pm \ket{G}$ (e.g., $V=\{v,o\}$, $E=\emptyset$, $M=\{v\}$, $O=\{o\}$, $\phi_0=0$ has $\Ophys = \ketbra{G}$ and $\Delta = 1$). More generally, under $\mathcal{V}_0(G,O) = \{\emptyset\}$ and independent $\mu_v$, $\Delta(G, O, \mu) \le \min_{v \in M}\frac{1 - \eta_v}{2} \to 0$ whenever $\eta \to 1$.
+
+\item \textbf{Blind Disconnected Components.} If $G$ contains a connected component $G_0$ with $V(G_0) \subseteq M$ (disjoint from $O$), then $\Ophys_{G,O,\mu} = I_{G_0} \otimes \Ophys_{G \setminus G_0, O, \mu}$ for any distribution $\mu$ having full support (or generic $\btheta$), so $\Delta = 0$ with top eigenspace multiplicity $\ge 2^{\lvert V(G_0)\rvert}$.
+
+\item \textbf{High-Degree Output Hub Collapse (Star Family $K_{1,k}$).} On the star graph $K_{1,k}$ with output center $O = \{o\}$ and $k$ measured leaves $M = \{1, \dots, k\}$ under uniform $XY$-plane angles,
+\[
+\Delta\bigl(\Ophys_{K_{1,k}, \{o\}, \mathrm{unif}}\bigr) \;\le\; 1 - \lphys\bigl(Z_o\ket{G}\bigr) \;\le\; \left(\frac{2}{\pi}\right)^k \;\longrightarrow\; 0.
+\]
+
+\item \textbf{Bounded-Degree Connected Tree Collapse (Maximum-Degree-3 Comb Family $F_k$).} Let $F_k$ ($k \ge 1$) be the connected, planar, bipartite tree on $N = 2k + 2$ vertices of \textbf{maximum degree $3$} consisting of a spine $o = u_0 - u_1 - \dotsb - u_k$ ($O = \{o\}$), one pendant leaf $\ell_j$ attached to each $u_j$ ($1 \le j \le k$), and a tip leaf $w$ attached to $u_k$. Under \textbf{uniform} $XY$-plane angles on $M = V \setminus \{o\}$,
+\[
+\Delta\bigl(\Ophys_{F_k, \{o\}, \mathrm{unif}}\bigr) \;\le\; 1 - \lphys_{F_k, \{o\}, \mathrm{unif}}\bigl(Z_w\ket{G}\bigr) \;\le\; \left(\frac{2}{\pi}\right)^k = \left(\frac{2}{\pi}\right)^{(N-2)/2} \;\longrightarrow\; 0,
+\]
+with exact equality $1 - \lphys_{F_1, \{o\}, \mathrm{unif}}(Z_w\ket{G}) = 2/\pi$ at $k = 1$. Hence bounded vertex degree ($\Delta_{\max} \le 3$), connectivity, planarity, bipartiteness, and uniform measurement angles do \emph{not} protect against exponential gap collapse once $XY$-gflow is violated.
+\end{enumerate}
+\end{theorem}
+
+\section{Complete Proofs}\label{sec:proofs}
+
+\subsection{Proof of Theorem~\ref{thm:diag}}\label{sec:proof-thm1}
+
+\begin{proof}[Proof of Theorem~\ref{thm:diag}\textup{(a)}]
+Fix $a \in \F_2^V$ and $\btheta \in [0, 2\pi)^M$. Conjugation by $K(a)$ acts sitewise on $O_v(\theta_v) = \cos\theta_v X_v + \sin\theta_v Y_v$ ($v \in M$) according to the local Pauli factor $K(a)_v$:
+\begin{align*}
+I_v &: O_v(\theta_v) \mapsto O_v(\theta_v), \\
+Z_v &: O_v(\theta_v) \mapsto -O_v(\theta_v), \\
+X_v &: O_v(\theta_v) \mapsto \cos\theta_v X_v - \sin\theta_v Y_v = O_v(-\theta_v), \\
+Y_v &: O_v(\theta_v) \mapsto -\cos\theta_v X_v + \sin\theta_v Y_v = -O_v(-\theta_v).
+\end{align*}
+Setting $\theta^{(a)}_v := (-1)^{a_v}\theta_v$ and $m^{(a)}_v := m_v \oplus (Aa)_v$ for $v \in M$, we obtain $K(a)\Pi_{\bmvec}(\btheta)K(a) = \Pi_{\bmvec^{(a)}}(\btheta^{(a)})$. Since $K(a)\ketbra{G}K(a) = \ketbra{G}$, the ideal outcome probabilities satisfy $p_{\bmvec}^{\mathrm{ideal}}(\btheta) = p_{\bmvec^{(a)}}^{\mathrm{ideal}}(\btheta^{(a)})$. Because $\bmvec \mapsto \bmvec^{(a)}$ is a bijection on $\F_2^M$,
+\begin{align*}
+K(a)\,\Ophys_{G,O}(\btheta)\,K(a)
+&= \sum_{\bmvec:\, p_{\bmvec}^{\mathrm{ideal}}(\btheta) > 0} \frac{1}{p_{\bmvec^{(a)}}^{\mathrm{ideal}}(\btheta^{(a)})}\,\Pi_{\bmvec^{(a)}}(\btheta^{(a)})\ketbra{G}\Pi_{\bmvec^{(a)}}(\btheta^{(a)}) \\
+&= \Ophys_{G,O}(\btheta^{(a)}).
+\end{align*}
+Taking $\E_{\btheta \sim \mu}$ and invoking coordinate-reflection invariance of $\mu$ yields $K(a)\Ophys_{G,O,\mu}K(a) = \Ophys_{G,O,\mu}$ for every $a \in \F_2^V$. Because the stabilizer group $\{K(a) : a \in \F_2^V\}$ is maximal abelian with non-degenerate simultaneous eigenstates $\{\ket{G_s}\}_{s \in \F_2^V}$, $\Ophys_{G,O,\mu}$ is diagonal in $\{\ket{G_s}\}$ with eigenvalues $\lphys(s) = \bra{G_s} \Ophys_{G,O,\mu} \ket{G_s} \in [0, 1]$ and $\lphys(0) = 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:diag}\textup{(b)}]
+Expanding
+\[
+\ketbra{G} = \frac{1}{2^N}\sum_{a \in \F_2^V} K(a)
+\qquad\text{and}\qquad
+\Pi_{\bmvec}(\btheta) = \frac{1}{2^{\lvert M\rvert}}\sum_{T \subseteq M}(-1)^{\bmvec\cdot \bone_T} O_T(\btheta) \otimes I_O,
+\]
+the trace $\Tr\bigl(\Pi_{\bmvec}(\btheta) K(a)\bigr)$ is nonzero only if $K(a)$ acts as $I$ on $O$ ($a_O = 0$ and $(Aa)_O = 0$) and has no $Z$ factor on $M$ ($a_v = 0 \implies (Aa)_v = 0$ for $v \in M$), i.e., $U := \supp(a) \in \mathcal{V}_0(G,O)$. Hence
+\[
+p_{\bmvec}^{\mathrm{ideal}}(\btheta) = \frac{1}{2^{\lvert M\rvert}}\left(1 + \sum_{\emptyset \neq U \in \mathcal{V}_0(G,O)} \epsilon(\bone_U)(-1)^{\bmvec\cdot\bone_U} \prod_{\substack{v\in U:\\ \deg_{G[U]}(v)\text{ even}}}\cos\theta_v \prod_{\substack{v\in U:\\ \deg_{G[U]}(v)\text{ odd}}}\sin\theta_v\right).
+\]
+The trigonometric monomials indexed by distinct $U \in \mathcal{V}_0(G,O)$ are linearly independent functions on $[0, 2\pi)^M$ (indeed, their Fourier signs $(-1)^{\bmvec\cdot \bone_U}$ over $\bmvec \in \F_2^M$ are already orthogonal). Thus $(1) \Leftrightarrow (2)$. For $(2) \Leftrightarrow (3)$, a nonzero vector $u \in \F_2^M$ lies in $\ker H(D)^T$ if and only if $A_{OM}u = 0$ and $(A_{MM}u)_v = D_v u_v$ for all $v \in M$. Thus $\exists D \in \F_2^M$ with $u \in \ker H(D)^T$ if and only if $A_{OM}u = 0$ and $(A_{MM}u)_v = 0$ whenever $u_v = 0$ (since for $u_v = 1$ we simply set $D_v := (A_{MM}u)_v$), which is literally $\supp(u) \in \mathcal{V}_0(G,O) \setminus \{\emptyset\}$.
+
+To prove $XY$-gflow $\implies \mathcal{V}_0(G,O) = \{\emptyset\}$, suppose for contradiction $(g, \prec)$ is an $XY$-gflow and $\emptyset \neq U \in \mathcal{V}_0(G,O)$. Choose $v$ to be $\prec$-maximal in $U$, and let $a = \bone_U$, $\gamma = \bone_{g(v)} \in \F_2^V$. By (G2)--(G3) and $\prec$-maximality of $v$, $U \cap \Odd_G(g(v)) = \{v\}$, so $a^T(A\gamma) = 1 \pmod 2$. By (G1) and $\Odd_G(U) \subseteq U$, every $w \in g(v)$ satisfies $v \prec w$ and hence $w \notin U \supseteq \Odd_G(U)$, so $(Aa)^T\gamma = 0 \pmod 2$. Symmetry of $A$ yields $1 = 0 \pmod 2$, contradiction. Strictness of the inclusion is witnessed by the $7$-vertex graph on $V = \{0,1,2,3,4,5,6\}$, $O = \{5,6\}$, with edge set $\{(0,1),(0,2),(0,3),(0,5),(0,6),(1,5),(1,6),(2,3),(2,4),(2,6),(3,5),(5,6)\}$: exhaustive verification confirms $\mathcal{V}_0(G,O) = \{\emptyset\}$, whereas the three nonzero vectors in $\im(A_{M, O})$ are $(1,1,0,1,0)^T$, $(1,1,1,0,0)^T$, and $(0,0,1,1,0)^T$---none of Hamming weight $1$---so the Mhalla--Perdrix algorithm~\cite{MP08} terminates at step~$0$ and no $XY$-gflow exists.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:diag}\textup{(c)}]
+Assume $\mathcal{V}_0(G,O) = \{\emptyset\}$. For part~(c.1), consider single-qubit dephasing $\mathcal{D}_v(\theta_v)(P) := \sum_{m_v} \Pi_{m_v}(\theta_v) P \Pi_{m_v}(\theta_v)$, which satisfies $\mathcal{D}_v(\theta_v)(I) = I$, $\mathcal{D}_v(\theta_v)(Z) = 0$, $\mathcal{D}_v(\theta_v)(X) = \cos^2\theta_v X + \cos\theta_v\sin\theta_v Y$, and $\mathcal{D}_v(\theta_v)(Y) = \cos\theta_v\sin\theta_v X + \sin^2\theta_v Y$. Under independent $\mu_v$ with $r_v = 0$, the averaged channel $\bar{\mathcal{D}}_v = \E_{\mu_v}[\mathcal{D}_v(\theta_v)]$ is Pauli-diagonal: $\bar{\mathcal{D}}_v(I)=I$, $\bar{\mathcal{D}}_v(Z)=0$, $\bar{\mathcal{D}}_v(X)=c_v X$, $\bar{\mathcal{D}}_v(Y)=(1-c_v)Y$. Applying $\bigotimes_{v\in M}\bar{\mathcal{D}}_v \otimes \mathcal{I}_O$ to $2^{\lvert M\rvert}\ketbra{G} = 2^{-\lvert O\rvert}\sum_{a \in \F_2^V} K(a)$ gives $\Ophys_{G,O,\mu} = \sum_{a \in \F_2^V} w_\mu(a) K(a)$ with
+\[
+w_\mu(a) = \frac{1}{2^{\lvert O\rvert}}\bone[a \in \mathcal{V}(G,O)] \prod_{\substack{v \in M:\, a_v=1,\\ (Aa)_v=0}} c_v \prod_{\substack{v \in M:\, a_v=1,\\ (Aa)_v=1}} (1-c_v) = \frac{1}{2^{\lvert O\rvert}}\,\Prob_{D \sim \mu}\!\left(a \in \ker H(D)\right),
+\]
+where $H(D) = \begin{pmatrix} A_{MM}+\diag(D) & A_{MO} \end{pmatrix}$ and $D_v \sim \mathrm{Bernoulli}(1-c_v)$ independently. In the graph-state basis,
+\begin{align*}
+\lambda(s) &= \sum_{a \in \F_2^V} w_\mu(a)(-1)^{s\cdot a}
+= \E_{D \sim \mu}\!\left[\frac{1}{2^{\lvert O\rvert}}\sum_{a \in \ker H(D)} (-1)^{s \cdot a}\right] \\
+&= \E_{D \sim \mu}\!\left[\frac{\lvert\ker H(D)\rvert}{2^{\lvert O\rvert}}\,\bone\bigl[s \in (\ker H(D))^\perp\bigr]\right].
+\end{align*}
+By part~(b), $\rank(H(D)) = \lvert M\rvert$ for all $D$, so $\dim \ker H(D) = N - \lvert M\rvert = \lvert O\rvert$, $\lvert\ker H(D)\rvert/2^{\lvert O\rvert} \equiv 1$, and $(\ker H(D))^\perp = \im(H(D)^T)$, yielding $\lambda(s) = \Prob_{D \sim \mu}(s \in \im(H(D)^T))$.
+
+Now fix $v \in M$. If $H(D)^T w = e_v$ for some $w \in \F_2^M$, then $w_v = 0$; otherwise flipping $D_v \mapsto D_v + 1$ gives $H(D^{(v)})^T w = e_v + w_v e_v = 0$ with $w \neq 0$, contradicting injectivity of $H(D^{(v)})^T$. Thus $\{e_v \in \im(H(D)^T)\}$ is independent of $D_v$. Writing $M' := M \setminus \{v\}$ and deleting row $v$ and column $v$ yields the $(\lvert M'\rvert + \lvert O\rvert)\times \lvert M'\rvert$ submatrix $B(D_{M'}) := \begin{pmatrix} A_{M',M'} + \diag(D_{M'}) \\ A_{O,M'} \end{pmatrix}$. Since $H(D)^T_{:,M'}$ has full column rank $\lvert M'\rvert$, deleting the single row $A_{v,M'}$ drops rank by at most $1$, so $\dim \ker B(D_{M'}) \in \{0, 1\}$, and $\dim\ker B(D_{M'}) = 1 \iff e_v \in \im(H(D)^T)$ (automatically forcing $A_{v,M'}w_{M'} = 1$ by full rank of $H(D)^T_{:,M'}$). Hence $\bone[e_v \in \im(H(D)^T)] = \lvert\ker B(D_{M'})\rvert - 1 = \sum_{0 \neq w \in \F_2^{M'}} \bone[B(D_{M'}) w = 0]$, where the events $\{B(D_{M'})w = 0\}$ are pairwise disjoint subcubes indexed by $U = \supp(w)$ with $\Odd_G(U)\setminus U = \{v\}$. Taking expectations yields the disjoint-subcube formula for $q_v(\mu)$. Finally, $H(D)^T e_v = A e_v + D_v e_v$, so $A e_v \in \im(H(D)^T) \iff D_v e_v \in \im(H(D)^T) \iff (D_v = 0) \text{ or } (D_v = 1 \text{ and } e_v \in \im(H(D)^T))$. By independence of $D_v$ and $\{e_v \in \im(H(D)^T)\}$, $\lambda(X_v\ket{G}) = c_v + (1-c_v)q_v(\mu)$, and identically $\lambda(Y_v\ket{G}) = (1-c_v) + c_v q_v(\mu)$.
+
+For part~(c.2) (arbitrary $r_v \neq 0$), set $O_v^\perp(\theta_v) := O_v(\theta_v - \frac{\pi}{2}) = \sin\theta_v\, X_v - \cos\theta_v\, Y_v$, so that $O_v(\phi_v) = \cos(\theta_v - \phi_v)O_v(\theta_v) + \sin(\theta_v - \phi_v)O_v^\perp(\theta_v)$ identically. Writing $\ket{\psi_{\bmvec}} = 2^{\lvert M\rvert/2}\braket{\bmvec(\btheta)}{G}$, note $O_v(\theta_v)$ fixes $\bmvec$ up to sign $(-1)^{m_v}$ while $O_v^\perp(\theta_v)$ flips $m_v \mapsto m_v \oplus 1$ with phase $\pm i (-1)^{m_v}$. Summing $\lvert\bra{G} O_v(\phi_v)\Pi_{\bmvec}(\btheta)\ket{G}\rvert^2$ over $\bmvec$ cancels cross terms between $\bmvec$ and $\bmvec\oplus e_v$, leaving $\cos^2(\theta_v - \phi_v) + \sin^2(\theta_v - \phi_v) P_v(\btheta_{M'})$, where $P_v(\btheta_{M'}) = 2^{-\lvert M\rvert}\sum_{\bmvec}\lvert\braket{\psi_{\bmvec}}{\psi_{\bmvec\oplus e_v}}\rvert^2$ is independent of $\theta_v$: writing $\braket{m_v(\theta_v)}{G} = 2^{-1/2}(\ket{G-v} + (-1)^{m_v} e^{-i\theta_v} Z_{N(v)}\ket{G-v})$, projecting onto $\bmvec_{M'}$ yields two states $\ket{\phi_0}, \ket{\phi_1}$ for which $p_{\bmvec} = 2^{-\lvert M\rvert}$ forces $\braket{\phi_0}{\phi_1} = 0$ and $\|\phi_0\|^2 + \|\phi_1\|^2 = 2$, so $\lvert\braket{\psi_{\bmvec_{M'},0}}{\psi_{\bmvec_{M'},1}}\rvert^2 = (\|\phi_0\|^2 - 1)^2$ is independent of $\theta_v$. Since $\E_{\mu_v}[\cos^2(\theta_v - \phi_v)] = \frac{1+\eta_v}{2}$, taking $\E_\mu$ yields $\bra{G} O_v(\phi_v)\Ophys_{G,O,\mu} O_v(\phi_v)\ket{G} = 1 - \frac{1-\eta_v}{2}(1 - \E_\mu[P_v])$. Finally, $O_v(\phi_v)\ket{G} \perp \ket{G}$ because $\deg_G(v) \ge 1$ (an isolated vertex $v \in M$ would give $\{v\} \in \mathcal{V}_0(G,O)$, impossible).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:gflow}(a) (Universal $XY$-Gflow Spectral Gap Theorem)}\label{sec:proof-thm2a}
+
+Let $(g, \prec)$ be an $XY$-gflow for $(G, O)$. By Theorem~\ref{thm:diag}(b)--(c), $\mathcal{V}_0(G,O) = \{\emptyset\}$ and $\lambda(s) = \Prob_{D \sim \mu}(s \in \im(H(D)^T))$.
+
+\begin{lemma}[Forced-Coordinate Gflow Localization]\label{lem:forced}
+For any nonzero $s \in \F_2^V$, define $S_g(s) := \{v \in M : \bone_{g(v)}^T s = 1 \pmod 2\}$. If $S_g(s) = \emptyset$, then $\lambda(s) = 0$. If $S_g(s) \neq \emptyset$ and $v^*$ is any $\prec$-maximal element of $S_g(s)$, then for every $D \in \F_2^M$ and $u \in \F_2^M$ satisfying $H(D)^T u = s$, we have $u_{v^*} = 1$.
+\end{lemma}
+
+\begin{proof}
+First observe that if $H(D)^T u = s$ and $v \in M$ has no $w \in \supp(u)$ with $v \prec w$, then
+\[
+\bone_{g(v)}^T s = \bone_{g(v)}^T H(D)^T u = \sum_{w \in \Odd_G(g(v)) \cap M} u_w + \sum_{w \in g(v) \cap M} D_w u_w = u_v \pmod 2,
+\]
+because by (G1)--(G3) every $w \in g(v)$ and every $w \in \Odd_G(g(v)) \setminus \{v\}$ satisfies $v \prec w$ and hence $u_w = 0$, while $v \in \Odd_G(g(v)) \cap M$.
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item If $S_g(s) = \emptyset$, no $D$ admits $H(D)^T u = s$: since $s \neq 0$ implies $u \neq 0$, any $\prec$-maximal element $w^* \in \supp(u)$ would give $\bone_{g(w^*)}^T s = u_{w^*} = 1$, contradicting $S_g(s) = \emptyset$. Thus $\lambda(s) = 0$.
+\item If $S_g(s) \neq \emptyset$ and $v^*$ is $\prec$-maximal in $S_g(s)$, suppose for contradiction that some $u$ with $H(D)^T u = s$ has a vertex $w \in \supp(u)$ with $v^* \prec w$. Let $w^*$ be $\prec$-maximal in $\{w \in \supp(u) : v^* \prec w\}$; by transitivity of $\prec$, $w^*$ is $\prec$-maximal in all of $\supp(u)$, so $\bone_{g(w^*)}^T s = u_{w^*} = 1$, placing $w^* \in S_g(s)$ with $v^* \prec w^*$ and contradicting $\prec$-maximality of $v^*$. Hence no $w \in \supp(u)$ satisfies $v^* \prec w$, and the displayed identity forces $u_{v^*} = \bone_{g(v^*)}^T s = 1$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gflow}\textup{(a.1)} (Single-Site Attainment)]
+Take any $s \in \F_2^V \setminus \{0\}$. If $S_g(s) = \emptyset$, $1 - \lambda(s) = 1 \ge \min_{v \in M} \min(c_v, 1-c_v)(1 - q_v(\mu))$. Otherwise choose a $\prec$-maximal $v^* \in S_g(s)$. Condition on $D_{M \setminus \{v^*\}}$, and suppose the $D_{v^*}$-independent event $e_{v^*} \notin \im(H(D)^T)$ holds. Could \emph{both} $D_0 := D|_{D_{v^*}=0}$ and $D_1 := D|_{D_{v^*}=1}$ satisfy $s \in \im(H(\cdot)^T)$? If $H(D_0)^T u_0 = s$ and $H(D_1)^T u_1 = s$, then Lemma~\ref{lem:forced} forces $(u_1)_{v^*} = 1$, so subtracting yields $H(D_0)^T(u_0 + u_1) = (u_1)_{v^*} e_{v^*} = e_{v^*}$, contradicting $e_{v^*} \notin \im(H(D_0)^T)$. Hence at most one of $D_{v^*} \in \{0, 1\}$ puts $s \in \im(H(D)^T)$, giving $\Prob_{D_{v^*}}(s \notin \im(H(D)^T) \mid D_{M \setminus \{v^*\}}) \ge \min(c_{v^*}, 1-c_{v^*})$ whenever $e_{v^*} \notin \im(H(D)^T)$. Averaging over $D_{M \setminus \{v^*\}}$ yields
+\[
+1 - \lambda(s) \;\ge\; \min(c_{v^*}, 1 - c_{v^*})\,\bigl(1 - q_{v^*}(\mu)\bigr) = \min\!\bigl(1 - \lambda(X_{v^*}\ket{G}),\, 1 - \lambda(Y_{v^*}\ket{G})\bigr).
+\]
+Because (G3) ensures $\deg_G(v) \ge 1$ for all $v \in M$, both $X_v\ket{G} = \ket{G_{A e_v}}$ and $Y_v\ket{G} = i\ket{G_{A e_v + e_v}}$ are orthogonal to $\ket{G}$, so $\Delta(G, O, \mu) = \min_{v \in M} \min(c_v, 1-c_v)(1 - q_v(\mu))$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gflow}\textup{(a.2)--(a.3)} (Universal Return Bound \& Sharp Sandwich)]
+Fix $v \in M$ and apply Lemma~\ref{lem:forced} to $s = e_v \neq 0$. Note $S_g(e_v) = \{u \in M : v \in g(u)\}$. If $S_g(e_v) = \emptyset$, then $q_v(\mu) = \lambda(e_v) = 0$. Otherwise pick any $\prec$-maximal $u^* \in S_g(e_v)$; by (G1), $u^* \prec v$, so $u^* \in M \setminus \{v\}$. By Lemma~\ref{lem:forced} and the $D_v$-independence argument in the proof of Theorem~\ref{thm:diag}(c.1), whenever $H(D)^T w = e_v$, we have \textbf{both} $w_{u^*} = 1$ (so $u^* \in \bigcap_{U \in \mathcal{F}_v} U$) and $w_v = 0$.
+
+Now fix $D_{M \setminus \{u^*\}}$ and suppose for contradiction that \emph{both} $D_0 := D|_{D_{u^*}=0}$ and $D_1 := D|_{D_{u^*}=1}$ satisfy $e_v \in \im(H(\cdot)^T)$, say $H(D_0)^T w_0 = e_v$ and $H(D_1)^T w_1 = e_v$. Restricting to the $M$-rows gives
+\[
+(A_{MM} + \diag(D_0)) w_0 = e_v, \qquad (A_{MM} + \diag(D_0) + e_{u^*}e_{u^*}^T) w_1 = e_v.
+\]
+Taking the $\F_2$ inner product of the first equation with $w_1$ and of the second with $w_0$, and using $(w_0)_v = (w_1)_v = 0$, yields
+\[
+w_1^T(A_{MM} + \diag(D_0))w_0 = (w_1)_v = 0, \qquad w_0^T(A_{MM} + \diag(D_0))w_1 + (w_0)_{u^*}(w_1)_{u^*} = (w_0)_v = 0.
+\]
+Because $A_{MM} + \diag(D_0)$ is symmetric, subtracting these two equations yields $(w_0)_{u^*}(w_1)_{u^*} = 0 \pmod 2$, contradicting $(w_0)_{u^*} = (w_1)_{u^*} = 1$. Therefore, conditioned on $D_{M \setminus \{u^*\}}$, at most one of $D_{u^*} \in \{0, 1\}$ satisfies $e_v \in \im(H(D)^T)$, hence
+\[
+q_v(\mu) \;\le\; \max(c_{u^*}, 1 - c_{u^*}) \;\le\; \frac{1 + \eta}{2}.
+\]
+Substituting $1 - q_v(\mu) \ge \frac{1-\eta}{2}$ and $\min(c_v, 1-c_v) \ge \frac{1-\eta}{2}$ into Theorem~\ref{thm:gflow}(a.1) gives $\frac{(1-\eta)^2}{4} \le \Delta(G, O, \mu) \le \min_{v\in M}\min(c_v, 1-c_v)$. On the 1D chain $P_L$ ($0 - 1 - \dotsb - (L-1)$, $O = \{L-1\}$, $L \ge 3$) with $c_v \equiv c = (1+\eta)/2$, direct inspection gives $q_1 = c$ (from $U = \{0\}$), hence $\Delta = (1-c)(1-c) = (1-\eta)^2/4$, proving exact sharpness.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:gflow}(b) ($D$-Dimensional Pascal--Lucas Moving-Front Injectivity)}\label{sec:proof-thm2b}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gflow}\textup{(b)}]
+Let $d := D - 1 \ge 1$ be the spatial dimension of $G = [0, L-1]^d \times [0, L-1]$ with output face $O = \{(\bxvec, L-1)\}$. This graph is the Cartesian product $H \mathbin{\square} P_L$ with canonical causal flow $f(\bxvec, t) = (\bxvec, t+1)$. By Theorem~\ref{thm:gflow}(a), $\Delta(L^{\times D}, O, \mu) = \min_{\brvec, t} \min(c_{\brvec,t}, 1-c_{\brvec,t})(1 - q_{\brvec,t}(\mu))$.
+
+As in \texttt{Cluster.lean} (\texttt{transposed}, \texttt{run\_seed})~\cite{Gu26}, solving $H(D)^T w = e_{(\brvec, t)}$ over $\F_2$ reverses time to the $d$-dimensional $\F_2$-wave recurrence on $[0, L-1]^d$ initialized at $w_0 = e_{\brvec}$ ($w_{-1} = 0$):
+\[
+w_{j+1}(\bxvec) = D_j(\bxvec) w_j(\bxvec) + w_{j-1}(\bxvec) + \sum_{\byvec \sim_H \bxvec} w_j(\byvec) \pmod 2 \qquad (\bxvec \in [0, L-1]^d),
+\]
+and $q_{\brvec, t}(\mu) = \Prob_{D \sim \mu}(w_t(D) = 0)$ (with time-reversed indices $D_j(\bxvec) = D(\bxvec, t-1-j)$). By reflection symmetry along each spatial axis independently, assume without loss of generality $2 r_i < L$ for all $i = 1, \dots, d$, so $S := L - r_1 \ge \lceil (L+1)/2 \rceil$.
+
+\medskip
+\noindent\textbf{Step 1 (Pascal--Lucas Front Lemma).} By induction on $k \ge 0$, for every $D$ and every $\bxvec \in [0, L-1]^d$ with $\sum_{i=1}^d (x_i - r_i) \ge k$:
+\[
+w_k(\bxvec) = \begin{cases} \binom{k}{x_1 - r_1, \dots, x_d - r_d} \bmod 2 & \text{if } \sum_{i=1}^d (x_i - r_i) = k \text{ and } x_i \ge r_i\;\forall i, \\ 0 & \text{otherwise.} \end{cases}
+\]
+Indeed, at step $k \to k+1$ for $\sum_{i=1}^d (x_i - r_i) = k+1$, $w_{k-1}(\bxvec) = w_k(\bxvec) = w_k(\bxvec+e_i) = 0$, so $D_k(\bxvec) w_k(\bxvec) = 0$ (independent of $D$) and $w_{k+1}(\bxvec) = \sum_{i=1}^d w_k(\bxvec-e_i) \pmod 2$, matching the multinomial Pascal recurrence (whenever $x_i = r_i$, $x_i - 1 < r_i$ gives $w_k(\bxvec-e_i) = 0$; whenever $x_i > r_i$, $0 \le r_i \le x_i - 1 < L$ stays strictly inside $[0, L-1]^d$). By Lucas's theorem, $\binom{k}{a_1,\dots,a_d} \equiv 1 \pmod 2$ if and only if the binary expansions of $a_1, \dots, a_d$ have pairwise disjoint $1$-bits.
+
+In particular, if $r_1 + t < L$, then $w_t(r_1 + t, r_2, \dots, r_d) = \binom{t}{t,0,\dots,0} = 1$ deterministically, so $q_{\brvec, t}(\mu) = 0$.
+
+\medskip
+\noindent\textbf{Step 2 (Unique-Difference Injectivity on the Pascal--Lucas Front).} Assume now $r_1 + t \ge L$ (so $t \ge S$, while $t \le L - 2$). Define the chosen front set
+\[
+\mathcal{A}(\brvec, t) := \left\{ \bavec \in \Z_{\ge 0}^d \;:\; \begin{array}{l}
+k(\bavec) := \sum_{i=1}^d a_i < t,\quad r_i + a_i < L\;\forall i,\\[2pt]
+r_1 + 2a_1 + \sum_{i=2}^d a_i + 1 \ge t,\quad \binom{k(\bavec)}{a_1,\dots,a_d} \equiv 1 \pmod 2
+\end{array}\right\},
+\]
+and let $\mathcal{C} := \{(k(\bavec), \brvec + \bavec) : \bavec \in \mathcal{A}(\brvec, t)\}$. Order $\mathcal{A}(\brvec, t)$ lexicographically by $\bigl(k(\bavec),\, a_1,\, a_2,\, \dots,\, a_d\bigr)$.
+
+Suppose two configurations $D, E$ agree outside $\mathcal{C}$ and satisfy $D \neq E$. Let $\bavec^* \in \mathcal{A}(\brvec, t)$ be the lexicographically smallest index where $D$ and $E$ differ, with $k^* = k(\bavec^*)$, $\bxvec^* = \brvec + \bavec^*$, and define the target lattice site
+\[
+\byvec := \bxvec^* - (t - k^* - 1)e_1 = \bigl(r_1 + 2a_1^* + \textstyle\sum_{i=2}^d a_i^* + 1 - t,\; r_2 + a_2^*,\; \dots,\; r_d + a_d^*\bigr) \in [0, L-1]^d.
+\]
+Define the backward light-cone slack $\sigma(\tau, \bzvec) := (z_1 - y_1) + \sum_{i=2}^d \lvert z_i - y_i\rvert - (t - \tau)$. Since $\|\bzvec - \byvec\|_1 \ge (z_1 - y_1) + \sum_{i=2}^d \lvert z_i - y_i\rvert$, any perturbation at $(\tau, \bzvec)$ with $\sigma(\tau, \bzvec) > 0$ satisfies $\|\bzvec - \byvec\|_1 > t - \tau$ and cannot reach $(t, \byvec)$. For every difference source $\bavec' \in \mathcal{A}(\brvec, t)$ with $\bavec^* \preceq_{\mathrm{lex}} \bavec'$, the perturbation injected into $\Delta w := w(D) - w(E)$ at $(\tau = k(\bavec') + 1,\, \bzvec = \brvec + \bavec')$ has slack
+\[
+\sigma(k' + 1, \brvec + \bavec') = 2(a'_1 - a^*_1) + \sum_{i=2}^d \Bigl((a'_i - a^*_i) + \lvert a'_i - a^*_i\rvert\Bigr).
+\]
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item If $k' > k^*$: since $(a'_i - a^*_i) + \lvert a'_i - a^*_i\rvert \ge 2(a'_i - a^*_i)$, the slack is $\ge 2(k' - k^*) > 0$.
+\item If $k' = k^*$ and $a'_1 > a^*_1$: every term in the sum is $\ge 0$, so the slack is $\ge 2(a'_1 - a^*_1) > 0$.
+\item If $k' = k^*$, $a'_1 = a^*_1$, and $\bavec' \neq \bavec^*$: $\sum_{i=2}^d (a'_i - a^*_i) = 0$ with not all zero, so $\sum_{i=2}^d \lvert a'_i - a^*_i\rvert > 0$.
+\end{itemize}
+Thus \emph{every} difference source other than $\bavec^*$ has strictly positive slack. Moreover, in the full $\F_2$-difference recurrence
+\begin{align*}
+\Delta w_\tau(\bzvec) &= \bigl(D_{\tau-1}(\bzvec) - E_{\tau-1}(\bzvec)\bigr) w_{\tau-1}(D)(\bzvec) + E_{\tau-1}(\bzvec)\,\Delta w_{\tau-1}(\bzvec) \\
+&\quad + \Delta w_{\tau-2}(\bzvec) + \sum_{\bzvec' \sim_H \bzvec} \Delta w_{\tau-1}(\bzvec') \pmod 2,
+\end{align*}
+forward propagation never decreases $\sigma$: a spatial step $\bzvec' \to \bzvec$ changes $\sigma$ by $\ge 0$ (with equality $0$ from any site satisfying $z'_i = y_i$ for $i \ge 2$ only along the $-e_1$ step), the time-lag term $\Delta w_{\tau-2}(\bzvec)$ strictly increases $\sigma$ by $+2$, and the nonlinear self-term $E_{\tau-1}(\bzvec)\,\Delta w_{\tau-1}(\bzvec)$ strictly increases $\sigma$ by $+1$. By induction on $\tau$, every positive-slack source ($\sigma > 0$) and every self-term or lag contribution remains strictly inside $\{\sigma > 0\}$ and never reaches $(t, \byvec)$ (where $\sigma(t, \byvec) = 0$). Meanwhile, at $\tau = k^* + 1$, Step~1 gives $\Delta w_{k^*+1}(\bxvec^*) = (D_{k^*}(\bxvec^*) - E_{k^*}(\bxvec^*)) w_{k^*}(\bxvec^*) = 1$ with $\sigma(k^* + 1, \bxvec^*) = 0$, and propagating along the unique zero-slack ray $\bxvec^* - m e_1$ ($0 \le m \le t - k^* - 1$, remaining inside $[0, L-1]^d$) yields $\Delta w_t(\byvec) = 1 \neq 0$. Therefore $w_t(D)$ and $w_t(E)$ cannot both vanish.
+
+Conditioning on $D_{\mathcal{C}^c}$, at most one assignment of $D_{\mathcal{C}}$ yields $w_t(D) = 0$, so
+\[
+q_{\brvec, t}(\mu) = \E_{D_{\mathcal{C}^c}}\!\left[\Prob\bigl(w_t(D)=0 \mid D_{\mathcal{C}^c}\bigr)\right] \;\le\; \prod_{p \in \mathcal{C}} \max(c_p, 1 - c_p) \;\le\; \left(\frac{1+\eta}{2}\right)^{\lvert\mathcal{A}(\brvec, t)\rvert}.
+\]
+
+\medskip
+\noindent\textbf{Step 3 (Cardinality Lower Bound).} First, the 1D ray $a_2 = \dotsb = a_d = 0$ recovers the \texttt{Cluster.lean} lower bound $\lvert\mathcal{A}(\brvec, t)\rvert \ge \lfloor L/4\rfloor + 2$ for all $L \ge 2$. Second, for $L \ge 7$, we have $S = L - r_1 \ge \lceil(L+1)/2\rceil \ge 4$. Set $q := \lfloor \log_2 \lfloor S/4 \rfloor \rfloor \ge 0$, $Q := 2^q$, and $B := (\lfloor (S-1)/Q \rfloor - 1) Q \ge 0$. Notice $B$ has zero bottom $q$ bits and satisfies $S - 2Q \le B \le S - Q - 1$. Consider all vectors $a_1 = B + \tilde{a}_1$ and $a_i = \tilde{a}_i$ ($2 \le i \le d$) where $(\tilde{a}_1, \dots, \tilde{a}_d) \in \{0, \dots, Q-1\}^d$ have pairwise disjoint binary $1$-bits. Every such vector belongs to $\mathcal{A}(\brvec, t)$:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item Disjoint bits: $B$ uses only bits $\ge q$ and $(\tilde{a}_1, \dots, \tilde{a}_d)$ use pairwise disjoint bits $< q$.
+\item $k(\bavec) = B + \sum_{i=1}^d \tilde{a}_i \le B + (Q - 1) \le S - 2 < S \le t$ and $r_1 + a_1 \le r_1 + S - 2 < L$, $r_i + a_i < \lfloor(L-1)/2\rfloor + Q < L$.
+\item $r_1 + 2a_1 + \sum_{i=2}^d a_i + 1 \ge r_1 + 2B + 1 \ge r_1 + 2(S - 2Q) + 1 = L + (S - 4Q) + 1 > L - 2 \ge t$.
+\end{itemize}
+There are $d + 1 = D$ independent choices at each of the $q$ lower bit positions (which coordinate, if any, receives a $1$), yielding $\lvert\mathcal{A}(\brvec, t)\rvert \ge D^q$. Finally, letting $m := \lfloor (L+1)/8 \rfloor \ge 1$ and $q_0 := \lfloor \log_2 m \rfloor \le q$, we have $2^{q_0 + 1} \ge m + 1 > (L+1)/8$, so $2^{q_0} > (L+1)/16$ and hence $D^q \ge D^{q_0} = (2^{q_0})^{\log_2 D} > ((L+1)/16)^{\log_2 D}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:gflow}(c) (3D RHG Classification)}\label{sec:proof-thm2c}
+
+\begin{proof}[Proof of \textup{(c.1)} (Syndrome-Retained \& Single-Layer RHG)]
+First consider $\mathcal{L}_{\mathrm{RHG}}(L_x, L_y, T_z)$ with $O = O_{\mathrm{final}} \cup O_{\mathrm{anc}}$. Every measured vertex is a data qubit $v = (x, y, z) \in V_{\mathrm{data}}$ with $0 \le z < T_z$, whose unique neighbor in slice $z+1$ is $f(x, y, z) := (x, y, z+1)$. Because no two data qubits in the same constant-$z$ slice share an edge (each data qubit connects horizontally only to intra-slice ancillas in $O_{\mathrm{anc}}$), $(f, \prec_z)$ is an exact causal flow (ordered by increasing $z$). Now suppose $H(D)^T w = e_{(x_0, y_0, t_0)}$ for some $w \in \F_2^M$. Output rows at $z = T_z$ force $w_{(x,y,T_z-1)} = 0$; since $A_{MM}$ decouples distinct $(x,y)$ chains, backward induction yields $w_{(x,y,z)} = 0$ for all $z > t_0$ and all $(x,y)$, and $w_{(x,y,t_0)} = 0$ (using $w_{(x_0,y_0,t_0)} = 0$ by $D_v$-independence). The row at $(x, y, t_0)$ then forces $w_{(x,y,t_0-1)} = \delta_{(x,y),(x_0,y_0)}$ (which is already impossible if $t_0 = 0$). If $t_0 \ge 1$, the data qubit $(x_0, y_0, t_0 - 1)$ borders at least one intra-slice syndrome ancilla $a \in O_{\mathrm{anc}}$ in slice $t_0 - 1$ (an $xy$-face if $t_0 - 1$ is even, or a $z$-edge if $t_0 - 1$ is odd). Because $(x_0, y_0, t_0 - 1)$ is the unique data qubit in slice $t_0 - 1$ with $w = 1$, $(A_{OM} w)_a = 1 \neq 0$, contradiction. Thus $q_v(\mu) \equiv 0$ for every $v \in M$, and Theorem~\ref{thm:gflow}(a) yields $\Delta = \min_{v \in M}\min(c_v, 1-c_v) = (1-\eta)/2$.
+
+For the single-layer open slab $T_z = 1$ with $O = O_{\mathrm{final}} = \{z = 1\}$, every edge qubit $e$ in $z = 0$ has a unique partner face $f_e \in O$ at $z = 1$, so $A_{OM} w = 0$ immediately forces $w_e = 0$ for all edge qubits in $z = 0$. Moreover, ordering $xy$-face ancillas from right to left and assigning each $xy$-face its left-hand vertical edge in $z = 0$ (which connects forward to $z = 1$) gives an explicit causal flow. For any remaining $w$ supported solely on $xy$-faces in $z = 0$, $H(D)^T w = e_v$ requires $\Odd(U)$ (the boundary edges of the 2D plaquette region $U = \supp(w)$) to have cardinality $1$ (if $v$ is an edge) or $0$ (if $v$ is an $xy$-face). On an open planar rectangle, $\lvert\Odd(U)\rvert = 4\lvert U\rvert - 2\lvert E_{\mathrm{int}}(U)\rvert$ is always even and strictly positive for every nonempty $U$. Hence no solution exists, $q_v(\mu) \equiv 0$, and $\Delta = (1-\eta)/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gflow}\textup{(c.2)}]
+For $T_z \ge 2$ and $O = O_{\mathrm{final}}$, each primal bulk cube $C_{\mathrm{primal}}$ centered at $(2i+1, 2j+1, 2k+1)$ ($0 \le 2k < 2k+2 < T_z$) consists of $6$ face qubits in $M$ such that every incident edge qubit borders exactly $2$ faces of $C_{\mathrm{primal}}$, so $\Odd(C_{\mathrm{primal}}) = \emptyset$ and $C_{\mathrm{primal}} \in \mathcal{V}_0$; similarly every dual cube $C_{\mathrm{dual}}$ (and at $T_z = 2$, every corner boundary-truncated dual cell of $3$ qubits) lies in $\mathcal{V}_0$. Every union of disjoint pure-$X$ cells in $\mathcal{V}_0$ contributes $c^6$ per cell to $\lambda_{\max}(\widetilde{\Omega}) = \lambda_{\widetilde{\Omega}}(0) = \sum_{U \in \mathcal{V}_0} w(U) \ge (1 + c^6)^{N_{\mathrm{disj\text{-}cells}}}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gflow}\textup{(c.3)} (Isolated $k$-Face Cell Closed-Form Spectrum)]
+Consider a bipartite graph between $M = \{1, \dots, k\}$ ($A_{MM} = 0$) and $O$ with $\ker(A_{OM}) = \{0, \bone_M\}$ (satisfied by the $6$-face, $12$-edge 3D RHG cube). Then $\mathcal{V}_0 = \{\emptyset, M\}$ and $p_{\bmvec}^{\mathrm{ideal}}(\btheta) = 2^{-k}(1 + (-1)^{\bmvec\cdot\bone_M}\prod_{j=1}^k \cos\theta_j)$. For any $s = (s_M, s_O) \in \F_2^V$, expanding $\bra{G} Z(s) \Pi_{\bmvec}(\btheta) \ket{G} = 2^{-N}\sum_a \Tr(Z(s)\Pi_{\bmvec}(\btheta)K(a))$ requires $a_O = 0$ and $A_{OM} a_M = s_O$.
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+\item If $s_O \notin \im(A_{OM})$, $\lphys(s) = 0$.
+\item If $s_O = A_{OM}\bone_U$, the exactly two solutions are $U$ and $\bar{U} = M \setminus U$. Letting $S := \supp(s_M)$, solution $U$ contributes iff $S \subseteq U$, with amplitude $2^{-k} i^{\lvert S\rvert}(-1)^{\bmvec\cdot\bone_U} \prod_{j\in S}\sin\theta_j \prod_{j\in U\setminus S}\cos\theta_j$.
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+\item \textbf{Case $S = \emptyset$ ($s_M = 0$, $U \neq \emptyset, M$):} Both $U$ and $\bar{U}$ contribute. Writing $c_U := \prod_{j\in U}\cos\theta_j$, $c_{\bar{U}} := \prod_{j\in\bar{U}}\cos\theta_j$, and summing over the $2^{k-1}$ even-parity and $2^{k-1}$ odd-parity outcomes $\bmvec$ yields
+\[
+\sum_{\bmvec} \frac{\lvert\bra{G}Z(s)\Pi_{\bmvec}\ket{G}\rvert^2}{p_{\bmvec}} = \frac{1}{2}\left(\frac{(c_U + c_{\bar{U}})^2}{1 + c_U c_{\bar{U}}} + \frac{(c_U - c_{\bar{U}})^2}{1 - c_U c_{\bar{U}}}\right) = 1 - \frac{(1 - c_U^2)(1 - c_{\bar{U}}^2)}{1 - c_U^2 c_{\bar{U}}^2}.
+\]
+Expanding $(1 - c_U^2 c_{\bar{U}}^2)^{-1} = \sum_{n=0}^{\infty} c_U^{2n} c_{\bar{U}}^{2n}$ by monotone convergence and using independence of $x_j := \cos^2\theta_j$ with $\E[x_j^n] = \mu_n = 4^{-n}\binom{2n}{n}$ gives, for $\lvert U\rvert = r \in \{1, \dots, k-1\}$,
+\[
+1 - \lphys(0, A_{OM}\bone_U) = \sum_{n=0}^{\infty} \bigl(\mu_n^r - \mu_{n+1}^r\bigr)\bigl(\mu_n^{k-r} - \mu_{n+1}^{k-r}\bigr).
+\]
+Notice for every fixed $x_1, \dots, x_k \in (0, 1)$, $(1 - x_1)(1 - x_2\dotsm x_k) \le (1 - c_U^2)(1 - c_{\bar{U}}^2)$ holds for all $1 \le \lvert U\rvert \le k-1$ (since $(1-a)(1-b) = 1 + ab - (a+b)$ with fixed product $ab = \prod x_j$ is minimized when $a + b$ is maximized, i.e., when one factor is a single $x_j$). Thus $\lvert U\rvert = 1$ (single-site $X_f$ error) strictly minimizes the defect among all $S = \emptyset$ states.
+
+\item \textbf{Case $S \neq \emptyset$:} At most one of $U, \bar{U}$ contains $S$ (since $U \cap \bar{U} = \emptyset$). Suppose $S \subseteq U$. Summing over $\bmvec$ yields
+\[
+\sum_{\bmvec} \frac{\lvert\bra{G}Z(s)\Pi_{\bmvec}\ket{G}\rvert^2}{p_{\bmvec}} = \frac{\prod_{j\in S}(1-x_j)\prod_{j\in U\setminus S} x_j}{1 - \prod_{j=1}^k x_j}.
+\]
+For $S = \{1\}, U = \{1\}$ (single-site $Y_1$ error), this integrand is $\frac{1 - x_1}{1 - \prod_{j=1}^k x_j}$, whose expectation is $\sum_{n=0}^\infty (\mu_n - \mu_{n+1})\mu_n^{k-1}$; for $S = \{1\}, U = M$ (single-site $Z_1$ error), the integrand is $\frac{(1 - x_1)\prod_{j=2}^k x_j}{1 - \prod_{j=1}^k x_j}$, whose expectation is $\sum_{n=0}^\infty (\mu_n - \mu_{n+1})\mu_{n+1}^{k-1}$. For any state with $S \neq \emptyset$, picking any $j_0 \in S$ and noting that all remaining factors $x_j, 1 - x_j$ lie in $[0, 1]$ shows its integrand is bounded pointwise by $\frac{1 - x_{j_0}}{1 - \prod_{j=1}^k x_j}$, with strict inequality almost everywhere whenever $\lvert U\rvert \ge 2$; hence $\lphys(s) \le \lphys(Y_1)$ for all $S \neq \emptyset$ (and $\lphys(Z_1) < \lphys(Y_1)$ for $k \ge 2$).
+
+To compare $X_1$ and $Y_1$, set $y := x_2 \dotsm x_k \in [0, 1]$ (independent of $x_1$). Subtracting the $Y_1$ integrand from the $X_1$ integrand gives the exact algebraic identity
+\[
+\left(1 - \frac{(1 - x_1)(1 - y)}{1 - x_1 y}\right) - \frac{1 - x_1}{1 - x_1 y} = \frac{(1 - x_1 y) - (1 - x_1)(2 - y)}{1 - x_1 y} = \frac{(2 x_1 - 1)(1 - y)}{1 - x_1 y}.
+\]
+Taking expectations and symmetrizing $x_1 \leftrightarrow 1 - x_1$ (identically distributed under $\theta_1 \sim \mathrm{Unif}([0, 2\pi))$ and independent of $y$) yields
+\begin{align*}
+\lphys(X_1) - \lphys(Y_1)
+&= \E_y\!\left[(1 - y)\,\E_{x_1}\!\left[\frac{2 x_1 - 1}{1 - x_1 y}\right]\right] \\
+&= \frac{1}{2}\,\E_y\!\left[(1 - y)\,\E_{x_1}\!\left[\frac{(2 x_1 - 1)^2 y}{(1 - x_1 y)\bigl(1 - (1 - x_1)y\bigr)}\right]\right] > 0
+\end{align*}
+for every $k \ge 2$, since the integrand is strictly positive almost everywhere on $(0, 1)^2$. Thus $\lphys(X_f) > \lphys(Y_f) \ge \lphys(s)$ for all other $s \neq 0$, proving that single-site $X_f$ errors strictly attain $\Delta_k$ and exhibit spontaneous $X/Y$ spectral splitting for every $k \ge 2$.
+\end{itemize}
+\end{itemize}
+Finally, the lower bound $\Delta_k > \frac{1}{2} - \frac{1}{2^k}$ follows immediately from keeping just the $n = 0$ term $(\mu_0 - \mu_1)(\mu_0^{k-1} - \mu_1^{k-1}) = \frac{1}{2}(1 - 2^{-(k-1)}) = \frac{1}{2} - \frac{1}{2^k}$ while all $n \ge 1$ terms are strictly positive; and $\Delta_k < \frac{1}{2}$ follows from $\frac{(1-x_1)(1-y)}{1 - x_1 y} < 1 - x_1$ for $x_1, y \in (0, 1)$, whose expectation is $\frac{1}{2}$. For $\theta_v \in \{-\epsilon, +\epsilon\}$ with $x_j \equiv 1 - \delta$, $\Delta_k(\delta) = \frac{\delta(1 - (1-\delta)^{k-1})}{1 - (1-\delta)^k} = \frac{k-1}{k}\delta + O(\delta^2)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:obstructions} (Sharp Gap-Closing Obstructions)}\label{sec:proof-thm3}
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstructions}\textup{(a)}]
+If $\theta_v \equiv \phi_0$ is deterministic, $O_v(\phi_0)\Pi_{\bmvec}(\btheta) = (-1)^{m_v}\Pi_{\bmvec}(\btheta)$ for all $\bmvec$. Thus, for every $\btheta_{M \setminus \{v\}}$,
+\[
+\Ophys_{G,O}(\btheta)\bigl(O_v(\phi_0)\ket{G}\bigr) = \sum_{\bmvec:\, p_{\bmvec}>0} \frac{(-1)^{m_v}}{p_{\bmvec}}\Pi_{\bmvec}\ket{G} \bra{G}\Pi_{\bmvec}\ket{G} = \sum_{\bmvec:\, p_{\bmvec}>0} (-1)^{m_v}\Pi_{\bmvec}\ket{G} = O_v(\phi_0)\ket{G},
+\]
+and averaging over $\btheta_{M \setminus \{v\}}$ gives $\Ophys_{G,O,\mu}(O_v(\phi_0)\ket{G}) = O_v(\phi_0)\ket{G}$. Next compute $\bra{G} O_v(\phi_0) \ket{G}$: because $K_v Y_v K_v = -Y_v$ always, $\bra{G} Y_v \ket{G} = 0$; for $X_v$, we have $X_v \ket{G} = X_v K_v \ket{G} = (\prod_{w \in N_G(v)} Z_w)\ket{G}$, which equals $\ket{G}$ if $\deg_G(v) = 0$ and is orthogonal to $\ket{G}$ if $\deg_G(v) \ge 1$ (since $K_u$ anticommutes with $\prod_{w \in N_G(v)} Z_w$ for any $u \in N_G(v)$). Hence $\bra{G} O_v(\phi_0) \ket{G} = \cos(\phi_0)\,\bone_{\deg_G(v)=0}$. Therefore:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item whenever $\deg_G(v) \ge 1$, $O_v(\phi_0)\ket{G}$ is already a unit vector orthogonal to $\ket{G}$ with eigenvalue $1$;
+\item whenever $\deg_G(v) = 0$ and $\phi_0 \notin \{0, \pi\} \pmod{2\pi}$, $\lvert\bra{G} O_v(\phi_0) \ket{G}\rvert = \lvert\cos\phi_0\rvert < 1$, so by linearity with $\Ophys_{G,O,\mu}\ket{G} = \ket{G}$, the normalized orthogonal component $\ket{\psi_\perp} := \frac{O_v(\phi_0)\ket{G} - \cos\phi_0 \ket{G}}{\lvert\sin\phi_0\rvert} = \sgn(\sin\phi_0)\, Y_v\ket{G} \perp \ket{G}$ is a unit $+1$-eigenvector of $\Ophys_{G,O,\mu}$.
+\end{itemize}
+In both cases $\Delta(G, O, \mu) = 0$. (Conversely, when $\deg_G(v) = 0$ and $\phi_0 \in \{0, \pi\} \pmod{2\pi}$, $O_v(\phi_0)\ket{G} = \pm \ket{G}$; for $V = \{v, o\}, E = \emptyset, M = \{v\}, O = \{o\}, \phi_0 = 0$, $p_0 = 1$, $p_1 = 0$, $\Ophys = \ketbra{G}$, and $\Delta = 1 \neq 0$.) The upper bound $\Delta \le \min_v \frac{1-\eta_v}{2}$ under $\mathcal{V}_0 = \{\emptyset\}$ is Theorem~\ref{thm:diag}(c.2).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstructions}\textup{(b)}]
+When $G = G_0 \sqcup G_1$ with $V(G_0) \subseteq M$, $\ket{G} = \ket{G_0} \otimes \ket{G_1}$ and $\Pi_{\bmvec} = \Pi_{\bmvec_0} \otimes \Pi_{\bmvec_1}$, so $p_{\bmvec} = p_{\bmvec_0} p_{\bmvec_1}$ and $\Ophys_{G,O}(\btheta) = \Ophys_{G_0,\emptyset}(\btheta_0) \otimes \Ophys_{G_1, O}(\btheta_1)$. For generic $\btheta_0$ (where all $p_{\bmvec_0} > 0$), every rank-$1$ projector $\Pi_{\bmvec_0}\ketbra{G_0}\Pi_{\bmvec_0}/p_{\bmvec_0}$ equals $\ketbra{\bmvec_0(\btheta_0)}$, whose sum over $\bmvec_0 \in \F_2^{\lvert V(G_0)\rvert}$ is $I_{G_0}$. Averaging gives $\Ophys_{G,O,\mu} = I_{G_0} \otimes \Ophys_{G_1, O, \mu}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstructions}\textup{(c)} (Star $K_{1,k}$)]
+Write $\ket{K_{1,k}} = 2^{-1/2}(\ket{0}_o\ket{+}^{\otimes k} + \ket{1}_o\ket{-}^{\otimes k})$. For outcome $\bmvec \in \F_2^k$, define $a_{\bmvec} := \prod_{j=1}^k \frac{1 + (-1)^{m_j}\cos\theta_j}{2}$ and $b_{\bmvec} := \prod_{j=1}^k \frac{1 - (-1)^{m_j}\cos\theta_j}{2}$. Then $p_{\bmvec} = (a_{\bmvec} + b_{\bmvec})/2$ and $\bra{\psi_{\bmvec}}Z_o\ket{\psi_{\bmvec}} = (a_{\bmvec} - b_{\bmvec})/(a_{\bmvec} + b_{\bmvec})$. Therefore, by AM--GM ($a_{\bmvec} + b_{\bmvec} \ge 2\sqrt{a_{\bmvec}b_{\bmvec}}$),
+\[
+1 - \lphys(Z_o\ket{G}) = \E_{\btheta}\!\left[\sum_{\bmvec} \frac{2 a_{\bmvec} b_{\bmvec}}{a_{\bmvec} + b_{\bmvec}}\right] \;\le\; \E_{\btheta}\!\left[\sum_{\bmvec \in \F_2^k} \sqrt{a_{\bmvec} b_{\bmvec}}\right] = \E_{\btheta}\!\left[2^k \prod_{j=1}^k \frac{\lvert\sin\theta_j\rvert}{2}\right] = \left(\frac{2}{\pi}\right)^k. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstructions}\textup{(d)} (Bounded-Degree Comb Tree $F_k$)]
+Let $M_{\mathrm{body}} := \{u_1, \dots, u_k, \ell_1, \dots, \ell_k\}$ and let $w$ be the tip leaf attached to $u_k$. Fix any angles $\btheta_{\mathrm{body}}$ and outcomes $\bmvec_{\mathrm{body}} \in \F_2^{2k}$ on $M_{\mathrm{body}}$. Contracting $M_{\mathrm{body}}$ onto $\ket{\bmvec_{\mathrm{body}}(\btheta_{\mathrm{body}})}$ maps the qubit $u_k$ to the output $o = u_0$ via the exact $2 \times 2$ transfer matrix
+\[
+K_{\bmvec_{\mathrm{body}}} = T_1 D_1 T_2 D_2 \dotsm T_k D_k,
+\]
+where each spine measurement applies $T_j = \frac{1}{\sqrt{2}} H \diag\bigl(1, (-1)^{m_{u_j}} e^{-i\theta_{u_j}}\bigr)$ (with $\lvert\det T_j\rvert = \frac{1}{2}$) and each leaf measurement applies $D_j = \diag\bigl(\braket{m_{\ell_j}(\theta_{\ell_j})}{+},\, \braket{m_{\ell_j}(\theta_{\ell_j})}{-}\bigr)$ (with $\lvert\det D_j\rvert = \frac{1}{2}\lvert\sin\theta_{\ell_j}\rvert$). Hence for every outcome $\bmvec_{\mathrm{body}} \in \F_2^{2k}$,
+\[
+\bigl\lvert\det K_{\bmvec_{\mathrm{body}}}\bigr\rvert = \frac{1}{2^{2k}} \prod_{j=1}^k \lvert\sin\theta_{\ell_j}\rvert.
+\]
+Upon measuring the tip leaf $w$ at angle $\theta_w$ with outcome $m_w \in \{0, 1\}$, the unnormalized output states on $o$ are $\ket{\psi_0} = \frac{1}{\sqrt{2}} K e_0(\theta_w)$ and $\ket{\psi_1} = \frac{1}{\sqrt{2}} K e_1(\theta_w)$, where $\{e_0(\theta_w), e_1(\theta_w)\} = \{(\cos\frac{\theta_w}{2}, i\sin\frac{\theta_w}{2})^T, (\sin\frac{\theta_w}{2}, -i\cos\frac{\theta_w}{2})^T\}$ is an orthonormal basis of $\C^2$ (up to global phase). Let $p_0 = \|\psi_0\|^2$, $p_1 = \|\psi_1\|^2$, and let $\sigma_1 \ge \sigma_2 \ge 0$ be the singular values of $K = U\diag(\sigma_1, \sigma_2)V^\dagger$, with $\alpha := \sigma_2/\sigma_1 \in [0, 1]$ and $p_0 + p_1 = \frac{1}{2}(\sigma_1^2 + \sigma_2^2)$.
+
+Because $Z_w$ swaps $m_w = 0 \leftrightarrow 1$, the contribution of $\bmvec_{\mathrm{body}}$ to $1 - \lphys(Z_w\ket{G})$ is
+\[
+\delta(\bmvec_{\mathrm{body}}, \theta_w) = (p_0 + p_1) - \lvert\braket{\psi_0}{\psi_1}\rvert^2 \frac{p_0 + p_1}{p_0 p_1} = (p_0 + p_1)\,\frac{p_0 p_1 - \lvert\braket{\psi_0}{\psi_1}\rvert^2}{p_0 p_1} = (p_0 + p_1)\,\frac{\lvert\det K\rvert^2}{4 p_0 p_1}.
+\]
+Let $\bvvec = (v_x, v_y, v_z) \in S^2$ be the Bloch vector of $V\ket{0}$, and $r := \sqrt{v_y^2 + v_z^2} \in [0, 1]$. Since $e_0(\theta_w)$ traces the $YZ$ great circle on the Bloch sphere, $\lvert\bra{0}V^\dagger e_0(\theta_w)\rvert^2 = \frac{1 + r\cos(\theta_w - \theta_0)}{2}$, whence
+\[
+4 p_0 p_1 = \frac{\sigma_1^4}{4}\Bigl((1 + \alpha^2)^2 - (1 - \alpha^2)^2 r^2 \cos^2(\theta_w - \theta_0)\Bigr).
+\]
+Integrating over $\theta_w \sim \mathrm{Unif}([0, 2\pi))$ via the elementary contour integral $\frac{1}{2\pi}\int_0^{2\pi} \frac{\mathrm{d}\phi}{A^2 - B^2\cos^2\phi} = \frac{1}{A\sqrt{A^2 - B^2}}$ yields
+\[
+\E_{\theta_w}\!\left[\frac{\lvert\det K\rvert^2}{4 p_0 p_1}\right] = \frac{4\alpha^2}{(1 + \alpha^2)\sqrt{(1 + \alpha^2)^2 - r^2(1 - \alpha^2)^2}} \;\le\; \frac{4\alpha^2}{(1 + \alpha^2)\cdot 2\alpha} = \frac{2\sigma_1\sigma_2}{\sigma_1^2 + \sigma_2^2},
+\]
+with \textbf{equality} whenever $r = 1$ (which holds identically at $k = 1$, since $V = I$ has $\bvvec = (0, 0, 1)$ and $r = 1$). Multiplying by $p_0 + p_1 = \frac{1}{2}(\sigma_1^2 + \sigma_2^2)$ cancels $\sigma_1^2 + \sigma_2^2$ identically:
+\[
+\E_{\theta_w}\bigl[\delta(\bmvec_{\mathrm{body}}, \theta_w)\bigr] \;\le\; \sigma_1 \sigma_2 = \bigl\lvert\det K_{\bmvec_{\mathrm{body}}}\bigr\rvert = \frac{1}{2^{2k}}\prod_{j=1}^k \lvert\sin\theta_{\ell_j}\rvert.
+\]
+Summing over all $2^{2k}$ outcomes $\bmvec_{\mathrm{body}}$ cancels $2^{-2k}$ identically, and averaging over $\theta_{\ell_1}, \dots, \theta_{\ell_k} \sim \mathrm{Unif}([0, 2\pi))$ yields
+\[
+1 - \lphys_{F_k, \{o\}, \mathrm{unif}}(Z_w\ket{G}) \;\le\; \E\!\left[\prod_{j=1}^k \lvert\sin\theta_{\ell_j}\rvert\right] = \left(\frac{2}{\pi}\right)^k,
+\]
+with exact equality $2/\pi$ at $k = 1$.
+\end{proof}
+
+\section{Structural Discussion and Open Frontier}\label{sec:discussion}
+
+The three theorems above complete a sharp structural phase diagram for MBQC fidelity certification:
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+\item \textbf{Why $XY$-Gflow Protects Certification Universally:} In Theorem~\ref{thm:gflow}(a), the gap never decays with system size, degree, or non-planarity on \emph{any} $XY$-gflow graph: the bilinear symmetry identity $(w_0)_{u^*}(w_1)_{u^*} = 0$ on the $\prec$-maximal forced predecessor $u^*(v)$ universally caps the return probability $q_v(\mu) \le (1+\eta)/2$, locking $\Delta(G, O, \mu)$ inside $[(1-\eta)^2/4,\, (1-\eta_{\min})/2]$.
+\item \textbf{Dimensional Acceleration via Pascal--Lucas Fractals:} On $D$-dimensional cluster lattices, moving-front perturbations decouple across pairwise bit-disjoint spatial indices---the exact support of a $d$-dimensional Sierpinski simplex---accelerating convergence to $(1-\eta)/2$ from $2^{-\Omega(L)}$ ($D=2$) to $2^{-\Omega(L^{\log_2 D})}$ ($D \ge 3$).
+\item \textbf{Architectural Lesson for 3D RHG Fault-Tolerant MBQC:} Retaining intra-slice syndrome ancillas in $O$ eliminates all backward error-return waves at distance~$1$ ($q_v \equiv 0$), achieving the optimal size-independent gap $\Delta \equiv (1-\eta)/2$ ($\equiv 1/2$ at uniform angles) with zero finite-size penalty---strictly surpassing 2D and 3D hypercubic clusters. Conversely, measuring all bulk qubits in the $XY$-plane introduces closed 3-cell stabilizers in $\mathcal{V}_0$ that invalidate the naive operator $\widetilde{\Omega}$, split the $X/Y$ single-site spectrum spontaneously, and depress the gap substantially (already to $\approx 0.254$ on $18$-qubit $\mathcal{L}_{\mathrm{RHG}}(1,1,2)$).
+\item \textbf{Sharpness of Gflow Failure:} Attaching just one pendant leaf per vertex along a 1D chain (forming the degree-$3$ tree $F_k$) breaks $XY$-gflow and turns a constant gap $\Delta = 1/4$ into exponential collapse $\Delta \le (2/\pi)^k \to 0$.
+\end{enumerate}
+
+\subsection{Remaining \textup{[OPEN]} Frontier}\label{sec:open}
+
+Four sharply formulated mathematical problems remain open:
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+\item \textbf{\textup{[OPEN]} Beyond-Gflow Uniform-Marginal Localization Conjecture:} Does single-site Pauli attainment $\Delta(G, O, \mu) = \min_{v \in M}\min(c_v, 1-c_v)(1 - q_v(\mu))$ and the universal bound $q_v(\mu) \le (1+\eta)/2$ hold for \emph{all} uniform-marginal graphs $\mathcal{V}_0(G, O) = \{\emptyset\}$ without assuming $XY$-gflow? Our explicit $7$-vertex witness shows that forced single-coordinate localization ($u_{v^*} \equiv 1$, Lemma~\ref{lem:forced}) fails without $XY$-gflow, yet $50/50$ distinct non-gflow $\mathcal{V}_0 = \{\emptyset\}$ graphs verified in \texttt{verify.py} (Test~09) and $150/150$ in broader sweeps obey both single-site attainment and $q_v \le 1/2$ with zero exceptions.
+\item \textbf{\textup{[OPEN]} Thermodynamic Spectral Gap of All-Bulk-Measured 3D RHG:} For $\mathcal{L}_{\mathrm{RHG}}(L, L, T)$ with $O = O_{\mathrm{final}}$ and uniform $XY$-plane measurements on all bulk qubits (where $\dim\ker(A_{V,M}) = \Theta(L^2 T)$), does
+\[
+\liminf_{L,T\to\infty} \Delta\bigl(\Ophys_{\mathrm{RHG}(L,L,T),\, O_{\mathrm{final}},\, \mathrm{unif}}\bigr)
+\]
+stay bounded below by a positive constant, or do overlapping topological 3-cells drive $\Delta \to 0$?
+\item \textbf{\textup{[OPEN]} Non-Symmetric ($r_v \neq 0$) and Correlated Adaptive Angle Lower Bounds:} While Theorem~\ref{thm:diag}(c.2) establishes the tight upper bound $\Delta \le \min_v (1-\eta_v)/2$ for arbitrary $r_v \neq 0$, proving whether $\Delta(G, O, \mu) \ge (1-\eta)^2/4$ holds universally when $r_v \neq 0$ (where $\Omega_{G,O,\mu}$ is non-diagonal in the graph basis) and extending the analysis to outcome-dependent adaptive MBQC angle distributions remain open.
+\item \textbf{\textup{[OPEN]} Coherent Non-Pauli Channel Certification \& Lean~4 Formalization:} Extending the spectral-gap comparison from state fidelity to diamond-norm process certification under coherent correlated errors, and mechanically formalizing Theorems~\ref{thm:diag}--\ref{thm:obstructions} in Lean~4 building directly on \texttt{Cluster.lean}~\cite{Gu26}.
+\end{enumerate}
+
+\section{Conclusion}\label{sec:conclusion}
+
+We have classified the spectral gap of the average MBQC fidelity operator beyond two-dimensional open square grids and uniform angles, establishing universal stabilizer diagonalization for reflection-invariant angle laws, exact single-site Pauli attainment and sharp constant gap bounds $\frac{(1-\eta)^2}{4} \le \Delta \le \frac{1-\eta_{\min}}{2}$ across all finite $XY$-gflow graphs, stretched-exponential $2^{-\Omega(L^{\log_2 D})}$ dimensional acceleration on $D$-dimensional hypercubic lattices, exact zero-deficit and isolated-cell spectra on 3D RHG fault-tolerant cluster lattices, and exponential $(2/\pi)^k$ gap collapse on connected maximum-degree-$3$ trees once $XY$-gflow is lost.
+
+\appendix
+\section{Verification and Formalization Coverage}\label{app:verification}
+
+\subsection{Alignment with Existing Lean~4 Core (\texttt{Cluster.lean})}\label{app:lean}
+
+The present work matches every core definition in the Lean~4 kernel-verified formalization \texttt{Cluster.lean} accompanying \texttt{cluster-fidelity-gap}~\cite{Gu26}:
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+\item {\small\texttt{Cluster.graph}}, {\small\texttt{Cluster.basis}}, {\small\texttt{Cluster.K}}, {\small\texttt{Cluster.site\_K}}, {\small\texttt{Cluster.X\_graph}} $\longleftrightarrow$ Section~\ref{sec:setup-basis} graph-state basis and single-site Pauli actions.
+\item {\small\texttt{Cluster.valid}}, {\small\texttt{Cluster.active}}, {\small\texttt{Cluster.coeff}}, {\small\texttt{Cluster.probability}}, {\small\texttt{Cluster.expansion}}, {\small\texttt{Cluster.diagonal}}, {\small\texttt{Cluster.spectrum}} $\longleftrightarrow$ Theorem~\ref{thm:diag}(c) specialized to 2D open $n \times (m+1)$ grids with $c_v \equiv 1/2$.
+\item {\small\texttt{Cluster.localize}}, {\small\texttt{Cluster.attained}}, {\small\texttt{Cluster.rectangle\_return}}, {\small\texttt{Cluster.interval}} $\longleftrightarrow$ Theorem~\ref{thm:gflow}(a) specialized to 2D rectangular grids at $\eta = 0$.
+\item {\small\texttt{Cluster.front}}, {\small\texttt{Cluster.leading}}, {\small\texttt{Cluster.unique}}, {\small\texttt{Cluster.square\_return}}, {\small\texttt{Cluster.square\_gap}} $\longleftrightarrow$ Theorem~\ref{thm:gflow}(b) specialized to $D = 2, \eta = 0$.
+\end{itemize}
+The new generalizations (Theorems~\ref{thm:diag}--\ref{thm:obstructions} for general graphs, $XY$-gflow, biased/correlated angles, $D \ge 3$ Pascal--Lucas fronts, 3D RHG lattices, and degree-$3$ comb collapse) are proved analytically here and checked computationally in \texttt{verify.py} (\texttt{checks.zip}; \textup{[PROVED]} and \textup{[NUMERICALLY VERIFIED]}), and have not yet been formalized in Lean~4.
+
+\subsection{Computational Verification Summary (\texttt{verify.py})}\label{app:python}
+
+Running \texttt{python3 -W error verify.py} from the accompanying verification bundle (\texttt{checks.zip}) executes $9$ deterministic offline test suites (all $9/9$ passing, $0$ failing):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Test~01 (\texttt{Cluster.lean} Exact Match):} Exact rational \texttt{Fraction} equality on $1\times 2, 1\times 3, 1\times 4, 2\times 2, 2\times 3, 3\times 2, 3\times 3$ grids, exact Kraus operator check on $2\times 3$ (off-diagonal $3.60 \times 10^{-17}$, Walsh--Hadamard discrepancy $4.88 \times 10^{-19}$), and exact square gaps $L = 3, 4, 5, 6$: $1/2$, $1/2$, $501/1024$, $32309/65536$.
+\item \textbf{Test~02 (Theorem~\ref{thm:diag}(a)):} Exact graph-basis diagonalization under correlated reflection-invariant $\mu$ across $4$ nontrivial $\mathcal{V}_0 \neq \{\emptyset\}$ graphs (max off-diagonal $1.18 \times 10^{-16}$).
+\item \textbf{Test~03 (Theorem~\ref{thm:diag}(b)--(c)):} Explicit $7$-vertex non-gflow $\mathcal{V}_0 = \{\emptyset\}$ witness ($p_{\bmvec}^{\mathrm{ideal}} = 1/32$ to $5.20 \times 10^{-17}$, Mhalla--Perdrix returns \texttt{None}, $4$ syndromes lack forced $u_v \equiv 1$, exact rational match across Walsh--Hadamard transform, $\Prob_D(s\in\im(H(D)^T))$, and disjoint-subcube sum for heterogeneous rational $c_v$).
+\item \textbf{Test~04 (Non-Symmetric $r_v \neq 0$):} Variational upper bound confirmed across $30$ random tilted covariance matrices on $3$-chains and $2\times 2$ grids.
+\item \textbf{Test~05 (Theorem~\ref{thm:gflow}(a)):} $120$ diverse finite $XY$-gflow graphs under both uniform and heterogeneous biased rational $c_v$ (exact \texttt{Fraction} verification of single-site attainment, $q_v \le \max(c_{u^*}, 1-c_{u^*}) \le (1+\eta)/2$, sandwich bounds, and exact lower-bound sharpness on 1D chains $L = 3,\dots,6$).
+\item \textbf{Test~06 (Theorem~\ref{thm:gflow}(b)):} Exact rational 3D cubic gaps ($2\times 2\times 3 \to 1/2$, $2\times 2\times 4 \to 15/32$, $2\times 2\times 5 \to 113/256$), $95$ randomized injectivity tests of the $D = 3, 4$ Pascal--Lucas unique-difference lemma ($100\%$ pass), and explicit block cardinality verification for $L = 7,\dots,200$.
+\item \textbf{Test~07 (Theorem~\ref{thm:gflow}(c)---3D RHG):} Exact causal flow and $q_v \equiv 0$ on syndrome-retained RHG up to $(2,2,2)$ and single-layer $T_z = 1$ open RHG; exact cell kernel dimensions for $T_z = 2, 3, 4$; exact isolated $6$-face cell gap $\Delta_6 = 0.48771838$, full-matrix quadrature verification on the $k = 3$ cell, near-$X$ slope $5/6$, and $120$-sample antithetic $18$-qubit $\mathcal{L}_{\mathrm{RHG}}(1,1,2)$ benchmark ($X_{(1,0,0)}$ defect $0.2539 \pm 0.0132$, $Y_{(1,0,0)}$ defect $0.3654 \pm 0.0120$, $5.1\sigma$ $X/Y$ split).
+\item \textbf{Test~08 (Theorem~\ref{thm:obstructions}):} Exact deterministic-angle $+1$ gauge eigenvector (residual $< 10^{-14}$), disconnected blind component degeneracy $\ge 4$, star $K_{1,k}$ decay $\le (2/\pi)^k$, comb $F_k$ transfer-determinant identity ($\lvert\det K\rvert$ error $8.33 \times 10^{-17}$), exact $F_1$ conditional identity (error $3.33 \times 10^{-16}$), and $F_5$ defect $0.0686 \pm 0.0130 \le (2/\pi)^5 = 0.1046$.
+\item \textbf{Test~09 (Open Conjecture~1 Audit):} $50/50$ distinct non-gflow $\mathcal{V}_0 = \{\emptyset\}$ graphs obey single-site attainment and $q_v \le 1/2$ with zero violations.
+\end{enumerate}
+
+\paragraph{Scope and assistance.}
+Analytically proved results in this preprint are the universal stabilizer diagonalization for arbitrary $(G, O)$ and coordinate-reflection-invariant angle laws $\mu$ (Theorem~\ref{thm:diag}(a)), the exact uniform-marginal dichotomy $\mathcal{V}_0(G,O) = \{\emptyset\}$ and its strict separation from $XY$-gflow by a $7$-vertex witness together with the exact combinatorial spectrum and $r_v \neq 0$ variational upper bound (Theorem~\ref{thm:diag}(b)--(c)), the universal $XY$-gflow single-site Pauli localization and sharp size-independent sandwich $\frac{(1-\eta)^2}{4} \le \Delta \le \min_{v \in M}\min(c_v, 1-c_v)$ (Theorem~\ref{thm:gflow}(a)), the $D$-dimensional Pascal--Lucas moving-front acceleration with Sierpinski--Lucas exponent $\log_2 D$ (Theorem~\ref{thm:gflow}(b)), the exact 3D RHG classification across syndrome-retained, single-layer, bulk-measured multi-layer, and isolated $6$-face unit-cell regimes (Theorem~\ref{thm:gflow}(c.1)--(c.3)), and the four sharp gap-closing obstructions including exponential $(2/\pi)^k$ collapse on maximum-degree-$3$ comb trees $F_k$ (Theorem~\ref{thm:obstructions}). Open problems are the beyond-gflow uniform-marginal localization conjecture (audited numerically with zero violations across $50/50$ instances in \texttt{verify.py} and $150/150$ in broader sweeps), the thermodynamic spectral gap of all-bulk-measured 3D RHG lattices as $L, T \to \infty$ (where the $18$-qubit $\mathcal{L}_{\mathrm{RHG}}(1,1,2)$ gap depression and $5.1\sigma$ $X/Y$ split in Theorem~\ref{thm:gflow}(c.4) are numerically verified), universal lower bounds for non-reflection-invariant ($r_v \neq 0$) and adaptive outcome-dependent angle distributions, and coherent non-Pauli diamond-norm certification. This preprint generalizes \texttt{cluster-fidelity-gap}~\cite{Gu26}---which studied the 2D open square and rectangular cluster state under uniform angles and carries a Lean~4 audit (\texttt{Cluster.lean})---whereas the new general-graph, higher-dimensional, and 3D RHG theorems proved in this preprint are checked by the accompanying offline Python verification bundle (\texttt{checks.zip}, $9/9$ test suites passing) and have not yet been formalized in Lean~4. Jinfu Gu originated the \texttt{cluster-fidelity-gap} formulation, 2D proof architecture, and \texttt{Cluster.lean} formalization; Antigravity / Gemini assisted with literature verification, analytical derivations, independent adversarial blind auditing, computational verification scripts, and manuscript drafting. This review preprint has not been externally peer reviewed.
+
+\begin{thebibliography}{99}
+\bibitem{SF26} D. T. Stephen and M. Foss-Feig, Directly estimating the fidelity of measurement-based quantum computation, \href{https://arxiv.org/abs/2603.13753}{arXiv:2603.13753} (2026).
+\bibitem{Gu26} J. Gu, The spectral gap of the average measurement-based fidelity operator on open cluster grids, preprint (13 December 2026), \href{https://gjf-web.github.io/Jinfu-Gu-Research/cluster-fidelity-gap/}{cluster-fidelity-gap} (Lean~4 formalization: \texttt{Cluster.lean}).
+\bibitem{DK06} V. Danos and E. Kashefi, Determinism in the one-way model, \emph{Phys. Rev. A} \textbf{74}, 052310 (2006).
+\bibitem{BKMP07} D. E. Browne, E. Kashefi, M. Mhalla, and S. Perdrix, Generalized flow and determinism in measurement-based quantum computation, \emph{New J. Phys.} \textbf{9}, 250 (2007).
+\bibitem{MP08} M. Mhalla and S. Perdrix, Finding optimal flows efficiently, in \emph{Automata, Languages and Programming (ICALP 2008)}, Lecture Notes in Computer Science, vol.~5125, pp.~857--868, Springer (2008).
+\bibitem{RHG06} R. Raussendorf, J. Harrington, and K. Goyal, A fault-tolerant one-way quantum computer, \emph{Ann. Phys.} \textbf{321}, 2242--2270 (2006).
+\bibitem{RHG07} R. Raussendorf, J. Harrington, and K. Goyal, Topological fault-tolerance in cluster state quantum computation, \emph{New J. Phys.} \textbf{9}, 199 (2007).
+\end{thebibliography}
+
+\end{document}

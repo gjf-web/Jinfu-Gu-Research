@@ -1,0 +1,556 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype,booktabs,enumitem}
+\usepackage[margin=23mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{
+  pdftitle={Exact Scheduling Phase Boundaries in Noisy and Decohering Multi-Hop Quantum Repeaters: Purification Order, Queueing Majorization, and Asymmetric Multiplexing},
+  pdfauthor={Jinfu Gu}
+}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{manualtheoreminner}{Theorem}
+\newenvironment{namedtheorem}[1]{%
+  \renewcommand\themanualtheoreminner{#1}%
+  \renewcommand\theHmanualtheoreminner{#1}%
+  \manualtheoreminner
+}{\endmanualtheoreminner}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ketbra}[1]{\ket{#1}\bra{#1}}
+\newcommand{\tagproved}{\textup{[\texttt{PROVED}]}}
+\newcommand{\tagnum}{\textup{[\texttt{NUMERICALLY VERIFIED}]}}
+\newcommand{\tagopen}{\textup{[\texttt{OPEN}]}}
+\newcommand{\pcell}[1]{{\raggedright #1\par}}
+\newcommand{\tstack}[2]{\begin{tabular}[t]{@{}c@{}}#1\\#2\end{tabular}}
+\newcommand{\bstack}[2]{\begin{tabular}[b]{@{}c@{}}#1\\#2\end{tabular}}
+\setlist{topsep=4pt,partopsep=0pt}
+
+\title{Exact Scheduling Phase Boundaries in Noisy and Decohering Multi-Hop Quantum Repeaters: Purification Order, Queueing Majorization, and Asymmetric Multiplexing}
+\author{Jinfu Gu}
+\date{\small Review preprint \quad 30 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Long-distance entanglement distribution over quantum repeater chains depends critically on two coupled scheduling decisions: (i) whether entanglement purification should precede or follow entanglement swapping, and (ii) how a multiplexed repeater node should allocate its finite quantum memory chips across left and right links and choose which stored pairs to swap first. Prior formally verified analyses of both problems---ideal purify-then-swap dominance on Werner trees (\texttt{Werner.lean}) and symmetric first-in-first-out (FIFO) dynamic multiplexing (\texttt{DynMux.lean}, \texttt{FIFO.lean})---operated in disjoint, idealized limits of noiseless operations, symmetric links, or linear unclipped rewards. Here we unify both scheduling problems within a single physical parameter space $\Theta = (\{w_e, p_e\}, \eta_s, \eta_p, q_s, \gamma = e^{-\Delta t/T_2}, M)$ incorporating local depolarizing gate noise, finite memory coherence time $T_2$, probabilistic Bell-state measurements (BSMs), arbitrary chip count $M$, and asymmetric link rates $p_L \neq p_R$.
+
+We prove three main theorems. \textbf{First}, from an exact four-qubit density-matrix reduction of bilateral depolarizing BBPSSW purification ($\eta_p = p_g^2$) and noisy swapping ($\eta_s = p_g$), we derive the exact algebraic phase boundary $\Phi_\mu(x,y;\eta_s,\eta_p)=0$ separating purify-then-swap (PtS) fidelity dominance from strict swap-then-purify (StP) reversal. Under deterministic matter-qubit BSMs ($q_s=1$), StP strictly beats PtS simultaneously in conditional fidelity, success probability, and desired $\ket{\Phi^+}$ Bell-state mass---breaking the positive-semidefinite Bell-mass order of the ideal theory---precisely when $\eta_s > \eta_s^{\mathrm{perc}}(\eta_p) = w_-(\eta_p)/w_+(\eta_p)^2$ and $w_0 > w_c(\eta_s,\eta_p)$. Remarkably, the identical boundary $\eta_s > \eta_s^{\mathrm{perc}}(\eta_p)$ governs infinite-distance nested repeater sustainability, yielding an exact quartic gate threshold $u^4 + 2u^3 + 9u^2 + 36u - 12 = 0$ ($p_g^{\mathrm{inf}} \approx 0.953209$), an exact one-round-per-level no-go theorem even at ideal gates, and an exact golden-ratio memory-coherence horizon $\gamma_{\mathrm{crit}}(1) = \frac{3}{4}(\sqrt{5}-1) \approx 0.927051$ above which round-trip decoherence restores sub-horizon PtS dominance. \textbf{Second}, for multiplexed repeater nodes, we prove a universal sample-path Hardy--Littlewood--P\'olya majorization sandwich $\boldsymbol{\Delta}(\mathrm{FIFO}) \prec \boldsymbol{\Delta}(\sigma) \prec \boldsymbol{\Delta}(\mathrm{LIFO})$ for all causal matching rules $\sigma$, arbitrary $M$, and arbitrary $(p_L, p_R, \gamma)$. Consequently, youngest-first (LIFO) strictly dominates FIFO for every convex entanglement monotone (Werner weight, negativity, concurrence, one-way hashing rate), with equality if and only if the policy is empty-side-greedy \texttt{DynMux}. While FIFO keeps \texttt{DynMux} dilute-optimal ($p \to 0^+$) for all $\gamma$, LIFO breaks \texttt{DynMux} even as $p \to 0^+$ below the exact closed-form cubic threshold $\gamma_c^{\mathrm{LIFO}}(M) = \frac{6M^3 - 33M^2 + 48M - 16}{14M^3 - 53M^2 + 60M - 16} \in [2/17, 3/7)$. Under link asymmetry $r = p_R/p_L > 1$, we derive exact closed-form crossover curves for $M=2$ and arbitrary $M\ge 4$; under physical entanglement cutoffs $w_{\mathrm{out}} > w_{\mathrm{th}}$, usable entangled-pair throughput undergoes a sharp $\mathrm{LIFO} \leftrightarrow \mathrm{FIFO}$ phase transition. \textbf{Third}, we synthesize both phase diagrams across trapped-ion, neutral-atom, and diamond NV/SiV hardware parameters and specify a matched-resource experimental falsification protocol in which a FIFO-over-LIFO reversal on unclipped Werner weight directly witnesses non-Markovian memory dephasing. All exact rational certificates and numerical sweeps are verified deterministically offline in \texttt{verify.py} (22/22 checks passing).
+\end{abstract}
+
+\section{Introduction}
+
+Quantum repeaters overcome the exponential attenuation of optical fibers by subdividing a long channel into $L$ elementary links, generating heralded elementary Bell pairs probabilistically in discrete slots of duration $\Delta t$, storing them in quantum memories with coherence time $T_2$, purifying noisy pairs via local two-qubit operations and classical communication, and connecting adjacent segments via entanglement swapping~\cite{BDCZ98,DBCZ99,BBPSSW96,IVSW23,GH24}. Because practical matter-qubit repeater nodes---trapped ions, neutral-atom arrays, and solid-state color centers---operate simultaneously under finite two-qubit gate fidelities, finite $T_2$ decoherence, finite multiplexed memory capacity $M$, and heterogeneous fiber lengths ($p_L \neq p_R$), scheduling protocols cannot be optimized in isolation.
+
+Two foundational scheduling questions have recently received exact, computer-verified (Lean~4) treatments in idealized limits:
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \textbf{Purification-vs-Swap Order} (\texttt{Werner.lean}, motivated by Ref.~\cite{MT26}): For ideal noiseless swaps ($\eta_s = 1$), ideal recurrence purification ($\eta_p = 1$), and zero memory decoherence ($\gamma = 1$), projecting any interleaved virtual-purification schedule onto a purify-then-swap (PtS) schedule preserves leaf counts, weakly increases conditional Werner weight ($w' \ge w$), and weakly decreases subnormalized Bell-basis output mass in the positive-semidefinite (Loewner) order ($p'\rho_{w'} \preceq p\rho_w$). Under uniform swap attenuation $\eta_s$ with still-noiseless purification ($\eta_p = 1, \gamma = 1$), universal PtS dominance over all inputs (including $w_e = 1$) holds if and only if $\eta_s \le 1/3$ or $\eta_s = 1$.
+\item \textbf{Multiplexed Repeater Scheduling} (\texttt{DynMux.lean}, \texttt{FIFO.lean}, motivated by Ref.~\cite{GKBW26}): For a symmetric ($p_L = p_R = p$), noiseless-swap ($\eta_s = 1$), fixed-FIFO slotted repeater with $M$ memory chips and geometric decay $\gamma$, greedily assigning all free chips to the empty side (\texttt{DynMux}) can fail to maximize long-run unclipped Werner weight: at $M=4$, $p = \gamma = 1/2$, allocating one chip to the stored side at inventory $k=1$ (Policy~$B$) yields an exact gain of $106/5145$, and a finite intercept criterion characterizes \texttt{DynMux} optimality for any even $M$.
+\end{enumerate}
+
+While mathematically sharp, both ideal baselines leave open the decisive physical questions governing real repeater networks:
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+\item Where exactly does PtS dominance reverse into Swap-then-Purify (StP) dominance when \emph{both} swaps and purification gates are noisy ($\eta_s, \eta_p < 1$) and links are imperfect ($w_e < 1$) under finite classical round-trip decoherence ($\gamma_1 = e^{-\tau_1/T_2} < 1$)? Does the reversal extend to multi-hop chains ($L = 2^k$) and invert the ideal Bell-mass tradeoff?
+\item How do optimal multiplexing policies behave across arbitrary chip number $M$, arbitrary memory decay $\gamma$, and \emph{asymmetric} link rates $p_L \neq p_R$? Most fundamentally, why did \texttt{FIFO.lean} assume oldest-first (FIFO) matching---and how does switching between FIFO and youngest-first (LIFO) alter both the optimal chip-allocation boundary and the usable entangled-pair rate under a physical entanglement threshold $w_{\mathrm{out}} > w_{\mathrm{th}}$?
+\end{itemize}
+
+In this work we resolve both questions within a single unified physical model, proving exact algebraic and sample-path phase boundaries that recover both Lean baselines identically at their degenerate limits while revealing sharp, experimentally falsifiable phase transitions across realistic hardware regimes. Throughout, we adhere strictly to explicit evidence tags (\tagproved, \tagnum, \tagopen) and formulate every scheduling phase boundary purely in terms of physical entanglement-distribution observables.
+
+\section{Unified Physical Model and Exact Channel Microphysics}
+
+\subsection{Parameter Space and Werner-State Parametrization}
+
+Every two-qubit entangled link is represented in Werner form (enforceable experimentally via randomized local Pauli twirling without reducing $\ket{\Phi^+}$ overlap):
+\[
+  \rho(w) = w \ketbra{\Phi^+} + (1 - w)\frac{I_4}{4},
+  \qquad w \in [0, 1],
+  \qquad F(w) = \bra{\Phi^+}\rho(w)\ket{\Phi^+} = \frac{1 + 3w}{4}.
+\]
+A Werner state is entangled if and only if $w > 1/3$ ($F > 1/2$), with exact entanglement negativity $\mathcal{N}(\rho(w)) = \frac{3}{2}(w - 1/3)_+$ and one-way hashing (coherent-information) rate $I_c(w) = \big(1 - H_4(F(w))\big)_+$, where $H_4(F) = -F\log_2 F - (1-F)\log_2\frac{1-F}{3}$.
+
+An $L$-hop repeater chain with $M$ memory chips per node is governed by the unified physical parameter tuple
+\[
+  \Theta = \big(\{w_e, p_e\}_{e=1}^L,\; \eta_s,\; \eta_p,\; q_s,\; \gamma = e^{-\Delta t/T_2},\; M\big),
+\]
+where $w_e \in (1/3, 1]$ and $p_e \in (0, 1]$ are the elementary link initial Werner weight and per-slot heralding probability on edge $e$, $q_s \in (0, 1]$ is the BSM heralding probability ($q_s = 1$ for deterministic matter-qubit BSMs; $q_s = 1/2$ for linear-optical BSMs), and $\gamma = e^{-\Delta t/T_2} \in (0, 1]$ is the per-slot memory depolarizing retention factor.
+
+\subsection{Exact Four-Qubit Microphysics of Noisy BBPSSW Purification and Noisy Swapping \texorpdfstring{\tagproved}{[PROVED]}}
+
+Following the Briegel--D\"ur--Cirac--Zoller (BDCZ) two-qubit depolarizing gate model~\cite{BDCZ98,DBCZ99}, an imperfect local CNOT gate acting on two local qubits with survival parameter $p_g \in (0, 1]$ implements the completely positive trace-preserving (CPTP) channel
+\[
+  \mathcal{E}_{\mathrm{CNOT}}(\sigma)
+  = p_g\, U_{\mathrm{CNOT}}\sigma U_{\mathrm{CNOT}}^\dagger
+  + (1 - p_g)\,\frac{I_4}{4} \otimes \Tr_{\mathrm{loc}}(\sigma).
+\]
+
+\begin{proposition}[Exact Noisy BBPSSW and BSM Maps --- \tagproved]\label{prop:microphysics}
+Let two Werner states $\rho(x)$ and $\rho(y)$ undergo bilateral noisy CNOT gates with individual parameter $p_g$ (defining $\eta_p := p_g^2$) followed by ideal computational-basis measurement on the sacrificial pair and post-selection on matching outcomes (with Werner twirling). Let a noisy BSM swap on $\rho(x) \otimes \rho(y)$ suffer two-qubit depolarization parameter $\eta_s$ ($\eta_s = p_g$ for one local CNOT). Then:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item Purification success probability and conditional output Werner weight are exact rational functions:
+\[
+  s_{\eta_p}(x,y) = \frac{1 + \eta_p x y}{2},
+  \qquad
+  q_{\eta_p}(x,y) = \frac{\eta_p(x + y + 4xy)}{3(1 + \eta_p x y)},
+\]
+with self-purification ($x = y$) reduction $q_{\eta_p}(x) = \frac{\eta_p(2x + 4x^2)}{3(1 + \eta_p x^2)}$ and $s_{\eta_p}(x) = \frac{1 + \eta_p x^2}{2}$.
+\item Noisy swapping yields $w_{\mathrm{swap}}(x,y;\eta_s) = \eta_s x y$ with heralding probability $q_s$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Order the four qubits as $(A_1, A_2, B_1, B_2)$ with Pair~1 on $(A_1, B_1)$ and Pair~2 on $(A_2, B_2)$. Because every Werner state has maximally mixed single-qubit marginals, $\Tr_{A_1 A_2}(\rho(x)_{A_1 B_1} \otimes \rho(y)_{A_2 B_2}) = \frac{I_{B_1}}{2}\otimes\frac{I_{B_2}}{2} = \frac{I_4}{4}$. Moreover, any local unitary $U_A$ on $(A_1, A_2)$ preserves $\Tr_{A_1 A_2}(\cdot) = I_4/4$, and symmetrically for $U_B$ on $(B_1, B_2)$. Consequently, when $\mathcal{E}_{\mathrm{CNOT}}^{(A)} \otimes \mathcal{E}_{\mathrm{CNOT}}^{(B)}$ is expanded into four branches, only the $(p_g^2 = \eta_p)$ branch retains entanglement, while all three single- or double-failure branches (total weight $1 - \eta_p$) collapse identically to $I_{16}/16$:
+\[
+  \tilde{\rho}
+  = \eta_p (U_A \otimes U_B)\big(\rho(x)\otimes\rho(y)\big)(U_A \otimes U_B)^\dagger
+  + (1 - \eta_p)\frac{I_{16}}{16}.
+\]
+Post-selecting on $A_2 = B_2 \in \{0, 1\}$ yields ideal branch probability $s_{\mathrm{id}}(x,y) = (1 + xy)/2$ and subnormalized Bell weight $m_{\mathrm{id}}(x,y) = (x + y + 4xy)/6$, while $I_{16}/16$ yields matching outcomes with probability $1/2$ and zero Werner weight. Combining branches gives $s_{\eta_p}(x,y) = \eta_p\frac{1+xy}{2} + (1-\eta_p)\frac{1}{2} = \frac{1+\eta_p xy}{2}$ and $m_{\eta_p}(x,y) = \eta_p\frac{x+y+4xy}{6}$, whence $q_{\eta_p} = m_{\eta_p}/s_{\eta_p}$. The identical marginal property gives $\Tr_{B_1 B_2}(\rho(x)_{A_1 B_1}\otimes \rho(y)_{B_2 C_2}) = I_4/4$ for the noisy BSM swap, scaling the swapped $\ket{\Phi^+}$ correlation linearly by $\eta_s$.
+\end{proof}
+
+Full $16\times 16$ density-matrix checks in \texttt{verify.py} confirm Proposition~\ref{prop:microphysics} to machine precision ($2.22\times 10^{-16}$ and $4.44\times 10^{-16}$).
+
+\section[Theorem 1: Noisy-Gate and Decohering Purification vs.\ Swapping Phase Boundaries]{Theorem 1: Noisy-Gate and Decohering\texorpdfstring{\\}{ }Purification vs.\ Swapping Phase Boundaries}
+
+We now account for both gate noise $(\eta_s, \eta_p)$ and classical-heralding round-trip memory decay: purifying a virtual link spanning $\ell$ elementary hops requires two-way heralding time $\ell \tau_1$, multiplying the surviving target pair's Werner weight by $\gamma_\ell = \gamma_1^\ell = e^{-\ell \tau_1/T_2}$.
+
+\subsection{Joint Gate--Memory Purifying Window and Coherence Horizon \texorpdfstring{\tagproved}{[PROVED]}}
+
+\begin{namedtheorem}{1A}[Purifying Window and Virtual-Purification Coherence Horizon --- \tagproved]\label{thm:1A}
+For effective $\ell$-hop self-purification $\tilde{q}_{\eta_p,\gamma_\ell}(w) := \gamma_\ell q_{\eta_p}(w)$, the purifying set $\{w \in (0, 1] : \tilde{q}_{\eta_p,\gamma_\ell}(w) > w\}$ is non-empty if and only if
+\[
+  2\eta_p \gamma_\ell (3 + 2\gamma_\ell) > 9
+  \quad \Longleftrightarrow \quad
+  \gamma_\ell > \gamma_{\mathrm{crit}}(\eta_p) := \frac{-3 + \sqrt{9 + 36/\eta_p}}{4}.
+\]
+In particular, at $\gamma_\ell = 1$ purification requires $\eta_p > 9/10$ ($p_g > 3/\sqrt{10} \approx 0.948683$), while at ideal gates ($\eta_p = 1$) purification requires the exact golden-ratio coherence factor
+\[
+  \gamma_{\mathrm{crit}}(1) = \frac{3(\sqrt{5} - 1)}{4} \approx 0.927051.
+\]
+Whenever $\gamma_\ell > \gamma_{\mathrm{crit}}(\eta_p)$, the purifying window is strictly the open interval $(w_-(\eta_p,\gamma_\ell),\, w_+(\eta_p,\gamma_\ell))$ with
+\[
+  w_\pm(\eta_p,\gamma_\ell)
+  = \frac{2\gamma_\ell \eta_p \pm \sqrt{\eta_p\big(2\gamma_\ell \eta_p(3 + 2\gamma_\ell) - 9\big)}}{3\eta_p}.
+\]
+Consequently, for any chain with $\gamma_1 < 1$, virtual purification across any span $\ell$ exceeding the \emph{coherence horizon}
+\[
+  \ell_{\max}(\eta_p, \gamma_1)
+  := \left\lfloor \frac{\ln \gamma_{\mathrm{crit}}(\eta_p)}{\ln \gamma_1} \right\rfloor
+\]
+strictly degrades fidelity for every $w \in (0, 1]$, restoring sub-horizon (PtS-projected) dominance above scale $\ell_{\max}$.
+\end{namedtheorem}
+
+\begin{proof}
+For $w > 0$, $\tilde{q}_{\eta_p,\gamma_\ell}(w) - w > 0$ is equivalent to
+\[
+  \gamma_\ell \eta_p (2w + 4w^2) - 3w(1 + \eta_p w^2) > 0
+  \iff
+  3\eta_p w^2 - 4\gamma_\ell \eta_p w + (3 - 2\gamma_\ell \eta_p) < 0.
+\]
+Since the leading coefficient $3\eta_p > 0$, a positive interval exists if and only if the quadratic discriminant
+\[
+  \Delta(\eta_p,\gamma_\ell)
+  = 16\gamma_\ell^2\eta_p^2 - 12\eta_p(3 - 2\gamma_\ell\eta_p)
+  = 4\eta_p\big(2\gamma_\ell\eta_p(3 + 2\gamma_\ell) - 9\big) > 0,
+\]
+and both roots $w_\pm$ lie in $(0, 1]$ (since $w_- + w_+ = \frac{4}{3}\gamma_\ell > 0$, $w_- w_+ = \frac{3 - 2\gamma_\ell\eta_p}{3\eta_p} > 0$, and at $w = 1$ the quadratic evaluates to $3\eta_p - 4\gamma_\ell\eta_p + 3 - 2\gamma_\ell\eta_p = 3(1 - \eta_p) + 6\eta_p(1 - \gamma_\ell) \ge 0$, guaranteeing $w_+ \le 1$). Solving $4\eta_p\gamma_\ell^2 + 6\eta_p\gamma_\ell - 9 = 0$ for $\gamma_\ell > 0$ yields $\gamma_{\mathrm{crit}}(\eta_p)$, which simplifies at $\eta_p = 1$ to $\frac{-3 + 3\sqrt{5}}{4}$. For $\ell > \ell_{\max}$, $\gamma_1^\ell < \gamma_{\mathrm{crit}}(\eta_p)$ makes $\Delta < 0$, so $\tilde{q}_{\eta_p,\gamma_\ell}(w) < w$ for all $w \in (0, 1]$.
+\end{proof}
+
+\subsection{Exact 2-Hop Algebraic Phase Boundary and Breakdown of Ideal Loewner Order \texorpdfstring{\tagproved}{[PROVED]}}
+
+Compare equal-leaf-budget (two copies per elementary edge) \textbf{Purify-then-Swap (PtS)} (two 1-hop purifications followed by one swap) against \textbf{Swap-then-Purify (StP)} (two swaps followed by one 2-hop purification):
+\begin{align*}
+  W_{\mathrm{PtS}}(x,y) &= \eta_s \gamma_1^2\, q_{\eta_p}(x)\, q_{\eta_p}(y), &
+  P_{\mathrm{PtS}}(x,y) &= q_s\, s_{\eta_p}(x)\, s_{\eta_p}(y), \\
+  W_{\mathrm{StP}}(x,y) &= \gamma_2\, q_{\eta_p}(\eta_s x y), &
+  P_{\mathrm{StP}}(x,y) &= q_s^2\, s_{\eta_p}(\eta_s x y).
+\end{align*}
+Define the memory-decay ratio $\mu := \gamma_2 / \gamma_1^2$. Under linear RTT scaling $\gamma_\ell = \gamma_1^\ell$, $\mu = 1$ identically ($\gamma_2 = \gamma_1^2$), while extra asynchronous buffering wait in PtS gives $\mu > 1$ and super-linear classical routing overhead in StP gives $\mu < 1$.
+
+\begin{namedtheorem}{1B}[Exact 2-Hop $\mathrm{PtS} \leftrightarrow \mathrm{StP}$ Phase Boundary and Bell-Mass Reversal --- \tagproved]\label{thm:1B}
+Let $w_\pm(\eta_p) := w_\pm(\eta_p, 1)$ for $\eta_p \in (9/10, 1]$, and define the sustainability boundary $\eta_s^{\mathrm{perc}}(\eta_p) := \frac{w_-(\eta_p)}{w_+(\eta_p)^2}$.
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \emph{(Exact Phase Polynomial)} For all $(x,y) \in (0, 1]^2$, $\eta_s, \eta_p \in (0, 1]$, and $\mu > 0$,
+\[
+  W_{\mathrm{PtS}}(x,y) - W_{\mathrm{StP}}(x,y)
+  = \frac{2\eta_s\eta_p\gamma_1^2 x y}{9(1+\eta_p x^2)(1+\eta_p y^2)(1+\eta_p\eta_s^2 x^2 y^2)}\,
+    \Phi_\mu(x,y;\eta_s,\eta_p),
+\]
+where
+\begin{multline*}
+  \Phi_\mu(x,y;\eta_s,\eta_p)
+  := 2\eta_p(1+2x)(1+2y)(1 + \eta_p\eta_s^2 x^2 y^2) \\
+   - 3\mu(1+2\eta_s xy)(1+\eta_p x^2)(1+\eta_p y^2).
+\end{multline*}
+At $(\eta_s,\eta_p,\mu)=(1,1,1)$ this reduces to \texttt{Werner.split} ($\Phi_1 \ge 0$ on $[1/3,1]^2$); at $x=y=1$, $\eta_p=\mu=1$, $\Phi_1(1,1;\eta_s,1) = 6(3\eta_s - 1)(\eta_s - 1)$, recovering \texttt{Werner.attenuation}.
+
+\item \emph{(Exact Dichotomy on the Symmetric Purifying Window, $\mu = 1$)} Set $x = y = w$ with $w \in [w_-(\eta_p),\, w_+(\eta_p)]$.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item If $\eta_s \le \eta_s^{\mathrm{perc}}(\eta_p)$, then $\eta_s w^2 \le w_-(\eta_p)$, so $W_{\mathrm{PtS}}(w,w) > W_{\mathrm{StP}}(w,w)$ throughout $(w_-(\eta_p),\allowbreak w_+(\eta_p))$ (global PtS dominance on the purifying window).
+\item If $\eta_s > \eta_s^{\mathrm{perc}}(\eta_p)$ and $(\eta_s,\eta_p) \neq (1,1)$, then $\Phi_1(w_-, w_-) > 0$ while $\Phi_1(w_+, w_+) < 0$, guaranteeing a reversal threshold $w_c(\eta_s,\eta_p) \in (w_-(\eta_p), w_+(\eta_p))$. Moreover, for every $\eta_s \in (3/4, 1]$, this root $w_c(\eta_s,\eta_p)$ is \emph{strictly unique}, partitioning the purifying window into \emph{Regime~I} (PtS fidelity dominance, $w < w_c$) and \emph{Regime~II} (StP reversal, $w > w_c$). (Uniqueness on the residual non-physical wedge $\eta_s \in (\eta_s^{\mathrm{perc}}(\eta_p), 3/4]$ is \tagnum{} with zero violations across $2{,}450$ grid points.)
+\end{itemize}
+
+\item \emph{(Exact Pareto Double-Dominance and Breakdown of \texttt{Werner.psd})} Under deterministic matter-qubit BSMs ($q_s = 1$) and homogeneous two-qubit gate noise ($\eta_s = p_g$, $\eta_p = p_g^2$), the success-probability gap factors identically as
+\[
+  P_{\mathrm{StP}}(x,y) - P_{\mathrm{PtS}}(x,y)
+  = \frac{(1 - \eta_p x^2)(1 - \eta_p y^2)}{4} > 0
+  \qquad (\eta_p x^2, \eta_p y^2 < 1).
+\]
+Hence throughout Regime~II ($w > w_c$), StP strictly beats PtS in \emph{both} conditional fidelity and success probability, raising the $\ket{\Phi^+}$ Bell-basis mass $P F$ while (for sufficiently high $w$) simultaneously reducing orthogonal noise mass $P(1-F)/3$---strictly breaking the positive-semidefinite Bell-mass dominance \texttt{Werner.psd}. For probabilistic BSMs ($q_s < 1$), $P_{\mathrm{StP}} > P_{\mathrm{PtS}}$ if and only if
+\[
+  q_s > q_s^*(x,y) := \frac{(1+\eta_p x^2)(1+\eta_p y^2)}{2(1+\eta_p\eta_s^2 x^2 y^2)},
+\]
+yielding a three-phase diagram.
+\end{enumerate}
+\end{namedtheorem}
+
+\begin{proof}
+(1) Substituting $q_{\eta_p}$ directly into $\eta_s\gamma_1^2 q_{\eta_p}(x) q_{\eta_p}(y) - \gamma_2 q_{\eta_p}(\eta_s xy)$ and putting both fractions over the common denominator $9(1+\eta_p x^2)(1+\eta_p y^2)(1+\eta_p\eta_s^2 x^2 y^2)$ produces the stated factorization verbatim.
+
+(2) At $w = w_-(\eta_p)$, $q_{\eta_p}(w_-) = w_-$, so $W_{\mathrm{PtS}}/\gamma_1^2 = \eta_s w_-^2$, while $W_{\mathrm{StP}}/\gamma_1^2 = q_{\eta_p}(\eta_s w_-^2)$. Because $0 < \eta_s w_-^2 < w_-$, Theorem~\ref{thm:1A} implies $q_{\eta_p}(\eta_s w_-^2) < \eta_s w_-^2$, hence $\Phi_1(w_-, w_-) > 0$ unconditionally. At $w = w_+(\eta_p)$, $q_{\eta_p}(w_+) = w_+$, so $W_{\mathrm{PtS}}/\gamma_1^2 = \eta_s w_+^2$ and $W_{\mathrm{StP}}/\gamma_1^2 = q_{\eta_p}(\eta_s w_+^2)$. When $(\eta_s, \eta_p) \neq (1, 1)$, we have $\eta_s w_+^2 < w_+$; hence by Theorem~\ref{thm:1A}, $q_{\eta_p}(\eta_s w_+^2) > \eta_s w_+^2 \iff \eta_s w_+^2 > w_- \iff \eta_s > \eta_s^{\mathrm{perc}}(\eta_p)$. Conversely, if $\eta_s \le \eta_s^{\mathrm{perc}}(\eta_p)$, then for every $w \in (w_-, w_+)$, $\eta_s w^2 < \eta_s w_+^2 \le w_-$, so $q_{\eta_p}(\eta_s w^2) < \eta_s w^2 < \eta_s q_{\eta_p}(w)^2$, giving global PtS dominance.
+
+For uniqueness when $\eta_s \in (3/4, 1]$ and $\eta_p \in (9/10, 1]$, expand $\Phi_1(w, w; \eta_s, \eta_p) = \sum_{j=0}^6 c_j w^j$:
+\begin{gather*}
+  c_0 = 2\eta_p - 3 < 0, \qquad c_1 = 8\eta_p > 0, \qquad c_2 = 2\eta_p - 6\eta_s < 0, \qquad c_3 = 0, \\
+  c_4 = \eta_p(2\eta_p\eta_s^2 - 3\eta_p - 12\eta_s) < 0, \qquad c_5 = 8\eta_p^2\eta_s^2 > 0, \qquad c_6 = 2\eta_p^2\eta_s(4\eta_s - 3) > 0.
+\end{gather*}
+The coefficient sign sequence $(-, +, -, -, +, +)$ has \emph{exactly three sign changes}. By Descartes' rule of signs, $\Phi_1(w,w)$ has at most three positive roots in $(0, \infty)$. Yet $\Phi_1(0) = c_0 < 0$, $\Phi_1(w_-) > 0$, $\Phi_1(w_+) < 0$, and $\lim_{w\to\infty}\Phi_1(w) = +\infty$ ($c_6 > 0$), forcing at least one root in each of the three disjoint intervals $(0, w_-)$, $(w_-, w_+)$, and $(w_+, \infty)$. Hence each interval contains \emph{exactly one} root, proving uniqueness of $w_c(\eta_s,\eta_p) \in (w_-, w_+)$.
+
+(3) With $q_s = 1$ and $\eta_p = \eta_s^2$, $2\eta_s^2 - \eta_p = \eta_p$, so
+\[
+  P_{\mathrm{StP}} - P_{\mathrm{PtS}}
+  = \frac{2(1 + \eta_p^2 x^2 y^2) - (1 + \eta_p x^2)(1 + \eta_p y^2)}{4}
+  = \frac{(1 - \eta_p x^2)(1 - \eta_p y^2)}{4} > 0.
+\]
+Exact rational certificate at $p_g = 99/100$ ($\eta_s = 99/100$, $\eta_p = 9801/10000$): at $w = 3/4$ (Regime~I), $W_{\mathrm{PtS}} - W_{\mathrm{StP}} = +0.027610$; at $w = 9/10$ (Regime~II), $W_{\mathrm{StP}} - W_{\mathrm{PtS}} = +0.002782$, $P_{\mathrm{StP}} - P_{\mathrm{PtS}} = +0.010621$, the $\ket{\Phi^+}$ eigenvalue rises from $0.704390$ to $0.715390$, and each orthogonal noise eigenvalue drops from $0.033371$ to $0.033245$, making $\rho_{\mathrm{sub}}^{\mathrm{StP}} - \rho_{\mathrm{sub}}^{\mathrm{PtS}}$ indefinite and breaking \texttt{Werner.psd}.
+\end{proof}
+
+\subsection{Multi-Hop Chains: Infinite-Resource PtS Ceiling, \texorpdfstring{$r=1$}{r=1} No-Go, and Exact Quartic Sustainability Limit \texorpdfstring{\tagproved}{[PROVED]}}
+
+\begin{namedtheorem}{1C}[Multi-Hop Ceiling vs.\ Nested Interleaving Sustainability --- \tagproved]\label{thm:1C}
+Consider an $L$-hop heterogeneous Werner chain with initial weights $(w_1,\dots,w_L) \in (0, 1]^L$ and noisy gates $(\eta_s,\eta_p)$.
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \emph{(Infinite-Resource PtS Ceiling)} Across all elementary purification trees---even with unbounded leaf budgets per edge---pure PtS satisfies
+\[
+  W_{\mathrm{PtS}}(L) \;\le\; W_{\mathrm{PtS}}^{\max}(L)
+  := \eta_s^{L-1}\prod_{e=1}^L \max\big(w_e,\, w_+(\eta_p,\gamma_1)\big),
+\]
+which decays exponentially in $L$ whenever $\eta_s w_+(\eta_p, \gamma_1) < 1$ (finite range $L_{\max}^{\mathrm{PtS}}$).
+\item \emph{(Exact $r=1$ No-Go Theorem)} In a $2^k$-hop nested repeater executing $r = 1$ round of BBPSSW purification per swap-doubling level, the recurrence map satisfies
+\[
+  q_{\eta_p}(\eta_s w^2) - w
+  \;\le\; q_1(w^2) - w
+  = -\frac{w(1-w)\big(3(1-w^3) + w + w^2\big)}{3(1+w^4)} < 0
+  \qquad \forall w \in (0, 1).
+\]
+Thus $r = 1$ collapses exponentially to zero as $k \to \infty$ even with ideal noiseless gates ($\eta_s = \eta_p = 1$).
+\item \emph{(Exact Infinite-Range Threshold and Quartic Gate Limit at $\gamma_1 = 1$)} An interleaved $2^k$-hop nested repeater (allowing $r$ rounds per level) sustains $W > w_-(\eta_p) > 1/3$ as $k \to \infty$ if and only if $\eta_s > \eta_s^{\mathrm{perc}}(\eta_p) = w_-(\eta_p)/w_+(\eta_p)^2$---the exact same boundary governing the 2-hop $\mathrm{PtS} \to \mathrm{StP}$ reversal in Theorem~\ref{thm:1B}. For homogeneous two-qubit gates ($\eta_s = p_g$, $\eta_p = p_g^2$), the critical gate parameter is $p_g^{\mathrm{inf}} = \frac{3(2 - u_*)}{(2 + u_*)^2} \approx 0.95320890$, where $u_* \approx 0.30778186$ is the unique positive root of the exact quartic
+\[
+  u^4 + 2u^3 + 9u^2 + 36u - 12 = 0.
+\]
+Under finite memory coherence ($\gamma_1 < 1$), optimal nested interleaving terminates at level $j^* = \lfloor\log_2 \ell_{\max}(\eta_p,\gamma_1)\rfloor$ (Theorem~\ref{thm:1A}), producing a re-entrant phase diagram: PtS dominates at very low $w$ and beyond the coherence horizon $\ell_{\max}$, while nested StP dominates across intermediate scales $2 \le \ell \le \ell_{\max}$.
+\end{enumerate}
+\end{namedtheorem}
+
+\begin{proof}
+(1) By Theorem~\ref{thm:1A}, every elementary link tree on edge $e$ maps into $[0, \max(w_e, w_+(\eta_p,\gamma_1))]$, and $L-1$ noisy swaps multiply weights by $\eta_s^{L-1}$.
+
+(2) Monotonicity of $q_{\eta_p}(x)$ in $\eta_p$ and $x$ yields $q_{\eta_p}(\eta_s w^2) \le q_1(w^2)$, and direct expansion verifies $3(1+w^4)(q_1(w^2) - w) = 2w^2 + 4w^4 - 3w - 3w^5 = -w(1-w)(3(1-w^3)+w+w^2) < 0$ on $(0, 1)$.
+
+(3) With unbounded rounds per level, purification restores any $w > w_-(\eta_p)$ arbitrarily close to $w_+(\eta_p)$, so the next swap-doubling output $\eta_s w_+(\eta_p)^2$ remains inside the basin of attraction $(w_-(\eta_p), w_+(\eta_p)]$ if and only if $\eta_s w_+(\eta_p)^2 > w_-(\eta_p)$. Substituting $\eta_s = p_g$, $\eta_p = p_g^2$, and $u := \sqrt{10 - 9/p_g^2} \in (0, 1)$ gives $p_g = 3(2-u)/(2+u)^2$ and $p_g^2 = 9/(10-u^2)$; equating both expressions for $p_g^2$ yields $(2-u)^2(10-u^2) = (2+u)^4$, which simplifies directly to $2(u^4 + 2u^3 + 9u^2 + 36u - 12) = 0$. Since all non-constant coefficients are positive and the constant term is $-12 < 0$, the positive root $u_*$ is unique.
+\end{proof}
+
+Round-resolved numerical thresholds (\tagnum{} in \texttt{verify.py}) yield $p_g^{(2)} = 0.99924$, $p_g^{(3)} = 0.99263$, $p_g^{(4)} = 0.98624$, $p_g^{(6)} = 0.97735 \searrow p_g^{\mathrm{inf}} = 0.95321$. At $p_g = 0.99$ over $L = 32$ hops, infinite-resource PtS collapses below the separability threshold ($W_{\mathrm{PtS}}^{\max}(32) = 0.2587 < 1/3$), whereas nested $r = 4$ sustains $W = 0.9359$ at $L = 32$ and $0.9417$ at $L = 1024$.
+
+\section{Theorem 2: Multiplexed Queueing Majorization, Arbitrary-\texorpdfstring{$M$}{M} Allocation, Asymmetry, and Cutoff Transitions}
+
+We now turn to intra-node scheduling at a multiplexed repeater holding $M \ge 2$ memory chips connected to left and right links with heralding probabilities $(p_L, p_R) \in (0, 1)^2$ and per-slot memory decay $\gamma \in (0, 1)$. At the start of each slot, the node is either empty ($\mathrm{E}$, $k=0$) or stores $k \in \{1,\dots,M-1\}$ links on one side $\sigma \in \{L, R\}$ (instantaneous swaps preclude simultaneous storage on both sides). All stored links age by $\gamma$; under a safe inventory-dependent allocation policy $\pi$ (assigning $a(\sigma, k) < M - k$ free chips to the stored side and $M - k - a(\sigma, k) \ge 1$ to the empty side, with $a(\mathrm{E}, 0) = a_L \in \{1,\dots,M-1\}$), $X \sim \mathrm{Bin}(a, p_\sigma)$ fresh links arrive on the stored side and $Y \sim \mathrm{Bin}(M-k-a, p_{\bar{\sigma}})$ fresh links arrive on the opposite side. Immediately, $\min(k + X, Y)$ pairs are swapped; the queueing discipline $\sigma_{\mathrm{match}}$ specifies \emph{which} $\min(k+X, Y)$ links from the stored-side pool (oldest-first FIFO, youngest-first LIFO, or any causal rule) are matched.
+
+\subsection{Universal Sample-Path Majorization Sandwich and Exact \texorpdfstring{\texttt{DynMux}}{DynMux} Degeneracy \texorpdfstring{\tagproved}{[PROVED]}}
+
+\begin{namedtheorem}{2A}[Universal FIFO--LIFO Majorization Sandwich --- \tagproved]\label{thm:2A}
+Fix any chip count $M \ge 2$, any asymmetric probabilities $(p_L, p_R) \in (0, 1)^2$, any $\gamma \in (0, 1)$, and any safe inventory-dependent allocation policy $\pi$ (without proactive discard). Couple the Binomial arrival trajectories $(X_t, Y_t)$ identically across all causal matching disciplines $\sigma_{\mathrm{match}}$.
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item On every busy renewal excursion of $n$ matched pairs (between consecutive empty states or side-flips), the sorted waiting-time vector $\boldsymbol{\Delta}(\sigma_{\mathrm{match}}) \in \mathbb{Z}_{\ge 0}^n$ satisfies the exact Hardy--Littlewood--P\'olya majorization sandwich:
+\[
+  \boldsymbol{\Delta}(\sigma_{\mathrm{FIFO}}) \;\prec\; \boldsymbol{\Delta}(\sigma_{\mathrm{match}}) \;\prec\; \boldsymbol{\Delta}(\sigma_{\mathrm{LIFO}}).
+\]
+\item For \emph{every} convex non-increasing age-utility $f: \mathbb{Z}_{\ge 0} \to \mathbb{R}$---including unclipped Werner weight $f(\Delta) = \eta_s w_L w_R \gamma^\Delta$, physical entanglement negativity $\mathcal{N}(\rho(\eta_s w_L w_R \gamma^\Delta))$, concurrence, and one-way hashing rate $I_c$---long-run expected reward satisfies
+\[
+  J_{\mathrm{FIFO}}(\pi) \;\le\; J_{\sigma_{\mathrm{match}}}(\pi) \;\le\; J_{\mathrm{LIFO}}(\pi),
+\]
+while FIFO minimizes worst-case waiting time $\max_i \Delta_i$ and maximizes every concave utility of waiting age.
+\item \emph{(Exact Equality Characterization)} For any strictly convex $f$ (e.g., $f(\Delta) = \gamma^\Delta$ with $\gamma \in (0, 1)$), $J_{\mathrm{FIFO}}(\pi) = J_{\mathrm{LIFO}}(\pi)$ holds \emph{if and only if} $\pi$ is \texttt{DynMux} ($a(\sigma, k) = 0$ for every reachable $k \ge 1$).
+\end{enumerate}
+\end{namedtheorem}
+
+\begin{proof}
+(1) Under identical $(X_t, Y_t)$, the inventory count $k_t$ and side $\sigma_t$ evolve identically under every matching discipline. Each busy excursion between visits to empty or side-flips matches $n$ links arriving at slots $t_1 \le \dots \le t_n$ with $n$ opposite-side departures at slots $s_1 \le \dots \le s_n$ ($t_i \le s_i$ for all $i$; at a side-flip all remaining links depart together, terminating the excursion cleanly). Let $\sigma$ be any causal bijection ($t_i \le s_{\sigma(i)}$) different from $\sigma_{\mathrm{LIFO}}$, and let $j$ be the earliest departure index where $\sigma^{-1}(j) \neq \sigma_{\mathrm{LIFO}}^{-1}(j)$. Because $\sigma$ and $\sigma_{\mathrm{LIFO}}$ matched identical link subsets before $s_j$, the youngest available link $i_2 = \sigma_{\mathrm{LIFO}}^{-1}(j)$ is unmatched at $s_j$, satisfies $t_{i_1} < t_{i_2} \le s_j$ (for $i_1 = \sigma^{-1}(j)$; ties yield identical ages), and is matched by $\sigma$ at some $s_{j'} \ge s_j$. Swapping their matchings yields a valid causal bijection $\sigma'$ agreeing with $\sigma_{\mathrm{LIFO}}$ through $j$, replacing waiting times $(a, b) = (s_j - t_{i_1}, s_{j'} - t_{i_2})$ by $(c, d) = (s_j - t_{i_2}, s_{j'} - t_{i_1})$ with $c \le a, b \le d$ and $a + b = c + d$. This is an exact reverse Pigou--Dalton transfer, so $\boldsymbol{\Delta}(\sigma) \prec \boldsymbol{\Delta}(\sigma')$. Inducting on $j = 1,\dots,n$ yields $\boldsymbol{\Delta}(\sigma) \prec \boldsymbol{\Delta}(\sigma_{\mathrm{LIFO}})$. The mirror interchange selecting the oldest available link $i_1 = \sigma_{\mathrm{FIFO}}^{-1}(j)$ performs a forward Pigou--Dalton transfer, giving $\boldsymbol{\Delta}(\sigma_{\mathrm{FIFO}}) \prec \boldsymbol{\Delta}(\sigma)$.
+
+(2) By Karamata's inequality for convex functions, $\boldsymbol{\Delta}(\sigma_{\mathrm{FIFO}}) \prec \boldsymbol{\Delta}(\sigma) \prec \boldsymbol{\Delta}(\sigma_{\mathrm{LIFO}})$ implies $\sum_i f(\Delta_i^{\mathrm{FIFO}}) \le \sum_i f(\Delta_i^\sigma) \le \sum_i f(\Delta_i^{\mathrm{LIFO}})$ on every renewal cycle; taking expectations and applying the Renewal Reward Theorem (finite expected cycle length for every safe policy) proves the long-run inequality. Because $w(\Delta) = \eta_s w_L w_R \gamma^\Delta$ is convex and decreasing in $\Delta$, composing with any convex non-decreasing $u(w)$ (linear $w$, $(3w-1)_+/2$, or $(1 - H_4((1+3w)/4))_+$) preserves convexity in $\Delta$.
+
+(3) Under \texttt{DynMux}, $a(\sigma, k) = 0$ for all reachable $k \ge 1$, so no fresh links ever join a non-empty buffer; all stored links share one arrival slot ($t_1 = \dots = t_n$), making $\boldsymbol{\Delta}(\sigma_{\mathrm{FIFO}}) = \boldsymbol{\Delta}(\sigma_{\mathrm{LIFO}})$ almost surely. Conversely, if some reachable $(\sigma, k)$ ($k \ge 1$) has $1 \le a(\sigma, k) < M - k$, then with positive probability $X = 1$ (creating $t_1 < t_2$) and $Y = 1 < k + 1$ (causing $s_1 < s_2$), producing strict majorization $\boldsymbol{\Delta}(\sigma_{\mathrm{FIFO}}) \precneqq \boldsymbol{\Delta}(\sigma_{\mathrm{LIFO}})$ and strictly positive gap for strictly convex $f$.
+\end{proof}
+
+\paragraph{Exact 4-chip certificate (\texttt{verify.py}).}
+At $M=4$, $p=\gamma=1/2$, our exact rational solver reproduces \texttt{DynMux.lean}'s $J_{\mathrm{FIFO}}(D) = J_{\mathrm{LIFO}}(D) = 2761/5880$, $J_{\mathrm{FIFO}}(B) = 1345/2744$ (gain $106/5145 \approx 0.02060$), and proves $J_{\mathrm{LIFO}}(B) = 19039/34888$---yielding a \textbf{$3.70\times$ larger gain} $4982/65415 \approx 0.07616$ over \texttt{DynMux} and $1696/30527 \approx 0.05556$ over $\mathrm{FIFO}(B)$.
+
+\subsection{Arbitrary Even-\texorpdfstring{$M$}{M} Dilute Phase Boundary: FIFO Permanence vs.\ Exact Cubic LIFO Breakdown \texorpdfstring{\tagproved}{[PROVED]}}
+
+Real photonic links operate predominantly in the dilute heralding regime $p \ll 1$. Expanding the exact stationary distribution and affine discount coefficients to leading order $O(p^2)$ yields a dramatic structural bifurcation between FIFO and LIFO.
+
+\begin{namedtheorem}{2B}[Arbitrary Even-$M$ Dilute Phase Boundary and Finite-$p$ Three-Phase Map --- \tagproved]\label{thm:2B}
+Let $M = 2m \ge 4$ be any even chip count, $p_L = p_R = p \to 0^+$, and $\gamma \in [0, 1)$.
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \emph{(Exact Dilute \texttt{DynMux} Gain)}
+\[
+  J_D(M, p, \gamma) = \frac{M(M-1)\big[M + (3M-4)\gamma\big]}{4(2M-1)(1-\gamma)}\, p^2 + O(p^3).
+\]
+\item \emph{(FIFO Dilute Permanence)} Under FIFO, \texttt{DynMux} strictly dominates every other safe inventory policy $\pi \neq D$ for all even $M \ge 4$ and all $\gamma \in [0, 1)$ as $p \to 0^+$.
+\item \emph{(Exact Cubic LIFO Breakdown Boundary)} Define
+\[
+  \gamma_c^{\mathrm{LIFO}}(M) := \frac{6M^3 - 33M^2 + 48M - 16}{14M^3 - 53M^2 + 60M - 16}
+\]
+(exact values: $2/17, 19/73, 83/265, 791/2321$ for $M = 4, 6, 8, 10$, increasing monotonically to $\lim_{M\to\infty} \gamma_c^{\mathrm{LIFO}}(M) = 3/7$). Under LIFO, as $p \to 0^+$: (a)~for every fixed $\gamma < \gamma_c^{\mathrm{LIFO}}(M)$, \texttt{DynMux} is strictly suboptimal at leading order $O(p^2)$, beaten by the single-chip deviation $B_1$ ($a(0) = M/2$, $a(1) = 1$, $a(k) = 0$ for $k \ge 2$); and (b)~for every fixed $\gamma > \gamma_c^{\mathrm{LIFO}}(M)$, \texttt{DynMux} strictly dominates \emph{every} other safe inventory policy $\pi \neq D$ (both at $O(p^2)$ for policies with $a(0)\neq M/2$ or $a(1)\ge 1$, and at $O(p^3)$ or higher order for policies with $a(0)=M/2$, $a(1)=0$ and some $a(k)\ge 1$ for $k\ge 2$, which tie \texttt{DynMux} at $O(p^2)$ and separate at $O(p^3)$).
+\item \emph{(Finite-$p$ Three-Phase Structure)} At zero decay ($\gamma = 1$), \texttt{DynMux} breaks down for $p > p_c(M, 1)$ ($p_c(4,1) = 1/2$, $p_c(6,1) \approx 0.24853$, $p_c(8,1) \approx 0.16702$, scaling as $O(1/(M-2))$). For $M \ge 6$, a distinct intermediate state-adaptive phase strictly beats both \texttt{DynMux} and static balanced multiplexing (exact rational certificate at $M=6$, $p=1/2$, $\gamma=7/10$: $J_{\mathrm{Adp}(3,2,0,0)} > J_{\mathrm{Stat}(3,2,1,0)} > J_D$ under both FIFO and LIFO).
+\end{enumerate}
+\end{namedtheorem}
+
+\begin{proof}
+We evaluate arbitrary safe inventory policies $\pi = (a_0, a_1, \dots, a_{M-1})$ ($1 \le a_0 \le M-1$, $0 \le a_k \le M-k-1$ for $1 \le k \le M-1$, so $a_{M-1} = 0$) via Howard/Bellman single-state policy improvement around \texttt{DynMux} ($D$: $a_0^D = M/2$, $a_k^D = 0$ for $k \ge 1$) on the full age-weight state space $\mathcal{X} = \{(k, \mathbf{w}) : 0 \le k \le M-1,\, \mathbf{w} \in [0, 1]^k\}$ (with links ordered oldest to youngest, $w_0 \le \dots \le w_{k-1}$).
+
+\medskip\noindent\textbf{Step 1 (Exact Affine Bias of \texttt{DynMux}).}
+Because geometric decay $\gamma^\Delta$ is multiplicative, the average-reward Poisson equation $V^D(x) + J^D = r(x, a^D(x)) + \mathbb{E}[V^D(x') \mid x, a^D(x)]$ for \texttt{DynMux} has an exact affine solution $V^D(k, \mathbf{w}) = c_k^D + \sum_{i=0}^{k-1} d_{k,i}^D w_i$ (normalized by $c_0^D = 0$) defined on \emph{all} $k \in \{0,\dots,M-1\}$. Since $a_k^D = 0$ for every $k \ge 1$, no fresh links join a non-empty buffer under $D$, and $Y \sim \mathrm{Bin}(M-k, p)$ yields $\Pr[Y=1] = (M-k)p + O(p^2)$ and $\Pr[Y\ge 2] = O(p^2)$. Hence for every $k \ge 1$, the first link in service order ($i=0$ for FIFO, $i=k-1$ for LIFO) satisfies $d_{\mathrm{first}}^D(k) = (M-k)p\gamma + (1-(M-k)p)\gamma d_{\mathrm{first}}^D(k) + O(p^2)$, giving $d_{\mathrm{first}}^D(k) = \frac{(M-k)\gamma}{1-\gamma}p + O(p^2)$, while every subsequent position has $d_{k,i}^D = O(p^2)$. Similarly, equating constant terms at $k \ge 1$ gives $c_k^D + J^D = (1-(M-k)p)c_k^D + (M-k)p\, c_{k-1}^D + O(p^3)$, whence
+\[
+  c_k^D - c_{k-1}^D
+  = -\frac{J^D}{(M-k)p} + O(p^2)
+  = -\frac{j_D}{M-k}\, p + O(p^2)
+  \qquad (\forall k = 1, \dots, M-1),
+\]
+where $j_D := \lim_{p\to 0^+} J^D / p^2$. Substituting $c_1^D = -\frac{j_D}{M-1}p + O(p^2)$ and $d_{\mathrm{first}}^D(1) = \frac{(M-1)\gamma}{1-\gamma}p + O(p^2)$ into the $k=0$ Poisson equation $J^D = Mp(c_1^D + d_{\mathrm{first}}^D(1)) + \frac{M^2}{4}p^2 + O(p^3)$ yields $j_D\big(1 + \frac{M}{M-1}\big) = \frac{M^2}{4} + \frac{M(M-1)\gamma}{1-\gamma}$, proving~(1): $j_D(M,\gamma) = \frac{M(M-1)[M + (3M-4)\gamma]}{4(2M-1)(1-\gamma)}$.
+
+\medskip\noindent\textbf{Step 2 (Exact Performance-Difference Identity \& Universal Cut-Set Scaling).}
+Let $\mu^\pi$ denote the stationary distribution of any safe policy $\pi$ on $\mathcal{X}$, with inventory marginals $\pi_k^\pi := \mu^\pi(K=k)$ and Bellman residual $\Delta^D((k,\mathbf{w}); a) := r((k,\mathbf{w}), a) + \mathbb{E}[V^D(x') \mid (k,\mathbf{w}), a] - V^D(k,\mathbf{w}) - J^D$ (identically $0$ at $a = a_k^D$). Averaging the Poisson identity over $\mu^\pi$ yields the exact performance-difference formula
+\[
+  J(\pi) - J(D) \;=\; \sum_{k=0}^{M-1} \mathbb{E}_{\mu^\pi}\!\Big[\mathbf{1}\{K = k\}\,\Delta^D\big((k, \mathbf{w});\, a_k\big)\Big].
+\]
+Crucially, even though multi-inventory policies with $a_1 \ge 1$ and $a_2 \ge 1$ have $\pi_3^\pi = \Theta(1)$ (not $O(p)$), every safe policy obeys two universal dilute-limit bounds:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{(Monotone stationary order)} For every $0 \le k \le M-2$, $\pi_{k+1}^\pi = O(\pi_k^\pi)$ as $p \to 0^+$: across the cut $\{0,\dots,k\} \mid \{k+1,\dots,M-1\}$, any transition from $i < k$ into $\{k+1,\dots,M-1\}$ (direct or side-flip) requires at least one more arrival than the analogous transition into $k$, while direct upward jumps from $k$ occur at rate $a_k p$ against return rate $\ge (M-k-1-a_{k+1})p \ge p$. Moreover, every $k \in \{0,\dots,M-2\}$ is reachable ($\pi_k^\pi > 0$ for all $p > 0$).
+\item \emph{(Total stored-weight bound)} Let $W_k^\pi := \mathbb{E}_{\mu^\pi}[\mathbf{1}\{K=k\}\sum_{i=0}^{k-1} w_i]$. Inside $\{k,\dots,M-1\}$, stored links decay by $(1-\gamma)$ per slot while fresh-link weight enters at rate $O(p\sum_{j\ge k}\pi_j^\pi) = O(p\pi_k^\pi)$ (by cut-set flux balance and $\pi_j^\pi = O(\pi_k^\pi)$), so $W_k^\pi \le \sum_{j\ge k} W_j^\pi = O(\pi_k^\pi p)$.
+\end{itemize}
+At $k = 0$, comparing $a_0$ against $M/2$ leaves single-arrival probability $Mp(1-p)^{M-1}$ invariant and changes $(X=1, Y=1)$ age-$0$ swaps by $a_0(M-a_0) - \frac{M^2}{4} = -(a_0 - M/2)^2$, giving $\Delta^D(0; a_0) = -(a_0 - M/2)^2 p^2 + O(p^3)$.
+
+\medskip\noindent\textbf{Step 3 (Global FIFO Dilute Permanence).}
+At any $k \in \{1,\dots,M-2\}$ with $a \in \{1,\dots,M-k-1\}$, switching $a$ chips from opposite to stored leaves $\Pr[X=0, Y=0] = (1-p)^{M-k}$ unchanged, shifts $\Pr[X=0, Y=1]$ by $-ap + O(p^2)$ (losing immediate reward $\gamma w_0$ and constant step $c_{k-1}^D - c_k^D = \frac{j_D}{M-k}p$), shifts $\Pr[X=1, Y=0]$ by $+ap + O(p^2)$ (incurring $c_{k+1}^D - c_k^D = -\frac{j_D}{M-k-1}p$ while the fresh link enters at the FIFO tail with value $d_{k+1,k}^D = O(p^2)$), and produces $(X=1, Y=1)$ with probability $a(M-k-a)p^2$ (serving the oldest link $w_0$, zero constant $O(p^2)$ gain). Collecting terms yields
+\[
+  \Delta_{\mathrm{FIFO}}^D\big((k, \mathbf{w});\, a\big)
+  = -a\gamma p\, w_0
+    - a\, j_D\!\left(\frac{1}{M-k} + \frac{1}{M-k-1}\right)p^2
+    + O\big(p^2\|\mathbf{w}\|_1 + p^3\big).
+\]
+Since $w_0 \ge 0$ and $W_k^\pi = O(\pi_k^\pi p)$, every active state $k \ge 1$ ($a_k \ge 1$) satisfies
+\[
+  \mathbb{E}_{\mu^\pi}\!\Big[\mathbf{1}\{K=k\}\Delta_{\mathrm{FIFO}}^D\big((k,\mathbf{w}); a_k\big)\Big]
+  \le -a_k j_D\!\left(\frac{1}{M-k} + \frac{1}{M-k-1}\right)\pi_k^\pi p^2 + O(\pi_k^\pi p^3) < 0.
+\]
+Setting $k_{\min} := \min\{k \ge 0 : a_k \neq a_k^D\} \le M-2$, all terms $k < k_{\min}$ vanish identically while every $k > k_{\min}$ has $\pi_k^\pi = O(\pi_{k_{\min}}^\pi)$ and non-positive leading coefficient, so $J_{\mathrm{FIFO}}(\pi) - J(D) \le -C_\pi \pi_{k_{\min}}^\pi p^2 + O(\pi_{k_{\min}}^\pi p^3) < 0$ for all sufficiently small $p > 0$, proving~(2) over all safe policies.
+
+\medskip\noindent\textbf{Step 4 (Exact Cubic LIFO Breakdown Boundary).}
+Under LIFO at any $k \in \{1,\dots,M-2\}$ and $a \in \{1,\dots,M-k-1\}$, the $(X=1, Y=0)$ fresh link enters the youngest (first-served) slot with value $d_{\mathrm{first}}^D(k+1) = \frac{(M-k-1)\gamma}{1-\gamma}p + O(p^2)$, and $(X=1, Y=1)$ yields an immediate age-$0$ swap of weight $1$, giving
+\begin{align*}
+  \Delta_{\mathrm{LIFO}}^D\big((k, \mathbf{w});\, a\big)
+  &= -a\gamma p\, w_{k-1}
+     + a\!\left[(M-k-a) + \frac{(M-k-1)\gamma}{1-\gamma}\right]p^2 \\
+  &\quad - a\, j_D\!\left(\frac{1}{M-k} + \frac{1}{M-k-1}\right)p^2
+     + O\big(p^2\|\mathbf{w}\|_1 + p^3\big).
+\end{align*}
+Let $S_k^\pi := \mathbb{E}_{\mu^\pi}[\mathbf{1}\{K=k\} w_{k-1}]$ be the stationary youngest-link weight at inventory $k$. Every transition entering state $k$ from any $j < k$ (upward arrival or side-flip) installs a fresh link $w'_{k-1} = 1$, while staying at $k$ under $(X=0, Y=0)$ scales $w_{k-1}$ by $\gamma$ and downward entries contribute $\ge 0$; hence $S_k^\pi \ge (1-p)^{M-k}\gamma S_k^\pi + F_{\uparrow\to k}$, where $F_{\uparrow\to k} := \sum_{i<k}\pi_i^\pi P^\pi(i\to k)$. By cut-set probability balance between $\{0,\dots,k-1\}$ and $\{k,\dots,M-1\}$, $F_{\uparrow\to k} + \sum_{i<k,\, j>k}\pi_i^\pi P^\pi(i\to j) = \sum_{j\ge k}\pi_j^\pi P^\pi(j \to \{0,\dots,k-1\}) \ge \pi_k^\pi(M-k-a_k)p - O(\pi_k^\pi p^2)$. Because every jump from $i<k$ to $j>k$ requires at least one more arrival than the corresponding jump to $k$, $\sum_{i<k,\, j>k}\pi_i^\pi P^\pi(i\to j) = O(p F_{\uparrow\to k})$, giving $F_{\uparrow\to k} \ge \pi_k^\pi(M-k-a_k)p - O(\pi_k^\pi p^2)$ and therefore
+\[
+  S_k^\pi \;\ge\; \pi_k^\pi\,\frac{M - k - a_k}{1 - \gamma}\,p \;-\; O(\pi_k^\pi p^2).
+\]
+Substituting this lower bound (and $W_k^\pi = O(\pi_k^\pi p)$) into the expected LIFO Bellman residual gives
+\[
+  \mathbb{E}_{\mu^\pi}\!\Big[\mathbf{1}\{K=k\}\,\Delta_{\mathrm{LIFO}}^D\big((k,\mathbf{w});\, a_k\big)\Big]
+  \;\le\; a_k\,\pi_k^\pi\,\Phi_{\mathrm{LIFO}}(M, k, a_k; \gamma)\,p^2 \;+\; O(\pi_k^\pi p^3),
+\]
+where
+\[
+  \Phi_{\mathrm{LIFO}}(M, k, a; \gamma)
+  := (M - k - a) + (a - 1)\frac{\gamma}{1 - \gamma}
+   - j_D(M, \gamma)\!\left(\frac{1}{M-k} + \frac{1}{M-k-1}\right).
+\]
+Define the affine-in-$\gamma$ function $\Psi(M, k, a; \gamma) := (1-\gamma)\Phi_{\mathrm{LIFO}}(M, k, a; \gamma)$. Direct evaluation yields:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item At $\gamma = 1$: since $a - 1 \le M - k - 2 < M - 2$ and $\frac{1}{M-k} + \frac{1}{M-k-1} > \frac{2}{M-1}$,
+\begin{align*}
+  \Psi(M, k, a; 1)
+  &= (a - 1) - \frac{M(M-1)^2}{2M-1}\!\left(\frac{1}{M-k}+\frac{1}{M-k-1}\right) \\
+  &< (M-2) - \frac{2M(M-1)}{2M-1}
+  = -\frac{3M-2}{2M-1} < 0
+\end{align*}
+for all $M \ge 4$, $1 \le k \le M-2$, and $1 \le a \le M-k-1$.
+\item At $(k, a) = (1, 1)$: solving
+\[
+  \Psi(M, 1, 1; \gamma)
+  = (M-2)(1-\gamma) - \frac{M(2M-3)\big[M+(3M-4)\gamma\big]}{4(2M-1)(M-2)} = 0
+\]
+yields $\gamma = \frac{6M^3 - 33M^2 + 48M - 16}{14M^3 - 53M^2 + 60M - 16} = \gamma_c^{\mathrm{LIFO}}(M)$. Moreover,
+\[
+  \frac{3}{7} - \gamma_c^{\mathrm{LIFO}}(M)
+  = \frac{4(18M^2-39M+16)}{7(14M^3-53M^2+60M-16)} > 0,
+\]
+so $\gamma_c^{\mathrm{LIFO}}(M) < \frac{3}{7} < \frac{1}{2}$ for all $M \ge 4$.
+\item At $\gamma = \gamma_c^{\mathrm{LIFO}}(M) < \frac{1}{2}$: $\frac{\partial\Psi}{\partial a} = 2\gamma_c - 1 < 0$ and $\Psi(M, k, 1; \gamma_c)$ is strictly decreasing in $k$, so $\Psi(M, k, a; \gamma_c) \le \Psi(M, 1, 1; \gamma_c) = 0$ with strict inequality for all $(k, a) \neq (1, 1)$.
+\end{itemize}
+By linearity of $\gamma \mapsto \Psi(M, k, a; \gamma)$, every fixed $\gamma \in (\gamma_c^{\mathrm{LIFO}}(M), 1)$ satisfies $\Phi_{\mathrm{LIFO}}(M, k, a; \gamma) < 0$ for \emph{all} $1 \le k \le M-2$ and $1 \le a \le M-k-1$. Applying the performance-difference sum with $k_{\min} := \min\{k \ge 0 : a_k \neq a_k^D\}$ immediately proves $J_{\mathrm{LIFO}}(\pi) - J(D) \le -C_\pi(\gamma)\pi_{k_{\min}}^\pi p^2 + O(\pi_{k_{\min}}^\pi p^3) < 0$ as $p \to 0^+$ for every $\pi \neq D$---in particular, policies with $a_0 = M/2$, $a_1 = 0$, $a_2 \ge 1$ tie \texttt{DynMux} at $O(p^2)$ (since $\pi_2^\pi = \Theta(p)$) and strictly lose at $O(p^3)$ for all $\gamma \ge \gamma_c^{\mathrm{LIFO}}(M)$. Conversely, for any fixed $\gamma < \gamma_c^{\mathrm{LIFO}}(M)$, the single-chip deviation $B_1$ ($a_0 = M/2$, $a_1 = 1$, $a_k = 0$ for $k \ge 2$) satisfies $S_1^{B_1} = \frac{M-2}{1-\gamma}\pi_1^{B_1} p + O(p^2)$ with equality (the link returning from $k=2$ to $k=1$ carries weight $O(p^2)$), so $J_{\mathrm{LIFO}}(B_1) - J(D) = \pi_1^{B_1}\Phi_{\mathrm{LIFO}}(M, 1, 1; \gamma)p^2 + O(p^3) > 0$ with $\pi_1^{B_1} = \frac{M(M-2)}{(2M-1)(M-2)+2} + O(p) = \Theta(1)$. (Similarly, when $\gamma < \gamma_c^{\mathrm{LIFO}}(M)$, a policy with $a_1 = 0$, $a_2 \ge 1$ can beat \texttt{DynMux} at $O(p^3)$ whenever $\Phi_{\mathrm{LIFO}}(M, 2, a_2; \gamma) > 0$---e.g.\ $+\frac{135}{242}p^3$ for $a_2 = 1$ at $M = 6$, $\gamma = 0$---while still trailing $B_1$'s $\Theta(p^2)$ gain.)
+\end{proof}
+
+\subsection{Exact Asymmetric-Link (\texorpdfstring{$p_L \neq p_R$}{p\_L != p\_R}) Closed-Form Phase Boundaries \texorpdfstring{\tagproved}{[PROVED]}}
+
+Real repeater links have unequal fiber lengths, producing link asymmetry $r := p_R / p_L > 1$ (without loss of generality, Left is the bottleneck link).
+
+\begin{namedtheorem}{2C}[Asymmetric-Link Phase Boundaries --- \tagproved]\label{thm:2C}
+Let $r = p_R / p_L > 1$ in the dilute limit $p_L, p_R \to 0^+$ with fixed $r$.
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \emph{($M = 2$ with 1-link cap)} Bottleneck-first $(2,0)$ strictly beats symmetric $(1,1)$ if and only if
+\[
+  \gamma > \gamma_c^{(M=2)}(r) = \frac{r + 2}{r(2r + 1)} \in (0, 1).
+\]
+\item \emph{(Arbitrary $M \ge 3$, Strictly Safe Zero-Discard \texttt{Asym-DynMux})} Assigning $(a_L, M - a_L)$ at empty ($1 \le a_L \le M-1$) and $a_{\mathrm{same}} = 0$ for $k \ge 1$ yields exact dilute Werner weight
+\[
+  J_{\mathrm{AsymDyn}}(M, a_L)
+  = \frac{a_L(M - a_L) + M(M-1)\frac{\gamma}{1-\gamma}}
+         {1 + \frac{a_L}{(M-1)r} + \frac{(M - a_L)r}{M - 1}}\, p_L p_R + O(p^3).
+\]
+For $M = 4$, asymmetric $(3,1)$ strictly beats symmetric $(2,2)$ for \emph{all} $\gamma \in [0, 1]$ whenever $r > r_0 := \frac{3 + \sqrt{57}}{4} \approx 2.63746$, and for $1 < r \le r_0$ if and only if
+\[
+  \gamma > \gamma_c^{(M=4,\, 2\to 3)}(r) = \frac{6 + 3r - 2r^2}{10r^2 + 3r - 6}.
+\]
+\end{enumerate}
+\end{namedtheorem}
+
+\begin{proof}
+(1) With a 1-link buffer cap, symmetric $(1,1)$ visits states $\{E, L(1), R(1)\}$ with $Z_S \sim 1 + r + 1/r$ and reward per empty visit $p_L p_R(1 + \gamma)/(1 - \gamma)$, giving $J_{\mathrm{Sym}} \sim \frac{r(1+\gamma)}{(1+r+r^2)(1-\gamma)}p_L p_R$. Bottleneck-first $(2,0)$ visits $\{E, L(1)\}$ with $q_L = 1-(1-p_L)^2 \sim 2p_L$, giving $J_{\mathrm{Asym}} \sim \frac{2r\gamma}{(r+2)(1-\gamma)}p_L p_R$. Comparing coefficients gives $\gamma(2r^2+r) > r + 2$.
+
+(2) For general $M \ge 3$, detailed balance on $\{E, L(1), R(1)\}$ yields $\pi_L/\pi_E = \frac{a_L}{(M-1)r}$ and $\pi_R/\pi_E = \frac{(M-a_L)r}{M-1}$, while the two stored-link creation terms sum to $(a_L + M - a_L)(M-1)\frac{\gamma}{1-\gamma}p_L p_R$, giving the stated formula. Solving $J_{\mathrm{AsymDyn}}(4, 3) > J_{\mathrm{AsymDyn}}(4, 2)$ linearly in $\frac{\gamma}{1-\gamma}$ yields $12\frac{\gamma}{1-\gamma} > \frac{6 + 3r - 2r^2}{r^2 - 1}$, whose right-hand side changes sign at $r_0 = \frac{3+\sqrt{57}}{4}$ and otherwise solves to $\gamma_c^{(M=4,\,2\to 3)}(r)$.
+\end{proof}
+
+\subsection{\texorpdfstring{FIFO $\leftrightarrow$ LIFO}{FIFO <-> LIFO} Phase Transition Under Physical Entanglement Thresholds \texorpdfstring{\tagproved}{[PROVED]} Certificates}
+
+Unclipped Werner weight credits separable pairs ($w \le 1/3$) positively. Imposing a physical fidelity threshold $w_{\mathrm{out}} > w_{\mathrm{th}} \in [1/3, \eta_s w_L w_R)$ defines an integer memory holding-time cutoff~\cite{IVSW23,Mai26} $\tau_{\mathrm{cut}}(\gamma) = \lfloor \ln(w_{\mathrm{th}}/(\eta_s w_L w_R))/\ln\gamma \rfloor$ and the \emph{non-convex} step utility $u_{\mathrm{th}}(\Delta) = \mathbf{1}\{\Delta \le \tau_{\mathrm{cut}}\}$, breaking the convexity hypothesis of Theorem~\ref{thm:2A}.
+
+\begin{namedtheorem}{2D}[$\mathrm{FIFO} \leftrightarrow \mathrm{LIFO}$ Cutoff Phase Transition and Rate--Negativity Duality --- \tagproved{} Exact Certificates]\label{thm:2D}
+Evaluate Policy~$B = (2,1,0,0)$ at $M=4$, $p = 1/2$ for usable entangled-pair throughput $\bar{R}(\tau_{\mathrm{cut}})$:
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \emph{(Lazy / No-Eviction Buffering)} Usable throughput flips sharply from \emph{LIFO-optimal} at fast decoherence to \emph{FIFO-optimal} at slow decoherence across exact rational certificates:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $\tau_{\mathrm{cut}} = 0$: $\bar{R}_{\mathrm{FIFO}} = \frac{2}{7}$, $\bar{R}_{\mathrm{LIFO}} = \frac{23}{56}$, $\Delta = -\frac{1}{8} < 0$ (\textbf{LIFO wins});
+\item $\tau_{\mathrm{cut}} = 1$: $\bar{R}_{\mathrm{FIFO}} = \frac{139}{224}$, $\bar{R}_{\mathrm{LIFO}} = \frac{279}{448}$, $\Delta = -\frac{1}{448} < 0$ (\textbf{LIFO wins});
+\item $\tau_{\mathrm{cut}} = 2$: $\bar{R}_{\mathrm{FIFO}} = \frac{667}{896}$, $\bar{R}_{\mathrm{LIFO}} = \frac{2543}{3584}$, $\Delta = +\frac{125}{3584} > 0$ (\textbf{FIFO wins}).
+\end{itemize}
+Thus at $M = 4$, Policy~$B$, $p = 1/2$ (where the crossover occurs between $\tau_{\mathrm{cut}} = 1$ and $\tau_c(1/2) = 2$), the critical coherence curve is $\gamma_c^{\mathrm{queue}}(1/2) = \sqrt{w_{\mathrm{th}}/(\eta_s w_L w_R)}$ ($\gamma_c^{\mathrm{queue}}(1/2) = 1/\sqrt{3} \approx 0.57735$ for $w_{\mathrm{th}}=1/3$, $\eta_s w_L w_R = 1$). More generally, for arbitrary $p \in (0, 1)$, letting $\tau_c(p)$ denote the smallest integer cutoff at which $\bar{R}_{\mathrm{FIFO}}(\tau_{\mathrm{cut}}) > \bar{R}_{\mathrm{LIFO}}(\tau_{\mathrm{cut}})$, the critical curve takes the $p$-dependent form $\gamma_c^{\mathrm{queue}}(p) = \big(w_{\mathrm{th}}/(\eta_s w_L w_R)\big)^{1/\tau_c(p)}$, where $\tau_c(p)$ decreases with $p$ (e.g., for $M = 4$, Policy~$B$: $\tau_c(3/4) = 1$ with $\bar{R}_{\mathrm{FIFO}} - \bar{R}_{\mathrm{LIFO}} = +0.06677$, $\tau_c(1/2) = 2$, and $\tau_c(1/4) \ge 4$ with LIFO still leading by $-0.00332$ at $\tau_{\mathrm{cut}} = 3$).
+\item \emph{(Proactive Cutoff Eviction --- Exact Rate vs.\ Negativity Duality)} When links exceeding age $\tau_{\mathrm{cut}}$ are proactively discarded before chip allocation, FIFO strictly beats LIFO in usable throughput for $\tau_{\mathrm{cut}} \ge 1$ ($\tau_{\mathrm{cut}} = 1$: $\frac{13}{17} - \frac{32}{43} = +\frac{15}{731}$; $\tau_{\mathrm{cut}} = 2$: $\frac{2179}{2749} - \frac{167}{215} = +\frac{9402}{591035}$), while LIFO simultaneously achieves strictly higher entanglement negativity $\bar{\mathcal{N}}$ and entangled Werner weight $\bar{W}_{\mathrm{ent}}$ (\tagnum{} across $\gamma \in [0.35, 0.90]$).
+\end{enumerate}
+\end{namedtheorem}
+
+\begin{proof}
+Under capped age states (capping expired ages at $\tau_{\mathrm{cut}} + 1$ for lazy buffering, or evicting ages $> \tau_{\mathrm{cut}}$ for proactive eviction), the Markov chain is finite and irreducible. Solving $\pi^\top P = \pi^\top$ in exact rational arithmetic (\texttt{verify.py}) yields the exact fractions above with zero numerical rounding. Physically, in lazy buffering, tightening $\tau_{\mathrm{cut}}$ causes FIFO to waste fresh opposite-side links on already-expired old pairs, whereas relaxing $\tau_{\mathrm{cut}}$ allows FIFO's majorization-minimal maximum wait $\max_i \Delta_i$ (Theorem~\ref{thm:2A}) to save pairs that LIFO allows to expire.
+\end{proof}
+
+\section{Theorem 3: Unified Hardware Phase Diagram and Experimental Falsification Protocol}
+
+\subsection{Cross-Platform Hardware Phase Map \texorpdfstring{\tagnum}{[NUMERICALLY VERIFIED]}}
+
+Evaluating Theorems~1--2 at $L_{\mathrm{hop}} = 25\,\mathrm{km}$ ($\tau_{\mathrm{rtt}} = 2 L_{\mathrm{hop}}/c_{\mathrm{fiber}} = 0.25\,\mathrm{ms}$, $c_{\mathrm{fiber}} = 200\,\mathrm{km/ms}$) maps current quantum repeater platforms directly into distinct scheduling phases (\texttt{verify.py}); see Table~\ref{tab:hardware}.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}p{23mm}ccrrccrp{24mm}p{36mm}@{}}
+\toprule
+\pcell{Platform\\Benchmark} & $p_g$ & \bstack{$w_0$}{($F_0$)} & \bstack{$T_2$}{(ms)} & $p_{\mathrm{elem}}$ & $M$ & \bstack{$w_c$}{$(\eta_s,\eta_p)$} & $\ell_{\max}$ & \pcell{Order Phase\\(Thm~1)} & \pcell{Multiplexing / Queueing\\Phase (Thm~2)} \\
+\midrule
+\pcell{\textbf{Trapped Ions}\\($\mathrm{Ba}^+/\mathrm{Yb}^+$)} & $0.994$ & \tstack{$0.93$}{($0.948$)} & $2000$ & $0.005$ & $4$ & $0.9078$ & $536$ & \pcell{\textbf{Regime~II (StP)}\\($\Delta F=+0.0022$)} & \pcell{Dilute long-memory (\texttt{DynMux} if sym; \texttt{Asym-DynMux} if $r>1$; FIFO for cutoff rate)} \\
+\addlinespace[4pt]
+\pcell{\textbf{Neutral Atoms}\\($^{87}\mathrm{Rb}$ array)} & $0.990$ & \tstack{$0.90$}{($0.925$)} & $500$ & $0.050$ & $8$ & $0.8837$ & $122$ & \pcell{\textbf{Regime~II (StP)}\\($\Delta F=+0.0021$)} & \pcell{Near $M p \sim 0.4$ transition; intermediate adaptive beats \texttt{DynMux} as $M$ scales} \\
+\addlinespace[4pt]
+\pcell{\textbf{Diamond NV/SiV}\\(moderate)} & $0.970$ & \tstack{$0.78$}{($0.835$)} & $50$ & $0.002$ & $4$ & $0.8107$ & $6$ & \pcell{\textbf{Regime~I (PtS)}\\($\Delta F=-0.0056$)} & \pcell{Tight coherence horizon ($\ell_{\max}=6$); straddles lazy $\mathrm{FIFO}\leftrightarrow\mathrm{LIFO}$ boundary} \\
+\addlinespace[4pt]
+\pcell{\textbf{Diamond NV/SiV}\\(high-$F$)} & $0.975$ & \tstack{$0.87$}{($0.903$)} & $100$ & $0.005$ & $4$ & $0.8253$ & $15$ & \pcell{\textbf{Regime~II (StP)}\\($\Delta F=+0.0077$)} & \pcell{StP Pareto-dominant up to $\ell \le 15$; sub-horizon PtS restored for $\ell > 15$} \\
+\bottomrule
+\end{tabular}
+\caption{Cross-platform hardware phase map at $L_{\mathrm{hop}} = 25\,\mathrm{km}$ ($\tau_{\mathrm{rtt}} = 0.25\,\mathrm{ms}$, $c_{\mathrm{fiber}} = 200\,\mathrm{km/ms}$), evaluating Theorems~1--2 in \texttt{verify.py}.}\label{tab:hardware}
+\end{table}
+
+Notably, high-fidelity trapped-ion and neutral-atom repeaters \emph{already operate inside Regime~II}, where naive textbook purify-before-swap loses simultaneously in fidelity \emph{and} rate compared to swap-before-purify, while diamond NV/SiV nodes directly straddle both the 2-hop $\mathrm{PtS} \leftrightarrow \mathrm{StP}$ boundary ($w_c \approx 0.81$--$0.83$) and the multi-hop coherence horizon ($\ell_{\max} \approx 6$--$15$).
+
+\subsection{Experimental Falsification Protocol}
+
+We specify an explicit observable, matched-resource control, uncertainty budget, and two-branch falsifier protocol:
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+\item \textbf{Observables}:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{Order-reversal test}: End-to-end Bell-state fidelity $F_{\mathrm{end}} = \frac{1}{4}(1 + \langle XX\rangle - \langle YY\rangle + \langle ZZ\rangle)$ via three-basis Pauli tomography, heralded end-to-end success probability $P_{\mathrm{end}}$, and Bell-basis eigenvalues $(P_{\mathrm{end}} F_{\mathrm{end}},\, P_{\mathrm{end}}(1-F_{\mathrm{end}})/3)$ on a 2-hop (3-node) link comparing PtS vs.\ StP at matched leaf count ($2+2$ elementary copies).
+\item \emph{Queueing-majorization and multiplexing test}: Single multiplexed repeater node ($M = 4$ matter-qubit registers, programmable per-slot delay $\Delta t$ scanning $\gamma = e^{-\Delta t/T_2}$, and symmetric or asymmetric heralding $(p_L, p_R)$) measuring long-run Werner-weight sum $\hat{J}_W$, entanglement negativity rate $\hat{R}_{\mathcal{N}}$, and thresholded pair rate $\hat{R}(F_{\mathrm{th}})$ under \texttt{DynMux}, Policy~$B$/Static, and FIFO vs.\ LIFO matching.
+\end{enumerate}
+
+\item \textbf{Matched-Resource Controls}:\nopagebreak
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Apply randomized single-qubit Pauli twirling on every elementary pair so input states are rigorously Werner-isotropic with independently calibrated $(w_0, p_g, T_2)$.
+\item Interleave PtS/StP and FIFO/LIFO policy arms shot-by-shot in randomized blocks to cancel laser power, magnetic field, and fiber phase drift; enforce identical classical wait time $\tau_{\mathrm{rtt}}$ ($\mu = 1$ control).
+\end{itemize}
+
+\item \textbf{Uncertainty Budget}:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item For three-basis Pauli tomography ($XX, YY, ZZ$) allocating $N_{\mathrm{herald}}/3$ heralded end-to-end pairs per basis ($N_{\mathrm{herald}}$ total pairs per policy arm) on a Werner state of output weight $w_{\mathrm{end}}$, each basis variance is $3(1 - w_{\mathrm{end}}^2)/N_{\mathrm{herald}}$, giving per-arm fidelity standard error and two-arm difference uncertainty
+\[
+  \sigma_F = \frac{3}{4}\sqrt{\frac{1 - w_{\mathrm{end}}^2}{N_{\mathrm{herald}}}}
+  \le \frac{3}{4} N_{\mathrm{herald}}^{-1/2},
+  \qquad
+  \sigma_{\Delta F} = \sqrt{\sigma_{F,\mathrm{StP}}^2 + \sigma_{F,\mathrm{PtS}}^2}
+  \approx \sqrt{2}\,\sigma_F.
+\]
+\item On the Diamond NV/SiV high-$F$ benchmark ($p_g = 0.975$, $w_0 = 0.87$, $T_2 = 100\,\mathrm{ms}$, end-to-end output weights $w_{\mathrm{PtS}} = 0.7488$, $w_{\mathrm{StP}} = 0.7592$, $\Delta F = +0.00775$), achieving $>5\sigma$ resolution requires $N_{\mathrm{herald}} \ge 2.1 \times 10^5$ total heralded pairs per arm ($\sigma_F \approx 0.00108$, $\sigma_{\Delta F} \approx 0.00152$, giving $5.1\sigma$; at output weight $w_{\mathrm{end}} \approx 0.87$, $N_{\mathrm{herald}} \ge 1.2 \times 10^5$ suffices). At the deeper Regime-II operating point ($p_g = 0.97$, $w_0 = 0.92$, output $w_{\mathrm{end}} \approx 0.820$, $\Delta F = +0.0189$), $N_{\mathrm{herald}} \ge 2.6 \times 10^4$ pairs per arm ($\sigma_F \approx 0.00266$, $\sigma_{\Delta F} \approx 0.00376$) resolves the reversal at $5.02\sigma > 5\sigma$ (and $N_{\mathrm{herald}} \ge 2.2 \times 10^4$ suffices for $\Delta F \approx 0.018$ at $w_{\mathrm{end}} \approx 0.87$). The $3.7\times$ LIFO--FIFO multiplexing gain is resolved at $>10\sigma$ already for $N_{\mathrm{herald}} \sim 10^4$ events per arm.
+\item Systematic error bounds include SPAM readout error ($<2\times 10^{-3}$ calibrated via computational-basis confusion matrices), detector dark counts ($<10^{-5}$ per heralding gate), and residual non-Werner anisotropy bounded via full 9-setting tomography.
+\end{itemize}
+
+\item \textbf{Sharp Falsifiers}:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Falsifier 1 (Depolarizing Gate-Order Falsifier)}: Under twirled Werner inputs with calibrated $p_g > p_g^{\mathrm{inf}} \approx 0.9532$, $q_s = 1$, and $w_0 > w_c + 3\sigma_w$, observing $F_{\mathrm{PtS}} \ge F_{\mathrm{StP}}$ or $P_{\mathrm{PtS}} \ge P_{\mathrm{StP}}$ at $>5\sigma$ falsifies independent local depolarizing gate noise (diagnosing correlated multi-qubit crosstalk or coherent over-rotation errors).
+\item \textbf{Falsifier 2 (Markovian Memory-Decay Falsifier / Non-Markovian Noise Witness)}: By Theorem~\ref{thm:2A}, under Markovian exponential decay $w(\Delta) = \gamma^\Delta$, $\hat{J}_{\mathrm{FIFO}}(\pi) \le \hat{J}_{\mathrm{LIFO}}(\pi)$ holds universally for every convex monotone. Observing $\hat{J}_{\mathrm{FIFO}}(\pi) > \hat{J}_{\mathrm{LIFO}}(\pi)$ at $>5\sigma$ on unclipped Werner weight or negativity under matched i.i.d.\ Bernoulli heralding \emph{rigorously falsifies Markovian geometric decay}, directly diagnosing concave short-time non-Markovian dephasing (e.g., Gaussian $1/f$ or nuclear-spin-bath noise $w(\Delta) = e^{-(\Delta/\tau_c)^2}$, verified in \texttt{verify.py} to reverse $\mathrm{LIFO} \to \mathrm{FIFO}$ once $\tau_c \ge 3$ slots, yielding $\hat{J}_{\mathrm{FIFO}} - \hat{J}_{\mathrm{LIFO}} = +0.01203$ at $\tau_c = 4$).
+\end{itemize}
+\end{itemize}
+
+\section{Open Frontier \texorpdfstring{\tagopen}{[OPEN]}}
+
+Several concrete theoretical and experimental problems remain open beyond the proved phase boundaries of this work:
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \textbf{Non-Tree 2D Quantum Repeater Routing Graphs \tagopen}: Generalizing Theorems~1--2 from linear chains and binary trees to arbitrary 2D repeater meshes where path-diversity swaps, link-level contention, and multi-path purification interact simultaneously.
+\item \textbf{Coupled Continuous-Time Purification-Plus-Multiplexing MDPs \tagopen}: Characterizing optimal policies when a repeater node dynamically trades off using stored links for immediate swapping versus holding them for local purification under finite classical latency and continuous-time arrivals.
+\item \textbf{Untwirled Anisotropic and Non-Markovian Phase Boundaries \tagopen}: Obtaining closed-form scheduling phase boundaries when $T_2 \ll T_1$ dephasing is exploited via asymmetric DEJMPS purification without twirling, or when memory decay follows stretched-exponential non-Markovian laws $e^{-(\Delta/\tau_c)^\alpha}$ ($\alpha \in (1, 2]$).
+\item \textbf{Full Lean~4 Formalization \tagopen}: Extending \texttt{Werner.lean} and \texttt{FIFO.lean} to mechanically verify Theorems~\ref{thm:1A}--\ref{thm:1C} and~\ref{thm:2A}--\ref{thm:2D} in Lean~4 / Mathlib.
+\end{enumerate}
+
+\paragraph{Scope and assistance.}
+Under local depolarizing two-qubit gate noise and finite Markovian memory coherence $T_2 < \infty$, this preprint establishes analytically the four-qubit noisy BBPSSW/BSM reduction (Proposition~\ref{prop:microphysics}), the joint gate--memory purifying window and golden-ratio coherence horizon (Theorem~\ref{thm:1A}), the exact 2-hop $\mathrm{PtS} \leftrightarrow \mathrm{StP}$ phase boundary, Descartes-rule uniqueness for $\eta_s \in (3/4, 1]$, and Bell-basis PSD order reversal (Theorem~\ref{thm:1B}), the multi-hop PtS ceiling, $r=1$ no-go theorem, and exact quartic infinite-range gate threshold (Theorem~\ref{thm:1C}), the universal sample-path Hardy--Littlewood--P\'olya majorization sandwich and \texttt{DynMux} degeneracy (Theorem~\ref{thm:2A}), the dilute-limit FIFO permanence versus exact cubic LIFO breakdown boundary (Theorem~\ref{thm:2B}), the asymmetric-link crossover curves (Theorem~\ref{thm:2C}), exact rational cutoff-induced $\mathrm{FIFO} \leftrightarrow \mathrm{LIFO}$ transition certificates (Theorem~\ref{thm:2D}), and the two-branch $5\sigma$ experimental falsification protocol (Section~5). Root uniqueness on the residual non-physical wedge $\eta_s \in (\eta_s^{\mathrm{perc}}(\eta_p), 3/4]$, round-resolved finite-$r$ gate thresholds, cross-platform hardware phase evaluations, and proactive-cutoff negativity sweeps are verified numerically; non-tree 2D routing graphs, coupled continuous-time purification--multiplexing MDPs, and untwirled anisotropic or non-Markovian closed-form boundaries remain open. This preprint consolidates and generalizes \texttt{purification-order} and \texttt{repeater-multiplexing}, whose earlier noiseless/ideal base models carry Lean~4 audits (\texttt{Werner.lean}, \texttt{DynMux.lean}, \texttt{FIFO.lean}); by contrast, the new noisy-gate, decohering-memory, and asymmetric-multiplexing theorems proved here are checked by the accompanying offline Python verification bundle (\texttt{checks.zip}, 22/22 exact rational and density-matrix checks) and have not yet been formalized in Lean~4. AI assistance (Antigravity / Gemini, with independent adversarial blind audit) contributed to derivation, numerical verification, and drafting. This review preprint has not been externally peer reviewed.
+
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{BDCZ98} H.-J.~Briegel, W.~D\"ur, J.~I.~Cirac, and P.~Zoller, \emph{Quantum Repeaters: The Role of Imperfect Local Operations in Quantum Communication}, Phys.\ Rev.\ Lett.\ \textbf{81}, 5932 (1998).
+\bibitem{DBCZ99} W.~D\"ur, H.-J.~Briegel, J.~I.~Cirac, and P.~Zoller, \emph{Quantum repeaters based on entanglement purification}, Phys.\ Rev.\ A \textbf{59}, 169 (1999).
+\bibitem{BBPSSW96} C.~H.~Bennett, G.~Brassard, S.~Popescu, B.~Schumacher, J.~A.~Smolin, and W.~K.~Wootters, \emph{Purification of Noisy Entanglement and Faithful Teleportation via Noisy Channels}, Phys.\ Rev.\ Lett.\ \textbf{76}, 722 (1996).
+\bibitem{IVSW23} A.~G.~I\~nesta, G.~Vardoyan, L.~Scavuzzo, and S.~Wehner, \emph{Optimal entanglement distribution policies in homogeneous repeater chains with cutoffs}, npj Quantum Information \textbf{9}, 46 (2023).
+\bibitem{GH24} K.~Goodenough, S.~de Bone, V.~L.~Addala, S.~Krastanov, S.~Jansen, D.~Gijswijt, and D.~Elkouss, \emph{Near-term $n$ to $k$ distillation protocols using graph codes}, IEEE J.\ Sel.\ Areas Commun.\ (2024); S.~Haldar, P.~J.~Barge, S.~Khatri, and H.~Lee, \emph{Fast and reliable entanglement distribution with quantum repeaters: Principles for improving delay sensitivity}, Phys.\ Rev.\ Applied \textbf{21}, 024041 (2024).
+\bibitem{MT26} A.~Mandilara, A.~Tsili, D.~Syvridis, and K.~Christodoulopoulos, \emph{Optimal Entanglement Routing in Quantum Repeater Chains: Beyond Fixed Operation Order and Purification Schedule}, \href{https://arxiv.org/abs/2609.37206}{arXiv:2609.37206} (2026); baseline ideal Lean~4 formalization \texttt{purification-order} (\texttt{proofs/Werner.lean}).
+\bibitem{GKBW26} J.~Grimbergen, S.~Kar, M.~van Hooft, C.~Bradley, and S.~Wehner, \emph{A Dynamic Multiplexing Policy for a Quantum Repeater}, PRX Quantum (2026), \href{https://arxiv.org/abs/2607.07539}{arXiv:2607.07539}; baseline ideal Lean~4 formalization \texttt{repeater-multiplexing} (\texttt{proofs/DynMux.lean}, \texttt{proofs/FIFO.lean}).
+\bibitem{Mai26} M.~Mai et~al., \emph{Optimal Holding Times for Entanglement Swapping}, arXiv preprint (2026).
+\end{thebibliography}
+}
+
+\end{document}

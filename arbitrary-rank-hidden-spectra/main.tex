@@ -1,0 +1,628 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype,booktabs,enumitem,array}
+\usepackage[margin=23mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{
+  pdftitle={Universal Identifiability, Collision Families, and Local Inverse Holder Stability for Arbitrary-Rank Hidden Spectra in Born-Weighted Qubit Ensembles},
+  pdfauthor={Jinfu Gu}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\lift}{\operatorname{lift}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\Unif}{\mathrm{Unif}}
+\newcommand{\Exp}{\mathrm{Exp}}
+\newcommand{\Beta}{\mathrm{Beta}}
+\newcommand{\Dir}{\mathrm{Dir}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\CN}{\mathcal{CN}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\dsp}{d_{\mathrm{sp}}}
+\newcommand{\uref}{\mathbf{u}_r}
+\newcommand{\badge}[1]{\textnormal{\small\texttt{[#1]}}}
+
+\title{Universal Identifiability, Collision Families, and Local Inverse H\"older Stability for Arbitrary-Rank Hidden Spectra in Born-Weighted Qubit Ensembles}
+\author{Jinfu Gu}
+\date{\small Review preprint \quad 30 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop a unified arbitrary-rank ($r \ge 2$) theory of global identifiability, non-identifiable collision families, and sharp local inverse H\"older stability for hidden probability spectra $\lambda \in \Delta_r^+$ inferred from the Born-weighted normalized $2 \times 2$ complex product-covariance Wishart (qubit ensemble) law $\mu_\lambda$. Earlier rank-restricted studies \cite{GuCollisions,GuStability} treated global collisions and local stability separately and were locked to $r \in \{4, 5\}$, leaving the mechanism behind the rank-five exponent $1/19$ and the arbitrary-rank behavior open. We prove that both phenomena stem from a single algebraic structure: the Mellin--Schur--Pochhammer expansion $\widetilde{M}_\lambda(s) = \sum_{n \ge 0} \frac{(s)_n^\downarrow}{(r)_n^\uparrow} h_n(\epsilon)$ and the $q$-Pochhammer factorization of single-gap geometric spectra $A_m = \{0,1,\dots,r\}\setminus\{m\}$. For \emph{all} $r \ge 2$, we prove: (1)~with fixed uniform reference $\uref$, the optimal inverse H\"older exponent is universally $\alpha_{\mathrm{ref}}(r) = 1/2$, with an exact isotropic Bloch-ball limit $\lim_{\lambda \to \uref} H(\mu_\lambda, \mu_{\uref})^2 / \|\lambda - \uref\|_2^4 = \frac{3r^4}{8(r-1)(2r+3)}$ (recovering the rank-five swing constant $3/104$ and universal matrix-to-diagonal Fisher ratio $\frac{3r}{r-1}$), an explicit global lower bound via Dirichlet--Gamma factorization, and an all-direction local upper bound via cyclic likelihood-ratio averaging; (2)~for every $r \ge 4$, single-gap geometric spectra generate exactly $N_{\mathrm{1\text{-}gap}}(r) = \lfloor (r-2)^2/4 \rfloor$ pairwise disjoint collision pairs (matching the $r=4,5$ minimal polynomials and reciprocal rigidity at $m+m'=r$), while every two-level spectrum of arbitrary rank and multiplicities is globally uniquely identifiable across all finite ranks; (3)~an arbitrary-rank Mellin-to-Hellinger contact bridge yields $\alpha(r) \le 1/K$ from order-$K$ Mellin matching, completely determining the exact sharp local exponents $\alpha(2) = 1/2$, $\alpha(3) = 1/5$, $\alpha(4) = 1/11$, and $\alpha(5) = 1/19$; (4)~for \emph{every} $r \ge 5$, a closed-form degree-$4$ polynomial log-perturbation on $A_{r-1}$ annihilates all infinitely many leading odd Mellin coefficients $L_j$ ($j \ge 1$) via the exact residue identity $Q_0^{\mathrm{unit}}(-(r-1)) = -\frac{(-r)^{r-1}}{3}$, explaining the sharp phase transition at $r = 4 \to 5$, proving the universal asymptotic collapse $\alpha(r) \le \frac{1}{2\lfloor (r+3)/2 \rfloor + 5} = O(1/r) \to 0$, and yielding exact higher-rank bounds $\alpha(6) \le 1/23$ (over $\Q(\sqrt{D})$ via a parity-breaking quadratic kernel mode), $\alpha(7) \le 1/27$ (via exact rational IVT along the linear nullspace $\lfloor (r-5)/2 \rfloor = 1$), and $\alpha(8) \le 1/27$---all aligning with the conjectured sharp law $\alpha(r) = 1/(4r-1)$ for $r \ge 5$.
+\end{abstract}
+
+\section{Introduction}
+
+\paragraph{Central problem.}
+\emph{For an arbitrary finite positive rank $r \ge 2$, how do the global collision structure and the sharp local inverse H\"older stability exponent $\alpha(r)$ of the Born-weighted normalized qubit ensemble map $\lambda \mapsto \mu_\lambda$ scale with $r$, and what algebraic mechanism governs both?}
+
+Born-weighted normalized ensembles of random density matrices arise naturally in quantum statistical mechanics (Scrooge and projected ensembles \cite{JRW,GLTZ,Cotler}) and algebraic statistics (normalized complex Wishart and product-covariance models). Given a hidden probability spectrum $\lambda = (\lambda_1, \dots, \lambda_r) \in \Delta_r^+$, one samples $r$ independent standard complex Gaussian qubit spinors $x_1, \dots, x_r \sim \CN(0, I_2)$, forms the $2 \times 2$ Gram matrix $G_\lambda(x) = \sum_{i=1}^r \lambda_i x_i x_i^\dagger$, tilts by the Born probability weight $\frac{1}{2}\Tr G_\lambda(x)$, and observes the normalized qubit density matrix $\rho_\lambda(x) = G_\lambda(x)/\Tr G_\lambda(x)$ with law $\mu_\lambda$ on the Bloch ball.
+
+Prior work in \texttt{rank-five-collisions} \cite{GuCollisions} and \texttt{hidden-spectrum-stability} \cite{GuStability} established rank-five results---with core arguments audited in Lean~4---showing that at $r = 5$ there are exactly two nontrivial global collision pairs modulo permutation, and that near the uniform spectrum $\mathbf{u}_5 = (1/5,\dots,1/5)$, the sharp inverse H\"older exponent for Hellinger distance is $1/19$ for arbitrary pairs versus $1/2$ for a fixed uniform reference. However, separating the two problems and restricting to $r \in \{4, 5\}$ obscured two fundamental questions:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item Why does the seemingly enigmatic number $19$ emerge at $r = 5$, and how does the local inverse H\"older exponent $\alpha(r)$ behave as $r$ varies across $r = 2, 3, 4, 5, 6, 7, \dots \to \infty$?
+\item Why do the exact same single-gap integer sets $A_4 = \{0,1,2,3,5\}$ and $A_3 = \{0,1,2,4,5\}$ govern both global non-identifiability at finite $q > 1$ and worst-case local degeneracy as $\lambda \to \mathbf{u}_5$?
+\end{enumerate}
+
+This paper resolves both questions by constructing a unified arbitrary-rank ($r \ge 2$) analytical framework. We show that global collisions at $q > 1$ and worst-case local contact degeneracies at $q = e^t \to 1^+$ are two regimes of the same single-gap $q$-Pochhammer factorization. This unification yields complete sharp characterizations for $r \in \{2, 3, 4, 5\}$, exact universal laws for all $r \ge 2$, and exact higher-rank constructions up to $r = 8$ revealing an unexpected parity-dependent algebraic mechanism (quadratic kernel cancellation at even $r \ge 6$ and linear nullspace tuning at odd $r \ge 7$) that saturates $k(r) = 4r - 1$ at $r = 5, 6, 7$.
+
+Table~\ref{tab:contributions} summarizes the six main theorems together with their scope and verification status, and Table~\ref{tab:prior} positions this paper relative to prior work.
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{29mm}
+  >{\raggedright\arraybackslash}p{64mm}
+  >{\raggedright\arraybackslash}p{26mm}
+  >{\raggedright\arraybackslash}p{31mm}@{}}
+\toprule
+\textbf{Result} & \textbf{Precise Statement} & \textbf{Scope \& Hypotheses} & \textbf{Evidence \& Verification} \\
+\midrule
+\textbf{Theorem~\ref{thm:mellin}} (Mellin--Schur--Pochhammer \& Semiclassical Limit) &
+Exact expansion $\widetilde{M}_\lambda(s) = \sum_{n \ge 0} \frac{(s)_n^\downarrow}{(r)_n^\uparrow} h_n(\epsilon)$; exact leading $w^j$ formulas ($w=s(s-1)$) for even ($F_r(\epsilon;z)F_r(\epsilon;-z)$) and odd ($(-1)^l(l-i)(2j-1)$) blocks; semiclassical limit $s=\frac{1}{2}+\frac{z}{t}$ reducing all $L_j=0$ to $\frac{h(z)}{g(z)}+\frac{h(-z)}{g(-z)}\equiv C$. &
+Arbitrary $r \ge 2$, $\|\epsilon\|_\infty < 1$. &
+\badge{PROVED} Sec.~\ref{sec:proof1}; \badge{NUMERICALLY VERIFIED} \texttt{verify.py} Suite~1 ($81$ orbits exact $\Q$; $3.19 \times 10^{-47}$ in $55$-digit Decimal). \\
+\addlinespace
+\textbf{Theorem~\ref{thm:fixedref}} (Universal Fixed-Reference Stability \& Isotropic Constant) &
+$\alpha_{\mathrm{ref}}(r) = 1/2$ for all $r \ge 2$; exact isotropic limit $\lim_{\lambda \to \uref} \frac{H(\mu_\lambda, \mu_{\uref})^2}{\|\lambda-\uref\|_2^4} = \frac{3r^4}{8(r-1)(2r+3)}$ (matrix-to-diagonal ratio $\frac{3r}{r-1}$; rank-$5$ swing constant $3/104$); explicit global lower bound via Dirichlet--Gamma factorization and local all-direction upper bound via $\Z_r$ cyclic likelihood averaging. &
+Arbitrary $r \ge 2$, all $\lambda \in \Delta_r^+$ (lower), $r\dsp \le \frac{1}{4\sqrt{r}}$ (upper). &
+\badge{PROVED} Sec.~\ref{sec:proof2}; \badge{NUMERICALLY VERIFIED} \texttt{verify.py} Suite~2 ($r=2,\dots,8$). \\
+\addlinespace
+\textbf{Theorem~\ref{thm:collisions}} (Single-Gap Collisions \& Two-Level Global Identifiability) &
+Single-gap geometric spectra $\Lambda(A_m, q), \Lambda(A_{m'}, q)$ collide iff $\alpha_m(q)\alpha_{m'}(q)=q$ ($\alpha_m = \frac{1-q^{-m}}{q^{r-m}-1}$), with unique root $q_{r;m,m'}>1$ iff $m+m'>r$, giving exactly $N_{\mathrm{1\text{-}gap}}(r) = \lfloor(r-2)^2/4\rfloor$ disjoint pairs for $r \ge 4$ (no triples; boundary $m+m'=r$ recovers reciprocal rigidity). Every two-level spectrum $(a^{m_1}, b^{m_2})$ is globally uniquely identifiable across \emph{all} finite ranks. &
+Arbitrary $r \ge 2$ (collisions for $r \ge 4$; two-level identifiability for all $r \ge 2$, all $m_1+m_2=r$). &
+\badge{PROVED} Sec.~\ref{sec:proof3}; \badge{NUMERICALLY VERIFIED} \texttt{verify.py} Suite~3 (all $22$ pairs $r=4,\dots,8$, max diff $1.23 \times 10^{-48}$, two-level spectral checks). \\
+\addlinespace
+\textbf{Theorem~\ref{thm:bridge}} (Universal Mellin-to-Hellinger Contact Bridge) &
+Order-$K$ uniform Mellin matching $\sup_{s \in [0,1]}|Q_{\lambda^+(t)}(s)-Q_{\lambda^-(t)}(s)|=O(t^K)$ along a regular pair ($\dsp \asymp t$) implies $H(\mu_{\lambda^+(t)}, \mu_{\lambda^-(t)}) \le C t^K$, hence $\alpha(r) \le 1/K$. &
+Arbitrary $r \ge 2$, arbitrary $K \ge 2$. &
+\badge{PROVED} Sec.~\ref{sec:proof4} (Gaussian truncation, finite-dim $U(2)$-invariant lifting, and variational Hellinger inequality). \\
+\addlinespace
+\textbf{Theorem~\ref{thm:lowrank}} (Complete Sharp Classification for $r \in \{2,3,4,5\}$) &
+Exact sharp local inverse H\"older exponents: $\alpha(2) = 1/2$, $\alpha(3) = 1/5$, $\alpha(4) = 1/11$, $\alpha(5) = 1/19$ (full two-sided proofs for $r=2,3,4$; unified recovery of Lean-verified $r=5$). &
+$r \in \{2, 3, 4, 5\}$, full neighborhood of $\uref$ (incl.\ repeated roots). &
+\badge{PROVED} Sec.~\ref{sec:proof5} ($r=5$ core \badge{LEAN VERIFIED} in \cite{GuStability}); \texttt{verify.py} Suite~4 ($r=3$ Bloch-ball slope $5.0030$). \\
+\addlinespace
+\textbf{Theorem~\ref{thm:highrank}} (Universal $p=0$ Annihilation, $O(1/r)$ Collapse \& Higher-Rank Bounds) &
+Closed-form degree-$4$ polynomial $w_a$ on $A_{r-1}$ annihilates all $L_j=0$ ($j \ge 1$) for every $r \ge 5$ via $Q_0^{\mathrm{unit}}(-(r-1)) = -\frac{(-r)^{r-1}}{3}$, with exact linear nullity $\lfloor (r-5)/2 \rfloor$; strictly lower-triangular Jacobian pivots prove $\alpha(r) \le \frac{1}{2\lfloor(r+3)/2\rfloor + 5} = O(1/r) \to 0$ for all $r \ge 5$; exact algebraic constructions prove $\alpha(6) \le 1/23$ (over $\Q(\sqrt{D})$), $\alpha(7) \le 1/27$ (via exact rational IVT), and $\alpha(8) \le 1/27$. &
+Arbitrary $r \ge 5$ (universal bound); exact higher bounds for $r=6,7,8$. &
+\badge{PROVED} Sec.~\ref{sec:proof6}; \badge{NUMERICALLY VERIFIED} \texttt{verify.py} Suites~5--6 (exact $\Q$ and $\Q(\sqrt{D})$ zero checks). \\
+\bottomrule
+\end{tabular}
+\caption{Main theorems, hypotheses, proof status, and offline verification coverage.}
+\label{tab:contributions}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{32mm}
+  >{\raggedright\arraybackslash}p{35mm}
+  >{\raggedright\arraybackslash}p{35mm}
+  >{\raggedright\arraybackslash}p{48mm}@{}}
+\toprule
+\textbf{Primary Work} & \textbf{Prior Result} & \textbf{Changed / Relaxed Assumptions} & \textbf{Advance in This Paper} \\
+\midrule
+Jozsa--Robb--Wootters (1994) \cite{JRW}; Goldstein et al.\ (2006) \cite{GLTZ}; Cotler et al.\ (2023) \cite{Cotler} &
+Scrooge and projected pure-state ensembles and deep thermalization moment designs. &
+Forward ensemble statistics only; no inverse spectral identifiability or Hellinger stability analysis. &
+Complete inverse-problem theory (global collisions and sharp local stability) for Born-weighted qubit ensembles. \\
+\addlinespace
+Gu (\texttt{rank-five-\allowbreak collisions}, Lean~4) \cite{GuCollisions} &
+Complete rank-five collision classification ($2$ pairs); arbitrary-rank finite fibers, admissible flips, and reciprocal rigidity. &
+Collision classification locked to $r = 5$; no explicit arbitrary-rank collision family or two-level cross-rank identifiability. &
+Explicit arbitrary-rank single-gap family giving $\lfloor(r-2)^2/4\rfloor$ disjoint collision pairs for all $r \ge 4$, unifying $r=4,5$ minimal polynomials, plus cross-rank two-level identifiability. \\
+\addlinespace
+Gu (\texttt{hidden-spectrum-\allowbreak stability}, Lean~4) \cite{GuStability} &
+Rank-five sharp local inverse H\"older exponent $1/19$ (and $1/2$ with fixed uniform reference); unformalized rank-$5$ constant $3/104$. &
+Locked strictly to $r = 5$; ad-hoc rank-$5$ rational arc and Jacobian elimination; no mechanism explaining $19$ or scaling in $r$. &
+Arbitrary-rank Mellin--Schur--Pochhammer theory; universal $\alpha_{\mathrm{ref}}(r)=1/2$ with exact isotropic constant $\frac{3r^4}{8(r-1)(2r+3)}$; exact classification $1/2, 1/5, 1/11, 1/19$; closed-form $p=0$ annihilation for all $r \ge 5$, universal $\alpha(r)=O(1/r)\to 0$, and exact bounds $1/23$ ($r=6$), $1/27$ ($r=7$). \\
+\bottomrule
+\end{tabular}
+\caption{Comparison with prior literature and earlier rank-restricted preprints.}
+\label{tab:prior}
+\end{table}
+
+\section{Mathematical Setup}
+
+\subsection{Hidden-Spectrum Space and Born-Weighted Qubit Ensemble Law}
+
+Fix an integer rank $r \ge 2$. Let $\Delta_r^+ := \{\lambda = (\lambda_1, \dots, \lambda_r) \in \R_{>0}^r : \sum_{i=1}^r \lambda_i = 1\}$ be the open probability simplex, and let $\mathcal{S}_r := \{\lambda \in \Delta_r^+ : \lambda_1 \le \lambda_2 \le \dots \le \lambda_r\} \cong \Delta_r^+ / S_r$ be the ordered spectrum space equipped with the spectral metric
+\[
+  \dsp(\lambda, \nu) := \max_{1 \le i \le r} |\lambda_i - \nu_i| = \min_{\sigma \in S_r} \|\lambda - \sigma \cdot \nu\|_\infty,
+\]
+and Euclidean norm $\|\lambda - \nu\|_2 := \bigl(\sum_{i=1}^r (\lambda_i - \nu_i)^2\bigr)^{1/2}$. Denote the uniform spectrum by $\uref := (1/r, \dots, 1/r) \in \mathcal{S}_r$. For $\lambda \in \Delta_r^+$, write the centered scaled deviations
+\[
+  \epsilon_i := r \lambda_i - 1 \in (-1, r-1), \qquad \sum_{i=1}^r \epsilon_i = 0, \qquad S_2(\epsilon) := \sum_{i=1}^r \epsilon_i^2 = r^2 \|\lambda - \uref\|_2^2.
+\]
+
+Let $x = (x_1, \dots, x_r) \in (\C^2)^r$ be drawn from the product standard complex Gaussian probability measure $\Prob_0 := \CN(0, I_2)^{\otimes r}$ (so each $x_i = (z_{0,i}, z_{1,i})^T$ has density $\pi^{-2} e^{-\|x_i\|^2}$ and $|z_{0,i}|^2, |z_{1,i}|^2 \stackrel{\mathrm{i.i.d.}}{\sim} \Exp(1)$). Define the product-covariance $2 \times 2$ Gram matrix and Born weight
+\[
+  G_\lambda(x) := \sum_{i=1}^r \lambda_i \, x_i x_i^\dagger \in \mathcal{H}_2^+, \qquad w_\lambda(x) := \frac{1}{2}\Tr G_\lambda(x) = \frac{1}{2}\sum_{i=1}^r \lambda_i \|x_i\|^2.
+\]
+Since $\E_{\Prob_0}[w_\lambda] = \sum_{i=1}^r \lambda_i = 1$, $\dd\Prob_\lambda := w_\lambda \dd\Prob_0$ is a probability measure on $(\C^2)^r$. The \emph{Born-weighted normalized qubit ensemble law} $\mu_\lambda$ is the pushforward of $\Prob_\lambda$ under the normalized state readout $\rho_\lambda(x) := G_\lambda(x) / \Tr G_\lambda(x)$ onto the Bloch ball $\mathcal{B} = \{\rho \in \mathcal{H}_2^+ : \Tr \rho = 1\}$.
+
+\subsection{\texorpdfstring{$U(2)$}{U(2)}-Invariance, Diagonal Projection, and Hellinger Distance}
+
+Because $\Prob_0$ and $w_\lambda$ are invariant under $x_i \mapsto U x_i$ for every $U \in U(2)$, the matrix law $\mu_\lambda$ is $U(2)$-invariant on $\mathcal{B}$ and is uniquely determined by the radial density $g_\lambda(u)$ of the Bloch radius $u = \sqrt{2\Tr\rho^2 - 1} \in [0, 1]$ (with $\int_0^1 g_\lambda(u)\dd u = 1$). Pushing $\mu_\lambda$ forward under $\rho \mapsto \rho_{00} \in (0, 1)$ produces the \emph{diagonal coordinate law} $\rho_\lambda$: letting $X = \sum_{i=1}^r \lambda_i |z_{0,i}|^2$ and $Y = \sum_{i=1}^r \lambda_i |z_{1,i}|^2$ (independent copies of the hypoexponential row law $\nu_\lambda$), $\rho_\lambda$ is the law of $Z = X/(X+Y)$ under the Born tilt $\frac{X+Y}{2}\dd(\nu_\lambda \otimes \nu_\lambda)$.
+
+Because $\rho_{00} = \frac{1}{2}(1 + u \cos\theta)$ with $\cos\theta \sim \Unif[-1,1]$ independent of $u$, the coordinate density $p_\lambda(z)$ and radial density $g_\lambda(u)$ are linked by the exact Abel--Radon inversion
+\[
+  p_\lambda(z) = \int_{|2z-1|}^1 \frac{g_\lambda(u)}{2u}\dd u, \qquad g_\lambda(u) = -2 u \, \frac{\mathrm{d}}{\mathrm{d}u}\!\left[p_\lambda\!\left(\frac{1+u}{2}\right)\right] \quad \text{a.e.\ } u \in (0, 1).
+\]
+For any two probability measures $\mu, \nu$ with densities $p, q$ relative to a dominating measure, we use the standard squared Hellinger distance
+\[
+  H(\mu, \nu)^2 := \frac{1}{2} \int (\sqrt{p} - \sqrt{q})^2,
+\]
+so that $\TV(\mu, \nu) \le \sqrt{2}\,H(\mu, \nu)$ and $2 H(\mu, \nu)^2 \le \chi^2(\mu \| \nu)$, matching the normalization in \cite{GuStability} (\texttt{UpperCore.lean} and \texttt{HellingerCore.lean}), where $H(\mu_{\mathrm{swing}(t)}, \mu_{\mathbf{u}_5})^2 = \frac{3}{104} t^4 + O(t^6)$.
+
+For each rank $r \ge 2$, we define the \emph{optimal local inverse H\"older exponents} near $\uref$:
+\begin{align*}
+  \alpha_{\mathrm{ref}}(r) &:= \sup\Bigl\{\alpha > 0 : \exists\, \delta, C > 0 \text{ s.t.\ } \forall\, \lambda \in \Omega_\delta(\uref),\; \dsp(\lambda, \uref) \le C\, H(\mu_\lambda, \mu_{\uref})^\alpha\Bigr\}, \\
+  \alpha(r) &:= \sup\Bigl\{\alpha > 0 : \exists\, \delta, C > 0 \text{ s.t.\ } \forall\, \lambda, \nu \in \Omega_\delta(\uref),\; \dsp(\lambda, \nu) \le C\, H(\mu_\lambda, \mu_\nu)^\alpha\Bigr\},
+\end{align*}
+where $\Omega_\delta(\uref) := \{\lambda \in \mathcal{S}_r : \dsp(\lambda, \uref) \le \delta\}$.
+
+\section{Main Results}
+
+\begin{theorem}[Exact Mellin--Schur--Pochhammer Representation and Semiclassical Limit; \badge{PROVED}]\label{thm:mellin}
+Let $r \ge 2$, $\lambda = \frac{1+\epsilon}{r} \in \Delta_r^+$ with $\sum_{i=1}^r \epsilon_i = 0$, and let $M_\lambda(s) := \E_{X \sim \nu_\lambda}[X^s]$ ($\operatorname{Re} s > -1$) and $Q_\lambda(s) := \int_0^1 2 z^s (1-z)^{1-s} \dd\rho_\lambda(z) = M_\lambda(s) M_\lambda(1-s)$ ($-1 < \operatorname{Re} s < 2$).
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item \textbf{Pochhammer--Schur Series.} For $\|\epsilon\|_\infty < 1$ and $\operatorname{Re} s > -1$,
+\[
+  \widetilde{M}_\lambda(s) := \frac{M_\lambda(s)}{M_{\uref}(s)} = \sum_{n=0}^\infty \frac{(s)_n^\downarrow}{(r)_n^\uparrow} \, h_n(\epsilon), \qquad M_{\uref}(s) = \frac{\Gamma(r+s)}{r^s \Gamma(r)},
+\]
+where $(s)_n^\downarrow = \prod_{k=0}^{n-1}(s-k)$, $(r)_n^\uparrow = \prod_{k=0}^{n-1}(r+k)$, and $h_n(\epsilon)$ is the degree-$n$ complete homogeneous symmetric polynomial ($h_0 = 1$, $h_1 = 0$).
+\item \textbf{Reflection-Polynomial Expansion.} Setting $w := s(s-1)$, the normalized autocorrelation admits the convergent expansion
+\[
+  \widetilde{Q}_\lambda(s) := \frac{Q_\lambda(s)}{Q_{\uref}(s)} = 1 + \sum_{j=1}^\infty \Phi_j(\lambda)\, w^j, \qquad \Phi_j(\lambda) = \sum_{N=2j}^\infty \Phi_{j, N}(\epsilon),
+\]
+where each $\Phi_{j, N}(\epsilon)$ is homogeneous of degree $N$ in $\epsilon$ with exact leading coefficients:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Even blocks ($N = 2j$):}
+\[
+  \Phi_{j, 2j}(\epsilon) = \sum_{i+l=2j} \frac{(-1)^l}{(r)_i^\uparrow (r)_l^\uparrow} h_i(\epsilon) h_l(\epsilon) = [z^{2j}] \Bigl( F_r(\epsilon; z)\, F_r(\epsilon; -z) \Bigr),
+\]
+where
+\[
+  F_r(u; z) := \sum_{n=0}^\infty \frac{h_n(u)}{(r)_n^\uparrow} z^n = \frac{(r-1)!}{z^{r-1}} \sum_{i=1}^r \frac{e^{u_i z}}{\prod_{j \ne i}(u_i - u_j)},
+\]
+extended continuously to repeated coordinates as the B-spline Laplace transform $(r-1)!\int_{\Delta_{r-1}} e^{z\sum \theta_i u_i} \dd\theta$.
+\item \emph{Odd blocks ($N = 2j + 1$):} For $i + l = 2j + 1$ ($i < l$),
+\[
+  [w^j]\Bigl((s)_i^\downarrow (1-s)_l^\downarrow + (s)_l^\downarrow (1-s)_i^\downarrow\Bigr) = (-1)^l (l - i)(2j - 1).
+\]
+\end{itemize}
+\item \textbf{Semiclassical Scaling Limit.} Along any log-exponential curve
+\[
+  \lambda_i(t) = \frac{e^{t u_i + t^2 w_i + O(t^3)}}{\sum_{j=1}^r e^{t u_j + t^2 w_j + O(t^3)}}
+\]
+with distinct centered $u_1, \dots, u_r$, under the scaling $s = \frac{1}{2} + \frac{z}{t}$ ($z$ fixed, $t \to 0$), the $t^0$ term of $\widetilde{Q}_{\lambda(t)}(\frac{1}{2}+\frac{z}{t})$ is $F_r(u; z) F_r(u; -z)$, and the $t^1$ term is $\sum_{j=1}^\infty L_j z^{2j}$, which vanishes identically ($L_j = 0$ for \emph{all} $j \ge 1$) if and only if
+\[
+  \frac{h(z)}{g(z)} + \frac{h(-z)}{g(-z)} \equiv C \qquad (\text{a constant independent of } z),
+\]
+where $g(z) := \sum_{i=1}^r c_i e^{u_i z}$, $c_i := \prod_{j \ne i}(u_i - u_j)^{-1}$, and
+\[
+  h(z) := \frac{r+1}{2} g'(z) + z \sum_{i=1}^r c_i w_i e^{u_i z} - \sum_{i=1}^r c_i \left(\sum_{j \ne i} \frac{w_i - w_j}{u_i - u_j}\right) e^{u_i z}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Universal Fixed-Uniform-Reference Stability \& Isotropic Hellinger Constant; \badge{PROVED}]\label{thm:fixedref}
+For \emph{every} integer rank $r \ge 2$, the sharp fixed-uniform-reference inverse H\"older exponent is universally $\alpha_{\mathrm{ref}}(r) = 1/2$. Specifically:
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item \textbf{Exact Isotropic Asymptotic Constant.} As $\lambda \to \uref$ along \emph{any} sequence in $\Delta_r^+ \setminus \{\uref\}$,
+\[
+  \lim_{\lambda \to \uref} \frac{H(\mu_\lambda, \mu_{\uref})^2}{\|\lambda - \uref\|_2^4} = \frac{3 r^4}{8(r - 1)(2r + 3)}, \qquad \lim_{\lambda \to \uref} \frac{H(\rho_\lambda, \rho_{\uref})^2}{\|\lambda - \uref\|_2^4} = \frac{r^3}{8(2r + 3)}.
+\]
+In particular, the Bloch-ball radial law carries strictly more quadratic Fisher information than its diagonal projection by the exact universal ratio $\frac{3r}{r-1} \in (3, 6]$, and along the balanced swing arc $\epsilon(t) = (-t, 0, \dots, 0, t)$ ($S_2 = 2t^2$),
+\[
+  H(\mu_{\mathrm{swing}(t)}, \mu_{\uref})^2 = \frac{3}{2(r - 1)(2r + 3)} t^4 + O(t^6),
+\]
+recovering the exact rank-five constant $\frac{3}{104}$.
+\item \textbf{Global Lower Bound.} For every $\lambda \in \Delta_r^+$,
+\[
+  H(\mu_\lambda, \mu_{\uref}) \ge \frac{r \, \rho(\uref)^2}{2\sqrt{2}\,(\sqrt{r} + 1)^2 (r + 1)} \|\lambda - \uref\|_2^2 \ge \frac{9\pi}{64\sqrt{2}\,(\sqrt{r}+1)^2} \frac{r}{r+1} \, \dsp(\lambda, \uref)^2,
+\]
+where $\rho(\uref) = \frac{\Gamma(r+1/2)}{\sqrt{r}\,\Gamma(r)} \ge \frac{3\sqrt{\pi}}{4\sqrt{2}}$.
+\item \textbf{All-Direction Local Upper Bound.} For every $\lambda \in \Delta_r^+$ with $\|\epsilon\|_\infty \le \frac{1}{4\sqrt{r}}$ (i.e., $\dsp(\lambda, \uref) \le \frac{1}{4 r^{3/2}}$), cyclic likelihood-ratio averaging over $\Z_r$ yields an explicit constant $C_r > 0$ such that $H(\mu_\lambda, \mu_{\uref}) \le C_r \dsp(\lambda, \uref)^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Arbitrary-Rank Single-Gap Collisions \& Two-Level Cross-Rank Identifiability; \badge{PROVED}]\label{thm:collisions}
+For any rank $r \ge 2$, any $m \in \{1, \dots, r-1\}$, and $q > 1$, let $A_m := \{0, 1, \dots, r\} \setminus \{m\}$ and let $\Lambda(A_m, q) \in \mathcal{S}_r$ be the normalized geometric spectrum with entries $q^a / \sum_{b \in A_m} q^b$ ($a \in A_m$).
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item \textbf{Exact $q$-Pochhammer Factorization.} The Mellin transform polynomial $P_{A_m}(T; q) := \sum_{a \in A_m} \frac{q^{a(r-1)}}{\prod_{b \in A_m \setminus \{a\}}(q^a - q^b)} T^a$ factors identically as
+\[
+  P_{A_m}(T; q) = C_m(q) \left(\prod_{j=1}^{r-1} (T - q^{-j})\right) (T + \alpha_m(q)), \qquad \alpha_m(q) := \frac{1 - q^{-m}}{q^{r-m} - 1} > 0.
+\]
+\item \textbf{Exact Collision Criterion \& Quadratic Lower Bound.} For $1 \le m < m' \le r - 1$ and $q > 1$, $\mu_{\Lambda(A_m, q)} = \mu_{\Lambda(A_{m'}, q)}$ holds if and only if $\alpha_m(q) \alpha_{m'}(q) = q$. Because $q \mapsto \alpha_m(q)$ is strictly decreasing on $(1, \infty)$ and $m \mapsto \alpha_m(q)$ is strictly increasing, a unique root $q_{r; m, m'} > 1$ exists \emph{if and only if $m + m' > r$}. Consequently:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item Every rank $r \ge 4$ admits \emph{exactly}
+\[
+  N_{\mathrm{1\text{-}gap}}(r) = \left\lfloor \frac{(r - 2)^2}{4} \right\rfloor
+\]
+pairwise disjoint nontrivial single-gap collision pairs $\{\Lambda(A_m, q_{r; m, m'}), \Lambda(A_{m'}, q_{r; m, m'})\}$ (with no triple collisions within the single-gap family).
+\item At $r = 2, 3$: $N_{\mathrm{1\text{-}gap}} = 0$. At $r = 4$: $N_{\mathrm{1\text{-}gap}}(4) = 1$, uniquely giving $\{A_3, A_2\}$ with $q^6 - q^2 - q - 1 = 0$. At $r = 5$: $N_{\mathrm{1\text{-}gap}}(5) = 2$, uniquely recovering both exceptional classes of \cite{GuCollisions} ($q^8 - q^4 - q^3 - 2q^2 - q - 1 = 0$ and $q^9 + q^8 + q^7 - q^4 - 2q^3 - 2q^2 - 2q - 1 = 0$).
+\item The boundary $m + m' = r$ corresponds precisely to reciprocal pairs $A_{r-m} = r - A_m$, where $\alpha_m(q)\alpha_{r-m}(q) = q^{-r} < q$ for all $q > 1$.
+\end{itemize}
+\item \textbf{Universal Two-Level Cross-Rank Identifiability.} For \emph{every} rank $r \ge 2$ and every spectrum $\lambda \in \mathcal{S}_r$ supported on at most two distinct positive eigenvalues (including the uniform one-level spectrum $\uref$ and arbitrary-multiplicity two-level spectra $(a^{m_1}, b^{m_2})$ with $0 < a < b$ and $m_1 + m_2 = r$), $\mu_\nu = \mu_\lambda$ for any finite positive rank spectrum $\nu \in \bigcup_{r' \ge 1} \mathcal{S}_{r'}$ implies $r' = r$ and $\nu = \lambda$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Universal Mellin-to-Hellinger Contact Bridge; \badge{PROVED}]\label{thm:bridge}
+Let $r \ge 2$ and $K \ge 2$ be arbitrary integers. Suppose $(\lambda^+(t), \lambda^-(t))_{t \in (0, t_0)}$ is a family of pairs in $\Delta_r^+$ such that $\|\epsilon^\pm(t)\|_\infty \le C_0 t$, $\dsp(\lambda^+(t), \lambda^-(t)) \ge c_0 t$ ($c_0 > 0$), and
+\[
+  \sup_{s \in [0, 1]} \bigl| Q_{\lambda^+(t)}(s) - Q_{\lambda^-(t)}(s) \bigr| \le C_1 t^K.
+\]
+Then there exists $C = C(r, K, C_0, C_1) > 0$ such that for all sufficiently small $t > 0$,
+\[
+  H\bigl(\mu_{\lambda^+(t)}, \mu_{\lambda^-(t)}\bigr) \le C \, t^K \le C c_0^{-K} \dsp\bigl(\lambda^+(t), \lambda^-(t)\bigr)^K.
+\]
+Consequently, $\alpha(r) \le 1/K$.
+\end{theorem}
+
+\begin{theorem}[Complete Exact Sharp Local Exponents for $r \in \{2, 3, 4, 5\}$; \badge{PROVED}]\label{thm:lowrank}
+The sharp local inverse H\"older exponents near $\uref$ for $r \in \{2, 3, 4, 5\}$ are
+\[
+  \alpha(2) = \frac{1}{2}, \qquad \alpha(3) = \frac{1}{5}, \qquad \alpha(4) = \frac{1}{11}, \qquad \alpha(5) = \frac{1}{19},
+\]
+each attained at the endpoint by an explicit real-analytic pair $(\lambda^+(t), \lambda^-(t))$ and matched by a uniform two-sided lower bound $H(\mu_\lambda, \mu_\nu) \ge c_r \dsp(\lambda, \nu)^{1/\alpha(r)}$ on a neighborhood $\Omega_{\delta_r}(\uref)$ (allowing arbitrary repeated roots and vanishing secants).
+\end{theorem}
+
+\begin{theorem}[Universal Closed-Form $p=0$ Annihilation for $r \ge 5$, Asymptotic Collapse $\alpha(r) =\allowbreak O(1/r)$, and Exact Higher-Rank Bounds; \badge{PROVED}]\label{thm:highrank}
+\leavevmode
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item \textbf{Closed-Form All-Order $p=0$ Annihilation for all $r \ge 5$.} For every integer $r \ge 5$, on the single-gap set $A_{r-1} = \{0, 1, \dots, r-2, r\}$ with $u_a = a - \frac{1}{r}\sum_{b \in A_{r-1}} b$, the explicit degree-$4$ polynomial log-perturbation
+\[
+  w_a := \frac{3(r + 1)}{2 \, r(r - 2)(r - 3)(r - 4)} \, a(a - 1)(r - a)\bigl(r^2 - 3r + 4 - r a\bigr) \qquad (a \in A_{r-1})
+\]
+satisfies $w_0 = w_1 = w_r = 0$ and annihilates \emph{all infinitely many} leading odd Mellin coefficients $L_j = 0$ ($\forall\, j \ge 1$). Moreover, the affine space of all first-order linear perturbations annihilating $\{L_j\}_{j \ge 1}$ at $A_{r-1}$ has exact dimension $\nullity_{\mathrm{lin}}(r) = \bigl\lfloor \frac{r - 5}{2} \bigr\rfloor$ (explaining the sharp transition from non-existence at $r = 4$ to existence at $r \ge 5$).
+\item \textbf{Universal Asymptotic Collapse for all $r \ge 5$.} For every integer $r \ge 5$, combining Part~1 with the strictly lower-triangular $M_{\mathrm{tri}}(r) \times M_{\mathrm{tri}}(r)$ Jacobian submatrix ($M_{\mathrm{tri}}(r) = \lfloor (r+3)/2 \rfloor$) on $\{a_2, \dots, a_{2\lfloor r/2 \rfloor}\}$ and top odd-shift variables ($\{m_{r-1}\}$ for even $r$; $\{m_{r-2}, m_r\}$ for odd $r$) produces an explicit real-analytic curve pair matching through order $2 M_{\mathrm{tri}}(r) + 4$, proving
+\[
+  \alpha(r) \le \frac{1}{2\lfloor (r+3)/2 \rfloor + 5} =
+  \begin{cases}
+    \dfrac{1}{r + 7}, & r \ge 6 \text{ even}, \\[8pt]
+    \dfrac{1}{r + 8}, & r \ge 5 \text{ odd},
+  \end{cases}
+  \qquad \Longrightarrow \qquad \lim_{r \to \infty} \alpha(r) = 0.
+\]
+\item \textbf{Exact Higher-Rank Contact Bounds Matching $1/(4r - 1)$.}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Rank $r = 6$:} On $A_5 = \{0,1,2,3,4,6\}$, parity-symmetric arcs ($t \mapsto -t$) stop at order $21$ due to a $1$-dimensional Jacobian kernel $v_{\mathrm{ker}}$, but breaking $t$-parity via a linear shift $\tau t v_{\mathrm{ker}}$ activates the Hessian column $H_2(v_{\mathrm{ker}}, v_{\mathrm{ker}})$ with exact positive rational $\tau^2 = D = \frac{1922446407573760887}{401600} > 0$. Exact algebraic resolution over $\Q(\sqrt{D})$ kills all $1 \le d \le 22$ identically and yields a nonzero residual at $(d=23, j=10)$, proving $\alpha(6) \le \frac{1}{23} = \frac{1}{4(6) - 1}$.
+\item \emph{Rank $r = 7$:} On $A_6 = \{0,1,2,3,4,5,7\}$, parameterizing the $1$-dimensional linear nullspace $d_1(\sigma) = d_{\mathrm{cf}} + \sigma v_{\mathrm{lin}}$, the $10 \times 10$ minor $\det_{10}(\sigma) \in \Q[\sigma]$ has exact degree $5$ and is strictly negative on $[-3/2, -1]$, while $\det_{11}(-3/2) > 0 > \det_{11}(-1)$. By the intermediate value theorem, there exists a real algebraic $\sigma^* \in (-3/2, -1)$ annihilating all odd orders $d \le 25$, proving $\alpha(7) \le \frac{1}{27} = \frac{1}{4(7) - 1}$.
+\item \emph{Rank $r = 8$:} On $A_7 = \{0,1,2,3,4,5,6,8\}$, exact rational rank verification at a generic point of the linear nullspace line gives an invertible $11 \times 11$ system at $\Delta = 3$, yielding a parity-symmetric pair matching through $d = 25$ and proving $\alpha(8) \le \frac{1}{27}$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\section{Proofs of Main Theorems}
+
+\subsection{Proof of Theorem~\ref{thm:mellin}}\label{sec:proof1}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mellin}]
+For distinct $\lambda_i$, partial-fraction inversion of $\E[e^{-t X}] = \prod_{i=1}^r (1+\lambda_i t)^{-1}$ gives the hypoexponential density $f_\lambda(x) = \sum_{i=1}^r \frac{\lambda_i^{r-2}}{\prod_{j \ne i}(\lambda_i - \lambda_j)} e^{-x/\lambda_i}$. Integrating $x^s$ yields
+\[
+  M_\lambda(s) = \Gamma(s+1) \sum_{i=1}^r \frac{\lambda_i^{r-1+s}}{\prod_{j \ne i}(\lambda_i - \lambda_j)}.
+\]
+Substituting $\lambda_i = \frac{1+\epsilon_i}{r}$ with $|\epsilon_i| < 1$ and expanding $(1+\epsilon_i)^{r-1+s} = \sum_{m=0}^\infty \binom{r-1+s}{m} \epsilon_i^m$, the classical Schur--bialternant identity $\sum_{i=1}^r \frac{\epsilon_i^m}{\prod_{j \ne i}(\epsilon_i - \epsilon_j)} = \mathbf{1}_{m \ge r-1} h_{m-(r-1)}(\epsilon)$ gives
+\[
+  M_\lambda(s) = \frac{\Gamma(s+1)}{r^s} \sum_{n=0}^\infty \binom{r-1+s}{r-1+n} h_n(\epsilon) = \frac{\Gamma(r+s)}{r^s \Gamma(r)} \sum_{n=0}^\infty \frac{(s)_n^\downarrow}{(r)_n^\uparrow} h_n(\epsilon),
+\]
+extending by continuity to repeated $\lambda_i$. Multiplying $\widetilde{M}_\lambda(s)\widetilde{M}_\lambda(1-s)$ produces a symmetric function of $(s, 1-s)$ vanishing at $s \in \{0, 1\}$, hence a convergent series in $w = s(s-1)$ with constant term $1$.
+
+For the leading $w$-coefficients: in $(s)_i^\downarrow (1-s)_l^\downarrow$, the leading term is $(-1)^l s^{i+l}$, so for even $N = 2j$ the coefficient of $w^j = (s^2 - s)^j$ is $(-1)^l$ (doubled when $i < l$), matching $[z^{2j}] F_r(\epsilon; z) F_r(\epsilon; -z)$ via $(r)_n^\uparrow = \frac{(n+r-1)!}{(r-1)!}$. For odd $N = 2j + 1$, the $s^N$ terms cancel between $(i, l)$ and $(l, i)$; using $(s)_i^\downarrow = s^i - \binom{i}{2} s^{i-1} + \dots$ and $(1-s)_l^\downarrow = (-1)^l \bigl(s^l + \frac{l(l-3)}{2} s^{l-1} + \dots\bigr)$ with $(-1)^i = -(-1)^l$, the $s^{N-1}$ (hence $w^j$) coefficient of $(s)_i^\downarrow(1-s)_l^\downarrow + (s)_l^\downarrow(1-s)_i^\downarrow$ is
+\[
+  (-1)^l \left[\frac{l(l-3) - i(i-1)}{2} - \frac{i(i-3) - l(l-1)}{2}\right] = (-1)^l (l^2 - i^2 - 2l + 2i) = (-1)^l (l - i)(N - 2).
+\]
+
+For the semiclassical limit, set $x_i(t) = t u_i + t^2 w_i + O(t^3)$ and $s = \frac{1}{2} + \frac{z}{t}$, so $w = \frac{z^2}{t^2} - \frac{1}{4}$. Because $w^j = (z/t)^{2j}(1 + O(t^2))$, the $t^1$ coefficient of $\widetilde{Q}_{\lambda(t)}(\frac{1}{2}+\frac{z}{t})$ equals $\sum_{j=1}^\infty L_j z^{2j}$. Writing $e^{x_i} - e^{x_j} = e^{(x_i+x_j)/2} \cdot 2\sinh(\frac{x_i - x_j}{2})$ in $M_\lambda(\frac{1}{2}+\frac{z}{t}) / \Gamma(\frac{3}{2}+\frac{z}{t})$ yields (with $S := \sum_{k=1}^r e^{x_k}$)
+\[
+  \frac{M_\lambda(\frac{1}{2}+\frac{z}{t})}{\Gamma(\frac{3}{2}+\frac{z}{t})} = \frac{e^{-\frac{1}{2}\sum x_k}}{S^{\frac{1}{2}+\frac{z}{t}}} \sum_{i=1}^r \frac{e^{\frac{r+1}{2} x_i + \frac{z}{t} x_i}}{\prod_{j \ne i} 2\sinh\!\left(\frac{x_i - x_j}{2}\right)}.
+\]
+In the product $M_\lambda(\frac{1}{2}+\frac{z}{t}) M_\lambda(\frac{1}{2}-\frac{z}{t})$, the $z$-dependent prefactors $S^{-z/t} S^{+z/t} = 1$ cancel identically, while $2\sinh(\frac{x_i-x_j}{2}) = t(u_i - u_j)\bigl(1 + t \frac{w_i - w_j}{u_i - u_j} + O(t^2)\bigr)$ has no $O(t)$ contribution from $\sinh$'s odd cubic term. Expanding the sum to $O(t)$ gives $t^{-(r-1)}(g(z) + t h(z) + O(t^2))$, so the $O(t)$ fractional variation of $Q_{\lambda(t)}(\frac{1}{2}+\frac{z}{t})$ is $\frac{h(z)}{g(z)} + \frac{h(-z)}{g(-z)}$ up to an additive $z$-independent normalization constant fixed by $Q(0) = 1$. Hence $L_j = 0$ for all $j \ge 1$ if and only if $\frac{h(z)}{g(z)} + \frac{h(-z)}{g(-z)} \equiv C$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:fixedref}}\label{sec:proof2}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixedref}]
+\textbf{Part 1 (Exact Isotropic Constant).} Under $\uref$, $Z = X/(X+Y) \sim \Beta(r, r)$ with $p_{\uref}(z) = \frac{(2r-1)!}{((r-1)!)^2} z^{r-1}(1-z)^{r-1}$, and Abel--Radon differentiation gives the Bloch-ball radial density $g_{\uref}(u) = \frac{2}{B(3/2, r-1)} u^2 (1-u^2)^{r-2}$ ($u \in [0, 1]$). By Theorem~\ref{thm:mellin}, $h_2(\epsilon) = \frac{1}{2} S_2$, so $\widetilde{Q}_\lambda(s) = 1 + \frac{S_2}{r(r+1)} s(s-1) + O(\|\epsilon\|^3)$. From the Beta identity
+\[
+  \frac{\int_0^1 z^{r+s}(1-z)^{r+1-s} \dd z}{\int_0^1 z^{r-1+s}(1-z)^{r-s} \dd z} = \frac{(r+s)(r+1-s)}{(2r+1)(2r+2)} = \frac{r(r+1) - s(s-1)}{2(r+1)(2r+1)},
+\]
+the unique degree-$2$ symmetric density perturbation reproducing the $O(S_2)$ term of $\widetilde{Q}_\lambda(s) - 1$ is
+\[
+  \delta_2^{\mathrm{diag}}(z) := S_2 \left[1 - \frac{2(2r+1)}{r} z(1-z)\right],
+\]
+and substituting $z = \frac{1+u}{2}$ (so $z(1-z) = \frac{1-u^2}{4}$) into the Abel--Radon operator $-2u \frac{\mathrm{d}}{\mathrm{d}u}[\cdot]$ differentiates $(1-u^2)^{r-1}$ and $(1-u^2)^r$ to yield the corresponding degree-$2$ radial perturbation
+\[
+  S_2 \psi_r(u), \qquad \psi_r(u) := 1 - \frac{2r+1}{2(r-1)}(1 - u^2).
+\]
+To pass the $O(\|\epsilon\|^3)$ remainder rigorously through Abel--Radon differentiation and Hellinger integration without boundary singularities, consider the $S_r$-averaged Gaussian likelihood ratio $\bar{W}_\lambda(x) := \frac{1}{r!}\sum_{\pi \in S_r} W(\pi \cdot \epsilon)(x)$ under $\Prob_{\uref}$. By permutation and $U(2)$ invariance, $\frac{g_\lambda(u)}{g_{\uref}(u)} = \E_{\Prob_{\uref}}[\bar{W}_\lambda(x) \mid u(x) = u]$. In the Taylor expansion of $\bar{W}_\lambda(x)$ in $\epsilon$ around $0$, the linear term vanishes by $\sum_i \epsilon_i = 0$, the quadratic term depends only on $S_2(\epsilon)$ and hence has conditional expectation $S_2 \psi_r(u)$ (uniquely identified by the Mellin--Abel--Radon calculation above), and for $\|\epsilon\|_\infty \le \frac{1}{16}$ the cubic remainder satisfies $|\bar{R}_3(\epsilon; x)| \le C_r \|\epsilon\|_2^3 \mathcal{W}(x)$ with $\mathcal{W}(x) := \exp(\frac{1}{8}\sum_{i=1}^r \|x_i\|^2) \in L^4(\Prob_{\uref})$. By conditional Jensen contraction in $L^4$, the radial remainder $r_\lambda(u) := \frac{g_\lambda(u)}{g_{\uref}(u)} - 1 - S_2 \psi_r(u)$ satisfies $\|r_\lambda\|_{L^4(g_{\uref})} \le C'_r \|\epsilon\|_2^3$, so $\delta_\lambda(u) := \frac{g_\lambda(u)}{g_{\uref}(u)} - 1 = S_2 \psi_r(u) + r_\lambda(u)$ has $\|\delta_\lambda\|_{L^4(g_{\uref})} = O(\|\epsilon\|_2^2)$. Applying the elementary pointwise inequality $\bigl|(\sqrt{1+y}-1) - \frac{y}{2}\bigr| = \frac{y^2}{2(\sqrt{1+y}+1)^2} \le \frac{1}{2}y^2$ (valid for all $y \ge -1$) in $L^2(g_{\uref})$ gives
+\[
+  \Bigl|\sqrt{2}\,H(\mu_\lambda, \mu_{\uref}) - \tfrac{1}{2}\|\delta_\lambda\|_{L^2(g_{\uref})}\Bigr| \le \tfrac{1}{2}\|\delta_\lambda\|_{L^4(g_{\uref})}^2 = O(\|\epsilon\|_2^4),
+\]
+whence $\sqrt{2}\,H(\mu_\lambda, \mu_{\uref}) = \frac{1}{2} S_2 \|\psi_r\|_{L^2(g_{\uref})} + O(\|\epsilon\|_2^3)$ and therefore
+\[
+  H(\mu_\lambda, \mu_{\uref})^2 = \frac{1}{8} S_2^2 \int_0^1 \psi_r(u)^2 g_{\uref}(u)\dd u + O(\|\epsilon\|_2^5).
+\]
+Under $g_{\uref}$, $X := 1 - u^2 \sim \Beta(r-1, 3/2)$ has mean $\frac{2(r-1)}{2r+1}$ and variance $\frac{12(r-1)}{(2r+1)^2(2r+3)}$, so
+\[
+  \int_0^1 \psi_r(u)^2 g_{\uref}(u)\dd u = \left(\frac{2r+1}{2(r-1)}\right)^2 \Var(X) = \frac{3}{(r-1)(2r+3)}.
+\]
+Multiplying by $\frac{1}{8} S_2^2 = \frac{r^4}{8} \|\lambda - \uref\|_2^4$ yields $\frac{3 r^4}{8(r-1)(2r+3)}$. The identical $L^4$ conditional contraction on $\rho_{00}$ together with the $\Beta(r,r)$ variance $\Var(z(1-z)) = \frac{r}{4(2r+1)^2(2r+3)}$ gives $\frac{r^3}{8(2r+3)}$ for $\rho_\lambda$.
+
+\medskip
+\noindent\textbf{Part 2 (Global Lower Bound).} Let $E = (E_1, \dots, E_r) \stackrel{\mathrm{i.i.d.}}{\sim} \Exp(1)$, $\bar{E} := \frac{1}{r}\sum_{i=1}^r E_i = X_{\uref}$, and $D_i := E_i / (r\bar{E})$, so $\bar{E}$ and $D \sim \Dir(1,\dots,1)$ are independent. For any $x \ge 0, m > 0$, the exact algebraic identity $\sqrt{m} + \frac{x-m}{2\sqrt{m}} - \sqrt{x} = \frac{(x-m)^2}{2\sqrt{m}(\sqrt{x}+\sqrt{m})^2}$ applied to $x = X_\lambda = \sum_i \lambda_i E_i$ and $m = \bar{E}$ has vanishing linear expectation by permutation symmetry of $E$ and $\sum (\lambda_i - 1/r) = 0$. Since $X_\lambda \le \sum_i E_i = r \bar{E}$, we have $\sqrt{X_\lambda} + \sqrt{\bar{E}} \le (\sqrt{r}+1)\sqrt{\bar{E}}$, and hence
+\[
+  \rho(\uref) - \rho(\lambda) = \E\!\left[\frac{(X_\lambda - \bar{E})^2}{2\sqrt{\bar{E}}(\sqrt{X_\lambda}+\sqrt{\bar{E}})^2}\right] \ge \frac{r^2 \E[\sqrt{\bar{E}}]}{2(\sqrt{r}+1)^2} \E\!\left[\left(\sum_{i=1}^r \left(\lambda_i - \frac{1}{r}\right) D_i\right)^2\right].
+\]
+Using $\Cov(D_i, D_j) = \frac{r\delta_{ij}-1}{r^2(r+1)}$ gives $\E\bigl[(\sum (\lambda_i - 1/r) D_i)^2\bigr] = \frac{1}{r(r+1)} \|\lambda - \uref\|_2^2$. Since $f(\rho) = 2\sqrt{\rho_{00}(1-\rho_{00})} \in [0, 1]$ satisfies $\int f \dd\mu_\lambda = Q_\lambda(1/2) = \rho(\lambda)^2$, we obtain $\sqrt{2}\,H(\mu_\lambda, \mu_{\uref}) \ge \rho(\uref)^2 - \rho(\lambda)^2 \ge \rho(\uref)(\rho(\uref) - \rho(\lambda))$, yielding the stated explicit global bound.
+
+\medskip
+\noindent\textbf{Part 3 (All-Direction Local Upper Bound).} Under $\Prob_{\uref}$, the likelihood ratio for $\lambda = \frac{1+\epsilon}{r}$ is $W(\epsilon)(x) = \prod_{i=1}^r (1+\epsilon_i)^{-2} \exp(\frac{\epsilon_i}{1+\epsilon_i} \|x_i\|^2)$. Direct Gaussian integration gives, for any $\|u\|_\infty, \|v\|_\infty < 1$ with $u_i v_i < 1$,
+\[
+  \E_{\Prob_{\uref}}[W(u) W(v)] = \left(\prod_{i=1}^r \frac{1}{(1 - u_i v_i)^2}\right) \cdot \left(\frac{1}{r} \sum_{k=1}^r \frac{(1+u_k)(1+v_k)}{1 - u_k v_k}\right).
+\]
+Let $S^j \epsilon$ be the $j$-th cyclic shift of $\epsilon$ and form the averaged density $A_\lambda(x) := \frac{1}{r} \sum_{j=0}^{r-1} W(S^j \epsilon)(x)$. By permutation symmetry of $G_\lambda$, $A_\lambda \dd\Prob_{\uref}$ pushes forward to $\mu_\lambda$, so by the data-processing inequality and $2 H^2 \le \chi^2$, $H(\mu_\lambda, \mu_{\uref})^2 \le \frac{1}{2}(\E_{\Prob_{\uref}}[A_\lambda^2] - 1)$. Using $\frac{1}{1-x} = 1 + x + O(x^2)$ and $\sum_k (u_k + v_k) = 0$, each cross-term satisfies
+\[
+  \E[W(u) W(v)] \le \exp\!\left(\sum_{i=1}^r \left(2 + \frac{2+u_i+v_i}{r}\right) u_i v_i + C_0 r \rho^4\right)
+\]
+for $\|u\|_\infty, \|v\|_\infty \le \rho \le \frac{1}{8}$. Because $\sum_{j=0}^{r-1} (S^j \epsilon)_i = 0$ for every $i$, summing the exponent over all $(j, k) \in \Z_r^2$ cancels both the quadratic $O(\rho^2)$ and cubic $O(\rho^3)$ terms identically, leaving $\E[A_\lambda^2] - 1 \le C_1 r^2 \rho^4$ whenever $r \rho^2 \le \frac{1}{16}$, and hence $H(\mu_\lambda, \mu_{\uref}) \le C_r \dsp(\lambda, \uref)^2$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:collisions}}\label{sec:proof3}
+
+\begin{proof}[Proof of Theorem~\ref{thm:collisions}]
+\textbf{Parts 1--2 (Single-Gap Collisions).} Because $M_{\Lambda(A_m, q)}(s) / \Gamma(s+1) = S_{A_m}(q)^{-s} P_{A_m}(q^s; q)$ vanishes at the $r - 1$ forced integer nodes $s = -1, -2, \dots, -(r-1)$ and $\deg P_{A_m} = r$, we have $P_{A_m}(T; q) = C_m(q) \bigl(\prod_{j=1}^{r-1}(T - q^{-j})\bigr) (T + \alpha_m(q))$. Writing $\prod_{j=1}^{r-1}(T - q^{-j}) = \sum_{k=0}^{r-1} (-1)^{r-1-k} E_{r-1-k}(q) T^k$, where $E_k(q) = q^{-\binom{k+1}{2}} \binom{r-1}{k}_{q^{-1}}$ is the $k$-th elementary symmetric polynomial of $\{q^{-1}, \dots, q^{-(r-1)}\}$, setting $[T^m] P_{A_m}(T; q) = 0$ uniquely determines
+\[
+  \alpha_m(q) = \frac{E_{r-m}(q)}{E_{r-1-m}(q)} = q^{-(r-m)} \frac{1 - q^{-m}}{1 - q^{-(r-m)}} = \frac{1 - q^{-m}}{q^{r-m} - 1}.
+\]
+In the Mellin autocorrelation $Q_{\Lambda(A_m, q)}(s) = M_{\Lambda(A_m, q)}(s) M_{\Lambda(A_m, q)}(1-s)$, the forced factor $\prod_{j=1}^{r-1}(q^s - q^{-j})(q^{1-s} - q^{-j})$ is independent of $m$, while $(q^s + \alpha_m)(q^{1-s} + \alpha_m) = \alpha_m [(q^s + q^{1-s}) + \alpha_m + q/\alpha_m]$. Since $Q_\lambda(0) = 1$ automatically fixes overall scale, $\mu_{\Lambda(A_m, q)} = \mu_{\Lambda(A_{m'}, q)}$ iff $\alpha_m + q/\alpha_m = \alpha_{m'} + q/\alpha_{m'}$, i.e., $\alpha_m(q) \alpha_{m'}(q) = q$ (since $\alpha_m(q) < \alpha_{m'}(q)$ strictly for $m < m'$ and $q > 1$). Writing $q = e^x$ ($x > 0$), for any $a, b > 0$,
+\[
+  \frac{\mathrm{d}}{\mathrm{d}x}\log\!\left(\frac{1 - e^{-ax}}{e^{bx} - 1}\right) = \frac{a}{e^{ax} - 1} - \frac{b}{1 - e^{-bx}} < \frac{1}{x} - \frac{1}{x} = 0
+\]
+(using $e^u - 1 > u$ and $1 - e^{-u} < u$ for $u > 0$). Thus $F_{r;m,m'}(q) := q^{-1}\alpha_m(q)\alpha_{m'}(q)$ is strictly decreasing on $(1, \infty)$ with $\lim_{q \to \infty} F_{r;m,m'}(q) = 0$ and $\lim_{q \to 1^+} F_{r;m,m'}(q) = \frac{m m'}{(r-m)(r-m')}$, which exceeds $1$ iff $m + m' > r$. The count of pairs $1 \le m < m' \le r-1$ with $m + m' > r$ is $\lfloor (r-2)^2/4 \rfloor$. Strict monotonicity of $m \mapsto \alpha_m(q)$ implies $m \mapsto \alpha_m + q/\alpha_m$ is at most $2$-to-$1$, forbidding triple collisions within the single-gap family; distinct pairs produce disjoint spectra because the log-spacing pattern uniquely determines $(m, q)$ for $r \ge 4$. At $m' = r - m$, direct substitution gives $\alpha_m(q)\alpha_{r-m}(q) = q^{-r} < q$.
+
+\medskip
+\noindent\textbf{Part 3 (Two-Level Cross-Rank Identifiability).} Given any finite-rank spectrum $\sigma =\allowbreak (\sigma_1^{n_1}, \dots, \sigma_K^{n_K}) \in \mathcal{S}_{r'}$ with $0 < \sigma_1 < \dots < \sigma_K$ and $\sum_{i=1}^K n_i = r'$, partial-fraction inversion of $\prod_{i=1}^K (1 + \sigma_i t)^{-n_i}$ gives the confluent Mellin signal
+\[
+  B_\sigma(z) := \frac{M_\sigma(z + \frac{1}{2})}{\Gamma(z + \frac{3}{2})} = \sum_{i=1}^K R_i(z)\, \sigma_i^z,
+\]
+where each $R_i(z) \in \R[z]$ has exact degree $n_i - 1$ and nonzero real leading coefficient $d_i = \frac{\sigma_i^{1/2}}{(n_i - 1)!}\prod_{j \ne i}(1 - \sigma_j/\sigma_i)^{-n_j}$, and $B_\sigma(z)$ vanishes at the $r' - 1$ distinct negative real forced zeros $z_j = -j - \frac{1}{2}$ ($j = 1, \dots, r' - 1$). Suppose $\nu = (\mu_1^{n_1}, \dots, \mu_K^{n_K}) \in \mathcal{S}_{r'}$ satisfies $\mu_\nu = \mu_\lambda$, so by meromorphic continuation $B_\nu(z) B_\nu(-z) = B_\lambda(z) B_\lambda(-z)$ identically on $\C$.
+
+\emph{Case A (Uniform one-level spectrum $\lambda = \uref$).} Here $B_\lambda(z) = r^{-z - 1/2} \frac{(z + 3/2)_{r-1}^\uparrow}{(r-1)!}$, so $B_\lambda(z) B_\lambda(-z)$ is a pure polynomial in $z$ of exact degree $2(r - 1)$. In $B_\nu(z) B_\nu(-z) = \sum_{i,j=1}^K R_i(z) R_j(-z) (\mu_i/\mu_j)^z$, the dominant exponential rate as $z \to +\infty$ is $(\mu_K/\mu_1)^z$ with nonzero polynomial prefactor $R_K(z) R_1(-z)$; absence of exponential growth forces $K = 1$, and comparing polynomial degrees $2(r' - 1) = 2(r - 1)$ gives $r' = r$ and $\nu = \uref = \lambda$.
+
+\emph{Case B (Strictly two-level spectrum $\lambda = (a^{m_1}, b^{m_2})$ with $0 < a < b$, $m_1 + m_2 = r$, $m_1, m_2 \ge 1$).} Write $B_\lambda(z) = P_1(z) a^z + P_2(z) b^z$, with $\deg P_i = m_i - 1$ and nonzero real leading coefficients $c_1, c_2$. We proceed in four steps:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Rolle real-zero count ($\Rightarrow r' \le r$):} Setting $\omega := \log(b/a) > 0$, the function $f(z) := a^{-z} B_\lambda(z) = P_1(z) + P_2(z) e^{\omega z}$ satisfies $f^{(m_1)}(z) = Q_2(z) e^{\omega z}$, where $Q_2(z) = (\frac{\mathrm{d}}{\mathrm{d}z} + \omega)^{m_1} P_2(z)$ has degree $m_2 - 1$ and hence at most $m_2 - 1$ real zeros. Applying Rolle's theorem $m_1$ times shows $B_\lambda(z)$ has at most $m_1 + (m_2 - 1) = r - 1$ real zeros. Because $B_\lambda$ already vanishes at the $r - 1$ distinct negative real nodes $z_j = -j - \frac{1}{2}$ ($j = 1, \dots, r-1$), it has no other real zeros; in particular $B_\lambda(-r - \frac{1}{2}) B_\lambda(r + \frac{1}{2}) \ne 0$. If $r' > r$, then $z_r = -r - \frac{1}{2}$ would be a forced zero of $B_\nu$, contradicting $B_\nu(-r - \frac{1}{2}) B_\nu(r + \frac{1}{2}) = B_\lambda(-r - \frac{1}{2}) B_\lambda(r + \frac{1}{2}) \ne 0$. Therefore $r' \le r$.
+\item \emph{Leading exponential growth as $z \to +\infty$ ($\Rightarrow K = 2$, $r' = r$, $\mu_2/\mu_1 = b/a$):} Expanding
+\[
+  B_\lambda(z) B_\lambda(-z) = P_2(z) P_1(-z) (b/a)^z + \bigl[P_1(z)P_1(-z) + P_2(z)P_2(-z)\bigr] + P_1(z)P_2(-z)(a/b)^z,
+\]
+as $z \to +\infty$ the unique dominant exponential rate is $(b/a)^z > 1$ with polynomial prefactor of exact degree $(m_2 - 1) + (m_1 - 1) = r - 2$. On the left, the unique dominant exponential rate in $B_\nu(z) B_\nu(-z)$ is $(\mu_K/\mu_1)^z$ with nonzero polynomial prefactor $R_K(z) R_1(-z)$ of exact degree $n_1 + n_K - 2$. Matching asymptotic growth forces $\mu_K / \mu_1 = b/a > 1$ (hence $K \ge 2$) and $n_1 + n_K = r$. Combining with $r' = \sum_{i=1}^K n_i \le r$ from Step~1 and $n_i \ge 1$ gives $r = n_1 + n_K \le r' \le r$, forcing $K = 2$ and $r' = r$.
+\item \emph{Zero-rate polynomial degree ($\Rightarrow \{n_1, n_2\} = \{m_1, m_2\}$ and $\nu \in \{\lambda, \mathcal{R}\lambda\}$):} By linear independence of the three distinct exponential rates $\{(b/a)^z, 1, (a/b)^z\}$ over $\R[z]$, equating the $z^0$-rate terms yields
+\[
+  R_1(z) R_1(-z) + R_2(z) R_2(-z) = P_1(z) P_1(-z) + P_2(z) P_2(-z).
+\]
+The leading term of $P_i(z) P_i(-z)$ is $(-1)^{m_i - 1} c_i^2 z^{2m_i - 2}$ ($i = 1, 2$). When $m_1 \ne m_2$, the degrees $2m_1 - 2$ and $2m_2 - 2$ are distinct; when $m_1 = m_2 = m$, both leading coefficients $(-1)^{m-1} c_1^2$ and $(-1)^{m-1} c_2^2$ share the same sign $(-1)^{m-1}$ and hence never cancel. Thus $\deg\bigl(P_1(z)P_1(-z) + P_2(z)P_2(-z)\bigr) = 2\max(m_1, m_2) - 2$, and identically the left-hand side has degree $2\max(n_1, n_2) - 2$. Hence $\max(n_1, n_2) = \max(m_1, m_2)$, and together with $n_1 + n_2 = m_1 + m_2 = r$ this forces $\{n_1, n_2\} = \{m_1, m_2\}$. Since $\mu_2 / \mu_1 = b / a$ and $n_1 \mu_1 + n_2 \mu_2 = 1$, either $(n_1, n_2) = (m_1, m_2)$ (giving $\nu = \lambda$) or $(n_1, n_2) = (m_2, m_1)$ (giving the normalized reciprocal spectrum $\nu = \mathcal{R}\lambda$).
+\item \emph{Reciprocal rigidity ($\Rightarrow \nu = \lambda$):} If $m_1 = m_2$, then $\mathcal{R}\lambda = \lambda$ automatically. If $m_1 \ne m_2$, comparing the magnitudes of the leading coefficients of the dominant $(b/a)^z$ terms $P_2(z) P_1(-z)$ and $R_2(z) R_1(-z)$ for $\nu = \mathcal{R}\lambda$ (which has $\mu_1 = a/\kappa$, $\mu_2 = b/\kappa$ with $\kappa := m_1 b + m_2 a$) yields
+\[
+  \frac{|d_1 d_2|}{|c_1 c_2|} = \frac{1}{(m_1 b + m_2 a)(b/a)^{m_1 - m_2}} \ne 1,
+\]
+because both factors $(m_1 b + m_2 a)$ (compared against $m_1 a + m_2 b = 1$) and $(b/a)^{m_1 - m_2}$ are simultaneously $> 1$ when $m_1 > m_2$ and simultaneously $< 1$ when $m_1 < m_2$ (consistent with general reciprocal rigidity in \cite[Theorem~5.1]{GuCollisions}). Thus $\nu = \mathcal{R}\lambda \ne \lambda$ is impossible, proving $r' = r$ and $\nu = \lambda$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:bridge}}\label{sec:proof4}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bridge}]
+Write
+\[
+  W_\lambda(x) = P(\epsilon)\exp\bigl(y_\lambda(x)\bigr), \qquad P(\epsilon) := \prod_{i=1}^r (1+\epsilon_i)^{-2}, \qquad y_\lambda(x) := \sum_{i=1}^r \frac{\epsilon_i}{1+\epsilon_i}\|x_i\|^2,
+\]
+and truncate $\exp(y) = \sum_{n=0}^{K-1} \frac{y^n}{n!} + R_K(y)$. For $t$ sufficiently small that $\max_i \bigl|\frac{\epsilon_i^\pm(t)}{1+\epsilon_i^\pm(t)}\bigr| \le \frac{1}{16}$, define $\mathcal{W}(x) := \exp\bigl(\frac{1}{8}\sum_{i=1}^r \|x_i\|^2\bigr) \in L^4(\Prob_{\uref})$. Then the polynomial part $p_\lambda^{(K)}(x) := P(\epsilon)\sum_{n=0}^{K-1} y_\lambda(x)^n/n!$ lies in the finite-dimensional space $V_{r,K}$ of polynomials of degree $< K$ in $(\|x_1\|^2, \dots, \|x_r\|^2)$, while $|R_K(y_{\lambda^\pm}(x))| \le C_2 t^K \mathcal{W}(x)$ pointwise.
+
+Define the linear functional map $\mathcal{L} : V_{r,K} \to L^\infty(\mathcal{B})^*$ by $(\mathcal{L} p)(f) := \E_{\Prob_{\uref}}[f(\rho(x)) p(x)]$. Because every $p \in V_{r,K}$ is $U(2)$-invariant, every functional $\eta \in \im(\mathcal{L})$ is represented by a $U(2)$-invariant finite signed measure $\nu$ on $\mathcal{B}$. Testing on the Mellin kernels $f_s(\rho) := 2 \rho_{00}^s (1-\rho_{00})^{1-s}$ ($s \in [0, 1]$, $|f_s| \le 2$), the substitution $u = \log\frac{z}{1-z}$ expresses $\eta(f_s) = 2\int_{\R} e^{(s-1/2)u} \dd\tilde{\nu}(u)$ as the two-sided Laplace transform of a finite signed measure $\tilde{\nu}$ with exponential moments on $(-1/2, 1/2)$. By uniqueness of the two-sided Laplace transform and $U(2)$-invariant Abel--Radon inversion, $\eta(f_s) = 0$ for all $s \in [0, 1]$ implies $\eta = 0$. Since $\im(\mathcal{L})$ is finite-dimensional, $\|\eta\|_{\mathrm{Mel}} := \sup_{s \in [0,1]} |\eta(f_s)|$ is a genuine norm on $\im(\mathcal{L})$. Selecting a linear right-inverse $\lift : \im(\mathcal{L}) \to V_{r,K}$, norm equivalence yields a constant $C_{r,K}$ such that $|\lift(\eta)(x)| \le C_{r,K} \|\eta\|_{\mathrm{Mel}} \mathcal{W}(x)$.
+
+Applying this to $\eta_t := \mathcal{L}\bigl(p_{\lambda^+(t)}^{(K)} - p_{\lambda^-(t)}^{(K)}\bigr)$ and using $|\eta_t(f_s)| \le |Q_{\lambda^+(t)}(s) - Q_{\lambda^-(t)}(s)| + O(t^K) = O(t^K)$ uniformly in $s \in [0, 1]$, the visible density difference
+\[
+  \Delta_t(x) := \lift(\eta_t)(x) + R_K(\lambda^+(t), x) - R_K(\lambda^-(t), x)
+\]
+satisfies $\E_{\Prob_{\uref}}[f(\rho(x)) \Delta_t(x)] = \int f \dd\mu_{\lambda^+(t)} - \int f \dd\mu_{\lambda^-(t)}$ for all bounded measurable $f$ and $|\Delta_t(x)| \le C_3 t^K \mathcal{W}(x)$. Finally, for any two densities $p, q$, testing with $f = \frac{\sqrt{p}-\sqrt{q}}{\sqrt{p}+\sqrt{q}} \in [-1, 1]$ gives the elementary pointwise inequality
+\[
+  (\sqrt{p} - \sqrt{q})^2 \le 2 f(p - q) - f^2 q,
+\]
+and since $W_{\lambda^-(t)}(x) \ge \frac{1}{2} \mathcal{W}(x)^{-1}$ for small $t$, maximizing $2 f \Delta_t - f^2 W_{\lambda^-} \le \Delta_t^2 / W_{\lambda^-} \le 2 C_3^2 t^{2K} \mathcal{W}^3$ and integrating over $\Prob_{\uref}$ yields
+\[
+  2 H\bigl(\mu_{\lambda^+(t)}, \mu_{\lambda^-(t)}\bigr)^2 \le 2 C_3^2 t^{2K} \E_{\Prob_{\uref}}[\mathcal{W}^3] < \infty,
+\]
+and hence $H(\mu_{\lambda^+(t)}, \mu_{\lambda^-(t)}) \le C t^K$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:lowrank} (\texorpdfstring{$r = 2, 3, 4, 5$}{r = 2, 3, 4, 5})}\label{sec:proof5}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lowrank}]
+We analyze each rank $r \in \{2, 3, 4, 5\}$ in turn.
+
+\medskip
+\noindent\textbf{Rank $r = 2$ ($\alpha(2) = 1/2$).} Every ordered pair has $\epsilon = (-t, t)$, $\epsilon' = (-s, s)$ with $0 \le s < t \le \delta$, so $\dsp = \frac{t-s}{2}$ and $\Phi_1(\lambda) - \Phi_1(\nu) = \frac{1}{3}(t^2 - s^2) + O(t^2(t^2-s^2)) \ge \frac{1}{6}(t-s)^2 = \frac{2}{3} \dsp^2$, while $s = 0$ attains $H \asymp \dsp^2$ by Theorem~\ref{thm:fixedref}.
+
+\medskip
+\noindent\textbf{Rank $r = 3$ ($\alpha(3) = 1/5$).} Write $\prod_{i=1}^3 (X - \epsilon_i) = X^3 - c_2 X - c_3$. By Theorem~\ref{thm:mellin},
+\[
+  \Phi_1 = \frac{1}{6} c_2 - \frac{1}{20} c_3 + O(t^4), \qquad \Phi_2 = \frac{1}{80} c_2^2 - \frac{9}{560} c_2 c_3 + O(t^6),
+\]
+with scale $t := \sqrt{(c_2 + c'_2)/2} > 0$ for any distinct $\lambda, \nu \in \Omega_\delta(\mathbf{u}_3)$. Taking the combination $\frac{3}{20} t^2 (\Phi_1(\lambda) - \Phi_1(\nu)) - (\Phi_2(\lambda) - \Phi_2(\nu))$ cancels the leading $c_2 - c'_2$ term and leaves exact coefficient $\frac{9}{560} - \frac{3}{400} = \frac{3}{350} t^2$ on $c_3 - c'_3$. Hence $|\Delta \Phi_1| + |\Delta \Phi_2| \ge c_0 t^2 (|c_2 - c'_2| + |c_3 - c'_3|)$ for small $\delta$. Evaluating $\widetilde{Q}_\lambda(s) - \widetilde{Q}_\nu(s) = \sum_{j \ge 1} \Delta \Phi_j w^j$ at two distinct points $w_1, w_2 \in [-\frac{1}{4}, 0)$ (where bounded Mellin test functions $f_s(\rho) = 2\rho_{00}^s(1-\rho_{00})^{1-s}$ yield $|\widetilde{Q}_\lambda(s) - \widetilde{Q}_\nu(s)| \le C_1 H(\mu_\lambda, \mu_\nu)$) and inverting the $2 \times 2$ Vandermonde system gives $|\Delta \Phi_1| + |\Delta \Phi_2| \le C'' H(\mu_\lambda, \mu_\nu) + O\bigl(t^3(|c_2 - c'_2| + |c_3 - c'_3|)\bigr)$, because every tail term $j \ge 3$ has Lipschitz bound $|\Delta \Phi_j| = O(t^{2j-2}|c_2 - c'_2| + t^{2j-3}|c_3 - c'_3|) = O\bigl(t^3(|c_2 - c'_2| + |c_3 - c'_3|)\bigr)$. For small $\delta$ (hence small $t$), the $O(t^3)$ tail is absorbed into the left-hand side, giving $H(\mu_\lambda, \mu_\nu) \ge c'_0 t^2(|c_2 - c'_2| + |c_3 - c'_3|)$. By Vieta's root-separation bound for monic cubics with roots of size $O(t)$, $\dsp(\lambda, \nu)^3 \le C (t |c_2 - c'_2| + |c_3 - c'_3|)$, and since $\dsp \le 4t$, we conclude
+\[
+  H(\mu_\lambda, \mu_\nu) \ge c_3 t^2 \dsp(\lambda, \nu)^3 \ge \frac{c_3}{16} \dsp(\lambda, \nu)^5
+\]
+uniformly for \emph{all} pairs in $\Omega_\delta(\mathbf{u}_3)$ (including repeated roots). Conversely, setting $A_2(t) = t^2(1 + \frac{3}{40} t)$ and $A_3(t) = \frac{1}{4} t^3$ ($P_\pm(t) = P(\pm t)$) yields $3$ distinct real roots and $Q_{\lambda^+(t)} - Q_{\lambda^-(t)} = O(t^5)$ (killing $d = 1, 3$ identically), so Theorem~\ref{thm:bridge} gives $\alpha(3) \le 1/5$.
+
+\medskip
+\noindent\textbf{Rank $r = 4$ ($\alpha(4) = 1/11$).} Write $\prod_{i=1}^4 (X - \epsilon_i) = X^4 - c_2 X^2 - c_3 X - c_4$.
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item \emph{Reflection Rigidity:} From Theorem~\ref{thm:mellin}, $\Phi_{1,2} = \frac{1}{10} c_2$, $\Phi_{2,4} = \frac{41}{8400} c_2^2 + \frac{1}{420} c_4$, and $\Phi_{3,6} = \frac{1}{5400} c_2 c_4 + \frac{23}{151200} c_2^3 - \frac{11}{302400} c_3^2$. These invertibly determine $(c_2, c_4, c_3^2)$, so $F_4(u; z)F_4(u;-z) = F_4(v; z)F_4(v;-z)$ if and only if $v = \pm u$ up to permutation. Any sequence violating $H \ge c \dsp^{11}$ must therefore approach a reflected pair ($v = -u$, $Y = c_3^2/c_2^3 \ge 0$) or a symmetric secant ($c_3 \to 0$, $Y \to 0$; secants at $c_3 \ne 0$ already give $|\Delta \Phi_3| \gtrsim t^3 |c_3 - c'_3| \Rightarrow H \gtrsim t^3 \dsp^4 \gtrsim \dsp^7 \gg \dsp^{11}$).
+\item \emph{Exact Leading-Jet Obstruction:} In the chart parameters $(a_2, a_4, m_3, W, h = t^2, Y = e^2)$, exact elimination of $L_1 = L_2 = L_3 = L_4 = 0$ at $h = 0$ gives $a_2 = \frac{1}{4}$, $a_4 = \frac{11}{8}$, $m_3 = \frac{13 - 12 W}{44}$, and $W = -\frac{9}{100} - \frac{77}{120} Y$. Substituting into $L_5$ yields the exact quadratic
+\[
+  L_5(Y) = \frac{Y(648 - 539 Y)}{32691859200}.
+\]
+The unique nonzero root $Y^* = \frac{648}{539}$ gives $W^* = -\frac{603}{700}$. However, for any real-rooted centered quartic $z^4 - z^2 - e z - W = 0$, $\sum z_i^2 = 2$, so by AM--GM, $W^2 = \prod z_i^2 \le (\frac{2}{4})^4 = \frac{1}{16} \Rightarrow |W| \le \frac{1}{4}$. Because $|W^*| = \frac{603}{700} > \frac{1}{4}$, $Y^*$ is strictly outside the real-root domain. Thus the \emph{unique} real cluster point of $L_1 = \dots = L_5 = 0$ is $Y = 0$, $W = -\frac{9}{100}$ (the arithmetic progression $\{-3, -1, 1, 3\}/\sqrt{10}$).
+\item \emph{Full-Rank $6 \times 6$ Jacobian \& Regime Split at $Y = 0$ (\textnormal{\texttt{AP}}):} Because \texttt{AP} has four simple distinct real roots, near \texttt{AP} any non-reflected pair with $c_3 = t^3 e$, $c'_3 = t^3 e'$ ($|e + e'| \ge \delta_1 |e - e'|$) is directly controlled by $|\Delta \Phi_{3,6}| \gtrsim t^6 |e^2 - (e')^2| = t^6 |e - e'||e + e'| \ge \delta_1 t^6 |e - e'|^2 \gtrsim \dsp^6 \gg \dsp^{11}$. On the near-reflected branch ($e' \approx -e$, $\dsp \asymp t |e|$), the $j$-th odd Mellin residual scales as $|\Delta \Phi_j| \asymp t^{2j+1} |e| |F_j|$. Direct exact rational evaluation (\texttt{verify.py} Suite~4b) shows that both the $4 \times 4$ Jacobian $\frac{\partial(F_1,\dots,F_4)}{\partial(a_2, a_4, m_3, W)}$ ($\det = -\frac{1}{24644632320000} \ne 0$) and the full $6 \times 6$ Jacobian $\frac{\partial(F_1,\dots,F_6)}{\partial(a_2, a_4, m_3, W, h, Y)}$ are nonsingular at \texttt{AP}. Fixing a sufficiently large constant $M > 0$, we split into two regimes as $t, |e| \to 0$:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Regime $e^2 \ge M t^2$:} Inverting the $4 \times 4$ Jacobian for $(a_2, a_4, m_3, W)$ as smooth functions of $(h = t^2, Y = e^2)$ yields $F_5 = L_5(Y) + O(h) = \frac{648}{32691859200} e^2 + O(e^4 + t^2) \ge c_5 e^2$ whenever $\max_{1 \le j \le 4}|F_j| \ll e^2$. Thus $\max_{1 \le j \le 5}|F_j| \ge c' e^2$; since every index $j \le 5$ has Mellin weight at least $t^{11}|e|$, we obtain $H \gtrsim t^{11}|e| \cdot e^2 = t^{11}|e|^3 \ge (t|e|)^{11} \asymp \dsp^{11}$ (as $|e| \le 1$).
+\item \emph{Regime $e^2 \le M t^2$:} Full rank of the $6 \times 6$ Jacobian at \texttt{AP} yields $\max_{1 \le j \le 6}|F_j| \ge c''(t^2 + e^2) \ge c'' t^2$. Because the $j = 6$ Mellin coefficient scales as $t^{13}|e|$, this yields $H \gtrsim t^{13}|e| \cdot t^2 = t^{15}|e| \ge M^{-5} t^{-6}(t|e|)^{11} \gg \dsp^{11}$.
+\end{itemize}
+Combining both regimes yields $H(\mu_\lambda, \mu_\nu) \ge c_4 \dsp(\lambda, \nu)^{11}$ uniformly throughout $\Omega_{\delta_4}(\mathbf{u}_4)$.
+\item \emph{Matching Order-$11$ Curve:} Setting $e = \frac{1}{10}$, $W = -\frac{1157}{12000}$ (giving $4$ distinct real roots), $a_2 = \frac{1}{4}$, $a_4 = \frac{11}{8}$, and $m_3 = \frac{13-12W}{44}$ kills $L_1 = L_2 = L_3 = L_4 = 0$; solving the linear subleading systems at levels $p = 1, 2, 3$ over $\Q$ (\texttt{verify.py} Suite~4b) kills all odd coefficients $d = 1, 3, 5, 7, 9$ identically and leaves $Q_{11, 5} = \frac{64261}{3269185920000000} \ne 0$. Theorem~\ref{thm:bridge} gives $\alpha(4) \le 1/11$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Rank $r = 5$ ($\alpha(5) = 1/19$).} Unified from \cite{GuStability} (\texttt{EndpointCore.lean}, \texttt{ObstructionCore.lean}, \texttt{JetCore.lean}) and reproduced over $\Q$ in \texttt{verify.py} Suite~4c as the $r = 5$ instance of Theorem~\ref{thm:highrank}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:highrank} (Arbitrary \texorpdfstring{$r \ge 5$}{r >= 5})}\label{sec:proof6}
+
+\begin{proof}[Proof of Theorem~\ref{thm:highrank}]
+\textbf{Part 1 (Closed-Form All-Order $p = 0$ Annihilation).} Fix $r \ge 5$ and $A_{r-1} = \{0, 1, \dots, r-2, r\}$. Setting $T = e^z$, the Vandermonde residue polynomial is
+\[
+  P(T) := \sum_{a \in A_{r-1}} \frac{T^a}{\prod_{b \in A_{r-1}\setminus\{a\}}(a - b)} = \frac{1}{r!} (T - 1)^{r-1} (T + r - 1),
+\]
+so $g(z) = e^{-\bar{a} z} P(e^z)$ has logarithmic derivative $\frac{g'(z)}{g(z)} = -\bar{a} + (r-1)\frac{T}{T-1} + \frac{T}{T + r - 1}$. Because $\frac{T}{T-1} + \frac{T^{-1}}{T^{-1}-1} \equiv 1$, the first piece of $\frac{h(z)}{g(z)} + \frac{h(-z)}{g(-z)}$ in Theorem~\ref{thm:mellin}(3) equals
+\[
+  \frac{r+1}{2}\left(\frac{T}{T + \alpha} + \frac{1}{1 + \alpha T}\right) + \text{const}, \qquad \alpha := r - 1.
+\]
+Now define $Q_1(T) := \sum_{a \in A_{r-1}} c_a w_a T^a = \gamma_r Q_1^{\mathrm{unit}}(T)$ with $Q_1^{\mathrm{unit}}(T) := T^2 (T - 1)^{r-5} (T + \alpha)$ and $\gamma_r := \frac{3(r^2 - 1)}{2 \, r!}$. Since $\deg Q_1^{\mathrm{unit}} = r - 2 < r - 1$ and $T^2 \mid Q_1^{\mathrm{unit}}$, we have $\supp(Q_1^{\mathrm{unit}}) \subseteq \{2, \dots, r-2\} \subset A_{r-1}$ and $w_0 = w_1 = w_r = 0$. Moreover, $R(T) := T^2 (T - 1)^{r-5}$ satisfies $T^{r-1} R(T^{-1}) = (-1)^{r-1} R(T)$, whence $\frac{Q_1(T)}{P(T)} = \frac{Q_1(T^{-1})}{P(T^{-1})}$, so the $z$-linear piece $z\bigl(\frac{Q_1(T)}{P(T)} - \frac{Q_1(T^{-1})}{P(T^{-1})}\bigr)$ vanishes identically.
+
+Next, let $Q_0^{\mathrm{unit}}(T) := \sum_{a \in A_{r-1}} c_a \bigl(\sum_{b \in A_{r-1}\setminus\{a\}} \frac{w_a^{\mathrm{unit}} - w_b^{\mathrm{unit}}}{a - b}\bigr) T^a$. Because $Q_0^{\mathrm{unit}}$ is the first variation of the Vandermonde residues under $a \mapsto a + \varepsilon w_a^{\mathrm{unit}}$, we have $Q_0^{\mathrm{unit}}(e^z) = z Q_1^{\mathrm{unit}}(e^z) + O(z^{r-1})$ as $z \to 0$, i.e., $Q_0^{\mathrm{unit}}(1 + x) = \log(1+x)\, Q_1^{\mathrm{unit}}(1+x) + O(x^{r-1})$ in $x := T - 1$. Expanding modulo $x^4$:
+\[
+  \log(1+x)(1+x)^2(r+x) \equiv \left(x + \frac{3}{2}x^2 + \frac{1}{3}x^3\right)(r+x) \equiv r x + \left(\frac{3}{2}r + 1\right) x^2 + \left(\frac{1}{3}r + \frac{3}{2}\right) x^3 \pmod{x^4}.
+\]
+Hence $Q_0^{\mathrm{unit}}(1 + x) = x^{r-5}\bigl[rx + (\frac{3}{2}r+1)x^2 + (\frac{1}{3}r+\frac{3}{2})x^3\bigr] + A x^{r-1} + B x^r$. Imposing $[T^{r-1}] Q_0^{\mathrm{unit}}(T) = 0$ gives $A - r B = 0$, so $A x^{r-1} + B x^r = B x^{r-1}(x + r)$, which vanishes identically at $x = -r$ ($T = -\alpha = -(r-1)$). Evaluating the remaining three terms at $x = -r$ produces the exact cancellation
+\[
+  Q_0^{\mathrm{unit}}(-(r-1)) = (-r)^{r-5}\left[-r^2 + \left(\frac{3}{2}r + 1\right)r^2 - \left(\frac{1}{3}r + \frac{3}{2}\right)r^3\right] = (-r)^{r-5}\left(-\frac{1}{3}r^4\right) = -\frac{(-r)^{r-1}}{3}.
+\]
+Finally, the symmetrized rational function $\frac{Q_0(T)}{P(T)} + \frac{Q_0(T^{-1})}{P(T^{-1})}$ has no pole at $T = 1$, since
+\begin{align*}
+  Q_0(e^z)(1+\alpha e^z) + (-1)^{r-1} Q_0^*(e^z)(e^z+\alpha)
+  &= z\Bigl[Q_1(e^z)(1+\alpha e^z) \\
+  &\qquad - (-1)^{r-1} Q_1^*(e^z)(e^z+\alpha)\Bigr] + O(z^{r-1}) = O(z^{r-1}),
+\end{align*}
+and has only simple poles at $T = -\alpha$ and $T = -\alpha^{-1}$, matching $\frac{r+1}{2}\bigl(\frac{T}{T+\alpha} + \frac{1}{1+\alpha T}\bigr)$. Equality of residues at $T = -\alpha$ requires
+\[
+  \gamma_r \, \frac{r! \, Q_0^{\mathrm{unit}}(-\alpha)}{(-\alpha - 1)^{r-1}} = -\frac{r+1}{2}\alpha \iff \gamma_r = \frac{3(r+1)(r-1)}{2 \, r!},
+\]
+which holds identically. Simplifying $w_a = \gamma_r [T^a]Q_1^{\mathrm{unit}} / [T^a]P$ using $[T^a]\bigl((T-1)^{r-1}(T+r-1)\bigr) = (-1)^{r-1-a}\binom{r}{a}(r-1-a)$ cancels the factor $(r-1-a)$ and yields the exact degree-$4$ polynomial formula.
+
+For the linear nullity: any $Q_1(T) = (T+\alpha)R(T)$ with $\deg R \le r-1$, $R^* = (-1)^{r-1} R$, and $[T^{r-1}] Q_1 = 0$ spans a subspace of dimension $\lceil r/2 \rceil - 1$ (one constraint $[T^{r-1}]=0$); modding out the trivial shift $R_0 = (T-1)^{r-1}$ (which gives $Q_0 \equiv 0$) and imposing the single scalar residue equation leaves $\nullity_{\mathrm{lin}}(r) = \lceil r/2 \rceil - 3 = \lfloor (r-5)/2 \rfloor$ free parameters.
+
+\medskip
+\noindent\textbf{Part 2 (Universal $O(1/r)$ Collapse).} Expanding $A_k(t) = t^k \sum_{\delta \ge 0} c_{k, \delta} t^\delta$ around $(A_{r-1}, w_a)$ (with symmetric-in-$t$ pair $A_k^\pm(t) = A_k(\pm t)$), Part~1 kills the entire level $\Delta = 1$ ($t^{2j+1} w^j$, all $j \ge 1$). Note that at excess $\delta = 0$, the cubic symmetric coefficient of $u_a = a - \bar{a}$ on $A_{r-1} = \{0, 1, \dots, r-2, r\}$ evaluates explicitly via Newton's identity $c_{3,0}(A_{r-1}) = \frac{1}{3}\sum_{a \in A_{r-1}} u_a^3$ (deleting $a = r - 1$ from the centered symmetric set $\{0, \dots, r\}$ shifts the mean by $\delta = -\frac{r-2}{2r}$):
+\[
+  c_{3,0}(A_{r-1}) = \frac{(r - 2)(r - 1)(r + 1)(r + 2)}{6 r^2} > 0 \qquad (\forall\, r \ge 3).
+\]
+At every higher odd excess level $\Delta = 2p + 1$ ($p \ge 1$), the linear map from the odd-excess jet variables $a_{2q}^{(p)} := c_{2q, 2p+1}$ ($q = 1, \dots, \lfloor r/2 \rfloor$) and top odd-degree variables $m_{2k+1}^{(p)} := c_{2k+1, 2p+1}$ ($2k + 1 \in \{r - 1\}$ for even $r$; $2k + 1 \in \{r - 2, r\}$ for odd $r$) into the rows $j = 1, 2, \dots, M_{\mathrm{tri}}(r)$ ($M_{\mathrm{tri}}(r) := \lfloor (r+3)/2 \rfloor$, corresponding to $[t^{2j + 2p + 1} w^j]\,\widetilde{Q}$) is \emph{strictly lower triangular} (and independent of $p \ge 1$) with explicit nonzero diagonal entries:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item Row $j = q \in \{1, \dots, \lfloor r/2 \rfloor\}$ ($a_{2q}^{(p)} = c_{2q, 2p+1}$): $+\frac{2}{(r)_{2q}^\uparrow} > 0$ (arising solely from pairing $h_{2q}$ with $h_0 = 1$).
+\item Row $j = k + 2$ ($m_{2k+1}^{(p)} = c_{2k+1, 2p+1}$ with $2k+1 \in \{r-2, r-1, r\}$): pairing with the minimal odd excess-$0$ term $h_3^{(0)} = c_{3,0}(A_{r-1})$ (since $h_1 = 0$) gives
+\[
+  c_{3,0}(A_{r-1})\!\left(\frac{4}{(r)_{2k+4}^\uparrow} - \frac{2}{(r)_3^\uparrow (r)_{2k+1}^\uparrow}\right),
+\]
+whose sign equals the sign of $2r(r+1)(r+2) - (r+2k+1)(r+2k+2)(r+2k+3)$ because $c_{3,0}(A_{r-1}) > 0$. Since $r + 2k + 1 \ge 2r - 2$, this difference is at most $2r(r+1)(r+2) - (2r-2)(2r-1)(2r) = -6r^2(r-3) < 0$ for all $r \ge 5$ (and $-2r(3r^2-3r-3) < 0$ for $2k+1 = r-1$; $-2r(3r^2+3r) < 0$ for $2k+1 = r$).
+\end{itemize}
+Therefore this $M_{\mathrm{tri}}(r) \times M_{\mathrm{tri}}(r)$ submatrix is invertible for every $r \ge 5$. Solving sequentially for $p = 1, 2, \dots, M_{\mathrm{tri}}(r)$ kills every odd coefficient $q_d(w)$ for $d \le 2 M_{\mathrm{tri}}(r) + 3$, leaving $Q_{\lambda^+(t)} - Q_{\lambda^-(t)} = O(t^{2 M_{\mathrm{tri}}(r) + 5})$. Applying Theorem~\ref{thm:bridge} proves $\alpha(r) \le \frac{1}{2\lfloor(r+3)/2\rfloor + 5}$.
+
+\medskip
+\noindent\textbf{Part 3 (Exact Bounds for $r = 6, 7, 8$).} Certified by exact algebraic arithmetic in \texttt{verify.py} Suite~6:
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+\item \emph{Rank $r = 6$:} On integer-scaled $u = (-8, -5, -2, 1, 4, 10)$ ($A_5$), the $10 \times 9$ linear Jacobian $J$ has exact rank $8$ and $1$-dimensional rational kernel $v_{\mathrm{ker}}$. Setting $p(t) = p_0 + \sqrt{D}\, t v_{\mathrm{ker}} + t^2 w_2 + \dots$ kills $\Delta = 2$ automatically (via $J v_{\mathrm{ker}} = 0$) and solves $\Delta = 3$ for $j = 1, \dots, 9$ with exact $D = \frac{1922446407573760887}{401600} > 0$. Because $2\sqrt{D} H_2$ supplies the $9$th independent column at every subsequent level $\Delta = 4, \dots, 20$ (by adding $\alpha_m v_{\mathrm{ker}}$ at level $m = \Delta - 2$ without disturbing $\Delta - 1$), exact $\Q(\sqrt{D})$ elimination certifies $dQ[d][j] = 0$ identically for all $1 \le d \le 22$ and nonzero at $(d = 23, j = 10)$ (with value $-\frac{12218682615687}{6833043100083200}$). Theorem~\ref{thm:bridge} gives $\alpha(6) \le 1/23$.
+\item \emph{Rank $r = 7$:} Along $d_1(\sigma) = d_{\mathrm{cf}} + \sigma v_{\mathrm{lin}}$ on $A_6$, in the $10 \times 10$ level-$\Delta = 3$ Jacobian over $(k, \delta=2)$ ($k = 3, \dots, 7$) and $(k, \delta=3)$ ($k = 2, \dots, 6$), the $5$ columns for $\delta = 3$ pair only with $\sigma$-independent excess-$0$ terms (hence are constant in $\sigma$), while the $5$ columns for $\delta = 2$ pair with at most one $\sigma$-linear excess-$1$ coefficient $c_{k', 1}(\sigma)$ (hence are affine-linear in $\sigma$); therefore $\deg \det_{10}(\sigma) \le 5$ a priori. Exact $6$-point Lagrange interpolation over $\Q$ (verified at a $7$th point) then identically determines $\det_{10}(\sigma) = \sigma^2(c_2 + c_3\sigma + c_4\sigma^2 + c_5\sigma^3)$ of exact degree $5$, with $c_2 < 0, c_3 > 0, c_4 < 0, c_5 < 0$ (so on $\sigma = -u \in [-3/2, -1]$, $c_2 - c_3 u + c_4 u^2 - c_5 u^3 < c_2 + |c_5|(3/2)^3 < 0$, verified exactly over $\Q$). Meanwhile $\det_{11}(-3/2) > 0 > \det_{11}(-1)$. By the intermediate value theorem there exists a real algebraic $\sigma^* \in (-3/2, -1)$ with $\det_{10}(\sigma^*) < 0$ and $\det_{11}(\sigma^*) = 0$, allowing exact resolution of $\Delta = 3$ through $j = 11$ ($t^{25} w^{11}$) and all $\Delta = 5, 7, \dots, 23$ (which require at most $j = 10$ rows). Theorem~\ref{thm:bridge} gives $\alpha(7) \le 1/27$.
+\item \emph{Rank $r = 8$:} Exact rational row reduction at $\sigma = 1$ on $A_7$'s nullspace line confirms $\rk(J_{11 \times 13}) = 11$, resolving $\Delta = 3$ through $j = 11$ ($t^{25} w^{11}$) and all lower levels, yielding $\alpha(8) \le 1/27$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Discussion and Open Frontier}
+
+Our results reveal a unified quantitative landscape across arbitrary finite rank $r \ge 2$, summarized in Table~\ref{tab:landscape}.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ccccc>{\raggedright\arraybackslash}p{52mm}@{}}
+\toprule
+\textbf{Rank $r$} & $\alpha_{\mathrm{ref}}(r)$ & $H^2_{\mathrm{swing}} / t^4$ & $N_{\mathrm{1\text{-}gap}}(r)$ & \textbf{$\alpha(r)$} & \textbf{Status} \\
+\midrule
+$2$ & $1/2$ & $3/14$ & $0$ & $\mathbf{1/2}$ & \badge{PROVED} Exact \\
+$3$ & $1/2$ & $1/12$ & $0$ & $\mathbf{1/5}$ & \badge{PROVED} Exact \\
+$4$ & $1/2$ & $1/22$ & $1$ & $\mathbf{1/11}$ & \badge{PROVED} Exact \\
+$5$ & $1/2$ & $3/104$ & $2$ & $\mathbf{1/19}$ & \badge{PROVED} Exact (\badge{LEAN VERIFIED} core \cite{GuStability}) \\
+$6$ & $1/2$ & $1/50$ & $4$ & $\mathbf{\le 1/23}$ & \badge{PROVED} Upper bound ($\Q(\sqrt{D})$) \\
+$7$ & $1/2$ & $1/68$ & $6$ & $\mathbf{\le 1/27}$ & \badge{PROVED} Upper bound (exact $\Q$ IVT) \\
+$8$ & $1/2$ & $3/266$ & $9$ & $\mathbf{\le 1/27}$ & \badge{PROVED} Upper bound (predicted $1/31$) \\
+\addlinespace[3pt]
+$r \ge 5$ & $1/2$ & $\dfrac{3}{2(r-1)(2r+3)}$ & $\lfloor (r-2)^2/4 \rfloor$ & $\mathbf{\le \dfrac{1}{2\lfloor(r+3)/2\rfloor+5}}$ & \badge{PROVED} Universal $O(1/r) \to 0$ \\
+\addlinespace[2pt]
+\bottomrule
+\end{tabular}
+\caption{Unified global-collision and local-stability landscape across arbitrary finite rank $r \ge 2$.}
+\label{tab:landscape}
+\end{table}
+
+Three clean open problems define the natural frontier \badge{OPEN}:
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item \textbf{Sharp Exponent Conjecture ($r \ge 6$).} At $r = 5, 6, 7$, the effective parameter count at level $\Delta = 3$ is $\rk(J) + \lfloor(r-5)/2\rfloor + \mathbf{1}_{r \text{ even}} = 2r - 3$, saturating $j^* = 2r - 2$ and hence contact order $2(2r - 2) + 3 = 4r - 1$. Does $\alpha(r) = \frac{1}{4r - 1}$ hold sharply for all $r \ge 5$, or do higher-order nonlinear degeneracies or non-single-gap base spectra push $k(r) > 4r - 1$ at large $r$?
+\item \textbf{Local Injectivity \& Matching Lower Bounds ($r \ge 6$).} Establishing reflection rigidity $F_r(u;z)F_r(u;-z) = F_r(v;z)F_r(v;-z) \Rightarrow v = \pm u$ (proved here for $r = 3, 4$ and in \cite{GuStability} for $r = 5$) and matching Hellinger lower bounds near $\uref$ remains open for $r \ge 6$.
+\item \textbf{Complete Global Collision Classification ($r \ge 6$).} Numerical scans ruled out double-gap geometric collisions for $r \in \{5, 6, 7\}$; determining whether non-single-gap collision pairs or collision classes of cardinality $\ge 3$ exist for $r \ge 6$ remains open.
+\end{enumerate}
+
+\section{Conclusion}
+
+By unifying \texttt{rank-five-collisions} \cite{GuCollisions} and \texttt{hidden-spectrum-stability} \cite{GuStability} into a single arbitrary-rank Mellin--Schur--Pochhammer theory, we showed that the Born-weighted qubit ensemble map exhibits both quadratic global collision growth ($N_{\mathrm{1\text{-}gap}}(r) = \lfloor(r-2)^2/4\rfloor$) and asymptotic collapse of local inverse H\"older stability ($\alpha(r) = O(1/r) \to 0$) even while fixed-uniform-reference stability remains universally quadratic ($\alpha_{\mathrm{ref}}(r) = 1/2$) with exact isotropic Fisher-information ratio $\frac{3r}{r-1}$. The sharp phase transition at $r = 4 \to 5$ ($1/11 \to 1/19$) and the higher-rank bounds $1/23$ ($r=6$) and $1/27$ ($r=7$) all flow from one single-gap $q$-Pochhammer mechanism, opening a clear program toward resolving the $\alpha(r) = 1/(4r-1)$ conjecture for all $r \ge 5$.
+
+\section*{Verification Artifact and Formalization Boundary}
+
+All symbolic identities, rational eliminations, exact $\Q(\sqrt{D})$ constructions, exact rational IVT certificates, $55$-digit Decimal Mellin checks, and direct Gauss--Legendre Bloch-ball Hellinger quadratures are independently verified by the accompanying offline script \texttt{verify.py} packaged in \texttt{checks.zip} ($6$ suites, passing cleanly in approximately $11$\,s using only the Python standard library together with \texttt{numpy} and \texttt{scipy}).
+
+For clarity on formal verification boundaries:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Lean~4 Verified Rank-Five Baseline \cite{GuCollisions,GuStability}:} The earlier fixed-rank preprints include Lean~4 audit archives covering the rank-five collision classification ($7$ modules: \texttt{BornCore.lean}, \texttt{ClassesCore.lean}, \texttt{FiberCore.lean}, \texttt{GeometryCore.lean}, \texttt{RaysCore.lean}, \texttt{RowsCore.lean}, and \texttt{proofs/Flip.lean}) and the rank-five local stability core for $1/19$ and $1/2$ ($33$ modules, including \texttt{UpperCore.lean}, \texttt{UniformCore.lean}, \texttt{HellingerCore.lean}, \texttt{JetCore.lean}, \texttt{EndpointCore.lean}, and \texttt{ObstructionCore.lean}).
+\item \textbf{New Arbitrary-Rank Results (This Preprint):} Theorems~\ref{thm:mellin}--\ref{thm:highrank} for arbitrary $r \ge 2$---including the exact isotropic constant $\frac{3r^4}{8(r-1)(2r+3)}$, the single-gap family and two-level cross-rank identifiability, the universal contact bridge, the complete $r = 2, 3, 4$ proofs, the closed-form $r \ge 5$ annihilation and $O(1/r)$ collapse, and the exact $r = 6, 7, 8$ upper bounds---are established by complete analytic and exact rational/algebraic proofs checked offline by \texttt{verify.py} (\texttt{checks.zip}), and have not yet been formalized in Lean~4.
+\end{itemize}
+
+\paragraph{Scope and assistance.}
+This preprint proves analytically for all finite ranks $r \ge 2$ the Mellin--Schur--Pochhammer expansion and semiclassical limit, universal fixed-uniform-reference stability $\alpha_{\mathrm{ref}}(r) = 1/2$ with exact isotropic constant $\frac{3r^4}{8(r-1)(2r+3)}$, the single-gap collision count $N_{\mathrm{1\text{-}gap}}(r) = \lfloor(r-2)^2/4\rfloor$ and cross-rank two-level identifiability, the universal Mellin-to-Hellinger contact bridge, complete sharp local exponents $\alpha(2) = 1/2$, $\alpha(3) = 1/5$, $\alpha(4) = 1/11$, $\alpha(5) = 1/19$, and for all $r \ge 5$ the closed-form $p=0$ annihilation, universal collapse $\alpha(r) \le 1/(2\lfloor(r+3)/2\rfloor + 5) = O(1/r)$, and exact bounds $\alpha(6) \le 1/23$, $\alpha(7) \le 1/27$, $\alpha(8) \le 1/27$. Matching lower bounds and local injectivity for the conjectured sharp law $\alpha(r) = 1/(4r-1)$ at $r \ge 6$, complete global collision classification beyond single-gap families for $r \ge 6$ (including cardinality $\ge 3$ classes), and extensions to visible readout dimension $d_Q \ge 3$ remain open. This preprint consolidates and generalizes \texttt{rank-five-collisions} \cite{GuCollisions} and \texttt{hidden-spectrum-stability} \cite{GuStability}; whereas those earlier fixed-rank base preprints carry Lean~4 audits, the new arbitrary-rank Theorems~\ref{thm:mellin}--\ref{thm:highrank} in this preprint are verified by the accompanying offline Python script (\texttt{checks.zip}) and have not yet been formalized in Lean~4. Antigravity / Gemini assisted with symbolic derivation, exact rational and $\Q(\sqrt{D})$ verification scripts, drafting, and an independent adversarial blind audit. This review preprint has not been externally peer reviewed.
+
+\begin{thebibliography}{99}
+\bibitem{JRW} R. Jozsa, D. Robb, and W. K. Wootters, Lower bound for accessible information in quantum mechanics, \emph{Phys. Rev. A} \textbf{49}, 668--677 (1994).
+\bibitem{GLTZ} S. Goldstein, J. L. Lebowitz, R. Tumulka, and N. Zangh\`i, On the distribution of the wave function for systems in thermal equilibrium, \emph{J. Stat. Phys.} \textbf{125}, 1193--1221 (2006), \href{https://arxiv.org/abs/quant-ph/0309021}{arXiv:quant-ph/0309021}.
+\bibitem{Cotler} J. S. Cotler, D. K. Mark, H.-Y. Huang, F. Hern\'andez, J. Choi, A. L. Shaw, M. Endres, and S. Choi, Emergent quantum state designs from individual many-body wave functions, \emph{PRX Quantum} \textbf{4}, 010311 (2023), \href{https://arxiv.org/abs/2103.03536}{arXiv:2103.03536}.
+\bibitem{GuCollisions} J. Gu, Complete collision classes for hidden rank-five spectra in Born-weighted qubit ensembles, \href{https://gjf-web.github.io/Jinfu-Gu-Research/rank-five-collisions/}{preprint} (13 December 2026).
+\bibitem{GuStability} J. Gu, Sharp local stability of hidden-spectrum inference from Born-weighted qubit ensembles, \href{https://gjf-web.github.io/Jinfu-Gu-Research/hidden-spectrum-stability/}{preprint} (29 November 2026).
+\end{thebibliography}
+
+\end{document}

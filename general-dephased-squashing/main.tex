@@ -1,0 +1,785 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype,booktabs,enumitem}
+\usepackage{tabularx,array}
+\usepackage[margin=23mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{
+  pdftitle={Exact Affinity-Holevo Duality, Universal Double Separation, Partition Renormalization, and Weyl-Heisenberg Squashing Bounds for Arbitrary-Dimension Dephased Maximally Entangled and Bell-Diagonal States},
+  pdfauthor={Jinfu Gu}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spanop}{\operatorname{span}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Esq}{E_{\mathrm{sq}}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\braket}[2]{\langle #1 \vert #2 \rangle}
+\newcommand{\ketbra}[2]{\lvert #1\rangle\langle #2\rvert}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\blam}{\boldsymbol{\lambda}}
+\newcommand{\bmu}{\boldsymbol{\mu}}
+\newcommand{\bnu}{\boldsymbol{\nu}}
+\newcommand{\bd}{\mathbf{d}}
+\newcommand{\status}[1]{\textup{\texttt{[#1]}}}
+
+\setlength{\emergencystretch}{1.4em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=1000
+\widowpenalty=1000
+
+\title{Exact Affinity--Holevo Duality, Universal Double Separation, Partition Renormalization, and Weyl--Heisenberg Squashing Bounds for Arbitrary-Dimension Dephased Maximally Entangled and Bell-Diagonal States}
+\author{Jinfu Gu}
+\date{\small Review preprint \quad 30 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Evaluating the squashed entanglement $\Esq$ of mixed bipartite quantum states is notoriously difficult because its definition involves an unconstrained infimum over auxiliary quantum extensions of arbitrary dimension, and even for a single two-qubit dephased Bell pair no finite extension dimension suffices. Prior analytical progress has been confined primarily to the two-qubit one-parameter dephased Bell family or to isolated symmetric benchmarks without a unified higher-dimensional theory. Here we establish a general finite-dimensional theory of squashed entanglement for arbitrary-dimension ($d \ge 2$) dephased maximally entangled states $\rho_{d,c}$, maximally correlated states $\rho_{AB}(G)$, isotropic states $\rho_{\mathrm{iso}}^{(d)}(F)$, and general two-qubit and Weyl--Heisenberg Bell-diagonal states $\rho(\blam)$. First, via a polar Cauchy--Schwarz inequality for complementary channel outputs and $S_d$-symmetrization, we prove an exact $d$-ary quantum affinity--Holevo duality $\Esq(\rho_{d,c}) = \log_2 d - \Phi_{\mathrm{aff}}^{(d)}(c)$, showing that self-complementary extensions with Hermitian positive Schmidt operators $K_j = \sigma_j^{1/2}$ are universally optimal in every dimension $d \ge 2$. Second, casting $\log_2 d - \chi$ as a block-pinching relative entropy and applying the Junge--Renner--Sutter--Wilde--Winter twirled Petz recovery inequality to a single symmetric binary projection, we prove a dimension-independent closed-form lower bound strictly separating $\Esq(\rho_{d,c}) > E_R(\rho_{d,c}) = E_D(\rho_{d,c})$ for all $d \ge 2$ and $c \in (0,1)$, with an exact $3/2$ multiplicative boost as $c \to 0^+$. Third, an explicit $(d+1)$-dimensional affinity extension exhibits a logarithmic-slope instability at $t \to 0^+$ that proves $\Esq(\rho_{d,c}) < E_F(\rho_{d,c})$ for every $d \ge 2$ and every $c \in (0,1)$, establishing universal double strict separation $E_D = E_R < \Esq < E_F$ across all finite dimensions and coherences, while unifying $E_F$ at $t=0$ with the pure-affinity bound $E_R(\rho_{d,\sqrt{c}})$ at $\gamma=1$. Fourth, we prove an exact partition-renormalization cocycle inequality governing $\Esq(\rho_{d,c})$ under arbitrary integer partitions $d = \sum_{y=1}^m d_y$ and the multiplicative M\"obius coherence semigroup $\phi_k(c) = kc/(1+(k-1)c)$, with exact equality for $E_R$. Fifth, we derive a closed-form Weyl--Heisenberg convolution-splitting upper bound for arbitrary $d$-dimensional generalized Bell-diagonal and isotropic states, prove universal separation $\Esq(\rho(\blam)) < E_F(\rho(\blam))$ across the entire entangled two-qubit Bell-diagonal tetrahedron together with iterated bilateral-CNOT lower bounds, and establish exact $d \to \infty$ scaling laws---including a persistent negative $O(1)$ gap $\Esq(\rho_{\mathrm{iso}}^{(d)}(F)) - E_F(\rho_{\mathrm{iso}}^{(d)}(F)) \le -\frac{\sqrt{F}}{2}h_2(\sqrt{F}) < 0$. All seven theorem suites are independently checked by a deterministic offline Python script (\texttt{verify.py}, bundled in \texttt{checks.zip}), and the exact optimal $d \ge 3$ measure and interior rank-$4$ Bell-diagonal curves are explicitly delineated as open problems.
+\end{abstract}
+
+\section{Introduction}
+
+Squashed entanglement, introduced by Christandl and Winter~\cite{CW2004} following Tucci's conditional entanglement proposal, is defined for a bipartite density operator $\rho_{AB}$ on $\cH_A \otimes \cH_B$ as
+\[
+  \Esq(\rho_{AB}) := \frac{1}{2}\inf_{\rho_{ABE}} I(A;B\vert E)_{\rho_{ABE}}, \qquad
+  I(A;B\vert E) := S(AE) + S(BE) - S(ABE) - S(E),
+\]
+where the infimum runs over all finite-dimensional (equivalently, separable Hilbert space~\cite{Shirokov2016}) tripartite extensions $\rho_{ABE}$ with $\Tr_E \rho_{ABE} = \rho_{AB}$. Among all bipartite entanglement measures, $\Esq$ occupies a uniquely privileged position: it is faithful~\cite{BCY2011}, convex, monotonically non-increasing under LOCC, asymptotically continuous, monogamous, additive on tensor products, and sandwiched between distillable entanglement $E_D$ and entanglement of formation $E_F$~\cite{CW2004}.
+
+Despite these axiomatic virtues, exact evaluations and sharp structural characterizations of $\Esq$ on mixed states remain exceedingly scarce. Recently, Ahmed and Smith~\cite{AS2026} resolved a long-standing foundational problem by proving that no cardinality bound exists for the extension system $E$: even for a partially dephased two-qubit Bell pair $\rho_{2,c}$, no finite-dimensional extension achieves the infimum. Building on this setting, Gu~\cite{Gu2026} determined the exact curve $\Esq(\rho_{2,c})$ for $d=2$ via a spectral-measure resolvent interpolation saturated by anticommuting Pauli strings and optimized by a periodized hyperbolic secant measure, finding $\Esq(\rho_{2, 2/\pi}) = \frac{1}{2}$.
+
+\paragraph{Central question.}
+\emph{How does the structural theory of squashed entanglement extend beyond the single two-qubit dephased Bell family $\rho_{2,c}$ to arbitrary finite-dimensional dephased maximally entangled states $\rho_{d,c}$ ($d \ge 2$), general maximally correlated states $\rho_{AB}(G)$, isotropic states $\rho_{\mathrm{iso}}^{(d)}(F)$, and the full three-parameter tetrahedron of two-qubit Bell-diagonal states $\rho(\blam)$?}
+
+Prior work halted at two complementary barriers: (i) the $d=2$ resolvent--Pauli-string machinery of~\cite{Gu2026} relies intrinsically on binary signals and anticommuting Pauli algebras, leaving open whether self-complementary extensions remain optimal or whether $E_D = E_R < \Esq < E_F$ holds universally for $d \ge 3$; and (ii) for higher-rank Bell-diagonal and generalized Weyl--Heisenberg covariant states, no unified framework connected convex edge decompositions, channel-splitting extensions~\cite{TGW2014}, and dimension-independent recovery lower bounds.
+
+In this paper we overcome both barriers with seven rigorously proved general theorems while keeping a transparent boundary between proved theorems and the remaining open frontier.
+
+\subsection{Main contributions}
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.85cm} >{\raggedright\arraybackslash}p{2.6cm} @{}}
+\toprule
+Result & Exact mathematical statement & Hypotheses / scope & Evidence \& verification \\
+\midrule
+\textbf{Theorem~\ref{thm:duality}} \status{PROVED} &
+Exact complementary-Holevo duality for all MC states $\rho_{AB}(G)$; polar Cauchy--Schwarz $A(\sigma_j,\sigma_k)A(\tau_j,\tau_k)\ge \lvert G_{jk}\rvert^2/(p_j p_k)$; exact $d$-ary variational identity $\Esq(\rho_{d,c}) = \log_2 d - \Phi_{\mathrm{aff}}^{(d)}(c)$; exact reduction $E_F(\rho_{d,c}) = E_F(\rho_{\mathrm{iso}}^{(d)}(F_{d,c}))$ &
+All finite $d \ge 2$, all $c \in [0,1]$, arbitrary MC density matrix $G$ &
+Section~\ref{sec:proof1}; \texttt{verify.py} Test~1 ($< 10^{-11}$) \\
+\addlinespace
+\textbf{Theorem~\ref{thm:recovery}} \status{PROVED} &
+Dimension-independent twirled Petz recovery lower bound $\Esq(\rho_{d,c}) - E_R(\rho_{d,c}) \ge \Delta_{\mathrm{rec}}(d,c) > 0$; small-$c$ boost $\liminf_{c\to 0^+} \Esq/E_R \ge 3/2$; near-$1$ linear excess $\frac{(3-2\sqrt{2})(d-1)}{d\ln 2}\varepsilon$ &
+All $d \ge 2$, all $c \in (0,1)$, arbitrary extension dimension $\dim\cH$ &
+Section~\ref{sec:proof2}; \texttt{verify.py} Test~2 \\
+\addlinespace
+\textbf{Theorem~\ref{thm:upper}} \status{PROVED}; bulk tightening \status{NUMERICALLY VERIFIED} &
+Explicit $(d+1)$-dim affinity extension $\sigma_j(\gamma,t)$ with $t\to 0^+$ logarithmic-slope instability proving $\Esq(\rho_{d,c}) < E_F(\rho_{d,c})$ everywhere; boundary pure-affinity bound $E_R(\rho_{d,\sqrt{c}})$ and valid $S_d$-covariant mixed upper-bound family (whose bulk improvement is \status{NUMERICALLY VERIFIED}); \textbf{universal double strict separation} $E_D = E_R < \Esq < E_F$ &
+All $d \ge 2$, all $c \in (0,1)$ &
+Section~\ref{sec:proof3}; Table~\ref{tab:double-sep}; \texttt{verify.py} Test~3 ($d=2,3,4,5,8$) \\
+\addlinespace
+\textbf{Theorem~\ref{thm:partition}} \status{PROVED} &
+Exact partition-renormalization cocycle inequality $\Esq(\rho_{d,c}) \ge \sum_y \frac{d_y}{d}\Esq(\rho_{d_y,c}) + \frac{m+(d-m)c}{d}\Esq(\rho_{AB}(\widetilde{G}(\bd,c)))$ with exact equality for $E_R$; M\"obius coherence semigroup $\phi_k(c) = \frac{kc}{1+(k-1)c}$ &
+All integer partitions $d = \sum_{y=1}^m d_y$, all $c \in [0,1]$ &
+Section~\ref{sec:proof4}; \texttt{verify.py} Test~4 (exact rational \& matrix checks) \\
+\addlinespace
+\textbf{Theorem~\ref{thm:weyl}} \status{PROVED} &
+General Weyl--Heisenberg convolution-splitting bound $\Esq(\rho(\blam)) \le \log_2 d + \frac{1}{2}[S(\Omega_d(\bmu,\bnu)) - H(\bmu) - H(\bnu)]$ for $\blam = \bnu * \bmu$ on $\Z_d^2$; closed-form spectrum for all $d$-dim isotropic states &
+All $d \ge 2$, any convolution-divisible Weyl--Bell-diagonal state &
+Section~\ref{sec:proof5}; \texttt{verify.py} Test~5 ($d=2,3,4,5,8$, $< 10^{-12}$) \\
+\addlinespace
+\textbf{Theorem~\ref{thm:bell}} \status{PROVED} &
+Two-qubit Bell-diagonal tetrahedron: $3$-edge convex dominance $\Esq(\rho(\blam)) \le \Esq(\rho_{2,2\lambda_1-1}) < E_F(\rho(\blam))$; closed-form Pauli splitting on $1+\sqrt{t_Y}\ge \sqrt{t_Z}+\sqrt{t_X}$; strictly positive iterated BXOR lower bounds throughout $\lambda_1 \in (1/2, 1)$ &
+All entangled two-qubit Bell-diagonal states ($\lambda_1 \in (1/2,1)$) &
+Section~\ref{sec:proof6}; \texttt{verify.py} Test~6 (50 random BD states + 4-qubit BXOR matrix) \\
+\addlinespace
+\textbf{Theorem~\ref{thm:asymptotics}} \status{PROVED} &
+Exact $d\to\infty$ dephased law $\Esq(\rho_{d,c})/\log_2 d \to c$ with explicit $O(1)$ envelope; persistent isotropic deficit $\limsup_{d\to\infty}[\Esq(\rho_{\mathrm{iso}}^{(d)}(F)) - E_F(\rho_{\mathrm{iso}}^{(d)}(F))] \le C_{\mathrm{Weyl}}(F) < -\frac{\sqrt{F}}{2}h_2(\sqrt{F}) < 0$; exact near-$1$ logarithmic scaling bounds $\frac{d-1}{2d} \le \kappa_d \le \frac{d-1}{d}$ &
+Fixed $c, F \in (0,1)$ as $d\to\infty$; fixed $d \ge 2$ as $c \to 1^-$ &
+Section~\ref{sec:proof7}; \texttt{verify.py} Test~7 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Comparison with prior work}
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{3.45cm} >{\raggedright\arraybackslash}p{3.65cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+Primary reference & Previous result & Fixed assumption / limitation & Advance in this work \\
+\midrule
+Christandl--Winter (2004)~\cite{CW2004}; Brand\~ao--Christandl--Yard (2011)~\cite{BCY2011} &
+Axioms of $\Esq$; $E_D \le \Esq \le E_F$; faithfulness via $1$-LOCC trace norm &
+General lower bounds fall below $E_R$ on MC states; no exact reduction to single-register affinity--Holevo &
+Proves exact $d$-ary variational duality $\Esq(\rho_{d,c}) = \log_2 d - \Phi_{\mathrm{aff}}^{(d)}(c)$ and strict $\Esq > E_R$ via JRSWW recovery \\
+\addlinespace
+Terhal--Vollbrecht (2000)~\cite{TV2000}; Rains (1999)~\cite{Rains1999}; Vedral--Plenio (1998)~\cite{VP1998} &
+Exact $E_F(\rho_{\mathrm{iso}}^{(d)}(F)) = \co(g_d)(F)$; $E_D = E_R = H(p)-S(G)$ on MC states &
+Did not evaluate or separate $\Esq$ on $\rho_{d,c}$ or general Bell-diagonal states &
+Proves $E_F(\rho_{d,c}) = E_F(\rho_{\mathrm{iso}}^{(d)}(F_{d,c}))$ and universal double strict separation $E_D = E_R < \Esq < E_F$ for all $d \ge 2$, $c\in(0,1)$ \\
+\addlinespace
+Takeoka--Guha--Wilde (2014)~\cite{TGW2014} &
+Channel squashed entanglement and symmetric splitting upper bounds for depolarizing/dephasing channels &
+Focused on symmetric depolarizing/bosonic channels without general asymmetric $\Z_d^2$ Schur-lemma closed form &
+Proves general two-factor asymmetric Weyl--Heisenberg convolution bound $\log_2 d + \frac{1}{2}[S(\Omega_d(\bmu,\bnu)) - H(\bmu) - H(\bnu)]$ and exact $d\to\infty$ $O(1)$ deficit \\
+\addlinespace
+Junge--Renner--Sutter--Wilde--Winter (2018)~\cite{JRSWW2018} &
+Universal strengthened DPI $D(\rho\Vert\sigma) - D(\cT(\rho)\Vert\cT(\sigma)) \ge -2\log_2 F(\rho, \mathcal{R}(\cT(\rho)))$ &
+General recovery inequality not previously coupled to affinity--Holevo duality &
+Applies twirled Petz recovery to block-pinching state $R_{\mathrm{coh}}^{(d)}$, yielding dimension-independent $\Delta_{\mathrm{rec}}(d,c) > 0$ and $3/2$ small-$c$ boost \\
+\addlinespace
+Ahmed--Smith (2026)~\cite{AS2026}; Gu (2026)~\cite{Gu2026} &
+No finite cardinality bound for $\Esq(\rho_{2,c})$; exact periodized-sech curve for $d=2$ &
+Restricted exclusively to the $1$-parameter two-qubit family $\rho_{2,c}$ &
+Generalizes to all $d \ge 2$ dephased ME states, MC states, isotropic states, and the full two-qubit Bell-diagonal tetrahedron with self-contained proofs \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Mathematical setup}
+
+Throughout this paper, all logarithms are base $2$ ($\log = \log_2$), $h_2(p) := -p\log_2 p - (1-p)\log_2(1-p)$ denotes the binary Shannon entropy, $H(p) := -\sum_j p_j\log_2 p_j$ the Shannon entropy, $S(\rho) := -\Tr(\rho\log_2\rho)$ the von Neumann entropy, and $D(\rho\Vert\sigma) := \Tr(\rho(\log_2\rho - \log_2\sigma))$ the quantum relative entropy (finite whenever $\supp(\rho) \subseteq \supp(\sigma)$). For density operators $\rho, \sigma \in \cD(\cH)$, we denote the \emph{root Uhlmann fidelity} by $F(\rho,\sigma) := \|\rho^{1/2}\sigma^{1/2}\|_1$ and the \emph{quantum affinity} (symmetric Bhattacharyya overlap) by
+\[
+  A(\rho, \sigma) := \Tr\!\left(\rho^{1/2}\sigma^{1/2}\right) \in [0, 1],
+\]
+which satisfies $A(\rho,\sigma) \le F(\rho,\sigma)$ with equality if $\rho$ and $\sigma$ commute, and $A(\proj{\psi}, \proj{\phi}) = \lvert\braket{\psi}{\phi}\rvert^2 = F(\proj{\psi},\proj{\phi})^2$ on pure states. For an ensemble $\cE = \{p_j, \sigma_j\}_{j=0}^{d-1}$ with average $\bar\sigma = \sum_j p_j\sigma_j$, the Holevo information is $\chi(\cE) := S(\bar\sigma) - \sum_j p_j S(\sigma_j)$, and its accessible information is $I_{\mathrm{acc}}(\cE) := \sup_{\{M_x\}} I(J:X)$ over all POVMs $\{M_x\}$.
+
+We study four nested families of bipartite states on $\C^d_A \otimes \C^d_B$ ($d \ge 2$):
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Maximally correlated (MC) states:} Given any $d \times d$ density matrix $G = (G_{jk})_{j,k=0}^{d-1} \succeq 0$ ($\Tr G = 1$) with diagonal $p_j := G_{jj}$,
+\[
+  \rho_{AB}(G) := \sum_{j,k=0}^{d-1} G_{jk}\,\ketbra{jj}{kk}_{AB}.
+\]
+
+\item \textbf{Arbitrary-dimension dephased maximally entangled states:} For $d \ge 2$ and $c \in [0, 1]$, let $\ket{\Phi_d^+} := \frac{1}{\sqrt{d}}\sum_{j=0}^{d-1}\ket{jj}$ and $\Delta(\omega) := \sum_{j,k} \proj{jk}\,\omega\,\proj{jk}$. Define
+\[
+  \rho_{d,c} := c\,\proj{\Phi_d^+} + (1-c)\,\Delta(\proj{\Phi_d^+}) = \rho_{AB}(G_{d,c}),
+\]
+where $G_{d,c} := \frac{1-c}{d}I_d + c\,\proj{+}$ ($\ket{+} = \frac{1}{\sqrt{d}}\sum_{j=0}^{d-1}\ket{j}$) has eigenvalues
+\[
+  \lambda_0(d,c) := \frac{1+(d-1)c}{d} \quad (\text{mult.\ } 1), \qquad
+  \lambda_1(d,c) := \frac{1-c}{d} \quad (\text{mult.\ } d-1).
+\]
+Equivalently, $\rho_{d,c} = (\id_A \otimes \mathcal{D}_{d,c})(\proj{\Phi_d^+})$ is the Choi state of the uniform $d$-dimensional dephasing channel $\mathcal{D}_{d,c}(\omega) = c\omega + (1-c)\sum_j \proj{j}\,\omega\,\proj{j}$.
+
+\item \textbf{Generalized Weyl--Heisenberg Bell-diagonal states and isotropic states:} Let $\omega := e^{2\pi i/d}$, $X_d\ket{j} = \ket{j+1\bmod d}$, $Z_d\ket{j} = \omega^j\ket{j}$, and $W_{(r,s)} := X_d^r Z_d^s$ for $a = (r,s) \in \Z_d^2$, with symplectic form $\langle (r,s),(r',s')\rangle := s r' - r s' \pmod d$ so that $W_a W_c W_a^\dagger = \omega^{\langle a,c\rangle} W_c$. Given a probability distribution $\blam = (\lambda_a)_{a\in\Z_d^2}$, the Weyl--Heisenberg channel $\cW_{\blam}(\omega) := \sum_a \lambda_a W_a \omega W_a^\dagger$ has Choi state
+\[
+  \rho(\blam) := (\id_A \otimes \cW_{\blam})(\proj{\Phi_d^+}) = \sum_{a \in \Z_d^2} \lambda_a\,\proj{\Phi_a}, \qquad
+  \ket{\Phi_a} := (I_d \otimes W_a)\ket{\Phi_d^+}.
+\]
+The \emph{$d$-dimensional isotropic state} $\rho_{\mathrm{iso}}^{(d)}(F) := F\proj{\Phi_d^+} + \frac{1-F}{d^2-1}(I_{d^2} - \proj{\Phi_d^+})$ ($F \in [0, 1]$, entangled iff $F > 1/d$) corresponds to the depolarizing weights $\lambda_{(0,0)} = F$ and $\lambda_a = \frac{1-F}{d^2-1}$ ($a \ne 0$), equivalently $\cN_{d,p}(\omega) = p\omega + (1-p)\frac{I_d}{d}$ with $p = \frac{d^2 F - 1}{d^2 - 1}$.
+
+\item \textbf{Two-qubit Bell-diagonal states:} For $d=2$, up to local Clifford unitaries every Bell-diagonal state is
+\[
+  \rho(\blam) = \lambda_1\proj{\Phi^+} + \lambda_2\proj{\Phi^-} + \lambda_3\proj{\Psi^+} + \lambda_4\proj{\Psi^-},
+\]
+with $\lambda_1 \ge \lambda_2 \ge \lambda_3 \ge \lambda_4 \ge 0$, $\sum_{k=1}^4 \lambda_k = 1$; it is entangled iff $\lambda_1 > \frac{1}{2}$, with $E_F(\rho(\blam)) = h_2\bigl(\frac{1+\sqrt{1-(2\lambda_1-1)^2}}{2}\bigr)$~\cite{Wootters1998} and $E_R(\rho(\blam)) = 1 - h_2(\lambda_1)$~\cite{VP1998}.
+\end{enumerate}
+
+\section{Main results}
+
+\begin{theorem}[Exact complementary-Holevo and $d$-ary affinity--Holevo duality \status{PROVED}]\label{thm:duality}
+\leavevmode
+\begin{enumerate}[leftmargin=*,beginpenalty=10000]
+\item \textbf{Complementary-Holevo duality for MC states:} Let $\rho_{AB}(G)$ be any maximally correlated state on $\C^d \otimes \C^d$ with $p_j = G_{jj}$, and let $\cE = \{p_j, \proj{\psi_j}\}_{j=0}^{d-1}$ be a pure-state ensemble on $\cH_R$ with Gram matrix $\sqrt{p_j p_k}\braket{\psi_k}{\psi_j} = G_{jk}$. Then
+\[
+  \Esq(\rho_{AB}(G)) = H(p) - \frac{1}{2}\sup_{\cN: R \to E}\Bigl[\chi(\cN(\cE)) + \chi(\cN^c(\cE))\Bigr],
+\]
+where $\cN^c: R \to F$ is a complementary channel to $\cN$, while
+\[
+  E_D(\rho_{AB}(G)) = E_R(\rho_{AB}(G)) = H(p) - S(G) = H(p) - \chi(\cE), \qquad
+  E_F(\rho_{AB}(G)) = H(p) - I_{\mathrm{acc}}(\cE).
+\]
+
+\item \textbf{Polar Cauchy--Schwarz complementary affinity bound:} For every channel $\cN: R \to E$ with complementary outputs $\sigma_j = \cN(\proj{\psi_j})$ and $\tau_j = \cN^c(\proj{\psi_j})$, and for every pair $j \ne k$ with $p_j, p_k > 0$,
+\[
+  A(\sigma_j, \sigma_k)\cdot A(\tau_j, \tau_k) \;\ge\; \frac{\lvert G_{jk}\rvert^2}{p_j p_k}.
+\]
+
+\item \textbf{Exact all-$d$ affinity--Holevo variational identity:} For every $d \ge 2$ and $c \in [0, 1]$, define
+\[
+  \Phi_{\mathrm{aff}}^{(d)}(c) := \sup_{\substack{\sigma_0,\dots,\sigma_{d-1}\in\cD(\cH) \\ A(\sigma_j,\sigma_k) = c\;\forall j\ne k}} \chi\!\left(\left\{\tfrac{1}{d}, \sigma_j\right\}_{j=0}^{d-1}\right),
+\]
+where the supremum runs over all finite-dimensional Hilbert spaces $\cH$. Then $\Phi_{\mathrm{aff}}^{(d)}: [0,1] \to [0, \log_2 d]$ is non-increasing and concave, equals the average-affinity relaxation $\sup_{\bar{A}\ge c}\chi$, and satisfies
+\[
+  \Esq(\rho_{d,c}) \;=\; \log_2 d - \Phi_{\mathrm{aff}}^{(d)}(c) \qquad \forall d \ge 2,\; \forall c \in [0, 1].
+\]
+In particular, self-complementary extensions induced by Hermitian positive Schmidt operators $K_j = \sigma_j^{1/2}$ are universally optimal for $\rho_{d,c}$ in every finite dimension $d \ge 2$.
+
+\item \textbf{Exact entanglement of formation reduction:} For all $d \ge 2$ and $c \in [0, 1]$, letting $F_{d,c} := \lambda_0(d,c) = \frac{1+(d-1)c}{d}$,
+\[
+  E_F(\rho_{d,c}) = E_F\!\left(\rho_{\mathrm{iso}}^{(d)}(F_{d,c})\right) = \co(g_d)(F_{d,c}),
+\]
+where $g_d(F) := h_2(\gamma(F)) + (1-\gamma(F))\log_2(d-1)$ and $\gamma(F) := \frac{1}{d}\bigl(\sqrt{F} + \sqrt{(d-1)(1-F)}\bigr)^2$, with linear convex hull on $F \in \bigl[\frac{4(d-1)}{d^2}, 1\bigr]$ (i.e., $c \in [c^*(d), 1]$ where $c^*(2)=1$ and $c^*(d) = \frac{3d-4}{d(d-1)}$ for $d \ge 3$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Universal strict lower separation via twirled Petz recovery \status{PROVED}]\label{thm:recovery}
+For every integer $d \ge 2$ and every $c \in [0, 1]$,
+\begin{align*}
+  \Esq(\rho_{d,c}) - E_R(\rho_{d,c}) &\;\ge\; \Delta_{\mathrm{rec}}(d, c) \\
+  &:= -2\log_2\!\left(\sqrt{\lambda_0(d,c)\,\lambda_0(d,c^2)} + \sqrt{\bigl(1-\lambda_0(d,c)\bigr)\bigl(1-\lambda_0(d,c^2)\bigr)}\right).
+\end{align*}
+Moreover, $\Delta_{\mathrm{rec}}(d, c) > 0$ for all $c \in (0, 1)$, and for every fixed $d \ge 2$:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Small-coherence $3/2$ multiplicative boost:}
+\[
+  \liminf_{c \to 0^+} \frac{\Esq(\rho_{d,c})}{E_R(\rho_{d,c})} \;\ge\; \frac{3}{2}.
+\]
+\item \textbf{Near-pure linear excess:} As $\varepsilon := 1 - c \to 0^+$,
+\[
+  \Delta_{\mathrm{rec}}(d, 1-\varepsilon) = \frac{(3 - 2\sqrt{2})(d-1)}{d\ln 2}\,\varepsilon + O(\varepsilon^2).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Explicit $(d+1)$-dimensional and $S_d$-covariant extensions and universal double strict separation \status{PROVED}]\label{thm:upper}
+\leavevmode
+\begin{enumerate}[leftmargin=*,beginpenalty=10000]
+\item \textbf{Explicit $(d+1)$-dimensional affinity family:} On $\cH_E = \C^d \oplus \C\ket{*}$, for $\gamma \in \bigl[\frac{1}{d}, 1\bigr]$ and $t \in [0, 1]$, let $\beta := \frac{1-\gamma}{d-1}$ and $\ket{\tilde{j}} := \sqrt{1-t}\ket{j} + \sqrt{t}\ket{*}$, and define
+\[
+  \sigma_j(\gamma, t) := \gamma\,\proj{\tilde{j}} + \beta\sum_{k \ne j} \proj{k} \qquad (j = 0, \dots, d-1).
+\]
+Then every $\sigma_j(\gamma, t)$ has $t$-independent spectrum $(\gamma, \beta, \dots, \beta, 0)$, uniform pairwise affinity
+\[
+  c(\gamma, t) = \gamma t^2 + 2\sqrt{\gamma\beta}(1-t) + (d-2)\beta,
+\]
+and average state $\bar\sigma(\gamma, t)$ whose spectrum consists of $(d-1)$ copies of $\frac{1-\gamma t}{d}$ together with the two eigenvalues $\mu_\pm(\gamma, t)$ of the $2\times 2$ block
+\[
+  B(\gamma, t) = \begin{pmatrix} \frac{1-\gamma t}{d} & \gamma\sqrt{\frac{t(1-t)}{d}} \\ \gamma\sqrt{\frac{t(1-t)}{d}} & \gamma t \end{pmatrix}, \qquad
+  \det B(\gamma, t) = \frac{\gamma(1-\gamma)t}{d}.
+\]
+Consequently,
+\[
+  \Esq(\rho_{d,\, c(\gamma,t)}) \;\le\; \log_2 d - S(\bar\sigma(\gamma, t)) + h_2(\gamma) + (1-\gamma)\log_2(d-1).
+\]
+
+\item \textbf{Universal strict upper separation:} For \emph{every} integer $d \ge 2$ and \emph{every} coherence $c \in (0, 1)$,
+\[
+  \Esq(\rho_{d,c}) \;<\; E_F(\rho_{d,c}).
+\]
+
+\item \textbf{Pure-affinity specialization and $S_d$-covariant bulk bound:} Setting $\gamma = 1$, $t = \sqrt{c}$ yields the closed-form bound
+\[
+  \Esq(\rho_{d,c}) \;\le\; E_R(\rho_{d, \sqrt{c}}) = \log_2 d - S(G_{d, \sqrt{c}}) \qquad \forall d \ge 2,\; \forall c \in [0, 1].
+\]
+In addition, on $\C^d$ the $S_d$-covariant mixed affinity family $\sigma_j = \bar\sigma^{1/2}(I_d + W_j)\bar\sigma^{1/2}$ with $\bar\sigma = p_0 \proj{+} + \frac{1-p_0}{d-1}(I_d - \proj{+})$ and $W_j = a(\ketbra{+}{v_j} + \ketbra{v_j}{+}) + b(\proj{v_j} - \frac{1}{d-1}P_\perp)$ ($\ket{v_j} = \sqrt{\frac{d}{d-1}}(\ket{j} - \frac{1}{\sqrt{d}}\ket{+})$) defines a valid family of uniform-affinity upper-bound ensembles for all $d \ge 2$ (with positivity domain $a^2 \le 1$ at $d = 2$, where the $b$-term vanishes identically, and $b \in [-\frac{d-1}{d-2}, d-1]$, $a^2 \le 1 + b\frac{d-2}{d-1}$ for $d \ge 3$). Throughout the intermediate-to-large coherence bulk, this $S_d$-covariant mixed family strictly improves the $(d+1)$-dimensional bound (\status{NUMERICALLY VERIFIED}, Table~\ref{tab:double-sep}).
+
+\item \textbf{Corollary (Universal double strict separation):} Combining Theorems~\ref{thm:recovery} and~\ref{thm:upper}(2), for \emph{every} $d \ge 2$ and \emph{every} $c \in (0, 1)$,
+\[
+  E_D(\rho_{d,c}) = E_R(\rho_{d,c}) \;<\; \Esq(\rho_{d,c}) \;<\; E_F(\rho_{d,c}).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact partition-renormalization cocycle inequality \status{PROVED}]\label{thm:partition}
+Let $d = d_1 + d_2 + \dots + d_m$ be any partition of $d \ge 2$ into positive integers $d_y \ge 1$. Define $\bar{q} := \frac{m + (d-m)c}{d}$ and the $m \times m$ coarse-grained Gram density matrix $\widetilde{G}(\bd, c)$ with entries
+\[
+  \widetilde{G}_{yy} = \frac{1 + (d_y - 1)c}{m + (d - m)c}, \qquad
+  \widetilde{G}_{yy'} = \frac{\sqrt{d_y d_{y'}}\,c}{m + (d - m)c} \quad (y \ne y').
+\]
+Then for all $c \in [0, 1]$:
+\[
+  \Esq(\rho_{d,c}) \;\ge\; \sum_{y=1}^m \frac{d_y}{d}\, \Esq(\rho_{d_y, c}) \;+\; \frac{m + (d-m)c}{d}\, \Esq\!\left(\rho_{AB}(\widetilde{G}(\bd, c))\right),
+\]
+while $E_R = E_D$ satisfies the exact identity
+\[
+  E_R(\rho_{d,c}) \;=\; \sum_{y=1}^m \frac{d_y}{d}\, E_R(\rho_{d_y, c}) \;+\; \frac{m + (d-m)c}{d}\, E_R\!\left(\rho_{AB}(\widetilde{G}(\bd, c))\right).
+\]
+Consequently, the non-distillable squashed excess $\Delta_{\mathrm{sq}}(\rho) := \Esq(\rho) - E_R(\rho) \ge 0$ is super-additive under arbitrary partitions. For equal-block factorizations $d = km$,
+\[
+  \Delta_{\mathrm{sq}}(km, c) \;\ge\; \Delta_{\mathrm{sq}}(k, c) + \frac{1+(k-1)c}{k}\,\Delta_{\mathrm{sq}}\!\left(m,\; \phi_k(c)\right), \qquad
+  \phi_k(c) := \frac{kc}{1+(k-1)c},
+\]
+where $\{\phi_k\}_{k\ge 1}$ is a multiplicative M\"obius semigroup ($\phi_k \circ \phi_m = \phi_{km}$). In particular, for $d = 2^n$,
+\[
+  \Delta_{\mathrm{sq}}(2^n, c) \;\ge\; \sum_{r=0}^{n-1} \frac{1+(2^r-1)c}{2^r}\,\Delta_{\mathrm{sq}}\!\left(2,\; \frac{2^r c}{1+(2^r-1)c}\right).
+\]
+\end{theorem}
+
+\begin{theorem}[Weyl--Heisenberg convolution-splitting upper bound \status{PROVED}]\label{thm:weyl}
+Let $d \ge 2$ and let $\rho(\blam) = (\id_A \otimes \cW_{\blam})(\proj{\Phi_d^+})$ be any generalized Weyl--Bell-diagonal state whose probability vector factors as a discrete convolution $\blam = \bnu * \bmu$ on $\Z_d^2$ (equivalently $\cW_{\blam} = \cW_{\bnu} \circ \cW_{\bmu}$). Then
+\[
+  \Esq(\rho(\blam)) \;\le\; \log_2 d + \frac{1}{2}\Bigl[S\!\left(\Omega_d(\bmu, \bnu)\right) - H(\bmu) - H(\bnu)\Bigr],
+\]
+where $\Omega_d(\bmu, \bnu)$ is the $d^2 \times d^2$ positive semidefinite density matrix with entries
+\[
+  \Omega_d(\bmu, \bnu)_{a,b} := \sqrt{\mu_a \mu_b}\, \hat{\nu}_{a-b}, \qquad
+  \hat{\nu}_c := \sum_{x \in \Z_d^2} \nu_x\,\omega^{\langle x, c\rangle}.
+\]
+\textbf{Specializations:}
+\begin{enumerate}[leftmargin=*]
+\item \emph{Trivial factorization ($\bnu = \delta_0$):} recovers the canonical purification bound $\Esq(\rho(\blam)) \le \log_2 d - \frac{1}{2}H(\blam)$.
+\item \emph{Dephasing factorization ($\mathcal{D}_{d,c} = \mathcal{D}_{d,\sqrt{c}}\circ\mathcal{D}_{d,\sqrt{c}}$):} $\Omega_d$ is rank $1$, recovering the pure-affinity bound $\Esq(\rho_{d,c}) \le E_R(\rho_{d,\sqrt{c}})$.
+\item \emph{Arbitrary-$d$ isotropic states $\rho_{\mathrm{iso}}^{(d)}(F)$ ($F \in (1/d, 1]$, $p = \frac{d^2F-1}{d^2-1}$, $s = \sqrt{p}$):} taking $\bmu = \bnu$ with $m_0 = \frac{1+(d^2-1)s}{d^2}$ and $m_1 = \frac{1-s}{d^2}$ gives the closed-form spectrum of $\Omega_d$: $(d^2-2)$ copies of $m_1(1-s)$ plus the two eigenvalues of
+\[
+  M_d(s) = \begin{pmatrix} m_0 & \sqrt{(d^2-1)m_0 m_1}\, s \\ \sqrt{(d^2-1)m_0 m_1}\, s & m_1(1 + (d^2-2)s) \end{pmatrix},
+\]
+yielding the closed-form upper bound $E_{\mathrm{Weyl}}(\rho_{\mathrm{iso}}^{(d)}(F)) := \log_2 d + \frac{1}{2}S(\Omega_d) - H(\bmu)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Geometry of $\Esq$ on the two-qubit Bell-diagonal tetrahedron \status{PROVED}]\label{thm:bell}
+Let $\rho(\blam)$ be any entangled two-qubit Bell-diagonal state ($\frac{1}{2} < \lambda_1 < 1$, $\lambda_1 \ge \lambda_2 \ge \lambda_3 \ge \lambda_4 \ge 0$), with Pauli eigenvalues $t_Z = \lambda_1+\lambda_2-\lambda_3-\lambda_4 \ge t_X = \lambda_1-\lambda_2+\lambda_3-\lambda_4 \ge t_Y = \lambda_1-\lambda_2-\lambda_3+\lambda_4 > 0$.
+\begin{enumerate}[leftmargin=*]
+\item \textbf{$3$-edge convex dominance and universal strict separation:}
+\[
+  \Esq(\rho(\blam)) \;\le\; \Esq(\rho_{2,\, 2\lambda_1 - 1}) \;<\; E_F(\rho_{2,\, 2\lambda_1 - 1}) = E_F(\rho(\blam)).
+\]
+\item \textbf{Pauli-splitting upper bound:} On the square-root-divisible domain $1 + \sqrt{t_Y} \ge \sqrt{t_Z} + \sqrt{t_X}$ (which contains the entire entangled isotropic segment $\rho_{\mathrm{iso}}^{(2)}(F)$), Theorem~\ref{thm:weyl} yields the closed-form bound $\Esq(\rho(\blam)) \le 1 + \frac{1}{2}S(\Omega_2(\bmu)) - H(\bmu)$ with $\Omega_2(\bmu)_{k\ell} = \sqrt{\mu_k\mu_\ell}\sqrt{t_{k\oplus\ell}}$.
+\item \textbf{Iterated bilateral-CNOT (BXOR) additivity lower bound:} By additivity $\Esq(\rho^{\otimes 2}) = 2 \Esq(\rho)$ and $1$-way LOCC monotonicity under bilateral CNOT followed by parity measurement,
+\[
+  \Esq(\rho(\blam)) \;\ge\; \frac{1}{2} p_0\, \Esq(\rho(\blam^{(0)})), \qquad
+  p_0 = (\lambda_1+\lambda_a)^2 + (\lambda_b+\lambda_c)^2,
+\]
+for any pairing $\{a,b,c\} = \{2,3,4\}$ with $\blam^{(0)} = \frac{1}{p_0}(\lambda_1^2+\lambda_a^2,\, 2\lambda_1\lambda_a,\, \lambda_b^2+\lambda_c^2,\, 2\lambda_b\lambda_c)$. Iterating finitely many steps and applying the Devetak--Winter bound $\Esq(\sigma) \ge \max(0, 1 - H(\sigma))$ yields a strictly positive analytic lower bound throughout $\lambda_1 \in (\frac{1}{2}, 1)$, including the entire negative-coherent-information region $1 - H(\blam) \le 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Slice non-constancy]
+Whereas $E_F(\rho(\blam))$ and $E_R(\rho(\blam))$ depend solely on $\lambda_1$, at $F=0.90$ ($c=0.80$) our closed-form Pauli-splitting bound gives $\Esq(\rho_{\mathrm{iso}}^{(2)}(0.90)) \le 0.65732$, which strictly beats $E_F(0.90) = 0.72193$, $E_{\mathrm{triv}}(0.90) = 0.68625$, and $E_R(\rho_{2,\sqrt{0.80}}) = 0.70188$, and---conditionally upon Gu's exact $d=2$ evaluation $\Esq(\rho_{2,0.80}) \approx 0.69252$ (\status{LITERATURE}~\cite{Gu2026})---proves strict slice non-constancy $\Esq(\rho_{\mathrm{iso}}^{(2)}(F)) < \Esq(\rho_{2, 2F-1})$. Establishing this inequality using solely a self-contained $d=2$ lower bound remains open.
+\end{remark}
+
+\begin{theorem}[Exact high-dimensional and near-pure asymptotic scaling laws \status{PROVED}]\label{thm:asymptotics}
+\leavevmode
+\begin{enumerate}[leftmargin=*,beginpenalty=10000]
+\item \textbf{High-dimensional dephased scaling:} For every fixed $c \in (0, 1)$,
+\[
+  \lim_{d \to \infty} \frac{\Esq(\rho_{d,c})}{\log_2 d} = c,
+\]
+with explicit $O(1)$ bounds
+\begin{align*}
+  -h_2(c) - 2\log_2\!\left(c^{3/2} + \sqrt{(1-c)(1-c^2)}\right)
+  &\;\le\; \liminf_{d\to\infty}\bigl[\Esq(\rho_{d,c}) - c\log_2 d\bigr] \\
+  &\;\le\; \limsup_{d\to\infty}\bigl[\Esq(\rho_{d,c}) - c\log_2 d\bigr] \;\le\; 0.
+\end{align*}
+
+\item \textbf{High-dimensional isotropic persistent $O(1)$ deficit:} For every fixed $F \in (0, 1)$, writing $s := \sqrt{F}$, one has $(2F-1)_+ \le \liminf_{d\to\infty} \Esq(\rho_{\mathrm{iso}}^{(d)}(F))/\log_2 d \le \limsup_{d\to\infty} \Esq(\rho_{\mathrm{iso}}^{(d)}(F))/\log_2 d \le F$, and Theorem~\ref{thm:weyl} yields a strictly negative $O(1)$ separation from $E_F$ persisting as $d \to \infty$:
+\[
+  \limsup_{d\to\infty}\Bigl[\Esq(\rho_{\mathrm{iso}}^{(d)}(F)) - E_F(\rho_{\mathrm{iso}}^{(d)}(F))\Bigr]
+  \;\le\; C_{\mathrm{Weyl}}(F) := \frac{1}{2} S_\infty(s) - h_2(s)
+  \;<\; -\frac{\sqrt{F}}{2}\,h_2(\sqrt{F}) \;<\; 0,
+\]
+where $S_\infty(s) := h_2((1-s)^2) + s(2-s)\,h_2\!\left(\frac{2-s+\sqrt{s(4-3s)}}{2(2-s)}\right)$.
+
+\item \textbf{Near-pure logarithmic scaling:} For every fixed $d \ge 2$, as $\varepsilon := 1 - c \to 0^+$,
+\[
+  \frac{d-1}{2d} \;\le\; \liminf_{\varepsilon\to 0^+} \frac{\log_2 d - \Esq(\rho_{d, 1-\varepsilon})}{\varepsilon\log_2(1/\varepsilon)}
+  \;\le\; \limsup_{\varepsilon\to 0^+} \frac{\log_2 d - \Esq(\rho_{d, 1-\varepsilon})}{\varepsilon\log_2(1/\varepsilon)} \;\le\; \frac{d-1}{d},
+\]
+with explicit two-term envelopes $S(G_{d, 1-\varepsilon}) = \frac{d-1}{d}\varepsilon\log_2\bigl(\frac{ed}{\varepsilon}\bigr) + O(\varepsilon^2)$ and $S(G_{d,\sqrt{1-\varepsilon}}) = \frac{d-1}{2d}\varepsilon\log_2\bigl(\frac{2ed}{\varepsilon}\bigr) + O(\varepsilon^2)$, contrasting with the purely linear decay $\log_2 d - E_F(\rho_{d,1-\varepsilon}) = \Theta(\varepsilon)$.
+\end{enumerate}
+\end{theorem}
+
+\section{Proof strategy overview}
+
+The proofs interlock around four structural bridges:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Duality bridge (Theorem~\ref{thm:duality}):} Every extension of an MC state corresponds to a complementary channel pair $(\cN, \cN^c)$ acting on the purifying register $R$, converting $I(A;B\vert E)$ into the complementary Holevo sum $\chi_E + \chi_F$. A three-line polar-decomposition Cauchy--Schwarz inequality bounds the product of complementary pairwise affinities $A_E A_F \ge c^2$, and $S_d$-symmetrization plus direct-sum concavity collapse the two-register optimization onto the single-register variational problem $\Phi_{\mathrm{aff}}^{(d)}(c)$.
+\item \textbf{Recovery bridge (Theorem~\ref{thm:recovery}):} Rewriting $\log_2 d - \chi(\{\frac{1}{d}, \sigma_j\})$ as the block-pinching relative entropy $D(R_{\mathrm{coh}}^{(d)}\Vert R_0^{(d)})$ allows direct application of the JRSWW twirled Petz recovery inequality under $\Tr_{\cH}$. Because $\Tr_{\cH}(R_0^{(d)}) = \frac{1}{d}I_d$ is proportional to the identity, the rotated Petz map evaluates in closed form, and testing against the single symmetric projector $P_+ = \proj{+}_Q \otimes I_{\cH}$ yields a strictly positive bound independent of $\dim\cH$.
+\item \textbf{Instability and renormalization bridges (Theorems~\ref{thm:upper}--\ref{thm:partition}):} Embedding the classical $E_F$-achieving diagonal ensemble into $\C^d \oplus \C\ket{*}$ via $\ket{\tilde{j}} = \sqrt{1-t}\ket{j} + \sqrt{t}\ket{*}$ keeps $S(\sigma_j)$ strictly constant while inducing a $t\log_2(1/t)$ entropy surge in $S(\bar\sigma)$, universally beating $E_F$ for all $c > 0$. Independently, orthogonal block decomposition of arbitrary partitions $d = \sum d_y$ induces the M\"obius renormalization semigroup.
+\item \textbf{Covariant splitting and pinching bridges (Theorems~\ref{thm:weyl}--\ref{thm:asymptotics}):} Cascaded Stinespring isometries of convolution-factorized Weyl--Heisenberg channels $\cW_{\bnu}\circ\cW_{\bmu}$ decouple via Schur's lemma into $\frac{I_d}{d}\otimes\Omega_d(\bmu,\bnu)$, whose $d\to\infty$ isotropic limit reduces to a $3\times 3$ matrix bounded strictly below $h_2(\sqrt{F})$ by a single diagonal pinching.
+\end{enumerate}
+
+\section{Complete proofs}
+
+\subsection{Proof of Theorem~\ref{thm:duality}}\label{sec:proof1}
+
+\begin{proof}
+\emph{(Part 1).} Let $\ket{\Phi}_{ABR} := \sum_{j=0}^{d-1}\sqrt{p_j}\ket{jj}_{AB}\otimes\ket{\psi_j}_R$, where $\braket{\psi_k}{\psi_j}\sqrt{p_j p_k} = G_{jk}$ (such unit vectors exist because $G^T \succeq 0$ has positive semidefinite square root whose normalized columns are $\ket{\psi_j}$). Clearly $\Tr_R\proj{\Phi} = \rho_{AB}(G)$. By Uhlmann's theorem, every finite-dimensional extension $\rho_{ABE}$ arises from a CPTP map $\cN: R \to E$ with Stinespring isometry $V: R \to E \otimes F$ and complementary channel $\cN^c: R \to F$, via $\ket{\Psi}_{ABEF} = (\id_{AB}\otimes V)\ket{\Phi}_{ABR}$. Set $\sigma_j := \cN(\proj{\psi_j})$, $\tau_j := \cN^c(\proj{\psi_j})$, $\bar\sigma := \sum_j p_j\sigma_j$, $\bar\tau := \sum_j p_j\tau_j$.
+
+Tracing out $B$ annihilates $j \ne k$ cross terms because $\braket{k}{j}_B = \delta_{jk}$, yielding the classical-quantum state $\rho_{AE} = \sum_j p_j \proj{j}_A \otimes \sigma_j$. Hence $S(AE) = H(p) + \sum_j p_j S(\sigma_j)$, and by $A \leftrightarrow B$ symmetry $S(BE) = H(p) + \sum_j p_j S(\sigma_j)$. Tracing out $AB$ similarly yields $\rho_E = \bar\sigma$ and $\rho_F = \bar\tau$. Because $\ket{\Psi}_{ABEF}$ is pure, $S(ABE) = S(F) = S(\bar\tau)$; and because $V\ket{\psi_j}_{EF}$ is pure for each $j$, $S(\sigma_j) = S(\tau_j)$. Substituting into $\frac{1}{2}I(A;B\vert E) = \frac{1}{2}(S(AE)+S(BE)-S(E)-S(ABE))$ gives
+\begin{align*}
+  \frac{1}{2}I(A;B\vert E)
+  &= H(p) - \frac{1}{2}\Bigl[\Bigl(S(\bar\sigma) - \sum_j p_j S(\sigma_j)\Bigr) + \Bigl(S(\bar\tau) - \sum_j p_j S(\tau_j)\Bigr)\Bigr] \\
+  &= H(p) - \frac{1}{2}\bigl[\chi(\cN(\cE)) + \chi(\cN^c(\cE))\bigr].
+\end{align*}
+Taking the infimum over $\cN$ yields the duality formula. Furthermore, $\Delta(\rho_{AB}(G)) = \sum_j p_j\proj{jj}$ is separable with $D(\rho_{AB}(G)\Vert\Delta(\rho_{AB}(G))) = H(p) - S(G)$, while Devetak--Winter hashing gives $E_D(\rho_{AB}(G)) \ge S(B) - S(AB) = H(p) - S(G)$; since $E_D \le E_R$, equality $E_D = E_R = H(p) - S(G)$ follows~\cite{Rains1999,VP1998}. Finally, $\rho_{AR} = \sum_j p_j\proj{j}\otimes \proj{\psi_j}$ has classical correlation $J^\leftarrow(A\vert R) = I_{\mathrm{acc}}(\cE)$, so the Koashi--Winter identity $E_F(\rho_{AB}) + J^\leftarrow(A\vert R) = S(A)$ gives $E_F(\rho_{AB}(G)) = H(p) - I_{\mathrm{acc}}(\cE)$.
+
+\emph{(Part 2).} Identify $V\ket{\psi_j} \in \cH_E \otimes \cH_F$ with an operator $K_j: \cH_F \to \cH_E$ via $(K_j)_{ef} = \bra{ef}V\ket{\psi_j}$; by padding the smaller space with zeros we may assume $\cH_E = \cH_F = \C^N$ without changing $\sigma_j = K_j K_j^\dagger$, $\tilde\tau_j := \tau_j^T = K_j^\dagger K_j$, or $\Tr(K_k^\dagger K_j) = \braket{\psi_k}{\psi_j}$. Let $K_j = U_j \lvert K_j\rvert = U_j \tilde\tau_j^{1/2}$ be a polar decomposition with $U_j$ unitary. Then $\sigma_j = K_j K_j^\dagger = U_j \tilde\tau_j U_j^\dagger$, so by continuous functional calculus $\sigma_j^{1/4} = U_j \tilde\tau_j^{1/4} U_j^\dagger$, whence
+\[
+  \sigma_j^{1/4} U_j \tilde\tau_j^{1/4} = (U_j \tilde\tau_j^{1/4} U_j^\dagger) U_j \tilde\tau_j^{1/4} = U_j \tilde\tau_j^{1/2} = K_j
+\]
+identically (requiring no invertibility of $\sigma_j$ or $\tau_j$). Therefore, for any $j \ne k$,
+\begin{align*}
+  \frac{\lvert G_{jk}\rvert}{\sqrt{p_j p_k}}
+  = \lvert\Tr(K_k^\dagger K_j)\rvert
+  &= \left\lvert\Tr\!\left((U_k^\dagger \sigma_k^{1/4}\sigma_j^{1/4} U_j)(\tilde\tau_j^{1/4}\tilde\tau_k^{1/4})\right)\right\rvert \\
+  &\le \|U_k^\dagger \sigma_k^{1/4}\sigma_j^{1/4} U_j\|_2\,\|\tilde\tau_j^{1/4}\tilde\tau_k^{1/4}\|_2.
+\end{align*}
+Computing the Hilbert--Schmidt norms directly using unitarity of $U_j, U_k$ and cyclicity of trace gives $\|U_k^\dagger \sigma_k^{1/4}\sigma_j^{1/4} U_j\|_2^2 = \Tr(\sigma_j^{1/2}\sigma_k^{1/2}) = A(\sigma_j,\sigma_k)$ and $\|\tilde\tau_j^{1/4}\tilde\tau_k^{1/4}\|_2^2 = \Tr(\tilde\tau_j^{1/2}\tilde\tau_k^{1/2}) = A(\tau_j^T,\tau_k^T) = A(\tau_j,\tau_k)$, where transposition invariance of affinity follows from $(X^T)^{1/2} = (X^{1/2})^T$ for $X \succeq 0$ and $\Tr(X^T Y^T) = \Tr(YX) = \Tr(XY)$. Squaring yields $A(\sigma_j,\sigma_k)A(\tau_j,\tau_k) \ge \lvert G_{jk}\rvert^2/(p_j p_k)$.
+
+\emph{(Part 3).} For $c \in [0, 1]$, define the relaxed frontier
+\[
+  \widetilde{\Phi}^{(d)}(c) := \sup\left\{\chi\!\left(\left\{\tfrac{1}{d}, \sigma_j\right\}\right) : \sigma_0,\dots,\sigma_{d-1}\in\cD(\cH),\; \bar{A}(\{\sigma_j\}) := \frac{1}{d(d-1)}\sum_{j\ne k} A(\sigma_j,\sigma_k) \ge c\right\}.
+\]
+By definition $\widetilde{\Phi}^{(d)}$ is non-increasing. Given two ensembles $\{\sigma_j^{(1)}\}, \{\sigma_j^{(2)}\}$ with average affinities $a_1, a_2$ and $\lambda \in [0,1]$, the block-diagonal direct sum $\Sigma_j := \lambda \sigma_j^{(1)} \oplus (1-\lambda)\sigma_j^{(2)}$ satisfies $\Sigma_j^{1/2} = \sqrt{\lambda}(\sigma_j^{(1)})^{1/2} \oplus \sqrt{1-\lambda}(\sigma_j^{(2)})^{1/2}$, hence $\bar{A}(\{\Sigma_j\}) = \lambda a_1 + (1-\lambda)a_2$ and $\chi(\{\frac{1}{d},\Sigma_j\}) = \lambda\chi_1 + (1-\lambda)\chi_2$. Thus $\widetilde{\Phi}^{(d)}$ is concave on $[0, 1]$.
+
+To show $\widetilde{\Phi}^{(d)}(c) = \Phi_{\mathrm{aff}}^{(d)}(c)$, let $\{\sigma_j\}$ satisfy $\bar{A}(\{\sigma_j\}) = c' \ge c$. If $c' > 0$, define $\Sigma'_j := \frac{c}{c'}\sigma_j \oplus (1-\frac{c}{c'})\proj{j}$ (with orthogonal states $\ket{0},\dots,\ket{d-1}$); then $\bar{A}(\{\Sigma'_j\}) = c$ and $\chi(\{\frac{1}{d},\Sigma'_j\}) = \frac{c}{c'}\chi(\{\frac{1}{d},\sigma_j\}) + (1-\frac{c}{c'})\log_2 d \ge \chi(\{\frac{1}{d},\sigma_j\})$ since $\chi \le \log_2 d$. Next form the $S_d$-symmetrized direct sum $\widetilde{\Sigma}_j := \frac{1}{d!}\bigoplus_{\pi\in S_d}\Sigma'_{\pi(j)}$. Every block $\pi$ has the same Holevo information $\chi(\{\frac{1}{d},\Sigma'_j\})$, so $\chi(\{\frac{1}{d},\widetilde{\Sigma}_j\}) = \chi(\{\frac{1}{d},\Sigma'_j\})$, while for every $j \ne k$,
+\[
+  A(\widetilde{\Sigma}_j, \widetilde{\Sigma}_k) = \frac{1}{d!}\sum_{\pi \in S_d} A(\Sigma'_{\pi(j)}, \Sigma'_{\pi(k)}) = \frac{1}{d(d-1)}\sum_{r \ne s} A(\Sigma'_r, \Sigma'_s) = c.
+\]
+Hence $\widetilde{\Phi}^{(d)}(c) = \Phi_{\mathrm{aff}}^{(d)}(c)$.
+
+Now we prove both inequalities for $\Esq(\rho_{d,c})$. For $(\le)$, given any $\{\sigma_j\}$ with $A(\sigma_j,\sigma_k) = c$ ($\forall j \ne k$), define $K_j := \sigma_j^{1/2}$ on $\cH_E = \cH_F = \cH$. Then $\Tr(K_k^\dagger K_j) = \delta_{jk} + c(1-\delta_{jk})$, so $\ket{\Psi}_{ABEF} = \frac{1}{\sqrt{d}}\sum_j \ket{jj}_{AB} \otimes (\sigma_j^{1/2}\otimes I_F)\sum_\alpha\ket{\alpha\alpha}_{EF}$ is a valid purification of an extension $\rho_{ABE}$ of $\rho_{d,c}$ with $\sigma_j = K_j K_j^\dagger$ and $\tau_j^T = K_j^\dagger K_j = \sigma_j$, i.e., $\tau_j = \sigma_j^T$ (which has the same spectrum and Holevo information as $\sigma_j$), giving $\frac{1}{2}I(A;B\vert E) = \log_2 d - \chi(\{\frac{1}{d},\sigma_j\})$. Taking the infimum yields $\Esq(\rho_{d,c}) \le \log_2 d - \Phi_{\mathrm{aff}}^{(d)}(c)$. For $(\ge)$, for any extension of $\rho_{d,c}$, Part~2 and AM--GM give $\frac{1}{2}(A(\sigma_j,\sigma_k)+A(\tau_j,\tau_k)) \ge \sqrt{A(\sigma_j,\sigma_k)A(\tau_j,\tau_k)} \ge c$ for every $j \ne k$. Averaging over $j \ne k$ yields $\frac{1}{2}(\bar{A}_E + \bar{A}_F) \ge c$. By concavity and monotonicity of $\widetilde{\Phi}^{(d)} = \Phi_{\mathrm{aff}}^{(d)}$,
+\[
+  \frac{1}{2}\bigl[\chi(\{\tfrac{1}{d},\sigma_j\}) + \chi(\{\tfrac{1}{d},\tau_j\})\bigr]
+  \;\le\; \frac{1}{2}\bigl[\Phi_{\mathrm{aff}}^{(d)}(\bar{A}_E) + \Phi_{\mathrm{aff}}^{(d)}(\bar{A}_F)\bigr]
+  \;\le\; \Phi_{\mathrm{aff}}^{(d)}\!\left(\frac{\bar{A}_E+\bar{A}_F}{2}\right)
+  \;\le\; \Phi_{\mathrm{aff}}^{(d)}(c).
+\]
+Therefore $\Esq(\rho_{d,c}) \ge \log_2 d - \Phi_{\mathrm{aff}}^{(d)}(c)$, completing the equality.
+
+\emph{(Part 4).} Under $U \otimes U^*$ twirling $\cT(\rho) := \int dU\,(U\otimes U^*)\rho(U\otimes U^*)^\dagger$, $\cT(\rho_{d,c}) = \rho_{\mathrm{iso}}^{(d)}(F_{d,c})$ with $F_{d,c} = \bra{\Phi_d^+}\rho_{d,c}\ket{\Phi_d^+} = \frac{1+(d-1)c}{d}$. By LOCC monotonicity of $E_F$ and Terhal--Vollbrecht~\cite{TV2000}, $E_F(\rho_{d,c}) \ge E_F(\rho_{\mathrm{iso}}^{(d)}(F_{d,c})) = \co(g_d)(F_{d,c})$. Conversely, set $\lambda_0 = F_{d,c}$, $\lambda_1 = \frac{1-c}{d}$, $\alpha = \frac{1}{\sqrt{d}}(\sqrt{\lambda_0}+(d-1)\sqrt{\lambda_1})$, $\beta = \frac{1}{\sqrt{d}}(\sqrt{\lambda_0}-\sqrt{\lambda_1})$, and define $d$ normalized states $\ket{\phi_k} := \alpha\ket{kk} + \beta\sum_{j\ne k}\ket{jj}$. Direct expansion shows $\alpha^2+(d-1)\beta^2 = 1$ and $2\alpha\beta+(d-2)\beta^2 = \lambda_0-\lambda_1 = c$, so $\frac{1}{d}\sum_{k=0}^{d-1}\proj{\phi_k} = \rho_{d,c}$, and each $\ket{\phi_k}$ has Schmidt entropy $h_2(\alpha^2) + (1-\alpha^2)\log_2(d-1) = g_d(F_{d,c})$ since $\alpha^2 = \gamma(F_{d,c})$. Thus $E_F(\rho_{d,c}) \le g_d(F_{d,c})$, and taking the convex hull via affinity of $c \mapsto \rho_{d,c}$ yields $E_F(\rho_{d,c}) \le \co(g_d)(F_{d,c})$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:recovery}}\label{sec:proof2}
+
+\begin{proof}
+By Theorem~\ref{thm:duality}(3), it suffices to show that for every finite-dimensional $\cH$ and every ensemble $\{\sigma_0, \dots, \sigma_{d-1}\} \subset \cD(\cH)$ with uniform pairwise affinity $\Tr(X_j X_k) = c$ ($j \ne k$, where $X_j := \sigma_j^{1/2} \succeq 0$),
+\[
+  \log_2 d - \chi\!\left(\left\{\tfrac{1}{d}, \sigma_j\right\}\right) - E_R(\rho_{d,c}) \;\ge\; \Delta_{\mathrm{rec}}(d, c).
+\]
+On $\C^d_Q \otimes \cH$, define the operator $B := \frac{1}{\sqrt{d}}\sum_{j=0}^{d-1}\ket{j}_Q \otimes X_j : \cH \to \C^d_Q \otimes \cH$, and set
+\[
+  R_{\mathrm{coh}}^{(d)} := B B^\dagger = \frac{1}{d}\sum_{j,k=0}^{d-1} \ketbra{j}{k}_Q \otimes X_j X_k, \qquad
+  R_0^{(d)} := \Delta_Q\!\left(R_{\mathrm{coh}}^{(d)}\right) = \frac{1}{d}\sum_{j=0}^{d-1} \proj{j}_Q \otimes \sigma_j.
+\]
+Both are valid density operators; $\supp(R_{\mathrm{coh}}^{(d)}) \subseteq \supp(R_0^{(d)})$ because $R_0^{(d)}(\ket{j}\otimes\ket{v}) = 0 \implies X_j\ket{v} = 0 \implies B^\dagger(\ket{j}\otimes\ket{v}) = 0$. Since $B^\dagger B = \frac{1}{d}\sum_j X_j^2 = \bar\sigma$, $S(R_{\mathrm{coh}}^{(d)}) = S(\bar\sigma)$, while block-diagonality gives $S(R_0^{(d)}) = \log_2 d + \frac{1}{d}\sum_j S(\sigma_j)$. By the pinching identity $\Tr(R_{\mathrm{coh}}^{(d)}\log_2 R_0^{(d)}) = \Tr(R_0^{(d)}\log_2 R_0^{(d)})$,
+\[
+  D\!\left(R_{\mathrm{coh}}^{(d)} \,\Big\Vert\, R_0^{(d)}\right) = S(R_0^{(d)}) - S(R_{\mathrm{coh}}^{(d)}) = \log_2 d - \chi\!\left(\left\{\tfrac{1}{d}, \sigma_j\right\}\right).
+\]
+Let $\cT := \Tr_{\cH} : \cL(\C^d_Q \otimes \cH) \to \cL(\C^d_Q)$. Then $\omega_Q^{(d)} := \cT(R_{\mathrm{coh}}^{(d)}) = G_{d,c}$, $\pi_Q^{(d)} := \cT(R_0^{(d)}) = \frac{1}{d}I_d$, and $D(\omega_Q^{(d)}\Vert\pi_Q^{(d)}) = \log_2 d - S(G_{d,c}) = E_R(\rho_{d,c})$.
+
+By the Junge--Renner--Sutter--Wilde--Winter universal recovery theorem~\cite[Theorem~2.1]{JRSWW2018},
+\[
+  D\!\left(R_{\mathrm{coh}}^{(d)} \,\Big\Vert\, R_0^{(d)}\right) - D\!\left(\omega_Q^{(d)} \,\Big\Vert\, \pi_Q^{(d)}\right) \;\ge\; -2\log_2 F\!\left(R_{\mathrm{coh}}^{(d)},\; R_{\mathrm{rec}}^{(d)}\right),
+\]
+where $R_{\mathrm{rec}}^{(d)} := \int_{-\infty}^\infty dt\,\beta_0(t)\,\cP^{[t]}(\omega_Q^{(d)})$ with $\beta_0(t) = \frac{\pi}{2}(\cosh(\pi t)+1)^{-1}$ ($\beta_0 > 0$, $\int \beta_0(t)\,dt = 1$) and
+\[
+  \cP^{[t]}(\omega_Q^{(d)}) := (R_0^{(d)})^{\frac{1+it}{2}}\!\left(\Bigl((\pi_Q^{(d)})^{-\frac{1+it}{2}}\omega_Q^{(d)}(\pi_Q^{(d)})^{-\frac{1-it}{2}}\Bigr)\otimes I_{\cH}\right)(R_0^{(d)})^{\frac{1-it}{2}}.
+\]
+Because $\pi_Q^{(d)} = \frac{1}{d}I_d$, the factors $d^{\frac{1+it}{2}} d^{\frac{1-it}{2}} = d$ cancel $(d^{-\frac{1+it}{2}})(d^{-\frac{1-it}{2}}) = d^{-1}$ from $(R_0^{(d)})^{\frac{1\pm it}{2}} = d^{-\frac{1\pm it}{2}}\sum_j \proj{j}\otimes X_j^{1\pm it}$ (using $0^{1\pm it} = 0$). Thus the $(j,k)$ block of $\cP^{[t]}(\omega_Q^{(d)})$ is $\frac{1}{d}X_j^2$ for $j = k$ and $\frac{c}{d}X_j^{1+it}X_k^{1-it}$ for $j \ne k$.
+
+Now apply the $2$-outcome projective measurement $\{P_+, I - P_+\}$ with $P_+ := \proj{+}_Q \otimes I_{\cH}$. Its success probability on $R_{\mathrm{coh}}^{(d)}$ is
+\[
+  p_+ := \Tr(P_+ R_{\mathrm{coh}}^{(d)}) = \frac{1}{d^2}\sum_{j,k=0}^{d-1}\Tr(X_j X_k) = \frac{1+(d-1)c}{d} = \lambda_0(d,c).
+\]
+On the recovered state $R_{\mathrm{rec}}^{(d)}$,
+\[
+  q_+ := \Tr(P_+ R_{\mathrm{rec}}^{(d)}) = \frac{1}{d} + \frac{c}{d^2}\sum_{j \ne k}\int_{-\infty}^\infty dt\,\beta_0(t)\,\operatorname{Re}\Tr\!\left(X_j^{1+it} X_k^{1-it}\right).
+\]
+Expanding $X_j = \sum_a x_a\proj{e_a}$ and $X_k = \sum_b y_b\proj{f_b}$ ($x_a, y_b \ge 0$) gives
+\[
+  \operatorname{Re}\Tr\!\left(X_j^{1+it} X_k^{1-it}\right)
+  = \sum_{x_a, y_b > 0} x_a y_b \cos\!\left(t\ln\frac{x_a}{y_b}\right)\lvert\braket{e_a}{f_b}\rvert^2
+  \;\le\; \sum_{x_a, y_b > 0} x_a y_b\lvert\braket{e_a}{f_b}\rvert^2 = \Tr(X_j X_k) = c.
+\]
+Integrating against $\beta_0(t)$ and summing over the $d(d-1)$ ordered pairs $j \ne k$ yields $0 \le q_+ \le \frac{1+(d-1)c^2}{d} = \lambda_0(d, c^2) < \lambda_0(d,c) = p_+$ for $c \in (0, 1)$. Since $q \mapsto \sqrt{p_+ q} + \sqrt{(1-p_+)(1-q)}$ has derivative $\frac{1}{2}(\sqrt{p_+/q} - \sqrt{(1-p_+)/(1-q)}) > 0$ on $(0, p_+)$, data processing of fidelity under $\{P_+, I - P_+\}$ yields
+\begin{align*}
+  F\!\left(R_{\mathrm{coh}}^{(d)}, R_{\mathrm{rec}}^{(d)}\right)
+  &\;\le\; \sqrt{p_+ q_+} + \sqrt{(1-p_+)(1-q_+)} \\
+  &\;\le\; \sqrt{\lambda_0(d,c)\,\lambda_0(d,c^2)} + \sqrt{(1-\lambda_0(d,c))(1-\lambda_0(d,c^2))}.
+\end{align*}
+Taking $-2\log_2$ and infimizing over all finite-dimensional ensembles $\{\sigma_j\}$ proves the main inequality.
+
+For the two asymptotics: as $c \to 0^+$, $\lambda_0(d,c) = \frac{1}{d} + \frac{d-1}{d}c$ and $\lambda_0(d,c^2) = \frac{1}{d} + O(c^2)$, so $1 - F_{\mathrm{bc}} = \frac{(\lambda_0(d,c)-\lambda_0(d,c^2))^2}{8\cdot \frac{1}{d}\cdot\frac{d-1}{d}} + O(c^3) = \frac{d-1}{8}c^2 + O(c^3)$, giving $\Delta_{\mathrm{rec}}(d,c) = \frac{d-1}{4\ln 2}c^2 + O(c^3)$. Comparing with $E_R(\rho_{d,c}) = \frac{d-1}{2\ln 2}c^2 + O(c^3)$ yields $\liminf_{c\to 0^+} \Esq/E_R \ge 1 + \frac{1}{2} = \frac{3}{2}$. As $c = 1-\varepsilon \to 1^-$, $1-\lambda_0(d,c) = \frac{d-1}{d}\varepsilon$ and $1-\lambda_0(d,c^2) = \frac{2(d-1)}{d}\varepsilon + O(\varepsilon^2)$, so $F_{\mathrm{bc}} = 1 - \frac{(3-2\sqrt{2})(d-1)}{2d}\varepsilon + O(\varepsilon^2)$ and $\Delta_{\mathrm{rec}}(d,1-\varepsilon) = \frac{(3-2\sqrt{2})(d-1)}{d\ln 2}\varepsilon + O(\varepsilon^2)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:upper}}\label{sec:proof3}
+
+\begin{proof}
+\emph{(Part 1).} Since $\ket{\tilde{j}} = \sqrt{1-t}\ket{j} + \sqrt{t}\ket{*}$ satisfies $\braket{k}{\tilde{j}} = 0$ for all $k \ne j$, the rank-$1$ projector $\proj{\tilde{j}}$ is orthogonal to all $\proj{k}$ ($k \ne j$). Therefore $\sigma_j(\gamma, t)$ has exact eigenvalues $\gamma$ (mult.\ $1$), $\beta = \frac{1-\gamma}{d-1}$ (mult.\ $d-1$), and $0$ (mult.\ $1$), independent of $t$, with exact square root $\sigma_j(\gamma,t)^{1/2} = \sqrt{\gamma}\proj{\tilde{j}} + \sqrt{\beta}\sum_{\ell\ne j}\proj{\ell}$. For $j \ne k$, using $\braket{\tilde{j}}{\tilde{k}} = t$ and $\braket{\tilde{j}}{j} = \sqrt{1-t}$,
+\[
+  A(\sigma_j(\gamma,t), \sigma_k(\gamma,t))
+  = \gamma\lvert\braket{\tilde{j}}{\tilde{k}}\rvert^2 + 2\sqrt{\gamma\beta}\lvert\braket{\tilde{j}}{j}\rvert^2 + (d-2)\beta
+  = \gamma t^2 + 2\sqrt{\gamma\beta}(1-t) + (d-2)\beta = c(\gamma,t).
+\]
+Averaging over $j=0,\dots,d-1$ gives $\frac{1}{d}\sum_j \proj{\tilde{j}} = \frac{1-t}{d}I_d + \sqrt{\frac{t(1-t)}{d}}(\ketbra{+}{*} + \ketbra{*}{+}) + t\proj{*}$, while $\frac{1}{d}\sum_j \beta(I_d - \proj{j}) = \frac{1-\gamma}{d}I_d$. Hence $\bar\sigma(\gamma,t)$ acts as $\frac{1-\gamma t}{d}I_{d-1}$ on $\ket{+}^\perp \subset \C^d$ and as $B(\gamma, t)$ on $\spanop\{\ket{+}, \ket{*}\}$, with $\det B(\gamma,t) = \frac{1-\gamma t}{d}\gamma t - \frac{\gamma^2 t(1-t)}{d} = \frac{\gamma(1-\gamma)t}{d}$. Theorem~\ref{thm:duality}(3) immediately gives the stated upper bound.
+
+\emph{(Part 2).} First fix $c \in (0, c^*(d)]$, where $E_F(\rho_{d,c}) = g_d(F_{d,c})$ by Theorem~\ref{thm:duality}(4). Let $\gamma_0 := \gamma(F_{d,c}) \in (\frac{1}{d}, 1)$ be the unique root of $c(\gamma_0, 0) = 2\sqrt{\gamma_0\beta_0} + (d-2)\beta_0 = c$, where $\beta_0 = \frac{1-\gamma_0}{d-1}$. Compute the derivative with respect to $\gamma$ at $t=0$ using $\beta = \frac{1-\gamma}{d-1}$ and $\beta - \frac{\gamma}{d-1} = \frac{1 - 2\gamma}{d-1}$:
+\[
+  \frac{\partial c(\gamma, 0)}{\partial \gamma}
+  = \frac{1}{\sqrt{\gamma\beta}}\left(\beta - \frac{\gamma}{d-1}\right) - \frac{d-2}{d-1}
+  = \frac{1 - 2\gamma}{(d-1)\sqrt{\gamma\beta}} - \frac{d-2}{d-1}
+  = \frac{(1 - 2\gamma) - (d-2)\sqrt{\gamma\beta}}{(d-1)\sqrt{\gamma\beta}}.
+\]
+This derivative is strictly negative for all $d \ge 2$ and all $\gamma \in (\frac{1}{d}, 1)$: for $d = 2$, $1 - 2\gamma < 0$ directly; for $d \ge 3$ and $\gamma \in [\frac{1}{2}, 1)$, $1 - 2\gamma \le 0 < (d-2)\sqrt{\gamma\beta}$; and for $d \ge 3$ and $\gamma \in (\frac{1}{d}, \frac{1}{2})$, we have $1 - 2\gamma > 0$ and the exact algebraic identity
+\[
+  (d-2)^2 \gamma\beta - (1 - 2\gamma)^2 = \frac{(d\gamma - 1)\bigl((d-1) - d\gamma\bigr)}{d-1} > 0
+\]
+(since $1 < d\gamma < \frac{d}{2} < d-1$), whence $(d-2)\sqrt{\gamma\beta} > 1 - 2\gamma$ and therefore $\frac{\partial c(\gamma, 0)}{\partial \gamma} < 0$. By the implicit function theorem, for small $t \ge 0$ there is a smooth curve $\gamma(t) = \gamma_0 + \gamma_1 t + O(t^2)$ satisfying $c(\gamma(t), t) = c$ identically. Along this curve:
+\begin{itemize}[leftmargin=*]
+\item $S(\sigma_j(\gamma(t), t)) = h_2(\gamma(t)) + (1-\gamma(t))\log_2(d-1) = g_d(F_{d,c}) + O(t)$ (smooth in $t$ because $\gamma_0 \in (\frac{1}{d}, 1)$).
+\item For $\bar\sigma(\gamma(t), t)$, the $(d-1)$ eigenvalues $\frac{1-\gamma(t)t}{d}$ and the larger block eigenvalue $\mu_+ = \frac{1}{d} + O(t)$ are smooth in $t$, whereas the smaller block eigenvalue satisfies $\mu_-(t) = \frac{\det B}{\Tr B} + O(t^2) = \gamma_0(1-\gamma_0)t + O(t^2)$. Hence
+\[
+  S(\bar\sigma(\gamma(t), t)) = \log_2 d + \gamma_0(1-\gamma_0)\, t\log_2\!\left(\frac{1}{t}\right) + O(t).
+\]
+\end{itemize}
+Consequently,
+\[
+  \Esq(\rho_{d,c}) \;\le\; g_d(F_{d,c}) - \gamma_0(1-\gamma_0)\, t\log_2\!\left(\frac{1}{t}\right) + O(t) \;<\; g_d(F_{d,c}) = E_F(\rho_{d,c})
+\]
+for sufficiently small $t > 0$, because $\gamma_0(1-\gamma_0) > 0$.
+
+Finally, when $d \ge 3$ and $c \in (c^*(d), 1)$, writing $c = (1-\theta)c^*(d) + \theta\cdot 1$ ($\theta \in (0,1)$), convexity of $\Esq$ and affinity of $E_F$ on $[c^*(d), 1]$ give
+\[
+  \Esq(\rho_{d,c}) \;\le\; (1-\theta)\Esq(\rho_{d, c^*(d)}) + \theta\log_2 d \;<\; (1-\theta)E_F(\rho_{d, c^*(d)}) + \theta\log_2 d = E_F(\rho_{d,c}).
+\]
+
+\emph{(Part 3 and Corollary).} Setting $\gamma = 1$, $t = \sqrt{c}$ gives $\sigma_j = \proj{\tilde{j}}$ pure with $\braket{\tilde{j}}{\tilde{k}} = \sqrt{c}$, so $S(\sigma_j) = 0$ and $\bar\sigma$ has Gram matrix $G_{d,\sqrt{c}}$, yielding $\Esq(\rho_{d,c}) \le \log_2 d - S(G_{d,\sqrt{c}}) = E_R(\rho_{d,\sqrt{c}})$. For the $S_d$-covariant family on $\C^d$, when $d = 2$ one has $\proj{v_j} - \frac{1}{d-1}P_\perp = 0$ identically, so the $b$-term vanishes and $I_2 + W_j$ is positive semidefinite iff $a^2 \le 1$; when $d \ge 3$, $I_d + W_j$ is block-diagonal with $2\times 2$ block $\begin{psmallmatrix} 1 & a \\ a & 1+b\frac{d-2}{d-1}\end{psmallmatrix}$ and $(d-2)$ diagonal entries $1 - \frac{b}{d-1}$, hence positive semidefinite whenever $b \in [-\frac{d-1}{d-2}, d-1]$ and $a^2 \le 1 + b\frac{d-2}{d-1}$. In all dimensions $d \ge 2$, this yields valid density operators $\sigma_j = \bar\sigma^{1/2}(I_d+W_j)\bar\sigma^{1/2}$ with uniform pairwise affinity by $S_d$ symmetry (and hence valid upper bounds via Theorem~\ref{thm:duality}(3)); their strict improvement over the $(d+1)$-dimensional family throughout the intermediate-to-large coherence bulk is \status{NUMERICALLY VERIFIED} in Table~\ref{tab:double-sep}. Combining Theorems~\ref{thm:recovery} and~\ref{thm:upper}(2) yields $E_D = E_R < \Esq < E_F$ for all $d \ge 2$ and $c \in (0,1)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:partition}}\label{sec:proof4}
+
+\begin{proof}
+Partition $\{0, \dots, d-1\}$ into disjoint blocks $B_1, \dots, B_m$ of sizes $\lvert B_y\rvert = d_y$. Let $J \in \{0,\dots,d-1\}$ be uniform and $Y \in \{1,\dots,m\}$ be the deterministic block index ($\Pr(Y=y) = d_y/d$). Let $\cN: R \to E$ be any channel with complementary channel $\cN^c: R \to F$, acting on the equicorrelated pure states $\{\ket{\psi_j}\}_{j=0}^{d-1}$ ($\braket{\psi_k}{\psi_j} = c$ for $j\ne k$).
+
+For each block $y$, define the symmetric unit vector $\ket{s_y} := \frac{1}{\sqrt{d_y(1+(d_y-1)c)}}\sum_{j\in B_y}\ket{\psi_j}$, the weight $q_y := \frac{1+(d_y-1)c}{d_y}$, and the subspace $V_y^\perp := \{\sum_{j\in B_y}\alpha_j\ket{\psi_j} : \sum_{j\in B_y}\alpha_j = 0\}$. Then the block-average state decomposes orthogonally as
+\[
+  \bar\psi_y := \frac{1}{d_y}\sum_{j\in B_y}\proj{\psi_j} = (1-q_y)\frac{P_{V_y^\perp}}{d_y - 1} + q_y\,\proj{s_y}
+\]
+(where the first term is zero if $d_y = 1$). Crucially, for any $\ket{v} = \sum_{j\in B_y}\alpha_j\ket{\psi_j} \in V_y^\perp$ ($\sum\alpha_j = 0$) and any $\ket{w} = \sum_{\ell\in B_{y'}}\beta_\ell\ket{\psi_\ell}$ with $y' \ne y$,
+\[
+  \braket{v}{w} = c\left(\sum_{j\in B_y}\bar\alpha_j\right)\left(\sum_{\ell\in B_{y'}}\beta_\ell\right) = 0.
+\]
+Thus the subspaces $V_1^\perp, \dots, V_m^\perp$ are pairwise orthogonal and orthogonal to $\spanop\{\ket{s_1},\dots,\ket{s_m}\}$, while for $y \ne y'$,
+\[
+  \braket{s_{y'}}{s_y}
+  = \frac{d_y d_{y'} c}{\sqrt{d_y(1+(d_y-1)c)\, d_{y'}(1+(d_{y'}-1)c)}}
+  = \sqrt{\frac{d_y d_{y'} c^2}{(1+(d_y-1)c)(1+(d_{y'}-1)c)}}.
+\]
+
+Introduce the binary flag $W \in \{0, 1\}$ distinguishing the $V_y^\perp$ branch ($W=0$) from the $\ket{s_y}$ branch ($W=1$), with marginal $\Pr(W=1) = \sum_y \frac{d_y}{d} q_y = \frac{m+(d-m)c}{d} = \bar{q}$ and posterior $\Pr(Y=y\vert W=1) = \frac{d_y q_y}{d\bar{q}} = \frac{1+(d_y-1)c}{m+(d-m)c} = \widetilde{G}_{yy}$. The Gram matrix of the pure-state ensemble $\{\widetilde{G}_{yy}, \proj{s_y}\}_{y=1}^m$ is precisely $\widetilde{G}(\bd, c)$.
+
+First apply the chain rule on the classical-quantum state $\omega_{JYE} := \frac{1}{d}\sum_{y=1}^m\sum_{j\in B_y}\proj{j}_J \otimes \proj{y}_Y \otimes \cN(\proj{\psi_j})_E$:
+\[
+  I(J:E) = I(Y:E) + I(J:E\vert Y) = I(Y:E) + \sum_{y=1}^m \frac{d_y}{d}\,I(J:E\vert Y=y).
+\]
+Because each block average $\bar\psi_y = (1-q_y)\frac{P_{V_y^\perp}}{d_y-1} + q_y \proj{s_y}$ decomposes orthogonally across the two $W$-branches, the marginal $\omega_{YE} = \sum_{y=1}^m \frac{d_y}{d}\proj{y}_Y \otimes \cN(\bar\psi_y)_E$ admits the valid classical-quantum extension
+\begin{align*}
+  \omega_{YWE} := \sum_{y=1}^m \frac{d_y}{d}\proj{y}_Y \otimes \biggl[&(1-q_y)\proj{0}_W \otimes \cN\!\left(\tfrac{P_{V_y^\perp}}{d_y-1}\right)_E \\
+  &+ q_y\proj{1}_W \otimes \cN(\proj{s_y})_E\biggr]
+\end{align*}
+(with $\Tr_W \omega_{YWE} = \omega_{YE}$). Applying data processing (strong subadditivity) and the chain rule on $\omega_{YWE}$ yields $I(Y:E) \le I(Y:WE) = I(Y:W) + (1-\bar{q})I(Y:E\vert W=0) + \bar{q}\,I(Y:E\vert W=1)$, and combining with the first equality gives
+\[
+  I(J:E) \;\le\; I(Y:W) + (1-\bar{q})I(Y:E\vert W=0) + \bar{q}\,I(Y:E\vert W=1) + \sum_{y=1}^m \frac{d_y}{d}\,I(J:E\vert Y=y),
+\]
+and identically for $F$ via $\omega_{JYF}$ and $\omega_{YWF}$. Averaging the $E$ and $F$ inequalities:
+\begin{itemize}[leftmargin=*]
+\item At $W=0$, the states $\frac{P_{V_y^\perp}}{d_y-1}$ are mutually orthogonal across $y$, so $\frac{1}{2}[I(Y:E\vert W=0)+I(Y:F\vert W=0)] \le H(Y\vert W=0)$.
+\item At $W=1$, Theorem~\ref{thm:duality}(1) applied to the pure-state ensemble with Gram matrix $\widetilde{G}(\bd,c)$ gives $\frac{1}{2}[I(Y:E\vert W=1)+I(Y:F\vert W=1)] \le H(Y\vert W=1) - \Esq(\rho_{AB}(\widetilde{G}(\bd,c)))$.
+\item Conditioned on $Y=y$, $\{\ket{\psi_j}\}_{j\in B_y}$ is $\cE_{d_y, c}$, so Theorem~\ref{thm:duality}(1) gives $\frac{1}{2}[I(J:E\vert Y=y)+I(J:F\vert Y=y)] \le \log_2 d_y - \Esq(\rho_{d_y,c})$.
+\end{itemize}
+Combining these three bounds and applying the exact Shannon identities $H(Y) = I(Y:W) + (1-\bar{q})H(Y\vert W=0) + \bar{q}H(Y\vert W=1)$ and $\log_2 d = H(Y) + \sum_y \frac{d_y}{d}\log_2 d_y$ cancels every Shannon entropy term:
+\[
+  \frac{1}{2}\bigl[I(J:E) + I(J:F)\bigr] \;\le\; \log_2 d - \sum_{y=1}^m \frac{d_y}{d}\Esq(\rho_{d_y,c}) - \bar{q}\,\Esq\!\left(\rho_{AB}(\widetilde{G}(\bd,c))\right).
+\]
+Substituting into $\Esq(\rho_{d,c}) = \log_2 d - \frac{1}{2}\sup_{\cN}[I(J:E)+I(J:F)]$ yields the partition-renormalization inequality.
+
+For $E_R(\rho_{d,c}) = \log_2 d - S(\bar\psi)$, the orthogonal block decomposition $\bar\psi = \bigoplus_{y=1}^m \frac{d_y(1-q_y)}{d}\frac{P_{V_y^\perp}}{d_y-1} \oplus \bar{q}\sum_{y=1}^m \widetilde{G}_{yy}\proj{s_y}$ evaluates $S(\bar\psi)$ with exact equality, yielding the exact $E_R$ cocycle identity. Setting $d_1 = \dots = d_m = k$ gives $\bar{q} = \frac{1+(k-1)c}{k}$ and $\widetilde{G} = G_{m, \phi_k(c)}$ with $\phi_k(c) = \frac{kc}{1+(k-1)c}$; direct rational algebra checks $\phi_k(\phi_m(c)) = \phi_{km}(c)$ and telescoping of the weights for $d = 2^n$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:weyl}}\label{sec:proof5}
+
+\begin{proof}
+Define the Stinespring isometries $U_{\bmu}: B_0 \to B_1 E$ and $U_{\bnu}: B_1 \to B F$ by $U_{\bmu}\ket{\psi} = \sum_{a\in\Z_d^2}\sqrt{\mu_a}(W_a\ket{\psi})_{B_1}\ket{a}_E$ and $U_{\bnu}\ket{\psi} = \sum_{b\in\Z_d^2}\sqrt{\nu_b}(W_b\ket{\psi})_B\ket{b}_F$, and set
+\begin{align*}
+  \ket{\Psi}_{ABEF}
+  &:= (\id_A \otimes U_{\bnu} U_{\bmu})\ket{\Phi_d^+}_{AB_0} \\
+  &= \frac{1}{\sqrt{d}}\sum_{i=0}^{d-1}\sum_{a,b\in\Z_d^2}\sqrt{\mu_a \nu_b}\, \ket{i}_A \otimes (W_b W_a \ket{i})_B \otimes \ket{a}_E \otimes \ket{b}_F.
+\end{align*}
+Tracing out $EF$ yields $(\id_A \otimes \cW_{\bnu}\circ\cW_{\bmu})(\proj{\Phi_d^+}) = \rho(\bnu*\bmu) = \rho(\blam)$, since $W_b W_a \propto W_{a+b}$ up to global phase.
+
+Now compute all four entropies:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{$S(AE)$:} Since $U_{\bnu}: B_1 \to BF$ is an isometry,
+\[
+  \rho_{AE} = \Tr_{BF}\proj{\Psi} = \Tr_{B_1}\bigl((\id_A\otimes U_{\bmu})\proj{\Phi_d^+}(\id_A\otimes U_{\bmu})^\dagger\bigr).
+\]
+By purity of $AB_1 E$, $S(AE) = S(B_1) = S(\cW_{\bmu}(I_d/d)) = S(I_d/d) = \log_2 d$.
+\item \textbf{$S(E)$ and $S(ABE) = S(F)$:} Using $\frac{1}{d}\Tr(W_a^\dagger W_{a'}) = \delta_{aa'}$ and unitality of $\cW_{\bnu}$, $\rho_E = \sum_a \mu_a \proj{a}_E$ and $\rho_F = \sum_b \nu_b \proj{b}_F$, so $S(E) = H(\bmu)$ and $S(ABE) = S(F) = H(\bnu)$.
+\item \textbf{$S(BE)$:} Tracing out $A$ and $F$ directly from $\proj{\Psi}$ yields
+\[
+  \rho_{BE} = \frac{1}{d}\sum_{a,a'\in\Z_d^2}\sqrt{\mu_a \mu_{a'}}\sum_{b\in\Z_d^2}\nu_b\, W_b W_a W_{a'}^\dagger W_b^\dagger \otimes \ketbra{a}{a'}_E.
+\]
+Apply the controlled-Weyl unitary $V_{BE} := \sum_{a\in\Z_d^2} W_a^\dagger \otimes \proj{a}_E$. Since $W_a W_{a'}^\dagger$ is proportional to $W_{a-a'}$, the Weyl covariance relation gives $W_b (W_a W_{a'}^\dagger) W_b^\dagger = \omega^{\langle b, a-a'\rangle} W_a W_{a'}^\dagger$; hence conjugating by $V_{BE}$ yields
+\begin{align*}
+  V_{BE}\,\rho_{BE}\,V_{BE}^\dagger
+  &= \frac{1}{d}\sum_{a,a'}\sqrt{\mu_a\mu_{a'}}\left(\sum_b \nu_b\,\omega^{\langle b, a-a'\rangle}\right) (W_a^\dagger W_a W_{a'}^\dagger W_{a'}) \otimes \ketbra{a}{a'}_E \\
+  &= \frac{I_d}{d} \otimes \Omega_d(\bmu, \bnu),
+\end{align*}
+where $\Omega_d(\bmu, \bnu)_{a,a'} = \sqrt{\mu_a\mu_{a'}}\,\hat{\nu}_{a-a'}$. Notice $\Omega_d(\bmu,\bnu) = \sum_{x\in\Z_d^2}\nu_x\proj{v_x} \succeq 0$ with $(\ket{v_x})_a = \sqrt{\mu_a}\omega^{\langle x,a\rangle}$ and $\Tr\Omega_d = \sum_a \mu_a = 1$. Hence $S(BE) = \log_2 d + S(\Omega_d(\bmu,\bnu))$.
+\end{enumerate}
+
+Substituting into $\frac{1}{2}I(A;B\vert E)$ yields $\log_2 d + \frac{1}{2}[S(\Omega_d(\bmu,\bnu)) - H(\bmu) - H(\bnu)]$. For the isotropic specialization, $\hat{\mu}_0 = 1$ and $\hat{\mu}_c = s$ ($c \ne 0$), so $\Omega_d$ is invariant under permutations of the $d^2-1$ nonzero indices and decomposes orthogonally into the $(d^2-2)$-dimensional subspace orthogonal to $(0, 1,\dots,1)$ (eigenvalue $m_1(1-s)$) and the $2$-dimensional block $M_d(s)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:bell}}\label{sec:proof6}
+
+\begin{proof}
+\emph{(Part 1).} For $\lambda_1 \in (\frac{1}{2}, 1)$, set $w_k := \frac{\lambda_k}{1-\lambda_1} \ge 0$ ($k=2,3,4$), so $w_2+w_3+w_4 = 1$, and
+\[
+  \rho(\blam) = \sum_{k=2}^4 w_k\Bigl[\lambda_1\proj{\Phi^+} + (1-\lambda_1)\proj{\beta_k}\Bigr].
+\]
+The local Clifford unitaries $H\otimes H$ and $S\otimes S^\dagger$ fix $\ket{\Phi^+}$ (up to phase) and map $\ket{\Phi^-} \mapsto \ket{\Psi^+} \mapsto -i\ket{\Psi^-}$, so all three rank-$2$ states are locally unitarily equivalent to $\rho_{2, 2\lambda_1-1}$. Convexity and local unitary invariance of $\Esq$, combined with Theorem~\ref{thm:upper}(2) at $d=2$ and Wootters' identity $E_F(\rho(\blam)) = E_F(\rho_{2,2\lambda_1-1})$~\cite{Wootters1998}, yield $\Esq(\rho(\blam)) \le \Esq(\rho_{2,2\lambda_1-1}) < E_F(\rho(\blam))$.
+
+\emph{(Part 2).} The Pauli eigenvalues $t_Z \ge t_X \ge t_Y = 2\lambda_1 - 1 + 2\lambda_4 > 0$ are strictly positive. The inverse Walsh--Hadamard transform of $(1, \sqrt{t_Z}, \sqrt{t_X}, \sqrt{t_Y})$ has smallest component $\mu_4 = \frac{1}{4}(1 - \sqrt{t_Z} - \sqrt{t_X} + \sqrt{t_Y})$, which is nonnegative iff $1 + \sqrt{t_Y} \ge \sqrt{t_Z} + \sqrt{t_X}$, in which case $\cP_{\blam} = \cP_{\bmu}\circ\cP_{\bmu}$ is a valid CPTP factorization and Theorem~\ref{thm:weyl} applies directly.
+
+\emph{(Part 3).} Applying a local Clifford permutation fixes $\ket{\Phi^+}$ and moves any chosen $\lambda_a$ into the $\ket{\Phi^-}$ slot. Acting with bilateral CNOT ($\mathrm{CNOT}_{A_1\to A_2}\otimes\mathrm{CNOT}_{B_1\to B_2}$) on $\rho(\blam)^{\otimes 2}$ and measuring $Z_{A_2} Z_{B_2}$ is a $1$-way LOCC instrument; the even-parity outcome occurs with probability $p_0 = (\lambda_1+\lambda_a)^2 + (\lambda_b+\lambda_c)^2$ and leaves the control pair in $\rho(\blam^{(0)})$, while the odd-parity branch has nonnegative $\Esq \ge 0$. By additivity $2 \Esq(\rho(\blam)) = \Esq(\rho(\blam)^{\otimes 2})$ and LOCC monotonicity, $\Esq(\rho(\blam)) \ge \frac{1}{2}p_0 \Esq(\rho(\blam^{(0)}))$. Choosing $a=4$ (DEJMPS pairing) guarantees $\lambda_1^{(0)} > \lambda_1$ whenever $\lambda_1 > \frac{1}{2}$ with $\lambda_1^{(k)} \to 1$ monotonically~\cite{DEJMPS1996}, so after finitely many steps $1 - H(\blam^{(k)}) > 0$, yielding a strictly positive lower bound throughout $\lambda_1 \in (\frac{1}{2}, 1)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:asymptotics}}\label{sec:proof7}
+
+\begin{proof}
+\emph{(Part 1).} Fix $c \in (0, 1)$. For $E_R(\rho_{d,c}) = \log_2 d - S(G_{d,c})$, expanding $\lambda_0 = c + \frac{1-c}{d}$ and $(d-1)\lambda_1 = (1-c)(1-\frac{1}{d})$ gives $E_R(\rho_{d,c}) = c\log_2 d - h_2(c) + O(\frac{\log d}{d})$, while Theorem~\ref{thm:recovery} gives $\lim_{d\to\infty}\Delta_{\mathrm{rec}}(d,c) = -2\log_2(c^{3/2} + \sqrt{(1-c)(1-c^2)})$. For the upper bound, once $c > c^*(d) = O(1/d)$, Theorem~\ref{thm:duality}(4) gives $\Esq(\rho_{d,c}) \le E_F(\rho_{d,c}) = \frac{d\log_2(d-1)}{d-2}(F_{d,c}-1) + \log_2 d = c\log_2 d + O(\frac{\log d}{d})$. Combining lower and upper envelopes proves both the limit $c$ and the $O(1)$ bounds.
+
+\emph{(Part 2).} Fix $F \in (0, 1)$ and set $s := \sqrt{F} \in (0, 1)$. For $\rho_{\mathrm{iso}}^{(d)}(F)$, $1$-way hashing gives $\Esq(\rho_{\mathrm{iso}}^{(d)}(F)) \ge E_D(\rho_{\mathrm{iso}}^{(d)}(F)) \ge \max(0, \log_2 d - h_2(F) - (1-F)\log_2(d^2-1)) = (2F-1)_+\log_2 d + O(1)$, while $E_F(\rho_{\mathrm{iso}}^{(d)}(F)) = F\log_2 d + O(\frac{\log d}{d})$ by~\cite{TV2000}. In Theorem~\ref{thm:weyl} for $\rho_{\mathrm{iso}}^{(d)}(F)$, as $d \to \infty$, $p = \frac{d^2F-1}{d^2-1} = F + O(d^{-2})$, $s = \sqrt{F} + O(d^{-2})$, $m_0 = s + O(d^{-2})$, $(d^2-1)m_1 = 1-s + O(d^{-2})$, so
+\[
+  H(\bmu) = h_2(s) + (1-s)\log_2(d^2 - 1) + O\!\left(\frac{\log d}{d^2}\right) = 2(1-s)\log_2 d + h_2(s) + O\!\left(\frac{\log d}{d^2}\right).
+\]
+For $\Omega_d$, the $(d^2-2)$ degenerate eigenvalues $m_1(1-s) = \frac{(1-s)^2}{d^2} + O(d^{-4})$ contribute $-(1-s)^2\log_2\bigl(\frac{(1-s)^2}{d^2}\bigr) + O(\frac{\log d}{d^2}) = 2(1-s)^2\log_2 d - 2(1-s)^2\log_2(1-s) + O(\frac{\log d}{d^2})$, while the $2\times 2$ block $M_d(s)$ converges to
+\[
+  M_\infty(s) := \begin{pmatrix} s & s\sqrt{s(1-s)} \\ s\sqrt{s(1-s)} & s(1-s) \end{pmatrix},
+\]
+whose trace is $s(2-s)$ and determinant is $s^2(1-s)^2$, giving eigenvalues $\mu_\pm(s) = \frac{s}{2}(2-s\pm\sqrt{s(4-3s)})$. Thus
+\[
+  S(\Omega_d) = 2(1-s)^2\log_2 d + S_\infty(s) + O\!\left(\frac{\log d}{d^2}\right),
+\]
+where $S_\infty(s) = S(\Omega_\infty(s))$ is the entropy of the $3\times 3$ density matrix $\Omega_\infty(s) := (1-s)^2 \oplus M_\infty(s)$. Substituting into Theorem~\ref{thm:weyl}, the $\log_2 d$ coefficient is $1 + (1-s)^2 - 2(1-s) = s^2 = F$, yielding
+\[
+  E_{\mathrm{Weyl}}(\rho_{\mathrm{iso}}^{(d)}(F)) = F\log_2 d + \frac{1}{2}S_\infty(s) - h_2(s) + O\!\left(\frac{\log d}{d^2}\right).
+\]
+Comparing with $E_F(\rho_{\mathrm{iso}}^{(d)}(F)) = F\log_2 d + O(\frac{\log d}{d})$ gives $\limsup_{d\to\infty}[\Esq(\rho_{\mathrm{iso}}^{(d)}(F)) - E_F(\rho_{\mathrm{iso}}^{(d)}(F))] \le C_{\mathrm{Weyl}}(F) = \frac{1}{2}S_\infty(s) - h_2(s)$. Finally, because the off-diagonal entry $s\sqrt{s(1-s)}$ of $\Omega_\infty(s)$ is strictly positive for all $s \in (0,1)$, pinching $\Omega_\infty(s)$ to its diagonal $\diag((1-s)^2, s, s(1-s))$ strictly increases von Neumann entropy:
+\[
+  S_\infty(s) < H\!\left((1-s)^2,\; s(1-s),\; s\right) = h_2(s) + (1-s)h_2(s) = (2-s)h_2(s),
+\]
+where we used the grouping identity of Shannon entropy. Dividing by $2$ and subtracting $h_2(s)$ yields $C_{\mathrm{Weyl}}(F) < -\frac{s}{2}h_2(s) = -\frac{\sqrt{F}}{2}h_2(\sqrt{F}) < 0$.
+
+\emph{(Part 3).} Fix $d \ge 2$ and let $c = 1 - \varepsilon \to 1^-$. Then $\lambda_0(d, 1-\varepsilon) = 1 - \frac{d-1}{d}\varepsilon$ and $(d-1)\lambda_1(d, 1-\varepsilon) = \frac{d-1}{d}\varepsilon$, giving
+\[
+  S(G_{d, 1-\varepsilon}) = \frac{d-1}{d}\varepsilon\log_2\!\left(\frac{e d}{\varepsilon}\right) + O(\varepsilon^2).
+\]
+Replacing $\varepsilon$ by $1 - \sqrt{1-\varepsilon} = \frac{\varepsilon}{2} + O(\varepsilon^2)$ gives
+\[
+  S(G_{d, \sqrt{1-\varepsilon}}) = \frac{d-1}{2d}\varepsilon\log_2\!\left(\frac{2 e d}{\varepsilon}\right) + O(\varepsilon^2).
+\]
+Since $E_R(\rho_{d, 1-\varepsilon}) \le \Esq(\rho_{d, 1-\varepsilon}) \le E_R(\rho_{d, \sqrt{1-\varepsilon}})$ by Theorems~\ref{thm:duality} and~\ref{thm:upper}(3), dividing $\log_2 d - \Esq(\rho_{d,1-\varepsilon})$ by $\varepsilon\log_2(1/\varepsilon)$ yields the claimed asymptotic interval $[\frac{d-1}{2d}, \frac{d-1}{d}]$. In contrast, $E_F(\rho_{2, 1-\varepsilon}) = 1 - \frac{\varepsilon}{\ln 2} + O(\varepsilon^2)$ and for $d \ge 3$ and $c > c^*(d)$, $E_F(\rho_{d,1-\varepsilon}) = \log_2 d - \frac{(d-1)\log_2(d-1)}{d-2}\varepsilon$, both purely linear in $\varepsilon$.
+\end{proof}
+
+\section{Numerical verification and quantitative benchmarks}
+
+Every analytic identity, PSD/trace/marginal validity check, tripartite purification CMI calculation, exact rational M\"obius semigroup check, $4$-qubit bilateral-CNOT matrix transformation, and asymptotic law in Theorems~\ref{thm:duality}--\ref{thm:asymptotics} is implemented and verified offline in \texttt{verify.py} (bundled in \texttt{checks.zip}; standard library plus \texttt{numpy}/\texttt{scipy}, deterministic seeds, all seven suites passing in under two seconds with tolerances below $10^{-11}$ on all matrix identities).
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$d$ & $c$ & $E_R = E_D$ & $\mathrm{LB}$ (Thm.~\ref{thm:recovery}) & $\mathrm{UB}$ (Thm.~\ref{thm:upper}, $(d{+}1)$-dim) & $S_d$-mixed ($c{=}2/\pi$) & $E_R(\rho_{d,\sqrt{c}})$ & $E_F$ \\
+\midrule
+2 & 0.1000 & 0.00723 & 0.01016 & 0.02526 & --- & 0.07339 & 0.02527 \\
+2 & 0.5000 & 0.18872 & 0.21528 & 0.35276 & --- & 0.39912 & 0.35458 \\
+2 & $2/\pi$ & 0.31624 & 0.34317 & 0.50898 & \textbf{0.50178} & 0.52766 & 0.51308 \\
+2 & 0.8000 & 0.53100 & 0.55060 & 0.70188 & --- & 0.70188 & 0.72193 \\
+3 & 0.5000 & 0.33333 & 0.37519 & 0.61249 & --- & 0.67735 & 0.61437 \\
+3 & $2/\pi$ & 0.54394 & 0.58413 & 0.86243 & \textbf{0.84293} & 0.87991 & 0.86634 \\
+3 & 0.8000 & 0.88512 & 0.91275 & 1.14723 & --- & 1.14723 & 1.18512 \\
+4 & $2/\pi$ & 0.72296 & 0.77106 & 1.13240 & \textbf{1.10163} & 1.14594 & 1.13629 \\
+4 & 0.8000 & 1.15242 & 1.18443 & 1.47522 & --- & 1.47522 & 1.52451 \\
+5 & $2/\pi$ & 0.87089 & 0.92424 & 1.35076 & \textbf{1.31001} & 1.36020 & 1.35291 \\
+8 & 0.5000 & 0.78308 & 0.85450 & 1.36170 & --- & 1.45944 & 1.36238 \\
+8 & 0.8000 & 1.83970 & 1.87881 & 2.29632 & --- & 2.29632 & 2.34495 \\
+\bottomrule
+\end{tabular}
+\caption{Universal double strict separation $E_R = E_D < \mathrm{LB} \le \Esq(\rho_{d,c}) \le \mathrm{UB} < E_F$ across dimensions $d \in \{2,3,4,5,8\}$ (all values in bits, rounded to five decimal places). Bold entries show \status{NUMERICALLY VERIFIED} bulk tightening by the $S_d$-covariant mixed upper-bound family at $c = 2/\pi$.}
+\label{tab:double-sep}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$F$ & $c = 2F-1$ & $I_c^+$ & BXOR LB ($k=10$) & $E_{\mathrm{Weyl}}$ (Thm.~\ref{thm:weyl}) & $E_{\mathrm{triv}}$ & $E_F$ \\
+\midrule
+0.55 & 0.10 & 0.00000 & 0.00017 & 0.12851 & 0.14700 & 0.02527 \\
+0.65 & 0.30 & 0.00000 & 0.00877 & 0.22712 & 0.25560 & 0.15813 \\
+0.75 & 0.50 & 0.00000 & 0.05042 & 0.36101 & 0.39624 & 0.35458 \\
+0.85 & 0.70 & 0.15242 & 0.16984 & \textbf{0.54189} & 0.57621 & 0.59186 \\
+0.90 & 0.80 & 0.37251 & 0.37251 & \textbf{0.65732} & 0.68625 & 0.72193 \\
+0.92 & 0.84 & 0.47102 & 0.47102 & \textbf{0.71005} & 0.73551 & 0.77575 \\
+\bottomrule
+\end{tabular}
+\caption{Two-qubit isotropic states $\rho_{\mathrm{iso}}^{(2)}(F)$ (Theorems~\ref{thm:weyl} and~\ref{thm:bell}; values in bits, rounded to five decimal places). Here $I_c^+ = \max(0, 1 - H(\blam))$ and $E_{\mathrm{triv}} = 1 - \frac{1}{2}H(\blam)$. Bold entries strictly beat both $E_{\mathrm{triv}}$ and $E_F$.}
+\label{tab:iso2}
+\end{table}
+
+\section{Discussion and open frontier}
+
+Our results reveal that the squashed entanglement of symmetric dephased and Weyl-covariant states is governed by two dual operator mechanisms: (i) \emph{quantum affinity--Holevo duality} (Theorem~\ref{thm:duality}), which reduces the infinite-dimensional optimization over tripartite extensions of $\rho_{d,c}$ to maximizing the Holevo information of $d$ single-register states with prescribed pairwise affinity $c$, and (ii) \emph{Weyl--Heisenberg convolution splitting} (Theorem~\ref{thm:weyl}), which reduces channel-induced extensions of generalized Bell-diagonal states to the single $d^2 \times d^2$ symplectic Gram matrix $\Omega_d(\bmu,\bnu)$. Moreover, via $U\otimes U^*$ twirling $\cT(\rho_{d,c}) = \rho_{\mathrm{iso}}^{(d)}(F_{d,c})$, every upper bound on $\Esq(\rho_{d,c})$ automatically upper-bounds $\Esq(\rho_{\mathrm{iso}}^{(d)}(F_{d,c}))$, whereas Theorem~\ref{thm:weyl} gives strictly sharper upper bounds on isotropic states in the high-fidelity and high-dimensional regimes.
+
+\paragraph{Explicit \status{OPEN} frontier.}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Exact optimal measure for $d \ge 3$:} Determine the exact $d$-ary affinity--Holevo frontier $\Phi_{\mathrm{aff}}^{(d)}(c)$ for $d \ge 3$ and whether a $d$-dimensional analog of the $d=2$ periodized hyperbolic secant measure and Clifford saturation exists, together with the exact $O(1)$ constant $\lim_{d\to\infty}[\Esq(\rho_{d,c}) - c\log_2 d]$.
+\item \textbf{Exact endpoint scaling coefficients:} Pin down the exact near-pure logarithmic coefficient $\kappa_d = \lim_{\varepsilon\to 0^+}\frac{\log_2 d - \Esq(\rho_{d,1-\varepsilon})}{\varepsilon\log_2(1/\varepsilon)} \in [\frac{d-1}{2d}, \frac{d-1}{d}]$ and resolve whether $\Esq(\rho_{d,c})$ scales as $\Theta(c^2)$ or $\Theta(c^2\log(1/c))$ as $c \to 0^+$.
+\item \textbf{Interior rank-$4$ Bell-diagonal exact formula and unconditional slice non-constancy:} Determine exact $\Esq(\rho_{\mathrm{iso}}^{(2)}(F))$ and general rank-$4$ $\Esq(\rho(\blam))$, and prove $\Esq(\rho_{\mathrm{iso}}^{(2)}(F)) < \Esq(\rho_{2, 2F-1})$ without invoking the exact $d=2$ curve of~\cite{Gu2026}. Also determine $\lim_{d\to\infty} \Esq(\rho_{\mathrm{iso}}^{(d)}(F))/\allowbreak\log_2 d$ for $F \in (0, 1)$ (currently proved in $[(2F-1)_+, F]$).
+\item \textbf{Higher-dimensional cardinality non-attainment:} Determine whether $\Esq(\rho_{d,c})$ fails to be achieved by any finite-dimensional extension for every $d \ge 3$ and $c \in (0, 1)$, extending~\cite{AS2026} beyond qubits.
+\end{enumerate}
+
+\section{Conclusion}
+
+We have lifted the squashed entanglement analysis of dephased Bell pairs from a single two-qubit one-parameter curve~\cite{Gu2026} to a general finite-dimensional mathematical framework encompassing arbitrary-$d$ dephased maximally entangled states, maximally correlated states, isotropic states, and general Bell-diagonal states. Exact affinity--Holevo duality, twirled Petz recovery lower bounds, $(d+1)$-dimensional instability extensions, M\"obius partition renormalization, and Weyl--Heisenberg convolution splitting combine to prove universal double strict separation $E_D = E_R < \Esq < E_F$ across all $d \ge 2$ and $c \in (0, 1)$, universal separation $\Esq < E_F$ throughout the entangled two-qubit Bell-diagonal tetrahedron, and sharp high-dimensional asymptotic laws.
+
+\paragraph{Scope and assistance.}
+Theorems~\ref{thm:duality}--\ref{thm:asymptotics} and the universal double strict separation corollary are proved analytically in Section~5. The bulk tightening of the $S_d$-covariant mixed upper-bound family over the $(d+1)$-dimensional extension (Table~\ref{tab:double-sep}) is \status{NUMERICALLY VERIFIED}, while the exact $d \ge 3$ optimal measure and $O(1)$ constant, endpoint scaling constants, interior rank-$4$ Bell-diagonal exact formula and self-contained slice non-constancy, and higher-dimensional cardinality non-attainment remain \status{OPEN} (Section~7). This preprint generalizes the two-qubit base preprint \texttt{dephased-bell-squashing} (\texttt{Q100-74})~\cite{Gu2026}; whereas that earlier two-qubit base preprint carries a Lean~4 audit, the new arbitrary-dimension theorems in this preprint are checked by the accompanying deterministic offline Python verification script (\texttt{checks.zip}) and have not yet been formalized in Lean~4. An AI research assistant (Antigravity / Gemini, with independent adversarial blind audit) assisted with analytical derivations, counterexample testing, literature comparison, manuscript preparation, and construction of the verification bundle; Jinfu Gu retains final scientific responsibility. This review preprint has not been externally peer reviewed.
+
+\begin{thebibliography}{99}
+\bibitem{CW2004} M.~Christandl and A.~Winter, \emph{``Squashed entanglement''---An additive entanglement measure}, J.\ Math.\ Phys.\ \textbf{45}, 829--840 (2004).
+\bibitem{BCY2011} F.~G.~S.~L.~Brand\~ao, M.~Christandl, and J.~Yard, \emph{Faithful squashed entanglement}, Commun.\ Math.\ Phys.\ \textbf{306}, 805--830 (2011).
+\bibitem{AS2026} R.~G.~Ahmed and G.~Smith, \emph{No cardinality bound for squashed entanglement}, \href{https://arxiv.org/abs/2609.14031v2}{arXiv:2609.14031v2} (2026).
+\bibitem{Gu2026} J.~Gu, \emph{The squashed entanglement of a dephased Bell pair}, Review preprint (\texttt{Q100-74} / \texttt{dephased-bell-squashing}, December 2026).
+\bibitem{TGW2014} M.~Takeoka, S.~Guha, and M.~M.~Wilde, \emph{The squashed entanglement of a quantum channel}, IEEE Trans.\ Inf.\ Theory \textbf{60}, 4987--4998 (2014).
+\bibitem{TV2000} B.~M.~Terhal and K.~G.~H.~Vollbrecht, \emph{Entanglement of formation for isotropic states}, Phys.\ Rev.\ Lett.\ \textbf{85}, 2625--2628 (2000).
+\bibitem{Rains1999} E.~M.~Rains, \emph{Bound on distillable entanglement}, Phys.\ Rev.\ A \textbf{60}, 179--184 (1999).
+\bibitem{VP1998} V.~Vedral and M.~B.~Plenio, \emph{Entanglement measures and purification procedures}, Phys.\ Rev.\ A \textbf{57}, 1619--1633 (1998).
+\bibitem{JRSWW2018} M.~Junge, R.~Renner, D.~Sutter, M.~M.~Wilde, and A.~Winter, \emph{Universal recovery maps and approximate sufficiency of quantum relative entropy}, Ann.\ Henri Poincar\'e \textbf{19}, 2955--2978 (2018).
+\bibitem{Wootters1998} W.~K.~Wootters, \emph{Entanglement of formation of an arbitrary state of two qubits}, Phys.\ Rev.\ Lett.\ \textbf{80}, 2245--2248 (1998).
+\bibitem{DEJMPS1996} D.~Deutsch, A.~Ekert, R.~Jozsa, C.~Macchiavello, S.~Popescu, and A.~Sanpera, \emph{Quantum privacy amplification and the security of quantum cryptography over noisy channels}, Phys.\ Rev.\ Lett.\ \textbf{77}, 2818--2821 (1996) (cited solely for the bilateral-CNOT Bell-diagonal recurrence).
+\bibitem{Shirokov2016} M.~E.~Shirokov, \emph{Squashed entanglement in infinite dimensions}, J.\ Math.\ Phys.\ \textbf{57}, 032203 (2016).
+\end{thebibliography}
+
+\end{document}

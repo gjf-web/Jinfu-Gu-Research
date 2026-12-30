@@ -1,0 +1,634 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype,booktabs,enumitem,array}
+\usepackage[margin=23mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{
+  pdftitle={Generalized Reference-Space Transport Geometry for Non-Uniform, Multi-Target, and Noisy Quantum Partial Search},
+  pdfauthor={Jinfu Gu}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{corollary3C}{Corollary 3C}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Reop}{\operatorname{Re}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\braket}[2]{\langle #1\mid #2\rangle}
+\newcommand{\ketbra}[2]{\lvert #1\rangle\langle #2\rvert}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Ntilde}{\widetilde{N}}
+\newcommand{\Ptilde}{\widetilde{\mathcal{P}}}
+\newcommand{\btilde}{\widetilde{b}}
+\newcommand{\Heff}{H_{\mathrm{eff}}}
+\newcommand{\hmin}{h_{\min}}
+\newcommand{\hdom}{h_{\mathrm{dom}}}
+\newcommand{\hrest}{h_{\mathrm{rest}}}
+\newcommand{\Nmax}{\widetilde{N}_{\max}}
+\newcommand{\Nmin}{\widetilde{N}_{\min}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title{Generalized Reference-Space Transport Geometry for Non-Uniform, Multi-Target, and Noisy Quantum Partial Search}
+\author{Jinfu Gu}
+\date{\small Review preprint \quad 30 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We generalize Reference-Space Transport Geometry from uniform equal-size blocks with a single marked item and an ideal oracle (\texttt{PA11} \cite{Gu2026}) to arbitrary non-uniform block partitions $\mathcal{P}=(B_1,\dots,B_K)$ of sizes $(N_1,\dots,N_K)$, arbitrary block-specific multi-target counts $(m_1,\dots,m_K)$, and noisy or stochastically faulty quantum oracles. First, we establish an exact single-query factorization in the subset-configuration reference space proving that arbitrary non-uniform block sizes and uneven multi-target densities collapse identically onto a single vector of effective block sizes $\Ntilde_k := N_k/m_k$ with per-block query angles $h_k := 2\arcsin(\Ntilde_k^{-1/2})$. Lifting arbitrary dilated query circuits with inter-query isometries, growing ancillas, and coherent query masking into the interaction picture yields a continuous $K$-block dynamical law with pairwise orthogonal block-mean velocities and exact per-block speed caps. Combining global strict convexity of $\arccos^2(x)$ on $[-1,1]$ with a metric-weighted integrated-speed barrier and exact piecewise-$\arcsin$ fractional-knapsack integration produces a fully non-asymptotic finite-size lower bound (Theorem~\ref{thm:transport}(1B)) alongside an exact weighted 2-superblock converse (Theorem~\ref{thm:transport}(1C)). Second, we construct Reweighted Block-Masked Grover--Radhakrishnan--Korepin search (\texttt{RBM-GRK}), which inserts a zero-query Householder block-reweighting unitary between non-uniform global amplification and parallel block-masked local amplification, proving an exact leading-order $\ell_2$-moment saving $\max_{q\ge 0}\bigl[\sqrt{\Ntilde^{-1}\sum_k \Ntilde_k^2\sin^2(\min(\pi/2,2q/\sqrt{\Ntilde_k}))}-q\bigr]$ (Theorem~\ref{thm:rbm}(2A)). This yields exact leading-order tightness in both the equal-density regime ($\Ntilde_k=\btilde$ for arbitrary physical sizes $N_k=m_k\btilde$) and across a sharp dominant-block phase transition at $\Nmax=\Ntilde/2$, where Dominant-Block Exclusion attains the exact constant $\frac{\pi}{4}\sqrt{\Ntilde-\Nmax}$ while naive global GRK fails by an unbounded factor $\sqrt{\Ntilde/(\Ntilde-\Nmax)}$, together with strict algorithmic separations over naive equal-query GRK, throttled block-weighted GRK, and un-reweighted block-masked GRK (Theorem~\ref{thm:rbm}(2B)). Third, we extend Reference-Space Transport Geometry to open-system noisy oracles, proving an exact $(1-p)^{-1}$ coherent degradation bound for arbitrary $x$-independent mixture channels via Stinespring-dilated conditioning and the exact convex envelope threshold $\delta_*\approx 0.15542113$ of $\arccos(\sqrt{\delta})$ (Theorem~\ref{thm:noisy}(3A)), together with an unheralded purity-penalized blank-reference barrier $\Omega\bigl(\frac{p}{1-p}(\Ntilde-\Nmax)\bigr)$ that pinpoints the noise-induced quadratic-to-linear collapse threshold $p_c(\Ptilde)=\Theta\bigl((\Ntilde-\Nmax)^{-1/2}\bigr)$ (Theorem~\ref{thm:noisy}(3B)).
+\end{abstract}
+
+\section{Introduction}
+
+Grover's unstructured search \cite{Grover1996} locates a single marked address among $N$ items in $\frac{\pi}{4}\sqrt{N}$ oracle queries, which is optimal to the exact leading constant. When the database $\mathcal{X}=\bigsqcup_{k=1}^K B_k$ is partitioned into $K\ge 2$ known blocks and only the identity of the block containing the marked item(s) is required---\emph{quantum partial search}---Grover, Radhakrishnan, and Korepin (GRK) \cite{GR2005,Korepin2005,KG2006} showed that for $K$ equal blocks of size $b=N/K$ and a single marked item, an explicit sequence of global and local Grover iterations saves $(\frac{\sqrt{3}}{2}-\frac{\pi}{6})\sqrt{b}\approx 0.342427\sqrt{b}$ queries in the iterated limit $b\to\infty$ followed by $K\to\infty$. In our prior work \texttt{PA11} \cite{Gu2026}, we introduced \emph{Reference-Space Transport Geometry} and formally verified in Lean~4 that this GRK saving is optimal at leading order against arbitrary inter-query unitaries, arbitrary ancillas, and dilated/adaptive query schedules, both for every fixed $K\ge 2$ (yielding $S_K/2$) and uniformly across all error tolerances $\delta\in[0,\delta_0]$ in the joint limit $K,b\to\infty$.
+
+However, the \texttt{PA11} framework was structurally locked to three strong symmetry assumptions: (i)~strictly uniform block sizes $N_1=\dots=N_K=b$, (ii)~a single unique marked item ($m=1$), and (iii)~an ideal noiseless oracle ($p=0$). In realistic structured search problems---hierarchical databases with uneven cluster sizes, search over unevenly populated target classes, or NISQ-era imperfect oracles---all three assumptions break simultaneously. Existing extensions of GRK to multiple targets (Choi and Korepin \cite{CK2007}) or uneven target distributions (Zhang and Korepin \cite{ZK2018}) construct perturbative schedules restricted to standard equal-block GRK ansatzes and provide no matching information-theoretic query lower bounds for general quantum circuits. Conversely, noisy-oracle lower bounds (Regev and Schiff \cite{RS2008}; Rosmanis \cite{Rosmanis2024}) address only full unstructured search and do not resolve how partial-search savings, block-size heterogeneity, or dominant-block exclusion interact with oracle noise.
+
+\paragraph{Central Question.}
+\emph{For an arbitrary partition $\mathcal{P}=(B_1,\dots,B_K)$ of sizes $(N_1,\dots,N_K)$, arbitrary block-specific multi-target counts $(m_1,\dots,m_K)$, and noisy/faulty oracle access with failure rate $p\in[0,1)$, what are the universal information-theoretic query limits of quantum partial search under arbitrary inter-query operations and ancillas, what quantum schedules attain or approach these limits, and where do sharp heterogeneity-induced and noise-induced phase transitions occur?}
+
+\subsection*{Main Contributions and Comparison to Prior Work}
+Tables~\ref{tab:contributions} and~\ref{tab:prior} summarize our main theorems, verification status, and relation to prior work.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{29mm}
+  >{\raggedright\arraybackslash}p{63mm}
+  >{\raggedright\arraybackslash}p{31mm}
+  >{\raggedright\arraybackslash}p{30mm}@{}}
+\toprule
+Contribution & Precise Statement / Formula & Conditions & Status \& Evidence \\
+\midrule
+\textbf{Effective-Size Unification \& Orthogonal Velocity Law} (Lem.~\ref{lem:factorization}, Thm.~\ref{thm:transport}(1A)) &
+Single-query exact factorization $R_y=S_y\exp(h_k J_y)$ with $h_k=2\arcsin(\Ntilde_k^{-1/2})$, $\Ntilde_k:=N_k/m_k$; continuous interaction-picture block-mean curves satisfy $\braket{\dot{\tilde{\mu}}_j}{\dot{\tilde{\mu}}_k}=0$ ($j\ne k$) and $\|\dot{\tilde{\mu}}_k\|\le h_k\sqrt{1-\|\tilde{\mu}_k\|^2}$. &
+Any $K\ge 2$, $1\le m_k<N_k$, any \texttt{DilatedCircuit} with arbitrary ancillas \& masked queries. &
+\texttt{[PROVED]} Sec.~\ref{sec:proof-1a}; \texttt{[NUMERICALLY VERIFIED]} \texttt{verify.py} Suites~1--2 ($10^{-16}$ precision). \\
+\addlinespace[4pt]
+\textbf{Fractional-Knapsack Two-Clock Lower Bound} (Thm.~\ref{thm:transport}(1B)) &
+Non-asymptotic bound via global strict convexity of $\arccos^2(x)$ ($f''\ge 2/3$) and closed-form piecewise-$\arcsin$ knapsack barrier $T-s\ge\int_0^{Y(T)}G_{\Ptilde,L}(F)^{-1/2}\dd F$; yields $\Delta Q_{\mathrm{opt}}\le\Delta Q_{\mathrm{Knap}}(\Ptilde)\le (\frac{\sqrt{3}}{2}-\frac{\pi}{6})\sqrt{\Nmax}$. &
+Any $\Ptilde=(\Ntilde_1,\dots,\Ntilde_K)$, any $\delta\in[0,1)$; exact reduction to \texttt{PA11} as $\Ntilde_k\equiv\btilde$. &
+\texttt{[PROVED]} Sec.~\ref{sec:proof-1b}; \texttt{[NUMERICALLY VERIFIED]} \texttt{verify.py} Suites~2--4. \\
+\addlinespace[4pt]
+\textbf{Weighted Coarsening \& Dominant-Block Exact Converse} (Thm.~\ref{thm:transport}(1C)) &
+Exact 2-superblock bound $h(\min(\Ntilde_1,\Ntilde-\Ntilde_1))\,T\ge \frac{\pi}{2}-\sqrt{2}\arccos(1-\min(\epsilon_2/\sqrt{2},1))$, and exact equal-density fixed-$K$ converse $h(\btilde)T\ge S_K-\sqrt{K}\arccos(1-\min(\epsilon_K/\sqrt{K},1))$. &
+Any $\Ptilde$, any $\delta\in[0,1]$; exact match to \texttt{PA11} Theorem~2 when $\Ntilde_k=\btilde$. &
+\texttt{[PROVED]} Sec.~\ref{sec:proof-1c}; \texttt{[NUMERICALLY VERIFIED]} \texttt{verify.py} Suites~3--4A. \\
+\addlinespace[4pt]
+\textbf{\texttt{RBM-GRK} \& Imbalance Phase Transition} (Thm.~\ref{thm:rbm}(2A--2B)) &
+Zero-query Householder block-reweighting $+$ parallel block-masked local Grover achieves $\ell_2$ saving $\max_{q\ge 0}\bigl[\bigl(\Ntilde^{-1}\sum_k \Ntilde_k^2\allowbreak\sin^2(\min(\pi/2,\allowbreak 2q/\sqrt{\Ntilde_k}))\bigr)^{1/2}-q\bigr]$; exact dominant-block transition at $\Nmax=\Ntilde/2$ with exact constant $\frac{\pi}{4}\sqrt{\Ntilde-\Nmax}$; strict separations over naive GRK, \texttt{BW-GRK}, and \texttt{NIBM-GRK}. &
+Any $\Ptilde$; exact leading-order optimality in equal-density and dominant-block phases. &
+\texttt{[PROVED]} Sec.~\ref{sec:proof-2}; \texttt{[NUMERICALLY VERIFIED]} \texttt{verify.py} Suite~4 ($K=2,\dots,100$). \\
+\addlinespace[4pt]
+\textbf{Noisy \& Faulty Oracle Transport Bounds} (Thm.~\ref{thm:noisy}(3A--3B), Cor.~3C) &
+Coherent bound $T\ge (1-p)^{-1}Q_{\mathrm{LB}}(\Ptilde;\delta)$ for all $x$-independent mixture channels $\mathcal{M}_S^{(p)}$ (exact convex-envelope threshold $\delta_*\approx 0.15542113$); unheralded purity-penalized decoherence collapse $T\ge \frac{p}{2(1-p)}\Gamma(\frac{1}{2},\delta)^2(\Ntilde-\Nmax)$; crossover at $p_c(\Ptilde)=\Theta((\Ntilde-\Nmax)^{-1/2})$. &
+Any $\Ptilde$, $p\in[0,1)$, $\delta\in[0,1)$; exact density-matrix identity $\Tr[\rho_t^2]-\Tr[\rho_{t+1}^2]=p(1-p)\|O_S\rho_t O_S-\rho_t\|_F^2$. &
+\texttt{[PROVED]} Sec.~\ref{sec:proof-3}; \texttt{[NUMERICALLY VERIFIED]} \texttt{verify.py} Suite~5 ($10^{-16}$ purity check). \\
+\bottomrule
+\end{tabular}
+\caption{Summary of main analytical theorems, regimes, and offline numerical verification coverage.}
+\label{tab:contributions}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{29mm}
+  >{\raggedright\arraybackslash}p{41mm}
+  >{\raggedright\arraybackslash}p{34mm}
+  >{\raggedright\arraybackslash}p{49mm}@{}}
+\toprule
+Primary Work & Prior Result & Changed / Relaxed Assumptions & Advance in This Paper \\
+\midrule
+Grover \& Radhakrishnan (2005) \cite{GR2005} &
+Partial search on $K$ equal blocks of size $b$; $\Omega(\sqrt{N}-O(\sqrt{b}))$ lower bound without sharp constant. &
+Equal blocks, $m=1$, noiseless, loose constant. &
+General non-uniform $(N_k)$, multi-target $(m_k)$, noisy oracles, exact constants \& phase transitions. \\
+\addlinespace[4pt]
+Korepin (2005) \cite{Korepin2005}; Korepin \& Grover (2006) \cite{KG2006} &
+Optimized equal-block GRK schedule attaining saving $(\frac{\sqrt{3}}{2}-\frac{\pi}{6})\sqrt{b}$; no general circuit lower bound. &
+Equal blocks, $m=1$, noiseless, upper bound only. &
+Matching lower bounds (Thm.~\ref{thm:transport}) $+$ \texttt{RBM-GRK} zero-query Householder reweighting for unequal blocks (Thm.~\ref{thm:rbm}). \\
+\addlinespace[4pt]
+Choi \& Korepin (2007) \cite{CK2007}; Zhang \& Korepin (2018) \cite{ZK2018} &
+GRK-type schedules for multiple targets (even and uneven distributions across equal blocks). &
+Equal physical blocks, noiseless, fixed GRK ansatz, no general converse. &
+Exact effective-size unification $\Ntilde_k=N_k/m_k$, general circuit converse, and strict $\ell_2$ upgrade via \texttt{RBM-GRK}. \\
+\addlinespace[4pt]
+Regev \& Schiff (2008) \cite{RS2008}; Rosmanis (2023, 2024) \cite{Rosmanis2024} &
+Full unstructured search under faulty / depolarizing oracles: $\Omega(pN)$ and $\widetilde{\Theta}(\max\{pN,\sqrt{N}\})$. &
+Full search only ($K=N$, single item), no block partial search or exact partial-search constants. &
+Exact noisy partial-search transport bounds uniting $(1-p)^{-1}Q_{\mathrm{LB}}$ with $\Omega(\frac{p}{1-p}(\Ntilde-\Nmax))$ collapse. \\
+\addlinespace[4pt]
+Gu (\texttt{PA11}, Lean~4) \cite{Gu2026} &
+Reference-Space Transport Geometry; exact matching converse $S_K/2$ and $(\frac{\sqrt{3}}{2}-\frac{\pi}{6})\sqrt{b}$ for uniform single-target noiseless partial search. &
+Uniform blocks $N_k=b$, $m_k=1$, ideal oracle $p=0$. &
+Generalizes the entire transport geometry to arbitrary $(N_k,m_k,p)$, unifying block heterogeneity, multi-target density, and oracle noise while preserving exact reduction to \texttt{PA11}. \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of prior literature and the generalizations proved in this work.}
+\label{tab:prior}
+\end{table}
+
+\section{Mathematical Setup}
+
+\subsection{Non-Uniform Multi-Target Block Partitions}
+
+Let $\mathcal{X}=\bigsqcup_{k=1}^K B_k$ be a finite address space partitioned into $K\ge 2$ known disjoint blocks of arbitrary sizes $N_k:=|B_k|\ge 2$, with total database size $N:=\sum_{k=1}^K N_k$. Each block $B_k$ is assigned a known target multiplicity $m_k\in\{1,\dots,N_k-1\}$. The promise of the \emph{generalized partial search problem} $\mathrm{PS}(\mathcal{P},\mathbf{m})$ is that an unknown unique target block $k^*\in\{1,\dots,K\}$ contains an unknown subset $S\in\mathcal{M}_{k^*}:=\binom{B_{k^*}}{m_{k^*}}$ of exactly $m_{k^*}$ marked items, while all other blocks $B_j$ ($j\ne k^*$) contain zero marked items. Let $L_k:=|\mathcal{M}_k|=\binom{N_k}{m_k}$.
+
+We define the \emph{effective block sizes} (inverse target densities) and associated global parameters:
+\begin{align}\label{eq:eff-params}
+\Ntilde_k &:= \frac{N_k}{m_k} > 1, \qquad
+\Ntilde := \sum_{k=1}^K \Ntilde_k, \qquad
+p_k := \frac{\Ntilde_k}{\Ntilde}, \nonumber\\
+h_k &:= 2\arcsin\!\left(\frac{1}{\sqrt{\Ntilde_k}}\right) = 2\arcsin\!\left(\sqrt{\frac{m_k}{N_k}}\right) \in (0,\pi).
+\end{align}
+Without loss of generality we order blocks so that $\Ntilde_1 \ge \Ntilde_2 \ge \dots \ge \Ntilde_K > 1$, equivalently $h_1 \le h_2 \le \dots \le h_K$. We denote $\Nmax:=\Ntilde_1$, $\Nmin:=\Ntilde_K$, $\hmin:=h_1$, and define the \emph{harmonic effective rate} and normalized inverse-speed weights:
+\begin{equation}\label{eq:harmonic}
+\Heff := \left(\sum_{k=1}^K \frac{1}{h_k^2}\right)^{-1/2}, \qquad
+\omega_k := \frac{\Heff^2}{h_k^2}, \qquad
+\sum_{k=1}^K \omega_k = 1.
+\end{equation}
+Note that $h_k = \frac{2}{\sqrt{\Ntilde_k}}(1 + O(\Ntilde_k^{-1}))$, so $\Heff^{-1} = \frac{\sqrt{\Ntilde}}{2}(1 - O(\Nmin^{-1}))$ and $\omega_k = p_k(1 + O(\Nmin^{-1}))$.
+
+\subsection{Dilated Query Circuit Model (Preserving \texttt{PA11})}
+
+For each marked configuration $S\in\mathcal{M}:=\bigsqcup_{k=1}^K \mathcal{M}_k$, the standard membership XOR oracle acts on $\mathcal{H}_{\mathrm{work}} = \mathcal{H}_{\mathrm{anc}}\otimes\C^{\mathcal{X}}\otimes\C^2$ by $O_S^{\mathrm{XOR}}\ket{a,y,t} = \ket{a,y,t\oplus \mathbf{1}_{y\in S}}$. Passing to the response-qubit Hadamard basis $\{\ket{+},\ket{-}\}$ decomposes $O_S^{\mathrm{XOR}}$ into $+I$ on $\ket{+}$ and the phase oracle $O_S = I - 2\Pi_S$ (where $\Pi_S := \sum_{x\in S} \ketbra{x,-}{x,-}$) on $\ket{-}$. Following the \texttt{PA11} \texttt{DilatedCircuit} and \texttt{DilatedBudget} formalism (\texttt{CoherentCore.lean}, \texttt{GlobalClockCore.lean} \cite{Gu2026}), a $T$-query \emph{dilated quantum algorithm} consists of:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item An initial unit vector $\ket{\psi_0}\in\mathcal{H}_0$;
+\item Arbitrary inter-query isometries $U_t:\mathcal{H}_{t-1}\to\mathcal{H}_t$ ($t=1,\dots,T$, permitting arbitrary ancilla allocation and reversible workspace computation);
+\item At each query step $t$, an optional coherent query mask \texttt{run\_t} (bypassing the oracle on chosen ancilla branches, equivalently routing those branches to $\ket{+}$) interleaved with $O_S^{\mathrm{XOR}}$;
+\item A terminal $K$-outcome block-identification POVM $\{M_1,\dots,M_K\}$ on $\mathcal{H}_T$ satisfying the worst-case error bound
+\begin{equation}\label{eq:worst-err}
+\forall k\in\{1,\dots,K\},\;\forall S\in\mathcal{M}_k:\qquad
+1 - \bra{\psi_T(S)}M_k\ket{\psi_T(S)} \le \delta.
+\end{equation}
+\end{enumerate}
+Let $Q(\mathcal{P},\mathbf{m};\delta)$ denote the minimum integer $T$ admitting such a dilated circuit. In Theorem~\ref{thm:noisy} below, we extend this model to CPTP noisy oracle channels replacing $O_S^{\mathrm{XOR}}$ at every query step.
+
+\section{Main Results}
+
+\begin{theorem}[Universal Non-Uniform \& Multi-Target Block Reference-Space Transport Lower Bound, \textup{\texttt{[PROVED]}}]\label{thm:transport}
+Let $\mathcal{P}=(B_1,\dots,B_K)$ ($K\ge 2$) have arbitrary sizes $(N_1,\dots,N_K)$ and target counts $(m_1,\dots,m_K)$ with $1\le m_k < N_k$ and sorted effective sizes $\Ntilde_1\ge\dots\ge\Ntilde_K>1$. Every $T$-query dilated algorithm achieving worst-case error at most $\delta\in[0,1)$ (in fact, $\omega$-weighted average error $\delta_\omega:=\sum_{k=1}^K \omega_k \delta_k \le \delta$) satisfies the following three non-asymptotic bounds simultaneously:
+
+\begin{enumerate}[label=\textbf{(1\Alph*)},leftmargin=2.8em,itemsep=4pt]
+\item \textbf{Orthogonal Block-Velocity Transport Law.}
+There exist continuous, piecewise-$C^\infty$ curves $\ket{\tilde{\mu}_1(\tau)},\dots,\ket{\tilde{\mu}_K(\tau)}\in\mathcal{H}_T$ on $\tau\in[0,T]$ representing the interaction-picture block-mean states $\ket{\hat{\mu}_k(t)} = L_k^{-1}\sum_{S\in\mathcal{M}_k}\ket{\psi_t(S)}$, starting at $\ket{\tilde{\mu}_k(0)}=\ket{e_0}$ for all $k$, such that on every open interval $(t,t+1)$:
+\begin{align}\label{eq:orth-vel}
+\braket{\dot{\tilde{\mu}}_j(\tau)}{\dot{\tilde{\mu}}_k(\tau)} &= 0 && (\forall j\ne k), \nonumber\\
+\|\dot{\tilde{\mu}}_k(\tau)\| &= h_k \hat{\rho}_k(\tau) \le h_k\sqrt{1 - \|\tilde{\mu}_k(\tau)\|^2} && (\forall k\in\{1,\dots,K\}).
+\end{align}
+
+\item \textbf{Non-Asymptotic Fractional-Knapsack Two-Clock Lower Bound.}
+Define the convex piecewise-linear cost function
+\[
+C(u):=\min\left\{\sum_{k=1}^K h_k^{-2} t_k : t_k\in[0,1],\; \sum_{k=1}^K h_k^{-4} t_k \ge u\right\}
+\]
+(solved greedily by filling blocks in order $k=1,2,\dots,K$), and set $G_{\Ptilde,L}(F):=(1-L^2)\Heff^{-2}-C(F^2)$. For any $L\in[0,1]$ and $Y\ge 0$ with $C(Y^2)\le (1-L^2)\Heff^{-2}$, define the closed-form piecewise-$\arcsin$ local arc time
+\begin{align}\label{eq:knapsack-arc}
+I_{\Ptilde}(Y,L) &:= \int_0^Y \frac{\dd F}{\sqrt{(1-L^2)\Heff^{-2} - C(F^2)}} \nonumber\\
+&\phantom{:}= \sum_{j=1}^{j(Y)} \frac{1}{h_j}\left[\arcsin\!\left(\frac{h_j F_j}{\sqrt{A_j(L)}}\right) - \arcsin\!\left(\frac{h_j F_{j-1}}{\sqrt{A_j(L)}}\right)\right],
+\end{align}
+where $u_j:=\min\bigl(Y^2,\sum_{i=1}^j h_i^{-4}\bigr)$, $F_j:=\sqrt{u_j}$, $c_{j-1}:=\sum_{i=1}^{j-1} h_i^{-2}$, and $A_j(L):=(1-L^2)\Heff^{-2}-c_{j-1}+h_j^2 u_{j-1}$ (with $I_{\Ptilde}(0,L):=0$ for all $L\in[0,1]$, and convergent improper boundary value $\arcsin(1)=\pi/2$ when $C(Y^2)=(1-L^2)\Heff^{-2}$). Then there exist $t\in[0,1]$ and $Y\ge 0$ obeying the joint Cauchy--Schwarz terminal constraint
+\begin{equation}\label{eq:terminal-cs}
+t \le t_{\max}(Y,\delta) := \min\!\left\{1,\; \Heff^2\sqrt{Y^2 + \hmin^{-4}} + \sqrt{1 + \frac{\Heff^2}{\hmin^2}}\,\sqrt{\delta_\omega}\right\}
+\end{equation}
+such that
+\begin{equation}\label{eq:thm1b-bound}
+T \;\ge\; \frac{1}{\Heff}\arccos\!\bigl(\min\{1,\; t + \Heff^2 Y\}\bigr) \;+\; I_{\Ptilde}\!\bigl(Y,\; \max\{t - \Heff^2 Y,\, 0\}\bigr).
+\end{equation}
+Consequently, in any dispersed sequence with $\Nmax/\Ntilde\to 0$ and $\Nmin\to\infty$, the leading-order query saving over full effective search $\frac{1}{2}\sqrt{\Ntilde}\arccos\sqrt{\delta}$ is universally bounded at $\delta=0$ by
+\begin{equation}\label{eq:knap-saving}
+\frac{\pi}{4}\sqrt{\Ntilde} - Q(\mathcal{P},\mathbf{m};0) \;\le\; \Delta Q_{\mathrm{Knap}}(\Ptilde) + O\!\left(\frac{\Nmax}{\sqrt{\Ntilde}} + \frac{\sqrt{\Ntilde}}{\Nmin}\right),
+\end{equation}
+where $\Delta Q_{\mathrm{Knap}}(\Ptilde) := \frac{4}{\sqrt{\Ntilde}} Y_* - \int_0^{Y_*}\frac{\dd F}{\sqrt{\Ntilde/4 - C_{\mathrm{asym}}(F^2)}}$ with $Y_*$ determined by $C_{\mathrm{asym}}(Y_*^2)=\frac{3}{16}\Ntilde$ (equivalently $G_{\mathrm{asym}}(Y_*)=\Ntilde/16$). In particular, $\Delta Q_{\mathrm{Knap}}(\Ptilde)\le \bigl(\frac{\sqrt{3}}{2}-\frac{\pi}{6}\bigr)\sqrt{\Nmax}$ universally, with equality when all $\Ntilde_k$ are equal.
+
+\item \textbf{Weighted 2-Superblock Coarsening \& Exact Equal-Density Converse.}
+Let $\epsilon_K(\delta):=(\sqrt{K}+\sqrt{K/(K-1)})\sqrt{\delta}$ denote the \texttt{PA11} error radius (\texttt{errorRadius K $\delta$}), and $S_K$ the exact \texttt{PA11} two-segment constant (\texttt{sharpTime K}). Then:
+\begin{enumerate}[label=\arabic*.,leftmargin=1.8em,itemsep=2pt]
+\item \emph{(Universal 2-Superblock Dominant-Block Bound)} For \textbf{every} partition $(\mathcal{P},\mathbf{m})$ and every $\delta\in[0,1]$, with $\hdom:=2\arcsin\bigl(\min(\Ntilde_1,\Ntilde-\Ntilde_1)^{-1/2}\bigr)$:
+\begin{equation}\label{eq:dom-converse}
+\hdom\, T \;\ge\; \frac{\pi}{2} - \sqrt{2}\arccos\!\left(1 - \min\!\left\{\frac{\epsilon_2(\delta)}{\sqrt{2}},\,1\right\}\right) \;\ge\; \frac{\pi}{2} - 4\sqrt{\epsilon_2(\delta)}.
+\end{equation}
+\item \emph{(Exact Equal-Density Fixed-$K$ Bound)} Whenever $\Ntilde_1=\dots=\Ntilde_K=\btilde$ (allowing arbitrary unequal physical sizes $N_k=m_k\btilde$), for every fixed $K\ge 2$ and $\delta\in[0,1]$:
+\begin{equation}\label{eq:equal-density-converse}
+2\arcsin(\btilde^{-1/2})\, T \;\ge\; S_K - \sqrt{K}\arccos\!\left(1 - \min\!\left\{\frac{\epsilon_K(\delta)}{\sqrt{K}},\,1\right\}\right) \;\ge\; S_K - 2\sqrt{2K\epsilon_K(\delta)}.
+\end{equation}
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Reweighted Block-Masked GRK, Optimality Regimes, and Imbalance Phase Transition, \textup{\texttt{[PROVED]}}]\label{thm:rbm}
+Let $\mathcal{P}=(B_1,\dots,B_K)$ and $\mathbf{m}=(m_1,\dots,m_K)$ have effective block sizes $\Ntilde_1\ge\dots\ge\Ntilde_K>1$ and $\Ntilde=\sum_{k=1}^K \Ntilde_k$.
+
+\begin{enumerate}[label=\textbf{(2\Alph*)},leftmargin=2.8em,itemsep=4pt]
+\item \textbf{Reweighted Block-Masked GRK (\texttt{RBM-GRK}).}
+Define the $\ell_2$-moment saving functional
+\begin{equation}\label{eq:rbm-saving}
+\Delta Q_{\mathrm{RBM}}(\Ptilde) := \max_{q\ge 0}\left[\sqrt{\frac{1}{\Ntilde}\sum_{k=1}^K \Ntilde_k^2 \sin^2\!\left(\min\!\left\{\frac{\pi}{2},\,\frac{2q}{\sqrt{\Ntilde_k}}\right\}\right)} - q\right].
+\end{equation}
+Let $q^*\ge 0$ attain this maximum, set $\phi_k:=\min(\pi/2,2q^*/\sqrt{\Ntilde_k})$, define the Cauchy--Schwarz-optimal reweighting unit vector
+\[
+w_k^* := \frac{\Ntilde_k\sin\phi_k}{\sqrt{\sum_{j=1}^K \Ntilde_j^2\sin^2\phi_j}},
+\]
+and solve the exact nonlinear global-phase matching equations
+\begin{align}\label{eq:rbm-matching}
+\cot\theta_1(k) &= \frac{2 w_k^*\sin\phi_k}{1 - 2(w_k^*)^2(1-\cos\phi_k)} \qquad \bigl(\theta_1(k)\in(0,\pi)\bigr), \nonumber\\
+g &= \frac{\sqrt{\Ntilde}}{2}\sqrt{\sum_{k=1}^K \frac{\Ntilde_k}{\Ntilde}\theta_1(k)^2}, \qquad
+\lambda_k = \frac{\sqrt{\Ntilde}}{2g}\theta_1(k).
+\end{align}
+Consider the explicit unitary quantum circuit consisting of:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+\item preparing $\ket{s_\lambda} = \sum_{k=1}^K \lambda_k\sqrt{\Ntilde_k/\Ntilde}\,\ket{u_k}$;
+\item $\lfloor g\rceil$ global Grover iterations around $\ket{s_\lambda}$;
+\item one \emph{zero-query Householder reflection} $W_{\mathrm{reweight}}:=I-2\ketbra{v}{v}$ on $\spn\{\ket{u_1},\dots,\ket{u_K}\}$ mapping $\ket{s_\lambda}\mapsto \ket{s_{w^*}} = \sum_{k=1}^K w_k^*\ket{u_k}$;
+\item $\max_k q_k$ parallel \emph{block-masked local Grover} steps where block $B_k$ is activated for $q_k=\lfloor \frac{1}{2}\sqrt{\Ntilde_k}\phi_k\rceil$ steps via the response qubit; and
+\item one zero-query final global diffusion $D_{\ket{s_{w^*}}}=2\ketbra{s_{w^*}}{s_{w^*}}-I$ followed by block measurement.
+\end{enumerate}
+
+Whenever $\Nmax/\Ntilde\le 1/4$ and $\Nmin\to\infty$, \texttt{RBM-GRK} uses
+\begin{equation}\label{eq:rbm-cost}
+T_{\mathrm{RBM}}(\Ptilde) = \frac{\pi}{4}\sqrt{\Ntilde} - \Delta Q_{\mathrm{RBM}}(\Ptilde) + O\!\left(\frac{\Nmax}{\sqrt{\Ntilde}} + 1\right)
+\end{equation}
+oracle queries with worst-case error $\delta = O(\Nmax/\Ntilde + \Nmin^{-1})$ (and exact zero asymptotic error as $\Nmax/\Ntilde\to 0$, $\Nmin\to\infty$).
+
+\item \textbf{Exact Three-Regime Tightness \& Imbalance Phase Transition.}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.8em,itemsep=2pt]
+\item \emph{(Exact Equal-Density Optimality)} If $\Ntilde_1=\dots=\Ntilde_K=\btilde$ (even when physical sizes $N_k=m_k\btilde$ vary arbitrarily), weighted multi-target GRK achieves $\lim_{\btilde\to\infty} Q(\mathcal{P},\mathbf{m};\delta(\btilde))/\sqrt{\btilde} = S_K/2$ for every fixed $K\ge 2$, matching Theorem~\ref{thm:transport}(1C) identically, and recovers the exact \texttt{PA11} saving $(\frac{\sqrt{3}}{2}-\frac{\pi}{6})\sqrt{\btilde}$ as $K\to\infty$.
+\item \emph{(Exact Dominant-Block Phase Transition at $\Nmax=\Ntilde/2$)} Whenever $\Ntilde_1\ge \frac{1}{2}\Ntilde$, \emph{Dominant-Block Exclusion}---running weighted amplitude amplification around $\ket{s_{\mathrm{rest}}} = \sum_{k=2}^K \sqrt{\Ntilde_k/(\Ntilde-\Ntilde_1)}\,\ket{u_k}$ exclusively on $\mathcal{X}\setminus B_1$ followed by $1$ verification query (outputting $B_1$ if unverified)---uses $\lfloor\frac{\pi}{4}\sqrt{\Ntilde-\Ntilde_1}\rfloor + 1$ queries with error $O((\Ntilde-\Ntilde_1)^{-1})$, \emph{exactly matching} Theorem~\ref{thm:transport}(1C) to leading constant $\frac{\pi}{4}$:
+\begin{equation}\label{eq:dom-transition}
+\lim_{\Ntilde-\Ntilde_1\to\infty}\frac{Q(\mathcal{P},\mathbf{m};0)}{\sqrt{\Ntilde-\Ntilde_1}} = \frac{\pi}{4} \qquad \text{for all } \Ntilde_1 \ge \frac{1}{2}\Ntilde.
+\end{equation}
+In this phase, the partial-search saving relative to full search on $\mathcal{X}\setminus B_1$ collapses to \emph{zero}, while relative to naive global GRK on $\mathcal{X}$ (which requires $\sim\frac{\pi}{4}\sqrt{\Ntilde}$ queries) Dominant-Block Exclusion yields an unbounded multiplicative speedup $\sqrt{\Ntilde/(\Ntilde-\Ntilde_1)}\to\infty$ as $\Ntilde_1/\Ntilde\to 1$.
+\item \emph{(Strict Dispersed-Regime Algorithmic Separations)} For heterogeneous dispersed partitions ($\Nmax\ll\Ntilde$, $\Ntilde_1/\Ntilde_K = r > 1$):
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Naive equal-$q$ GRK} tuned to $\Ntilde_1$ incurs $\Omega(1)$ worst-case error on small blocks whenever $\sqrt{r}\ge 3$ (destructive phase overshoot $\phi_K\ge\pi$), whereas if throttled to $\Nmin$ its saving is capped at $c_{\mathrm{GRK}}\sqrt{\Nmin}$, losing a factor $\sim\sqrt{r}$ on balanced two-tier partitions as $r\to\infty$.
+\item \emph{Un-reweighted non-uniform block-masked GRK} (\texttt{NIBM-GRK}, setting $W_{\mathrm{reweight}}=I$) attains only the $\ell_1$-moment saving $\Delta Q_{\mathrm{NIBM}}(\Ptilde)=\max_{q\ge 0}\bigl[\sum_k (\Ntilde_k^{3/2}/\Ntilde)\sin\phi_k(q)-q\bigr]$, which is \emph{strictly inferior} to $\Delta Q_{\mathrm{RBM}}(\Ptilde)$ by the strict Cauchy--Schwarz inequality whenever $\Ntilde_k\sin\phi_k(q^*)$ is non-constant across blocks.
+\end{itemize}
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Noisy \& Imperfect Oracle Transport Bounds and Decoherence-Collapse Phase Transition, \textup{\texttt{[PROVED]}}]\label{thm:noisy}
+Replace each ideal oracle query $O_S^{\mathrm{XOR}}$ by a CPTP noisy oracle channel acting at every step $t=1,\dots,T$ independently with failure probability $p\in[0,1)$.
+
+\begin{enumerate}[label=\textbf{(3\Alph*)},leftmargin=2.8em,itemsep=4pt]
+\item \textbf{Universal $x$-Independent Mixture Oracle Coherent Lower Bound.}
+Suppose the noisy oracle has the general mixture form
+\begin{equation}\label{eq:mixture-oracle}
+\mathcal{M}_S^{(p)}(\rho) = (1-p)\, O_S^{\mathrm{XOR}}\rho(O_S^{\mathrm{XOR}})^\dagger + p\, \mathcal{N}(\rho),
+\end{equation}
+where $\mathcal{N}$ is \emph{any} $S$-independent CPTP channel (encompassing identity failure $\mathcal{N}=\mathrm{id}$, query-register depolarization $\mathcal{N}(\rho)=\frac{I_Q}{N}\otimes\Tr_Q(\rho)$, response-qubit erasure/reset, and amplitude/phase damping). Let $Q_{\mathrm{LB}}^{\mathrm{conv}}(\Ptilde;\delta)$ be any globally convex minorant on $\delta\in[0,1]$ of our average-error lower bounds in Theorem~\ref{thm:transport}---specifically:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item $Q_{\mathrm{LB}}^{\mathrm{PA11}}(\btilde,K;\delta):=h(\btilde)^{-1}\bigl(S_K - 2\sqrt{2K\epsilon_K(\delta)}\bigr)_+$ for equal effective densities,
+\item $Q_{\mathrm{LB}}^{\mathrm{dom}}(\Ptilde;\delta):=\hdom^{-1}\bigl(\frac{\pi}{2}-4\sqrt{\epsilon_2(\delta)}\bigr)_+$ for general partitions,
+\item or the exact convex envelope $\check{\phi}(\delta)$ of $\arccos(\sqrt{\delta})$ on $[0,1]$, which satisfies $\check{\phi}(\delta)=\arccos(\sqrt{\delta})$ identically on $[0,\delta_*]$, where $\delta_*\approx 0.15542113$ is the unique root of
+\[
+2\sqrt{\frac{\delta_*}{1-\delta_*}}\arccos(\sqrt{\delta_*}) = 1,
+\]
+and is linear, equal to $\frac{\arccos\sqrt{\delta_*}}{1-\delta_*}(1-\delta)$, on $[\delta_*,1]$.
+\end{itemize}
+Then every $T$-query algorithm using $\mathcal{M}_S^{(p)}$ with worst-case error at most $\delta\in[0,1)$ obeys
+\begin{equation}\label{eq:thm3a}
+T \;\ge\; \frac{1}{1-p}\, Q_{\mathrm{LB}}^{\mathrm{conv}}(\Ptilde;\delta).
+\end{equation}
+This bound is exact to leading order for heralded faults and in the coherent low-noise regime $p=o(\Ntilde^{-1/2})$.
+
+\item \textbf{Unheralded Stochastic Faulty Oracle Decoherence-Collapse Barrier.}
+For the unheralded Regev--Schiff faulty oracle $\mathcal{E}_S^{(p)}(\rho)=(1-p)O_S\rho O_S^\dagger + p\rho$ with $p\in(0,1)$, every $T$-query algorithm achieving worst-case error at most $\delta\in[0,1/2)$ satisfies
+\begin{equation}\label{eq:thm3b}
+T \;\ge\; \frac{p}{2(1-p)}\,\min_{\pi\in\Delta_K}\sum_{k=1}^K \Ntilde_k\,\Gamma(\pi_k,\delta)^2 \;\ge\; \frac{p}{2(1-p)}\,\Gamma\!\left(\tfrac{1}{2},\delta\right)^2\,(\Ntilde-\Nmax),
+\end{equation}
+where $\Gamma(\pi,\delta):=\max\bigl\{1 - (\sqrt{\pi}+\sqrt{(1-\pi)\delta})^2,\; (1-\delta-\pi)_+^2\bigr\}>0$ for all $\pi\le\frac{1}{2}$, $\delta<\frac{1}{2}$ (with $\Gamma(\frac{1}{2},0)=\frac{1}{2}$, giving $\frac{1}{8}\frac{p}{1-p}(\Ntilde-\Nmax)$ at $\delta=0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary3C}[Noise-Induced Quadratic-to-Linear Phase Transition for Partial Search, \textup{\texttt{[PROVED]}}]\label{cor:3c}
+Combining Theorems~\ref{thm:noisy}(3A) and~\ref{thm:noisy}(3B) for unheralded faulty oracles $\mathcal{E}_S^{(p)}$ yields the two-regime lower bound
+\begin{equation}\label{eq:cor3c}
+T_{\mathrm{faulty}}(\Ptilde;p,\delta) \;\ge\; \max\!\left\{\frac{1}{1-p}\,Q_{\mathrm{LB}}^{\mathrm{conv}}(\Ptilde;\delta),\;\; \frac{p}{2(1-p)}\,\Gamma\!\left(\tfrac{1}{2},\delta\right)^2\,(\Ntilde-\Nmax)\right\},
+\end{equation}
+identifying the critical fault rate
+\begin{equation}\label{eq:pc}
+p_c(\Ptilde) = \Theta\!\bigl((\Ntilde-\Nmax)^{-1/2}\bigr) = \begin{cases}
+\Theta(\Ntilde^{-1/2}), & \Nmax\le (1-\Omega(1))\Ntilde, \\
+\Theta\bigl((\Ntilde-\Nmax)^{-1/2}\bigr), & \Nmax\ge \frac{1}{2}\Ntilde,
+\end{cases}
+\end{equation}
+above which both the quadratic Grover speedup and the partial-search saving collapse to classical linear scaling $\Theta(\Ntilde-\Nmax)$.
+\end{corollary3C}
+
+\section{Proof Strategy and Complete Proofs}
+
+\subsection{Proof of Lemma~\ref{lem:factorization} and Theorem~\ref{thm:transport}(1A) (Multi-Target Exact Factorization \& Orthogonal Velocity Law)}\label{sec:proof-1a}
+
+\begin{lemma}[Exact Multi-Target Query Factorization]\label{lem:factorization}
+Fix block $k\in\{1,\dots,K\}$ and address $y\in B_k$. On the configuration space $\C^{\mathcal{M}_k}$ of dimension $L_k=\binom{N_k}{m_k}$, let $\ket{U_k}:=L_k^{-1/2}\sum_{S\in\mathcal{M}_k}\ket{S}$ and $\Pi_{\mathrm{res}}^{(k)}:=I_{\mathcal{M}_k}-\ketbra{U_k}{U_k}$. Let $R_y=I-2Q_y$ denote the coherent query operator on the active $\ket{-}$ workspace branch at address $y$, where $Q_y:=\sum_{S\in\mathcal{M}_k:\,y\in S}\ketbra{S}{S}$ (and $R_y$ acts as $+I$ on $\C^{\mathcal{M}_j}$ for $j\ne k$). Then there exist a unit vector $\ket{e_2(y)}\in\ran(\Pi_{\mathrm{res}}^{(k)})$ and a unitary operator $S_y$ on $\C^{\mathcal{M}_k}$ fixing $\ket{U_k}$ ($S_y\ket{U_k}=\ket{U_k}$) and commuting with $\Pi_{\mathrm{res}}^{(k)}$ such that
+\begin{equation}\label{eq:factorization}
+R_y = S_y\exp(h_k J_y), \qquad J_y := \ketbra{e_2(y)}{U_k} - \ketbra{U_k}{e_2(y)}, \qquad h_k = 2\arcsin(\Ntilde_k^{-1/2}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since exactly $\binom{N_k-1}{m_k-1} = \frac{m_k}{N_k} L_k = \Ntilde_k^{-1} L_k$ subsets in $\mathcal{M}_k$ contain $y$, the unit vectors $\ket{a_y} := Q_y\ket{U_k}/\|Q_y\ket{U_k}\|$ and $\ket{b_y} := (I-Q_y)\ket{U_k}/\|(I-Q_y)\ket{U_k}\|$ satisfy
+\[
+\ket{U_k} = \sqrt{\frac{1}{\Ntilde_k}}\,\ket{a_y} + \sqrt{1 - \frac{1}{\Ntilde_k}}\,\ket{b_y}.
+\]
+Setting $\alpha_k:=\arcsin(\Ntilde_k^{-1/2})=h_k/2$ and defining the residual unit vector $\ket{e_2(y)} := \cos\alpha_k \ket{a_y} - \sin\alpha_k \ket{b_y} \in \ran(\Pi_{\mathrm{res}}^{(k)})$, we obtain $\ket{a_y} = \sin\alpha_k\ket{U_k} + \cos\alpha_k\ket{e_2(y)}$. In the orthonormal basis $\{\ket{U_k}, \ket{e_2(y)}\}$ of the $R_y$-invariant 2D plane $\spn\{\ket{a_y},\ket{b_y}\}$,
+\begin{align*}
+R_y\big|_{\spn\{\ket{a_y},\ket{b_y}\}}
+&= \begin{pmatrix}\cos(2\alpha_k) & -\sin(2\alpha_k) \\ -\sin(2\alpha_k) & -\cos(2\alpha_k)\end{pmatrix} \\
+&= \begin{pmatrix}1 & 0 \\ 0 & -1\end{pmatrix}\exp\!\bigl(h_k(\ketbra{e_2(y)}{U_k} - \ketbra{U_k}{e_2(y)})\bigr).
+\end{align*}
+Defining $J_y:=\ketbra{e_2(y)}{U_k}-\ketbra{U_k}{e_2(y)}$ and $S_y:=R_y\exp(-h_k J_y)$ on all of $\C^{\mathcal{M}_k}$, we have $R_y = S_y\exp(h_k J_y)$ identically, where $S_y$ is unitary, fixes $\ket{U_k}$ ($S_y\ket{U_k}=\ket{U_k}$), and commutes with $\Pi_{\mathrm{res}}^{(k)}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transport}(1A)]
+Embed each intermediate Hilbert space $\mathcal{H}_t$ isometrically into $\mathcal{H}_T$ via $V_t:=U_T U_{T-1}\cdots U_{t+1}$ (with $V_T=I$). For each block $k$, consider the normalized coherent block state $\ket{\Phi^{(k)}_t} := L_k^{-1/2}\sum_{S\in\mathcal{M}_k}\ket{S}\otimes\ket{\psi_t(S)} \in \C^{\mathcal{M}_k}\otimes\mathcal{H}_t$. During query $t\to t+1$, interpolate $\tau\in[t,t+1]$ by applying the block-diagonal unitary $\bigoplus_{(a,y,\pm)\in\mathrm{active}} \exp\bigl((\tau-t)h_{k(y)} J_y\bigr)$ on active $\ket{-}$ workspace branches (and $I$ on bypassed or $\ket{+}$ branches), then apply $\bigoplus S_y$ from Lemma~\ref{lem:factorization} at $\tau=(t+1)^-$ and $U_{t+1}$. Define $\ket{\tilde{\mu}_k(\tau)} := V_t\braket{U_k}{\Phi^{(k)}(\tau)}\in\mathcal{H}_T$.
+
+Because $S_y\ket{U_k}=\ket{U_k}$ and $V_t = V_{t+1}U_{t+1}$, $\ket{\tilde{\mu}_k(\tau)}$ is continuous across every integer boundary $\tau\in\{1,\dots,T-1\}$ and starts at $\ket{\tilde{\mu}_k(0)} = V_0\ket{\psi_0} =: \ket{e_0}$. For $\tau\in(t,t+1)$:
+\[
+\ket{\dot{\tilde{\mu}}_k(\tau)} = -h_k\, V_t \sum_{(a,y,-)\in\mathrm{active},\; y\in B_k} \braket{e_2(y)}{\Phi^{(k)}_{a,y,-}(\tau)}\, \ket{a,y,-}.
+\]
+Since the workspace basis states $\ket{a,y,-}$ for $y\in B_j$ and $y'\in B_k$ ($j\ne k$) are orthogonal and $V_t$ is an isometry, $\braket{\dot{\tilde{\mu}}_j(\tau)}{\dot{\tilde{\mu}}_k(\tau)} = 0$ identically for all $j\ne k$. Moreover, setting
+\[
+\hat{\rho}_k(\tau):=\left(\sum_{(a,y,-)\in\mathrm{active},\; y\in B_k}\bigl|\braket{e_2(y)}{\Phi^{(k)}_{a,y,-}(\tau)}\bigr|^2\right)^{1/2},
+\]
+Parseval's identity yields $\|\dot{\tilde{\mu}}_k(\tau)\| = h_k\hat{\rho}_k(\tau)$, while $\ket{e_2(y)}\in\ran(\Pi_{\mathrm{res}}^{(k)})$ gives $\hat{\rho}_k(\tau)^2 \le \|(\Pi_{\mathrm{res}}^{(k)}\otimes I)\ket{\Phi^{(k)}(\tau)}\|^2 = 1 - \|\tilde{\mu}_k(\tau)\|^2$. This proves Theorem~\ref{thm:transport}(1A).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:transport}(1B) (Global Convexity of \texorpdfstring{$\arccos^2$}{arccos squared} \& Fractional-Knapsack Two-Clock Barrier)}\label{sec:proof-1b}
+
+\begin{lemma}[Global Strict Convexity of $\arccos^2$]\label{lem:arccos2}
+The function $f(x):=\arccos^2(x)$ is strictly decreasing and strictly convex on $[-1,1]$, with $f''(x)\ge \frac{2}{3}$ on $(-1,1)$.
+\end{lemma}
+
+\begin{proof}
+Set $x=\cos\theta$ with $\theta\in(0,\pi)$. Differentiating $f'(x)=-2\arccos(x)/\sqrt{1-x^2}$ gives
+\[
+f''(\cos\theta) = \frac{2}{\sin^2\theta}\left(1 - \frac{\theta\cos\theta}{\sin\theta}\right) = \frac{2}{\sin^2\theta}\left(1 - \frac{\theta}{\tan\theta}\right).
+\]
+For $\theta\in[\pi/2,\pi)$, $\cos\theta\le 0$ so $f''(\cos\theta)\ge 2/\sin^2\theta\ge 2$. For $\theta\in(0,\pi/2)$, consider $g(\theta):=\sin\theta - \theta\cos\theta - \frac{1}{3}\sin^3\theta$; then $g(0)=0$ and
+\[
+g'(\theta) = \theta\sin\theta - \sin^2\theta\cos\theta = \sin\theta\!\left(\theta - \tfrac{1}{2}\sin(2\theta)\right) > 0 \qquad \forall\theta\in(0,\pi/2),
+\]
+since $\sin(2\theta)<2\theta$ for all $\theta>0$. Hence $g(\theta)>0$ on $(0,\pi/2)$, giving $f''(\cos\theta)=2(\sin\theta-\theta\cos\theta)/\sin^3\theta > \frac{2}{3}$ on $(0,\pi/2)$ (with $\lim_{\theta\to 0^+}f''(\cos\theta)=\frac{2}{3}$). Thus $f''(x)\ge\frac{2}{3}>0$ on all of $(-1,1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transport}(1B)]
+Decompose each curve $\ket{\tilde{\mu}_k(\tau)}$ along the fixed initial unit vector $\ket{e_0}$ and its orthogonal complement:
+\[
+x_k(\tau) := \Reop\braket{e_0}{\tilde{\mu}_k(\tau)} \in [-1,1], \qquad
+y_k(\tau) := \bigl\|(I - \ketbra{e_0}{e_0})\ket{\tilde{\mu}_k(\tau)}\bigr\| \in [0,1].
+\]
+Then $x_k(0)=1$, $y_k(0)=0$, and $x_k(\tau)^2 + y_k(\tau)^2 \le \|\tilde{\mu}_k(\tau)\|^2 \le 1 - \hat{\rho}_k(\tau)^2$. Define $u_k(\tau):=|\Reop\braket{e_0}{\dot{\tilde{\mu}}_k(\tau)}|/\|\dot{\tilde{\mu}}_k(\tau)\|$ ($0$ when velocity vanishes). By pairwise velocity orthogonality (Theorem~\ref{thm:transport}(1A)) and Bessel's inequality applied to the unit vector $\ket{e_0}$,
+\[
+\sum_{k=1}^K u_k(\tau)^2 \le 1 \qquad (\forall \tau\in[0,T]),
+\]
+and $|\dot{x}_k(\tau)| \le u_k(\tau) h_k \hat{\rho}_k(\tau) \le u_k(\tau) h_k \sqrt{1-x_k(\tau)^2}$, $|\dot{y}_k(\tau)| \le h_k\hat{\rho}_k(\tau)$.
+
+\emph{Global Clock on $[0,s]$.} For any split time $s\in[0,T]$ and every block $k$, integrating the bound $\bigl|\frac{\mathrm{d}}{\mathrm{d}\tau}\arccos(x_k(\tau))\bigr|\le u_k(\tau)h_k$ over $[0,s]$ gives $h_k^{-1}\arccos(x_k(s)) \le \int_0^s u_k(\tau)\dd\tau$. Squaring, summing over $k=1,\dots,K$, and applying Cauchy--Schwarz on $[0,s]$ yields
+\[
+s^2 \;\ge\; s \int_0^s \left(\sum_{k=1}^K u_k(\tau)^2\right)\dd\tau \;\ge\; \sum_{k=1}^K \left(\int_0^s u_k(\tau)\dd\tau\right)^2 \;\ge\; \sum_{k=1}^K \frac{\arccos^2(x_k(s))}{h_k^2}.
+\]
+Applying Jensen's inequality with weights $\omega_k=\Heff^2 h_k^{-2}$ to the globally convex, decreasing function $\arccos^2(x)$ (Lemma~\ref{lem:arccos2}) yields, with $X(\tau):=\Heff^2\sum_{k=1}^K h_k^{-2}x_k(\tau)$:
+\[
+s \;\ge\; \frac{1}{\Heff}\arccos\!\bigl(\min\{1,\,X(s)\}\bigr).
+\]
+
+\emph{Metric-Weighted \texttt{lastArc} Split \& Fractional-Knapsack Barrier on $[s,T]$.} Define the metric-weighted perpendicular norm and effective radial speed:
+\[
+Y(\tau) := \sqrt{\sum_{k=1}^K \frac{y_k(\tau)^2}{h_k^4}}, \qquad
+V(\tau) := \sqrt{\sum_{k=1}^K \frac{\hat{\rho}_k(\tau)^2}{h_k^2}}.
+\]
+By Cauchy--Schwarz, $Y(\tau)|\dot{Y}(\tau)| \le \sum_k h_k^{-4} y_k (h_k \hat{\rho}_k) \le Y(\tau) V(\tau)$, so $|\dot{Y}(\tau)|\le V(\tau)$. Since $Y(0)=0$, we have $\int_0^T V(\tau)\dd\tau \ge Y(T)$, so by the Intermediate Value Theorem there exists $s\in[0,T]$ satisfying $\int_s^T V(\tau)\dd\tau = Y(T)$.
+
+First, for any $\tau\in[s,T]$, Cauchy--Schwarz with $\sum_k u_k^2\le 1$ gives
+\[
+|\dot{X}(\tau)| \le \Heff^2 \sum_{k=1}^K \frac{u_k(\tau)\hat{\rho}_k(\tau)}{h_k} \le \Heff^2 V(\tau),
+\]
+hence $|X(\tau)-X(T)|\le \Heff^2\int_\tau^T V(u)\dd u \le \Heff^2 Y(T)$. In particular, $X(s)\le X(T)+\Heff^2 Y(T)$ and $X(\tau)\ge L:=\max\{X(T)-\Heff^2 Y(T),\,0\}$ for all $\tau\in[s,T]$.
+
+Second, define $F(\tau):=Y(T)-\int_\tau^T V(u)\dd u$ on $[s,T]$, so $F(s)=0$, $F(T)=Y(T)$, $F'(\tau)=V(\tau)\ge 0$, and $0\le F(\tau)\le Y(\tau)$ on $[s,T]$. For every $\tau\in[s,T]$, summing $x_k(\tau)^2+y_k(\tau)^2+\hat{\rho}_k(\tau)^2\le 1$ with weights $h_k^{-2}$ and using $\sum_k h_k^{-2}x_k(\tau)^2\ge \Heff^{-2}X(\tau)^2\ge \Heff^{-2}L^2$ gives
+\[
+V(\tau)^2 = \sum_{k=1}^K \frac{\hat{\rho}_k(\tau)^2}{h_k^2} \;\le\; (1-L^2)\Heff^{-2} - \sum_{k=1}^K \frac{y_k(\tau)^2}{h_k^2}.
+\]
+Because $\sum_k h_k^{-4}y_k(\tau)^2 = Y(\tau)^2 \ge F(\tau)^2$ and $y_k(\tau)^2\in[0,1]$, the definition of the fractional-knapsack cost $C(u)$ implies $\sum_k h_k^{-2}y_k(\tau)^2 \ge C(F(\tau)^2)$, hence $F'(\tau)=V(\tau)\le \sqrt{(1-L^2)\Heff^{-2}-C(F(\tau)^2)}$. Separating variables and integrating from $\tau=s$ to $\tau=T$ yields $T-s\ge I_{\Ptilde}(Y(T),L)$, and each piecewise-linear segment $C(F^2)=c_{j-1}+h_j^2(F^2-u_{j-1})$ integrates in closed form to
+\[
+\frac{1}{h_j}\left[\arcsin\!\left(\frac{h_j F_j}{\sqrt{A_j(L)}}\right) - \arcsin\!\left(\frac{h_j F_{j-1}}{\sqrt{A_j(L)}}\right)\right].
+\]
+
+\emph{Sharp Joint Cauchy--Schwarz Terminal Bound.} Apply the Naimark dilation isometry $W:\mathcal{H}_T\to\mathcal{H}_T'\otimes\C^K$ of the block POVM $\{M_1,\dots,M_K\}$, decomposing $W\ket{\tilde{\mu}_k(T)} = \ket{\tilde{\mu}_k^{\mathrm{good}}} + \ket{\tilde{\mu}_k^{\mathrm{err}}}$ where $\ket{\tilde{\mu}_k^{\mathrm{good}}}\in\mathcal{H}_T'\otimes\C\ket{k}$ are pairwise orthogonal and $\bigl\|\ket{\tilde{\mu}_k^{\mathrm{err}}}\bigr\|^2 \le L_k^{-1}\sum_{S\in\mathcal{M}_k}(1-\bra{\psi_T(S)}M_k\ket{\psi_T(S)}) = \delta_k$ by convexity of $\|\cdot\|^2$. Temporarily writing $m_k:=\|\tilde{\mu}_k^{\mathrm{good}}\|\in[0,1]$, define the complex-overlap modulus ratio $\beta_k := |\braket{W e_0}{\tilde{\mu}_k^{\mathrm{good}}}|/m_k \in [0,1]$ (with $\beta_k:=0$ when $m_k=0$), and set $x_k^{\mathrm{good}}:=\Reop\braket{W e_0}{\tilde{\mu}_k^{\mathrm{good}}} \le \beta_k m_k$ and $y_k^{\mathrm{good}}:=\|(I-\ketbra{W e_0}{W e_0})\ket{\tilde{\mu}_k^{\mathrm{good}}}\| = \sqrt{m_k^2 - |\braket{W e_0}{\tilde{\mu}_k^{\mathrm{good}}}|^2} = \sqrt{1-\beta_k^2}\,m_k$. Because the vectors $\ket{\tilde{\mu}_k^{\mathrm{good}}}$ are pairwise orthogonal, Bessel's inequality applied to the unit vector $\ket{W e_0}$ yields $\sum_{k=1}^K \beta_k^2\le 1$. Also write $e_k^\parallel:=|\Reop\braket{W e_0}{\tilde{\mu}_k^{\mathrm{err}}}|$ and $e_k^\perp:=\|(I-\ketbra{W e_0}{W e_0})\ket{\tilde{\mu}_k^{\mathrm{err}}}\|$, so $(e_k^\parallel)^2+(e_k^\perp)^2\le\delta_k$.
+
+By Cauchy--Schwarz and $\sum_k \beta_k^2\le 1$,
+\[
+\sum_{k=1}^K \frac{x_k^{\mathrm{good}}}{h_k^2}
+\le \sum_{k=1}^K \beta_k\frac{m_k}{h_k^2}
+\le \sqrt{\sum_{k=1}^K \frac{m_k^2}{h_k^4}}
+= \sqrt{\sum_{k=1}^K \frac{(y_k^{\mathrm{good}})^2 + \beta_k^2 m_k^2}{h_k^4}}
+\le \sqrt{(Y^{\mathrm{good}})^2 + \hmin^{-4}}.
+\]
+By Minkowski's triangle inequality, $|Y^{\mathrm{good}}-Y(T)|\le \sqrt{\sum_k h_k^{-4}(e_k^\perp)^2}\le (\hmin\Heff)^{-1} E_\perp$, where $E_\perp:=(\sum_k \omega_k(e_k^\perp)^2)^{1/2}$ and $E_\parallel:=(\sum_k \omega_k(e_k^\parallel)^2)^{1/2}$ satisfy $E_\parallel^2+E_\perp^2\le\sum_k\omega_k\delta_k=\delta_\omega$. Since $\frac{\mathrm{d}}{\mathrm{d}Y}\sqrt{Y^2+\hmin^{-4}}\le 1$, we obtain
+\[
+X(T) \le \Heff^2\sqrt{Y(T)^2+\hmin^{-4}} + \frac{\Heff}{\hmin}E_\perp + E_\parallel \le \Heff^2\sqrt{Y(T)^2+\hmin^{-4}} + \sqrt{1+\frac{\Heff^2}{\hmin^2}}\,\sqrt{\delta_\omega}.
+\]
+Setting $t:=\max(X(T),0)$ yields the exact non-asymptotic inequality~\eqref{eq:thm1b-bound}. Finally, in the dispersed asymptotic limit ($\Nmax/\Ntilde\to 0$, $\delta=0$), setting $t=\Heff^2 Y$ gives $T\ge \frac{\pi}{4}\sqrt{\Ntilde}-\frac{4}{\sqrt{\Ntilde}}Y + I_{\Ptilde}^{\mathrm{asym}}(Y,0)$, whose stationarity condition $\frac{4}{\sqrt{\Ntilde}} = (\Ntilde/4 - C_{\mathrm{asym}}(Y_*^2))^{-1/2}$ gives $C_{\mathrm{asym}}(Y_*^2)=\frac{3}{16}\Ntilde$ and $\Delta Q_{\mathrm{Knap}}(\Ptilde)$. Because $h_k\ge \hmin$ for all $k$, $C_{\mathrm{asym}}(u)\ge \frac{4}{\Nmax}u$, which yields $\Delta Q_{\mathrm{Knap}}(\Ptilde)\le (\frac{\sqrt{3}}{2}-\frac{\pi}{6})\sqrt{\Nmax}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:transport}(1C) (Weighted 2-Superblock Coarsening \& Exact Equal-Density Converse)}\label{sec:proof-1c}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transport}(1C)]
+\emph{Part~1 (2-Superblock Dominant-Block Bound).} Assign prior weights $W_1=\frac{1}{2}$ to block $B_1$ (uniform over $\mathcal{M}_1$) and $W_k = \frac{1}{2}\frac{\Ntilde_k}{\Ntilde-\Ntilde_1}$ to each block $B_k$ ($k\ge 2$, uniform over $\mathcal{M}_k$). Define two orthonormal superblock reference states $\ket{U_{\mathrm{dom}}}:=\ket{U_1}$ and $\ket{U_{\mathrm{rest}}}:=\sum_{k=2}^K \sqrt{\Ntilde_k/(\Ntilde-\Ntilde_1)}\,\ket{U_k}$, and three orthogonal reference sectors $V_0=\spn\bigl\{\frac{\ket{U_{\mathrm{dom}}}+\ket{U_{\mathrm{rest}}}}{\sqrt{2}}\bigr\}$, $V_1=\spn\bigl\{\frac{\ket{U_{\mathrm{dom}}}-\ket{U_{\mathrm{rest}}}}{\sqrt{2}}\bigr\}$, and $V_2=(V_0\oplus V_1)^\perp$.
+
+For $y\in B_1$, $R_y$ rotates $\ket{U_{\mathrm{dom}}}$ into $V_2$ by angle $h_1=2\arcsin(\Ntilde_1^{-1/2})$. For $y\in B_k$ ($k\ge 2$), the overlap of $\ket{a_y}\in\C^{\mathcal{M}_k}$ with $\ket{U_{\mathrm{rest}}}$ satisfies the \emph{exact cancellation identity}
+\[
+\braket{U_{\mathrm{rest}}}{a_y} = \sqrt{\frac{\Ntilde_k}{\Ntilde-\Ntilde_1}}\,\braket{U_k}{a_y} = \sqrt{\frac{N_k/m_k}{\Ntilde-\Ntilde_1}\cdot\frac{m_k}{N_k}} = \frac{1}{\sqrt{\Ntilde-\Ntilde_1}},
+\]
+completely independent of $k\ge 2$. Thus $R_y$ ($y\in B_k$, $k\ge 2$) factorizes as $S_y\exp(\hrest J_y^{\mathrm{rest}})$ with exact angle $\hrest:=2\arcsin\bigl((\Ntilde-\Ntilde_1)^{-1/2}\bigr)$ rotating $\ket{U_{\mathrm{rest}}}$ into $V_2$. Hence both sector rates $r_0,r_1$ are simultaneously governed by $a=c=\frac{1}{\sqrt{2}}\hdom$ where $\hdom:=\max(h_1,\hrest)=2\arcsin\bigl(\min(\Ntilde_1,\Ntilde-\Ntilde_1)^{-1/2}\bigr)$, with terminal condition $r_0-r_1\le\sqrt{2\delta}$ (coarse binary decision $B_1$ vs.\ $\mathcal{X}\setminus B_1$). This reduces identically to the $K=2$ \texttt{PA11} two-segment variational problem (\texttt{PA11Core.lean}, $S_2=\pi/2$ \cite{Gu2026}), establishing Theorem~\ref{thm:transport}(1C), Part~1.
+
+\emph{Part~2 (Equal-Density Fixed-$K$ Bound).} When $\Ntilde_k=\btilde$ for all $k=1,\dots,K$, choosing uniform block weights $W_k=1/K$ yields constant single-query angle $h_k = 2\arcsin(\btilde^{-1/2})$ across every block $k$, constant sector rates $a=1/\sqrt{K}$ and $c=\sqrt{1-1/K}$, and identical terminal condition $\sqrt{K-1}\,r_0 - r_1 \le \sqrt{K}\sqrt{\delta}$. Applying the \texttt{PA11} two-segment converse (\texttt{PA11Core.lean} \cite{Gu2026}) immediately gives Theorem~\ref{thm:transport}(1C), Part~2.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:rbm} (\texttt{RBM-GRK} Analysis, Dominant-Block Exclusion, and Separations)}\label{sec:proof-2}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rbm}(2A)]
+Suppose the marked configuration is $S\in\mathcal{M}_{k^*}$ ($|S|=m_{k^*}$). Let $\ket{S}:=m_{k^*}^{-1/2}\sum_{x\in S}\ket{x}$ and $\ket{u_{k^*,\mathrm{nt}}}:=(N_{k^*}-m_{k^*})^{-1/2}\sum_{x\in B_{k^*}\setminus S}\ket{x}$, so $\ket{u_{k^*}}=\sqrt{1-\Ntilde_{k^*}^{-1}}\ket{u_{k^*,\mathrm{nt}}}+\Ntilde_{k^*}^{-1/2}\ket{S}$. Notice that $\ket{s_\lambda}=\sum_k \lambda_k\sqrt{\Ntilde_k/\Ntilde}\,\ket{u_k}$ is normalized if and only if $\sum_k (\Ntilde_k/\Ntilde)\lambda_k^2=1$, and its exact overlap with $\ket{S}$ is
+\[
+\braket{s_\lambda}{S} = \lambda_{k^*}\sqrt{\frac{\Ntilde_{k^*}}{\Ntilde}}\cdot\frac{1}{\sqrt{\Ntilde_{k^*}}} = \frac{\lambda_{k^*}}{\sqrt{\Ntilde}}.
+\]
+We track the five stages of \texttt{RBM-GRK}:
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item After $g$ global Grover steps around $\ket{s_\lambda}$, the state is $\ket{\psi_1} = \sin\theta_1(k^*)\ket{S} + \cos\theta_1(k^*)\ket{s_\lambda^{\perp S}}$ with $\theta_1(k^*)=(2g+1)\arcsin(\lambda_{k^*}/\sqrt{\Ntilde})=\frac{2g\lambda_{k^*}}{\sqrt{\Ntilde}}+O(\Ntilde^{-1/2})$.
+\item The zero-query Householder unitary $W_{\mathrm{reweight}}$ acts only on $\spn\{\ket{u_1},\dots,\ket{u_K}\}$, mapping $\ket{s_\lambda}\mapsto\ket{s_{w^*}}$ while perturbing $\ket{S}$ by at most $O(\Ntilde_{k^*}^{-1/2})$ (since $\braket{u_k}{S}=\delta_{k,k^*}\Ntilde_{k^*}^{-1/2}$). Thus $W_{\mathrm{reweight}}\ket{\psi_1} = \sin\theta_1(k^*)\ket{S} + \cos\theta_1(k^*)\ket{s_{w^*}} + O(\Ntilde_{k^*}^{-1/2})$.
+\item In the parallel block-masked local phase, applying $q_k$ iterations of $(2\ketbra{u_k}{u_k}-I_{B_k})O_S$ inside block $B_k$ leaves every non-target block $\ket{u_j}$ ($j\ne k^*$) invariant with amplitude $w_j^*\cos\theta_1(k^*)$, while rotating $\spn\{\ket{S},\ket{u_{k^*,\mathrm{nt}}}\}$ by angle $\phi_{k^*}=q_{k^*} h_{k^*}$. The overlap with $\ket{s_{w^*}}$ becomes
+\[
+\braket{s_{w^*}}{\psi_2} = \cos\theta_1(k^*)\Bigl(1 - (w_{k^*}^*)^2(1-\cos\phi_{k^*})\Bigr) - w_{k^*}^*\sin\theta_1(k^*)\sin\phi_{k^*} + O(\Ntilde_{k^*}^{-1/2}).
+\]
+\item After the zero-query final global diffusion $D_{\ket{s_{w^*}}}=2\ketbra{s_{w^*}}{s_{w^*}}-I$, every non-target block $j\ne k^*$ receives amplitude $w_j^*\bigl(2\braket{s_{w^*}}{\psi_2} - \cos\theta_1(k^*)\bigr)$, which \emph{vanishes identically} when $2\braket{s_{w^*}}{\psi_2} = \cos\theta_1(k^*)$, i.e., precisely under the stated nonlinear $\cot\theta_1(k)$ condition~\eqref{eq:rbm-matching}.
+\item Solving $\frac{2g\lambda_k}{\sqrt{\Ntilde}}=\theta_1(k)\in(0,\pi)$ subject to $\sum_k p_k\lambda_k^2=1$ ($p_k:=\Ntilde_k/\Ntilde$) yields
+\[
+g = \frac{\sqrt{\Ntilde}}{2}\sqrt{\sum_{k=1}^K p_k\theta_1(k)^2}.
+\]
+At the maximizer $q^*\ge 0$, setting $R:=\bigl(\Ntilde^{-1}\sum_j \Ntilde_j^2\sin^2\phi_j\bigr)^{1/2}\ge q^*$, we have
+\begin{align*}
+2(w_k^*)^2(1-\cos\phi_k)
+&= \frac{4\Ntilde_k^2\sin^2\phi_k\sin^2(\phi_k/2)}{\Ntilde R^2} \\
+&\le \frac{4\Ntilde_k}{\Ntilde}\cdot\frac{4\sin^2\phi_k\sin^2(\phi_k/2)}{\phi_k^2}\cdot\frac{(q^*)^2}{R^2}
+< \frac{4\Nmax}{\Ntilde} \le 1
+\end{align*}
+whenever $\Nmax/\Ntilde\le 1/4$, so the denominator $1-2(w_k^*)^2(1-\cos\phi_k)$ stays strictly positive and bounded away from zero and $\theta_1(k)\in(0,\pi/2]$ is uniquely determined. Moreover, because $\theta_1(k)\in(0,\pi)$ is uniformly bounded and satisfies $\theta_1(k)=\frac{\pi}{2}-2w_k^*\sin\phi_k+O((w_k^*)^2)$ for small $w_k^*$, there is a universal constant $C>0$ such that $\bigl|\theta_1(k)-(\frac{\pi}{2}-2w_k^*\sin\phi_k)\bigr|\le C(w_k^*)^2$ holds unconditionally for all $w_k^*\in[0,1]$ (including heavy-tail blocks with $w_k^*=\Theta(1)$). Since $\sum_{k=1}^K (w_k^*)^2 = 1$ and $p_k\le \Nmax/\Ntilde$, we have
+\[
+\sum_{k=1}^K p_k\left|\theta_1(k) - \left(\frac{\pi}{2} - 2w_k^*\sin\phi_k\right)\right| \;\le\; C\sum_{k=1}^K p_k (w_k^*)^2 \;\le\; C\,\frac{\Nmax}{\Ntilde},
+\]
+and likewise $\sum_k p_k\theta_1(k)^2 = \frac{\pi^2}{4} - \frac{2\pi}{\Ntilde}\sum_k \Ntilde_k w_k^*\sin\phi_k + O(\Nmax/\Ntilde)$ unconditionally. Taking the square root yields
+\[
+g = \frac{\pi}{4}\sqrt{\Ntilde} - \frac{1}{\sqrt{\Ntilde}}\sum_{k=1}^K \Ntilde_k w_k^*\sin\phi_k + O\!\left(\frac{\Nmax}{\sqrt{\Ntilde}}\right).
+\]
+Maximizing the linear functional $\sum_k w_k(\Ntilde_k\sin\phi_k)$ over $\|w\|_2=1$ by Cauchy--Schwarz gives $w_k^* \propto \Ntilde_k\sin\phi_k$ and total query cost $g + q^* = \frac{\pi}{4}\sqrt{\Ntilde} - \Delta Q_{\mathrm{RBM}}(\Ptilde) + O(\Nmax/\sqrt{\Ntilde} + 1)$.
+\end{enumerate}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rbm}(2B)]
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item For $\Ntilde_k=\btilde$, setting $w_k=1/\sqrt{K}$ and $\lambda_k=1$ yields $\cot\theta_1=\frac{2K^{-1/2}\sin\phi}{1-2K^{-1}(1-\cos\phi)}$, whose minimum over $\phi$ matches \texttt{PA11}'s $S_K/2$ identically for every fixed $K\ge 2$.
+\item For $\Ntilde_1\ge\Ntilde/2$, preparing $\ket{s_{\mathrm{rest}}}=\sum_{k=2}^K \sqrt{\Ntilde_k/(\Ntilde-\Ntilde_1)}\,\ket{u_k}$ gives uniform overlap $\braket{s_{\mathrm{rest}}}{S} = (\Ntilde-\Ntilde_1)^{-1/2}$ for every $S\in\mathcal{M}_k$ ($k\ge 2$) and zero overlap for $S\in\mathcal{M}_1$. Running $\lfloor\frac{\pi}{4}\sqrt{\Ntilde-\Ntilde_1}\rfloor$ Grover steps around $\ket{s_{\mathrm{rest}}}$, measuring $x$, and checking $O_S(x)$ with $1$ query succeeds with error $O((\Ntilde-\Ntilde_1)^{-1})$, matching Theorem~\ref{thm:transport}(1C), Part~1, to the exact constant $\frac{\pi}{4}$.
+\item For dispersed partitions: (a)~naive equal-$q$ GRK with $q=\frac{\pi}{6}\sqrt{\Ntilde_1}$ gives $\phi_K=\frac{\pi}{3}\sqrt{r}\ge\pi$ when $\sqrt{r}\ge 3$, making $\sin\phi_K\le 0$ so $2\braket{s}{\psi_2}\ge\cos\theta_1$ fails to cancel non-target blocks and induces $\Omega(1)$ error; (b)~with $W_{\mathrm{reweight}}=I$, the weights are fixed to $w_k=\sqrt{\Ntilde_k/\Ntilde}$, giving saving $\frac{1}{\sqrt{\Ntilde}}\sum_k \Ntilde_k\sqrt{\Ntilde_k/\Ntilde}\sin\phi_k - q = \Delta Q_{\mathrm{NIBM}}(\Ptilde)$, which is strictly less than $\Delta Q_{\mathrm{RBM}}(\Ptilde)$ by the strict Cauchy--Schwarz inequality $\sum_k \sqrt{p_k}(p_k\sin\phi_k) < \sqrt{\sum_k p_k^2\sin^2\phi_k}$ whenever $p_k\sin\phi_k$ is non-constant across blocks. \qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:noisy} (Noisy \& Faulty Oracle Bounds)}\label{sec:proof-3}
+
+\begin{proof}[Proof of Theorem~\ref{thm:noisy}(3A)]
+Expand the $T$-fold composition of $\mathcal{M}_S^{(p)}(\rho)=(1-p)O_S^{\mathrm{XOR}}\rho(O_S^{\mathrm{XOR}})^\dagger + p\mathcal{N}(\rho)$ over all classical fault bitstrings $f=(f_1,\dots,f_T)\in\{0,1\}^T$, where $f_t=1$ (probability $1-p$) applies $O_S^{\mathrm{XOR}}$ and $f_t=0$ (probability $p$) applies $\mathcal{N}$. Because $f$ is drawn independently of $S$ with $\Pr[f]=(1-p)^{|f|}p^{T-|f|}$, the terminal density matrix is the exact convex mixture $\rho_T(S)=\sum_{f\in\{0,1\}^T}\Pr[f]\,\rho_T^{(f)}(S)$.
+
+For each fixed $f\in\{0,1\}^T$, replace every faulty step ($f_t=0$) by the $S$-independent Stinespring dilation isometry $V_{\mathcal{N}}:\mathcal{H}_{\mathrm{work}}\to\mathcal{H}_{\mathrm{work}}\otimes\mathcal{H}_{E_t}$. Because $V_{\mathcal{N}}$ does not depend on $S$, it is a valid inter-query isometry in the \texttt{DilatedCircuit} model using \emph{zero} queries. Thus, conditioned on $f$, the execution is a valid pure-state $|f|$-query dilated circuit with weighted average error $\delta_f:=\sum_k W_k L_k^{-1}\sum_{S\in\mathcal{M}_k}(1-\Tr[M_k\rho_T^{(f)}(S)])$ satisfying $\E_f[\delta_f]=\delta_{\mathrm{avg}}\le\delta$. Applying any globally convex average-error lower bound $Q_{\mathrm{LB}}^{\mathrm{conv}}(\Ptilde;\delta_f)\le |f|$ from Theorem~\ref{thm:transport} and taking expectation over $f$ via Jensen's inequality gives
+\[
+(1-p)T = \E_f[|f|] \;\ge\; \E_f\bigl[Q_{\mathrm{LB}}^{\mathrm{conv}}(\Ptilde;\delta_f)\bigr] \;\ge\; Q_{\mathrm{LB}}^{\mathrm{conv}}(\Ptilde;\delta).
+\]
+For $\phi(\delta)=\arccos(\sqrt{\delta})$, $\phi''(\delta)=\frac{1-2\delta}{4[\delta(1-\delta)]^{3/2}}$ is strictly positive on $(0,1/2)$ and strictly negative on $(1/2,1)$; hence its greatest convex minorant on $[0,1]$ coincides with $\arccos(\sqrt{\delta})$ on $[0,\delta_*]$ and follows the unique tangent line from $(\delta_*,\arccos\sqrt{\delta_*})$ to $(1,0)$, determined by $-\phi'(\delta_*)=\phi(\delta_*)/(1-\delta_*)$, i.e., $2\sqrt{\delta_*/(1-\delta_*)}\arccos(\sqrt{\delta_*})=1$ ($\delta_*\approx 0.15542113$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:noisy}(3B)]
+Let $\rho_t(S)$ be the state after $t$ queries to $\mathcal{E}_S^{(p)}(\rho)=(1-p)O_S\rho O_S^\dagger + p\rho$, and let $\ket{\phi_t}$ be the pure state of the identical circuit against the blank oracle $O_\emptyset=I$. Define $D_t(S):=1-\bra{\phi_t}\rho_t(S)\ket{\phi_t}$ and $q_t(S):=\|\Pi_S\ket{\phi_t}\|^2=\sum_{x\in S} q_t(x)$.
+
+\emph{Step~1 (Exact Purity-Drop Identity).} Setting $\Delta_t(S):=\rho_t(S)-O_S\rho_t(S)O_S$, unitary invariance of $\Tr[\rho^2]$ under $U_{t+1}$ yields
+\begin{align*}
+\Tr[\rho_t(S)^2] - \Tr[\rho_{t+1}(S)^2]
+&= \bigl(1 - (1-p)^2 - p^2\bigr)\Tr[\rho_t(S)^2] - 2p(1-p)\Tr[\rho_t(S) O_S\rho_t(S)O_S] \\
+&= p(1-p)\|\Delta_t(S)\|_F^2.
+\end{align*}
+
+\emph{Step~2 (Off-Diagonal Trace Bound \& Telescoping).} Because $O_S = I - 2\Pi_S$, both $\Pi_S\Delta_t(S)\Pi_S=0$ and $(I-\Pi_S)\Delta_t(S)(I-\Pi_S)=0$, so $\Delta_t(S)=A+A^\dagger$ with $A:=\Pi_S\Delta_t(S)(I-\Pi_S)$ satisfying $\|\Delta_t(S)\|_F^2 = 2\|A\|_F^2$. Therefore:
+\begin{align*}
+D_{t+1}(S)-D_t(S)
+&= (1-p)\bra{\phi_t}\Delta_t(S)\ket{\phi_t}
+ = 2(1-p)\,\Reop\bra{\Pi_S\phi_t}A\ket{(I-\Pi_S)\phi_t} \\
+&\le 2(1-p)\sqrt{q_t(S)}\,\|A\|_F
+ = (1-p)\sqrt{2 q_t(S)}\,\|\Delta_t(S)\|_F.
+\end{align*}
+Applying AM--GM ($ab\le \frac{1}{2}a^2 + \frac{1}{2}b^2$) with $a=\sqrt{\frac{2(1-p)}{p}q_t(S)}$ and $b=\sqrt{p(1-p)}\,\|\Delta_t(S)\|_F$ yields
+\[
+D_{t+1}(S)-D_t(S) \;\le\; \frac{1-p}{p}\,q_t(S) + \frac{1}{2}\Bigl(\Tr[\rho_t(S)^2]-\Tr[\rho_{t+1}(S)^2]\Bigr).
+\]
+Summing from $t=0$ ($D_0=0$, $\Tr[\rho_0^2]=1$) to $t=T-1$ gives $D_T(S)\le \frac{1}{2}(1-\Tr[\rho_T(S)^2])+\frac{1-p}{p}\sum_{t=0}^{T-1} q_t(S)$. Since $\Tr[\rho_T(S)^2]\ge \bra{\phi_T}\rho_T(S)\ket{\phi_T}^2=(1-D_T(S))^2$, we have $D_T(S)-\frac{1}{2}(1-\Tr[\rho_T(S)^2])\ge \frac{1}{2}D_T(S)^2$, establishing the exact finite-size identity:
+\begin{equation}\label{eq:tele-id}
+\frac{1}{2}D_T(S)^2 \;\le\; \frac{1-p}{p}\sum_{t=0}^{T-1} q_t(S).
+\end{equation}
+
+\emph{Step~3 (Uhlmann Fidelity \& Partition Summation).} Let $\pi_k:=\bra{\phi_T}M_k\ket{\phi_T}$ ($\sum_{k=1}^K\pi_k=1$). For any $S\in\mathcal{M}_k$, data processing of fidelity under the binary measurement $\{M_k,I-M_k\}$ gives $\sqrt{\bra{\phi_T}\rho_T(S)\ket{\phi_T}}\le\sqrt{\pi_k}+\sqrt{(1-\pi_k)\delta}$, while Fuchs--van de Graaf gives $\sqrt{D_T(S)}\ge (1-\delta-\pi_k)_+$; hence $D_T(S)\ge\Gamma(\pi_k,\delta)$. Averaging~\eqref{eq:tele-id} over $S\in\mathcal{M}_k$ yields $L_k^{-1}\sum_{S\in\mathcal{M}_k}q_t(S)=\Ntilde_k^{-1}\sum_{x\in B_k}q_t(x)$. Multiplying by $\Ntilde_k$ and summing over $k=1,\dots,K$ using $\sum_{k=1}^K\sum_{x\in B_k}q_t(x)\le 1$ gives
+\[
+\frac{1}{2}\sum_{k=1}^K \Ntilde_k\,\Gamma(\pi_k,\delta)^2 \;\le\; \frac{1-p}{p}\,T.
+\]
+Finally, either some single index $j^*$ has $\pi_{j^*}>\frac{1}{2}$, in which case every $k\ne j^*$ has $\pi_k<\frac{1}{2}$ and
+\[
+\sum_{k\ne j^*}\Ntilde_k\,\Gamma(\pi_k,\delta)^2 \;\ge\; \Gamma\!\left(\tfrac{1}{2},\delta\right)^2(\Ntilde-\Ntilde_{j^*}) \;\ge\; \Gamma\!\left(\tfrac{1}{2},\delta\right)^2(\Ntilde-\Nmax),
+\]
+or every $k$ has $\pi_k\le\frac{1}{2}$, yielding $\sum_{k=1}^K \Ntilde_k\Gamma(\pi_k,\delta)^2\ge\Gamma(\frac{1}{2},\delta)^2\Ntilde\ge \Gamma(\frac{1}{2},\delta)^2(\Ntilde-\Nmax)$.
+\end{proof}
+
+\section{Structural Discussion, Phase Atlas, and Open Frontier}
+
+\subsection{Complete Phase Atlas of Generalized Quantum Partial Search}
+
+Our three main theorems organize the entire parameter space $(\Ntilde_1,\dots,\Ntilde_K;\, p)$ into four sharp regimes:
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item \textbf{Equal-Density Coherent Regime} ($\Ntilde_k\equiv\btilde$, $p\ll \Ntilde^{-1/2}$): Even when physical block sizes $N_k=m_k\btilde$ vary arbitrarily, exact query complexity is $(1-p)^{-1}\frac{S_K}{2}\sqrt{\btilde}$ for every fixed $K\ge 2$ and $(1-p)^{-1}\bigl[\frac{\pi}{4}\sqrt{K\btilde}-(\frac{\sqrt{3}}{2}-\frac{\pi}{6})\sqrt{\btilde}\bigr]$ jointly.
+\item \textbf{Dominant-Block Coherent Phase} ($\Nmax\ge \frac{1}{2}\Ntilde$, $p\ll (\Ntilde-\Nmax)^{-1/2}$): Exact leading-order complexity collapses to $(1-p)^{-1}\frac{\pi}{4}\sqrt{\Ntilde-\Nmax}$, achieved by Dominant-Block Exclusion with zero extra partial-search saving over $\mathcal{X}\setminus B_1$ and an unbounded $\sqrt{\Ntilde/(\Ntilde-\Nmax)}$ separation over global GRK.
+\item \textbf{Dispersed Heterogeneous Coherent Phase} ($\Nmax<\frac{1}{2}\Ntilde$, non-constant $\Ntilde_k$, $p\ll \Ntilde^{-1/2}$): Optimal saving is sandwiched between the constructive $\ell_2$-moment \texttt{RBM-GRK} saving $\Delta Q_{\mathrm{RBM}}(\Ptilde)$ and the Fractional-Knapsack Barrier $\Delta Q_{\mathrm{Knap}}(\Ptilde)$. On $1{:}1$ two-tier partitions ($r=100$), $\Delta Q_{\mathrm{RBM}}/\Delta Q_{\mathrm{Knap}}=0.9876$; on $K=100$ two-tier $9{:}1$ ($N=5\times 10^6$), \texttt{verify.py} verifies $T_{\mathrm{RBM}} = 1666$ against $T_{\mathrm{LB}} = 1646.3$ (a $<1.2\%$ total query gap).
+\item \textbf{Decoherence-Collapse Linear Phase} ($p\gg p_c(\Ptilde)$ under unheralded faults): Both Grover speedup and partial-search saving collapse to $\Omega\bigl(\frac{p}{1-p}(\Ntilde-\Nmax)\bigr)$, matching classical partial search up to the noise factor $p$.
+\end{enumerate}
+
+\subsection{Why Blank-Oracle Hybrid Arguments Lose \texorpdfstring{$\sqrt{2}$}{sqrt(2)} While Reference-Space Transport Is Sharp}
+
+A central methodological lesson of our proofs is the structural contrast between \emph{blank-oracle comparison} (used in Theorem~\ref{thm:noisy}(3B)) and \emph{inter-block Reference-Space Transport} (used in Theorems~\ref{thm:transport}(1A--1C)). Comparing blocks $B_1$ and $B_2$ separately against the blank oracle $O_\emptyset$ at $K=2$, $\Ntilde_1=\Ntilde_2=\btilde$ yields only $\frac{\pi}{4\sqrt{2}}\sqrt{\btilde}$ (losing a $\sqrt{2}$ factor because $\ket{\phi_T}$ can sit at angle $\pi/4$ between $B_1$ and $B_2$). By contrast, weighted Reference-Space Transport Geometry directly tracks the coherent reference register without inserting $O_\emptyset$, recovering the exact sharp constant $\frac{\pi}{4}\sqrt{\btilde}$ for $K=2$ and $\frac{\pi}{4}\sqrt{\Ntilde-\Ntilde_1}$ across the entire dominant-block phase.
+
+\subsection{Explicit Open Frontier \texttt{[OPEN]}}
+
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item \textbf{Exact Constant in the Dispersed Multi-Tier Regime \texttt{[OPEN]}:} While $\Delta Q_{\mathrm{RBM}}(\Ptilde) \le \Delta Q_{\mathrm{opt}}(\Ptilde) \le \Delta Q_{\mathrm{Knap}}(\Ptilde)$ is tight at equal densities ($1.0000$) and approaches $1$ at $1{:}1$ high contrast ($0.9876$ at $r=100$), a constant gap persists on strongly weight-balanced multi-tier partitions (e.g., $9{:}1$ with $1{:}9$ block counts: $\Delta Q_{\mathrm{RBM}}=0.4910\sqrt{b}$ vs.\ $\Delta Q_{\mathrm{Knap}}=0.9532\sqrt{b}$, while a 3-phase continuous control solution of the exact Theorem~\ref{thm:transport}(1A) orthogonal-velocity ODE achieves $0.8161\sqrt{b}$). Determining whether multi-stage entangled schedules realize the continuous ODE optimum or whether a tighter per-block velocity coupling lowers the converse to $\Delta Q_{\mathrm{RBM}}$ remains open.
+\item \textbf{Exact Finite-$N$ Integer-Query Optimality \& Extreme Power-Law Average vs.\ Worst-Case Gap \texttt{[OPEN]}:} Exact integer-query optimality for arbitrary finite irregular partitions (already open even for equal blocks in \texttt{PA11}) and the exact constant ratio between worst-case and prior-averaged complexity on extreme power-law partitions remain open.
+\item \textbf{Exact Leading Constant Under Full-Register Depolarizing Noise \texttt{[OPEN]}:} Theorem~\ref{thm:noisy}(3A) applies to Rosmanis's query-register depolarizing oracle $\mathcal{D}_S^{(p)}$, whereas Theorem~\ref{thm:noisy}(3B) establishes the exact purity-penalized linear collapse specifically for unheralded identity-failure oracles $\mathcal{E}_S^{(p)}$. Deriving the exact leading constant of the linear-collapse branch under full-register depolarization for non-uniform partial search remains open.
+\item \textbf{Simultaneous Multi-Block Marked Targets \texttt{[OPEN]}:} Extending Reference-Space Transport Geometry when marked items may simultaneously occupy multiple blocks (``find any marked block'' or ``identify the exact subset of marked blocks'') remains open.
+\end{enumerate}
+
+\section{Conclusion}
+
+By generalizing Reference-Space Transport Geometry from three symmetric sectors to the $K$-block orthogonal-velocity dynamical law, global convexity of $\arccos^2(x)$, fractional-knapsack integration, zero-query Householder block reweighting, and open-system purity-penalized transport, we have elevated quantum partial search from an equal-block single-target specialty into a unified query-complexity theory spanning arbitrary block heterogeneity, arbitrary multi-target densities, and noisy quantum oracles.
+
+\appendix
+
+\section{Formalization Linkage and Verification Coverage}
+
+\subsection{Relationship to the Lean~4 \texttt{PA11} Core}
+
+The uniform single-target noiseless specialization ($\Ntilde_1=\dots=\Ntilde_K=b$, $m_k=1$, $p=0$) of Theorems~\ref{thm:transport} and~\ref{thm:rbm} reduces algebraically to the formally kernel-checked Lean~4.19.0 library \texttt{PA11} (nine verification modules accompanying \texttt{query-transport} / archived \texttt{partial-search} \cite{Gu2026}):
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\raggedright
+\item \texttt{PA11Core.lean} (\nolinkurl{PA11.adaptive_fixed_K}, \nolinkurl{PA11.adaptive_iterated_saving}, \nolinkurl{PA11.both_converses}) $\longleftarrow$ Theorem~\ref{thm:transport}(1C), Part~2, at $m_k=1$.
+\item \texttt{SharpEndpointCore.lean} (\nolinkurl{PA11.Coherent.sharpEndpoint}) $\longleftarrow$ Joint Cauchy--Schwarz terminal inequality in Theorems~\ref{thm:transport}(1B) and~\ref{thm:transport}(1C).
+\item \texttt{GlobalClockCore.lean} (\nolinkurl{PA11.Coherent.twoClocks}) \& \texttt{LastArcCore.lean} (\nolinkurl{PA11.Coherent.lastArc}, \nolinkurl{PA11.Coherent.splitBound}) $\longleftarrow$ Metric-weighted \texttt{lastArc} and two-clock barrier in Theorem~\ref{thm:transport}(1B).
+\item \texttt{JointLowerCore.lean}, \texttt{JointUpperCore.lean}, \texttt{ScalingCore.lean}, \texttt{CoherentCore.lean}, \texttt{RotationCore.lean} $\longleftarrow$ Uniform specialization of Theorems~\ref{thm:transport}(1B) and~\ref{thm:rbm}(2A--2B).
+\end{itemize}
+
+\paragraph{Honest Formalization Boundary.}
+Only the uniform single-target noiseless specialization (\texttt{PA11}) is currently Lean~4 verified. The generalizations in Theorems~\ref{thm:transport}(1A--1C), \ref{thm:rbm}(2A--2B), and~\ref{thm:noisy}(3A--3B) are proved analytically in Section~4 (\texttt{[PROVED]}) and independently verified across $143$ exact numerical and symbolic checks (\texttt{[NUMERICALLY VERIFIED]}) in \texttt{verify.py}; Lean~4 formalization of the general $K$-block orthogonal-velocity law, Lemma~\ref{lem:arccos2}, and Theorem~\ref{thm:noisy}(3B) is a clean modular next step.
+
+\subsection{Offline Verification Script (\texttt{verify.py}) Summary}
+
+Running \texttt{python3 -W error verify.py} executes five independent offline suites ($143/143$ assertions passed, $0$ warnings):
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Suite~1 (49 checks):} Exact $L_k\times L_k$ multi-target factorization $R_y=S_y\exp(h_k J_y)$ for $(N_k,m_k)\in\{(4,1),(5,2),(6,2),(6,3),(7,3),(8,2),(8,4)\}$ (matrix error $\le 4.6\times 10^{-15}$) and exact \texttt{Fraction} density check.
+\item \textbf{Suite~2 (25 checks):} Global convexity check $\min f''(x)=0.666720\ge 2/3$; full-statevector (zero-symmetry) Haar-random dilated circuits with ancillas and coherent query masks on uniform, bi-modal, geometric, irregular ($K=4,5,8$), and multi-target partitions confirming pairwise velocity orthogonality ($\le 6.2\times 10^{-17}$), per-block speed caps ($\le 2.9\times 10^{-14}$), integer-boundary continuity ($\le 4.0\times 10^{-16}$), and $\sqrt{\sum \arccos^2(x_k)/h_k^2}\le T$.
+\item \textbf{Suite~3 (11 checks):} Exact reduction to \texttt{PA11} constants ($S_2/2=\pi/4$, $S_4/2=\arccos(1/3)$, $K=10^4$ saving $=0.34242663$), finite-size Theorem~\ref{thm:transport}(1B) convergence for $\delta\in\{0,0.1\}$, and exact equal-density multi-target circuit on unequal physical blocks $[1,2,3,5]\times 10^4$ with $m=[1,2,3,5]$ ($T/\sqrt{\btilde}=1.240$ vs.\ $S_4/2=1.231$, error $8.2\times 10^{-5}$).
+\item \textbf{Suite~4 (40 checks):} Dominant-block phase transition ($K=2,\dots,20$, $N_1/N\in[0.50,0.95]$) matching Theorem~\ref{thm:transport}(1C) within $1$ query (up to $4.45\times$ speedup over global GRK); exact \texttt{RBM-GRK} unitary circuits on two-tier, geometric, 6-tier, and fully irregular $K=20$ partitions confirming $\mathrm{BW}<\mathrm{NIBM}<\mathrm{RBM}\le\mathrm{Knap}$ and $T_{\mathrm{RBM}}\ge T_{\mathrm{LB}}$ with worst-case error $\le 3.4\times 10^{-5}$; catastrophic failure of naive equal-$q$ GRK ($22.2\%$ error on $9{:}1$, $71.2\%$ error on $16{:}1$).
+\item \textbf{Suite~5 (18 checks):} Exact convex-envelope threshold $\delta_*=0.15542113$ verified across $500$ random midpoint tests; full density-matrix simulation of unheralded faulty oracles confirming exact purity-drop identity ($\le 3.9\times 10^{-16}$), off-diagonal bound, telescoped bound $\frac{1}{2}D_T^2\le \frac{1-p}{p}\sum q_t$, and Theorem~\ref{thm:noisy}(3A)$\leftrightarrow$(3B) crossover at $p_c$.
+\end{itemize}
+
+\paragraph{Scope and assistance.}
+Analytically, this work proves the effective-size unification $\Ntilde_k=N_k/m_k$ and orthogonal $K$-block velocity law for arbitrary non-uniform multi-target partitions, the non-asymptotic fractional-knapsack two-clock lower bound and weighted 2-superblock converse, the zero-query Householder-reweighted \texttt{RBM-GRK} schedule and dominant-block phase transition at $\Nmax=\Ntilde/2$, and both the $(1-p)^{-1}$ mixture-oracle lower bound and the unheralded faulty-oracle decoherence-collapse phase transition at $p_c=\Theta((\Ntilde-\Nmax)^{-1/2})$. Four frontier questions remain open: closing the dispersed multi-tier constant gap between \texttt{RBM-GRK}, the continuous orthogonal-velocity ODE, and the fractional-knapsack barrier; exact finite-$N$ integer-query optimality and extreme power-law worst-case versus average-case gaps; the sharp leading constant of the linear-collapse branch under full-query-register depolarizing noise; and simultaneous multi-block marked targets. This preprint generalizes the uniform single-target noiseless Reference-Space Transport Geometry framework (\texttt{query-transport} / archived \texttt{partial-search} \cite{Gu2026}); whereas the earlier uniform noiseless base kernel carries a Lean~4 audit, the new non-uniform, multi-target, and noisy theorems proved here are checked by the accompanying offline Python verification bundle (\texttt{checks.zip}, $143/143$ checks) and have not yet been formalized in Lean~4. AI research systems (Antigravity / Gemini, together with an independent adversarial blind audit) assisted with literature checks, deriving and stress-testing the generalizations, implementing \texttt{verify.py}, and drafting. This review preprint has not been externally peer reviewed.
+
+\begin{thebibliography}{99}
+\bibitem{Grover1996} L.~K.~Grover, A fast quantum mechanical algorithm for database search, \emph{Proc.\ 28th Annual ACM Symposium on Theory of Computing (STOC)}, pp.~212--219 (1996).
+\bibitem{GR2005} L.~K.~Grover and J.~Radhakrishnan, Is partial quantum search of a database any easier?, \emph{Proc.\ 17th Annual ACM Symposium on Parallelism in Algorithms and Architectures (SPAA)}, pp.~186--194 (2005), \href{https://arxiv.org/abs/quant-ph/0407122}{arXiv:quant-ph/0407122}.
+\bibitem{Korepin2005} V.~E.~Korepin, Optimization of partial search, \emph{J.\ Phys.\ A: Math.\ Gen.} \textbf{38}, L731--L736 (2005), \href{https://arxiv.org/abs/quant-ph/0503238}{arXiv:quant-ph/0503238}.
+\bibitem{KG2006} V.~E.~Korepin and L.~K.~Grover, Simple algorithm for partial quantum search, \emph{Quantum Inf.\ Process.} \textbf{5}, 5--10 (2006), \href{https://arxiv.org/abs/quant-ph/0504157}{arXiv:quant-ph/0504157}.
+\bibitem{CK2007} B.-S.~Choi and V.~E.~Korepin, Quantum partial search of a database with several target items, \emph{Quantum Inf.\ Process.} \textbf{6}, 243--254 (2007), \href{https://arxiv.org/abs/quant-ph/0608106}{arXiv:quant-ph/0608106}.
+\bibitem{ZK2018} K.~Zhang and V.~E.~Korepin, Quantum partial search for uneven distribution of multiple target items, \emph{Quantum Inf.\ Process.} \textbf{17}, 143 (2018), \href{https://arxiv.org/abs/1709.08230}{arXiv:1709.08230}.
+\bibitem{RS2008} O.~Regev and L.~Schiff, Impossibility of a quantum speed-up with a faulty oracle, \emph{Proc.\ 35th International Colloquium on Automata, Languages and Programming (ICALP)}, LNCS \textbf{5125}, pp.~773--781 (2008), \href{https://arxiv.org/abs/1202.1027}{arXiv:1202.1027}.
+\bibitem{Rosmanis2024} A.~Rosmanis, Quantum search with noisy oracle, \href{https://arxiv.org/abs/2309.14944}{arXiv:2309.14944} (2023; rev.\ 2024).
+\bibitem{Gu2026} J.~Gu, Quantum query transport geometry: Exact symmetry reduction, strong converse, and the sharp large-$k$ constant (\texttt{PA11}, Lean~4 formalization; generalizing archived \texttt{partial-search}), \href{https://gjf-web.github.io/Jinfu-Gu-Research/query-transport/}{preprint} (2026).
+\end{thebibliography}
+
+\end{document}
