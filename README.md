@@ -558,6 +558,8 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
   Inverse problems · 秩五谱碰撞<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/rank-five-collisions.pdf) · [15 Dec 2026 Sixteen-copy threshold](papers/rank-five-collisions-extension-20261215-11.pdf)
 
+[Companion · What Bipartite Entanglement Misses in Reversible Tripartite Transformations](https://gjf-web.github.io/Jinfu-Gu-Research/three-qubit-entanglement/beyond-entanglement-profiles/) · Jinfu Gu · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/three-qubit-entanglement-beyond-entanglement-profiles.pdf) · [Proofs](https://gjf-web.github.io/Jinfu-Gu-Research/papers/three-qubit-entanglement-beyond-entanglement-profiles-supplement.pdf)
+
 ## Quantum computing
 
 - [A single octagon defeats two tree benchmarks for cubic MaxCut QAOA](https://gjf-web.github.io/Jinfu-Gu-Research/cubic-octagon/) · [Paper guide](cubic-octagon/)<br>

@@ -38,7 +38,7 @@ for (const p of papers) {
   add(p.identifiers.doi,'Edition');
   add(p.identifiers.openalex?.split('/').pop(),'Edition');
   const focus = unique([q.question, p.question, p.alternate_question, q.subject,
-    q.subject_zh, p.title, ...(p.addenda ?? []).filter(a => a.edition === 'submission').flatMap(a => [a.title, a.title_zh]),
+    q.subject_zh, p.title, ...(p.addenda ?? []).filter(a => ['submission', 'preprint'].includes(a.edition)).flatMap(a => [a.title, a.title_zh]),
     p.formulation, q.related_formulation]);
   const body = unique([p.topic,p.field,...p.authors,p.result,p.abstract,p.scope,
     ...q.source_links.map(s=>s.title)]).join(' ');

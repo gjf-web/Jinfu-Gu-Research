@@ -9,6 +9,8 @@ Jinfu Gu, Chenxu Wang, Xingze Qiu · Research preprint · [arXiv 2612.22293v1](h
 
 [Read the PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/three-qubit-entanglement.pdf) · [Cite this preprint](https://gjf-web.github.io/Jinfu-Gu-Research/three-qubit-entanglement/#cite) · [BibTeX](citation.bib) · [Machine-readable record](record.json)
 
+[Companion preprint · What Bipartite Entanglement Misses in Reversible Tripartite Transformations](https://gjf-web.github.io/Jinfu-Gu-Research/papers/three-qubit-entanglement-beyond-entanglement-profiles.pdf)
+
 First displayed 2026-12-13 · Last update 2026-12-16 (UTC+8) · [Public edition history](https://gjf-web.github.io/Jinfu-Gu-Research/timeline/#three-qubit-entanglement)
 
 [Result chronology](https://gjf-web.github.io/Jinfu-Gu-Research/priority/#three-qubit-entanglement)

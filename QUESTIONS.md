@@ -452,6 +452,8 @@ Any M tripartite pure resources can reversibly generate at most M members of a c
 [No Finite Reversible Entanglement-Generating Set for Three-Qubit Pure States](https://gjf-web.github.io/Jinfu-Gu-Research/three-qubit-entanglement/) <br>
 Jinfu Gu, Chenxu Wang, Xingze Qiu · arXiv 2612.22293v1 · 14 December 2026
 
+[Companion · What Bipartite Entanglement Misses in Reversible Tripartite Transformations](https://gjf-web.github.io/Jinfu-Gu-Research/three-qubit-entanglement/beyond-entanglement-profiles/) · Jinfu Gu · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/three-qubit-entanglement-beyond-entanglement-profiles.pdf) · [Proofs](https://gjf-web.github.io/Jinfu-Gu-Research/papers/three-qubit-entanglement-beyond-entanglement-profiles-supplement.pdf)
+
 [PDF](https://arxiv.org/pdf/2612.22293v1) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/three-qubit-entanglement/#cite) · [Original question · OQP E7](https://openquantumproblems.com/p/E7) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/three-qubit-entanglement/#history)
 
 ## CEMI · 条件互信息纠缠与压缩纠缠
