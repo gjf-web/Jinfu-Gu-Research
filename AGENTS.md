@@ -1,0 +1,36 @@
+# Jinfu-Gu-Research · Agent & Maintenance Protocol
+
+This repository (`gjf-web/Jinfu-Gu-Research`) is the public non-arXiv working-preprint showcase and cryptographic edition archive for Jinfu Gu. All automated agents and maintainers MUST obey the rules below before modifying or pushing any file.
+
+## 1. arXiv Exclusion & Solo Companion Policy
+- **No arXiv duplication**: Once a paper is posted on arXiv, withdraw its hosted landing page, PDF mirrors, evidence ZIP, and live catalogue entries from this repository; arXiv serves as the canonical public host.
+- **Preserve solo non-arXiv companions**: Before withdrawing an arXiv paper, inspect its folder for any independent non-arXiv companion preprint (for example `beyond-entanglement-profiles`, which was rescued and promoted to a standalone top-level preprint when `three-qubit-entanglement` / `arXiv:2612.22293v1` was withdrawn).
+- **Record withdrawals explicitly**: Log withdrawn arXiv slugs in `catalogue-bridge.json` (`status: "withdrawn_to_arxiv"`), `arxiv.json`, and `scripts/timeline.py`'s exclusion list (matching the `anderson-interior` withdrawal precedent `11990da`). Never leave stale links in `featured.json`, `priority/records.json`, `lean-audits.json`, `tests/queries.tsv`, or cross-referenced `<slug>/index.html` pages.
+
+## 2. Consolidation of Earlier Base Preprints
+- When an upgraded or merged general-theory paper supersedes one or more narrower showcase preprints (such as the `UP26-001`–`UP26-006` batch):
+  1. Remove the superseded predecessor(s) from all live top-level catalogues (`research.json`, `questions/problems.json`, `index.html`, `zh/index.html`, `questions/`, `theorems/`, `sources/`, `papers/`, `topics/`, `README.md`, `QUESTIONS.md`, `llms.txt`, `public-versions.json`, `atom.xml`).
+  2. **Preserve permanent URLs & provenance**: Keep every consolidated predecessor directory (`<old-slug>/`, PDF, `lean/` audit archive, `display-history.json`, `evidence/<old-slug>.zip`, and `timeline/` entry) intact with a top `#superseded-notice` banner and `"superseded_by"` field in `record.json`.
+  3. Nest explicit links to each consolidated predecessor inside the new parent paper's `record.json["addenda"]` (`role: "predecessor"`), `<parent>/index.html` (`#earlier-editions`), `<parent>/README.md`, and `index.html` / `zh/index.html` cards.
+  4. Register every consolidated predecessor in `scripts/evidence.py` and `scripts/timeline.py`'s `archived` set, and verify `scripts/build-search.mjs` indexes `role === "predecessor"` entries so predecessor titles/slugs remain searchable.
+
+## 3. Cross-Repo Governance (`catalogue-bridge.json`) & Honest Verification Disclosure
+- **Single source of truth**: Keep root `catalogue-bridge.json` synchronized with `open-problems-and-solutions/research/academic-value/catalogue-bridge.json`. Every live paper, consolidated predecessor, and withdrawn-to-arXiv record MUST appear with its exact `research_id` (or `null` if genuinely unmapped—never guess an ID), V2 score, `lean_grade`, `checks_zip`, `latex_source`, and `arxiv_id`.
+- **Honest Lean 4 grading (no overclaiming)**: Always distinguish:
+  - `end_to_end_closed`: Zero-assumption, zero-`sorry`, 3-axiom Lean 4.19.0 closure of core theorems.
+  - `analytic_interface`: Logic verified in Lean 4 with explicitly isolated standard analytic/PDE/external interfaces.
+  - `gap_flagged`: Formalization gap or discrepancy detected during audit; flagged for repair or withdrawal.
+  - `base_only_python_new` / `python_checks_only`: New generalized theorems verified via offline Python `checks.zip` only, NOT Lean 4 formalized (inherited base Lean 4 audits must be explicitly scoped to the earlier base preprint).
+- **Mandatory editorial disclosure**: Every new LaTeX manuscript (`main.tex`) and landing page (`index.html`) must include a `\paragraph{Scope and assistance.}` / `#verification` disclosure stating proved vs. numerically verified vs. open scope, AI assistance, exact verification boundary, and `This review preprint has not been externally peer reviewed.`
+
+## 4. Two-Commit Publishing Protocol & Pre-Push Verification
+- New standalone preprints follow the two-commit archive protocol:
+  1. **Commit 1**: Publish `<slug>/main.tex`, `<slug>/paper.pdf`, `papers/<slug>.pdf`, deterministic `<slug>/checks.zip`, `citation.bib`, `record.json`, `index.html`, `README.md`, `SHA256SUMS`, and update all site catalogues and `tests/queries.tsv`.
+  2. **Commit 2**: Lock Commit 1's actual SHA into `<slug>/display-history.json`, deterministic `evidence/<slug>.zip`, `evidence/manifest.json`, `evidence/bundles.sha256`, `evidence/index.html`, `timeline.json`, `timeline/index.html`, `public-versions.json`, and refreshed `<slug>/SHA256SUMS`.
+- **Mandatory checks before every `git push origin main`**:
+  1. `python3 scripts/curate.py --check` (preserves `lean_url` & `verification_url` on featured entries).
+  2. `node scripts/build-search.mjs --check`.
+  3. `node tests/search.mjs` (100% pass across all live papers in `index.html` and `questions/index.html`).
+  4. `python3 scripts/verify_catalogue_bridge.py` (verifies 100% parity between `catalogue-bridge.json`, `research.json`, `arxiv.json`, and `lean-audits.json`).
+  5. `shasum -a 256 -c <slug>/SHA256SUMS` for every added or edited paper, plus internal `SHA256SUMS` check on any new/updated `evidence/<slug>.zip`.
+  6. Never force-push `main`; always verify `git ls-remote origin refs/heads/main` matches local `HEAD`.
