@@ -23,6 +23,11 @@ Covers arbitrary finite simple graphs G = (V, E), output subsets O, D-dimensiona
 
 Analytical review preprint generalizing cluster-fidelity-gap from the 2D open square cluster state under uniform angles to general graphs, D-dim lattices, and 3D RHG architectures. Antigravity/Gemini assisted with derivations, writing, and independent adversarial blind audit. New theorems are checked by the accompanying offline Python suite (checks.zip, 9/9 suites) and have not yet been formalized in Lean 4 (only the earlier 2D square base preprint carries a Lean 4 audit). No external peer review.
 
+## Earlier base preprints consolidated here
+
+- [A size-independent spectral gap for the average measurement-based fidelity operator on 2D cluster states](../cluster-fidelity-gap/)（二维簇态平均 MBQC 保真度算符的尺度无关谱隙）· [PDF](../papers/cluster-fidelity-gap.pdf) · [Base Lean 4 audit (ZIP)](../cluster-fidelity-gap/lean/lean-audit.zip) *(earlier base theorem only)*
+  - Earlier 2D open square cluster-state base preprint under uniform angles (includes Lean 4.19.0 audit for the 2D square base theorem).
+
 ## Files
 
 - [PDF](../papers/general-graph-mbqc-gap.pdf)

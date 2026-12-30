@@ -23,6 +23,13 @@ Applies to Born-weighted normalized 2x2 complex product-covariance Wishart (qubi
 
 Analytical review preprint consolidating and generalizing rank-five-collisions and hidden-spectrum-stability. Antigravity/Gemini assisted with derivations, writing, and independent adversarial blind audit. New arbitrary-rank Theorems 1-6 are checked by the accompanying offline Python suite (checks.zip, 6/6 suites including direct lower-triangular Jacobian tests for r = 5..8) and have not yet been formalized in Lean 4 (only the earlier fixed-rank base preprints carry Lean 4 audits). No external peer review.
 
+## Earlier base preprints consolidated here
+
+- [Complete collision classes for hidden rank-five spectra in Born-weighted qubit ensembles](../rank-five-collisions/)（Born 加权量子比特系综中秩五隐藏谱的完备碰撞类）· [PDF](../papers/rank-five-collisions.pdf) · [Base Lean 4 audit (ZIP)](../rank-five-collisions/lean/lean-audit.zip) *(earlier base theorem only)*
+  - Earlier fixed-rank (r = 5) collision preprint (includes Lean 4.19.0 audit for the r = 5 base theorems).
+- [Inverse Holder stability for hidden rank-five spectra in Born-weighted qubit ensembles](../hidden-spectrum-stability/)（Born 加权量子比特系综中秩五隐藏谱的逆 Hölder 稳定性）· [PDF](../papers/hidden-spectrum-stability.pdf) · [Base Lean 4 audit (ZIP)](../hidden-spectrum-stability/lean/lean-audit.zip) *(earlier base theorem only)*
+  - Earlier fixed-rank (r = 5) stability preprint (includes Lean 4.19.0 audit for the r = 5 base theorems).
+
 ## Files
 
 - [PDF](../papers/arbitrary-rank-hidden-spectra.pdf)

@@ -23,6 +23,13 @@ Covers noisy two-qubit depolarizing gates, finite exponential memory decoherence
 
 Analytical and experimental-design review preprint consolidating and generalizing purification-order and repeater-multiplexing. Antigravity/Gemini assisted with derivations, writing, and independent adversarial blind audit. New noisy-gate, decohering-memory, and asymmetric-multiplexing theorems and 3-basis tomography SNR budgets are checked by the accompanying offline Python suite (checks.zip, 22/22 exact rational and density-matrix checks) and have not yet been formalized in Lean 4 (only the earlier ideal noiseless base preprints carry Lean 4 audits). No external peer review.
 
+## Earlier base preprints consolidated here
+
+- [Purification before swapping versus swapping before purification for Werner states](../purification-order/)（Werner 态中先纯化后交换与先交换后纯化的顺序比较）· [PDF](../papers/purification-order.pdf) · [Base Lean 4 audit (ZIP)](../purification-order/lean/lean-audit.zip) *(earlier base theorem only)*
+  - Earlier noiseless-gate / infinite-coherence base preprint (includes Werner.lean Lean 4.19.0 audit).
+- [Optimal entanglement swapping and multiplexing order in quantum repeaters](../repeater-multiplexing/)（量子中继中的最优纠缠交换与复用调度顺序）· [PDF](../papers/repeater-multiplexing.pdf) · [Base Lean 4 audit (ZIP)](../repeater-multiplexing/lean/lean-audit.zip) *(earlier base theorem only)*
+  - Earlier ideal symmetric multiplexing base preprint (includes DynMux.lean / FIFO.lean Lean 4.19.0 audit).
+
 ## Files
 
 - [PDF](../papers/noisy-repeater-scheduling.pdf)

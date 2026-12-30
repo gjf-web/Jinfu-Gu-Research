@@ -98,14 +98,6 @@ Can a reversible quasi-local Gibbs sampler mix rapidly outside a conventional hi
 
 [arXiv:2610.03578](https://arxiv.org/abs/2610.03578)
 
-### [The squashed entanglement of a dephased Bell pair](https://gjf-web.github.io/Jinfu-Gu-Research/dephased-bell-squashing/)
-
-退相位 Bell 对压缩纠缠的精确曲线 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/dephased-bell-squashing.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/dephased-bell-squashing/citation.bib) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/dephased-bell-squashing/main.tex) · [Finite checks](https://gjf-web.github.io/Jinfu-Gu-Research/dephased-bell-squashing/checks.zip)
-
-How does squashed entanglement vary with the coherence of a dephased Bell pair? A periodized hyperbolic secant gives the optimizing measure. The entanglement equals half a bit at coherence 2/π. The infimum is over arbitrary finite extensions. The result gives no optimal dimension for approximation.
-
-[arXiv:2609.14031v2](https://arxiv.org/abs/2609.14031v2)
-
 ### [An extension-uniform gap for antisymmetric squashed entanglement in odd dimensions](https://gjf-web.github.io/Jinfu-Gu-Research/odd-antisymmetric-gap/)
 
 奇维反对称态压缩纠缠的严格缺口 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/odd-antisymmetric-gap.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/odd-antisymmetric-gap/citation.bib) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/odd-antisymmetric-gap/main.tex) · [Finite checks](https://gjf-web.github.io/Jinfu-Gu-Research/odd-antisymmetric-gap/checks.zip)
@@ -544,17 +536,6 @@ Jinfu Gu · Preprint · v2.0.0
 
 [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/scrooge-stability.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/scrooge-stability/#cite)
 
-## P04 · Rank five · 隐藏谱稳定性
-
-How stably can a nearly uniform rank-five spectrum be inferred from a qubit ensemble?
-
-Near the uniform spectrum, the sharp inverse Hölder exponent for Hellinger distance is 1/19 for arbitrary pairs. Fixing the uniform reference changes the exponent to 1/2. This companion paper addresses local inversion at rank five.
-
-[Sharp Local Stability of Hidden-Spectrum Inference from Born-Weighted Qubit Ensembles](https://gjf-web.github.io/Jinfu-Gu-Research/hidden-spectrum-stability/) <br>
-Jinfu Gu · Preprint · 29 November 2026
-
-[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/hidden-spectrum-stability.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/hidden-spectrum-stability/#cite)
-
 ## P05 · 连续量子监测
 
 Which moments can continuous monitoring couple?
@@ -620,17 +601,6 @@ A count is conclusive when it leaves one complementary pair of optical inputs. F
 Jinfu Gu · Preprint · 13 December 2026
 
 [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/photonic-ghz-exponent.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/photonic-ghz-exponent/#cite) · [Related work · arXiv:2610.41524v1](https://arxiv.org/abs/2610.41524v1)
-
-## Quantum repeaters · 量子中继纯化顺序
-
-Can interleaving purification and swapping reach a fidelity that no link-by-link tree can achieve?
-
-For ideal Werner chains with virtual self-purification, projecting a schedule onto each link preserves resource counts and can only raise conditional fidelity. The success probability may fall, so a fixed throughput floor changes the answer.
-
-[When can purification precede every swap in a quantum repeater chain?](https://gjf-web.github.io/Jinfu-Gu-Research/purification-order/) <br>
-Jinfu Gu · Preprint · 13 December 2026
-
-[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/purification-order.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/purification-order/#cite) · [Related work · arXiv:2609.37206v1](https://arxiv.org/abs/2609.37206v1)
 
 ## Gaussian tomography · 高斯态层析
 
@@ -719,17 +689,6 @@ For sufficiently weak coupling the energy error per site decays exponentially wi
 Jinfu Gu · Preprint · 13 December 2026
 
 [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/square-marginal-relaxations.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/square-marginal-relaxations/#cite) · [Related work · arXiv:2609.40336v1](https://arxiv.org/html/2609.40336v1)
-
-## Quantum repeaters · 量子中继复用
-
-Should a repeater always direct every free chip to the side with no stored pairs?
-
-In an ideal slotted model, changing the allocation at just one inventory count improves the long-run Werner weight by 106/5145 for four chips. A finite criterion tests optimality for any even number of chips.
-
-[When does dynamic multiplexing maximize Werner weight in a symmetric quantum repeater?](https://gjf-web.github.io/Jinfu-Gu-Research/repeater-multiplexing/) <br>
-Jinfu Gu · Preprint · 13 December 2026
-
-[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/repeater-multiplexing.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/repeater-multiplexing/#cite) · [Related work · arXiv:2607.07539v1](https://arxiv.org/html/2607.07539v1)
 
 ## Quantum channels · 三能级 Kraus 算符
 
@@ -874,17 +833,6 @@ Jinfu Gu · Preprint · 13 December 2026
 
 [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/effective-interaction-divergence.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/effective-interaction-divergence/#cite) · [Related work · DOI 10.1007/s10955-025-03512-y](https://doi.org/10.1007/s10955-025-03512-y)
 
-## Divisible channels · 三能级量子传播子
-
-Does constant linear rank guarantee continuous propagators for a divisible quantum evolution?
-
-A Heisenberg evolution on three levels stays at rank three on a compact interval. Yet at an interior time every full-space propagator from a preceding time in that interval remains at completely bounded distance two from the identity.
-
-[A rank-three qutrit evolution with no continuous full-space propagators](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-propagators/) <br>
-Jinfu Gu · Preprint · 13 December 2026
-
-[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/qutrit-propagators.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-propagators/#cite) · [Related work · arXiv:2610.07986v1](https://arxiv.org/html/2610.07986v1)
-
 ## Thermal operations · 三能级热操作
 
 Can a finite bath realize an entire thermal qutrit channel exactly at a prescribed time?
@@ -928,17 +876,6 @@ The operator-norm bound is independent of the number of bath modes and the softe
 Jinfu Gu · Preprint · 13 December 2026
 
 [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/spin-boson-cutoff.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/spin-boson-cutoff/#cite) · [Related work · arXiv:2602.13146](https://arxiv.org/html/2602.13146)
-
-## Measurement-based computation · 簇态保真度
-
-Does the gap comparing average computational fidelity and resource fidelity shrink with the grid?
-
-For open rectangles with the last column retained, the gap is between one quarter and one half. On squares it approaches one half exponentially fast. Single-site Pauli errors attain the gap through a binary return probability.
-
-[The spectral gap of the average measurement-based fidelity operator on open cluster grids](https://gjf-web.github.io/Jinfu-Gu-Research/cluster-fidelity-gap/) <br>
-Jinfu Gu · Preprint · 13 December 2026
-
-[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/cluster-fidelity-gap.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/cluster-fidelity-gap/#cite) · [Related work · arXiv:2603.13753v1](https://arxiv.org/html/2603.13753v1)
 
 ## Open quantum systems · 二次减速
 
@@ -1263,17 +1200,6 @@ Jinfu Gu · Preprint · 13 December 2026
 
 [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/ising-gibbs-sampling.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/ising-gibbs-sampling/#cite) · [Related work · arXiv:2411.04300v3](https://arxiv.org/html/2411.04300v3)
 
-## Inverse problems · 秩五谱碰撞
-
-Which five-point spectra give exactly the same normalized qubit law?
-
-There are two exceptional pairs up to permutation. Every spectrum with repetitions is identifiable. The classification combines Mellin inversion with a computer-assisted enumeration of signed distances.
-
-[Complete collision classes for hidden rank-five spectra in Born-weighted qubit ensembles](https://gjf-web.github.io/Jinfu-Gu-Research/rank-five-collisions/) <br>
-Jinfu Gu · Preprint · 13 December 2026
-
-[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/rank-five-collisions.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/rank-five-collisions/#cite)
-
 ## Quantum control · 奇异量子控制
 
 Can singular controls create nonglobal maxima at arbitrarily late times for generic pairs?
@@ -1307,6 +1233,8 @@ Jinfu Gu · Review preprint · 30 December 2026
 
 [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/general-dephased-squashing.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/general-dephased-squashing/#cite)
 
+Earlier base preprint(s) consolidated here: [The squashed entanglement of a dephased Bell pair](https://gjf-web.github.io/Jinfu-Gu-Research/dephased-bell-squashing/)
+
 ## UP26-002 · Arbitrary-rank hidden spectrum inversion · Born 加权量子比特系综中任意有限秩隐藏谱的可辨识性与逆稳定性
 
 Which arbitrary-rank hidden spectra collide under Born-weighted qubit readout, and how does local inverse Holder stability scale with rank r ≥ 2?
@@ -1317,6 +1245,8 @@ For every finite rank r ≥ 2, uniform-reference recovery has universal exponent
 Jinfu Gu · Review preprint · 30 December 2026
 
 [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/arbitrary-rank-hidden-spectra.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/arbitrary-rank-hidden-spectra/#cite)
+
+Earlier base preprint(s) consolidated here: [Complete collision classes for hidden rank-five spectra in Born-weighted qubit ensembles](https://gjf-web.github.io/Jinfu-Gu-Research/rank-five-collisions/); [Inverse Holder stability for hidden rank-five spectra in Born-weighted qubit ensembles](https://gjf-web.github.io/Jinfu-Gu-Research/hidden-spectrum-stability/)
 
 ## UP26-003 · Non-uniform and noisy quantum partial search · 非均匀分块、多目标与含噪预言机下的量子部分搜索输运几何
 
@@ -1329,6 +1259,8 @@ Jinfu Gu · Review preprint · 30 December 2026
 
 [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/general-partial-search.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/general-partial-search/#cite)
 
+Earlier base preprint(s) consolidated here: [Optimal Quantum Partial Search via Reference-Space Transport Geometry](https://gjf-web.github.io/Jinfu-Gu-Research/partial-search/)
+
 ## UP26-004 · Arbitrary-dimension CP-divisible propagators · 任意维数与常秩 Heisenberg CP 可除演化连续全空间传播子的完备分类
 
 For which finite dimensions d ≥ 2 and constant ranks 1 ≤ r ≤ d^2 do continuous Heisenberg CP-divisible evolutions from the identity admit continuous full-space UCP propagators?
@@ -1339,6 +1271,8 @@ All pairs (d, r) partition into four regimes: (I) r in {1, d^2} and all qubit ra
 Jinfu Gu · Review preprint · 30 December 2026
 
 [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/general-cp-divisible-propagators.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/general-cp-divisible-propagators/#cite)
+
+Earlier base preprint(s) consolidated here: [A constant-rank qutrit CP-divisible evolution with no continuous full-space propagator](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-propagators/)
 
 ## UP26-005 · General graph-state and 3D RHG MBQC fidelity gap · 一般图态、高维簇态格点与三维 RHG 架构 MBQC 保真度算符普适谱隙分类
 
@@ -1351,6 +1285,8 @@ Jinfu Gu · Review preprint · 30 December 2026
 
 [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/general-graph-mbqc-gap.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/general-graph-mbqc-gap/#cite)
 
+Earlier base preprint(s) consolidated here: [A size-independent spectral gap for the average measurement-based fidelity operator on 2D cluster states](https://gjf-web.github.io/Jinfu-Gu-Research/cluster-fidelity-gap/)
+
 ## UP26-006 · Noisy and decohering quantum repeater scheduling · 含噪退相干多跳量子中继的纯化-交换顺序、排队控制优序与非对称复用相界
 
 How do noisy two-qubit gates, finite memory coherence T_2 < ∞, and asymmetric links govern purification-vs-swapping order and FIFO/LIFO multiplexing phase boundaries in multi-hop quantum repeaters?
@@ -1361,3 +1297,5 @@ Noisy gates and memory decay break ideal Werner monotonicity at an exact quartic
 Jinfu Gu · Review preprint · 30 December 2026
 
 [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/noisy-repeater-scheduling.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/noisy-repeater-scheduling/#cite)
+
+Earlier base preprint(s) consolidated here: [Purification before swapping versus swapping before purification for Werner states](https://gjf-web.github.io/Jinfu-Gu-Research/purification-order/); [Optimal entanglement swapping and multiplexing order in quantum repeaters](https://gjf-web.github.io/Jinfu-Gu-Research/repeater-multiplexing/)

@@ -23,6 +23,11 @@ Proved for arbitrary finite non-uniform block partitions (N\_1,...,N\_K), arbitr
 
 Analytical review preprint generalizing the uniform single-target noiseless transport framework (query-transport / archived partial-search). Antigravity/Gemini assisted with derivations, writing, and independent adversarial blind audit. New non-uniform, multi-target, and noisy theorems are checked by the accompanying offline Python suite (checks.zip, 143/143 checks) and have not yet been formalized in Lean 4 (only the earlier uniform noiseless kernel carries a Lean 4 audit). No external peer review.
 
+## Earlier base preprints consolidated here
+
+- [Optimal Quantum Partial Search via Reference-Space Transport Geometry](../partial-search/)（基于参考空间输运几何的最优均匀量子部分搜索）· [PDF](../papers/partial-search.pdf) · [Base Lean 4 audit (ZIP)](../partial-search/lean/lean-audit.zip) *(earlier base theorem only)*
+  - Earlier uniform single-target noiseless base preprint (OQP PA11; historical record retained with Lean 4.19.0 audit for the uniform noiseless kernel).
+
 ## Files
 
 - [PDF](../papers/general-partial-search.pdf)

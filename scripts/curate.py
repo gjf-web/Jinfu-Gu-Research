@@ -27,8 +27,8 @@ selected={
     'Quantum channels and inverse problems':{
         'petz-channel-chain-rule':'A spectral formulation isolates the role of nested idempotent channels.',
         'qutrit-kraus-products':'A dimension threshold separates qutrit reachability from higher-dimensional counterexamples.',
-        'qutrit-propagators':'A fixed-rank example tests the continuity of intermediate maps on the full space.',
-        'rank-five-collisions':'The inverse problem asks exactly which spectra produce the same observations.'}}
+        'general-cp-divisible-propagators':'A complete four-regime dimension-rank classification of continuous full-space UCP propagators extending the original qutrit counterexample.',
+        'arbitrary-rank-hidden-spectra':'Universal identifiability, exact single-gap collision counting, and O(1/r) inverse Holder stability collapse across all finite ranks.'}}
 def page(route,title,desc,body):
     nav=''.join(f'<a href="../{r}/">{v}</a>' for r,v in [('featured','Selected papers'),('origins','Problem sources'),('timeline','Timeline'),('evidence','Version evidence'),('cite','Cite')] if route!=r)
     write(route+'/index.html',f'''<!doctype html><html lang="en"><head><meta charset="utf-8">

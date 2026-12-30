@@ -44,35 +44,50 @@ As of **2026-12-30**, **48** preprints in this showcase repository carry machine
 
 How do exact affinity-Holevo duality, strict double separation, and partition renormalization govern squashed entanglement in arbitrary dimension d ≥ 2? Across all dimensions d ≥ 2, squashed entanglement of dephased maximally entangled states obeys a d-ary quantum affinity-Holevo duality and a universal double strict separation E_D = E_R < E_sq < E_F via twirled Petz recovery and (d+1)-dimensional coherent extensions, together with a Mobius partition-renormalization cocycle and Weyl-Heisenberg convolution bounds. Analytically proved for arbitrary finite d ≥ 2 dephased maximally entangled, maximally correlated, isotropic, and Weyl-Heisenberg Bell-diagonal families; S_d-covariant mixed bulk tightening is numerically verified (Table 1). Exact optimal measures for d ≥ 3, near-pure logarithmic prefactors, and no-cardinality bounds for d ≥ 3 remain open.
 
+**Earlier base preprints consolidated here:**
+- [The squashed entanglement of a dephased Bell pair](https://gjf-web.github.io/Jinfu-Gu-Research/dephased-bell-squashing/)（退相位 Bell 对压缩纠缠的精确曲线）· [Archived guide](dephased-bell-squashing/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/dephased-bell-squashing.pdf) · [Base finite checks](dephased-bell-squashing/checks.zip)
 ### [Universal Identifiability, Collision Families, and Local Inverse Holder Stability for Arbitrary-Rank Hidden Spectra in Born-Weighted Qubit Ensembles](https://gjf-web.github.io/Jinfu-Gu-Research/arbitrary-rank-hidden-spectra/) · [Paper guide](arbitrary-rank-hidden-spectra/)
 
 Born 加权量子比特系综中任意有限秩隐藏谱的可辨识性与逆稳定性 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/arbitrary-rank-hidden-spectra.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/arbitrary-rank-hidden-spectra/citation.bib) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/arbitrary-rank-hidden-spectra/main.tex) · [Finite checks](https://gjf-web.github.io/Jinfu-Gu-Research/arbitrary-rank-hidden-spectra/checks.zip)
 
 Which arbitrary-rank hidden spectra collide under Born-weighted qubit readout, and how does local inverse Holder stability scale with rank r ≥ 2? For every finite rank r ≥ 2, uniform-reference recovery has universal exponent α_ref(r) = 1/2 with exact Bloch-ball constant 3/(2(r-1)(2r+3)), single-gap geometric collisions occur in exactly floor((r-2)^2/4) disjoint pairs, two-level spectra are globally identifiable across all ranks, exact local exponents for r = 2..5 are (1/2, 1/5, 1/11, 1/19), and degree-4 p = 0 annihilation forces α(r) ≤ 1/(2*floor((r+3)/2)+5) = O(1/r) → 0. Applies to Born-weighted normalized 2x2 complex product-covariance Wishart (qubit-ensemble) laws of arbitrary finite positive rank r ≥ 2. Matching lower bounds for the sharp conjecture α(r) = 1/(4r-1) at r ≥ 6, non-single-gap global collision classification at r ≥ 6, and higher visible readout dimension d_Q ≥ 3 remain open.
 
+**Earlier base preprints consolidated here:**
+- [Complete collision classes for hidden rank-five spectra in Born-weighted qubit ensembles](https://gjf-web.github.io/Jinfu-Gu-Research/rank-five-collisions/)（Born 加权量子比特系综中秩五隐藏谱的完备碰撞类）· [Archived guide](rank-five-collisions/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/rank-five-collisions.pdf) · [Base Lean 4 audit](rank-five-collisions/lean/lean-audit.zip)
+- [Inverse Holder stability for hidden rank-five spectra in Born-weighted qubit ensembles](https://gjf-web.github.io/Jinfu-Gu-Research/hidden-spectrum-stability/)（Born 加权量子比特系综中秩五隐藏谱的逆 Hölder 稳定性）· [Archived guide](hidden-spectrum-stability/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/hidden-spectrum-stability.pdf) · [Base Lean 4 audit](hidden-spectrum-stability/lean/lean-audit.zip)
 ### [Generalized Reference-Space Transport Geometry for Non-Uniform, Multi-Target, and Noisy Quantum Partial Search](https://gjf-web.github.io/Jinfu-Gu-Research/general-partial-search/) · [Paper guide](general-partial-search/)
 
 非均匀分块、多目标与含噪预言机下的量子部分搜索输运几何 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/general-partial-search.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/general-partial-search/citation.bib) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/general-partial-search/main.tex) · [Finite checks](https://gjf-web.github.io/Jinfu-Gu-Research/general-partial-search/checks.zip)
 
 How do non-uniform block partitions, multiple targets, and faulty oracles modify the transport lower bound and phase transitions of quantum partial search? Multi-target partitions collapse exactly to effective block sizes N_eff_k = N_k/m_k, obeying a K-block orthogonal speed law and a non-asymptotic fractional-knapsack barrier matched by a zero-query Householder-reweighted RBM-GRK schedule with a dominant-block phase transition at N_eff_max = N_eff/2 and a faulty-oracle quadratic-to-linear collapse at p_c = Theta((N_eff - N_eff_max)^(-1/2)). Proved for arbitrary finite non-uniform block partitions (N_1,...,N_K), arbitrary per-block target counts (m_1,...,m_K), x-independent mixed noise, and unflagged stochastic faulty oracles. Closing the O(1) constant gap on dispersed multi-tier partitions, exact integer optimality on irregular finite partitions, and the full-register depolarizing linear-branch prefactor remain open.
 
+**Earlier base preprints consolidated here:**
+- [Optimal Quantum Partial Search via Reference-Space Transport Geometry](https://gjf-web.github.io/Jinfu-Gu-Research/partial-search/)（基于参考空间输运几何的最优均匀量子部分搜索）· [Archived guide](partial-search/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/partial-search.pdf) · [Base Lean 4 audit](partial-search/lean/lean-audit.zip)
 ### [Complete Dimension-Rank Classification of Continuous Full-Space Propagators for Heisenberg CP-Divisible Quantum Evolutions](https://gjf-web.github.io/Jinfu-Gu-Research/general-cp-divisible-propagators/) · [Paper guide](general-cp-divisible-propagators/)
 
 任意维数与常秩 Heisenberg CP 可除演化连续全空间传播子的完备分类 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/general-cp-divisible-propagators.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/general-cp-divisible-propagators/citation.bib) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/general-cp-divisible-propagators/main.tex) · [Finite checks](https://gjf-web.github.io/Jinfu-Gu-Research/general-cp-divisible-propagators/checks.zip)
 
 For which finite dimensions d ≥ 2 and constant ranks 1 ≤ r ≤ d^2 do continuous Heisenberg CP-divisible evolutions from the identity admit continuous full-space UCP propagators? All pairs (d, r) partition into four regimes: (I) r in {1, d^2} and all qubit ranks (d = 2) are unobstructed; (II) every d ≥ 3 and 2 ≤ r ≤ (d-1)^2 admits a locally Lipschitz counterexample with every unital positive propagator at distance 2 from id (minimal obstruction (3, 2), not (3, 3)); (III) critical rank r = (d-1)^2 + 1 exhibits a non-commutative tangent mismatch forcing UCP distance infimum 1; (IV) ranks (d-1)^2 + 2 ≤ r ≤ d^2 - 1 are strictly forbidden from Φ_0 = id by the maximal proper fixed-point dimension bound (d-1)^2 + 1. Complete classification across all finite d ≥ 2 and 1 ≤ r ≤ d^2 starting from Φ_0 = id. Off-diagonal spectral-polytope fiber jumps when relaxing Φ_0 = id, whether non-CP unital positive propagators can bypass the critical-rank mismatch at r = (d-1)^2 + 1, exact geometric characterization inside Regimes II/III, and infinite-dimensional B(H) extensions remain open.
 
+**Earlier base preprints consolidated here:**
+- [A constant-rank qutrit CP-divisible evolution with no continuous full-space propagator](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-propagators/)（无连续全空间传播子的常秩三能级 CP 可除演化）· [Archived guide](qutrit-propagators/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/qutrit-propagators.pdf) · [Base Lean 4 audit](qutrit-propagators/lean/lean-audit.zip)
 ### [Universal Spectral Gap Classification of the Average Measurement-Based Fidelity Operator on General Graph States, Higher-Dimensional Cluster Lattices, and 3D RHG Fault-Tolerant Architectures](https://gjf-web.github.io/Jinfu-Gu-Research/general-graph-mbqc-gap/) · [Paper guide](general-graph-mbqc-gap/)
 
 一般图态、高维簇态格点与三维 RHG 架构 MBQC 保真度算符普适谱隙分类 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/general-graph-mbqc-gap.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/general-graph-mbqc-gap/citation.bib) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/general-graph-mbqc-gap/main.tex) · [Finite checks](https://gjf-web.github.io/Jinfu-Gu-Research/general-graph-mbqc-gap/checks.zip)
 
 Which finite graph states, D-dimensional cluster lattices, and 3D RHG fault-tolerant architectures sustain a size-independent spectral gap for the average MBQC fidelity operator? Universal stabilizer diagonalization establishes a uniform-marginal dichotomy V_0(G, O) = {emptyset} strictly separated from XY-gflow by a 7-vertex witness, a universal size-independent XY-gflow sandwich (1 - η)^2/4 ≤ Δ ≤ (1 - η_min)/2 with no degree or planarity restriction, D-dimensional Pascal-Lucas stretched-exponential convergence 2^(-Omega(L^(log_2 D))), a complete 3D RHG classification (syndrome-retained q_v ≡ 0 and isolated cell Δ_6 ≈ 0.48771838), and four sharp collapse obstructions including degree-3 planar bipartite trees with Δ ≤ (2/π)^k → 0. Covers arbitrary finite simple graphs G = (V, E), output subsets O, D-dimensional hypercubic cluster lattices, 3D RHG lattices, and reflection-invariant angle measures. Single-site localization on non-XY-gflow uniform-marginal graphs (150/150 numerical zero-counterexample), thermodynamic-limit physical bulk gap on fully measured 3D RHG, and adaptive or non-Pauli coherent noise extensions remain open.
 
+**Earlier base preprints consolidated here:**
+- [A size-independent spectral gap for the average measurement-based fidelity operator on 2D cluster states](https://gjf-web.github.io/Jinfu-Gu-Research/cluster-fidelity-gap/)（二维簇态平均 MBQC 保真度算符的尺度无关谱隙）· [Archived guide](cluster-fidelity-gap/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/cluster-fidelity-gap.pdf) · [Base Lean 4 audit](cluster-fidelity-gap/lean/lean-audit.zip)
 ### [Exact Scheduling Phase Boundaries in Noisy and Decohering Multi-Hop Quantum Repeaters: Purification Order, Queueing Majorization, and Asymmetric Multiplexing](https://gjf-web.github.io/Jinfu-Gu-Research/noisy-repeater-scheduling/) · [Paper guide](noisy-repeater-scheduling/)
 
 含噪退相干多跳量子中继的纯化-交换顺序、排队控制优序与非对称复用相界 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/noisy-repeater-scheduling.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/noisy-repeater-scheduling/citation.bib) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/noisy-repeater-scheduling/main.tex) · [Finite checks](https://gjf-web.github.io/Jinfu-Gu-Research/noisy-repeater-scheduling/checks.zip)
 
 How do noisy two-qubit gates, finite memory coherence T_2 < ∞, and asymmetric links govern purification-vs-swapping order and FIFO/LIFO multiplexing phase boundaries in multi-hop quantum repeaters? Noisy gates and memory decay break ideal Werner monotonicity at an exact quartic gate threshold p_g^inf ≈ 0.95320890 and golden-ratio coherence horizon γ_crit(1) = (3/4)(sqrt(5)-1), reversing PtS and StP; every causal pairing policy satisfies sample-path majorization FIFO ≺ σ ≺ LIFO with dilute LIFO breakdown γ_c^LIFO(M) → 3/7 and cutoff-driven LIFO↔FIFO transitions, mapped onto trapped-ion, neutral-atom, and NV/SiV platforms with a two-branch 5σ experimental falsification protocol. Covers noisy two-qubit depolarizing gates, finite exponential memory decoherence γ = exp(-Δt/T_2), arbitrary memory multiplicity M, asymmetric links (p_L, p_R), and Pauli-twirled chain/tree repeater protocols. Arbitrary 2D non-tree routing networks, continuous-time joint MDPs with finite classical latency, and untwirled anisotropic or non-Markovian stretched-exponential phase boundaries remain open.
+
+**Earlier base preprints consolidated here:**
+- [Purification before swapping versus swapping before purification for Werner states](https://gjf-web.github.io/Jinfu-Gu-Research/purification-order/)（Werner 态中先纯化后交换与先交换后纯化的顺序比较）· [Archived guide](purification-order/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/purification-order.pdf) · [Base Lean 4 audit](purification-order/lean/lean-audit.zip)
+- [Optimal entanglement swapping and multiplexing order in quantum repeaters](https://gjf-web.github.io/Jinfu-Gu-Research/repeater-multiplexing/)（量子中继中的最优纠缠交换与复用调度顺序）· [Archived guide](repeater-multiplexing/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/repeater-multiplexing.pdf) · [Base Lean 4 audit](repeater-multiplexing/lean/lean-audit.zip)
 ## Quantum information and mathematical physics · 27 December 2026
 
 ### [From equal-time open paths to static sources in a repulsive Bose gas](https://gjf-web.github.io/Jinfu-Gu-Research/bose-static-sources/) · [Paper guide](bose-static-sources/)
@@ -156,14 +171,6 @@ When does a locally unbiased estimator attain the Holevo bound at finite copy nu
 Can a reversible quasi-local Gibbs sampler mix rapidly outside a conventional high-temperature regime? A filtered sampler has a uniform spectral gap and logarithmic mixing time in volume at sufficiently large field. The two-dimensional model conserves excitation number term by term. The sufficient field is very large and no implementation cost is claimed.
 
 [arXiv:2610.03578](https://arxiv.org/abs/2610.03578)
-
-### [The squashed entanglement of a dephased Bell pair](https://gjf-web.github.io/Jinfu-Gu-Research/dephased-bell-squashing/) · [Paper guide](dephased-bell-squashing/)
-
-退相位 Bell 对压缩纠缠的精确曲线 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/dephased-bell-squashing.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/dephased-bell-squashing/citation.bib) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/dephased-bell-squashing/main.tex) · [Finite checks](https://gjf-web.github.io/Jinfu-Gu-Research/dephased-bell-squashing/checks.zip)
-
-How does squashed entanglement vary with the coherence of a dephased Bell pair? A periodized hyperbolic secant gives the optimizing measure. The entanglement equals half a bit at coherence 2/π. The infimum is over arbitrary finite extensions. The result gives no optimal dimension for approximation.
-
-[arXiv:2609.14031v2](https://arxiv.org/abs/2609.14031v2)
 
 ### [An extension-uniform gap for antisymmetric squashed entanglement in odd dimensions](https://gjf-web.github.io/Jinfu-Gu-Research/odd-antisymmetric-gap/) · [Paper guide](odd-antisymmetric-gap/)
 
@@ -470,10 +477,7 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
   How tightly does excess accessible information constrain a pure-state preparation?<br>
   P01 · Scrooge 系综稳定性<br>
   Jinfu Gu · v2.0.0 · [PDF](papers/scrooge-stability.pdf) · [15 Dec 2026 Sharp design bounds](papers/scrooge-stability-extension-20261215-6.pdf) · [Addendum](papers/scrooge-stability-addendum.pdf) · [14 Dec 2026 addendum](papers/scrooge-stability-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/scrooge-stability-extension-20261214-2.pdf)
-- [Sharp Local Stability of Hidden-Spectrum Inference from Born-Weighted Qubit Ensembles](https://gjf-web.github.io/Jinfu-Gu-Research/hidden-spectrum-stability/) · [Paper guide](hidden-spectrum-stability/)<br>
-  How stably can a nearly uniform rank-five spectrum be inferred from a qubit ensemble?<br>
-  P04 · Rank five · 隐藏谱稳定性<br>
-  Jinfu Gu · 29 November 2026 · [PDF](papers/hidden-spectrum-stability.pdf)
+
 - [Projective harmonic dynamics under continuous quantum monitoring](https://gjf-web.github.io/Jinfu-Gu-Research/continuous-monitoring/) · [Paper guide](continuous-monitoring/)<br>
   Which moments can continuous monitoring couple?<br>
   P05 · 连续量子监测<br>
@@ -482,10 +486,7 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
   How often can a ring of four-mode interferometers identify a GHZ basis state without error?<br>
   Photonic GHZ measurements · 光子 GHZ 测量 · Related literature — arXiv:2610.41524v1<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/photonic-ghz-exponent.pdf) · [15 Dec 2026 Wiring and success rate](papers/photonic-ghz-exponent-extension-20261215-14.pdf)
-- [When can purification precede every swap in a quantum repeater chain?](https://gjf-web.github.io/Jinfu-Gu-Research/purification-order/) · [Paper guide](purification-order/)<br>
-  Can interleaving purification and swapping reach a fidelity that no link-by-link tree can achieve?<br>
-  Quantum repeaters · 量子中继纯化顺序 · Related literature — arXiv:2609.37206v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/purification-order.pdf) · [15 Dec 2026 Optimal purification trees](papers/purification-order-extension-20261215-14.pdf)
+
 - [Single-copy tomography of mixed bosonic Gaussian states requires an energy scale](https://gjf-web.github.io/Jinfu-Gu-Research/gaussian-tomography/) · [Paper guide](gaussian-tomography/)<br>
   Can measurements on individual copies learn a mixed Gaussian state without an energy bound?<br>
   Gaussian tomography · 高斯态层析 · Related literature — arXiv:2609.23189v3<br>
@@ -506,10 +507,7 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
   Do all regularized relative-entropy tests in the PPT hierarchy suffice for correlated catalysis?<br>
   Entanglement catalysis · PPT 纠缠催化 · Related literature — arXiv:2608.20063v1<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/ppt-catalysis.pdf) · [15 Dec 2026 Reversible sources](papers/ppt-catalysis-extension-20261215-7.pdf) · [14 Dec 2026 addendum](papers/ppt-catalysis-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/ppt-catalysis-extension-20261214-2.pdf)
-- [When does dynamic multiplexing maximize Werner weight in a symmetric quantum repeater?](https://gjf-web.github.io/Jinfu-Gu-Research/repeater-multiplexing/) · [Paper guide](repeater-multiplexing/)<br>
-  Should a repeater always direct every free chip to the side with no stored pairs?<br>
-  Quantum repeaters · 量子中继复用 · Related literature — arXiv:2607.07539v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/repeater-multiplexing.pdf) · [15 Dec 2026 Throughput and rounding](papers/repeater-multiplexing-extension-20261215-14.pdf)
+
 - [Multiplicative primitivity of qutrit channels and the dimension threshold](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-kraus-products/) · [Paper guide](qutrit-kraus-products/)<br>
   When does spanning by Kraus products imply reachability by a single product?<br>
   Quantum channels · 三能级 Kraus 算符 · Related literature — arXiv:2603.28664v1<br>
@@ -534,10 +532,7 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
   Can a precision advantage from controlling causal order persist at leading order for many uses of this channel?<br>
   Quantum metrology · 渐近量子计量精度 · Related literature — arXiv:2611.39899v1<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/asymptotic-channel-precision.pdf) · [15 Dec 2026 Sharp metrological advantage](papers/asymptotic-channel-precision-extension-20261215-5.pdf) · [14 Dec 2026 addendum](papers/asymptotic-channel-precision-extension-20261214.pdf) · [14 Dec 2026 addendum II](papers/asymptotic-channel-precision-extension-20261214-2.pdf)
-- [A rank-three qutrit evolution with no continuous full-space propagators](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-propagators/) · [Paper guide](qutrit-propagators/)<br>
-  Does constant linear rank guarantee continuous propagators for a divisible quantum evolution?<br>
-  Divisible channels · 三能级量子传播子 · Related literature — arXiv:2610.07986v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/qutrit-propagators.pdf) · [15 Dec 2026 Sharp regularity](papers/qutrit-propagators-extension-20261215-12.pdf)
+
 - [Exact finite thermal operations for qutrit Lindblad dynamics at a fixed time](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-thermal-operations/) · [Paper guide](qutrit-thermal-operations/)<br>
   Can a finite bath realize an entire thermal qutrit channel exactly at a prescribed time?<br>
   Thermal operations · 三能级热操作 · Related literature — arXiv:2607.15376v1<br>
@@ -594,12 +589,6 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
   What is the mixing time of the Gaussian CKG sampler for the two-dimensional transverse-field Ising model?<br>
   Gibbs sampling · 二维横场伊辛模型量子吉布斯采样混合时间 · Related literature — arXiv:2411.04300v3<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/ising-gibbs-sampling.pdf) · [15 Dec 2026 Weak transverse fields](papers/ising-gibbs-sampling-extension-20261215-8.pdf) · [14 Dec 2026 addendum](papers/ising-gibbs-sampling-extension-20261214.pdf)
-- [Complete collision classes for hidden rank-five spectra in Born-weighted qubit ensembles](https://gjf-web.github.io/Jinfu-Gu-Research/rank-five-collisions/) · [Paper guide](rank-five-collisions/)<br>
-  Which five-point spectra give exactly the same normalized qubit law?<br>
-  Inverse problems · 秩五谱碰撞<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/rank-five-collisions.pdf) · [15 Dec 2026 Sixteen-copy threshold](papers/rank-five-collisions-extension-20261215-11.pdf)
-
-[Companion · What Bipartite Entanglement Misses in Reversible Tripartite Transformations](https://gjf-web.github.io/Jinfu-Gu-Research/three-qubit-entanglement/beyond-entanglement-profiles/) · Jinfu Gu · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/three-qubit-entanglement-beyond-entanglement-profiles.pdf) · [Proofs](https://gjf-web.github.io/Jinfu-Gu-Research/papers/three-qubit-entanglement-beyond-entanglement-profiles-supplement.pdf)
 
 ## Quantum computing
 
@@ -631,10 +620,7 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
   Can arbitrarily many collective rotations restore inverse-error time scaling for every known graph?<br>
   Hamiltonian learning · 集体脉冲学习 · Related literature — arXiv:2610.06709v1<br>
   Jinfu Gu · 13 December 2026 · [PDF](papers/collective-pulse-learning.pdf) · [15 Dec 2026 Collective control](papers/collective-pulse-learning-extension-20261215-7.pdf) · [14 Dec 2026 addendum](papers/collective-pulse-learning-extension-20261214.pdf)
-- [The spectral gap of the average measurement-based fidelity operator on open cluster grids](https://gjf-web.github.io/Jinfu-Gu-Research/cluster-fidelity-gap/) · [Paper guide](cluster-fidelity-gap/)<br>
-  Does the gap comparing average computational fidelity and resource fidelity shrink with the grid?<br>
-  Measurement-based computation · 簇态保真度 · Related literature — arXiv:2603.13753v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/cluster-fidelity-gap.pdf) · [15 Dec 2026 Sharp cluster threshold](papers/cluster-fidelity-gap-extension-20261215-13.pdf)
+
 - [A finite test for deterministic qutrit measurements in a fixed order](https://gjf-web.github.io/Jinfu-Gu-Research/qutrit-determinism/) · [Paper guide](qutrit-determinism/)<br>
   Can a finite test certify determinism for continuously varying qutrit measurements?<br>
   Measurement-based computation · 三能级测量计算 · Related literature — arXiv:2606.30525v2<br>
@@ -785,7 +771,6 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
   Can singular controls create nonglobal maxima at arbitrarily late times for generic pairs?<br>
   Quantum control · 奇异量子控制<br>
   Jinfu Gu · Revised preprint for review · 27 December 2026 · [PDF](papers/singular-controls-20261227.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/singular-controls/#history)
-
 
 ## Data access
 

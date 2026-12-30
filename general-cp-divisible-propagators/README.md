@@ -23,6 +23,11 @@ Complete classification across all finite d ≥ 2 and 1 ≤ r ≤ d^2 starting f
 
 Analytical review preprint generalizing qutrit-propagators from the single point (d = 3, r = 3) to all finite (d, r). Antigravity/Gemini assisted with derivations, writing, and independent adversarial blind audit. New general-d classification theorems are checked by the accompanying offline Python suite (checks.zip, 5 modules covering 26 Regime II evolutions and all 29 Case B induction steps for d = 4, 5, 6) and have not yet been formalized in Lean 4 (only the earlier Fin 3 base counterexample carries a Lean 4 audit). No external peer review.
 
+## Earlier base preprints consolidated here
+
+- [A constant-rank qutrit CP-divisible evolution with no continuous full-space propagator](../qutrit-propagators/)（无连续全空间传播子的常秩三能级 CP 可除演化）· [PDF](../papers/qutrit-propagators.pdf) · [Base Lean 4 audit (ZIP)](../qutrit-propagators/lean/lean-audit.zip) *(earlier base theorem only)*
+  - Earlier single-point (d = 3, r = 3) base counterexample preprint (includes Fin 3 Lean 4.19.0 audit).
+
 ## Files
 
 - [PDF](../papers/general-cp-divisible-propagators.pdf)

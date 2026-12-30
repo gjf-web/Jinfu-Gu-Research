@@ -21,7 +21,12 @@ Analytically proved for arbitrary finite d ≥ 2 dephased maximally entangled, m
 
 ## Verification
 
-Analytical review preprint generalizing dephased-bell-squashing (Q100-74). Antigravity/Gemini assisted with derivations, writing, and independent adversarial blind audit. New arbitrary-dimension theorems are checked by the accompanying offline Python suite (checks.zip, 7/7 suites) and have not yet been formalized in Lean 4 (only the earlier two-qubit base paper carries a Lean 4 audit). No external peer review.
+Analytical review preprint generalizing dephased-bell-squashing (Q100-74). Antigravity/Gemini assisted with derivations, writing, and independent adversarial blind audit. New arbitrary-dimension theorems are checked by the accompanying offline Python suite (checks.zip, 7/7 suites) and have not yet been formalized in Lean 4 (the earlier two-qubit base preprint carries its finite-check archive checks.zip). No external peer review.
+
+## Earlier base preprints consolidated here
+
+- [The squashed entanglement of a dephased Bell pair](../dephased-bell-squashing/)（退相位 Bell 对压缩纠缠的精确曲线）· [PDF](../papers/dephased-bell-squashing.pdf) · [Base finite checks](../dephased-bell-squashing/checks.zip)
+  - Earlier two-qubit single-parameter base preprint (Q100-74; accompanied by finite checks.zip).
 
 ## Files
 
