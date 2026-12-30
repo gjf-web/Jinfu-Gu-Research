@@ -82,9 +82,8 @@ for (const r of collection) {
   exact(label.replace(' #','-')+' quantum',r.slug);
 }
 for (const [id,slug] of Object.entries({
-  Q08:'weak-coin-flipping',q8:'weak-coin-flipping','A55 Q08 2612.13231':'weak-coin-flipping',
-  'ＯＱＰ　Ａ５５':'weak-coin-flipping','E07':'three-qubit-entanglement',
-  'F20的论文':'scrooge-heredity','P01':'scrooge-stability','P04':'hidden-spectrum-stability',
+  'E07':'beyond-entanglement-profiles',
+  'P01':'scrooge-stability',
   P05:'continuous-monitoring',P06:'measurement-visible-transport','QT-P07':'reflection-symmetry',
   'qt–p8':'pxp-backflow',P10:'passive-certification',P16:'query-transport',
   'A45 2107.00677':'cubic-octagon','Q50 #49 arXiv:2611.06369v1':'stationary-xxz-asep',
@@ -96,17 +95,15 @@ exact('B-20','monitored-haar-circuits','monitored-qubits');
 exact('Q50 2611.06369','stationary-xxz-asep');
 exact('Q50#49','stationary-xxz-asep');
 exact('Q50 49','stationary-xxz-asep');
-exact('q-08','weak-coin-flipping');
 exact('QT P07','reflection-symmetry');
-exact('https://doi.org/10.48550/arXiv.2612.13231','weak-coin-flipping');
-exact('arXiv:2608.20063v1','ppt-catalysis','squashed-entanglement');
+exact('arXiv:2608.20063v1','ppt-catalysis');
 exact('2609.23189','gaussian-tomography','gaussian-block-threshold');
 for (const [q,id] of Object.entries({
   '2608.20063':'ppt-catalysis', 'B20':'monitored-haar-circuits','B20 qubit':'monitored-qubits','B20 量子比特':'monitored-qubits',
   'Q50 graph state':'cubic-grid-minors','2608.20063 catalysis':'ppt-catalysis',
-  '2608.20063 CEMI':'squashed-entanglement','2609.23189 single-copy':'gaussian-tomography',
+  '2609.23189 single-copy':'gaussian-tomography',
   '2609.23189 collective measurement size':'gaussian-block-threshold',
-  '2509.12014 thermal purification':'long-range-gibbs','quant-ph/0309021 heredity':'scrooge-heredity'
+  '2509.12014 thermal purification':'long-range-gibbs'
 })) test('ID ranking',q,id);
 for (const q of [
   'Q-999 quantum','Q 999 quantum','B-200 quantum','Q50 9999.99999','Q999 quantum','9999.99999 quantum','Q999','9999.99999','q9999 entropy','Z999 entanglement',
@@ -180,10 +177,10 @@ for (const path of ['questions/index.html','index.html']) {
     page.area.fire('change');
     assert.deepEqual(page.visible(),catalog.filter(r=>r.field===field).map(r=>r.slug));
   }
-  assert.deepEqual(page.search('Q08','Quantum many-body physics'),[]);
-  assert.deepEqual(page.search('Q08','Quantum computing'),['weak-coin-flipping']);
+  assert.deepEqual(page.search('A45','Quantum many-body physics'),[]);
+  assert.deepEqual(page.search('A45','Quantum computing'),['cubic-octagon']);
   page.form.fire('submit');
-  assert.deepEqual(page.visible(),['weak-coin-flipping']);
+  assert.deepEqual(page.visible(),['cubic-octagon']);
   assert.deepEqual(page.search('   '),slugs);
   assert.deepEqual(openPage(path,ref,'Q50 #49').visible(),['stationary-xxz-asep']);
 }

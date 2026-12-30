@@ -88,6 +88,12 @@ How do noisy two-qubit gates, finite memory coherence T_2 < ∞, and asymmetric 
 **Earlier base preprints consolidated here:**
 - [Purification before swapping versus swapping before purification for Werner states](https://gjf-web.github.io/Jinfu-Gu-Research/purification-order/)（Werner 态中先纯化后交换与先交换后纯化的顺序比较）· [Archived guide](purification-order/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/purification-order.pdf) · [Base Lean 4 audit](purification-order/lean/lean-audit.zip)
 - [Optimal entanglement swapping and multiplexing order in quantum repeaters](https://gjf-web.github.io/Jinfu-Gu-Research/repeater-multiplexing/)（量子中继中的最优纠缠交换与复用调度顺序）· [Archived guide](repeater-multiplexing/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/repeater-multiplexing.pdf) · [Base Lean 4 audit](repeater-multiplexing/lean/lean-audit.zip)
+### [What Bipartite Entanglement Misses in Reversible Tripartite Transformations](https://gjf-web.github.io/Jinfu-Gu-Research/beyond-entanglement-profiles/) · [Paper guide](beyond-entanglement-profiles/)
+
+双体纠缠信息遗漏了哪些三方可逆转换的条件？ · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/beyond-entanglement-profiles.pdf) · [Proof supplement](https://gjf-web.github.io/Jinfu-Gu-Research/papers/beyond-entanglement-profiles-supplement.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/beyond-entanglement-profiles/citation.bib) · [Finite checks](https://gjf-web.github.io/Jinfu-Gu-Research/beyond-entanglement-profiles/checks.zip)
+
+Do single-party spectra and pairwise reversible LOCC equivalence determine reversible tripartite pure-state transformations? Two pure states of three qutrits agree on every one-party spectrum and allow exact LOCC round trips on each reduced pair, yet either global conversion at unit rate has exponentially small fidelity even under separable channels. Independent solo companion to [arXiv:2612.22293v1](https://arxiv.org/abs/2612.22293v1).
+
 ## Quantum information and mathematical physics · 27 December 2026
 
 ### [From equal-time open paths to static sources in a repulsive Bose gas](https://gjf-web.github.io/Jinfu-Gu-Research/bose-static-sources/) · [Paper guide](bose-static-sources/)
@@ -404,19 +410,6 @@ In the nearest-neighbor spin-1/2 Lindblad family of Ampelogiannis and Doyon, mag
 - [Quantum query complexity, simulation and QAOA](https://gjf-web.github.io/Jinfu-Gu-Research/topics/algorithms/)
 - [Quantum channels, hypothesis testing and coding](https://gjf-web.github.io/Jinfu-Gu-Research/topics/channels/)
 
-## Papers on arXiv
-
-The selected arXiv versions, titles and author order were checked on 27 December 2026. Dates refer to the arXiv submissions. Earlier manuscripts retain their own dates and authorship.
-
-- [Separating Squashed Entanglement from Conditional Entanglement of Mutual Information](https://arxiv.org/abs/2612.39274v1) · Xingze Qiu, Yunguang Han, Jinfu Gu · [arXiv:2612.39274v1 PDF](https://arxiv.org/pdf/2612.39274v1)
-
-- [Universality and Uniqueness of Scrooge Ensembles from Local Measurements](https://arxiv.org/abs/2612.22372v1) · Chenxu Wang, Jinfu Gu, Xingze Qiu · [arXiv:2612.22372v1 PDF](https://arxiv.org/pdf/2612.22372v1)
-- [No Finite Reversible Entanglement-Generating Set for Three-Qubit Pure States](https://arxiv.org/abs/2612.22293v1) · Jinfu Gu, Chenxu Wang, Xingze Qiu · [arXiv:2612.22293v1 PDF](https://arxiv.org/pdf/2612.22293v1)
-- [Optimal Round Complexity of Quantum Weak Coin Flipping with Logarithmic Space](https://arxiv.org/abs/2612.13231v1) · Xingze Qiu, Jinfu Gu · [arXiv:2612.13231v1 PDF](https://arxiv.org/pdf/2612.13231v1)
-- [Mesoscopic Revivals despite Global Orthogonality at Criticality](https://arxiv.org/abs/2612.13091v1) · Jinfu Gu, Xingze Qiu · [arXiv:2612.13091v1 PDF](https://arxiv.org/pdf/2612.13091v1)
-
-[arXiv BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/arxiv.bib) · [Version records and PDF checksums](https://gjf-web.github.io/Jinfu-Gu-Research/arxiv.json)
-
 ## Quantum 50 · 16 December 2026
 
 Eight analytical preprints for review. [Search this collection](https://gjf-web.github.io/Jinfu-Gu-Research/questions/?q=Q50)
@@ -461,14 +454,7 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
   Is a whole ball around the noisy W distribution realizable without a common source?<br>
   Network nonlocality · 二元输出三角网络的全维量子非局域邻域 · Related literature — arXiv:2605.00981v2<br>
   Jinfu Gu · 15 December 2026 · [PDF](papers/binary-triangle-ball.pdf) · [15 Dec 2026 Sharp visibility and rank](papers/binary-triangle-ball-extension-20261215-12.pdf) · [15 Dec 2026 Research addendum](papers/binary-triangle-ball-extension-20261215.pdf)
-- [No Finite Reversible Entanglement-Generating Set for Three-Qubit Pure States](https://gjf-web.github.io/Jinfu-Gu-Research/three-qubit-entanglement/) · [Paper guide](three-qubit-entanglement/)<br>
-  Does a finite minimal reversible entanglement generating set (MREGS) exist for three qubits?<br>
-  E7 · 三量子比特可逆纠缠生成集 MREGS<br>
-  Jinfu Gu, Chenxu Wang, Xingze Qiu · arXiv 2612.22293v1 · 14 December 2026 · [PDF](https://arxiv.org/pdf/2612.22293v1) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/three-qubit-entanglement/#history)
-- [Separating Squashed Entanglement from Conditional Entanglement of Mutual Information](https://gjf-web.github.io/Jinfu-Gu-Research/squashed-entanglement/) · [Paper guide](squashed-entanglement/)<br>
-  Is conditional entanglement of mutual information (CEMI) equal to squashed entanglement for all quantum states?<br>
-  CEMI · 条件互信息纠缠与压缩纠缠 · Related work: arXiv:2608.20063<br>
-  Xingze Qiu, Yunguang Han, Jinfu Gu · 23 December 2026 · [arXiv:2612.39274v1](https://arxiv.org/abs/2612.39274v1) · [PDF](https://arxiv.org/pdf/2612.39274v1)
+
 - [Passive quantum certification with known and unknown Born weights](https://gjf-web.github.io/Jinfu-Gu-Research/passive-certification/) · [Paper guide](passive-certification/)<br>
   What changes when the probabilities of the observed labels are unknown?<br>
   P10 · 被动认证<br>
@@ -596,10 +582,7 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
   Do optimal tree angles or fresh graph angles guarantee the tree benchmark on cubic graphs?<br>
   A45 · MaxCut QAOA · 三正则图上的四层 QAOA 与八环反例<br>
   Jinfu Gu · Review preprint · 15 December 2026 · [PDF](papers/cubic-octagon.pdf) · [15 Dec 2026 Reoptimization gap](papers/cubic-octagon-extension-20261215-13.pdf) · [Lean audit](https://gjf-web.github.io/Jinfu-Gu-Research/cubic-octagon/#verification)
-- [Optimal Round Complexity of Quantum Weak Coin Flipping with Logarithmic Space](https://gjf-web.github.io/Jinfu-Gu-Research/weak-coin-flipping/) · [Paper guide](weak-coin-flipping/)<br>
-  What is the optimal round complexity of quantum weak coin flipping as the bias tends to zero?<br>
-  A55 · Q08 · 量子弱抛硬币轮数复杂度 · Related literature — arXiv:2612.13231v1<br>
-  Xingze Qiu, Jinfu Gu · arXiv 2612.13231v1 · 8 December 2026 · [PDF](https://arxiv.org/pdf/2612.13231v1) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/weak-coin-flipping/#history)
+
 - [Learning Extensive Local Hamiltonians with Two Long Evolution Times](https://gjf-web.github.io/Jinfu-Gu-Research/hamiltonian-learning/) · [Paper guide](hamiltonian-learning/)<br>
   Is efficient local Hamiltonian learning possible with a fixed minimum evolution time?<br>
   A52 · 哈密顿量学习<br>
@@ -750,11 +733,6 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
 
 ## Mathematical physics
 
-- [Universality and Uniqueness of Scrooge Ensembles from Local Measurements](https://gjf-web.github.io/Jinfu-Gu-Research/scrooge-heredity/) · [Paper guide](scrooge-heredity/)<br>
-  Do covariance, the barycenter and Born heredity imply uniqueness of the GAP measure (Scrooge ensemble) without continuity?<br>
-  F20 · Scrooge ensemble · Scrooge 系综遗传性<br>
-  Chenxu Wang, Jinfu Gu, Xingze Qiu · arXiv 2612.22372v1 · 14 December 2026 · [PDF](https://arxiv.org/pdf/2612.22372v1) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/scrooge-heredity/#history)
-  <br>Jinfu Gu’s sole-author manuscript dated 29 November 2026 · [Public submissions on 30 November 2026 (UTC)](https://gjf-web.github.io/Jinfu-Gu-Research/scrooge-heredity/#record) · [Subsequent work by Jaime Nistal, 12 December 2026](https://aixiv.online/abs/2612.04111)
 - [Divergent effective interactions at arbitrarily high temperatures on the square lattice](https://gjf-web.github.io/Jinfu-Gu-Research/effective-interaction-divergence/) · [Paper guide](effective-interaction-divergence/)<br>
   Can tracing out a single qubit destroy absolute summability of the common effective interaction?<br>
   Effective Hamiltonians · 有效相互作用发散 · DOI 10.1007/s10955-025-03512-y<br>

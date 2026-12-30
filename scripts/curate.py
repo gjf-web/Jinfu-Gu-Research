@@ -14,11 +14,11 @@ def write(name,s):
 def dump(x):return json.dumps(x,ensure_ascii=False,indent=2)+'\n'
 papers={x['slug']:x for x in json.loads(Path('research.json').read_text())['records']}
 selected={
-    'Joint preprints on arXiv':{
-        'three-qubit-entanglement':'A counting obstruction to finite reversible resource sets for three parties.',
-        'squashed-entanglement':'An equality criterion connects two entanglement measures and yields a two-qubit classification.',
-        'weak-coin-flipping':'Round complexity and honest execution space are tracked separately.',
-        'scrooge-heredity':'A uniqueness problem for random-state ensembles leads to a local-measurement characterization.'},
+    'Generalized theory and solo E7 companion':{
+        'beyond-entanglement-profiles':'Two three-qutrit pure states match all one-party spectra and pairwise LOCC round trips yet forbid unit-rate conversion.',
+        'general-dephased-squashing':'Exact d-ary affinity-Holevo duality and universal double separation for arbitrary-dimension dephased states.',
+        'general-graph-mbqc-gap':'Universal MBQC fidelity-operator spectral gap classification across general graphs, D-dim cluster lattices, and 3D RHG architectures.',
+        'noisy-repeater-scheduling':'Exact noisy-gate and finite-T2 scheduling phase boundaries with a two-branch 5-sigma experimental falsification protocol.'},
     'Algorithms, learning and resources':{
         'hamiltonian-learning':'Two fixed evolution times replace a range of short experimental durations under a bounded-incidence assumption.',
         'cubic-octagon':'Two explicit graphs probe different versions of a depth-four QAOA benchmark. The arithmetic assumptions matter.',
@@ -75,7 +75,7 @@ for group,works in selected.items():
     body+='<h2>'+group+'</h2>'
     for k,why in works.items():
         p=papers[k]
-        cards.append(dict(group=group,reason=why,**{a:p[a] for a in ['slug','title','authors','url','question','result','scope','proof_status','identifiers','display_history']}))
+        cards.append(dict(group=group,reason=why,**{a:p[a] for a in ['slug','title','authors','url','question','result','scope','proof_status','identifiers','display_history','lean_url','verification_url','verification_sha256'] if a in p}))
         body+=f'''<article id="{k}"><small lang="zh-Hans">{e(p['topic_zh'])}</small><h3><a href="../{k}/">{e(p['title'])}</a></h3>
 <small>{by(p)}</small><p><b>{e(p['question'])}</b></p><p>{e(why)}</p>
 <details><summary>Result, scope and verification</summary><p>{e(p['result'])}</p>{limits(p)}</details>{links(p)}</article>'''

@@ -435,41 +435,6 @@ Jinfu Gu · Preprint · 15 December 2026
 
 [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/gaussian-block-threshold.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/gaussian-block-threshold/#cite) · [Single-copy question · arXiv:2609.23189v2](https://arxiv.org/abs/2609.23189v2) · [Linear-block protocol · arXiv:2611.13428v3](https://arxiv.org/abs/2611.13428v3) · [Earlier two-mode result](https://gjf-web.github.io/Jinfu-Gu-Research/gaussian-tomography/)
 
-## E7 · 三量子比特可逆纠缠生成集 MREGS
-
-Can a finite resource set reversibly generate every three-qubit pure state?
-
-Any M tripartite pure resources can reversibly generate at most M members of a continuous family of three-qubit states. Thus no finite reversible generating set suffices. The counting bound allows arbitrary finite local dimensions and persists at fixed joint trace-distance error below one.
-
-[No Finite Reversible Entanglement-Generating Set for Three-Qubit Pure States](https://gjf-web.github.io/Jinfu-Gu-Research/three-qubit-entanglement/) <br>
-Jinfu Gu, Chenxu Wang, Xingze Qiu · arXiv 2612.22293v1 · 14 December 2026
-
-[Companion · What Bipartite Entanglement Misses in Reversible Tripartite Transformations](https://gjf-web.github.io/Jinfu-Gu-Research/three-qubit-entanglement/beyond-entanglement-profiles/) · Jinfu Gu · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/three-qubit-entanglement-beyond-entanglement-profiles.pdf) · [Proofs](https://gjf-web.github.io/Jinfu-Gu-Research/papers/three-qubit-entanglement-beyond-entanglement-profiles-supplement.pdf)
-
-[PDF](https://arxiv.org/pdf/2612.22293v1) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/three-qubit-entanglement/#cite) · [Original question · OQP E7](https://openquantumproblems.com/p/E7) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/three-qubit-entanglement/#history)
-
-## CEMI · 条件互信息纠缠与压缩纠缠
-
-Does splitting the conditioning system change the minimum cost of suppressing correlations?
-
-Squashed entanglement and CEMI coincide exactly when a finite classical record attains squashed entanglement. For two qubits, every mixed entangled state exhibits strict separation.
-
-[Separating Squashed Entanglement from Conditional Entanglement of Mutual Information](https://gjf-web.github.io/Jinfu-Gu-Research/squashed-entanglement/) <br>
-Xingze Qiu, Yunguang Han, Jinfu Gu · arXiv 2612.39274v1 · 23 December 2026
-
-[PDF](https://arxiv.org/pdf/2612.39274v1) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/squashed-entanglement/#cite) · [Related work · arXiv:2608.20063](https://arxiv.org/abs/2608.20063)
-
-## A55 · Q08 · 量子弱抛硬币轮数复杂度
-
-How many rounds of communication does weak coin flipping require at small bias?
-
-An explicit construction matches the exponential lower bound on the number of rounds. For bias ε, the logarithm of the optimal round count grows as Θ(1/√ε). The same protocol uses at most (7/2) log₂(1/ε) + O(1) qubits during honest execution. The space bound refers to honest execution of the protocol.
-
-[Optimal Round Complexity of Quantum Weak Coin Flipping with Logarithmic Space](https://gjf-web.github.io/Jinfu-Gu-Research/weak-coin-flipping/) <br>
-Xingze Qiu, Jinfu Gu · arXiv 2612.13231v1 · 8 December 2026
-
-[PDF](https://arxiv.org/pdf/2612.13231v1) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/weak-coin-flipping/#cite) · [Original question · OQP A55](https://openquantumproblems.com/p/A55) · [arXiv:2612.13231v1](https://arxiv.org/abs/2612.13231v1) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/weak-coin-flipping/#history)
-
 ## B14 · Laughlin gap · 费米 Laughlin 赝势体谱隙与分数量子霍尔效应
 
 Does the fermionic Laughlin V₁ Hamiltonian have a bulk spectral gap on a large rectangular torus at filling 1/3?
@@ -579,17 +544,6 @@ Three sites determine the instantaneous sources in a PXP chain, but no fixed ord
 Jinfu Gu · Preprint · v1.0
 
 [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/pxp-backflow.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/pxp-backflow/#cite)
-
-## F20 · Scrooge ensemble · Scrooge 系综遗传性
-
-Do the preparation rules determine the Scrooge ensemble without assuming continuity?
-
-For invariant preparations with an identical-site product bath mean, the spectral ratios linked by local measurements determine convergence to the Scrooge ensemble. The paper also proves hereditary uniqueness on separable Hilbert spaces. The joint paper includes the F20 heredity result. The earlier manuscript by Jinfu Gu has a separate citation and public history.
-
-[Universality and Uniqueness of Scrooge Ensembles from Local Measurements](https://gjf-web.github.io/Jinfu-Gu-Research/scrooge-heredity/) <br>
-Chenxu Wang, Jinfu Gu, Xingze Qiu · arXiv 2612.22372v1 · 14 December 2026
-
-[PDF](https://arxiv.org/pdf/2612.22372v1) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/scrooge-heredity/#cite) · [Original question · OQP F20](https://openquantumproblems.com/p/F20) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/scrooge-heredity/#history)
 
 ## Photonic GHZ measurements · 光子 GHZ 测量
 
@@ -1299,3 +1253,14 @@ Jinfu Gu · Review preprint · 30 December 2026
 [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/noisy-repeater-scheduling.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/noisy-repeater-scheduling/#cite)
 
 Earlier base preprint(s) consolidated here: [Purification before swapping versus swapping before purification for Werner states](https://gjf-web.github.io/Jinfu-Gu-Research/purification-order/); [Optimal entanglement swapping and multiplexing order in quantum repeaters](https://gjf-web.github.io/Jinfu-Gu-Research/repeater-multiplexing/)
+
+## E7 companion · 双体纠缠信息遗漏了哪些三方可逆转换的条件？
+
+Do single-party spectra and pairwise reversible LOCC equivalence determine reversible tripartite pure-state transformations?
+
+Two pure states of three qutrits agree on every one-party spectrum and allow exact LOCC round trips on each reduced pair, yet either global conversion at unit rate has exponentially small fidelity even under separable channels. The cubic coordinate bound assumes three spectra and five specified measures per pair. The countable rate formula uses the full marginal matrix and gives no stopping rule for the optimal rate.
+
+[What Bipartite Entanglement Misses in Reversible Tripartite Transformations](https://gjf-web.github.io/Jinfu-Gu-Research/beyond-entanglement-profiles/) <br>
+Jinfu Gu · Independent companion preprint · 30 December 2026
+
+[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/beyond-entanglement-profiles.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/beyond-entanglement-profiles/#cite)
