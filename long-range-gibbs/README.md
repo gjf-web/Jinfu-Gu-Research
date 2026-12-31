@@ -20,3 +20,11 @@ For pair decay faster than inverse distance squared, a deterministic constructio
 For pair decay faster than inverse distance squared, a deterministic construction at fixed positive temperature controls global error with polynomial bond dimension and bit complexity.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#long-range-gibbs) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#long-range-gibbs) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Lean 4.19.0 verified (Schatten/MPO bit-cost interfaces analytic)（`逻辑无误、仅剩 Schatten 实例与位成本手证` · `7` module(s) · `16` theorem/lemma declaration(s)）
+- **Lean grade**: `analytic_interface`
+- **Scope & limits**: Phase 1 #076 Round 1 Lean 4.19.0 audit (7 modules, 16/16 standard axioms, zero sorry) checks main-paper Theorem 1 (constant 14, η > 2, bond dimension/bit-time scaling) with no BUG or GAP; Schatten-norm instantiation and MPO bit-cost accounting remain analytic.
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/076-long-range-gibbs)
+- **SHA-256 (`lean-audit.zip`)**: `d878a5b4af1c48af238debc8183b9a5fa58264b7d604a9d363a6569af469976a`

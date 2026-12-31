@@ -20,3 +20,11 @@ For translation-invariant two-dimensional families with unique product ground st
 Exact two-way bounded propagation, no extra systems and instance-dependent local dimension. This does not classify phases or rule out other sampling representations.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#commuting-realification) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#commuting-realification) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Quantum reduction closed in Lean 4.19.0 (classical tiling inputs explicit)（`量子归约闭合；保留 Berger/LayerJ 外部经典参数` · `34` module(s) · `195` theorem/lemma declaration(s)）
+- **Lean grade**: `analytic_interface`
+- **Scope & limits**: Phase 1 #126 Rounds 1–2 Lean 4.19.0 audit (34 modules, zero sorry, standard axioms only) closes the quantum reduction Final.machine (C = 12) and Final.transfer relative to explicit classical inputs (berger : Berger for planar domino undecidability and j : ℕ, hj : LayerJ j for a fixed aperiodic layer). Under the catalogue rule requiring zero external premises for end_to_end_closed, this record is conservatively graded analytic_interface; no mathematical defect was found.
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/126-commuting-realification)
+- **SHA-256 (`lean-audit.zip`)**: `3273c746a197e5dcdad6112e1e12540736da8dead8e5c16c021dcab9bd2c01ec`

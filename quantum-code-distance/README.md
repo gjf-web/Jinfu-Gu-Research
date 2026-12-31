@@ -20,3 +20,11 @@ The limiting upper relative distance is below 0.316985 for exact binary codes of
 The limiting upper relative distance is below 0.316985 for exact binary codes of dimension at least two. The shadow polynomial argument requires neither positive rate nor a stabilizer assumption.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#quantum-code-distance) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#quantum-code-distance) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: End-to-end closed main theorem (Lean 4.19.0)（`主定理端到端无条件闭合` · `12` module(s) · `72` theorem/lemma declaration(s)）
+- **Lean grade**: `end_to_end_closed`
+- **Scope & limits**: Phase 1 #065 Round 1 Lean 4.19.0 audit (12 modules, 80/80 standard axioms, zero sorry) closes the locked 7-page manuscript §§1–5 main theorem Shadow.Pulse.quantum_code_distance: for every sequence of binary quantum codes with K > 1 and n → ∞, limsup d/n < 0.316985, with no extra Saddle/Certificate/padding hypotheses. Does not cover §6 diagnostics, extensions, or optimality.
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/065-quantum-code-distance)
+- **SHA-256 (`lean-audit.zip`)**: `b19d23e36718aa67f753cac05bb8d049a7541ca38c8dcbbe9c6af9c8e2a85aa5`

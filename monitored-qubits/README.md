@@ -24,3 +24,11 @@ For an open monitored Clifford chain at fixed monitoring probability between zer
 This criterion uses the original circuit law and times at two-row boundaries. The visibility boundary and the construction of a decoder from this condition remain open.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#monitored-qubits) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#monitored-qubits) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Lean 4.19.0 audit flagged end-to-end formalization gap (no math counterexample)（`检出端到端形式化 GAP（无数学反例）` · `2` module(s) · `23` theorem/lemma declaration(s)）
+- **Lean grade**: `gap_flagged`
+- **Scope & limits**: Phase 1 #064 Round 1 Lean 4.19.0 audit (2 new modules, 23/23 standard axioms, zero sorry) flags an end-to-end Lean formalization gap with no mathematical counterexample: v11 lacks bidirectional channel-vs-label lifetime equivalence, and the d=2 addendum lacks the bridge from arbitrary cuts to Sheet and coding/martingale/decoding steps.
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/064-monitored-qubits)
+- **SHA-256 (`lean-audit.zip`)**: `cd54f09e3f1647db5dce698d9c0013501acb1dd0e25f634fa7ce63aa550e34ce`

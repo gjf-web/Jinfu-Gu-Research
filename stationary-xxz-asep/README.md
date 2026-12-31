@@ -27,7 +27,8 @@ The state is grand canonical. The limit concerns tested two-point functions, wit
 
 ## Lean 4 Verification
 
-- **Audit level**: Partial Lean 4.19.0 audit (Round 28–59 bridges)（`Round 28–59 核心桥接` · `25` module(s)）
-- **Scope & limits**: Lean 4.19.0 audit (25 modules from Rounds 28–59) checks smoothed pulse-schedule variance bounds, smoothing-parameter removal, finite-ring ASEP current-variance time-reversal symmetry, and dimensionless diffusive/KPZ scaling bridges. Full physical derivation and external review remain analytic.
+- **Audit level**: Lean 4.19.0 audit (Rounds 28–63; explicit KPZ interfaces)（`Round 28–63 核心桥接（余外部 KPZ 接口）` · `55` module(s) · `442` theorem/lemma declaration(s)）
+- **Lean grade**: `analytic_interface`
+- **Scope & limits**: Lean 4.19.0 audit (55 modules: Rounds 28–63) verifies pulse-schedule variance bounds, finite-ring ASEP current-variance symmetry, labeled-drive coupling to nextTerm, conditional Eq. (16) summability, even-order derivative transfer, and height-increment scaling. External KPZ increment law (slopeInput μ) and long-time sector comparison (finiteInput) remain explicit interfaces.
 - **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
-- **SHA-256 (`lean-audit.zip`)**: `24cd5d83be32f5cef76ba9289cdfa9130322b19381685966f3b8a8c6abb87240`
+- **SHA-256 (`lean-audit.zip`)**: `4165f971a9184b890c2055c7cdcf79e3e55afdf3956210c238c8d752c15b12c1`

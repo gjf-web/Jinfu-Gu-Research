@@ -23,7 +23,8 @@ A conversion from two qutrits to two qubits passes every test yet fails with exa
 
 ## Lean 4 Verification
 
-- **Audit level**: Partial Lean 4.19.0 audit (supplementary lemmas)（`增补局部` · `1` module(s)）
-- **Scope & limits**: Partial Lean 4.19.0 audit (1 module(s), 1 checked declarations) checks selected supplementary or bridge lemmas; main theorems remain analytic. Exact scope and remaining gaps: 有限时域重启界；量子催化主结论未接。
-- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
-- **SHA-256 (`lean-audit.zip`)**: `177f009ab2b87d4f7cf1d529bcfa45ec38eba01d0447fac831030c0688ead4a5`
+- **Audit level**: End-to-end closed T1+T2 Lean 4.19.0 audit（`T1+T2 端到端零假设闭合` · `31` module(s) · `225` theorem/lemma declaration(s)）
+- **Lean grade**: `end_to_end_closed`
+- **Scope & limits**: Lean 4.19.0 audit (31 modules: base Restart.lean plus Phase 1 #024 Rounds 1–2) closes both main theorems T1 and T2 unconditionally without extra hypotheses (including theoremOne_unconditional via Route A complex-phase barrier showing ordinary ρ ≤ 0.562), zero sorry, and standard axioms only.
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/024-ppt-catalysis)
+- **SHA-256 (`lean-audit.zip`)**: `89bb8c6f5c1dc7d634fc468ebf9a01db1301c9c84b5e7f80fcf267e185d6769a`

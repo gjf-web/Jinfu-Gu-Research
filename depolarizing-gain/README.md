@@ -20,3 +20,11 @@ With L = ln d and t = max(0, (1 − 2p)L), the gain in nats per use multiplied b
 The dimension grows after regularization. The result controls absolute error. Exact finite-dimensional capacity and its zero-rate boundary remain open. Qian and Yu previously determined the one-use optimization and studied its rank.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#depolarizing-gain) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#depolarizing-gain) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Lean 4.19.0 verified with explicit analytic interfaces (preserves Slots.lean)（`逻辑无误、余标准分析接口（保留原 Slots.lean）` · `6` module(s) · `18` theorem/lemma declaration(s)）
+- **Lean grade**: `analytic_interface`
+- **Scope & limits**: Phase 1 #087 Round 1 Lean 4.19.0 audit (6 new modules, zero sorry, standard axioms only) is added alongside the existing Slots.lean and checks.zip artifacts (both preserved untouched). Eqs. (32)–(35), reflection bounds, and uniform limit steps verify cleanly with no mathematical gap requiring revision or withdrawal; remaining continuum/channel-instance interfaces stay analytic.
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/087-depolarizing-gain)
+- **SHA-256 (`lean-audit.zip`)**: `91a42540dc545ce7e9490fbe22b9c24bcbb553f99469183081eac717521a0489`

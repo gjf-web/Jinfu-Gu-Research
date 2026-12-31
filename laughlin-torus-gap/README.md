@@ -25,7 +25,8 @@ Section 21 proposes a particle-number criterion and local Hölder estimates for 
 
 ## Lean 4 Verification
 
-- **Audit level**: Core gap lower-bound step checked in Lean 4.19.0（`新增核心` · `1` module(s)）
-- **Scope & limits**: Lean 4.19.0 core-bound audit (1 module(s), 1 checked declaration(s)) verifies the binomial-weight negative-tail bound (≤ 0.00424) yielding the > 3/50 gap margin. Exact scope and boundaries: 由二项式最大权重证明负尾可和且 ≤ 0.00424，扣除论文给出的固定损耗后余量 > 3/50。未证明更精确小数、矩阵证书及环面转移。
-- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
-- **SHA-256 (`lean-audit.zip`)**: `1f9edcf6a92fc71cfb176e6f1b4614fa02c0ec23f8ecf846e3622c2fdf7bb7d4`
+- **Audit level**: Lean 4.19.0 audit flagged torus formalization gap (cylinder closed)（`检出环面 blocks 形式化 GAP（圆柱已闭合）` · `43` module(s) · `266` theorem/lemma declaration(s)）
+- **Lean grade**: `gap_flagged`
+- **Scope & limits**: Lean 4.19.0 audit (43 modules: base B14.lean plus Phase 1 #014 Rounds 1–2) closes the cylinder Remaining statement with no extra interface, while flagging an end-to-end Lean formalization gap for the physical torus refined blocks (three-/four-body matrix elements and outer-leg porting). No mathematical counterexample to the main theorem was found.
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/014-laughlin-torus-gap)
+- **SHA-256 (`lean-audit.zip`)**: `6952d033a844436ec8842d07b35ecca2d657a60c6fd5e8e9f1f6d94fac792122`

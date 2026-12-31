@@ -20,3 +20,11 @@ With bounded fibres and edge stretch, a unique ground state and a uniform global
 With bounded fibres and edge stretch, a unique ground state and a uniform global gap, entropy is at most a constant times the number of physical cut edges. A two-layer construction shows why a single auxiliary lattice placement can overcount the cost.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#physical-edge-area-law) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#physical-edge-area-law) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Lean 4.19.0 verified (external lemmas & tensor instantiation explicit)（`逻辑无误、余外引定理与张量积实例化接口` · `7` module(s) · `23` theorem/lemma declaration(s)）
+- **Lean grade**: `analytic_interface`
+- **Scope & limits**: Phase 1 #096 Round 1 Lean 4.19.0 audit (7 modules, 23/23 standard axioms, zero sorry) independently proves both filter-vector estimates and test exchange, patches a legacy zero-eigenvalue left-spectrum interface, and verifies the area-law constant and blocking exponent with no original-paper BUG. Cited external theorems and full tensor-product instantiation stay explicitly isolated.
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/096-physical-edge-area-law)
+- **SHA-256 (`lean-audit.zip`)**: `cd4ef6c7ffd938eb45475fe3d2e166de2b894f254c23cf59800f07bc95a54810`

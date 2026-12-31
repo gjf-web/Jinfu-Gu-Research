@@ -25,7 +25,8 @@ At fixed local dimension and testing error, convex permutation-invariant hypothe
 
 ## Lean 4 Verification
 
-- **Audit level**: Partial Lean 4.19.0 audit (supplementary lemmas)（`增补局部` · `1` module(s)）
-- **Scope & limits**: Partial Lean 4.19.0 audit (1 module(s), 3 checked declarations) checks selected supplementary or bridge lemmas; main theorems remain analytic. Exact scope and remaining gaps: 协方差与分离子列步骤。
-- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
-- **SHA-256 (`lean-audit.zip`)**: `9f155ab8612fd9fcaedd91e0584e09ea8b5d2cb9b91b10375666013f072a0607`
+- **Audit level**: Lean 4.19.0 verified (explicit analytic interfaces)（`逻辑无误、仅剩集合公理至实直线接口` · `10` module(s) · `53` theorem/lemma declaration(s)）
+- **Lean grade**: `analytic_interface`
+- **Scope & limits**: Lean 4.19.0 audit (10 modules: base Association.lean plus Phase 1 #027 Round 1) verifies full-scale normalization, minimax swap, both filter estimates, and the common-test construction with no substantive error found in Theorem 1. Remaining steps from raw set axioms to continuum real-line analysis stay explicitly isolated.
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/027-equipartition-remainder)
+- **SHA-256 (`lean-audit.zip`)**: `bea8d2411065b413b480c2ff05026a68ba0062e9ad3cd922db6fdf539666c59e`

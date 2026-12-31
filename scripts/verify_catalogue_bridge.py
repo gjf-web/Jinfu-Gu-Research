@@ -2,7 +2,9 @@
 """Verify internal integrity and cross-catalogue consistency of catalogue-bridge.json."""
 from __future__ import annotations
 
+import argparse
 import csv
+from collections import Counter
 import json
 import pathlib
 import sys
@@ -27,6 +29,10 @@ def require(cond: bool, msg: str) -> None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--counterpart', type=pathlib.Path, help='Other repository bridge JSON from a pinned/equally current checkout')
+    parser.add_argument('--expected-grades', type=pathlib.Path, help='Private audited slug-to-grade mapping from current pinned evidence')
+    args = parser.parse_args()
     root = pathlib.Path(__file__).resolve().parents[1]
     # Detect whether running inside Jinfu-Gu-Research or open-problems-and-solutions
     if (root / "research.json").exists():
@@ -62,6 +68,18 @@ def main() -> None:
     for st in VALID_STATUSES:
         require(summary[st] == sum(1 for r in recs if r["status"] == st), f"summary.{st} mismatch")
     require(summary["mapped_to_research_id"] == sum(1 for r in recs if r["research_id"] is not None), "summary.mapped mismatch")
+
+    live = [r for r in recs if r["status"] == "live"]
+    require(summary["live_mapped_to_research_id"] == sum(r["research_id"] is not None for r in live), "summary.live_mapped_to_research_id mismatch")
+    require(summary["lean_grade_breakdown_live"] == dict(Counter(r["lean_grade"] for r in live)), "summary.lean_grade_breakdown_live mismatch")
+    if args.counterpart is not None:
+        require(bridge_path.read_bytes() == args.counterpart.read_bytes(), "Cross-repository bridge bytes differ")
+    if args.expected_grades is not None:
+        indexed = {r["showcase_slug"]: r["lean_grade"] for r in recs}
+        expected = json.loads(args.expected_grades.read_text())
+        require(isinstance(expected, dict) and len(expected) > 0, "Empty audited grade mapping")
+        for slug, grade in expected.items():
+            require(grade in VALID_LEAN_GRADES and indexed.get(slug) == grade, f"Audit grade drift for {slug}: {indexed.get(slug)} vs {grade}")
 
     if mode == "showcase":
         rj = json.loads((root / "research.json").read_text())["records"]

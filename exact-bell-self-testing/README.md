@@ -22,3 +22,11 @@ The preprint proposes an exact test for every finite-dimensional multipartite pu
 Finite single-source Bell tests with additional calibration settings on the same target. Complex conjugation is synchronized within each indecomposable entangled factor. No uniform noise bound or classification of instruments is claimed.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#exact-bell-self-testing) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#exact-bell-self-testing) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Lean 4.19.0 audit flagged end-to-end calibration gap (no math counterexample)（`检出端到端形式化 GAP（保留原 Compression.lean）` · `12` module(s) · `39` theorem/lemma declaration(s)）
+- **Lean grade**: `gap_flagged`
+- **Scope & limits**: Phase 1 #079 Round 1 Lean 4.19.0 audit (12 new modules, zero sorry, standard axioms only) is added alongside the existing public Compression.lean artifact (preserved untouched). The audit flags a substantive Lean formalization gap: physical_decoder assumes remote isometries U and compatible calibrations as inputs rather than deriving them from the full Bell correlation table (an 8-point mixed-state counterexample shows tomography alone is insufficient). No paper-refuting counterexample was found.
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/079-exact-bell-self-testing)
+- **SHA-256 (`lean-audit.zip`)**: `acdb7d28688b9551a805508160f54346e5e6790b5a67896e0eb256669c7cb7af`

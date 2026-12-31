@@ -20,3 +20,11 @@ Three binary settings per party suffice for known Haar-typical qubit targets up 
 Three binary settings per party suffice for known Haar-typical qubit targets up to synchronized conjugation. The guarantee is probabilistic and permits exponential classical preprocessing.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#typical-bell-states) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#typical-bell-states) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Lean 4.19.0 audit flagged end-to-end extraction gap (no math counterexample)（`检出端到端形式化 GAP（无主稿反例）` · `5` module(s) · `26` theorem/lemma declaration(s)）
+- **Lean grade**: `gap_flagged`
+- **Scope & limits**: Phase 1 #077 Round 1 Lean 4.19.0 audit (5 new modules, zero sorry, standard axioms only) repairs a legacy fidelity-lemma normalization mismatch (preserving constant 5000) and proves full-vertex union and Δ/630 statistical bounds, while flagging an end-to-end formalization gap: local extraction channels and full error bounds are not yet derived from raw arbitrary finite-dimensional device POVMs. No mathematical counterexample to the main theorem was found.
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/077-typical-bell-states)
+- **SHA-256 (`lean-audit.zip`)**: `3523524d3a97ac1e0d74bab366947f95d4edfdb6fee9441983ea5c3e7ffc7bda`

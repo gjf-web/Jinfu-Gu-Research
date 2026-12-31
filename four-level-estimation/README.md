@@ -23,7 +23,8 @@ The four-level example compares the Nagaoka–Hayashi and Holevo bounds, not ach
 
 ## Lean 4 Verification
 
-- **Audit level**: Partial Lean 4.19.0 audit (supplementary lemmas)（`增补局部` · `2` module(s)）
-- **Scope & limits**: Partial Lean 4.19.0 audit (2 module(s), 4 checked declarations) checks selected supplementary or bridge lemmas; main theorems remain analytic. Exact scope and remaining gaps: 有限结果 Fisher 迹、谱宽及框架等局部步骤。
-- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
-- **SHA-256 (`lean-audit.zip`)**: `16ca990a24bee3a0349484a0fb1e372dabcf293c12d37a6f4e264111c71f33dd`
+- **Audit level**: Original Theorem 1 closed; integrated v11 keeps explicit interfaces（`原四能级主定理闭合；合并版 v11 余显式接口` · `30` module(s) · `165` theorem/lemma declaration(s)）
+- **Lean grade**: `analytic_interface`
+- **Scope & limits**: Lean 4.19.0 audit (30 modules: base Advantage.lean and Fisher.lean plus Phase 1 #025 Round 1) unconditionally closes the original four-level paper Theorem 1 (Four.counterexample: CNH/CH > 156000/30301 > 5, zero extra hypotheses). For the displayed integrated Revision 11 qutrit sections, contact/cone/order-21 reductions are checked relative to explicit physicalVIII and analytic singular-boundary/global-extremum interfaces. Exact closed-form numerical NH optimum remains open.
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/025-four-level-estimation)
+- **SHA-256 (`lean-audit.zip`)**: `f9011baa6e8ad0483612fcc5b725c5d77ed5ccc85b030c97278ffb39e0cfda72`

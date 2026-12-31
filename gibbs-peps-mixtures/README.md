@@ -22,3 +22,11 @@ A bounded-strength square-lattice construction forces the logarithm of the bond 
 A bounded-strength square-lattice construction forces the logarithm of the bond dimension to grow at least as the square root of the side length divided by its logarithm. The construction allows nonuniform interactions on up to four sites.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#gibbs-peps-mixtures) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#gibbs-peps-mixtures) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Audit level**: Lean 4.19.0 verified (full-lattice tensor rearrangement analytic)（`逻辑无误、余全格张量重排与约化接口` · `7` module(s) · `31` theorem/lemma declaration(s)）
+- **Lean grade**: `analytic_interface`
+- **Scope & limits**: Phase 1 #046 Round 1 Lean 4.19.0 audit (7 modules, 36/36 standard axioms, zero sorry) verifies shared tree/strip coding, hook-length products, Bell weights, and amplification bounds (q²p ≥ e^{L²} even when hit probability vanishes with system size) with no flaw requiring revision or withdrawal; full-lattice tensor rearrangement and reduction steps remain analytic.
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/046-gibbs-peps-mixtures)
+- **SHA-256 (`lean-audit.zip`)**: `6598b89e972f2875f15f320ab52477e3bd2494f8e83575d5be0a257759dfcf85`

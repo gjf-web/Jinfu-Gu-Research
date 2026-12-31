@@ -27,7 +27,8 @@ In fixed dimension at least two, a periodic critical model needs exponential bon
 
 ## Lean 4 Verification
 
-- **Audit level**: Substantial Lean 4.19.0 audit (Round 1–59)（`增补局部 + Round 28–59 深度闭合` · `117` module(s)）
-- **Scope & limits**: Lean 4.19.0 audit (117 modules: StripRouting plus Rounds 28–59) checks strip routing, unconditional torus rate and sharp √L lower bounds, §4.2 filled-sea moment compression and renyi_network, and §4.1 selector_identity and lattice_phase without extra premises. Full continuum/global closure beyond the checked interfaces remains analytic.
+- **Audit level**: End-to-end closed Lean 4.19.0 audit (Round 1–61)（`端到端闭合（Round 1–61）` · `185` module(s) · `949` theorem/lemma declaration(s)）
+- **Lean grade**: `end_to_end_closed`
+- **Scope & limits**: Lean 4.19.0 audit (185 modules: StripRouting plus Rounds 28–61) closes §4.1 StripCost.Round61.critical_peps_section_4_1 with zero extra hypotheses, zero sorry, and standard axioms only, alongside unconditional torus rate, sharp √L lower bounds, and §4.2 moment compression.
 - **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
-- **SHA-256 (`lean-audit.zip`)**: `f04a2a9c1e934abd590fe9f664ee127d01a6811fd2d8661f2bf83bc68aa394b0`
+- **SHA-256 (`lean-audit.zip`)**: `922ec814cb5d18c89d4ae7b56a076f0eb728c2abe6998a4ce05ebf85b29920fd`
