@@ -29,14 +29,26 @@ def require(cond: bool, msg: str) -> None:
 
 
 def public_projection(data: dict) -> dict:
-    """Return the score-free public projection used for cross-repo parity checks."""
+    """Return the score-free, non-arXiv public projection used for cross-repo parity checks."""
+    recs = [
+        {k: v for k, v in r.items() if k not in ("v2_score", "v2_grade")}
+        for r in data.get("records", [])
+        if r.get("status") != "withdrawn_to_arxiv"
+    ]
+    live = [r for r in recs if r["status"] == "live"]
+    summary = {
+        "total_records": len(recs),
+        "live": len(live),
+        "consolidated_predecessor": sum(1 for r in recs if r["status"] == "consolidated_predecessor"),
+        "withdrawn_to_arxiv": 0,
+        "mapped_to_research_id": sum(1 for r in recs if r.get("research_id") is not None),
+        "live_mapped_to_research_id": sum(1 for r in live if r.get("research_id") is not None),
+        "lean_grade_breakdown_live": dict(Counter(r["lean_grade"] for r in live)),
+    }
     return {
         "schema_version": data.get("schema_version"),
-        "summary": data.get("summary"),
-        "records": [
-            {k: v for k, v in r.items() if k not in ("v2_score", "v2_grade")}
-            for r in data.get("records", [])
-        ],
+        "summary": summary,
+        "records": recs,
     }
 
 
@@ -97,6 +109,8 @@ def main() -> None:
     if mode == "showcase":
         for r in recs:
             require("v2_score" not in r and "v2_grade" not in r, f"Public showcase bridge must be score-free: {r.get('showcase_slug')}")
+            require(r.get("status") != "withdrawn_to_arxiv", f"Public showcase bridge must exclude withdrawn_to_arxiv records: {r.get('showcase_slug')}")
+        require(summary["withdrawn_to_arxiv"] == 0, "Public showcase bridge summary.withdrawn_to_arxiv must be 0")
         rj = json.loads((root / "research.json").read_text())["records"]
         live_in_rj = {r["slug"] for r in rj}
         live_in_bridge = {r["showcase_slug"] for r in recs if r["status"] == "live"}
@@ -106,7 +120,7 @@ def main() -> None:
         for r in recs:
             if r["status"] == "consolidated_predecessor":
                 require(r["consolidated_into"] in live_in_rj, f"Consolidated parent not live: {r['consolidated_into']}")
-        print(f"OK (showcase, score-free): {len(recs)} bridge records ({len(live_in_rj)} live, {summary['consolidated_predecessor']} consolidated, {summary['withdrawn_to_arxiv']} withdrawn_to_arxiv)")
+        print(f"OK (showcase, score-free, non-arXiv): {len(recs)} bridge records ({len(live_in_rj)} live, {summary['consolidated_predecessor']} consolidated, 0 withdrawn_to_arxiv)")
     else:
         with (root / "research/academic-value/ranking.csv").open() as f:
             valid_ids = {row["主号"].strip(): float(row["学术价值 V2"]) for row in csv.DictReader(f)}

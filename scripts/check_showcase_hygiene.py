@@ -120,10 +120,12 @@ def check_sitemaps_and_citations() -> tuple[int, int]:
     for slug in cit.get("protected_live_slugs", []):
         if slug not in live_slugs or not (ROOT / slug / "index.html").is_file():
             raise SystemExit(f"Protected externally cited slug missing or not live: {slug}")
-    for slug in cit.get("protected_arxiv_redirects", []):
-        p = ROOT / slug / "index.html"
-        if not p.is_file() or "https://arxiv.org/abs/" not in p.read_text(encoding="utf-8"):
-            raise SystemExit(f"Protected arXiv redirect stub missing or invalid: {slug}")
+    for slug in ("squashed-entanglement", "scrooge-heredity", "three-qubit-entanglement", "weak-coin-flipping", "anderson-interior"):
+        if (ROOT / slug).exists():
+            raise SystemExit(f"Excluded arXiv paper directory must not exist in public showcase: {slug}")
+    cb = json.loads((ROOT / "catalogue-bridge.json").read_text(encoding="utf-8"))
+    if any(r.get("status") == "withdrawn_to_arxiv" for r in cb["records"]):
+        raise SystemExit("Public catalogue-bridge.json must not contain withdrawn_to_arxiv records")
     return len(papers_locs), len(site_locs)
 
 
