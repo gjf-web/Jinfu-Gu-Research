@@ -1,0 +1,939 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=23mm,top=24mm,bottom=25mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{booktabs,array,tabularx,enumitem,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\definecolor{ink}{HTML}{17364B}
+\definecolor{sea}{HTML}{086961}
+\definecolor{rust}{HTML}{A44123}
+\definecolor{mist}{HTML}{EAF1F5}
+\definecolor{foam}{HTML}{E5F3EF}
+\definecolor{clay}{HTML}{FAEDE5}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={Single-Direction Truncated Power Method and Cut-Ellipsoid Covering Numbers for Gapped Long-Range Quantum Chains},
+ pdfsubject={Deterministic matrix product states, Schmidt tails and real-time operator approximations},
+ pdfkeywords={spin chains, spectral gap, tensor networks, covering numbers},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small\scshape Gapped long-range quantum chains}
+\fancyhead[R]{\color{ink}\small\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\ #1}{}}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus .5pt}
+\setlength{\emergencystretch}{1.6em}
+\setlist{leftmargin=*,itemsep=3pt,topsep=4pt,parsep=1pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Frob}{\mathrm F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tn}{\textup{(TN)}}
+\newcommand{\nn}{N_n}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\br}[2]{\langle #1,#2\rangle}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\OSR}{\operatorname{osr}}
+\newcommand{\RP}{\mathsf{RP}_{\rm qp}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\sect}[1]{\S\ref{#1}}
+\newcommand{\proofend}{\hfill\(\square\)}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{Overview}{overview}
+\noindent{\color{sea}\sffamily\small\bfseries MATHEMATICAL PHYSICS\hfill UNREFEREED REVIEW PREPRINT}\par
+\vspace{3pt}\hrule height .7pt\vspace{13pt}
+\noindent{\color{ink}\fontsize{22}{25}\selectfont\bfseries
+Single-Direction Truncated Power Method and\\
+Cut-Ellipsoid Covering Numbers for Gapped\\
+Long-Range Quantum Chains\par}
+\vspace{12pt}
+\begin{abstract}
+\noindent
+How much of the environment of a spin chain must one search to construct its ground state? We give a deterministic algorithm for a unique, uniformly gapped ground state. It searches the \emph{images} of compressed exterior observables under the coupling matrix. At each step it protects the overlap with just one unknown ground-state direction. The logarithmic costs of the search and of Schmidt truncation add. For bounded modulations of inverse powers with $1<\alpha<2$ the bit cost is, up to a polynomial in the input length, $\exp O(\log^3((n+2)/\varepsilon))$. At $\alpha=2$ we obtain a smaller exponent for scale-analytic kernels and a quasi-polynomial bound even for arbitrary inverse-square couplings. Above two the algorithm is polynomial. No cancellation in the operator norm across a cut is assumed.
+
+We prove the Schmidt estimates also for the effective chains used in the search, despite an auxiliary field of order $n$. The matrix product tensors are over $\Q[\ii]$, with one exact scalar $1/\sqrt S$, $S\in\Q_{>0}$, or a bisection approximation within $\varepsilon/32$ for entirely rational complex output. We give sharp obstructions to automatic trace decay, an exponential packing for uniform searches and a conditional complexity barrier. An independent theorem bounds the approximate operator-Schmidt rank of real-time evolution.
+\end{abstract}
+\setcounter{section}{-1}
+\section{The two costs of a blind construction}\label{sec:intro}
+A small Schmidt tail makes a \emph{known} vector inexpensive to store. It does not tell us which subspace of a prefix to retain before we know the vector. This distinction matters even for classical chains: in Section~\ref{sec:limits} a fixed prefix Hamiltonian and a fixed interaction across its cut admit exponentially many orthogonal answers as one varies only the right-hand fields. All the ground states there are product states.
+
+Our algorithm pays separately for these two problems. A constant-accuracy list of possible boundary Hamiltonians supplies at least one useful eigenproblem. A power iteration, with a bond cutoff determined by a tail theorem, solves just enough of that problem to extend the prefix. It is immaterial how accurately the iteration follows a generic input vector. In particular, approximating a real-time propagator is not a step of the algorithm.
+
+The key estimate can already be seen at one cut. Reshape a unit iterate as a matrix, truncate it to its largest $D$ singular values and call the discarded matrix $e$. Although $\norm e_{\Frob}$ can be nearly one, $\norm e_{\op}\le D^{-1/2}$. If the unknown target $\chi$ of unit norm is within $\rho$ of its rank-$r$ truncation, the loss of overlap is bounded by
+\[
+ |\br{\chi}{e}|\le \sqrt{r/D}+\rho .
+\]
+The algorithm never evaluates this overlap. Above a prescribed error floor the gain from the gap dominates the truncation loss along a well-aligned iteration. A variational comparison selects an answer without identifying the initially well-aligned seed.
+
+\lead{Scope.} This monograph supersedes and expands our December 2026 preliminary note. Kim et al.~\cite{KimEtAl2025} address complexity barriers via spectral small-incremental-entangling; the thermal simulation problem is studied by Achutha et al.~\cite{AchuthaEtAl2025}. We do not claim priority or a speed comparison in the faster-than-inverse-square regime. Our polynomial corollary is derived here from the same covering and truncation argument as the critical and slower-decay results. Neither reference supplies a lemma used below.
+\clearpage
+\subsection*{The input and the master bound}
+On an open chain of $n$ sites of fixed dimension $d$, write, up to a scalar,
+\[
+ H=\sum_i h_i+\sum_{i<j}\sum_{a,b=1}^{q_d}J_{ia,jb} B_a(i)B_b(j),\qquad q_d=d^2-1.
+\]
+The fields $h_i$ are Hermitian. The $B_a$ are a fixed real basis of traceless Hermitian matrices with complex rational entries and norm at most one. For example, take symmetric and imaginary antisymmetric off-diagonal units and diagonal differences. The $J$ are real, extended in reverse order by transposition. Assume $\norm{h_i}+\sum_{j\ne i,a,b}|J_{ia,jb}|\le g$, a unique ground state $\Omega$, and a spectral gap at least $\Delta>0$. Physical and class constants are fixed. We use the following \emph{coefficient} trace-norm condition for every pair of disjoint ordered intervals $I<K$, at nearest-site distance $h$:
+\begin{equation*}\tag{TN}\label{eq:tn}
+ \norm{J_{I,K}}_*:=\sum_j\sigma_j(J_{I,K})\le G h^{-\delta},\qquad \delta>0.
+\end{equation*}
+Set $0<\varepsilon\le1$, $\nn=L_0+\ceil{\log_2(n+2)}$, $L=L_0+\ceil{\log_2((n+2)/\varepsilon)}$. Here $L_0$ is a sufficiently large fixed integer; logs without a base are natural. For $u\ge1$ put
+\[
+ \Phi_s(u)=\begin{cases}u^{2-s}&0<s<1,\\u\sqrt{\log(2+u)}&s=1,\\u&s>1.\end{cases}
+\]
+For the dyadic rectangles of \sect{sec:tiles}, of widths $R_B$, define from their \emph{full input} matrices
+\[
+ x_{Bj}=C_*\nn R_B\sigma_j(J_B),\qquad
+ \cE_n=\max_{\text{cut}}\sum_{B\text{ crossing the cut}}\ \sum_{j:\,x_{Bj}\ge1}\log(2+x_{Bj}).
+\]
+The constant $C_*$ depends only on the promised bounds. Set $\cE_1=0$. This quantity bounds a logarithmic covering number; it is not defined by minimizing over nets.
+
+\begin{theorem}[Blind matrix product construction]\label{thm:master}
+Under \tn, with the bit access of Section~\ref{sec:scales} and the index $s$ of Theorem~\ref{thm:tail}, a deterministic algorithm constructs a matrix product state (MPS) within vector distance $\varepsilon$ of $\Omega$ up to phase, in total bit time
+\[
+ \poly(b)\exp\!\big[O(\cE_n+\Phi_s(L))\big],
+\]
+where $b$ is the input bit length. For $s>1$ one can omit $\cE_n$. The output convention is that of the abstract. The algorithm requires no energy, state, means, exterior isometries, singular vectors, or gaps of subchains.
+\end{theorem}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}r>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+& Promise in addition to the physical assumptions & Exponent inside $O(\cdot)$\\\midrule
+1 & Separable powers or scale-analytic, $1<\alpha<2$ & $\nn^3+L^{3-\alpha}\le 2L^3$\\
+2 & Same classes, $\alpha=2$ & $\nn\log^2(2\nn)+\Phi_1(L)$\\
+3 & Weak fits of order $p$, $1<\alpha\le2$, $0<\delta<\alpha-1$ & $\nn^{p+2}+\Phi_\delta(L)$\\
+4 & \tn\ and dyadic (approximate) rank $O(\nn^a)$, $a\ge0$ & $\nn^{a+2}+\Phi_\delta(L)$\\
+5 & $\norm{J_B}_{\Frob}\le C/R_B$, including arbitrary $O(r^{-2})$ & $\nn^3+\Phi_1(L)$\\
+6 & \tn\ with $\delta=1$, no rank bound & $\nn^2+\Phi_1(L)$\\
+7 & $O(r^{-\alpha})$, $\alpha>2$, or \tn\ with $\delta>1$ & $L$ \ (polynomial time)\\\bottomrule
+\end{tabularx}
+\end{center}
+\noindent\small The entries are upper bounds, not asserted optima. In row 3, one-sided Laplace fits have $p=1$ and Gevrey fits have $p=1+v$. At $\alpha=2$, row 3 remains valid but row 5 supersedes it, even for $p=1$.\normalsize
+\clearpage
+\subsection*{What can be stored, and what must be searched?}
+Let $p_1\ge p_2\ge\cdots$ be the squared Schmidt coefficients at any prefix cut. The next statement separates the index for information moments from the exponent sufficient for the initial trace estimate. In particular these indices differ by one half for unstructured power laws.
+
+\begin{theorem}[Uniform Schmidt tails]\label{thm:tail}
+For \tn\ take $s=\delta$. For separable powers and scale-analytic kernels of exponent $\alpha>1$ one may take $s=\alpha-1$. The same choice works for arbitrary entrywise $O(r^{-\alpha})$ with $\alpha>3/2$, or more generally $\norm{J_B}_{\Frob}\le C R_B^{-(\alpha-1)}$ with $\alpha>3/2$. For $D\ge1$, $x=\log(D+1)$,
+\[
+ \sum_{j>D} p_j\le C\begin{cases}
+ \exp(-c x^{1/(2-s)})&0<s<1,\\
+ \exp(-c x/\sqrt{\log(2+x)})&s=1,\\
+ \exp(-cx)&s>1.
+ \end{cases}
+\]
+The same bounds, with uniform constants, hold for the exact witness compressions and good grid Hamiltonians of Sections~\ref{sec:cert}--\ref{sec:aux}, including the cut before their last, auxiliary site.
+\end{theorem}
+
+\begin{theorem}[Endpoints and search obstructions]\label{thm:barrier}
+The thresholds for automatic \tn\ are sharp: $3/2$ for arbitrary powers and $1$ for separably modulated inverse powers. Failure at and below the thresholds occurs with bounded incidence, a uniform gap and product ground states. For every fixed $3/2<\alpha<2$ and $0<\delta<1$, impose both power decay and \tn. Then:
+\begin{enumerate}[label=(\roman*)]
+\item For infinitely many sizes there are families with product ground states and fixed prefix and crossing tables for which a uniform exterior-image net of operator radius less than one needs at least $2^m$ points, $m=n^{\Omega(1)}$. A common prefix space retaining projection norm $c>0$ needs dimension at least $c^2 2^m$.
+\item A deterministic quasi-polynomial blind MPS solver for the whole doubly promised class, even at accuracy $1/10$, would imply $\mathsf{SAT}\in\RP$ (one-sided randomized quasi-polynomial time).
+\end{enumerate}
+Part (i) concerns lists independent of the exterior data. Part (ii) is an implication, not an unconditional time lower bound.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+\fill[foam] (10.3,0.28) rectangle (15.55,3.62);
+\fill[mist] (4.15,0.28) rectangle (10.3,3.62);
+\foreach \x/\t in {4.15/1,7.225/{3/2},10.3/2}{
+ \draw[ink!55,densely dotted] (\x,.03)--(\x,3.94);
+ \node[below,text=ink] at (\x,.04) {$\t$};}
+\draw[ink,->] (3.56,.05)--(15.8,.05) node[right] {$\alpha$};
+\foreach \y/\t in {3.16/{Separable powers},2.34/{Arbitrary powers},1.52/{Blind construction},.70/{SAT padding}}{\node[anchor=east,text=ink] at (3.85,\y) {\t};}
+\draw[sea,line width=1pt,->] (4.15,3.16)--(15.32,3.16);
+\draw[sea,line width=1pt,->] (7.225,2.34)--(15.32,2.34);
+\foreach \x/\y in {4.15/3.16,7.225/2.34}{\draw[draw=rust,fill=white,line width=1pt] (\x,\y) circle (3pt);}
+\node[fill=mist,text=sea] at (7.22,3.16) {\tn: $\delta=\alpha-1$};
+\node[fill=foam,text=sea] at (12.88,2.34) {\tn: $\delta=\alpha-3/2$};
+\node[text=ink] at (7.02,1.52) {small nets: quasi-polynomial};
+\node[fill=ink,circle,inner sep=2.6pt] at (10.3,1.52) {};
+\node[text=sea] at (12.94,1.52) {polynomial, any rank};
+\draw[rust,line width=1.1pt] (7.29,.7)--(10.24,.7);
+\draw[rust,line width=1.1pt] (10.30,.48)--(10.30,.92);
+\node[text=rust,fill=mist,font=\footnotesize] at (8.68,.7) {packing};
+\node[text=rust] at (12.94,.7) {padding fails};
+\node[anchor=west,text=ink,font=\footnotesize\bfseries] at (10.39,3.94) {inverse square: any rank};
+\draw[ink!70,thin] (10.30,3.96)--(10.30,1.65);
+\end{tikzpicture}
+\caption{Three different thresholds. Open circles mark failure of automatic coefficient trace decay. The dot is the rank-unrestricted inverse-square bound, not a polynomial claim. The bar marks the limit of the padding reduction.}\label{fig:phase}
+\end{figure}
+
+\lead{Reading the critical exponent.} For inverse-polynomial accuracy and polynomial input length, row 2 gives $n^{O((\log\log n)^2)}$ time. The same decay without structure gives $n^{O(\log^2 n)}$ by row 5. Both use the same Schmidt estimate. Their difference is entirely the price of identifying a boundary Hamiltonian. For much higher requested accuracy it is useful to keep $\nn$ and $L$ separate: only the truncation term in the exponent increases with the number of accuracy bits.
+\clearpage
+\subsection*{Proof architecture}
+A reason for separating the two costs is that the exterior need only be guessed to \emph{constant} accuracy. Projection onto a few Schmidt columns of the unknown state has low excess energy, even when the interaction across the cut has diverging norm. A positive square proves this assertion without ever entering the algorithm. The power method then needs high accuracy, but for a single direction of one of the resulting small-environment problems. The diagram distinguishes existence arguments from operations on the input.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,
+ box/.style={draw=ink!65,rounded corners=2pt,fill=mist,minimum height=1.24cm,text width=4.24cm,align=center,inner sep=4pt},
+ good/.style={box,draw=sea,fill=foam}, flow/.style={->,thick,ink!85}]
+\node[box] (a) at (0,5.7) {\textbf{Coefficient decay}\\moments and block filter};
+\node[box] (b) at (5.55,5.7) {\textbf{One Schmidt anchor}\\information moments};
+\node[box] (c) at (11.1,5.7) {\textbf{Original tails}\\positive-square certificate};
+\node[good] (d) at (0,3.55) {\textbf{Rational input proxy}\\full rectangular factors};
+\node[good] (e) at (5.55,3.55) {\textbf{Cut-ellipsoid images}\\list cost $\exp O(\cE_n)$};
+\node[box] (f) at (11.1,3.55) {\textbf{One good compression}\\remove auxiliary traces};
+\node[good] (g) at (0,1.40) {\textbf{Secondary QR reset}\\quadratic precision margin};
+\node[good] (h) at (5.55,1.40) {\textbf{Single-direction power}\\per-table Rayleigh selection};
+\node[box] (i) at (11.1,1.40) {\textbf{Effective tails}\\bond cost $\exp O(\Phi_s(L))$};
+\foreach \u/\v in {a/b,b/c,c/f,d/e,e/f,f/i,i/h,g/h,e/h,d/a}{\draw[flow] (\u)--(\v);}
+\node[good,minimum height=.95cm,text width=10.1cm] (j) at (5.55,-.39) {\textbf{Prefix induction} \enspace$\longrightarrow$\enspace blind MPS in $\poly(b)\exp O(\cE_n+\Phi_s(L))$};
+\draw[flow] (h)--(j);
+\node[draw=rust,fill=clay,rounded corners=2pt,text width=15.1cm,align=center,minimum height=1.15cm] at (5.55,-2.03) {\textbf{Independent real-time bound (Section~\ref{sec:time})}\\causal fields $\longrightarrow$ sequential localization $\longrightarrow$ Duhamel comparison $\longrightarrow$ operator rank};
+\end{tikzpicture}
+\caption{Proof dependencies. Blue boxes are estimates; green boxes are computations. The lower strip concerns arbitrary inputs. There is no propagator approximation in the construction above it.}\label{fig:flow}
+\end{figure}
+
+\lead{Reading guide.} Section~\ref{sec:scales} turns concrete promises into bounds on $\cE_n$. Sections~\ref{sec:anchor} and~\ref{sec:info} establish Theorem~\ref{thm:tail} for physical chains. Theorem~\ref{thm:time} in Section~\ref{sec:time} can be read separately after the incidence estimates. Section~\ref{sec:power} proves a conditional truncation algorithm. Section~\ref{sec:search} supplies its hypotheses, including the auxiliary-site extension of Theorem~\ref{thm:tail}, and finishes Theorem~\ref{thm:master}. Section~\ref{sec:limits} proves Theorem~\ref{thm:barrier}.
+
+\lead{The covering number.} For a set $A$ in a normed space let $\mathcal N(A,t)$ be the least number of radius-$t$ balls covering it, with centers allowed in the ambient space. Write $\mathbb B_2$ for the Euclidean unit ball of the appropriate column dimension. At a cut $c$ consider the product of full-tile ellipsoids
+\[
+ \mathcal A_c=\prod_{B\text{ crossing }c} R_B J_B\mathbb B_2,\qquad
+ \norm z_{\max,2}=\max_B\norm{z_B}_2 .
+\]
+For fixed $\tau_0>0$, with $C_*$ large enough, $\max_c\log\mathcal N(\mathcal A_c,\tau_0/\nn)\le C\cE_n$. Section~\ref{sec:net} proves this by a volume count and gives an executable grid for the rational proxy. A physical exterior gives only a subset of these directions up to fixed rescaling. We cover the larger product so that errors can be bounded separately at each scale, a property used again in Section~\ref{sec:aux}.
+
+\lead{An example outside bounded cut norm.} Take $\sum_{i<j}(j-i)^{-\alpha} Z_i Z_j$ with $Z=\operatorname{diag}(1,-1)$, and add $-B\sum_i Z_i$ with $B$ exceeding the maximum absolute interaction incidence by one. Each nonempty set of flipped spins costs at least twice its size. Yet on the all-up vector the middle-cut interaction has expectation at least $\sum_{r\le\lfloor n/2\rfloor} r^{1-\alpha}$. This diverges throughout $1<\alpha\le2$. Approximating the whole far interaction by zero in operator norm would miss precisely this regime.
+\clearpage
+\section{Scales, kernels and finite input}\label{sec:scales}
+We use $C,c$ for positive bounds that may change between occurrences but depend only on fixed data. Norms of operators on spins are operator norms unless indicated; for matrices $\norm{\cdot}_{\Frob}$ is the Frobenius norm. A complex rational is a member of $\Q[\ii]$; the convention accommodates imaginary spin matrices. Scalar and one-site parts of pair terms are absorbed before testing the hypotheses. The case $d=1$ is immediate.
+
+\lead{Access.} A local table may be rational or supplied by a deterministic procedure giving absolute error at most $2^{-p}$ per entry in $\poly(b,n,p)$ bit operations. No decomposition of a kernel is required. Rational powers of integer distances meet this condition: scale to $[1,2]$ by powers of two, compute the logarithm there by $2\sum_{j\ge0}t^{2j+1}/(2j+1)$ with $t=(x-1)/(x+1)$, then use the exponential series after range reduction. The first tail is geometric since $|t|\le1/3$; on a bounded interval the second is bounded by a constant times its first omitted term. Repeated squaring after reduction of an $O(\log n)$ argument loses only $O(\log n)$ guard bits. The same model allows fixed computable class data with known bounds as detailed in \sect{sec:account}. Decay estimates as mathematics do not require computable exponents; a bit algorithm is not given an arbitrary real number for free. We may decrease $\varepsilon$ to the nearest lower power of two and take a rational lower bound on the gap.
+
+\lead{Elementary spectral conventions.} In finite dimensions a Hermitian matrix has an orthonormal eigenbasis: maximize the Rayleigh quotient on the unit sphere, vary in all orthogonal directions and recurse on the invariant complement. Its $j$th increasing eigenvalue is the minimum over $j$-planes of the maximum quotient there: each such plane meets the span from eigenvector $j$ onwards, and the first $j$ eigenvectors attain the bound. Thus isometric restriction cannot decrease the ordered eigenvalues and a norm perturbation $e$ moves each by at most $e$. For a simple ground state of energy $E$ and gap $\gamma$, every unit vector $v$ satisfies
+\[
+ \dist(v,\Omega)^2:=\min_{|z|=1}\norm{v-z\Omega}^2
+ =2(1-|\br{v}{\Omega}|)\le 2(1-|\br{v}{\Omega}|^2)\le 2\av{v,(H-E)v}/\gamma .
+\]
+We use the phase minimum also for nonunit vectors (without the subsequent identities).
+
+Diagonalizing $M^\dagger M$ and normalizing the nonzero image columns gives the singular value decomposition (SVD). The error of the best rank-$r$ approximation in operator norm is $\sigma_{r+1}$: any competitor kills a unit vector in the leading $(r+1)$-dimensional right space, and truncation attains equality. Hence individual singular values are Lipschitz in operator norm. In Frobenius norm the squared optimum is $\sum_{j>r}\sigma_j^2$: a rank-$r$ range projection $P$ captures $\sum_j\sigma_j^2\norm{Pu_j}^2$ with weights at most one of sum at most $r$. Also $|\tr(X^\dagger M)|\le\norm X_{\op}\norm M_*$ by the SVD, with equality for the paired partial isometry. This proves the triangle inequality and contraction of the trace norm under coordinate restrictions. Reshaping a vector as a coefficient matrix preserves its norm as Frobenius norm; its SVD is the Schmidt expansion (conjugate the right singular vectors). In particular the best product overlap is $\sqrt{p_1}$.
+
+\subsection{A disjoint rectangle decomposition}\label{sec:tiles}
+Number sites from zero. Pad the index grid to the next power of two, then intersect all blocks with the true chain. At width $R=2^j$ take pairs of aligned blocks whose numbers differ by at least two but whose parents' numbers differ by at most one. Add adjacent singleton pairs separately at width one. Each nonadjacent pair of sites occurs at the largest width for which the block numbers still differ by at least two; adjacent pairs occur just once as well. The block-number difference is two or three for the nonsingleton rule. Thus $R\le j-i\le4R$ for sites $i<j$ in a tile. A fixed cut meets only constantly many tiles per width, since the left block must be within four widths of the cut; the same multiplicity bound holds at a fixed site. A tile crosses a cut if it contains a pair straddling that cut. All sums over widths below are dyadic.
+
+A pair of ordered intervals at distance $h$ uses only widths $R\ge h/4$ and only tiles crossing an intervening cut. Cropping is multiplication by coordinate projections. Consequently, a trace estimate $C R^{-\delta}$ on whole rectangles implies \tn\ by a geometric sum. Conversely \tn\ gives this estimate on each rectangle. For arbitrary $|J_{ia,jb}|\le C(j-i)^{-\alpha}$ we have
+\[
+ \norm{J_B}_{\Frob}\le C R^{-(\alpha-1)},\qquad
+ \norm{J_B}_*\le \sqrt{q_d R}\,\norm{J_B}_{\Frob}\le C R^{3/2-\alpha}.
+\]
+The Frobenius promise alone implies the same trace estimate and bounds the absolute incidence from one tile at a site by $C\sqrt R\norm{J_B}_{\Frob}$. Both sums converge if $\alpha>3/2$.
+
+\subsection{Separation and weak fits}\label{sec:kernels}
+\lead{Separable inverse powers.} Allow a fixed finite sum of $u_{ia}v_{jb}(j-i)^{-\alpha'}$ with bounded factors of either sign and $\alpha'\ge\alpha$. Real parts and bounded complex factors are harmless by splitting into real columns. On a rectangle the distance is $h_0+x+y$ with $h_0\ge R$ and $0\le x,y<R$. Expand at $x=R/2$. The expansion parameter $(x-R/2)/(h_0+R/2+y)$ has modulus at most $1/3$. For $1<\alpha'\le2$ the absolute binomial coefficient of order $j$ is at most $j+1$ by its product formula. For any fixed larger exponent the same formula bounds it by a fixed polynomial, by comparison with the next integer. Each term separates. For exponents up to two the entrywise remainder after $m$ terms is $O(R^{-\alpha}(m+1)3^{-m})$, and the product of the two column norms at order $j$ is at most $C R^{-(\alpha-1)}(j+1)3^{-j}$. Polynomial factors for larger exponents are absorbed by a slower geometric rate.
+
+\lead{Scale analyticity.} More generally permit the same modulations and finite sums of kernels $K(j-i)$ for which every center in $[R,4R]$ has a complex disk of radius $c_0 R$ of analyticity with $|K|\le C R^{-\alpha}$. Reduce the radius slightly to work on closed disks. Split rows into constantly many strips so the distance shift from each strip center is at most half the radius. In a column expand at the distance to that center. Integrating the power series on a circle against $e^{-\ii j\theta}$ bounds coefficient $j$ by the supremum divided by the radius to power $j$. Hence each term is a row power times a column, supported on its strip, of entry size $C R^{-\alpha}2^{-j}$. The real derivative bound $|K^{(j)}|\le C R^{-\alpha} j!(C_0/R)^j$ works by the integral Taylor remainder on narrower strips. In either case rank $O(m)$ leaves trace and Frobenius errors at most $C R^{-(\alpha-1)}2^{-m}$ (adjust the constant in the rank). In particular
+\[
+ \norm{J_B}_*\le C R^{-(\alpha-1)},\qquad \sigma_j(J_B)\le C R^{-(\alpha-1)} e^{-cj}.
+\]
+The first estimate yields \tn\ at $\delta=\alpha-1$; the second follows from the rank characterization. These conclusions also apply directly with the stated separated remainders and entry decay.
+
+For example, $z^{-a}e^{-\lambda z^\theta}$ with $\lambda,\theta>0$ has $\Re z^\theta\ge c|z|^\theta$ in a sufficiently narrow sector containing the positive axis, so fixed screening even permits envelopes above two. A factor $\cos(\omega(j-i))$ separates into two bounded real products and should be removed before taking complex bounds. If $K(z)=\int e^{-tz}\dd\mu(t)$ on $[0,\infty)$ and $\int e^{-tx}\dd|\mu|(t)\le C x^{-\alpha}$ for $x\ge1/2$, then small proportional disks suffice: a slightly smaller real part supplies an integrable majorant for the power series. Decay after cancellation of a signed measure does not by itself give that absolute bound.
+
+\lead{Weak fits.} Suppose instead that actual entries are $O(r^{-\alpha})$, $1<\alpha\le2$, and for each integer $m\ge1$ each tile admits a rank at most $C m^p$ fit of operator error at most $C R^A2^{-m}$, where $A\ge0$, $p\ge1$ are fixed. Neither the fit nor its factors need be given. Take $m=C'\ceil{\log_2(2R)}$ large enough for error $R^{-4}$. Apply Cauchy--Schwarz to the leading $C m^p$ singular values of the \emph{true} table and the residual bound to the remaining at most $q_dR$ values. This gives
+\[
+ \norm{J_B}_*\le C \log^{p/2}(2R) R^{-(\alpha-1)}+C R^{-3}.
+\]
+Thus any fixed $0<\delta<\alpha-1$ works by absorbing the logarithm and summing. Later we take $m=C''\nn$ for the search threshold. Using that second order in the static trace estimate would incorrectly introduce $n$ into its constants.
+
+A disk bound $C R^{A_0}$ in place of decay gives $p=1$, since passing from entries to Frobenius norm costs only $O(R)$. This covers a useful conditional Laplace case. Let a real or complex locally finite measure give the kernel itself by $K(x)=\int_{[0,\infty)} e^{-xt}\dd\mu(t)$, with convergence by truncation at some fixed $x_0$. Put $F(u)=\int_{[0,u]}e^{-x_0t}\dd\mu(t)$ and assume a uniform bound on $F$ (automatic for a fixed such kernel). Here $F(0^-)=0$ and $F$ has bounded variation on every $[0,U_0]$. Integration by parts on the truncated interval, including a possible atom at zero, gives for $w=z-x_0$, $\Re w>0$,
+\[
+ K(z)=\lim_{U\to\infty}\left[e^{-wU}F(U)+w\int_0^U e^{-wt}F(t)\dd t\right]
+ = w\int_0^\infty e^{-wt}F(t)\dd t .
+\]
+This is analytic by local exponential domination, of modulus at most $\norm F_\infty |w|/\Re w$. It is bounded on small proportional disks at all sufficiently large scales. The remaining scales have bounded rank outright. Only the actual integer samples need have the promised power decay and finite-bit access.
+
+For a quantitative Gevrey example assume $|K^{(j)}|\le C R^{A_0}(C_0/R)^j(j!)^{1+v}$ on $[R,4R]$, $v\ge0$. Divide the rows into $O(m^v)$ strips with displacements at most $R/(2C_0m^v)$, allowing singletons. The $m$-term Taylor error per entry is at most $C R^{A_0}2^{-m}(m!/m^m)^v$. This proves $p=1+v$. Qualitative real analyticity alone will not suffice (\sect{sec:packing}).
+
+\subsection{One rational proxy and the entropy estimates}\label{sec:proxy}
+Round the fields to dyadics preserving Hermiticity and use the rational orthogonal factorization of \sect{sec:qr} on each full real tile. Denote the resulting chain by $H_0$. The combined evaluation and factorization error per field or tile in Frobenius norm is at most $\zeta=2^{-C_1 L}$. In particular no mode is discarded merely because it will be inactive in the search. Choose $A>5+\alpha+\delta$ (omit unused exponents), then $C_1,L_0$ so large that
+\[
+ \norm{H-H_0}\le C n^2\zeta\le\Delta\varepsilon^2/10^5,
+ \qquad \sqrt n\,\zeta\le(n+2)^{-A}.
+\]
+Indeed each entry error is at most $\zeta$. Even on a whole interval pair, trace error is at most $C n^{3/2}\zeta$ by the Frobenius estimate. Hence all required incidence, trace, entry and Frobenius bounds persist up to fixed factors. The gap is at least $\gamma=\Delta/2$; the new ground state's original excess energy is at most twice the perturbation, giving distance less than $\varepsilon/8$. From \sect{sec:search} onward $E_0,\Omega$ refer to $H_0$. Dropping axes in an enumeration will \emph{not} change this Hamiltonian.
+
+Write the proxy on a tile as $\sum_\nu\sigma_\nu A_\nu B_\nu$, with $A_\nu=\sum_{ia}a_{ia,\nu} B_a(i)$ and similarly on the right. Both full real column systems are orthonormal. For the scale-analytic classes,
+\begin{equation}\label{eq:rows}
+\begin{aligned}
+ \sum_\nu\sigma_\nu &\le C R^{-(\alpha-1)},&
+ \sum_\nu\sigma_\nu^2 |a_{ia,\nu}|^2&\le C R^{-(2\alpha-1)},\\
+ \sqrt R\sum_\nu\sigma_\nu\sum_a |a_{ia,\nu}|&\le C R^{-(\alpha-1)}\sqrt{\log(2R)} .
+\end{aligned}
+\end{equation}
+The second bound is a row norm squared. In the last estimate use it and Cauchy--Schwarz up to $C'\log(2R)$ modes, then $\sigma_j\le C R^{-(\alpha-1)}e^{-cj}+\zeta$ for at most $q_d R$ remaining modes. Take $C'$ sufficiently large. The right side obeys identical estimates. They still bound cropped sums, although the cropped columns need not be orthogonal. For Section~\ref{sec:time} alone, retaining $O(L)$ modes per tile suffices for any specified $2^{-aL}$ global accuracy by increasing the proportionality and precision constants.
+
+\lead{Charging the axes.} The proof of the net bound in \sect{sec:net} uses only rational comparisons. Increasing $C_*$ by a constant covers the difference $\le\zeta$ between corresponding input and proxy singular values; no singular-value gap is needed. We record here the numerical implications for Theorem~\ref{thm:master}.
+\begin{enumerate}[label=(\alph*)]
+\item A cut meets $O(\nn)$ tiles. Each active axis costs $O(\nn)$ by bounded incidence. Rank $O(\nn^a)$ per tile therefore gives $\cE_n=O(\nn^{a+2})$. It suffices to have this rank with error at most $1/(2C_*\nn R_B)$ in operator norm. Weak fits reach that threshold at $m=C''\nn$. No nested bases are required.
+\item For scale-analytic kernels write $\mu=2-\alpha$. Then $x_{Bj}\le C\nn R^\mu e^{-cj}$. The number of active indices and the largest individual charge are each $O(\log(2+\nn R^\mu))$. Summing their product gives $O(\nn^3)$ below two and $O(\nn\log^2(2\nn))$ at two.
+\item Under $\norm{J_B}_{\Frob}\le C/R$, $\sum_j x_{Bj}^2\le C\nn^2$. Since $\log(2+x)\le Cx^2$ for $x\ge1$, this gives $O(\nn^3)$, with no further log per axis. Under \tn\ at $\delta=1$ instead $\sum_j x_{Bj}\le C\nn$ and $\log(2+x)\le Cx$ there, giving $O(\nn^2)$ overall.
+\item For $s>1$ use $\norm{J_B}_{\op}\le C R^{-s}$ from the trace or Frobenius hypothesis. The sum over crossing tiles with $R\ge R_c$ of $R\norm{J_B}_{\op}$ is $O(R_c^{-(s-1)})$. Thus constant accuracy permits a fixed cutoff in the \emph{image} search. We specify the order of choices in \sect{sec:net}.
+\end{enumerate}
+\section{A uniform Schmidt anchor}\label{sec:anchor}
+In this section and the next let $H$ be any chain satisfying \tn, with gap at least $\gamma$, ground vector $\Omega$ and energy $E_0$. Expectations are in this vector. We first prove that $p_1\ge p_*>0$ independently of the chain and cut. This step is essential: bounded variance of $-\log p_j$ alone would allow a flat spectrum of arbitrary length.
+
+\subsection{Incidence estimates and words of fixed length}\label{sec:incidence}
+For a specified expansion $T=\sum_Z T_Z$ define
+\[
+ b_i(T)=\sum_{Z\ni i}\norm{T_Z},\qquad w(T)=\sum_Z\norm{T_Z}.
+\]
+Support size means the largest cardinality of an individual support, not diameter or size of the union. A \emph{fluctuation} is a centered sum of bounded support size with $\norm{b(T)}_2=O(1)$; a centering scalar has empty support. An \emph{absolutely bounded sum} has bounded support size and $w(T)=O(1)$ including scalars. Constants in word estimates may depend on fixed lengths and bounds on the factors.
+
+The gap and stationarity imply
+\begin{equation}\label{eq:gap}
+ \gamma\big(\norm{O\Omega}^2-|\av O|^2\big)\le \av{[O^\dagger,[H,O]]}.
+\end{equation}
+Expansion gives on the right the sum of the nonnegative excess forms of $O\Omega$ and $O^\dagger\Omega$. For Hermitian $O$ one can divide the right side by two. Two fluctuations have an absolutely bounded commutator: its weight is at most $2\sum_i b_i(T)b_i(U)$. Commuting an absolutely bounded sum with a bounded-incidence sum also gives an absolutely bounded sum, by counting overlaps on the former's supports. More generally for support sizes $s_D,s_T$,
+\[
+ b_i([D,T])\le 2\sum_j M_{ij}(D)b_j(T)+2s_T\norm{b(D)}_\infty b_i(T),
+ \quad M_{ij}(D)=\sum_{Z\ni i,j}\norm{D_Z}.
+\]
+Indeed assign $i$ first to the $D$ term, then to the $T$ term, counting each intersecting pair at an intersection site. The symmetric nonnegative matrix has row sums at most $s_D\norm{b(D)}_\infty$, hence the same bound on its Euclidean operator norm (use $2|x_i x_j|\le |x_i|^2+|x_j|^2$). Thus $[H,T]$ is a fluctuation if $T$ is, its mean vanishing by stationarity.
+
+\begin{lemma}[Fixed words]\label{lem:words}
+A product of any fixed number of fluctuations applied to $\Omega$ has bounded norm. One may also insert any fixed number of copies of the centered internal energy $E$ of a single interval, defined below. Adjoints are allowed.
+\end{lemma}
+\begin{proof}
+For fluctuations alone use induction on the length $k$. At length one use \eqref{eq:gap} and the commutator bounds. For $k>1$ the mean is bounded by splitting into two shorter words and using Cauchy--Schwarz. In the double commutator of the word the inner bracket replaces one fluctuation by another. The outer bracket then leaves $2k-2$ fluctuations and an absolutely bounded factor. Move this factor to the middle; each correction removes a fluctuation and remains absolutely bounded at that position. After at most finitely many such moves each side has at most $k-1$ fluctuations and induction applies to its action on the ground vector. This proves the first assertion.
+
+For an interval $I$, center both endpoints of every outgoing edge and return the linear terms to their own sides. Thus $H=L_I+L_{\bar I}+C_I+\mathrm{const}$, where $C_I$ is a sum of products of centered modes, with total weight at most $2G$ by applying the SVD separately to the two exterior intervals. Each mode is a fluctuation by Euclidean normalization and the fixed basis size. The linear part of $L_I$, writing the modes here \emph{before} centering, is
+\[
+ \sum_\nu\sigma_\nu\av{B_\nu} A_\nu
+ =\sum_{i\in I,\ j\notin I,\ a,b}J_{ia,jb}\av{B_b(j)}B_a(i).
+\]
+Reassemble before taking absolute values: this costs at most the outgoing portion of the old incidence. Thus $b_i(L_I)\le g$. Define $E=L_I-\av{L_I}$.
+
+For an inside mode $A$, $[E,A]$ has bounded incidence two-norm and bounded mean: $\av{[E,A]}=-\av{[C_I,A]}$, with the latter bounded by the fluctuation-word result. Now $[H,E]=[C_I,E]$ is an absolutely summable combination of words of at most two fluctuations, allowing bounded scalars. Consequently
+\[
+ \gamma\norm{E\Omega}\le\norm{(H-E_0)E\Omega}=\norm{[H,E]\Omega}=O(1).
+\]
+For every fluctuation $T$, $[E,T]$ is therefore a fluctuation plus a bounded scalar: for the mean use the just-proved bound on $E\Omega$ and the one-letter bounds for $T,T^\dagger$.
+
+For clarity, induct lexicographically on $(l,k)$, the numbers of copies of $E$ and fluctuations in a word, simultaneously for all fixed support bounds. The one-letter bounds are known and the mean again splits into shorter words. In \eqref{eq:gap} the inner bracket replaces a fluctuation by a fluctuation or $E$ by at most two fluctuations. In the outer bracket $[E,E]=0$. The resulting expectations, apart from bounded coefficients and absolutely bounded factors, have the following counts:
+\begin{itemize}
+\item With $2l$ energy letters left there are at most $2k-2$ fluctuations. Give each side $l$ energies and at most $k-1$ fluctuations.
+\item With $2l-1$ energy letters left one necessarily has $k>0$: if $k=0$ the outer bracket must consume another energy. Split into $(l,0)$ and $(l-1,*)$.
+\item With fewer energies put at most $l-1$ on each side, without a constraint on the number of fluctuations.
+\end{itemize}
+These splits can be achieved by adjacent exchanges, putting absolutely bounded factors between the sides. Each commutator correction strictly lowers the total pair of counts: $[E,T]$ loses an energy, $[T,U]$ loses two fluctuations, and commutation with an absolutely bounded factor loses the other letter. The listed admissible counts are preserved under these corrections (when $k=0$ the first two cases cannot arise). Reapply the splitting rule to the smaller counts. This finite reordering followed by Cauchy--Schwarz proves the required induction without a gap for $L_I$.
+\end{proof}
+
+\subsection{Positive replacement and compression}\label{sec:block}
+Choose a large odd integer $q$, put $\ell=\ceil{q^a}$, $a>2/\delta$, and place $(q-1)/2$ consecutive length-$\ell$ blocks on each side of the cut, with the two leftover end intervals as additional blocks. If either half is too short to leave a nonempty end, rank is already at most $d^{q\ell}$. There are $q+1$ blocks and $q$ neighboring interfaces. The preceding centering, now for every block pair, gives
+\[
+ H=c_0+\sum_i E_i+\sum_{i<j}C_{ij},\qquad C_{ij}=\sum_\nu \sigma_\nu A_\nu B_\nu,
+\]
+with the $E_i$ just defined and centered modes on separate blocks. For each nonneighbor term replace $\sigma AB$ by $\sigma(A^2+B^2)/2$. The difference is the positive square $\sigma(A-B)^2/2$. The resulting $H_+\ge H$ satisfies, by Lemma~\ref{lem:words},
+\[
+ \norm{(H_+-E_0)\Omega}\le C q^2\ell^{-\delta}=o(1)
+\]
+as $q\to\infty$, uniformly in the cut and chain. Write $D_{i,N}$ and $D_{i,F}$ for the sums of $\sigma A^2$ on block $i$ from neighbors and nonneighbors, using the appropriate side of each mode. Put
+\[
+ F_i=E_i^2+D_{i,N}^2+D_{i,F}^2,\quad P_i=\one_{[0,q]}(F_i),\quad P=\bigotimes_i P_i.
+\]
+The total weight touching a block is at most $2G+O(q\ell^{-\delta})$. Expanding any fixed power of $F_i$ uses just one block energy and bounded-length fluctuation words with bounded sums of coefficient moduli. Thus $\av{F_i^b}\le C_b$ for every fixed integer $b$, and $\norm{(1-P)\Omega}^2\le C_b q^{1-b}$ by the spectral tail and the union bound for commuting block projections.
+
+Each of $E_i,D_{i,N},D_{i,F}$ has input norm at most $\sqrt q$ on $P_i$, by the sum of squares, without any commutativity assumption within a block. For neighbors $\pm C_{ij}\le (D_{i,N}+D_{j,N})/2$ by both signs of the square. Hence $K=PH_+P$ on the product range has spectral width $O(q^{3/2})$.
+
+\lead{Leakage is a different estimate.} Each near mode has $\norm{\sqrt\sigma A P_i}^2\le\sqrt q$. There are $O(q\ell)$ near modes because at least one endpoint block is internal on every such edge. Far terms have already been collected into $D_{i,F}/2$. Also $|c_0-E_0|=O(q)$ by the bounded expectations of the centered products and the total weight. It follows that
+\[
+ \norm{(H_+-E_0)P}\le C q^{3/2}(1+\ell).
+\]
+In $\br{P\Omega}{(H_+-E_0)P\Omega}$ replace the right vector by $\Omega$; the error is at most this last bound times $\norm{(1-P)\Omega}$. Choosing $b>2a+5$ makes the error $o(1)$. Since $\norm{P\Omega}\to1$, the lowest eigenvalue $e$ of $K$ is in $[E_0,E_0+o(1)]$. Its next eigenvalue, if present, is at least $E_0+\gamma$ by positivity and restriction. Its ground vector $\psi$ thus has $\dist(\psi,\Omega)=o(1)$ by the original gap.
+
+\subsection{A polynomial filter used only for existence}
+The operator-Schmidt rank of an operator at a cut is the least number of left-right products in a sum representing it. Ranks add subadditively and multiply submultiplicatively by expanding sums. A polynomial in $K$ of degree $m$, extended by zero outside the product range, has central operator-Schmidt rank $D_0$ with
+\[
+ \log D_0\le C\left[q\ell+q\log(m+1)+(1+m/q)\log((m+1)(\ell+1))\right].
+\]
+To see this, tag the $q$ remaining interblock edges by commuting scalar variables. In a fixed multidegree one edge occurs $r\le m/q$ times. Extract the other degrees by interpolation: for a univariate polynomial of degree $m$ the values at $0,\ldots,m$ determine all coefficients since their difference cannot have $m+1$ roots. Iterating costs at most $(m+1)^{2q}$ terms including the multidegree choices. At the selected edge each occurrence has $O(\ell)$ product choices. Between occurrences are $r+1$ segments of powers of a left sum plus a right sum. The two sides commute, so specifying both powers in each segment costs at most $(m+1)^{2(r+1)}$ possibilities and scalar multiplicities suffice. The block projections themselves factor at the interface. Moving the interface back to the cut costs at most $d^{2q\ell}$ by expanding moved sites in matrix units.
+
+Take $m=\ceil{q^{a+4}}$. Map the excited interval $[a_0,b_0]=[E_0+\gamma/2,E_0+C q^{3/2}]$ by the \emph{decreasing} function $y(E)=1-2(E-a_0)/(b_0-a_0)$. Then $y(e)=\cosh u$ with $u\ge c q^{-3/4}$, using $a_0-e\ge\gamma/4$ and $\cosh u-1\le C u^2$ near zero. The recurrence $T_0=1$, $T_1(x)=x$, $T_{j+1}=2xT_j-T_{j-1}$ gives $T_m(\cos t)=\cos(mt)$ and $T_m(\cosh t)=\cosh(mt)$ by the addition formulas. The filter $T_m(y(K))/T_m(y(e))$ therefore fixes $\psi$ and suppresses its orthogonal space by $\eta\le2e^{-cm/q^{3/4}}$. Since $m/q^{3/4}$ dominates the displayed logarithmic rank bound, $D_0\eta^2=o(1)$.
+
+Let $s_0>0$ be the maximum product overlap of $\psi$ in the product range. Apply the filter to a maximizing unit product to obtain $w$. Its Schmidt rank is at most $D_0$ and
+\[
+ s_0=|\br{\psi}{w}|\le s_0\sqrt{D_0}\norm w,\qquad \norm w^2\le s_0^2+\eta^2,
+\]
+by expanding $w$ in Schmidt products. Hence $\norm w^2\ge1/D_0$ and its normalized squared overlap is at least $1-D_0\eta^2$. A one-dimensional range gives a product directly. Fix $q$ sufficiently large once, \emph{not} as a function of accuracy or length. Including the short-half case, a rank-$D_*$ vector of unit norm now has squared overlap at least $1/2$ with $\Omega$, uniformly at every cut. Its overlap is at most $\sqrt{D_*p_1}$, proving $p_1\ge1/(2D_*)$.
+
+\section{Information moments and tails}\label{sec:info}
+\subsection{A weighted energy inequality}
+Write $\Omega=\sum_j\sqrt{p_j}\,a_j\otimes b_j$ and regard $X_j=-\log p_j$ as a random variable with law $p$ on its positive support. For a real function $f$ act on the left by $f(X)$ in the Schmidt basis, setting it to zero off support. In \eqref{eq:gap} a right-only term commutes. A left-only term has only diagonal contributions because of the right vectors, and these have zero function difference. For the centered crossing interaction $C$, put $v_{ij}=\br{a_i\otimes b_i}{C(a_j\otimes b_j)}$. Expanding the double bracket and taking absolute values gives
+\begin{equation}\label{eq:info}
+ \gamma\Var_p f(X)\le\tfrac12\sum_{ij}\sqrt{p_i p_j}|v_{ij}|\big(f(X_i)-f(X_j)\big)^2 .
+\end{equation}
+Take a fresh real SVD of each \emph{cropped} crossing rectangle for this proof. After centering its modes, define
+\[
+ w_{\nu j}=\norm{A_\nu a_j}^2+\norm{B_\nu b_j}^2,
+ \qquad z_j=\tfrac12\sum_\nu\sigma_\nu w_{\nu j}.
+\]
+Cauchy--Schwarz in the Schmidt bases gives $\sum_i|v_{ij}|\le z_j$. Each mode has bounded second moment by \eqref{eq:gap} and the incidence estimates, so $\E z\le C\sum_R R^{-\delta}=O(1)$. Orient each pair by $X_i=X_j+u$, $u\ge0$. The weight becomes $p_j e^{-u/2}$. For $f(X)=X$, boundedness of $u^2 e^{-u/2}$ gives $\Var X\le C$. The anchor now matters: $p_1(\E X-X_1)^2\le\Var X$, so $\E X=O(1)$. This proves a uniform entropy bound, but not yet the desired tails.
+
+\lead{Exponential moments of one mode.} Let $A$ be a centered Hermitian one-site sum with incidence two-norm at most a fixed constant. Set $M(t)=\av{e^{tA}}$, $F=e^{tA/2}$. Direct multiplication gives
+\[
+ F^{-1}[F,[H,F]]F^{-1}=2H-FHF^{-1}-F^{-1}HF.
+\]
+For a term $h_Z$ only the sum on $Z$ acts in the conjugation. Put $u_Z=\sum_{i\in Z}b_i(A)$. Then $u_Z=O(1)$ and $\sum_Z\norm{h_Z}u_Z^2\le 2g\sum_i b_i(A)^2$. The odd powers cancel and commutation costs at most twice the local norm, so the displayed operator has norm at most $C t^2$ for $|t|\le1$ (sum the exponential series). By \eqref{eq:gap}, $(1-Ct^2)M(t)\le M(t/2)^2$. For small fixed $|t|$ iterate the logarithm: $\sum_{j\ge0}2^j C'(t/2^j)^2=O(t^2)$, while $2^j\log M(t/2^j)\to0$ by centering in each finite chain. Thus $\log M(\pm t)\le C''t^2$. Extracting even coefficients from the sum of the two exponentials yields
+\[
+ \av{A^{2k}}^{1/k}\le C k^2,\qquad \norm{w_\nu}_{L^k(p)}\le C k^2 .
+\]
+For the second assertion use $(\av{a_j,A^2 a_j})^k\le\av{a_j,A^{2k} a_j}$ by convexity for the spectral weights, then sum with $p_j$; the right side of the cut is identical.
+
+\subsection{Two ways to sum a scale}
+Write $Z_k=\norm z_{L^k(p)}$ and let $z_R$ denote the contribution of width $R$. A mode involves only $O(R)$ sites, so its squared norm is at most $CR$ by Cauchy--Schwarz. The trace bound gives
+\begin{equation}\label{eq:tracelevel}
+ \norm{z_R}_k\le C R^{-\delta}\min(R,k^2).
+\end{equation}
+For a Frobenius promise there is a stronger estimate than inserting $\delta=\alpha-3/2$. For each tile the fresh singular columns are orthonormal. Apply their transpose to the vector of centered single-site operators acting on $a_j$, and likewise on $b_j$. The sum of squared norms cannot increase (complete the columns to an orthogonal basis). Thus $\sum_\nu w_{\nu j}\le CR$ on that tile, and with $\mu=2-\alpha$,
+\begin{equation}\label{eq:froblevel}
+ \begin{aligned}
+ (\textstyle\sum_\nu\sigma_\nu w_{\nu j})^2&\le CR\sum_\nu\sigma_\nu^2 w_{\nu j},\\
+ \norm{z_R}_k &\le C\min\{R^\mu,\ k R^{3/2-\alpha}\}.
+ \end{aligned}
+\end{equation}
+Indeed for $k\ge2$ take the $L^{k/2}$ triangle inequality on the first line, bounding the square by $C R k^2\norm{J_B}_{\Frob}^2$ in that norm. For $k=1$ use $k=2$. The other bound on the very same $z_R$ follows from $\sigma_{\max}\le\norm{J_B}_{\Frob}$ and the unweighted sum. There are only constantly many tiles per width.
+
+Split either sum at $R=k^2$. In \eqref{eq:tracelevel} the small scales sum as $\sum_{R\le k^2} R\cdot R^{-\delta}$ and the rest as $k^2\sum_{R>k^2}R^{-\delta}$. In \eqref{eq:froblevel} the corresponding sums are $\sum_{R\le k^2} R^\mu$ and $k\sum_{R>k^2}R^{3/2-\alpha}=O(k^{4-2\alpha})$; the latter needs $\alpha>3/2$. With $s$ as in Theorem~\ref{thm:tail}, both calculations give
+\begin{equation}\label{eq:zk}
+ Z_k\le C\begin{cases}k^{2(1-s)}&0<s<1,\\ \log(2k)&s=1,\\1&s>1.\end{cases}
+\end{equation}
+
+\subsection{A floor inside the moment recursion}\label{sec:recursion}
+For a fixed integer $k\ge1$ put $Y(y)=\max(y,8k)$ and $f(y)=Y(y)^k$. For $u\ge0$, the mean-value bound and $1+t\le e^t$ give
+\[
+ e^{-u/2}|f(y+u)-f(y)|^2\le k^2u^2 e^{-u/2}Y(y)^{2k-2} e^{2ku/Y(y)}\le C k^2 Y(y)^{2k-2}.
+\]
+Write $N_j=\norm{Y(X)}_{L^j(p)}$ with this same floor and $M_j=\norm{X}_{L^j(p)}$. By \eqref{eq:info} and H\"older (at $k=1$ just take the mean),
+\[
+ N_{2k}^{2k}\le N_k^{2k}+C k^2 Z_k N_{2k}^{2k-2}.
+\]
+Divide by the same floored moment to power $2k-2$. Since $N_k\le N_{2k}$ we obtain $N_{2k}^2\le N_k^2+C k^2 Z_k$, whence
+\begin{equation}\label{eq:rec}
+ M_{2k}\le N_{2k}\le M_k+8k+C k\sqrt{Z_k}.
+\end{equation}
+An additive shift raised to power $2k-2$ could not simply have been absorbed into a uniform constant. Starting from the entropy, iteration over powers of two and monotonicity give $M_k\le C\Phi_s(k)$, since the dyadic series of increments is bounded by a constant times its last scale.
+
+For $x=\log(D+1)$, $p_j\le 1/j$ implies $\sum_{j>D}p_j\le\Pr(X\ge x)$. Choose $k$ the integer part of a small fixed multiple of $x^{1/(2-s)}$, $x/\sqrt{\log(2+x)}$ or $x$ in the three cases. For sufficiently large $x$, $M_k\le x/2$ (in the middle case $\log(2k)\le2\log(2+x)$); Markov's inequality gives $2^{-k}$. Enlarge the prefactor for bounded $x$. This proves Theorem~\ref{thm:tail} for physical chains. In particular for a \emph{vector} residual $0<\rho\le1$ at any one cut, tail mass $\rho^2$ suffices and is achieved by rank at most
+\[
+ r_s(\rho)=\ceil{\exp\{C\Phi_s(\log(2/\rho))\}} .
+\]
+Here and below extend $\Phi_s$ constantly below one. The middle inversion uses $\log(2+u\sqrt{\log(2+u)})=O(\log(2+u))$.
+
+\lead{Limit of the moment argument.} Even if $\norm{w_\nu}_k\le C k^b$ for $0<b\le2$, the direct split in \eqref{eq:tracelevel} at $k^b$ would yield only $M_k=O(k^{1+b(1-s)/2})$ for $s<1$. A single normalized flat sum of $Z$'s has square $R$ on the aligned column. Small separation rank alone does not bound that column, nor is a small expectation in $\Omega$ an estimate in the reweighted vector $Y(X)^{k-1}\Omega$. We do not infer a polynomial Schmidt tail at or below two from an entropy area law.
+\section{An independent real-time theorem}\label{sec:time}
+\subsection{A per-site hypothesis}
+There is no gap hypothesis in this section. Let $D$ be a two-body chain on at most $n+1$ sites of bounded local dimension. Fix a cut, remove a scalar (restored as a phase), and suppose that for $0<\Lambda\le C L^2$,
+\begin{equation}\label{eq:dyn}
+ \cH=D/\Lambda=D_l+D_r+\sum_{\nu=1}^m c_\nu A_\nu\otimes B_\nu,\qquad m\le C L^2.
+\end{equation}
+The two side Hamiltonians have incidence at most one. The coefficients are real and the modes are Hermitian one-site sums with $\norm{b(A_\nu)}_2,\norm{b(B_\nu)}_2\le1$. Use $w(A_\nu)\le u_\nu$, $w(B_\nu)\le v_\nu$ with $1\le u_\nu,v_\nu\le C\sqrt{n+1}$. Require
+\begin{equation}\label{eq:site}
+ \sum_\nu |c_\nu|\le1,\qquad
+ \sup_i\sum_\nu |c_\nu| v_\nu b_i(A_\nu)\le1,\qquad
+ \sup_j\sum_\nu |c_\nu| u_\nu b_j(B_\nu)\le1.
+\end{equation}
+In particular we do not bound $\sum|c_\nu|u_\nu v_\nu$ by a constant. For the analytic proxy from \sect{sec:proxy}, divide each mode by $\sqrt{q_d}$, absorb the two factors in its coefficient, and use $u_\nu,v_\nu=C\sqrt R$. The sums in \eqref{eq:rows} converge over scales since $\alpha>1$; side incidence follows from the actual retained table's entry errors. There are $O(L)$ widths and $O(L)$ retained modes per crossing tile. Thus a constant $\Lambda$ suffices.
+
+\begin{theorem}[Approximate operator-Schmidt rank]\label{thm:time}
+Under \eqref{eq:dyn}--\eqref{eq:site}, for $|T|\le C_T L$ and fixed $a_0>0$, there exists an operator $P_T$ with
+\[
+ \norm{e^{-\ii TD}-P_T}\le 2^{-a_0 L},\qquad
+ \log\OSR(P_T)\le C(1+\Lambda|T|)L^8\log(2L).
+\]
+In particular the logarithmic rank is $O(L^{11}\log(2L))$ in general and $O(L^9\log(2L))$ for the analytic proxy. The norm estimate holds on arbitrary inputs; approximants may differ from cut to cut.
+\end{theorem}
+The proof uses exact functions of matrices for existence, not as bit operations. For negative time change the sign of the generator. We give the proof for a segment $0\le t\le t_0$ of normalized time, with $t_0>0$ fixed small, and then compose segments. The letter $s$ in this section is a conjugation parameter, unrelated to the tail index.
+
+\subsection{Causal reference fields and a product partition}
+For each mode $A$ on either side let $u_A$ denote its weight bound ($v_\nu$ on the right). Initially set
+\[
+ f_k=4096^k/(k+1)^2,\quad K=\ceil{C_K L},\quad
+ m_A(t)=\sum_{k=0}^K f_k t^k x_{A,k},\qquad |x_{A,k}|\le u_A .
+\]
+On one branch let $U_l$ start at identity and solve the Schr\"odinger equation with driver $D_l+\sum c_\nu m_{B_\nu}(t)A_\nu$, and let $U_r$ use the exchanged prescription. Expand on the appropriate side
+\[
+ U_l(t)^\dagger A U_l(t)=\sum_{k\ge0} f_k t^k F_{A,k}.
+\]
+The coefficient of order $k$ uses centers of orders \emph{strictly less} than $k$. It is Hermitian, has terms with support size at most $k+1$, and obeys $\norm{b(F_{A,k})}_2\le1$, $w(F_{A,k})\le u_A$.
+
+To verify these statements, let $D_j$ be a driver coefficient, zero above degree $K$. Then $\norm{b(D_j)}_\infty\le 2f_j$ by \eqref{eq:site}. For the conjugation map $\cT(t)$ the differential equation gives
+\[
+ \cT_0=\mathrm{id},\qquad k\cT_k(O)=\ii\sum_{j<k}\cT_{k-1-j}([D_j,O]).
+\]
+These are actual series coefficients: on a bounded complex disk the polynomial driver is bounded for fixed finite system, and successive integrations of the linear equation have a factorial denominator. The same iteration on a difference proves uniqueness; on the real axis conjugation is the solution. For support size $r\ge1$, a commutator enlarges support by at most one and costs a factor at most $12r f_j$ for either the incidence two-norm or total weight by \sect{sec:incidence}. In a nest of length $h$ the positive decreasing orders in the recurrence give denominator at least $h!$, canceling the support factors. With $a_j=(j+1)^{-2}$ the convolution obeys $(a*a)_j\le16a_j$: split at $j/2$ and use $\sum a_i\le2$. Thus for $k\ge1$ the relative cost is at most
+\[
+ \frac{1}{f_k}\sum_{h=1}^k12^h\!\!\sum_{j_1+\cdots+j_h=k-h}\prod_i f_{j_i}
+ \le\sum_{h\ge1}(12/4096)^h16^{h-1}(h+1)^2<1,
+\]
+using $(k+1)/(k-h+1)\le h+1$. The recurrence also proves the strict order dependence and Hermiticity, since $\ii$ times the bracket of Hermitian terms is Hermitian.
+
+\lead{Rescale the tests, not the fields.} From now on replace $f_k,F_{A,k},x_{A,k}$ respectively by $2^k f_k,2^{-k}F_{A,k},2^{-k}x_{A,k}$. Both series are unchanged term by term. Write $w_k=2^{-k}$. Now the tests have incidence two-norm at most $w_k$, total weight at most $w_k u_A$, and centers in $[-w_k u_A,w_k u_A]$. Take $8192t_0\le1/8$, so $f_k t^k\le8^{-k}$ in the new notation.
+
+In increasing order $k=0,\ldots,K$, process the modes on both sides in any fixed order. At a node with test $F=F_{A,k}$, left-multiply the existing branch operator by one of the positive contractions
+\[
+ W_j(F)=\pi^{-1/2}\int_j^{j+1} e^{-(F-y)^2}\dd y,
+ \qquad x_{A,k}=\operatorname{clip}_{[-w_k u_A,w_k u_A]}(j+1/2),
+\]
+where clipping means nearest point of the interval. Retain all integer cells intersecting $[-w_k u_A-P,w_k u_A+P]$, $P=C_P L^4$. This is causal: determining $F$ never needs a pending center. On its spectrum the retained sum differs from one by at most $C e^{-cP^2}$ by the Gaussian tail. A leaf $Q=W_{j_M}\cdots W_{j_1}$ is a left-right product, though windows on the same side need not commute. There are $M\le2m(K+1)=O(L^3)$ tests along a branch, each with at most $C(1+\sqrt{n+1}+P)$ choices. If $N$ counts all nodes including leaves, $\log N=O(L^4)$. Replacing each node by the sum of its children costs at most $C e^{-cP^2}$ in norm since the branch so far is a contraction. Hence $\norm{\sum Q-I}\le C N e^{-cP^2}$.
+
+\subsection{Noncommuting localization and comparison}
+Fix a branch and a measured $F$ of order $h$, $d_0=h+1$. Let $G$ be a coefficient of any order $k$ on either side, including an unmeasured order. Put $s=1/64$. The first commutator has total weight at most $2w_h w_k$ by the two-norm incidence bound. Every subsequent bracket on terms of support size $r$ costs at most $2w_h r$ and increases size by at most $d_0$. Expanding the exponential conjugation gives
+\begin{equation}\label{eq:conj}
+ \norm{e^{\pm sF}G e^{\mp sF}-G}
+ \le 2s w_h w_k (1-2s w_h d_0)^{-1-(k+1)/d_0}\le 4s(3/4)^k .
+\end{equation}
+Indeed after extracting $2s w_h w_k$ the $(j+1)$st term is bounded by $(2s w_h d_0)^j\prod_{i=1}^j(i+(k+1)/d_0)/(j+1)!$. Replace the factorial by $j!$ and sum the binomial series. Since $w_h d_0\le1$, the power factor is at most $\exp(4s(k+2))$. Scalar shifts have no effect.
+
+\lead{A stable cutoff.} Let $p$ equal $x$ for $|x|\le1$, vanish for $|x|\ge2$, and in between equal $x q(|x|-1)$ where
+\[
+ q(u)=1-35u^4+84u^5-70u^6+20u^7 .
+\]
+Direct differentiation gives a $C^3$ join at both ends. Convolve $Pp(\cdot/P)$ with $g(x)=\pi^{-1/2}e^{-x^2}$ to obtain $c_P$. We have $\norm{c_P}_\infty\le CP$ and $|c_P(x)-x|\le C e^{-cP^2}$ on $|x|\le P/2$, by comparison with convolution of the identity function and the odd first moment of $g$.
+
+Let $G$ be Hermitian and $E=e^{sF}Ge^{-sF}-G$. For $H_1=c_P$ or the scalar window $W_j$ we claim
+\begin{equation}\label{eq:fourier}
+ \norm{e^{sF} H_1(G)e^{-sF}-H_1(G)}\le C\norm E,\qquad \norm E\le1.
+\end{equation}
+The sign of $s$ may be changed. The variation integral obtained by differentiating $e^{\ii(t-u)G}e^{\ii u(G+E)}$ bounds $\norm{e^{\ii t(G+E)}}$ by $e^{|t|\norm E}$ (iterate the integral, of simplex volume $|t|^j/j!$), then bounds the difference from $e^{\ii tG}$ by $|t|\norm E e^{|t|\norm E}$. With $\widehat f(t)=\int f(x)e^{-\ii tx}\dd x$ define
+\[
+ H_1(G+E)=\frac{1}{2\pi}\int_\R\widehat H_1(t)e^{\ii t(G+E)}\dd t
+ =e^{sF} H_1(G)e^{-sF}.
+\]
+This is an absolutely convergent Bochner integral of matrices. The equality follows from power-series similarity and the scalar formula on the spectrum of $G$, not a spectral theorem for $G+E$. For these convolutions the scalar formula follows by inserting $g(x)=(2\pi)^{-1}\int e^{-t^2/4}e^{\ii tx}\dd t$ and exchanging absolutely convergent integrals. The Gaussian identity follows by integration by parts in $t$ (the integral solves $I'=-2xI$) and the Gaussian integral at zero, obtained by squaring and integrating in polar coordinates.
+
+The window transform is bounded by $e^{-t^2/4}$ and the cutoff transform has modulus $P^2|\widehat p(Pt)|e^{-t^2/4}$. Three integrations by parts give $\int |y||\widehat p(y)|\dd y<\infty$. Changing variable to $y=Pt$ and using $e^{|y|/P-y^2/(4P^2)}\le e$ gives $\int |t|e^{|t|}|\widehat H_1(t)|\dd t\le C$ uniformly. Translations only change phase. This proves \eqref{eq:fourier}.
+
+\lead{Passing a later test.} For the chosen cell of $F$ with clipped center $x$, $\norm{e^{\pm s(F-x)}W_j(F)}\le C$: clipping only shortens spectral distance to the center (since $\operatorname{spec}(F)\subseteq[-w_k u_A,w_k u_A]$) and the Gaussian absorbs the linear exponential. Earlier windows are contractions. Conjugating each later window of order $k$ costs at most $1+Cs(3/4)^k$ by \eqref{eq:conj}--\eqref{eq:fourier}. In the actual order of multiplication we obtain
+\begin{equation}\label{eq:localize}
+ \norm{e^{\pm s(F-x)}Q}\le C\exp\!\left(Cs m\sum_{k=0}^K(3/4)^k\right)\le e^{O(L^2)} .
+\end{equation}
+The summable order weights permit a fixed $s$; paying a constant for each of $O(L^3)$ windows would lose this estimate.
+
+\lead{Exact reference picture.} On this leaf put $U_0=U_l\otimes U_r$, $b(t)=\sum c_\nu m_{A_\nu}(t)m_{B_\nu}(t)$. Differentiating $U_0^\dagger e^{-\ii t\cH}$ subtracts the two linear reference terms from each conjugated product. Completing the product gives driver $V(t)-b(t)I$ with
+\[
+ X_A(t)=\sum_{k\le K} f_k t^k(F_{A,k}-x_{A,k})+\sum_{k>K} f_k t^k F_{A,k},
+ \qquad V(t)=\sum_\nu c_\nu X_{A_\nu}(t)X_{B_\nu}(t).
+\]
+Consequently, with $W_{\rm true}(0)=I$,
+\[
+ e^{-\ii t\cH}=U_0(t)e^{\ii\int_0^t b(y)\dd y} W_{\rm true}(t),\qquad
+ \ii W_{\rm true}'=V W_{\rm true}.
+\]
+Replace only the parentheses for $k\le K$ by $c_P(F_{A,k}-x_{A,k})$ and denote the results by $\widehat X_A,\widehat V,W$, where $W$ is the evolution from identity. Keep the \emph{entire} high-order tail for the moment. Choose $C_K$ so its norm is bounded by $C\sqrt{n+1}\,8^{-K}\le1$; discarding this much error separately on every leaf would be unjustified. By \eqref{eq:site}, \eqref{eq:conj}, \eqref{eq:fourier} and $f_k t^k\le8^{-k}$,
+\[
+ \norm{\widehat X_A}\le CP,\qquad \norm{\widehat V}\le CP^2,\qquad
+ \norm{e^{\pm sF}\widehat V e^{\mp sF}-\widehat V}\le CsP.
+\]
+Indeed a single factor changes by $O(s)$, including its convergent tail. Variation relative to the unitary evolution of $\widehat V$ now gives $\norm{e^{\pm sF}W(t)e^{\mp sF}}\le e^{CsPt}$. Shrink $t_0$ so $Ct_0\le1/8$. Bounding the two spectral half-lines separately with \eqref{eq:localize} proves
+\begin{equation}\label{eq:leak}
+ \norm{\one_{|F-x|>P/2}\, W(t)Q}\le 2\exp(C L^2-3sP/8).
+\end{equation}
+This is a one-test estimate at a time, not a joint spectral projection.
+
+In $(V-\widehat V)W(t)Q$ expand each product difference as $(X_A-\widehat X_A)X_B+\widehat X_A(X_B-\widehat X_B)$. Commute the opposite-side factor to the far left, where its norm is at most $C(\sqrt{n+1}+P)$. Use the central cutoff error on $|F-x|\le P/2$ and \eqref{eq:leak} times the crude size outside. Differentiating $W_{\rm true}(t,u)W(u)$ in $u$ gives the Duhamel integral with integrand, up to phase, $W_{\rm true}(t,u)(V(u)-\widehat V(u))W(u)Q$. Here the two-time factor on the left is unitary. Thus
+\begin{equation}\label{eq:duhamel}
+ \norm{(W_{\rm true}(t)-W(t))Q}\le C(n+1+P)^2\left[e^{-cP^2}+e^{C L^2-3sP/8}\right].
+\end{equation}
+Sum the approximants $U_0 e^{\ii\int b}W Q$ with their own reference fields. Each exact expression before multiplying by $Q$ is the same propagator. The error is at most the partition error plus $N$ times \eqref{eq:duhamel}. To order constants correctly, for any fixed $C_P$ we have $C_P L^4\le2^L$ for large $L$. Hence $\log N\le C_N L^4$ with $C_N$ independent of $C_P$ once $C_K$ is fixed. Choose $3sC_P/8>2C_N+1$, then enlarge $L_0$. The two quartic powers must be compared in coefficient, not just in degree.
+
+\subsection{Removing the tail and counting products}\label{sec:dyson}
+Only now truncate the high orders at $K'=\ceil{C' L^4}$. The omitted single-factor norm is at most $C\sqrt{n+1}\,8^{-K'}$. Unitary variation gives a per-leaf evolution error at most $CP\sqrt{n+1}\,8^{-K'}$; take $C'\log 8>2C_N+1$. The remaining generator is a sum of $J\le C m(K'+1)^2=O(L^{10})$ fixed left-right products times scalar monomials in time. Its norm is still at most $CP^2$.
+
+Expand the evolution by iterating its integral equation through degree $p_0=\ceil{C'' L^8}$. The last unexpanded evolution is unitary, so the time-ordered remainder is bounded by
+\[
+ \frac{(Ct_0 P^2)^{p_0+1}}{(p_0+1)!}\le e^{-c L^8}
+\]
+for large fixed $C''$, since $j!\ge(j/e)^j$ by integrating $\log x$. For each ordered list of products the time integral contributes only a scalar. Rank per leaf is at most $(1+J)^{p_0}$; the side unitaries, scalar phase and $Q$ cost no extra products. Including all leaves gives logarithmic rank $O(L^8\log(2L))$ per segment.
+
+There are $S=\max(1,\ceil{\Lambda|T|/t_0})=O(L^3)$ segments. Require $e_{\rm seg}\le 2^{-a_0 L}/(2S)$; dividing by $2S$ adds only $O(\log L)$ bits and is absorbed in the choices of $C',C''$ for $L\ge L_0$. The previous errors, including the leaf counts, meet this target by the strict margins above. The product error is at most $(1+e_{\rm seg})^S-1\le 2^{-a_0 L}$ by expansion about the exact unitaries. Ranks multiply, proving Theorem~\ref{thm:time}. For the original analytic chain one may first raise the proxy precision, using $|T|\norm{H-H_{\rm proxy}}$ by the same variation integral and reserving half the error for each step. The constant in the number of modes then depends on the specified accuracy exponent.
+\section{The single-direction truncated power method}\label{sec:power}
+We return to the ground-state problem. This section needs only a rank bound for approximating one eigenvector at each cut. We first make precise what it means to truncate an MPS in bit arithmetic.
+
+\subsection{Rational factorizations and a second QR pass}\label{sec:qr}
+An open MPS represents the amplitude at $i_1,\ldots,i_n$ by the scalar product of matrices $A_1(i_1)\cdots A_n(i_n)$ with exterior dimensions one. The intervening dimensions are its bonds. Splitting this product at a bond gives a sum of that many simple tensors. Conversely, factoring successive matricizations by SVD and passing the singular values and right rows to the next site constructs such a representation. We allow a fixed-dimensional final label as an extra site. A product of local matrices acts by contracting each physical index; a sum of resulting vectors is represented by concatenating the first blocks, using block diagonals in the interior and stacking the last blocks. Thus neither addition nor application of a sum of products requires a many-body array.
+
+\begin{lemma}[Backward rational factors]\label{lem:qr}
+Given an $a\times b'$ complex rational matrix $M$, $\norm M_{\Frob}\le K_0$, $K_0\ge2$, and $0<e<1$, one can produce a thin QR or an SVD of a matrix within Frobenius distance $e$ of $M$. Isometries are exactly rational unitary columns, the triangular factor is rational and the singular values are nonnegative rationals in descending order. Zero singular columns may be omitted. Real matrices can use real factors. Time is polynomial in the dimensions, input bit length and $\log(K_0/e)$; output entry lengths are polynomial in just the dimensions and $\log(K_0/e)$.
+\end{lemma}
+\begin{proof}
+\emph{QR.} For phases and planar rotations use the two rational semicircle charts
+\[
+ \pm\frac{1-t^2+2\ii t}{1+t^2},\qquad |t|\le1.
+\]
+For a unit point in the right semicircle take $t=\Im z/(1+\Re z)$; change sign first on the opposite half. The chart derivative is bounded by two. A dyadic grid of mesh a small multiple of the rotation tolerance thus suffices. In a column eliminate from below with a phase on each of two entries followed by a real plane rotation (whose cosine and sine are the normalized magnitudes, with the elimination sign). Give a target entry $e/(4ab')$ as residual budget. Components below a small fixed fraction of that budget can be ignored in choosing the rotation; if both are tiny just zero the target. Otherwise magnitudes and normalized ratios are computed by square-root bisection, with denominators bounded below by that small threshold. Choose unitary errors at most $e/(C ab'(K_0+1))$. These precisions need $O(\log(ab'K_0/e))$ bits up to fixed factors. The remaining target residual is within budget; set it to zero. Previous zeros are preserved. All residuals add under unitary changes of coordinates. Round the remaining upper trapezoid within the unused budget and keep the corresponding columns of the inverse unitary product. This gives a thin factorization with $\min(a,b')$ columns, also for deficient rank.
+
+\emph{Jacobi reduction.} Scale $M$ by a power of two to Frobenius norm at most one (divide by the next power above $K_0$); denote the scaled tolerance by $e'$. Work on its Gram matrix. For $b'>1$ choose a largest off-diagonal modulus by exact squared comparisons. If the off-diagonal square sum is $E$, an exact Jacobi rotation removes at least $2E/[b'(b'-1)]$, since the other paired off-diagonal entries rotate isometrically. While $E>\kappa^2$ the selected modulus is $>\kappa/b'$. Remove its phase and diagonalize the real two-by-two block with diagonal $u,v$ and off-diagonal $|z|$ by a tangent of magnitude
+\[
+ 2|z|\big/\big(|u-v|+\sqrt{(u-v)^2+4|z|^2}\big).
+\]
+For first column $(\cos t,\sin t)$ choose $\tan t$ with the sign of $u-v$ (positive on equality); substitution makes the rotated off-diagonal zero. Approximate the combined unitary in operator norm to $\kappa^2/(100b'^2)$ by the charts above. Conjugating a Frobenius-unit-bounded matrix by the approximate rather than the exact unitary changes it in Frobenius norm by at most twice the unitary error; the off-diagonal square sum changes by at most six times the error. Hence the actual step decreases $E$ by at least $E/b'^2$. In $O(b'^2\log(2/\kappa))$ steps the off-diagonal Frobenius norm is at most $\kappa$. Use exact rational similarities throughout. A single column requires no rotations.
+
+\emph{Recovering left columns.} Write $V$ for the accumulated right unitary, $D_j$ for the transformed diagonal entries, still using the scaled matrix. Delete $D_j<\lambda=e'^2/(64b')$, costing at most $\sqrt{b'\lambda}$ in Frobenius norm. For the other columns $M V_j/\sqrt{D_j}$ the Gram error in operator norm is at most $\kappa/\lambda$. In particular the survivors are linearly independent if this is less than one. Choose this ratio and the total Frobenius errors in evaluating the normalized columns and factoring them by QR to be at most
+\[
+ \eta=e'/(10^5(b'+1)^2).
+\]
+Bisection suffices since $D_j\ge\lambda$. For the resulting triangular factor $R$, $\norm{R^\dagger R-I}_{\op}\le 10\eta$ by the triangle inequality.
+
+Here is the elementary stability estimate we will use twice. If $\norm{R^\dagger R-I}_{\op}\le u<1/2$, the strict upper part $z$ of column $j$ satisfies $\norm{R_{<j}^\dagger z}\le u$ for the leading square block $R_{<j}$. Its least singular value is at least $\sqrt{1-u}$ by the leading Gram block. Hence $\norm z\le u/\sqrt{1-u}$ and $||R_{jj}|-1|\le u+u^2/(1-u)$. Replacing $R$ by its diagonal phases, themselves approximated to $\eta$ by rational unit phases, therefore costs at most $C\sqrt{b'}\eta$ here (one can take $C=50$). Absorb these phases into $Q$. The resulting exact isometry differs from the normalized columns by at most $2\eta+50\sqrt{b'}\eta$. Multiplying back by the retained square roots costs no amplification since each is at most one. Round the nonnegative roots within total Euclidean error $e'/8$, sort with both factors, and undo the scaling. Including deletion, the total error is below $e$. If nothing survives use the zero matrix. This is an exact SVD of the proxy, not an estimate of a particular basis for a nearly multiple singular value. All tolerances are attainable with polynomial bit lengths: for example choose a dyadic $\kappa\le\lambda\eta$ within a factor two of $\lambda\eta$.
+
+\emph{Lengths.} Use one common denominator for each rotation. Along a product the denominator lengths add, twice per similarity. Sums increase numerator lengths by at most the logarithm of the number of summands beyond the product lengths, using common denominators. Thus all comparisons and bisections have polynomial cost, even when the input has long denominators. Returned isometries are products of the short rotations alone; triangular and diagonal entries have been rounded. This proves the separate output bound.
+\end{proof}
+
+\lead{Two sweeps.} From right to left apply QR to adjoint unfoldings, pass the triangular adjoint left and keep right-isometric tensors. The resulting map from a bond to the sites to its right is an isometry by multiplication of isometries. For input local Frobenius norms at most $K_0$, transfer norms are bounded by $(2K_0)^{n+1}$ by induction using $\norm{AB}_{\Frob}\le\norm A_{\Frob}\norm B_{\Frob}$ and a unit rounding allowance. Each local error is amplified by at most this same bound through the remaining tensors. Hence a local budget $e/[10(n+1)(2K_0)^{2n+2}]$ suffices even with a final label. Round transfers at each step. This uses polynomially many bits in $n,\log K_0,\log(1/e)$ and the local dimensions.
+
+Now sweep left to right. At the next cut the global coefficient matrix is $U M V^\dagger$, with $M$ the local unfolding and both environment maps isometric (conjugate the right map in the coefficient convention). Apply Lemma~\ref{lem:qr}, keep up to the prescribed number of largest singular values of the \emph{proxy}, leave the retained left columns and pass $\Sigma V_{\rm loc}^\dagger$ into the next tensor. Local backward error is exactly global vector error, and the operator norm of a discarded local block equals that of its global embedding. Round the transfer before absorption, using the right isometry, or the new center after absorption. Such errors can be budgeted additively as perturbations of the then current vector. We will not assume that a later truncation is Lipschitz. Store zero separately. At the end the left tensors are exactly isometric and the last center has the full vector norm.
+
+\lead{Secondary QR and the quadratic precision margin.} A truncated isometry $Q_k$ inherited from an internal bond $D_{\rm int}$ can have denominators of length polynomial in $D_{\rm int}$ even if very few columns remain. We perform the following additional reset after \emph{every} left sweep, with total vector budget $e_b\le1$. Suppose the retained bonds are at most $D_c$ and the center norm at most four. Both local matrix dimensions are at most $m=C_d(D_c+1)$, including any fixed label.
+\begin{enumerate}
+\item Put $\upsilon=e_b/[10^5(n+2)(m+1)^2]$. Round the real and imaginary parts of $Q_k$ to a dyadic mesh at most $\upsilon/(4m)$, so the Frobenius error is at most $\upsilon$.
+\item Thin QR of this short matrix with backward tolerance $\upsilon$ gives $\norm{QR-Q_k}_{\Frob}\le2\upsilon$. In particular
+\[
+ \norm{R^\dagger R-I}_{\op}\le 4\upsilon+4\upsilon^2\le 5\upsilon .
+\]
+By the leading-block estimate, rational unit phases $S$ approximating the diagonal phases to $\upsilon$ satisfy $\norm{R-S}_{\Frob}\le40\sqrt m\,\upsilon$. Replace the old tensor by $QS$, \emph{not} by a rounded nonisometry, and do not pass $R$ or the old denominators onward. Round the center directly to vector error $\upsilon$.
+\item Both old and new left tensors are isometries. Telescope the changes one site at a time. The uncontracted isometric string on the center has norm at most five, so the change is bounded by $5(n+1)(2+40\sqrt m)\upsilon+\upsilon<e_b$. With $\log(1/e_b)$ polynomial in $n,L,\log(D_c+1)$, new entry lengths are $\poly(D_c,n,L)$ independent of the previous representation.
+\end{enumerate}
+Internal positive rescalings use new short dyadics, not nested radicals. For contractions one may clear a common denominator in each tensor; its length is at most the sum of the entry lengths. Contracting a bra and ket through successive sites sums over only local and bond indices at each step, with denominator lengths adding and a logarithmic charge for each summation size. Inserting a product observable is the same contraction with its local matrices. This gives exact rational squared norms and Rayleigh quotients in polynomial bit time, including for polynomial sums of products.
+
+\subsection{What truncation can preserve}\label{sec:pairing}
+At a fixed cut let $y,z$ have norms at most $B\ge2$, and suppose $z$ has a rank-$r$ approximation $z_r$ with residual $\rho\le1$ and norm at most $B$ (take its best truncation). Discard the tail $e_d$ of $y$ beyond bond $D$. Its matrix operator norm is at most $B/\sqrt D$, since each of the first $D$ singular values is at least the largest discarded one. It is orthogonal in Frobenius pairing to what remains. Since $\norm{z_r}_*\le B\sqrt r$, duality gives
+\begin{equation}\label{eq:trim}
+ \begin{aligned}
+ \norm{y-e_d-z}^2-\norm{y-z}^2
+ &=-\norm{e_d}^2+2\Re\br{e_d}{z}\\
+ &\le 2B^2\sqrt{r/D}+2B\rho .
+ \end{aligned}
+\end{equation}
+A separate perturbation of norm $e\le1$ adds at most $(4B+1)e$ to the squared error. Thus for $S$ truncations with those uniform bounds and one perturbation budget per truncation, total additive increase $\omega\le1$ is ensured by
+\begin{equation}\label{eq:trimbudget}
+ \rho,e\le\omega/(100 B^2 S),\qquad D\ge r(100 B^2 S/\omega)^2 .
+\end{equation}
+The reference approximations may differ between cuts. In the power method we need still less: only the pairing with a single stationary vector, not an entire trajectory with a tail theorem at every time.
+
+\subsection{Normalized gain in one unknown direction}\label{sec:direction}
+Let a rational Hamiltonian $D$ have known $\norm D\le W$, $W\ge1$, and be a polynomial sum of products. On a \emph{good} instance assume it has a unique ground vector $\chi$, gap at least $0<\Gamma\le1$, and per-cut rank bound $r_s(\rho)$ for vector residual $\rho$. Among seeds of norm at most two suppose one has $|\br\chi y|\ge a_*$ for a known fixed $0<a_*\le1$. No eigenvalue or vector is given. Bad instances may lack all spectral promises. For $0<\theta\le10^{-3}$ set
+\[
+ F=I-D/(2W),\qquad q=\Gamma/(3W),\qquad p_0=a_*^2/4,\qquad \tau=q p_0\theta^2/4.
+\]
+For nonzero $y$ let $p(y)=|\br\chi y|^2/\norm y^2$. The spectrum of $F$ lies in $[1/2,3/2]$. Each excited filter value is at most the top value minus $\Gamma/(2W)$, hence at most $1-q$ times the top value. For $p=p(y)$,
+\begin{equation*}\tag{16a}\label{eq:gain}
+ p(Fy)\ge\frac{p}{p+(1-q)^2(1-p)}\ge p+q p(1-p),
+\end{equation*}
+where the second inequality uses $1/(1-x)\ge1+x$ and $2q-q^2\ge q$.
+
+\begin{proposition}[Directional iteration]\label{prop:iteration}
+With the stated promises, one of the surviving seeds after $N_F=\ceil{(qp_0)^{-1}\log(4/\theta^2)}$ steps has phase distance at most $\theta$ from $\chi$ after exact normalization. All seeds, including those on bad instances, use the same caps on steps and retained bonds.
+\end{proposition}
+\begin{proof}
+Discard initial seeds of norm below $a_*/2$. Scale each remaining seed by a positive rational to norm $1\pm\theta/4$ (this denotes the closed band). Apply $F$ exactly by direct sums to obtain $v$, $0.49\le\norm v\le2$. Perform the two sweeps and the secondary QR reset to get $v'$. Use
+\begin{equation*}\tag{16b}\label{eq:cap}
+ u=\frac{\tau}{10^4(n+2)},\qquad \rho=u,\qquad D_c=\ceil{r_s(u)/u^2} .
+\end{equation*}
+Give each of the right sweep, left backward and transfer errors, and final reset total budget $u/3$, excluding actual SVD discards. If $\norm{v'}<a_*/16$, stop this seed. Otherwise scale back to the same norm band. Threshold tests compare squared rational norms exactly and the scaling uses bisection. The positive scalar changes no normalized overlap.
+
+Every intermediate proxy vector has norm at most four: discards do not increase its norm and other changes total at most $u$. By the pairing in \eqref{eq:trim}, at each cut with $\chi$ of unit norm,
+\[
+ |\br{\chi}{e_d}|\le 4\big(\sqrt{r_s(u)/D_c}+u\big)\le8u.
+\]
+This does not bound $\norm{e_d}$ by a small number. Summing the scalar losses and the norm increases separately gives
+\[
+ \norm{v'}\le\norm v+u,\qquad |\br\chi{v'}|\ge |\br\chi v|-b_0,
+ \qquad b_0=(8(n+1)+1)u\le\tau/16.
+\]
+If $p(y)\ge p_0$, then $\norm{v'}\ge0.49\sqrt{p_0}-b_0>a_*/16$, using $b_0\le a_*^2/256$. This is why the rejection threshold scales with $a_*$. The new normalized overlap modulus is at least $(|\br\chi v|-b_0)_+/(\norm v+u)$, losing at most $(b_0+u)/0.49$ from the original cosine. Squaring costs at most twice this, so $p(v')\ge p(v)-16b_0\ge p(v)-\tau$.
+
+The good seed starts at $p\ge p_0$. Combining with \eqref{eq:gain} yields
+\[
+ 1-p_{\rm next}\le(1-qp_0)(1-p)+\tau\le1-p_0,
+\]
+where $\tau\le qp_0(1-p_0)$. It survives by induction. Finally $1-p\le e^{-qp_0N_F}+\tau/(qp_0)\le\theta^2/2$, proving the distance bound. No estimate for the orbit of a bad seed entered this argument.
+\end{proof}
+\section{Blind search by cut-ellipsoid images}\label{sec:search}
+We now construct the lists to which Proposition~\ref{prop:iteration} will be applied. Work with the rational proxy $H_0$ of \sect{sec:proxy}, with ground vector $\Omega$, energy $E_0$ and gap at least $\gamma$. The symbols $\Omega,E_0$ occur in the proof, never in the input or the stopping rule.
+
+\subsection{A constant-accuracy energy certificate}\label{sec:cert}
+At a proper prefix cut $I|J$, write $V$ for the crossing terms from widths $R<R_0$. For $R\ge R_0$ use the full proxy modes cropped to their respective sides. For each such mode there is an integer $t_\nu$ with $|t_\nu-\av{A_\nu-B_\nu}|\le1$ and $|t_\nu|\le C\sqrt R$. Consider only as a witness
+\begin{equation}\label{eq:square}
+ H_t=H_0+Q_t,\qquad Q_t=\tfrac12\sum_{\rm far}\sigma_\nu(A_\nu-B_\nu-t_\nu)^2\ge0.
+\end{equation}
+Each $\sigma AB$ cancels exactly, leaving one-sided additions $\sigma(A^2/2-tA)$ and $\sigma(B^2/2+tB)$ and scalar $\sigma t^2/2$. There is no enumeration of the integers $t_\nu$.
+
+Even after cropping, $\norm{b(A_\nu)}_2,\norm{b(B_\nu)}_2\le\sqrt{q_d}$ by Cauchy--Schwarz over basis indices. Divide by this factor before the one-mode fourth-moment estimate of Section~\ref{sec:info} and then restore it. With tildes for centering, the opposite sides commute and
+\[
+ \norm{\widetilde A_\nu\widetilde B_\nu\Omega}^2
+ =\av{\widetilde A_\nu^2\widetilde B_\nu^2}
+ \le\norm{\widetilde A_\nu^2\Omega}\,\norm{\widetilde B_\nu^2\Omega}.
+\]
+Thus each square applied to $\Omega$ has bounded norm, including the at most unit scalar mismatch. Summing the \emph{full} proxy trace weights gives
+\begin{equation}\label{eq:beta}
+ \norm{Q_t\Omega}\le C\sum_{R\ge R_0}R^{-\delta}\le C'R_0^{-\delta}=:\beta .
+\end{equation}
+Fix a dyadic $R_0$ making $\beta\le10^{-10}\gamma$, independent of $n,\varepsilon$.
+
+For the near part use $V=\sum_{a=1}^{s_0} L_a\otimes R_a$, indexed by $a=(i,a')$, with
+\[
+ L_a=B_{a'}(i),\qquad R_a=\sum_{j\in J,\,b':\ R(i,j)<R_0} (J_0)_{ia',jb'} B_{b'}(j),
+\]
+where $J_0$ is the proxy table and $R(i,j)$ the assigned width. Only sites within $4R_0$ of the cut participate. Fix $v\ge1$ such that $s_0\le v$, $\norm{L_a}\le1$, $\norm{R_a}\le v$ and $\sum_a\norm{L_a}\norm{R_a}\le v$ by bounded incidence. Take $0<\eta\le1/4$ with $v\eta\le10^{-10}\gamma$.
+
+Use the physical tail theorem to choose constant $r_0$ leaving mass at most $\eta^2/2$. Keep all Schmidt indices with $p_j\ge\lambda=\eta^2/(2r_0)$. The loss among the first $r_0$ is at most $\eta^2/2$ as well. Denote the kept right columns by the isometry $T:\C^r\to\cH_J$, where $1\le r\le r_*=\ceil{1/\lambda}$. Set $U=I\otimes T$, $u=UU^\dagger\Omega$. The vectors $u$ and $\Omega-u$ have orthogonal Schmidt supports on \emph{both} sides. Therefore any one-sided operator has zero cross matrix element. Since only $V$ crosses in $H_t$,
+\begin{equation}\label{eq:certificate}
+\begin{aligned}
+ 0\le\br u{(H_0-E_0)u}&\le\br u{(H_t-E_0)u}\\
+ &=\br u{Q_t\Omega}-\br u{V(\Omega-u)}\le\beta+v\eta .
+\end{aligned}
+\end{equation}
+The inequality using positivity is the reason to compress the \emph{original proxy} rather than simulate the square terms. The exact but unknown $K=U^\dagger H_0 U$ has lowest energy between $E_0$ and $E_0+\kappa$, $\kappa=(\beta+v\eta)/(1-\eta^2)$, by the test vector $U^\dagger u/\norm u$. Its second energy, if present, is at least $E_0+\gamma$ by restriction.
+
+\subsection{A finite list of effective Hamiltonians}\label{sec:net}
+Let $H_I,H_J$ denote the two internal parts of $H_0$ and put $Y_{jb}=T^\dagger B_b(j)T$. The matrix to approximate is
+\begin{equation}\label{eq:compression}
+ K=H_I\otimes I_r+I\otimes T^\dagger H_J T+
+ \sum_{i\in I,a}B_a(i)\otimes\sum_{j\in J,b}(J_0)_{ia,jb}Y_{jb}.
+\end{equation}
+The last site has dimension $r$. Choose fixed rational $0<\xi\le10^{-10}\gamma$. Enumerate $r=1,\ldots,r_*$ and a Hermitian matrix $C_0$ in place of $T^\dagger H_JT$. Its norm may be $Cn$, but a box of that radius on each real diagonal and real and imaginary upper coordinate, with mesh $\xi/(4r)$ and boundary rounding outwards, covers to operator accuracy $\xi/2$ by Frobenius norm. This costs only $\poly(n)$ entries in the list because $r_*$ is fixed. No exterior ground-energy shift is needed.
+
+\lead{Why an ellipsoid.} The remaining error budget concerns the \emph{image} in \eqref{eq:compression}, not all $Y_{jb}$. Fix one full crossing tile $B$ of width $R$ with rational proxy SVD $U_B\Sigma_B V_B^t$. For each real Hermitian coordinate, take its vector $y$ over the right block, putting zeros at sites not in $J$. Since $\norm{Y_{jb}}\le1$, we have $\norm y_2\le c_d d_R$ with integer $c_d\ge\sqrt{q_d}$ and $d_R=2^{\ceil{(\log_2 R)/2}}$, so $R\le d_R^2\le 2R$. Before cropping on the left, the scaled image $d_R U_B\Sigma_B V_B^t y$ has $U_B$ coordinates in
+\[
+ z_j=a_j t_j,\qquad \sum_j t_j^2\le1,\qquad a_j=c_d d_R^2\sigma_j(J_0;B).
+\]
+Indeed $t=V_B^t y/(c_d d_R)$ has norm at most one. Scaling by $d_R$ pays in advance for the conversion from Euclidean to absolute coefficient error on the left. This explains the factor $R_B$ in $x_{Bj}$.
+
+\lead{A grid without a dimension penalty.} For now set $e_*=\xi/(C_2\nn)$ with a sufficiently large fixed integer $C_2$. Retain only the $m$ axes with $a_j\ge e_*/4$. The omitted Euclidean norm is at most $e_*/4$ by the unit ball constraint, not that quantity times the square root of the number omitted. For $m>0$ enumerate
+\[
+ h=\frac{e_*}{4\ceil{\sqrt m}},\qquad z'_j=h k_j,\quad k_j\in\Z,\qquad
+ \sum_{j\le m}(h k_j/a_j)^2\le4 .
+\]
+For $m=0$ use just zero. Nearest rounding of the retained coordinates has error at most $e_*/8$, hence error at most $1/2$ in the ellipsoid metric and lies in this list. Lift by $U_B z'/d_R$, extending omitted coordinates by zero, then restrict to the prefix. The coordinate error in Euclidean norm is at most $e_*/\sqrt R$; the sum of absolute coefficient errors is at most $C e_*$ because there are at most $q_d R$ entries. Complete the lower triangle by conjugation. There are only a fixed number of real coordinates, of bounded matrix-unit norms, and $O(\nn)$ crossing tiles. For large enough $C_2$ the total coupling error in operator norm is at most $\xi/2$.
+
+The cubes of side $h$ about these lattice points have disjoint interiors and fit in the ellipsoid dilated by three: their radii in its metric are at most $1/2$. The Euclidean unit ball volume is at most $(C/\sqrt m)^m$, by integrating $e^{m/2}e^{-m\norm x^2/2}$, which majorizes its indicator. Comparing volumes gives a count at most
+\[
+ h^{-m}(C/\sqrt m)^m\prod_{j\le m}a_j\le C^m\prod_{j\le m}(2+a_j/e_*).
+\]
+The grid must not be generated by scanning its bounding box. Recurse on the accumulated rational squared sum; the next integer range is a symmetric interval found by integer square root or bisection. Every valid prefix extends by zeros, so there are at most $(m+1)$ times as many nodes as leaves. All numbers have $\poly(n,L)$ bits by the rational proxy and common-denominator arithmetic. Cartesian products over coordinates and tiles are taken only at this cut.
+
+For every retained axis $a_j\ge e_*/4$ and $d_R^2\le 2R$ imply $\sigma_j(J_0;B)\ge e_*/(8c_d R)$. The original singular value is at least half this proxy value after our choice of $\zeta$ (enlarge $C_1,L_0$ if needed). Thus $C_*$ can be fixed so $x_{Bj}\ge1$ and $a_j/e_*\le C x_{Bj}$ there. The factor $C^m$ is absorbed by the positive charge per axis. Including fields, there are at most $\poly(n)\exp O(\cE_n)$ candidates at the cut, with polynomial overhead per entry. The construction does not evaluate $\cE_n$. For the abstract covering assertion in Section~\ref{sec:intro}, take $a_j=R_B\sigma_j(J_B)$, $e_*=\tau_0/\nn$ in the same grid argument with exact real axes. Each component has error below $e_*$, so their product is a cover in the maximum norm, with the same logarithmic count and no field factor.
+
+\lead{The branch $s>1$.} Choose the constant dyadic cutoff $R_c\ge2$ \emph{after} $(r_*,\xi)$. In the enumeration alone put all images of widths $R\ge R_c$ equal to zero. Writing $J_{0,B}$ for the proxy tile, the Euclidean error per true coordinate there is at most $C\sqrt R\norm{J_{0,B}}_{\op}$. Thus the total absolute error over all coordinates is bounded by $C_{r_*}\sum_{R\ge R_c}R^{-(s-1)}\le\xi/4$ for large $R_c$. On the remaining widths use $e_*=\Theta(\xi/\log R_c)=\Theta(1)$, \emph{not} $\xi/(C_2\nn)$, small enough to keep their total error at most $\xi/4$. The near-block image net now has size $O(1)$; only the auxiliary field grid needs polynomial size.
+
+\lead{Good and bad tables.} Call a point \emph{good} when it matches the witness dimension and satisfies the componentwise field and tile error bounds just proved for that witness, using the prescribed omissions. At least one exists. Inserting grid values into \eqref{eq:compression} gives a rational Hamiltonian $D$; at a good point $\norm{D-K}\le\xi$. Its gap is at least $\gamma-\kappa-2\xi\ge\Gamma=\min(1,\gamma/2)$, with the one-dimensional case interpreted as having no excitations. For its ground vector $\chi$,
+\begin{equation}\label{eq:lift}
+ \br{U\chi}{(H_0-E_0)U\chi}\le\kappa+2\xi,\qquad \dist(U\chi,\Omega)<10^{-3}.
+\end{equation}
+Indeed test $D$ on the lowest vector of $K$ and transfer its minimum back to $K$, costing $\xi$ twice, then use the physical gap. For \emph{all} grid points choose one known integer bound $W=C(n+1)^3\ge1$ on $\norm D$ and $\norm{H_0}$. The field box costs $O(n)$; each enlarged ellipsoid contributes at most $C\sqrt R\norm{J_{0,B}}_{\op}$ in Euclidean norm before restriction, hence at most $CR\norm{J_{0,B}}_{\op}$ in absolute sum. The stated coarse bound follows even by counting tiles without decay. No gap test is run on a bad point.
+
+\subsection{Tails in the presence of an extensive auxiliary field}\label{sec:aux}
+We prove the remaining assertion of Theorem~\ref{thm:tail}. Constant distance in \eqref{eq:lift} does not give an arbitrarily small truncation residual. Also $\norm{C_0}$ may grow linearly and the incidence at the label need not be bounded. We give three estimates, each uniform for good points.
+
+\lead{1. An anchor rather than a tail by continuity.} At each physical cut of the prefix and immediately before the label, the embedding $U$ acts isometrically on the right. The physical chain has a rank-$r'$ approximation of residual $1/4$ there, with $r'$ fixed. By \eqref{eq:lift}, the best rank-$r'$ residual of $U\chi$ is at most $1/4+10^{-3}$. Thus its first $r'$ squared Schmidt weights sum to at least $1-(1/4+10^{-3})^2$. This gives a uniform positive largest weight without comparing the distance to a possibly much smaller physical anchor.
+
+\lead{2. Physical one-mode moments.} The true couplings to the label in \eqref{eq:compression} have bounded incidence at every physical site by $\norm{Y_{jb}}\le1$ and the original incidence bound. The good point adds bounded total absolute coefficient error by the grid estimates (including the fixed cutoff when used). For a centered one-site sum supported only on physical sites, the proof of Section~\ref{sec:info} for $\sum_Z\norm{h_Z}u_Z^2$ uses only this physical incidence: the label field contributes zero, and a label edge counts only its physical end. Thus \eqref{eq:gap}, the small exponential-moment estimate and spectral convexity apply with uniform constants for $D,\chi$. The physical crossing terms alone obey \eqref{eq:tracelevel} or \eqref{eq:froblevel} at each cut, by cropping the same physical tiles and taking fresh singular systems.
+
+\lead{3. First remove the trace at the label.} Split every label matrix into its scalar part and a fixed traceless Hermitian basis. The scalar part is one-sided. For a true traceless coordinate let $l$ be the corresponding bounded real linear functional with $l(I_r)=0$. For one exterior block let $y^0=(l(Y_{jb}))$, padded by zero outside the exterior. Its Euclidean norm is \emph{bounded}, rather than merely $O(\sqrt R)$. Indeed, for a real unit vector $v$ on the relevant indices, put $B=\sum v_{jb}B_b(j)$, $\widetilde B=B-\av{B}_\Omega$. Every retained right column has weight at least $\lambda$, so
+\[
+ \lambda\norm{\widetilde B T}_{\Frob}^2\le\av{\widetilde B^2}_\Omega\le C,
+ \qquad |v^t y^0|=|l(T^\dagger\widetilde B T)|\le C/\sqrt\lambda .
+\]
+This uses the original chain's variance estimate, not an incidence assumption on the exterior isometry. Taking the supremum over $v$ proves the claim. Thus the left vector of the true traceless image has norm at most $C\norm{J_{0,B}}_{\op}\le C R^{-s}$, using the trace or Frobenius estimate as appropriate. The coordinate error of a good point remains bounded after the fixed change of matrix basis. For each retained tile and traceless coordinate the left coefficients $a^{(B)}$ therefore satisfy
+\begin{equation}\label{eq:aux}
+ \norm{a^{(B)}}_2\le C(R^{-s}+e_*R^{-1/2}).
+\end{equation}
+At an internal cut one merely restricts this vector further. Normalize the left sum by its coefficient norm and center it in $\chi$, returning the mean to the right-only part. For a product of this centered normalized sum $A$ with a label matrix $M$, the column sum in \eqref{eq:info} is at most $\norm{A a_j}\norm M$ by Cauchy--Schwarz. Using the product, rather than replacing it by the sum of two squares, gives $L^k(p)$ cost $C\min(k,\sqrt R)$: use the one-mode estimate for the squared norm and the support-size bound (use the second moment for $k=1$). The extra contribution to $Z_k$ is thus at most
+\[
+ C\sum_R (R^{-s}+e_*R^{-1/2})\min(k,\sqrt R).
+\]
+The grid-error part is $O(e_*\nn)=O(1)$ when all widths are used. The first part is bounded by the sum in \eqref{eq:tracelevel} with $s$ in place of $\delta$, since $\min(k,\sqrt R)\le\min(k^2,R)$. In the cutoff branch there are only constantly many bounded widths and no far label couplings at all. In both cases \eqref{eq:zk} holds for the full column bound. The one-sided terms, however large, disappear from \eqref{eq:info} exactly as before. Use $f=X$ with the transferred anchor, then \eqref{eq:rec}; this proves the same inverse rank $r_s(\rho)$ for all good tables. For $K$ itself keep all widths and set the grid error to zero in \eqref{eq:aux}; the lift estimate follows directly from \eqref{eq:certificate} with $\xi=0$. This completes Theorem~\ref{thm:tail}.
+
+\subsection{Transport of one good seed}\label{sec:transport}
+On each proper prefix store a list of groups, each a rational MPS
+\[
+ y=\sum_{j=1}^r x_j\otimes\ket j,\qquad r\le r_*,\quad \norm y\le2 .
+\]
+The invariant is that one group has an unknown isometric lift of its label into the remaining physical sites within phase distance $1/8$ of $\Omega$. At the empty prefix the scalar one lifts to $\Omega$ itself. Extend by one physical site. At each new table use all old columns $x_j$ and all physical and new label indices to form seeds $x_j\otimes\ket i\otimes\ket a$. Their norms are at most two. At the final site use the single table $H_0$ and omit the new label.
+
+For the good old group let its lifted label columns be $t_j$. The lift and the new good $U\chi$ have overlap modulus greater than $1/2$: after phase alignment, compare the former to $\Omega$ in its first argument, then the latter to $\Omega$ in its second, losing at most $1/8+10^{-3}$. Expand $t_j=\sum_i\ket i\otimes t_{ji}$. In this overlap the coefficient of a seed pairing with $\chi$ is an inner product of $t_{ji}$ with a new isometry column, hence has modulus at most one. There are at most $d r_*^2$ terms. By the triangle inequality some seed has overlap at least
+\[
+ a_*=(2d r_*^2)^{-1} .
+\]
+The last step uses the same argument with a trivial exterior. It also handles $n=1$ directly.
+
+For every table run Proposition~\ref{prop:iteration} with
+\[
+ \theta=\min\{10^{-3},\ \varepsilon\Gamma/[128(W+\Gamma)]\} .
+\]
+Keep only the survivor with smallest \emph{exact rational Rayleigh quotient for this table}, breaking ties in a fixed lexicographic order. A table with no survivors contributes nothing. Different tables' energies are never compared. In a good table one survivor $\widehat w$ has norm $1\pm\theta/4$ and distance at most $2\theta$ from $\chi$ even before exact normalization. Writing $e_D$ for the lowest eigenvalue of $D$, the form of $D-e_D$ on $\widehat w$ equals its form on the difference from the phase-aligned eigenvector. Thus the winner $w$ satisfies
+\begin{equation}\label{eq:winner}
+ \begin{aligned}
+ \frac{\br w{D w}}{\norm w^2}-e_D&\le \frac{8W\theta^2}{(1-\theta/4)^2},\\
+ \dist(w/\norm w,\chi)^2&\le\frac{16W\theta^2}{\Gamma(1-\theta/4)^2}<(\varepsilon/32)^2 .
+ \end{aligned}
+\end{equation}
+The first denominator accounts for the good candidate's pre-normalization norm. The second line uses the gap and $\sqrt{W\Gamma}/(W+\Gamma)\le1/2$. The actual stored winner costs another $\theta/4$ in norm. Together with \eqref{eq:lift} this is less than $1/8$ in the lift, maintaining the invariant. A constant bias does not accumulate along the chain: at each stage the old group certifies only the existence of a seed, and the new error is measured anew against the physical ground state.
+
+Finally $S=\norm w^2\in\Q_{>0}$ is obtained by exact contraction at the last table. Return the rational tensors and the single scalar $1/\sqrt S$. For exclusively $\Q[\ii]$ output bisect the positive scalar using comparisons of $S t^2$ to one. Absolute scalar error at most $\varepsilon/64$ is within $\varepsilon/32$ and costs at most $\varepsilon/32$ in vector norm since $\norm w\le2$; it can be absorbed into the final tensor. Including \eqref{eq:winner} and the proxy perturbation $<\varepsilon/8$ gives error less than $\varepsilon$ in either convention.
+
+\subsection{Execution order and bit cost}\label{sec:account}
+For reference the entire computation is given below. The labels ``good'' and the witness isometries do not occur in it. An arbitrary finite order is fixed for matrices with ties in the rational factorizations.
+\begin{center}
+\begin{minipage}{.96\linewidth}\small
+\hrule\smallskip
+\textbf{Prefix loop}\quad Compute the full rational proxy once. Initialize $\mathcal L=\{1\}$.
+\begin{enumerate}[leftmargin=1.7em,itemsep=2pt]
+\item For $k=1,\ldots,n$ start an empty $\mathcal L'$. Enumerate the label dimensions, field boxes and tile image grids at $k$, using just $H_0$ at $k=n$.
+\item For each resulting $D$, clear its candidate register. For every column of every group in $\mathcal L$, append each new basis pair (only the physical index at $n$).
+\begin{enumerate}[label=(\alph*),leftmargin=1.7em,itemsep=1pt]
+\item Skip norms below $a_*/2$; otherwise rescale to the norm band.
+\item Repeat $N_F$ times: apply $I-D/(2W)$ by direct sum; right QR, left SVD with cap $D_c$, then round and reorthogonalize. Abort the seed below norm $a_*/16$; otherwise rescale.
+\item Update the register by exact Rayleigh comparison for each survivor.
+\end{enumerate}
+\item Append the register if nonempty to $\mathcal L'$. After all $D$ at this $k$, replace $\mathcal L$ by $\mathcal L'$ and continue. Normalize the unique final winner as in \sect{sec:transport}.
+\end{enumerate}
+\smallskip\hrule
+\end{minipage}
+\end{center}
+
+\lead{Choice of constants.} Take conservative bounds for the proxy class first, for example by allowing fixed slack in the physical inequalities. Fix the physical anchor, tail constants, $R_0,v,\eta,\lambda,r_*$, then $\xi$, any cutoff, grid constants, $C_*$ and $W$, and finally the effective tail constants from \eqref{eq:aux}. Take the larger of the physical and effective inverse rank bounds. Then choose $a_*,\theta,u,D_c$. Precision for the initial proxy can be increased to meet the fixed axis comparisons without changing these slack bounds. These choices are effective: the fixed-word inductions bound a finite number of commutator terms at each fixed order, the scale tails are geometric, and the block-filter inequalities hold with strict polynomial or exponential margins. One can use upper rational bounds in these estimates, fix integer $a>2/\delta$, $b>2a+5$ and increase odd $q$ until the indicated loss and suppression bounds are below fixed small constants. No finite-size spectrum must be queried to set a parameter.
+
+Use integer upper bounds throughout. For example let $j=1+\ceil{\log_2(2/u)}$ and upper-bound $r_s(u)$ by $2^{C' B_s(j)}$ with
+\[
+ B_s(j)=\begin{cases}
+ \ceil{j^{2-s}}&0<s<1,\\
+ j\ceil{\sqrt{1+\ceil{\log_2(2+j)}}}&s=1,\\
+ j&s>1.
+ \end{cases}
+\]
+For fixed rational exponents use integer roots. For an exponent evaluable to $p$ bits in polynomial time in $p$, with known branch, a dyadic lower bound within $1/(1+\ceil{\log_2 j})$ costs only a constant factor in the power; the denominator of that dyadic can be $O(1+\log j)$. With only a known positive margin one may instead use the corresponding weaker exponent, or the safe $L^2$ tail budget for $s\le1$. Likewise use binary length upper bounds for the logarithm in $N_F$. No exact comparison of transcendental quantities is required.
+
+\lead{Total time.} The rational parameters of each candidate have $\poly(n,L)$ bits after $\poly(b,n,L)$ preprocessing. At each proper cut the number of groups is at most the list length $\poly(n)\exp O(\cE_n)$, or $\poly(n)$ for $s>1$. Only two adjacent lists are paired; their sizes do not multiply down the entire chain. For one pair there are a constant number of seeds. Uniformly
+\[
+ N_F=O(WL),\qquad \log(1/u)=O(L),\qquad D_c=\exp O(\Phi_s(L)).
+\]
+The cap follows since $\Phi_s(L)\ge L$; $u$ does not depend on the bond it determines. After one exact application of the filter the internal bond is at most $\poly(n)D_c$ by the product expansion. Rescaling a retained group changes only its center by a bounded factor. Taking a column at the label and appending a basis vector preserves polynomial local norm and bit bounds. With the coefficients distributed on one site of each direct-sum block, local norms after application are at most $K_0=\poly(n,D_c)$, using the field box and the enlarged-ellipsoid bounds. The right-sweep tolerance thus requires $O(n\log(2K_0)+\log(n/u))$ bits before the local polynomial overhead of Lemma~\ref{lem:qr}. Each step uses $O(n)$ local truncations. Rounded transfers and the secondary QR bring every entry back to $\poly(D_c,n,L)$ bits; exact energy and norm comparisons stay polynomial in those quantities. This argument applies even to tables with no gap.
+
+Multiplying these bounds, absorbing polynomial factors in $n,L$ into $\exp O(\Phi_s(L))$, proves Theorem~\ref{thm:master}. The numerical rows follow from \sect{sec:proxy}. In particular for $s>1$ the constant image net gives $\poly(b)\exp O(L)=\poly(b,n,1/\varepsilon)$, with no appeal to a separate ground-state algorithm.\proofend
+\section{Endpoints and limits of uniform search}\label{sec:limits}
+The following constructions prove Theorem~\ref{thm:barrier}. All spins may be qubits and all Hamiltonians in the packing and complexity arguments are diagonal. The examples distinguish the automatic trace condition, a limitation on one kind of search, and a conditional obstruction to any solver for a whole class.
+
+\subsection{Two sharp trace thresholds}\label{sec:endpoints}
+\lead{Arbitrary coefficients.} Measure integer depths from a central cut, starting with depth one on each side. At each $R=2^j$ take the two depth ranges $[R,2R)$, one on each side. Across this pair put $ZZ$ coefficients $c_R S_R$ with
+\[
+ S_1=(1),\qquad S_{2R}=\begin{pmatrix}S_R&S_R\\S_R&-S_R\end{pmatrix},\qquad
+ c_R=2^{-\ceil{\alpha(j+2)}}.
+\]
+Use all scales fitting in the chain and no edges between different scales. Distances are between $R$ and $4R$, so the entry bound holds. The recursion gives $S_RS_R^t=R I$ by multiplication. The rectangular trace norm is exactly $c_R R^{3/2}\asymp R^{3/2-\alpha}$. At $\alpha=3/2$ even one such separated tile fails every positive decay exponent. On the two half chains the coefficient matrix is a direct sum up to row and column permutations; the trace norm grows at least logarithmically at equality and as a power for $1\le\alpha<3/2$. Each site belongs to one scale and its incidence is at most $R c_R$, uniformly bounded for $\alpha\ge1$. Below one reuse the example for one, which meets the weaker entry envelope.
+
+\lead{Separable powers.} At $\alpha=1$ a dense positive inverse-distance chain would violate the incidence hypothesis. Instead use just one pair of ranges $[R,2R)$, with the left and right indicators as the two factors and kernel $1/(j-i)$. Incidence is bounded. Testing on unit constant vectors on these ranges gives singular norm at least $R/(4R)=1/4$ at distance at least $R$, excluding \tn\ for every $\delta>0$. For $\alpha<1$ multiply one indicator by $R^{\alpha-1}\le1$ and use $(j-i)^{-\alpha}$; the active entries are still comparable to $1/R$. These are families with uniform bounds on the factors.
+
+In both constructions add $-B\sum Z_i$ with $B$ exceeding the maximum absolute pair incidence by at least one. For a nonempty flip set $S$, only edges with one flipped endpoint change, and their total energy decrease is at most twice the sum of interaction incidences over $S$. The net excess is at least $2|S|$. The examples therefore have a unique product ground state, gap at least two and zero entropy. They disprove automatic trace decay, not an area law.
+
+\subsection{Many active directions in one rectangle}\label{sec:packing}
+Fix $3/2<\alpha<2$ and $0<\delta<1$. Take $m$ a power of two, $w=m^p$ with a fixed integer $p$ so large that
+\[
+ p(2-\alpha)>\alpha,\qquad p(1-\delta)>1+\delta .
+\]
+Set $R=4mw$, $n=4R$. Inside aligned blocks zero and two of width $R$ place windows $I_a,J_a$ of length $w$ beginning at $4aw$ and $2R+4aw$ respectively, $0\le a<m$. These blocks form one designated tile since their parents are adjacent. Cut after $2R$ sites. In each matched pair use long terms and right fields
+\[
+ -\frac{1}{w^2}\sum_{i\in I_a,\,j\in J_a}Z_i Z_j
+ \ -\ \frac{2b_a}{w}\sum_{j\in J_a} Z_j,\qquad b_a\in\{-1,1\}.
+\]
+Add walls $-Z_iZ_{i+1}$ within each window and $-Z_i$ on every idle site. The left and crossing tables are independent of $b=(b_a)$. The incidence is bounded, $w^{-2}\le C(4R)^{-\alpha}$ by the first padding inequality, and each cropped long rectangle for a window pair has trace norm at most $1/w$ by its constant entries. Even their sum $m/w\le Cn^{-\delta}$ by the second inequality. Nearest-neighbor walls contribute to an ordered interval pair only at $h=1$, at most one edge. Thus both promises hold with the prescribed exponents.
+
+For average spins $x,y\in[-1,1]$ on a matched pair, the nonwall energy is $-xy-2b_a y$. It equals the convex combination of vertex values given by independent signs of means $x,y$. The unique optimal vertex is $(b_a,b_a)$ with value $-3$; every other vertex costs at least two more. A nonuniform window pays at least two for one wall, and the averaged energy cannot beat the vertex minimum. The idle spins have a unique preferred sign as well. This proves a unique product ground state and gap at least two. The nonzero singular values on the long tile are $1/w$ with multiplicity $m$ by disjoint constant columns. In particular rank below $m$ leaves operator error at least $1/w\gg1/(\nn R)$: the directions are not merely numerous, they are visible at the covering scale.
+
+\lead{Two packing conclusions.} A label of dimension one suffices for the true exterior. The induced prefix fields are
+\[
+ A_b=-\sum_a b_a\, w^{-1}\sum_{i\in I_a} Z_i .
+\]
+The extreme eigenvalues of $A_b-A_{b'}$ are $\pm2d_H(b,b')$, where $d_H$ counts differing coordinates, by independent alignment of the windows. Thus $\inf_{t\in\R}\norm{A_b-A_{b'}-tI}=2d_H(b,b')$. No ball of radius strictly less than one, even modulo scalars, covers two images. At least $2^m$ points are necessary. The same obstruction is visible in mean-difference witnesses: choose flat modes with opposite signs on the two windows, so on the answer $A-B$ has mean $2\sqrt w\, b_a$. A zero or wrong-sign center in \eqref{eq:square} costs at least $(2\sqrt w)^2/(2w)=2$.
+
+The true left strings $s_b$ are orthonormal. If a common subspace chosen from only the left and crossing tables has projection $P$ with $\norm{Ps_b}\ge c$ for every $b$, then
+\[
+ \rank P=\tr P\ge\sum_b \norm{Ps_b}^2\ge c^2 2^m .
+\]
+The same applies to the span of a list of groups of bounded column count. Here $m=(n/16)^{1/(p+1)}$. The right fields themselves disclose the correct string; this example does not lower-bound algorithms that read them adaptively.
+
+\lead{Why quantitative analytic control is needed.} The long edges can even be selected at integer distances by an entire kernel with bounded real-axis decay. Use indicators of the active left and right sites, a minus sign, and
+\[
+ K_R(z)=w^{-2}\sum_{h\in\Z:\,|h-2R|<w}
+ \left(\frac{\sin\pi(z-h)}{\pi(z-h)}\right)^2,
+\]
+with the removable values set to one inside the sum. At integer distances this selects exactly matched windows: a distance equals $2R+4w(b-a)+y-x$ with $0\le x,y<w$. For $1\le x\le4R$ on the real axis the sum of translated squared sinc functions is bounded by the two nearest terms plus $C\sum_{k\ge1}k^{-2}$. For $x>4R$ the whole kernel is $O(1/(w x^2))$. These give a uniform $O(x^{-\alpha})$ envelope.
+
+One can use a single fixed kernel by summing over a geometric subsequence of these $R$ with successive ratios greater than sixteen. On each compact complex disk the tail terms are $O_{\rm disk}(R^{-2}/w)$, since $|\sin\pi(z-h)|=|\sin\pi z|$. The series is locally uniformly convergent and analytic: integrate on a slightly larger circle termwise to obtain a convergent series of Taylor coefficients on the smaller disk. For real $x$, scales $4R<x$ contribute $O(x^{-2}\sum 1/w)$ and the rest sum geometrically in $w^{-2}$ to $O(x^{-\alpha})$. At integer distances in $[R,3R]$ only the given scale can contribute. Taking $m$ through fixed powers of two with a fixed geometric ratio makes integer samples computable by scale comparisons. Walls are separate local terms. Thus a qualitative analyticity label is not a substitute for the uniform disk or fit bounds.
+
+\subsection{A conditional barrier for solvers using the entire input}\label{sec:sat}
+Define $\RP$ to consist here of decision problems having a randomized $\exp((\log(M+2))^{O(1)})$ time algorithm on input length $M$ which never accepts a no instance and accepts a yes instance with probability at least $1/2$. We prove the implication for satisfiability directly, including the cost of the uniqueness promise.
+
+\lead{Padding a logical quadratic.} Let $f(z)=\sum_a h_a z_a+\sum_{a<b}K_{ab} z_a z_b$ on $m$ signs have integer coefficients of modulus at most $m^c$ and a unique minimizing vertex. Its vertex gap is at least one. Replace each sign by the average of $w=m^p$ consecutive physical $Z$ spins, and put the same nearest-neighbor walls within each block. Choose the fixed integer $p$ with
+\[
+ p(2-\alpha)>c+\alpha,\qquad p>c+1,\qquad p(1-\delta)>c+2+\delta.
+\]
+Writing $n=mw$, we have
+\[
+ |K_{ab}|/w^2\le (mw)^{-\alpha},\qquad
+ (|h_a|+\textstyle\sum_{b\ne a}|K_{ab}|)/w=O(1),\qquad m^{c+2}/w\le n^{-\delta}.
+\]
+For two disjoint ordered intervals each logical pair supplies at most one cropped constant rectangle with trace norm at most $|K_{ab}|/w$. Their total obeys the last inequality, and walls again contribute only at distance one. The physical size is polynomial in $m$ for fixed exponents. Every averaged value of $f$ is the expectation under independent logical signs with the block means, by multi-affinity. Hence nonuniform blocks cannot improve the optimum and cost at least two in walls. Uniform blocks reproduce the logical differences. The physical chain has a unique computational-basis ground state and gap at least one.
+
+A vector within $1/10$ of this unit basis vector up to phase has normalized probability at least $(0.9/1.1)^2>1/2$ on the string. At the first site of every block, choose the sign with larger one-site marginal. All these comparisons are exact contractions of rational tensors (a common scalar cancels), polynomial in the output size, and recover the logical minimizer.
+
+\lead{Isolation without an oracle.} Express the input formula as an AND, NOT circuit by replacing OR with a negated conjunction of negations. Introduce one binary variable per input and output wire. For an AND relation $z=xy$ add $xy-2(x+y)z+3z$; for NOT add $(1-x-z)^2$. For AND, at $z=0$ the value is $xy$ and at $z=1$ it is $3,1,1,0$ for the input pairs $00,01,10,11$ respectively. Both penalties are nonnegative integers vanishing exactly on the stated relations. Add $1-z_{\rm out}$ to require a true output. Each input has one correct extension through the circuit.
+
+With $k\ge1$ inputs take a power of two $M_0$ with $2k\le M_0<4k$, multiply the total penalty by $kM_0+1$, and add $\sum_i a_i x_i$ with independent uniform $a_i\in\{1,\ldots,M_0\}$. Fixed random bit strings implement these choices. If the formula is satisfiable, any minimizer satisfies all constraints. Condition on all weights except $a_i$. Among satisfying strings the best costs in the two classes $x_i=0,1$ are a constant and a constant plus $a_i$; if either class is empty there is no tie. Otherwise a tie is possible for at most one value of $a_i$. Distinct global minimizers differ on at least one input, so the union bound makes nonuniqueness probability at most $k/M_0\le1/2$. Constant-input formulas can be checked directly. Reduce $x^2=x$, substitute $x=(1-z)/2$, multiply by four and discard the constant. This produces the integral quadratic above with polynomially bounded coefficients (enlarge $m$ by using an explicit circuit wire for each operation if needed).
+
+\lead{One-sided decision.} Suppose a promised deterministic quasi-polynomial blind solver exists for the entire class at these fixed $\alpha,\delta$. Run it on the padded instance with accuracy $1/10$, cutting off at its promised worst-case time. Reject malformed or zero outputs; bound parsing and contraction by the polynomial cost for an explicit output of that length. Check the decoded inputs \emph{against the original formula}. Unpromised calls, including timeouts, cannot cause a false acceptance. On a satisfiable formula isolation succeeds with probability at least $1/2$, in which case the solver is promised and decoding succeeds. Polynomial padding preserves quasi-polynomial time. Thus $\mathsf{SAT}\in\RP$ under the stated hypothesis.
+
+The power padding condition is equivalent to asking $w^{2-\alpha}$ to dominate $m^{c+\alpha}$. It is achievable for every fixed $\alpha<2$ in the stated range and fails at $\alpha=2$ regardless of $p$; separately the trace padding fails at $\delta=1$. These are limits of this reduction, not assertions of complexity separation. This completes Theorem~\ref{thm:barrier}.\proofend
+
+\section{Scope, reproducibility and questions}\label{sec:scope}
+\lead{What is proved.} The covering number measures a particular way of finding viable prefix directions. Its role differs from that of $\Phi_s$: the first bounds a list at constant physical accuracy, the second the bond needed for a high-accuracy scalar pairing. The product-state packing separates them even when the exact bond is one. The real-time theorem is a separate existence statement about cutwise operator approximations; it does not construct a simultaneous matrix product operator or provide a subroutine charged to Theorem~\ref{thm:master}.
+
+\lead{Open problems.} An unconditional algorithmic classification of arbitrary power-law chains for $3/2<\alpha<2$ remains open. The packing does not settle what a solver can extract from the entire exterior. It is also open here whether separable kernels throughout $1<\alpha\le2$ force a uniform polynomial tail in $D$. A proof along the information route would need stronger control of weighted Schmidt columns or a different recursion. A further question is whether one can replace the independent rectangle nets by smaller joint images when exterior observables share constraints.
+
+\lead{Reproducibility.} The accompanying standard-library script is run with \texttt{python3 -I -B verify.py}. It performs 29,012 finite exact checks, including control assertions, and rejects 64 of 64 named mutants. The script tests identities and small examples using integers and rational arithmetic; it is neither a general MPS implementation nor a formal proof in Lean~4. Among its checks are rectangle coverage, endpoint norm identities, noncommuting series through order nine, positive replacements, grid geometry, truncated-overlap gain, bit reset, prefix selection, wall padding and finite isolation.
+
+In particular \texttt{jacobi()} uses full-column-rank inputs and skips the $D_j<\lambda$ deletion branch. The function \texttt{spline\_and\_fourier()} tests a rationalized discrete proxy, not the Bochner integral itself. The small direct prefix scan uses exact powers and a prescribed candidate list rather than implementing the whole ellipsoid enumeration. The finite checks do not establish the asymptotic estimates, which are proved above.
+
+\lead{Status and assistance.} This is an unrefereed review preprint. AI assistance was used in preparing the English exposition, organizing and checking the arguments, typesetting the figures, and running the finite verification and build checks. Neither automated checks nor this designation constitute independent peer review.
+
+\bibliographystyle{unsrt}
+\bibliography{citation}
+\end{document}
