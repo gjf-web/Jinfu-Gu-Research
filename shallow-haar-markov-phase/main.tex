@@ -1,0 +1,838 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.2cm,footskip=1.15cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,tabularx,enumitem}
+\usepackage{tikz}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{pdfauthor={Jinfu Gu},pdftitle={Measurement-induced entanglement and conditional correlations in shallow two-dimensional qubit circuits}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+% Supply text equivalents for Latin Modern's size-specific math glyphs.
+\newcommand{\mapdelims}[1]{%
+  \pdfglyphtounicode{parenleft#1}{0028}\pdfglyphtounicode{parenright#1}{0029}%
+  \pdfglyphtounicode{bracketleft#1}{005B}\pdfglyphtounicode{bracketright#1}{005D}%
+  \pdfglyphtounicode{braceleft#1}{007B}\pdfglyphtounicode{braceright#1}{007D}%
+  \pdfglyphtounicode{radical#1}{221A}}
+\mapdelims{big}\mapdelims{Big}\mapdelims{bigg}\mapdelims{Bigg}
+\pdfglyphtounicode{summationtext}{2211}\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{producttext}{220F}\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{integraltext}{222B}\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{tildewide}{02DC}\pdfglyphtounicode{tildewider}{02DC}
+\pdfglyphtounicode{hatwide}{02C6}\pdfglyphtounicode{hatwider}{02C6}
+\definecolor{inkblue}{RGB}{25,72,107}
+\definecolor{warm}{RGB}{163,61,26}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\nm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\poly}{poly}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlist{leftmargin=*,topsep=4pt,itemsep=3pt,parsep=0pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.35em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\AddToHook{env/thebibliography/before}{\clearpage}
+\title{\vspace{-1.7em}\bfseries\color{inkblue}Measurement-induced entanglement and conditional correlations in shallow two-dimensional qubit circuits}
+\author{Jinfu Gu}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.2em}
+\begin{abstract}
+Measuring the bulk of a shallow circuit can correlate outputs whose past light cones are disjoint. We study this effect on a square lattice of $n$ qubits. Without noise, above an absolute constant depth, independent Haar gates generate mean entanglement linear in the boundary length between fixed-width opposite strips. Two distant boundary qubits retain a positive constant mean entanglement. Both averages use the actual Born probabilities. A signed expansion of one density operator confines the second-moment estimate to neighborhoods of interfaces. With depolarization at any fixed rate $0<p\le 4/3$, a depth of order $p^{-1}\ln(2/p)$ suffices for exponential decay of conditional trace-norm correlations and mutual information, up to a boundary-size prefactor, for arbitrary gates. A positive mixture over sparse sets of blocks yields this bound and a classical sampler with controlled total variation error. At weak noise a depth-12 parity circuit rules out extending this uniform bound to all depths. For Haar circuits, strip correlations survive whenever the fault record has entropy sublinear in the strip area. At fixed sufficiently large depth this includes $p=n^{-3/4}$, well above $(\ln n)/n$.
+\end{abstract}
+
+\section{Conditioning outside the light cone}
+
+Two sufficiently distant outputs of a local circuit on a product input have a product marginal. The same statement after measuring the qubits between them is much stronger. For example, the measured bits may specify a parity connecting the two ends, while saying nothing about either end separately. This distinction matters both for localizing entanglement by measurement and for predicting the next bit of a classical sample from only a short prefix neighborhood.
+
+Work on shallow random circuits connects classical simulation \cite{napp}, measurement-induced entanglement (MIE) and quantum advantage \cite{watts,mcginley}, and conditional ensembles \cite{liu}. Our noiseless question is whether a fixed local dimension of two suffices if one allows a large but constant depth. We ask for the entropy seen in actual measurements, not in an ensemble reweighted by squared outcome probabilities.
+
+For noisy circuits, sampling algorithms \cite{aharonov,schuster}, the link between approximate Markovianity and sampling \cite{zhang}, and studies of noisy MIE \cite{wei} motivate a different question: when does conditioning preserve spatial decay? We require a bound for arbitrary measured subsets, since the sampler discards future outputs. In contrast to non-unital noise \cite{pu}, depolarization fixes the identity; we exploit this at every layer. We derive the needed qubit hypercontractivity and depolarizing evolution estimates directly; see also \cite{king,muller}. No result assumes anticoncentration or classical hardness.
+
+\subsection{Circuit and observables}\label{sec:model}
+The lattice is $\Lambda=\{0,\ldots,L-1\}^2$ with open boundaries, $n=L^2$, local dimension $q=2$ and input $\ket{0}^{\otimes n}$. Four matchings repeat: horizontal bonds with left coordinate even, then odd, then vertical bonds with upper coordinate even, then odd. The depth $d$ counts individual matchings, not periods. Gates are two-qubit unitaries; in the random model they are independent Haar draws from $U(4)$. After \emph{each} layer, including the last, every site, even if idle, undergoes
+\begin{equation}\label{eq:noise}
+ \cD_p(X)=(1-p)X+p\,\Tr(X)I/2,\qquad 0\le p\le 4/3 .
+\end{equation}
+Equivalently conjugate by $I,X,Y,Z$ with probabilities $1-3p/4,p/4,p/4,p/4$, independently at all space-time locations. Here $X$ exchanges the basis states, $Z\ket{j}=(-1)^j\ket{j}$ and $Y=iXZ$. Both descriptions fix identity and multiply each other Pauli by $1-p$. Applied to half of a maximally entangled pair these four conjugations produce orthogonal states, so a negative weight outside this interval precludes complete positivity. For $p=1$ a single layer gives the completely mixed state.
+
+Keep disjoint nonempty regions $A,C$ quantum. Measure $B\subseteq\Lambda\setminus(A\cup C)$ site by site in the computational basis and discard the rest. Unless specified, $B$ is the whole complement. Write $p_z\rho_{AC|z}$ for the diagonal block of the reduced output at outcome $z$ of $B$, and $X_z=p_z\rho_{A|z}$; terms of zero weight are omitted. For fixed gates define
+\begin{align}
+ T&=\sum_z p_z\nm{\rho_{AC|z}-\rho_{A|z}\otimes\rho_{C|z}}_1,\label{eq:T}\\
+ J&=I(A:C\mid Z_B)=\sum_z p_z I(A:C)_{\rho_{AC|z}}.\label{eq:J}
+\end{align}
+Here $S(\rho)=-\Tr\rho\ln\rho$, $I(A:C)=S(A)+S(C)-S(AC)$, and $S(A|z)=S(\rho_{A|z})$. We use nats except where bits are indicated. Norms are ordinary Schatten norms unless marked by a normalized trace; $T$ has no factor $1/2$, whereas classical total variation (TV) is half the $\ell_1$ distance. Write $r=\dist(A,C)$ for lattice distance (Manhattan metric), and $\partial A$ for the vertices of $A$ adjacent to its complement in $\Lambda$. Averages over gates are always explicit. In $\E_{U,z}$ the outcome law is conditional on the actual circuit. Elementary norm and entropy facts used below are proved in Section~\ref{sec:tools}.
+
+\subsection{Three results}
+\begin{theorem}[Born-weight entanglement]\label{thm:born}
+Let
+\[
+ b=2^{210},\qquad d_0=24b,\qquad \kappa=2^{-23},\qquad M=\lfloor L/b\rfloor .
+\]
+For $p=0$, independent Haar gates and every $d\ge d_0$, measure all sites outside the two retained regions.
+\begin{enumerate}[label=(\roman*)]
+\item If $M\ge3$ and $A,C$ are the leftmost and rightmost $b$ columns, then
+\begin{equation}\label{eq:strip}
+ \E_{U,z}\nm{\rho_{A|z}}_2\le e^{-\kappa bL},\qquad
+ \E_{U,z} S(A|z)\ge 2\kappa bL .
+\end{equation}
+\item Retain just two boundary qubits $a,c$ separated by $\Omega(L)$. For all sufficiently large $L$, $\E_{U,z}S(a|z)\ge c_0>0$, with an absolute constant uniform in $d$ and the sites. In fact $M\ge3$ and $\dist(a,c)>4b-4$ suffice.
+\end{enumerate}
+\end{theorem}
+The conditional states in this theorem are pure on $AC$, so the entropy measures entanglement. The depth is an existence bound, not a prediction of a small critical depth. The proof uses no replica trick, analytic continuation in a moment order, or large local dimension.
+
+\begin{theorem}[Depolarization, arbitrary gates and TV-$\varepsilon$ sampling]\label{thm:markov}
+Fix $0<p\le4/3$, put $u_p=\max(1,1/p)$, and set
+\begin{equation}\label{eq:D}
+ D(p)=\left\lceil 2048u_p\log_2(2u_p)\right\rceil=O\big(p^{-1}\ln(2/p)\big)\quad(p\downarrow0).
+\end{equation}
+For every $d\ge D(p)$, every choice of the two-qubit gates, and all $A,B,C$ as above,
+\begin{equation}\label{eq:markov}
+ \max(T,J)\le C(p)\,|\partial A|\,e^{-c(p)r} .
+\end{equation}
+The positive constants depend only on $p$. This covers the tail of every diverging depth sequence $d=o(\log n)$. For $0<\varepsilon<1$, given polynomial-time bit access to the gates and $p$ as in Section~\ref{sec:sample}, a classical algorithm samples the full computational-basis output to TV distance at most $\varepsilon$ in time
+\begin{equation}\label{eq:runtime}
+ n\,2^{O(d(R_0+d))}\,\poly(n,d,\log(1/\varepsilon)),\qquad R_0=O_p(\ln(n/\varepsilon)).
+\end{equation}
+\end{theorem}
+
+\newpage
+\begin{theorem}[Exceptional circuits and survival of strip correlations]\label{thm:faults}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item For $0<p\le p_*=(36\cdot96^{14})^{-1}$ there are depth-12 circuits with $T>1/2$ and $J>1/8$ for two qubits at distance $L-1$ for odd $L\ge3$, or $L-2$ for even $L\ge4$. An open set of positive Haar measure at each size has $T>1/4$ and $J>1/32$. Thus at depth 12 no constants depending only on $p$ make \eqref{eq:markov} hold almost surely at each size.
+\item For the strips and full bulk measurement of Theorem~\ref{thm:born}(i), take independent Haar gates, $M\ge3$, $d\ge d_0$ and $0\le p\le4/3$. Put
+\[
+ x=\kappa bL,\qquad H=nd H_4(p),\qquad H_4(p)=h_2(3p/4)+(3p/4)\ln3,
+\]
+where $h_2(t)=-t\ln t-(1-t)\ln(1-t)$, with $0\ln 0=0$. Then
+\begin{equation}\label{eq:survival}
+ \E_U J\ge4x-H,\qquad \E_U T\ge 2\big(1-2H/x-e^{-x/2}\big).
+\end{equation}
+In particular, $nd H_4(p)=o(bL)$ implies $\E_U J=\Omega(bL)$ and $\E_U T\to2$. At fixed $d\ge d_0$ this includes $p=o(1/(dL\ln L))$, for example $p=n^{-3/4}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}p{.18\linewidth}>{\raggedright\arraybackslash}p{.30\linewidth}Y@{}}
+\toprule
+\textbf{Regime}&\textbf{Quantifiers}&\textbf{Conclusion}\\\midrule
+Theorem~\ref{thm:born} & Haar, $p=0$, $d\ge d_0$ & True Born mean: linear strip entropy and positive distant-pair entropy.\\
+Theorem~\ref{thm:markov} & Any gates, fixed $0<p\le4/3$, \mbox{$d\ge D(p)$} & Exponential area bound for $T,J$; TV-$\varepsilon$ sampling of the full output.\\
+Theorem~\ref{thm:faults}(a) & Depth 12, $0<p\le p_*$ & A parity grid rules out uniformity in the gate sample, not decay in Haar mean.\\
+Theorem~\ref{thm:faults}(b) & Haar strips, $d\ge d_0$, \mbox{$ndH_4(p)=o(bL)$} & Mean $T\to2$ and mean $J=\Omega(bL)$, e.g., at $p=n^{-3/4}$ for fixed $d$.\\
+\textbf{Open window} & Small fixed $p$, \mbox{$d_0\le d<D(p)$} when nonempty & No general Haar-average decay theorem here for prescribed distant regions at these finite constant depths.\\
+\bottomrule
+\end{tabularx}
+\caption{The order of averaging matters. The fixed-rate upper bound is uniform in depth above its cutoff, not uniform as $p\downarrow0$.}\label{tab:regimes}
+\end{table}
+
+\paragraph{Proof strategy.}
+Table~\ref{tab:regimes} separates the regimes. Section~\ref{sec:born} decomposes an operator before squaring any norm. The resulting terms are local to interfaces; their cost is proportional to interface length, not lattice area. Sections~\ref{sec:flags}--\ref{sec:sample} reverse the logic for noise. We first identify a probabilistic structure sufficient for conditional decay, then construct it from a norm bound for arbitrary gates, and finally quantify prefix truncation. Section~\ref{sec:grid} uses redundant classical checks to construct a counterexample. Section~\ref{sec:entropy} bounds the loss of Haar strip correlations by the entropy of the full fault history.
+
+\section{Local second moments at the true Born weight}\label{sec:born}
+
+\subsection{A linear expansion before taking norms}
+Set $p=0$. Our starting quantity is homogeneous of degree one in the unnormalized outcome blocks:
+\begin{equation}\label{eq:F}
+ F(U)=\sum_z\nm{X_z}_2=\sum_z p_z\sqrt{\Tr\rho_{A|z}^2},\qquad
+ \E_{U,z}S(A|z)\ge-2\ln\E_U F(U).
+\end{equation}
+Indeed, convexity of $-\ln$ applied first with the eigenvalues as weights gives $S(\rho)\ge-\ln\Tr\rho^2$, and applied again gives \eqref{eq:F}. A global Cauchy--Schwarz bound on $F$ would introduce $2^{|B|}$ into a second moment. Even disjoint light cones need not make this cheap: for a set of sites at pairwise distances greater than $2d$, the marginal collision probability times the number of strings is a product of $1+\langle Z_i\rangle^2$. At fixed depth each factor has mean strictly greater than one by a neighborhood of identity gates. The factors are independent, and marginalization can only decrease the normalized collision quantity by Cauchy--Schwarz. This motivates restricting the count of outcomes \emph{before} taking a second moment.
+
+Assume $M\ge3$. Partition each axis into $M$ intervals of lengths in $[b,2b)$ with the first and last of length $b$; put the remainder in one interior interval. Call the rectangles $Q$ blocks. The coarse grid records adjacency only: no block is treated as a Haar gate. Define
+\[
+ t=2^{108},\qquad h=4t=2^{110},\qquad \delta=2^{-100}.
+\]
+At the time slice just before the final $h$ layers, assign each Pauli word $P$ the block colors
+\begin{equation}\label{eq:mask}
+ \ell_Q(P)=\one\{\abs{\supp P\cap Q}\ge |Q|/16\} .
+\end{equation}
+A specification of some colors defines a mask $D$: the Hilbert--Schmidt orthogonal projection $D(P)=\chi(P)P$ with $\chi$ the corresponding indicator. It preserves Hermiticity, not necessarily positivity. We will write $1=\sum_\alpha c_\alpha\chi_\alpha$ pointwise, so that $\id=\sum_\alpha c_\alpha D_\alpha$ on \emph{one} density operator. Apply the remaining circuit and use the triangle inequality separately at each $z$. Only then do we square to estimate each summand. The indicators may overlap; there is no corresponding assertion that $\id^{\otimes2}=\sum_\alpha c_\alpha D_\alpha^{\otimes2}$.
+
+We will also use an auxiliary circuit retaining two distinct perimeter blocks: replace all gates crossing either block's boundary during the last $20b$ layers by identities. All other gates retain their prescribed distribution. There is no such replacement for strips. In both models one can append independent single-site Haar rotations without changing the law of the unexpanded output. Absorb each by left multiplication into the site's last random gate, using the tensor product when two sites share that gate. Every site has such a gate, even in the auxiliary model, since internal block bonds are present in every period. We append the rotations \emph{before} expanding, not after conditioning on the original gates. In this enlarged ensemble let $X_z^{(\alpha)}$ be the output block obtained by inserting $D_\alpha$. Thus
+\[
+ \E_U F(U)\le\sum_\alpha |c_\alpha|\,\E\sum_z\nm{X_z^{(\alpha)}}_2 .
+\]
+Only the unexpanded mean on the left is identified with the original ensemble.
+
+\subsection{A separate exterior for each mask}\label{sec:local}
+For one summand, write $D=D_\alpha$. Take $R$ to be the union of the unmeasured blocks and all complete blocks within coarse $\ell_\infty$ distance 26 of any specified block, clipped at the lattice boundary. Put $N=|R|$ in physical sites. Count layers backwards from the output, $j=1,\ldots,24b$. Retain a gate if both endpoints $w$ have $\Delta(w)=\dist(w,R^c)\ge j$, with $\Delta=\infty$ if the complement is empty. Keep the final rotations on $R$ as well.
+
+This set is closed under successors: a later gate sharing a wire has index $j'<j$ and its other endpoint has $\Delta\ge j-1\ge j'$. Thus moving the nonretained gates to a prefix requires only commuting disjoint gates. A specified block lies at distance at least $26b+1$ from $R^c$, since leaving its box crosses 26 whole intervals. Only nonretained gates with $j\le h$ need to cross the mask, and none touches a specified block. Earlier prefix gates may touch it and need not commute with it. The reordered circuit is a prefix, lower retained gates, $D$, then upper retained gates.
+
+Measure $R^c$ immediately after the prefix. For prefix state $\tau_0$ and exterior outcome $v$ write $q_v\sigma_v=\bra{v}\tau_0\ket{v}$ on $R$. It is a positive conditional matrix element, not an unconditioned partial trace. Each nonzero branch supplies a density matrix $\sigma_v$ independent of the retained random gates. Its weight is $q_v$, with $\sum_v q_v=1$. The contribution at $(v,u)$ is $q_vY_u(\sigma_v)$, where $u$ ranges over the outcomes on $B\cap R$ and $Y_u$ includes the mask and tracing out $C$. For every input $\sigma=\sigma_v$,
+\begin{equation}\label{eq:localCS}
+ \E\sum_u\nm{Y_u(\sigma)}_2\le
+ \left(2^{|B\cap R|}\E\sum_u\Tr Y_u(\sigma)^2\right)^{1/2} .
+\end{equation}
+This is Cauchy--Schwarz for gate probability times counting measure on $u$; $Y_u$ is Hermitian. We bound the right side uniformly in $\sigma$, then sum with $q_v$, not $q_v^2$. The region, reordering and exterior law may differ from term to term.
+
+\paragraph{The two-copy calculation.}
+Let $S_i$ swap the two copies at site $i$, $S_s=\prod_{i\in s}S_i$. Write 0 for identity and 1 for swap in a spin configuration $s$. The identity $\Tr[S(X\otimes Y)]=\Tr(XY)$ follows by expanding in matrix units. At the output, the test for the squared right side of \eqref{eq:localCS} places $S$ on $A$, $I$ on $C$, and $2(I+S)/3$ at a measured site. Summation over the \emph{same} outcome in both copies inserts $\sum_{j=0,1}\ket{jj}\bra{jj}$ before rotation averaging. Its overlaps with $(I,S)$ under ordinary trace are $(2,2)$; their Gram matrix has diagonal 4 and off-diagonal 2. The average is $(I+S)/3$, and the remaining 2 is precisely that site's factor from \eqref{eq:localCS}.
+
+For clarity, averaging conjugation by $V^{\otimes2}$ for Haar $V$ is the orthogonal projection onto the span of $I,S$ in dimension $D\ge2$. Invariance and inversion of Haar measure give a self-adjoint projection onto the commutant. Diagonal phases allow mixing only $\ket{ij}$ and $\ket{ji}$; permutations make each distinct-index block $aI+bS$ with the same $a,b$, and all repeated-index entries equal. Rotating $\ket{i}$ to $(\ket{i}+\ket{j})/\sqrt2$ forces the repeated-index entry to be $a+b$. For a two-qubit gate $D=4$, the Gram matrix has diagonal 16 and off-diagonal 4, its inverse has entries $1/15,-1/60$ respectively, and a mixed pair has overlaps $(8,8)$. Thus the backward twirl is
+\begin{equation}\label{eq:twirl}
+ 00\mapsto00,\qquad 11\mapsto11,\qquad 01,10\mapsto\tfrac25(00+11).
+\end{equation}
+An unequal update flips one site: choose fairly between the two alternatives and multiply the mass by $4/5$. Identity gates do nothing.
+
+\subsection{The mass reaching the mask}
+\begin{lemma}[Upper layers]\label{lem:mass}
+After the upper retained twirls, write the test as $\sum_s w(s)S_s$. Then $w(s)\ge0$ and $\sum_s w(s)\le\exp(2^{-60}N)$, uniformly in the output regions just described.
+\end{lemma}
+\begin{proof}
+With inner product $4^{-N}\Tr(X^*Y)$, $\langle S_s,S_v\rangle=2^{-|s\triangle v|}$. The output test has inner product at most one with every $S_v$: at a measured site $\frac23(1+1/2)=1$. At any intermediate step, move the twirls in reverse order onto $S_v$. By \eqref{eq:twirl} their coefficients are nonnegative with sum at most one. Thus at every step of propagation from the output the coefficients obey
+\begin{equation}\label{eq:overlap}
+ 0\le w(v)\le\sum_s w(s)2^{-|s\triangle v|}\le1 .
+\end{equation}
+This pointwise bound will count the histories that ever reach a configuration with few disagreements.
+
+Remove strips of width $h+1$ from all four sides of each complete block of $R$. The remaining rectangles are connected and nonempty. Their internal edges are all updated once in every four-layer period. At a period's start charge each disagreeing internal edge to the first flip of an endpoint before its update, or to its own unequal update if neither endpoint has flipped. Each unequal update bears at most five charges: at most four incident edges and, conservatively, the update itself. An endpoint flip caused by a gate leaving a rectangle is included.
+
+If more than $\delta N$ internal edges disagree at the start of \emph{every} period, the total mass of such histories is bounded by $(4/3)^N(4/5)^{t\delta N/5}$. The first factor bounds the initial mass, and the fair choices are already probabilities. The high-disagreement logarithmic rate per site is
+\begin{equation}\label{eq:high}
+ \ln(4/3)-\tfrac{256}{5}\ln(5/4)<-11,\qquad t\delta/5=256/5 .
+\end{equation}
+Otherwise, at some period start the number of possible configurations is at most
+\[
+ C_N=2^{[4(h+1)/b+b^{-2}]N}\sum_{j\le\delta N}\binom{2N}{j} .
+\]
+The exponent counts free sites in the removed strips and one reference spin per inner rectangle. The set of disagreeing edges among fewer than $2N$ internal edges then determines all other spins. Write $H_2(y)=h_2(y)/\ln2$ for binary entropy in bits. For $0<y\le1/2$, $\sum_{j\le my}\binom mj\le2^{mH_2(y)}$ since every corresponding Bernoulli string has probability at least $2^{-mH_2(y)}$. Also $-(1-y)\ln(1-y)\le y$ by integration. Hence $2H_2(\delta/2)\le\delta(101+1/\ln2)<103\delta$. Including all $t$ possible times, $N\ge b^2$ gives
+\begin{equation}\label{eq:low}
+ \frac{\ln(2t C_N)}N\le(\ln2)\left[\frac{4(h+1)}b+b^{-2}+103\delta+109b^{-2}\right]<2^{-93}<2^{-60}.
+\end{equation}
+At each period start \eqref{eq:overlap} bounds the low-disagreement mass by $C_N$. Its descendants have no greater mass. A union bound over the $t$ starts therefore costs at most $tC_N$, even for histories visiting several such configurations. By \eqref{eq:high} and \eqref{eq:low}, each of the two contributions is less than half the claimed bound.
+\end{proof}
+
+\subsection{How a color mismatch pays for a wall}\label{sec:wall}
+Let $\omega$ be the state after the lower retained gates on $\sigma$. It is positive and has trace one. The independence of the two sets of gates and the swap test give, for the right side of \eqref{eq:localCS} before taking its square root,
+\[
+ 2^{|B\cap R|}\E\sum_u\Tr Y_u(\sigma)^2
+ =\sum_s w(s)\,\E_{\rm lower}\Tr[S_s(D\omega)^{\otimes2}] .
+\]
+Fix a spin set $s$ in this sum. The one-site identity $S_i=\frac12\sum_{P\in\{I,X,Y,Z\}}P\otimes P$ follows by its action on the four basis vectors. Moving the two copies of the \emph{same} self-adjoint mask onto $S_s$ gives
+\begin{equation}\label{eq:square}
+ \Tr[S_s(D\omega)^{\otimes2}]
+ =2^{-|s|}\sum_{\supp P\subseteq s}\chi(P)(\Tr P\omega)^2\le\Tr\omega_s^2\le1 .
+\end{equation}
+Here $\chi^2=\chi$ and all squares are real and nonnegative, including those involving the Hermitian $Y$ matrix. The normalization uses $|s|$, not $N$. This is where positivity is available. In the swap basis the part with support exactly $D'\subseteq s$ instead contains $2^{-|s|}\prod_{i\in D'}(2S_i-I)$. Taking absolute values there replaces a cancellation $2-1$ by $2+1$ per site. We use \eqref{eq:square} to classify $s$ before removing any constraints.
+
+A specified high block ($\ell_Q=1$) with $|s\cap Q|<|Q|/16$ gives zero. A low block with $|s\cap Q|\ge3|Q|/4$ will be called \emph{paid}. The number of allowed words on such a block is at most $\sum_{j<|Q|/16}\binom{|Q|}j3^j\le2^{|Q|/2}$, since the exponent per site in bits is
+\begin{align}
+ H_2(1/16)+\tfrac1{16}\log_2 3
+ &=\frac{64\ln2+\ln3-15\ln15}{16\ln2}\notag\\[-2pt]
+ &\in[0.436350222912,0.436350222913]\subset(0,1/2) .\label{eq:paid}
+\end{align}
+The strict comparison also follows from $3\cdot16^{16}<2^8\cdot15^{15}$. Let $U_0$ be the swapped sites in all paid blocks, $V=s\setminus U_0$. For a fixed word $P_0$ on $U_0$, the operator $H_0=\Tr_{U_0}[(P_0\otimes I)\omega_s]$ is Hermitian by cyclicity on the traced subsystem. Orthogonality of the Pauli basis gives
+\[
+ 2^{-|V|}\sum_{P_V}\big(\Tr[(P_0\otimes P_V)\omega_s]\big)^2
+ =\nm{H_0}_2^2\le\nm{H_0}_1^2
+ =\sup_{\nm{K}_\infty\le1}|\Tr[(P_0\otimes K)\omega_s]|^2\le1.
+\]
+Thus the remaining factor $2^{-|U_0|}$ and the word count give a simultaneous bound $\prod_{Q\ \mathrm{paid}}2^{-|Q|/4}$, without a dimension cost for $V$.
+
+Now consider adjacent specified blocks of different colors, with neither a zero nor a paid block. Their union is a rectangle with both side lengths between $b$ and $4b$. At the mask the high block supplies at least $b^2/16$ swaps and the low block more than $b^2/4$ identities. Drop all constraints in \eqref{eq:square}, recovering the unmasked purity, and average the independent lower gates using \eqref{eq:twirl}. During backward layers $20b+1,\ldots,24b$ all internal bonds of the rectangle, including the seam, are present in each of $b$ periods. These layers lie beyond the auxiliary replacements and within the protected region.
+
+If the count of either spin at some period start has fallen below $b^2/32$, at least $b^2/32$ flips have occurred since the mask. Otherwise there are at least $b/128$ disagreeing internal edges at the start of each period. Indeed, this many mixed rows suffice; fewer mixed rows hold fewer than $(b/128)4b=b^2/32$ sites, so pure rows of both colors exist and each column changes spin. The five-charge argument now gives at least $b^2/640$ unequal updates. For vertex-disjoint block pairs a gate can touch at most two of the rectangles, so even double counting leaves $b^2/1280$ updates per pair. With $l$ such pairs, every history incurs a factor at most $(4/5)^{lb^2/1280}$ in addition to its fair-choice probability. The final spin test against $\sigma^{\otimes2}$ is a purity at most one.
+
+\begin{lemma}[Cost per specified interface]\label{lem:cost}
+Suppose a mask specifies $k\ge1$ distinct unequal-color coarse bonds, with $N\le2^{17}kb^2$. Bonds to fixed exterior colors are allowed if each forces payment or zero and the augmented graph has maximum degree four. The contribution of this mask to $\E_U F$ is at most $e^{-ak}$, with $a=b^2/2^{19}=2^{401}$. The same estimate for $k=1$ holds for a single forced paid block with this size bound.
+\end{lemma}
+\begin{proof}
+Greedily select vertex-disjoint bonds. Each selection removes at most seven edges in a graph of degree four, so at least $k/7$ pairs remain in the matching. For each nonzero spin configuration at least $k/14$ pairs have a paid block, or at least $k/14$ incur the lower wall cost. In the second case we drop the entire mask only after identifying these pairs. No sum over subsets of pairs is needed. By Lemma~\ref{lem:mass} the square of the right side of \eqref{eq:localCS} is at most
+\begin{equation}\label{eq:cost}
+ e^{2^{-60}N}\max\{2^{-kb^2/56},(4/5)^{kb^2/(14\cdot1280)}\}\le e^{-2^{-18}kb^2} .
+\end{equation}
+Indeed, the upper-layer loss per $kb^2$ is at most $2^{-43}$ and the net rate satisfies
+\begin{align}
+ \min\left\{\frac{\ln2}{56},\frac{\ln(5/4)}{14\cdot1280}\right\}-2^{-43}
+ &\in[0.000012452206,0.000012452207]\notag\\[-2pt]
+ &\subset(2^{-18},\infty).\label{eq:wallrate}
+\end{align}
+Even $\ln(5/4)>1/5$ suffices for the strict inequality. A forced paid block alone gives the stronger factor $2^{-b^2/4}$ before taking the root. Take one square root and use the exterior weights of Section~\ref{sec:local}.
+\end{proof}
+
+\subsection{A directed boundary identity}
+Draw the common side of every pair of differently colored coarse squares, with color 1 on the right. At a four-valent vertex pair the half-edges by turning around the color-1 squares. At all interior vertices incoming and outgoing segments balance. The result is a collection of closed curves and directed perimeter-to-perimeter arcs; vertices can be revisited, but edges cannot. Traverse the perimeter clockwise between chosen side midpoints of perimeter blocks $Q_a,Q_c$. At every change record the color before minus the color after. The sum is $\ell_a-\ell_c$. A segment entering the grid starts at a $1\to0$ change, and one leaving ends at a $0\to1$ change. Thus arcs with both endpoints on the interval cancel. Sum over candidate directed arcs $\gamma$ with just one endpoint there, assigning $s_\gamma=+1$ for a start there and $-1$ for an end there. Pointwise on colorings,
+\begin{equation}\label{eq:arc}
+ 1=\one_{\ell_a=0}+\one_{\ell_c=1}+
+ \sum_\gamma s_\gamma\one_{\gamma\ \mathrm{occurs}} .
+\end{equation}
+An arc event of length $k$ can be refined into at most $2^{4(k+1)}$ color specifications: record all incident blocks at each vertex, which determines even the ambiguous turns. Nothing elsewhere is specified. This is a linear identity, not a probabilistic independence assumption about distant loops.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.61cm,y=.54cm,>=stealth]
+ \fill[inkblue!18] (0,0)--(4,0)--(4,2)--(3,2)--(3,4)--(4,4)--(4,6)--(0,6)--cycle;
+ \fill[inkblue!18] (5,5) rectangle (6,6) (5,1) rectangle (6,2);
+ \fill[inkblue!36] (0,0) rectangle (1,6);
+ \fill[black!6] (7,0) rectangle (8,6);
+ \draw[step=1,black!35,thin] (0,0) grid (8,6);
+ \draw[inkblue,thick,dashed] (1,0)--(1,6) (7,0)--(7,6);
+ \draw[warm,very thick,->] (4,6)--(4,4)--(3,4)--(3,2)--(4,2)--(4,0);
+ \draw[inkblue,thick,->] (6,6)--(6,5)--(5,5)--(5,6);
+ \draw[inkblue,thick,->] (5,2)--(6,2)--(6,1)--(5,1)--(5,2);
+ \node[above,warm] at (4,6) {$+$};\node[above] at (5,6) {$-$};\node[above] at (6,6) {$+$};
+ \node[below] at (.5,0) {$1$};\node[below] at (7.5,0) {$0$};
+ \begin{scope}[shift={(11,1)},x=1.05cm,y=1.05cm]
+ \fill[inkblue!18] (0,0) rectangle (1,1) (1,1) rectangle (2,2);
+ \draw[step=1,black!40] (0,0) grid (2,2);
+ \draw[inkblue,thick,<-] (1,0)--(1,.77) arc (0:90:.23)--(0,1);
+ \draw[inkblue,thick,<-] (1,2)--(1,1.23) arc (180:270:.23)--(2,1);
+ \node at (.48,.48) {$1$};\node at (1.52,1.52) {$1$};
+ \node at (1.52,.48) {$0$};\node at (.48,1.52) {$0$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Left: the two virtual columns impose a net change of one along the top. The short return arc contributes opposite signs, and the closed loop contributes nothing. Only the spanning arc must be specified. Right: at a saddle the two strands turn around the filled squares.}\label{fig:wall}
+\end{figure}
+
+\paragraph{Two perimeter blocks.}
+Use the auxiliary model with $A=Q_a,C=Q_c$. At the mask all spins in $Q_a$ are swaps and all in $Q_c$ identities because $h<20b$, the boundaries were disconnected, and equal spins are fixed by the twirl. The first term in \eqref{eq:arc} is paid and the second vanishes. For an arc, $R$ requires at most $4(k+1)53^2$ blocks plus the two unmeasured blocks. For strips below, the latter number is replaced by $2M\le2k$. In both cases
+\[
+ N/(kb^2)\le4(8\cdot53^2+2)=89896<2^{17}.
+\]
+The single paid term also satisfies this bound for $k=1$.
+
+The number of starting positions need not grow with $M$. On a square the shorter perimeter path between two points has length at most twice their Manhattan distance: use the common side or common corner for equal or adjacent sides and the half-perimeter bound for opposite sides. For a contributing arc this path crosses one of the two interval cuts. Thus an endpoint lies within perimeter distance $2k$ of one cut, giving at most $2(4k+4)$ candidate positions, allowing midpoint cuts at corner blocks. Starting at the endpoint on the interval (tracing backwards if necessary), the first step is inward; there are at most three nonreversing choices thereafter. Even allowing either orientation, a common upper bound including the refinements is
+\begin{equation}\label{eq:count}
+ 100(k+1)\,3^k\,2^{4(k+1)} .
+\end{equation}
+
+\paragraph{Strips without modified gates.}
+Adjoin a column of virtual blocks fixed to 1 on the left and one fixed to 0 on the right. The change along the top is one. There are no side endpoints, so only arcs from top to bottom contribute, with $k\ge M$ and at most $M+1$ top starting positions (Figure~\ref{fig:wall}). Equation~\eqref{eq:count} covers this case too. Within $h$ layers at most $h$ columns in either strip can be invaded from its inner seam. The swap fraction in each left block is at least $1-h/b=1-2^{-100}>3/4$; in each right block it is at most $2^{-100}<1/16$. A disagreement with the left virtual column therefore forces payment, and one with the right gives zero. Virtual bonds participate in the same matching, but add no physical sites.
+
+\paragraph{Summing all lengths.}
+Reserve half of the exponent of Lemma~\ref{lem:cost}. With $r_0=48/2^{32}$ and $a/2>32\ln2$,
+\begin{align}
+ \sum_{k\ge1}100(k+1)\,3^k\,2^{4(k+1)}e^{-ak/2}
+ &\le1600\sum_{k\ge1}(k+1)r_0^k=1600\frac{r_0(2-r_0)}{(1-r_0)^2}\notag\\
+ &=\frac{2576980363200}{72057592427315209}.\label{eq:infinite}
+\end{align}
+For the auxiliary pair the sum bounds all arc contributions. Adding $e^{-a}\le2^{-32}$ for the separate paid term still gives $\E_U F<10^{-4}<1/8$. For strips there is no separate term. The reserved factor is at most $e^{-aM/2}\le e^{-bL/2^{21}}$ because $M\ge L/(2b)$. This proves \eqref{eq:strip} with slack by \eqref{eq:F}.
+
+\subsection{Localizing entanglement on specified qubits}\label{sec:extract}
+Each block has diameter at most $4b-4$, so the stated distance ensures distinct perimeter blocks. Return to the auxiliary ensemble without appended rotations. The last $20b$ layers act as $V_a\otimes V_c\otimes V_{\rm ext}$ on the two blocks and the exterior. This is a tensor-product statement about the terminal evolution and independence of the gate draws, \emph{not} statistical independence of the inputs to the blocks and exterior. The exterior measurement can steer the blocks. Move $V_a,V_c$ after the exterior measurement. Conditional on the earlier gates, $V_{\rm ext}$ and a positive-weight outcome, the block pair is pure and the internal gates still have their independent Haar laws. Neither the exterior probability nor the block Schmidt spectrum depends on $V_a,V_c$. With $X=\nm{\rho_{Q_a}}_2$ on that state, $\Prob(X>1/2)\le2\E X<1/4$ in the joint law of gates and exterior outcomes.
+
+\begin{lemma}[Product projections]\label{lem:det}
+For a bipartite pure state of two groups of qubits that is not a product across the groups, there is a site in each group and a product projection on all other sites leaving a nonzero entangled two-qubit vector.
+\end{lemma}
+\begin{proof}
+Contract the amplitudes with covectors $(1,x_i)$ and $(1,y_j)$ in the respective groups, obtaining a nonzero multiaffine polynomial $P(x,y)$. If every mixed minor $PP_{x_i y_j}-P_{x_i}P_{y_j}$ were zero, each logarithmic derivative $P_{x_i}/P$ would be independent of $y$, by differentiation in characteristic zero. Indeed a reduced rational function of one variable with zero derivative is constant, by coprimality of numerator and denominator. Choose $y_0$ with $P(x,y_0)\not\equiv0$. Then $P(x,y)/P(x,y_0)$ has all $x$ derivatives zero, so $P$ factors across the groups, contrary to the hypothesis. For a nonzero minor write $P=A+Bx_i+Cy_j+Dx_iy_j$; the minor is $AD-BC$, independent of $x_i,y_j$. Evaluate the other variables where it is nonzero and normalize their covectors. This is the determinant of the retained coefficient matrix up to a nonzero scalar.
+\end{proof}
+
+On the good event $X\le1/2$, apply Lemma~\ref{lem:det}. In each block route the selected site to the required qubit by SWAPs, permuting the desired projections accordingly. The two routes run in parallel. A shortest path has at most $4b-4$ edges and the next prescribed edge is available within four layers. One more period implements all single-site rotations for the projections: at each site use an incident internal bond, using a product gate when both endpoints select it. All unused gates may be identities. The required physical layer count is at most
+\begin{equation}\label{eq:routing}
+ 4(4b-4)+4\le20b\le d_0 .
+\end{equation}
+The nonvanishing determinant gives positive probability and nonzero entanglement on one branch, hence on an open set of internal gates of positive Haar measure. Positivity of Haar measure on nonempty open sets follows by covering the compact group with finitely many translates.
+
+The internal Haar mean of $1-\nm{\rho_{a|z}}_2$, averaged also over internal outcomes, is continuous in the block-pair vector: its integrand after summing branches is $1-\sum_z\nm{X_z}_2$, without denominators. It is strictly positive on the compact set of normalized vectors satisfying $X\le1/2$. There are only finitely many block shapes, sites and matching phases in the terminal segment. Taking a minimum gives a common $\eta>0$; no compactness in the total depth is needed.
+
+Finally restore the $K\le K_{\max}=320b^2$ removed gates (at most $16b$ per layer for the two blocks). Constraining each to operator-norm distance at most $\xi=\eta/(16K_{\max})$ from identity has probability at least $v=\mu(B_\xi(I))^{K_{\max}}>0$, leaving all other draws unchanged. Replacing one unitary by another within $\xi$ changes the output trace norm by at most $2\xi$, by adding and subtracting one mixed product and using contractivity. After recording the outcomes and tracing out $c$, the block-diagonal trace norm controls the sum of all branch two-norm differences. Thus the change in $F$ for the two sites is at most $2K\xi\le\eta/8$, not multiplied by the number of outcomes. On the event the mean deficit is at least $3\eta/4-\eta/8$; off it the deficit is nonnegative. Hence $\E_{U,z}(1-\nm{\rho_{a|z}}_2)\ge v\eta/2$. Since $S(\rho)\ge2(1-\nm{\rho}_2)$, this proves Theorem~\ref{thm:born}(ii) with $c_0=v\eta$.
+
+\section{From latent flags to conditional decay}\label{sec:flags}
+
+The challenge with noise is not merely to disconnect a circuit. Learning the measurement results can correlate the random choices that disconnected it. We first give a criterion that handles this posterior dependence. Section~\ref{sec:blocks} will construct the required flags without changing the output state.
+
+\subsection{Two posterior copies and the graph of their OR}
+Consider a finite graph $G$ with independent Bernoulli flags of density $q$ (here $q$ denotes an opening probability, not the local Hilbert-space dimension). In the site model the open set $f$ induces $G[f]$. Each vertex carries a group of output qubits; closed vertices have independent completely mixed outputs. In the edge model the vertices are fixed, possibly with no output, and $f$ specifies open edges. Suppose that given $f$ the state is a tensor product over open components, each factor determined by its component and closed boundary. Product measurements and tracing out outputs preserve this structure for fixed flags. In particular the likelihood of $z$ factors as well. The flags themselves are not observed.
+
+For two flag samples $f,g$ take the coordinatewise OR first. In the site model the graph for connectivity is always
+\begin{equation}\label{eq:OR}
+ G[f\cup g],\qquad E(G[f\cup g])=\{ij\in E(G):i,j\in f\cup g\} .
+\end{equation}
+This includes edges with endpoints opened by different copies. In the edge model take all edges of the OR on the fixed vertex set. We write $A\leftrightarrow C$ when a component meets the vertices carrying both sets, including a shared open vertex. A connecting site must be open in at least one copy. A site closed in both has a fixed product output.
+
+\begin{lemma}[Posterior exchange]\label{lem:exchange}
+Draw $z$ from its actual distribution and, conditional on $z$, draw $f,g$ independently from the posterior. Then
+\begin{equation}\label{eq:exchange}
+ T\le2\Prob_{z,f,g}(A\leftrightarrow C\text{ in the OR graph}).
+\end{equation}
+The conditional version holds after fixing a common set of revealed flag values in both copies. One may also replace $A$ by one unrevealed binary flag at position $v$. In that case the bad event is that $v$ connects to $C$ in the OR graph, counting either endpoint for an edge flag.
+\end{lemma}
+\begin{proof}
+Fix $z$ and any common revealed values with positive probability. Write $\nu$ for the conditional flag law and use a superscript for the state conditional also on a complete flag sample. Independence of the two draws gives
+\[
+ \rho_{AC}-\rho_A\otimes\rho_C
+ =\sum_{f,g}\nu(f)\nu(g)\big(\rho^f_{AC}-\rho^f_A\otimes\rho^g_C\big).
+\] Off the bad event, exchange the two samples inside all OR components touching $C$. Their exterior neighbors in the site model, or cut edges in the edge model, are closed in both copies. The OR is unchanged. The operation is an involution preserving the product of the independent prior weights, the product of the two likelihoods by component factorization, and all common revealed values. For an edge component exchange the internal edge flags, including internal closures. All factors carrying $C$ are exchanged, apart from fixed closed-site outputs, and those carrying $A$ are unchanged. Indeed, if the exchanged pair is $(f',g')$, then $\rho^{f'}_{AC}=\rho^{f'}_A\otimes\rho^{f'}_C=\rho^f_A\otimes\rho^g_C$ off the bad event. Reindexing just the first term by the involution cancels the second there. For a flag at $v$ the same reasoning leaves its value unchanged; a doubly closed site has equal values anyway. The two remaining unnormalized positive terms each have trace the bad-event probability. Apply the triangle inequality and average.
+\end{proof}
+
+\begin{remark}[A two-site obstruction to taking the union of edge sets]\label{rem:or}
+The alternative $G[f]\cup G[g]$ can make \eqref{eq:exchange} false. On adjacent sites let $q=1/10$, and let outputs $A,C$ each have $D=16$ values, uniform if closed and identically zero if open. A marker $Z$ with $M_0=1024$ possible values at the first site is independently uniform unless both sites open, in which case it is zero. These are product outputs conditional on the flags and obey the component rule. This example concerns the criterion, not a particular noisy circuit. Put $p_0=\Prob(Z=0)=q^2+(1-q^2)/M_0$. For $Z\ne0$ the two single-open patterns each have posterior probability $q/(1+q)$ and double opening is impossible. The open-indicator covariance is $-(q/(1+q))^2$. The output joint law minus the product of its marginals is that covariance times two tensor factors, each a point mass minus uniform. Consequently
+\[
+ T\ge(1-p_0)\left(\frac q{1+q}\right)^2(2-2/D)^2
+ =\frac{7533}{262144}>\frac{1123}{51200}=2p_0 .
+\]
+The union of the two already induced edge sets connects only if at least one copy is doubly open, hence only at $Z=0$. Its proposed right side is at most $2p_0$. At $Z\ne0$ exchanging the second site of $10,01$ would give $11,00$ of zero likelihood. In \eqref{eq:OR}, $10,01$ is connected and is never exchanged on the good event. More explicitly, at fixed $Z$ write $a,b,c,d$ for the posterior weights of $00,10,01,11$. The connection probability is $2d-d^2+2bc$ with the OR rule and only $2d-d^2$ with the incorrect rule. The conditional trace norm is $|ad-bc|(2-2/D)^2$. At $Z=0$ the four weights are proportional to $((1-q)^2,q(1-q),q(1-q),M_0q^2)$; otherwise set the last entry to zero and renormalize. Thus, averaging the two cases, the incorrect bound, actual norm and correct bound are respectively
+\[
+ \frac{611}{28075}<T=\frac{4602663}{147193856}<\frac{1529}{28075} .
+\]
+\end{remark}
+
+\subsection{Revealing just the components needed for information}
+A large trace distance forces information, but the reverse bound can lose a volume factor. To avoid that loss, reveal the component structure one bit at a time. Starting from the vertices carrying $A$, use a deterministic queue to explore every open component touching $A$, including queries of the closed boundary. In the site version query a starting site before exploring its neighbors. In the edge version inspect the incident edges at each reached vertex, adding the other endpoints of open edges to the queue. Never query twice. Let $H$ record the answers in order, padding by constants after stopping. Questions are determined by the earlier answers. We may add this classical record on the $A$ side and use the chain rule, with $Z=Z_B$:
+\begin{align}
+ J&\le I(AH:C\mid Z)=I(H:C\mid Z)+I(A:C\mid ZH),\label{eq:record}\\
+ I(A:C\mid ZH)&\le 2\ln2\sum_{a\in A}\Prob_f(a\leftrightarrow C).\label{eq:single}
+\end{align}
+Indeed, conditional on the record, each explored component and its closed boundary is fixed. Its factor after measuring $Z$ is unchanged by mixing over the unknown flags. Components missing $C$ can be removed, and the remaining mutual information is bounded by twice the log dimension of the remaining $A$ qubits. Averaging over the actual history and outcomes gives the single-copy \emph{prior} in \eqref{eq:single}.
+
+For each possible prehistory $h$ (outcome $z$, earlier answers and step number) let $w_h$ be its unconditional probability and $b_h$ the bad-event probability for the next flag $v$ and $C$ in two independent posteriors given $h$. Conditional mutual information for this binary answer is at most $5\sqrt{T_v(h)}\le5\sqrt{2b_h}$ by Lemma~\ref{lem:continuity} and Lemma~\ref{lem:exchange}. Expand $I(H:C\mid Z)$ by the chain rule. Write $P_v=\sum_{h:\,\mathrm{next}=v}w_h$ and $B_v=\sum_{h:\,\mathrm{next}=v}w_h b_h$. The prehistories leading to a query at $v$ are disjoint since $v$ is never queried twice. Thus $0\le B_v\le P_v\le1$. Weighted Cauchy--Schwarz gives, with all sums here restricted to these prehistories,
+\begin{equation}\label{eq:history}
+ \sum_h w_h\sqrt{2b_h}\le\sqrt{2\Big(\sum_h w_h\Big)\Big(\sum_h w_h b_h\Big)}
+ =\sqrt{2P_vB_v}\le\sqrt{2\min(P_v,B_v)} .
+\end{equation}
+In particular
+\begin{equation}\label{eq:queries}
+ I(H:C\mid Z)\le5\sqrt2\sum_v\sqrt{\min(P_v,B_v)} .
+\end{equation}
+There is no factor counting possible histories.
+
+\paragraph{Domination without treating a posterior as a prior.}
+Assume that, given $z$ and all other flags, each flag has posterior opening probability at most $q_*$ whenever the conditioning is defined. The same holds under partial conditioning by averaging. First generate a complete $f,Z$ from their true joint distribution. Conditional on reaching $h$, $f$ has just the required posterior: the deterministic queue imposes no constraints beyond the recorded values. For fixed $v$ prepare independent uniforms $U_i$, independent of $(f,Z)$, before deciding if $v$ will be queried. At its query draw $g$ by copying previously revealed values, then using the $U_i$ in a fixed order to draw the other coordinates by conditional probabilities. Thus, on that history,
+\begin{equation}\label{eq:couple}
+ f\cup g\subseteq f\cup\{i:U_i\le q_*\},\qquad u=1-(1-q)(1-q_*).
+\end{equation}
+The copied bits are covered by $f$ itself. Use monotonicity of connectivity, then discard the query event, and finally sum out $Z$. Now $f$ has its independent prior, and the right-hand field is independent Bernoulli of density $u$. Hence $B_v$ is at most the probability that $v$ connects to $C$ in this field. The same domination applies to \eqref{eq:exchange} without past queries. This controls a joint probability, not a bad-event probability conditional on reaching $v$. We need not generate a common second sample for different $v$.
+
+\subsection{Turning pointwise estimates into a boundary prefactor}
+For $a>0$ put $V(a)=1+4\sum_{k\ge1}k e^{-ak}\le1+4/a^2$, by the geometric series and $e^{a/2}-e^{-a/2}\ge a$. An $\ell_1$ sphere of radius $k\ge1$ has at most $4k$ sites. Consequently
+\begin{align}
+ \sum_{x\in\Lambda}e^{-a(\dist(x,A)+\dist(x,C))}
+ &\le V(a/2)\sum_{y\in A}e^{-a\dist(y,C)/2}\notag\\
+ &\le V(a/2)^2|\partial A|e^{-ar/4}.\label{eq:area}
+\end{align}
+Assign $x$ to a nearest $y\in A$, use half the exponent for $\dist(y,C)$ by the triangle inequality and half for $\dist(x,y)$. From $y$ follow a shortest path to $C$ and take the vertex $z\in\partial A$ before its first exit from $A$. Then $\dist(y,C)\ge\dist(y,z)+r$. Summing to each such $z$ even gives $e^{-ar/2}$ in the second line. The weaker displayed rate suffices.
+
+\subsection{A direct check at strong noise}\label{sec:wire}
+An application with edge flags illustrates why the density in \eqref{eq:couple} matters. For $0<p<1$ use the identity or replacement decomposition in \eqref{eq:noise} on wires \emph{between} layers. Vertices are gates, including one-site idles. Open wires transmit with probability $q=1-p$; closed wires trace and supply an independent $I/2$. Absorb final noise into the output channels. The product input gives component factorization. Since replacement is the average of four Pauli conjugations, including the identity, every positive readout has open likelihood at most four times its closed likelihood, even with a reference system. Bayes' formula and \eqref{eq:couple} give
+\begin{equation}\label{eq:wire}
+ q_* = \frac{4(1-p)}{4-3p},\qquad u=1-\frac{p^2}{4-3p} .
+\end{equation}
+The degree is at most four, so a simple path, after its first edge, has at most three choices. If $3u<1$, equivalently $p>\sqrt{11/3}-1$, the probability of an open simple path of length at least $k$ from any vertex is at most a constant times $(3u)^k$, uniformly in depth.
+
+To see the area bound explicitly, index a query wire by site $x$ and time distance $j$ from output. Reaching it requires a path from $A$ of length at least $\max(j,\dist(x,A))-2$, since a gate moves at most one lattice step. Connecting either endpoint to $C$ requires the analogous length with $C$. Count backwards from the wire's two endpoints; one need not count starting sites of $A$ or $C$. Since $\sqrt{\min(s,t)}\le(st)^{1/4}$, \eqref{eq:queries} has summands bounded by a constant times $e^{-a(j+\dist(x,A)+\dist(x,C))}$ for some $a>0$. Sum over time, then use \eqref{eq:area}. For \eqref{eq:exchange} and \eqref{eq:single} sum from each $a'\in A$ directly. A path of length zero at the same output gate changes only the constant. This proves \eqref{eq:markov} at all depths in this strong-noise range.
+
+\begin{remark}[A depth-dependent sufficient test]
+One may count nonbacktracking walks more closely. For $d\ge2$ let $B_d$ have states $(i,j)$, $1\le i,j\le d$, $|i-j|=1$, and transition to $(j,l)$ of weight $1+\one_{l\ne i}$. Continuing in time permits two wires, reversing at most one. Thus the walk majorant $\sum_{k\ge0}(uB_d)^k$ converges for $u\lambda_d<1$, where $\lambda_d$ is the spectral radius of $B_d$. Indeed, triangularizing a finite matrix shows that its powers decay exponentially when all eigenvalues have modulus below one (a fixed polynomial factor is harmless); otherwise the powers cannot tend to zero on an eigenvector. This proves the convergence boundary for the nonnegative matrix majorant, not for the physical correlations. The rows sum to at least one, so $B_d^k\one\ge\one$ and $\lambda_d\ge1$. With $a_d=1-1/\lambda_d$, the strict condition reads
+\[
+ p>p_{\rm gate}(d)=\frac{\sqrt{9a_d^2+16a_d}-3a_d}{2} .
+\]
+At $d=2$ the threshold is zero; $d=1$ is a product over gates. At fixed $d$ in the strict range, slightly increasing $u$ while keeping convergence gives exponential tails and the same area argument. These tests are sufficient, not necessary. On a fixed-width strip a further check is that closing all $W(d-1)$ interlayer wires of an interior column blocks crossing it. In the dominating field this has probability $(1-u)^{W(d-1)}$, independently on spaced columns. Hence crossing probabilities decay at fixed width $W$ and depth, but this estimate is not uniform in width.
+\end{remark}
+
+\section{Building a positive sparse decomposition at large depth}\label{sec:blocks}
+
+The direct wire bound fails at small $p$. Instead we will prove that the actual output admits another representation, as a mixture over independently opened \emph{spatial blocks}. The opening probability decreases with depth. To establish positivity we first need operator-norm estimates that remain useful when many blocks are specified.
+
+\subsection{A Pauli hypercontractive estimate with constants}\label{sec:hyper}
+On $M'$ wires let $\tau=2^{-M'}\Tr$, $\nm{X}_{q,\tau}=\tau(|X|^q)^{1/q}$ and $E_i$ be normalized trace at one qubit followed by extending with identity. Define
+\[
+ \cL=\sum_i(\id-E_i),\qquad P_t=e^{-t\cL},\qquad P_t(P)=e^{-t\wt(P)}P
+\]
+for Pauli words $P$, whose weight is the number of nonidentity letters. Thus $P_t=\cD_{1-e^{-t}}^{\otimes M'}$ is positive and unital for real $t\ge0$. Below, $q$ denotes a norm exponent. For positive $Y$, set $\Ent_\tau(Y)=\tau(Y\ln Y)-\tau(Y)\ln\tau(Y)$.
+
+\begin{lemma}[From a fourth moment to all exponents]\label{lem:hyper}
+For $X\ge0$,
+\begin{equation}\label{eq:lsi}
+ \Ent_\tau(X^2)\le4\ln 3\,\tau(X\cL X).
+\end{equation}
+For Hermitian $X$, $q_0\ge2$ and $t\ge0$,
+\begin{equation}\label{eq:hyper}
+ \nm{P_t X}_{q(t),\tau}\le\nm{X}_{q_0,\tau},\qquad q(t)-1=(q_0-1)e^{t/\ln3} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{A complex $2\to4$ bound.} Write $X=\sum_P c_P P$, allowing complex coefficients. Orthogonality gives $\nm{X}_{2,\tau}^2=\sum_P|c_P|^2$. Encode each letter by its two binary $X,Z$ labels, ignoring phase. In $\tau[(Y^*Y)^2]$ for $Y=P_{\ln3}X$, a quartet contributes only if its labels XOR to zero, and the normalized trace of the product then has modulus one. Taking absolute values bounds the result by the fourth moment of the real Walsh polynomial with coefficients $|c_P|3^{-\wt(P)}$: products of independent fair signs have zero mean unless all labels cancel. Its expansion has nonnegative terms. A binary label of Hamming weight $w$ has $w\le2\wt(P)$, so one may enlarge the multiplier to $3^{-w/2}$.
+
+For one fair sign $\epsilon$,
+\[
+ \E(u+v\epsilon/\sqrt3)^4=u^4+2u^2v^2+v^4/9\le(u^2+v^2)^2 .
+\]
+For polynomials $u,v$ in the other coordinates the mixed term is bounded using $\E u^2v^2\le(\E u^4\E v^4)^{1/2}$. Thus the square of the fourth norm after damping is at most the sum of the corresponding squared fourth norms for the two coefficient halves. Induction gives the sum of squared original coefficients. We have proved $\nm{P_{\ln3}X}_{4,\tau}\le\nm{X}_{2,\tau}$.
+
+\emph{Interpolation and differentiation.} For $0\le\Re z\le1$ use $P_{z\ln3}$. On the left edge imaginary time is an isometry in two-norm; on the right it acts first, followed by the just-proved bound. For $0<u<1$, put $1/q(u)=1/2-u/4$ and let $q^*=q(u)/(q(u)-1)$. For any test $B=V|B|$ of normalized $q^*$-norm one, apply the strip maximum principle to
+\[
+ f(z)=\tau\!\left(|B|^{q^*(1/2+z/4)}V^*P_{z\ln3}X\right) .
+\]
+Zero eigenvalues stay zero. The testing powers have normalized two-norm one on the left and normalized $4/3$-norm one on the right: either norm raised to its defining exponent gives $\tau(|B|^{q^*})=1$. Trace duality bounds both edges by $\nm{X}_{2,\tau}$. For completeness, $f$ is bounded on the strip (finite spectral sums); apply the maximum modulus principle to $f(z)e^{\epsilon z^2}$ on rectangles of height tending to infinity, then let $\epsilon\downarrow0$. The principle follows locally from the first nonconstant Taylor term, which at an interior maximum would increase the modulus in some direction. At $u$ the power is one, so duality proves $\nm{P_{u\ln3}X}_{q(u),\tau}\le\nm{X}_{2,\tau}$.
+
+For $X>0$ take the right derivative of $q(u)^{-1}\ln\tau[(P_{u\ln3}X)^{q(u)}]$ at zero, where equality holds. Here $q(0)=2$, $q'(0)=q(0)^2/4=1$ and the derivative of $P_{u\ln3}X$ is $-(\ln3)\cL X$. Multiplication by $\tau X^2$ gives
+\[
+ \tfrac14\Ent_\tau(X^2)-(\ln3)\tau(X\cL X)\le0.
+\]
+This gives \eqref{eq:lsi}, with $4\ln 3\in[4.394449154672,4.394449154673]$. No optimality of this constant is required.
+
+\emph{Evolution of the exponent.} Each $E_i$ is the average of conjugation by the four single-qubit Paulis. In a spectral basis of $Y\ge0$, the transition weights $|P_{ab}|^2$ of each such conjugation are symmetric and doubly stochastic. Indeed, with $P$ ranging over the four Paulis at site $i$, symmetry gives
+\[
+ \tau(f(Y)\cL g(Y))=\frac{1}{8\cdot 2^{M'}}\sum_{i,P,a,b}|P_{ab}|^2
+ \big(f(y_a)-f(y_b)\big)\big(g(y_a)-g(y_b)\big).
+\] For $u\ge v\ge0$ and $q\ge2$, integral Cauchy--Schwarz yields
+\[
+ (u^{q/2}-v^{q/2})^2=\frac{q^2}{4}\left(\int_v^u x^{q/2-1}\,dx\right)^2
+ \le\frac{q^2}{4(q-1)}(u-v)(u^{q-1}-v^{q-1}).
+\]
+Consequently $\tau(Y^{q-1}\cL Y)\ge4(q-1)\tau(Y^{q/2}\cL Y^{q/2})/q^2$. Set $Y=P_t X$ and differentiate:
+\begin{align*}
+ (\tau Y^q)\frac{d}{dt}\ln\nm{Y}_{q,\tau}
+ &=\frac{q'}{q^2}\Ent_\tau(Y^q)-\tau(Y^{q-1}\cL Y)\\
+ &\le\frac{4q'\ln3-4(q-1)}{q^2}\tau(Y^{q/2}\cL Y^{q/2}).
+\end{align*}
+Here $\frac{d}{dt}\tau f(Y)=\tau(f'(Y)Y')$ for fixed powers on a positive spectrum follows by local power-series expansion about a scalar larger than half the maximum eigenvalue and cyclicity of trace. Choosing $q'=(q-1)/\ln3$ proves \eqref{eq:hyper} for positive definite inputs. Approximate zero eigenvalues by adding $\epsilon I$. For Hermitian $X$, positivity gives $-P_t|X|\le P_t X\le P_t|X|$. If $-B\le A\le B$, diagonalize $A$ and bound each $|a_i|^q$ by $\langle i|B|i\rangle^q\le\langle i|B^q|i\rangle$ by scalar convexity. This extends the estimate as stated.
+\end{proof}
+
+\paragraph{Interleaving arbitrary gates.}
+Assume $p\ne1$ and set $s=-\ln|1-p|>0$. For $p<1$ a full noise layer equals $P_s$. For $1<p\le4/3$ follow $P_s$ by $X\mapsto Y_{\rm Pauli}^{\otimes M'}X^T Y_{\rm Pauli}^{\otimes M'}$. It reverses the sign of each nonidentity letter and preserves all Schatten norms. Thus a weight-$w$ word has multiplier $(-e^{-s})^w=(1-p)^w$. This is a \emph{global} transpose, not a partial transpose or a proposed physical operation by itself. Unitary conjugations and their adjoints also preserve all these norms. Since \eqref{eq:hyper} can start at every $q_0\ge2$, any $a$ successive layers contract $2\to Q$ on Hermitian matrices, where
+\begin{equation}\label{eq:Q}
+ Q=1+e^{sa/\ln 3} .
+\end{equation}
+The reverse adjoint composition has the same property, hence the original layers also contract $Q/(Q-1)\to2$ by trace duality on the Hermitian real space.
+
+\subsection{Centered blocks and time-dependent cones}
+Partition each axis into intervals of length $2d$, truncating only the last interval. Form a graph $\mathcal G$ on the resulting blocks with adjacency including diagonals, of degree at most eight. Color blocks by the parities of their two block coordinates. Between nonadjacent blocks there is a full intervening interval in some axis, so their closest sites differ by at least $2d+1$ there. Their backward cones of depth $d$ are disjoint. In particular members of each of the four colors have mutually disjoint cones.
+
+For a set $X$ of blocks containing $n_X$ sites write $R_X=2^{n_X}\rho_X$ for its density relative to normalized trace. Let $\mathcal E_i$ now trace out a whole block $i$ with normalized trace and extend by identity. Omit identity extensions in the notation. Define
+\begin{equation}\label{eq:center}
+ W(S)=\prod_{i\in S}(\id-\mathcal E_i)R_S,\qquad W(\varnothing)=1,\qquad R_X=\sum_{S\subseteq X}W(S).
+\end{equation}
+The last equality follows by expanding $\prod_{i\in X}[\mathcal E_i+(\id-\mathcal E_i)]$ on $R_X$. For separated components of $S$ the marginal is a tensor product: dual propagation of product tests through the circuit uses disjoint gates and independent local noise, and expectations factor in the product input. Thus $W(S)$ also factors over connected components. This assertion would not follow for arbitrary entangled inputs.
+
+\begin{proposition}[Operator norm of the centered terms]\label{prop:W}
+Let $a=\lfloor d/3\rfloor$, $m=d-2a$ and use $Q$ from \eqref{eq:Q} for this $a$. Then
+\begin{equation}\label{eq:G}
+ \nm{W(S)}_\infty\le e^{-G|S|},\qquad G=\frac{sm}4-\ln2-\frac{32(\ln2)d^2}{Q} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Keep the union of the backward cones of the target blocks in $S$. Each is contained in a $4d\times4d$ box. Extend to a fixed set of $M'\le16d^2|S|$ wires by retaining idles, replacing irrelevant gates by identities, and keeping noise on every wire at every layer. This does not alter any test on the targets, by backwards propagation. A normalized-trace input density has $Q/(Q-1)$ norm at most $2^{M'/Q}$, by concentrating its whole trace on one eigenvalue. By dual hypercontractivity this bounds the two-norm after the first $a$ layers. In the last $a$ layers the two-norm controls the $Q$-norm, and conversion to operator norm costs another $2^{M'/Q}$. Normalized partial trace is positive and unital, hence contracts the operator norm on Hermitian inputs by order comparison with $\pm I$. Each final centering costs at most two.
+
+For the middle $m$ layers, let $C_i(j)$ be the set of wires \emph{after the gates and before the noise of layer $j$} needed by target block $i$ under the remaining circuit. Explicitly $C_i(d)=i$ as a set of sites, and $C_i(j-1)$ is $C_i(j)$ together with the partners of those sites in layer $j$. In each middle slice $j$ insert the diagonal Pauli projection retaining only words with at least one nonidentity letter in each $C_i(j)$, $i\in S$. To see why the result after centering is unchanged, expand in Pauli paths. If a word is identity on one such cone, each gate feeding the next cone has all its input wires there, so can output only identity on the relevant wires. Noise is diagonal. Induction to the end gives identity on $i$, killed by $\id-\mathcal E_i$. Other diagonal projections can delete paths but cannot make any of these zero paths contribute. A test only on the static final block would be invalid: a SWAP could move a letter into that block later.
+
+The largest color class in $S$ gives at least $|S|/4$ disjoint cones at each slice. A surviving word has weight at least $|S|/4$. Orthogonality of Pauli words therefore bounds each projected noise layer in two-norm by $e^{-s|S|/4}$; gates are isometries and the projections are contractions. This takes no absolute sum over path amplitudes. Together the three parts give
+\[
+ \nm{W(S)}_\infty\le 2^{|S|}2^{2M'/Q}e^{-sm|S|/4},
+\]
+which proves \eqref{eq:G}.
+\end{proof}
+
+\subsection{Positivity after inflating the centered terms}
+Set $t_*=e^{-sd/24}$. The two sufficient conditions we use are
+\begin{equation}\label{eq:criteria}
+ G\ge16\ln2+sd/24,\qquad sd\ge48\ln24 .
+\end{equation}
+By Proposition~\ref{prop:W} the first makes $\widetilde W(S)=t_*^{-|S|}W(S)$ small: $\nm{\widetilde W(S)}_\infty\le2^{-16|S|}$. Define $R_X^+=\sum_{S\subseteq X}\widetilde W(S)$. These matrices have normalized trace one and consistent marginals since tracing out any member of $S$ annihilates $W(S)$. Neither this observation nor smallness of individual terms alone permits treating them as probabilities.
+
+\begin{lemma}[Positive block states]\label{lem:positive}
+Under \eqref{eq:criteria}, for $i\in X$ the following inequalities hold in operator order, with identities extended to $X$:
+\begin{equation}\label{eq:sandwich}
+ \tfrac12 R^+_{X\setminus\{i\}}\le R_X^+\le\tfrac32 R^+_{X\setminus\{i\}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start with $R^+_\varnothing=1$ and induct on $|X|$. Group the difference according to the unique connected component $S$ containing $i$, using factorization in \eqref{eq:center}:
+\begin{equation}\label{eq:rec}
+ R_X^+-R^+_{X\setminus\{i\}}=
+ \sum_{\substack{i\in S\subseteq X\\S\ \mathrm{connected}}}\widetilde W(S)R^+_{X\setminus N[S]},
+\end{equation}
+where $N[S]$ includes $S$ and its neighbors. The latter factor $B=R^+_{X\setminus N[S]}$ is positive by induction and has disjoint support from $\widetilde W(S)$. Hence
+\[
+ -\nm{\widetilde W(S)}_\infty B\le B^{1/2}\widetilde W(S)B^{1/2}=\widetilde W(S)B
+ \le\nm{\widetilde W(S)}_\infty B .
+\]
+For $|S|=k$, delete at most $9k-1$ blocks from $X\setminus\{i\}$ and use the inductive \emph{lower} inequality in reverse to obtain $B\le2^{9k-1}R^+_{X\setminus\{i\}}$. There are at most $8^{2k-2}$ connected sets of size $k$ containing the root: choose a deterministic spanning tree and traverse it depth first, returning to the root in $2k-2$ steps. The visited set recovers the set. The relative two-sided error in \eqref{eq:rec} is therefore bounded by
+\begin{equation}\label{eq:polymer}
+ \sum_{k\ge1}64^{k-1}2^{-16k+9k-1}=\frac{2^{-8}}{1-2^{-1}}=\frac{1}{128}<\frac12 .
+\end{equation}
+This closes the induction without multiplying order inequalities by noncommuting factors.
+\end{proof}
+
+Open each block independently with probability $t_*$. Given the open set $X$, use density $R_X^+$ there, relative to normalized trace, and completely mixed states elsewhere. This is an identity for the original output: taking the mean includes each $\widetilde W(S)$ with probability $t_*^{|S|}$, restoring \eqref{eq:center}. It adds neither a physical channel nor fresh inputs. Since $\widetilde W(S)$ factors over separated sets, summing independently over subsets of each component shows that $R_X^+$ factors over components of $\mathcal G[X]$. For any positive measurement effect, \eqref{eq:sandwich} bounds the likelihood on opening one block by $3/2$ times the likelihood on closing it, with all other flags fixed. Bayes' rule therefore permits
+\begin{equation}\label{eq:posterior}
+ q_*=\frac{3t_*}{2+t_*}\le\tfrac32t_*,\qquad
+ u=1-(1-t_*)(1-q_*)\le3t_* .
+\end{equation}
+In particular the site graph in the two-posterior argument is the induced graph \eqref{eq:OR}.
+
+\subsection{Uniform spatial rate and depth cutoff}\label{sec:uniform}
+Let $D_A=D(v,A)$ be the minimum block-graph distance from $v$ to a block meeting $A$, and define $D_C$ similarly. A query at $v$ requires a simple path with at least $D_A$ open predecessors; $v$ itself need not be open. Count in reverse from $v$, at most $8^k$ walks of length $k$, with no multiplicity for the size of $A$. To connect to $C$ in the dominating site field, $v$ itself must also be open. By \eqref{eq:criteria}, $\theta=24t_*\le e^{-sd/48}\le1/24$. Use the prior for the query and \eqref{eq:posterior} for the connection:
+\begin{equation}\label{eq:paths}
+ P_v\le\sum_{k\ge D_A}(8t_*)^k\le2\theta^{D_A},\qquad
+ B_v\le\sum_{k\ge D_C}8^k(3t_*)^{k+1}\le2\theta^{1+D_C} .
+\end{equation}
+The extra one in the second exponent is essential even for $D_C=0$. By \eqref{eq:queries} and $\sqrt{\min(P_v,B_v)}\le(P_vB_v)^{1/4}$ the information cost per block is at most $10 e^{-sd(1+D_A+D_C)/192}$.
+
+Take one distinct representative $x$ in each block. A block walk of length $D_A$ puts $x$ within $4d(1+D_A)$ of $A$ in lattice distance. Therefore $\dist(x,A)+\dist(x,C)\le8d(1+D_A+D_C)$. Put $\sigma=\min(p,1)$ and $\alpha=\sigma/1536$; $s\ge\sigma$ also when $p>1$. Sum by \eqref{eq:area}. In \eqref{eq:exchange} use a union bound over $a'\in A$, and in \eqref{eq:single} use the single-copy field. Both connection probabilities from the block of $a'$ are at most $2\theta^{1+D(v,C)}\le2e^{-\alpha\dist(a',C)}$. These sums are bounded by \eqref{eq:area} restricted to $x\in A$. The coefficients for $T$ and $J$ are at most $4$ and $10+4\ln2$, respectively, before the common factor $V(\alpha/2)^2$. Thus valid choices in \eqref{eq:markov} are
+\begin{equation}\label{eq:constants}
+ c(p)=\alpha/4,\qquad C(p)=32(1+16/\alpha^2)^2 .
+\end{equation}
+Distinct representatives and the cost of opening the starting block avoid a hidden factor $d^2$. At $p=1$ the conclusion holds trivially.
+
+It remains to ensure \eqref{eq:criteria} for every depth beyond the cutoff. For $d\ge3$, checking the three residues modulo three gives $a\ge d/5$, $m\ge d/3$. As $1/\ln3>\ln2$, if $sd\ge432+48\log_2 d$, then
+\[
+ Q\ge2^{sd/5},\quad 32d^2/Q\le2^{5-432/5}d^{2-48/5}<1,\quad
+ sm/4-sd/24\ge sd/24\ge18>18\ln2 .
+\]
+Subtracting $\ln2$ and the volume term in \eqref{eq:G} leaves at least $16\ln2$; also $432>48\ln24$. For $d_c=2048u_p\log_2(2u_p)$, put $y=\log_2(2u_p)\ge1$. Then $\log_2 d_c=10+y+\log_2 y\le10+2y$ and $2048y>432+48(10+2y)$. For $x\ge d_c$, the derivative of $x/u_p-48\log_2 x$ is $1/u_p-48/(x\ln2)>0$. Since $s\ge1/u_p$, \eqref{eq:D} suffices at every larger depth, including after rounding. This proves the decay assertion of Theorem~\ref{thm:markov}.
+
+For comparison, both margins in \eqref{eq:criteria} increase strictly in $s$, and equality is admissible. The smallest $s$ certified by these conditions is of order $(\ln d)/d$: for $s\le(\ln d)/d$ one has $Q\le1+d$, so the negative volume term grows at least linearly while the positive term is at most logarithmic. For $0<p<1$ the corresponding sufficient rate $p=1-e^{-s}$ has the same order, since $se^{-s}\le1-e^{-s}\le s$. This describes a sufficient test, not a lower bound on the physical noise required for decay.
+
+\section{Classical sampling with a TV error budget}\label{sec:sample}
+
+Fix any order of the sites and write $P$ for the target classical law. At step $i$, take $A$ to be the current site, $B$ the earlier sites within distance $R_0$, and $C$ the other earlier sites. Discard future sites. Measure $A,C$ as well after forming \eqref{eq:T}. Trace-norm contraction under that measurement gives
+\begin{equation}\label{eq:step}
+ \E_{P(B,C)}\TV\big(P(A\mid B,C),P(A\mid B)\big)\le T/2 .
+\end{equation}
+Indeed the measured product comparator uses exactly the two marginals conditional on $B$. If $C$ is empty the left side is zero. Choose integer $R_0$ with $C(p)e^{-c(p)R_0}\le\varepsilon/n$ using \eqref{eq:constants}. Replace full-prefix transition kernels starting at the \emph{last} step and moving backwards. In each comparison the prefix still has its true distribution, and the common suffix is a stochastic contraction. Thus the errors add under the true prefix laws, without any guarantee needed on a particular rare history. Equation~\eqref{eq:step} costs at most $\varepsilon/2$ in total.
+
+\paragraph{Bit model and normalization.}
+Given a gate index and precision $k$, assume each real and imaginary entry is available as a dyadic within $2^{-k}$ in time polynomial in $n,d,k$, and likewise for $p$. The depth condition is a promise; the algorithm need not decide an equality involving a real input. Given $\lceil\log_2(1/\varepsilon)\rceil$, use the corresponding smaller or equal dyadic tolerance, still denoted $\varepsilon$. Increase $k$ until the approximation to $p$ minus $2^{-k}$ is positive, then cap this lower bound at one. Substitution for $\sigma$ in \eqref{eq:constants} gives rational $C_+\ge C(p)$ and $c_-\le c(p)$. Take $R_0=\lceil j/c_-\rceil$ with $j$ the least integer satisfying $2^j\ge n C_+/\varepsilon$. Since $e>2$, this suffices and gives $R_0=O_p(\ln(n/\varepsilon))$ for fixed $p$.
+
+At each visited near prefix $B=b$ compute the two joint masses $a=(P(A=j,B=b))_{j=0,1}$ to additive error at most
+\[
+ \varepsilon/(8n\,2^{|B|})\quad\text{per entry}.
+\]
+Clip negative values to zero, giving $b'$; let $s_a,s_{b'}$ denote the two sums. Then
+\begin{equation}\label{eq:normalize}
+ s_a\,\TV(a/s_a,b'/s_{b'})\le\nm{a-b'}_1 .
+\end{equation}
+For positive sums insert $b'$ between $a$ and $s_ab'/s_{b'}$ and use $|s_a-s_{b'}|\le\nm{a-b'}_1$. At zero estimated sum take any kernel; zero true mass costs nothing. Summing over possible near prefixes in the analysis costs at most $\varepsilon/(4n)$ per step. It is not necessary to enumerate them in the algorithm. Round the resulting binary probability down to a multiple of $2^{-k'}$, $k'=\lceil\log_2(4n/\varepsilon)\rceil$, and compare with a uniform $k'$-bit integer on the same scale. This costs at most $\varepsilon/(4n)$ in TV. Applying the same backward comparison to the combined approximation, with a triangle inequality at each step, gives total TV error at most $\varepsilon$.
+
+\paragraph{Contraction cost.}
+Only the past cone of $A\cup B$, within a box of radius $R_0+d$, enters a joint mass. In the density-operator tensor network, site wires have constant dimension and each local gate or noise tensor has bounded degree. Sweep columns, within each column one row at a time, including the $d$ time slices. A cut holds the horizontal legs through the column boundary, $O(d(R_0+d))$ in number, and $O(d)$ additional legs along the current row boundary. Contracting a tensor into that table costs at most an exponential in this cut size. The number of tensors $N_t$ is polynomial in $n,d$ after clipping to the lattice. Each tensor entry is a fixed-degree polynomial with dyadic coefficients in a constant number of bounded real inputs (use \eqref{eq:noise} directly). For some absolute $K\ge2$, there are at most $K^{N_t}$ contracted index assignments, every exact or approximate entry has modulus at most $K$, and $k$-bit input errors change an entry by at most $K2^{-k}$. Telescoping products bounds the total error by $N_t K^{2N_t}2^{-k}$. Hence $k=O(N_t+|B|+\log(n/\varepsilon))$ suffices. Round input approximants to a common dyadic grid, requesting extra guard bits. Partial contractions of disjoint tensor sets have denominators dividing $2^{O(kN_t)}$ and need only $O(N_t)$ additional magnitude bits. Division and rounding of the final binary kernel use integer arithmetic. This proves \eqref{eq:runtime}, completing Theorem~\ref{thm:markov}. At fixed certified depth the bound is polynomial in $n,1/\varepsilon$; for certified $d=o(\log n)$ it is quasi-polynomial in $n/\varepsilon$, not a polynomial guarantee for unbounded depth.
+
+\begin{remark}[Why a finite prefix radius need not give the true kernel]\label{rem:row}
+Use a row of $2m+1$ sites ($m\ge1$), with data on even sites and checks on odd sites. In the first four layers apply a Hadamard once to every data qubit. In the next four, CNOT from both neighbors into each check, in the two horizontal matchings. In the third period apply a Hadamard to each internal data qubit only. Use identities elsewhere and pad to depth $d\ge12$ with identities, always applying \eqref{eq:noise}. Without noise the checks give consecutive differences of independent fair bits, the ends give the two endpoint bits, and internal readouts are fair independent bits: checks and one end already determine the data word before the last Hadamards. The only nontrivial output constraint is even parity of the ends and all $m$ checks.
+
+Pauli faults through these gates only flip readouts or add phases. The unique nonconstant Walsh coefficient is multiplied by $(1-p)^w$: propagate the parity observable back through the gates, multiplying by $1-p$ at every nonidentity letter in each noise slice. Equivalently propagate the product of all input check $Z$ operators forward. Its weight is $m$ in each of the first four layers, $2m$ in the fifth, and $m+2$ from the sixth onwards (internal data cancel). Hence
+\[
+ w=(d+1)m+2d-10 .
+\]
+At $p=1/2$ a row string $y$ has mass $2^{-(2m+1)}(1+(-1)^{\chi(y)}2^{-w})$, where $\chi$ is the indicated parity. The last relevant bit in any order has full-prefix bias of magnitude $2^{-w-1}$, whereas summing out any earlier relevant bit cancels the parity term. For $m>R_0$ at least one other relevant site is outside the ball: the two ends are $2m$ apart. Outputs off the row are independent of it.
+
+For example, $4096\ln2>432+48\cdot12$, so depth 4096 satisfies \eqref{eq:criteria} even though it lies below the conservative cutoff. For $m=3$ this gives $w=20473$ and bias $2^{-20474}$. At $d=D(1/2)=8192$ the bias for the same row is still $2^{-40954}$. Thus even within Theorem~\ref{thm:markov}, fixed-radius truncation need not have zero error. This does not rule out other algorithms.
+\end{remark}
+
+\section{A depth-12 obstruction to sample-uniform decay}\label{sec:grid}
+
+\subsection{The parity grid}
+Let $L=2m+1$, $m\ge1$. Put data qubits at even-even coordinates and a check at the midpoint of each bond of the $(m+1)\times(m+1)$ data grid (Figure~\ref{fig:grid}). Odd-odd sites are idle. Retain the top corners $a,c$; measure everything else. Use the following three periods, with all unused gates identity and with noise on every site after every matching:
+\begin{enumerate}
+\item Apply a Hadamard once at each data site, as a product gate on its first available horizontal bond.
+\item For each data-grid bond, apply CNOT from each endpoint into its midpoint. Each physical half-bond is used in its prescribed matching.
+\item Apply a Hadamard as in the first period, now omitting $a,c$.
+\end{enumerate}
+Here a Hadamard sends $\ket{j}$ to $(\ket{0}+(-1)^j\ket{1})/\sqrt2$ and CNOT adds the control bit into its target modulo two. There is neither a reset nor an intermediate measurement. Testing the ends in $Z$ gives a lower bound on the two quantum observables. Without faults, the data word $x$ is uniform and the checks read $y_{ij}=x_i\oplus x_j$. Indeed, immediately before the last Hadamards the state is the uniform superposition of data words with their checks. The connected grid's checks and one endpoint determine the entire word. Once checks and both ends are read, the remaining data measurements in the $X$ basis are therefore independent fair bits.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.79cm,y=.79cm,>=stealth]
+ \foreach \i in {0,2,4}{\draw[black!55] (0,\i)--(4,\i) (\i,0)--(\i,4);}
+ \foreach \i in {0,2,4}{\foreach \j in {0,2,4}{\fill[inkblue] (\i,\j) circle (.115);}}
+ \foreach \i in {0,2,4}{\foreach \j in {1,3}{
+  \filldraw[fill=white,draw=inkblue,thick] (\i-.115,\j-.115) rectangle (\i+.115,\j+.115);
+  \filldraw[fill=white,draw=inkblue,thick] (\j-.115,\i-.115) rectangle (\j+.115,\i+.115);}}
+ \foreach \i in {1,3}{\foreach \j in {1,3}{\fill[black!25] (\i,\j) circle (.06);}}
+ \draw[warm,very thick,dashed,->] (1,4.6)--(1,3)--(3,3)--(3,1)--(4.6,1);
+ \node[above] at (0,4.08) {$a$};\node[above] at (4,4.08) {$c$};
+ \begin{scope}[shift={(6,3.6)}]
+  \fill[inkblue] (0,0) circle (.115);\node[right] at (.25,0) {data};
+  \filldraw[fill=white,draw=inkblue,thick] (-.115,-1.115) rectangle (.115,-.885);
+  \node[right] at (.25,-1) {check: two incoming CNOTs};
+  \fill[black!25] (0,-2) circle (.06);\node[right] at (.25,-2) {idle site};
+  \draw[warm,very thick,dashed] (-.2,-3)--(.2,-3);\node[right] at (.25,-3) {a separating dual arc};
+ \end{scope}
+\end{tikzpicture}
+\caption{A $3\times3$ data grid occupies $5\times5$ physical qubits. A path in the dual graph crosses a set of data bonds forming a cut. For a wrong optimal estimate, at least half the bonds on a suitable separating path carry errors.}\label{fig:grid}
+\end{figure}
+
+For a fixed Pauli fault table, propagating the faults through the Clifford gates gives a final Pauli, hence flips some readouts. Absorb endpoint flips into the corresponding hidden data bits. For each table this is a bijection on uniform words, so the new $x$ is independent of the faults. We have
+\begin{equation}\label{eq:checks}
+ y_{ij}=x_i\oplus x_j\oplus e_{ij} .
+\end{equation}
+A check error depends only on the check's wire and the two data wires of its bond, at most 36 fault locations. To see this, an $X$ on a control can propagate to its targets, whereas a $Z$ on a target propagates back as a phase on controls and cannot then generate bit errors on other checks. Hadamards are outside the CNOT period. End readout flips absorbed into $x$ require only the corresponding data wires for their bit part. Thus $\Prob(e_{ij}=1)\le36(3p/4)\le36p$; errors in a matching are independent because these sets of locations are disjoint. Arbitrary neighboring errors need not be independent. Neither the independent internal fair readouts nor any fault information on idle sites breaks $x\mapsto\overline x$ symmetry. Conditional on all measured outputs each endpoint has zero $Z$ mean.
+
+\subsection{A decoder and its separating cut}
+Given $y$ choose any $\widehat x$ minimizing the number of unsatisfied edges, breaking ties by a fixed rule. If the endpoint parity is wrong, the difference word $x\oplus\widehat x$ changes value an odd number of times on the top side. Mark every edge across which it changes. In the dual grid these edges have even degree at each interior face, and boundary crossings are leaves. Pair incident edges at interior faces. An odd number of top leaves forces a path from the top to a leaf on another side. Erase cycles to obtain a simple dual path of length $k$ in these edges.
+
+The crossed edges alone form a cut of the data graph: each elementary face meets an even number of them, hence so does every cycle, since a simple grid cycle is the mod-two boundary of its enclosed faces and general cycles split into simple ones. Label a vertex by the parity of crossings on a path to it from a fixed root. This is path independent and its changes give precisely the cut. Flipping $\widehat x$ on one side toggles its residuals on just the cut. On the path the existing residuals are the complements of the true errors. If $j$ edges on it are in error, optimality therefore requires $k-j\le j$, even for a tie.
+
+A matching of at least $k/14$ wrong bonds follows by greedy deletion of at most seven bonds per selection. For a length-$k$ path reaching a side, the initial top edge must be within $k$ positions of a corner; if it reaches the bottom then the entire top fits in $2k$ positions. Thus at most $2k$ starts suffice, at most three continuations per step, and at most $2^k$ choices of a witnessing matching. Independence is used only on the selected bonds. For $0<p\le p_*$,
+\begin{equation}\label{eq:peierls}
+ P_{\rm fail}\le\sum_{k\ge1}2k[6(36p)^{1/14}]^k
+ \le\sum_{k\ge1}2k(1/16)^k=\frac{32}{225}<\frac14 .
+\end{equation}
+The mean absolute conditional $Z_a Z_c$ expectation is at least its signed correlation with the decoder's parity, $1-2P_{\rm fail}$. The product comparator has zero expectation. Testing with $Z_aZ_c$ and applying Lemma~\ref{lem:continuity} thus gives $T>1/2$ and $J\ge T^2/2>1/8$. The witnessed correlation is classical; it need not be entanglement.
+
+\paragraph{Finite checks of the construction.}
+On the $3\times3$ \emph{data} grid, XOR the true word into every candidate. This bijection sets the true word to zero and preserves residuals and parity errors. Write $\partial x$ for the edge differences of a transformed candidate $x$. For each of the $4096$ error patterns $e$ on twelve bonds, minimize $|e\oplus\partial x|$ over all $2^9$ candidates. Counting every tie, there are $5504$ misclassified optimal pairs $(e,x)$ with the leading bit fixed to $0$ (modulo global bit flip). Restoring the complements gives $11008$ pairs in total, counting both complementary candidate words for each error pattern, not $11008$ distinct codewords. The 22 simple separating dual arcs suffice to witness the majority condition for every such pair.
+
+A different check uses the $3\times3$ \emph{physical} grid. Ignore the idle center. In a product of input $Z$ generators that survives the final measured-site diagonal projection, all four data generators must be selected together or omitted: each check must have vanishing final $X$ label. Selected checks must have even incidence at each lower data vertex for the same reason after the last Hadamards. Three independent input products remain: all four checks, the top check, and all four data sites. In that order from low to high binary label, the eight sums of Pauli weights over noise layers are
+\[
+ (0,56,27,53,52,96,63,85) .
+\]
+They can be obtained by interchanging the binary $X,Z$ labels at a Hadamard, and adding the control's $X$ label to the target and the target's $Z$ label to the control at a CNOT. Write $w_j=(1-p)^{\wt_j}$ for these sums $\wt_j$. The first product gives a measured loop sign $s=\pm1$; the other two have endpoint parts $ZZ,XX$. With $(\alpha,a',b',c')=(w_{2i}+sw_{2i+1})_{i=0}^3$, the sign probability is $\alpha/2$. For $\alpha>0$ the endpoint spectrum is $(\alpha+u a'+v b'+uv c')/(4\alpha)$, $u,v=\pm1$: diagonalize the two commuting endpoint products jointly, absorbing readout signs into $u,v$. The sign $uv$ is the product of the two eigenvalues: the combined endpoint operator is $(ZZ)(XX)=-YY$, not $YY$. This check is separate from the cut proof.
+
+\subsection{Which Haar quantifiers fail?}\label{sec:haarbad}
+For two output states with a classical record, write $D=\sum_z\nm{p_z\rho_z-q_z\sigma_z}_1$. Then
+\begin{equation}\label{eq:lipschitz}
+ |T(\rho)-T(\sigma)|\le6D .
+\end{equation}
+Indeed $\sum_z|p_z-q_z|\le D$, and comparing normalized marginals with common weights $p_z$ costs at most $2D$ on each side, by adding and subtracting the marginal with weight $q_z$. Choose arbitrary normalized states at zero mass. A telescoping product comparison costs at most $D+2D+2D$; the joint term costs $D$. If each of $K$ prescribed gates varies by at most $1/(64K)$, trace-norm contraction and telescoping give $D\le2/64$. Thus $T>1/4$ and $J>1/32$ persist on an open set of positive Haar measure. For odd $L$ the distance is $L-1$; for even $L$ embed an aligned $(L-1)\times(L-1)$ grid at the top left, with all gates crossing its boundary set to identity at the center of the open set. This gives distance $L-2$. The exterior may be measured as well, since in the ideal circuit its independent record does not affect the pair. As $|\partial\{a\}|=1$, the open sets contradict any fixed exponential constants required to work almost surely at each size.
+
+There is also a high-probability obstruction if the endpoints may be chosen \emph{after} seeing the gates. Along the top side place odd squares of side $\ell$ with aligned origin (even starting column) and a one-column buffer between successive squares. Within each square constrain interior gates to be close to the corresponding parity-check circuit gates, including the specified Hadamards and unused identities; constrain cross-boundary gates to be close to the identity. These are not neighborhoods of an all-identity circuit. At the ideal centers the square is disconnected from an arbitrary exterior. Only the $K=O(\ell^2)$ prescribed gates matter in \eqref{eq:lipschitz}. The sets of constrained gates for different squares are disjoint.
+
+A ball of small radius $\xi$ in $U(4)$ has Haar measure at least $c\xi^{16}$. Indeed every unitary is $e^{iH}$ for a Hermitian $H$ of norm at most four by taking principal arguments in its spectral decomposition. This bounded real 16-dimensional parameter set has an $O(\xi^{-16})$ grid cover, and the exponential is Lipschitz there by its absolutely convergent power series and telescoping powers. Haar invariance gives the bound by covering the group with translated balls. Hence the success probability per square is at least $\exp[-O(\ell^2\ln\ell)]$. For odd $\ell\asymp(\ln L)^{1/3}$ independent trials number $\Omega(L/\ell)$, so the probability all fail tends to zero by $1-x\le e^{-x}$. The resulting distance $\ell-1$ diverges but is not macroscopic. Neither this argument nor the positive-measure statement disproves a Haar-average or high-probability bound for prescribed macroscopic endpoints. This proves Theorem~\ref{thm:faults}(a).
+
+\section{Fault entropy and a low-rank test}\label{sec:entropy}
+
+For the Haar strips return to the Pauli representation of \eqref{eq:noise}. Let $F_e$ denote the table of all $nd$ independent faults, with prior $P(f)$. Its Shannon entropy is $H=nd H_4(p)$, since a nonidentity fault has probability $3p/4$ and then three equiprobable choices. The table is independent of the Haar gates, but generally not of their output record.
+
+\paragraph{Fixed tables and posterior mixtures.}
+Fix $f$ before drawing gates. Move each Pauli along idle wires to the next gate and absorb it into that gate's input. Products of fixed local Paulis are fixed unitary translations of the independent Haar variables. Leftover Paulis permute outcomes up to phases or conjugate the retained systems locally. Consequently the pure trajectories for every fixed $f$, averaged over $U$ and their own Born outcomes, obey both bounds in \eqref{eq:strip}.
+
+Now fix $U,z$ with positive likelihood, and let $\lambda_f=\Prob(F_e=f\mid U,z)$. Write $\psi_f$ for the conditional pure-state projector whenever the corresponding likelihood is nonzero. The noisy conditional state is $\rho_{AC|z}=\sum_f\lambda_f\psi_f$. Entropy concavity on each marginal and the pure-state mixture bound on the joint system give
+\begin{equation}\label{eq:posteriorJ}
+ I(A:C)_{\rho_{AC|z}}\ge2\sum_f\lambda_f S((\psi_f)_A)-H(\lambda) .
+\end{equation}
+Only one mixing entropy is lost. On averaging, $\E_{U,z}H(\lambda)=H(F_e\mid U,Z)\le H$ by concavity of the entropy of a probability vector. This need not hold separately for each outcome; there is no differential entropy of the gates in this comparison. The trajectory mean in \eqref{eq:posteriorJ} can now be evaluated by sampling the prior first. With $x=\kappa bL$, \eqref{eq:strip} gives $\E_U J\ge4x-H$. The same argument gives $\E_{U,z}[S(C|z)-S(AC|z)]\ge2x-H$.
+
+\paragraph{Why the two-norm estimate matters.}
+An average entropy lower bound by itself would not give the trace conclusion. By convexity of the operator norm and \eqref{eq:strip},
+\begin{equation}\label{eq:marginal}
+ \E_{U,z}\nm{\rho_{A|z}}_\infty\le\E_{U,z}\sum_f\lambda_f\nm{(\psi_f)_A}_2\le e^{-x} .
+\end{equation}
+Choose a set of tables using the \emph{prior} alone:
+\[
+ \cF=\{f:P(f)>0,\ -\ln P(f)\le x/2\} .
+\]
+Every member has weight at least $e^{-x/2}$, so $|\cF|\le e^{x/2}$. The nonnegative random variable $-\ln P(F_e)$ has mean $H$, giving $P(\cF^c)\le2H/x$. At each $(U,z)$ project onto the span of the pure trajectory vectors for members of $\cF$ with nonzero likelihood. This projector $P_{U,z}$ has rank at most $e^{x/2}$ even if the vectors are nonorthogonal. The mass it tests is \emph{posterior}:
+\begin{align*}
+ \Tr(P_{U,z}\rho_{AC|z})&\ge\lambda(\cF),\\
+ \Tr[P_{U,z}(\rho_{A|z}\otimes\rho_{C|z})]&\le e^{x/2}\nm{\rho_{A|z}}_\infty .
+\end{align*}
+The second line uses $\nm{\rho_{C|z}}_\infty\le1$. The difference of states is traceless, so twice the difference of test probabilities lower bounds its trace norm. Averaging, $\E_{U,z}\lambda(\cF)=P(\cF)$ exactly. With \eqref{eq:marginal} we obtain
+\[
+ \E_U T\ge 2\left(1-\frac{2H}{x}-e^{x/2}e^{-x}\right),
+\]
+proving Theorem~\ref{thm:faults}(b). No procedure for constructing the projector from observed data is assumed.
+
+\paragraph{Rates and geometries.}
+For small $p$, $H_4(p)\le(3p/4)\ln(4e/p)$ by the binary entropy bound. Write $p=\beta_L/(dL\ln L)$ with $\beta_L\to0$. For $\ln d=O(\ln L)$, the ratio $H/(bL)$ is at most
+\[
+ \frac{3\beta_L}{4b\ln L}\left[\ln(4e dL\ln L)+\ln(1/\beta_L)\right]=o(1).
+\]
+Here $\beta_L\ln(1/\beta_L)$ is taken as zero at $\beta_L=0$. This covers fixed depths and polynomially bounded varying depths. For unrestricted varying depths the entropy condition itself is the criterion; the simpler expression should not suppress a potentially large $\ln d$. At fixed $d\ge d_0$, $p=n^{-3/4}$ gives $H/(bL)=O((d/b)L^{-1/2}\ln L)$, while $p=O((\ln n)/n)$ gives $O((d/b)(\ln L)^2/L)$. Thus $\Theta((\ln n)/n)$ cannot be a universal loss scale for these quantum conditional correlations. This is not a classical sampling lower bound.
+
+For one retained pair a different estimate follows from the no-fault event. For a pure state with Schmidt probabilities $\nu_i$, testing its own projector gives $T_z\ge2(1-\sum_i\nu_i^3)\ge2(1-\nm{\rho_a}_2)$, since $\sum_i\nu_i^3\le\sum_i\nu_i^2\le\nm{\rho_a}_2$. Section~\ref{sec:extract} gives a constant mean of the latter expression. The probability of any fault is at most $3ndp/4$, and the recorded state differs from the no-fault state in trace norm by at most twice that probability. Equation~\eqref{eq:lipschitz} thus preserves a positive mean $T$ for $p=o(1/(nd))$. This argument concerns correlation and does not transfer the wider strip window to pair entanglement.
+
+\section{Finite-dimensional estimates used in the proofs}\label{sec:tools}
+
+We supply the analytic details to specify the normalizations and the dimension dependence of the information estimates. Everything below is finite dimensional except scalar averages, for which the same inequalities follow by integration.
+
+\subsection{Norms and elementary probability}
+For an inner product, minimizing $\nm{x-ty}^2$ over the scalar $t$ gives $|\langle x,y\rangle|^2\le\nm{x}^2\nm{y}^2$, including for weighted sums and integrals. Jensen's inequality for a differentiable convex function follows by averaging its supporting tangent at the mean, with endpoints obtained by limits. In particular $\ln x\le x-1$. For $X\ge0$, $\E X\ge t\Prob(X\ge t)$ follows by restriction to that event, and a union bound follows by summing indicators.
+
+For matrix trace duality, write singular value decompositions $A=\sum_i a_i u_i v_i^*$ and $B=\sum_j b_j x_j y_j^*$. Then $|\Tr B^*A|\le\sum_{ij}a_i b_j d_{ij}$ with $d_{ij}=|\langle x_j,u_i\rangle\langle v_i,y_j\rangle|$. Each row and column sum of $d$ is at most one by Cauchy--Schwarz. For conjugate exponents $q,q^*>1$, normalize both norms to one and apply $ab\le a^q/q+b^{q^*}/q^*$ (minimize the difference in $a$). This gives the dual bound for ordinary trace or for normalized trace by the corresponding common normalization. Equality is attained with aligned singular vectors and $b_i$ proportional to $a_i^{q-1}$; the $1,\infty$ endpoints follow by taking a maximum. Hermitian inputs admit Hermitian maximizers. Duality gives the triangle inequality, and $\nm{AXB}_1\le\nm{A}_\infty\nm{X}_1\nm{B}_\infty$ by cycling the test and using the defining operator norm. Also $\nm{X}_\infty\le\nm{X}_2\le\nm{X}_1$ for ordinary trace by the singular values.
+
+For Hermitian $X=X_+-X_-$ with positive and negative parts, a positive trace-preserving map contracts the trace norm by the triangle inequality applied to these two parts. If $\Tr X=0$, then $\nm{X}_1=2\sup_{0\le M\le I}\Tr(MX)$, since the projection on the positive eigenspace attains $\Tr X_+$. These observations also apply to channels retaining an outcome register; the trace norm of a direct sum is the sum of the norms.
+
+\subsection{Relative entropy, discarding systems and mixing}
+Write $D(\rho\Vert\sigma)=\Tr\rho(\ln\rho-\ln\sigma)$ on the support, with value infinity for failed support inclusion. Here is a direct proof of the data processing needed in this paper. For strictly positive matrices define left and right multiplication $L_\sigma X=\sigma X$ and $R_\rho X=X\rho$ on the ordinary Hilbert--Schmidt space. Then
+\begin{equation}\label{eq:relint}
+ D(\rho\Vert\sigma)=\int_0^\infty\left[
+ \langle\rho,(L_\sigma+tR_\rho)^{-1}\rho\rangle-\frac{\Tr\rho}{1+t}\right]dt .
+\end{equation}
+Indeed, use matrix units with left vectors the eigenvectors of $\sigma$ and right vectors those of $\rho$. For eigenvalues $s_i,r_j$ and squared overlaps $m_{ij}$, integration gives $\sum_{ij}m_{ij}r_j\ln(r_j/s_i)$ by integrating $r_j[(s_i/r_j+t)^{-1}-(1+t)^{-1}]$. For $K>0$, completing the square gives
+\[
+ \langle v,K^{-1}v\rangle=\sup_w\{2\Re\langle w,v\rangle-\langle w,Kw\rangle\} .
+\]
+This is jointly convex in $(v,K)$ as a supremum of affine functions. Thus \eqref{eq:relint} is jointly convex in the two arguments. Adding small multiples of identity and taking limits in the spectral formula covers singular states.
+
+On a subsystem of dimension $D_0$, average conjugations by the $D_0$ cyclic shifts and $D_0$ powers of the diagonal matrix of successive $D_0$th roots of unity, using all products. The phase average kills off-diagonals and shifts equalize the diagonals. This replaces the subsystem by $I/D_0$ tensor the partial trace. Joint convexity and unitary invariance show that discarding cannot increase relative entropy, since the common completely mixed factor contributes zero. Tracing out everything gives $D\ge0$ for states. An isometry preserves the nonzero spectra and overlaps, so projective measurement followed by discarding systems also contracts $D$: coherently copy the projector label into an orthogonal register and discard the original system, using $v\mapsto\sum_j\ket{j}\otimes P_j v$.
+
+Expanding logarithms of tensor products gives $I(A:C)=D(\rho_{AC}\Vert\rho_A\otimes\rho_C)\ge0$ and monotonicity under discarding part of either side. Support inclusion here follows from positivity: a null marginal vector tensored with a basis on the other side has zero quadratic form, hence lies in the joint kernel. Also $S(A)\le\ln\dim A$ by comparison with the completely mixed state. For a pure bipartite state, singular values of its coefficient matrix give the same nonzero marginal spectra. Purifying a mixed state by attaching orthogonal labels to its spectral vectors with amplitudes the square roots of the eigenvalues, subadditivity on the complementary systems gives $S(AC)\ge|S(A)-S(C)|$. In particular $|S(A|C)|\le\ln\dim A$ for $S(A|C)=S(AC)-S(C)$, and $I(A:C)\le2\ln\dim A$.
+
+For $\bar\rho=\sum_i w_i\rho_i$ with probability vector $w$, the entropy of mixing satisfies
+\begin{equation}\label{eq:mix}
+ 0\le S(\bar\rho)-\sum_i w_i S(\rho_i)=\sum_i w_i D(\rho_i\Vert\bar\rho)\le H(w).
+\end{equation}
+For the upper bound refine each $\rho_i$ into spectral pure states. A matrix with columns the resulting vectors weighted by square roots of their probabilities has product with its adjoint equal to $\bar\rho$. The reverse product has the same nonzero spectrum and diagonal the refined probabilities. Dephasing this Gram matrix cannot lower entropy by concavity (the left inequality) and phase averaging. Its diagonal entropy is $H(w)+\sum_i w_i S(\rho_i)$, proving the bound. Moreover the mixing increment for $AC$ dominates that for $C$ by relative-entropy contraction. Thus the conditional entropy of a mixture exceeds the average conditional entropy by a number in $[0,H(w)]$. The entropy of a classical record with conditional states is $H(w)+\sum_i w_i S(\rho_i)$ by the block spectra. Substitution proves the chain rule in \eqref{eq:record} and its iterated form, with conditioning on a classical register interpreted by averaging.
+
+\begin{lemma}[Two-sided comparisons]\label{lem:continuity}
+For $u=T/2$ and $m=\min(|A|,|C|)$,
+\begin{equation}\label{eq:comparison}
+ T^2/2\le J\le 2u m\ln2+(1+u)h_2(u/(1+u)).
+\end{equation}
+In particular, for a binary register against any system the mutual information is at most five times the square root of its trace-norm deviation from a product of its marginals.
+\end{lemma}
+\begin{proof}
+Measure the positive eigenspace of $\rho-\sigma$ and its complement. The difference of success probabilities is $\nm{\rho-\sigma}_1/2$. Binary relative entropy $D(t\Vert s)$ as a function of $t$ has value and first derivative zero at $s$ and second derivative $1/[t(1-t)]\ge4$. Integrating twice and using contraction proves $D(\rho\Vert\sigma)\ge\nm{\rho-\sigma}_1^2/2$, including boundary cases by a limit. Take $\sigma$ the marginal product and average using convexity of the square.
+
+For the other direction let $x=\nm{\rho-\sigma}_1/2>0$ and write $\rho-\sigma=x(\omega_+-\omega_-)$ with $\omega_\pm$ the normalized positive and negative parts. The same state can be written as $(\rho+x\omega_-)/(1+x)=(\sigma+x\omega_+)/(1+x)$. Compare its conditional entropy in these two mixtures using \eqref{eq:mix} and the conditional mixing increment just proved. On a smaller system of dimension $D_0$ the conditional entropies of $\rho,\sigma$ differ by at most $2x\ln D_0+(1+x)h_2(x/(1+x))$. This holds also at $x=0$. Comparing with the product of marginals bounds the mutual information. Average by concavity of $(1+x)\ln(1+x)-x\ln x$ (second derivative $-1/[x(1+x)]$). For $D_0=2$, $x\le1$, use $(1+x)\ln(1+x)\le2x$ and $-x\ln x\le(2/e)\sqrt{x}$ by differentiation, giving the stated square-root bound.
+\end{proof}
+
+\clearpage
+\section{Verification and limits of the conclusions}\label{sec:limits}
+
+\subsection{Reproducible certificates}
+The accompanying \texttt{verify\_paper.py} uses integers, rational intervals and Gaussian-integer matrix entries. For example, to certify logarithmic decimals, first reduce the argument to $1\le r\le2$ by inversion and powers of two. With $z=(r-1)/(r+1)$ the sum $2\sum_{j=0}^{27}z^{2j+1}/(2j+1)$ is a lower bound for $\ln r$ and the omitted tail is at most $2z^{57}/[57(1-z^2)]$, by integrating the geometric series. This verifies \eqref{eq:high}, \eqref{eq:low}, \eqref{eq:paid}, \eqref{eq:wallrate} and the log-Sobolev constant without floating-point rounding. The infinite sum in \eqref{eq:infinite} is checked as a rational function, not by truncating to a few arcs.
+
+The finite tests include complex Pauli projections and partial traces, directed perimeter arcs with and without virtual columns, all nonzero binary four-qubit amplitude tensors for the product-projection test, and dynamic cone and positive-matrix recursions. A separate six-qubit test compares forward Pauli and backward swap contractions for two three-site blocks, both at the threshold in \eqref{eq:mask} (one occupied site) and at a toy threshold of two occupied sites.
+
+For latent flags the script checks the exchange involution entry by entry, enumerates the query histories and tests the failing graph interpretation of Remark~\ref{rem:or}. It compares the two forms of the Dirichlet energy in Section~\ref{sec:hyper}, tests the sampler's error budget and verifies the bias in Remark~\ref{rem:row} at both depths. It also checks every tie of the small grid decoder, reconstructs the conditional endpoint matrices of the physical grid with Pauli signs, and exhibits a branch on which posterior fault entropy exceeds prior entropy. These are finite consistency tests; the uniform-size arguments are analytic.
+
+\subsection{Open regimes}
+\begin{itemize}
+\item \textbf{Weak fixed noise and finite depth.} For sufficiently small fixed $p$ the interval $d_0\le d<D(p)$ is nonempty. We do not establish a general Haar-average approximate-Markov bound there for prescribed macroscopic regions, or for all the prefix geometries used by the sampler. Some depths below the conservative cutoff can already satisfy \eqref{eq:criteria}. The depth-12 example answers a different, sample-uniform question.
+\item \textbf{Noise scaling and choice of regions.} No matching transition is located between strip survival at $p=o(1/(dL\ln L))$ for fixed depth and decay at fixed positive $p$ above the depth cutoff. In particular the strip witness does not resolve the noise scale of single-qubit-pair entanglement above $n^{-1}\log^{-1}n$. Conditional correlation, entanglement of a mixed state, and difficulty of classical sampling are distinct properties.
+\item \textbf{Other channels and complexity.} The construction requires full-layer unital depolarization. It does not give the same conclusions for non-unital noise or a worst-case versus average-case complexity separation at small noise. A locally decodable parity constraint can itself arise in a classically tractable circuit.
+\end{itemize}
+
+\paragraph{Scope and assistance.}
+This paper proves a noiseless Haar-average entanglement bound, a sufficient arbitrary-gate depth condition for conditional decay and TV-$\varepsilon$ sampling, a sample-uniform obstruction, and a fault-entropy survival bound for strips. The finite weak-noise Haar window and matching thresholds remain open. AI assistance was used in drafting and checking the arguments, preparing the typeset manuscript and developing the verification code. The computations check finite examples and explicit inequalities; they are not a formal verification of the general proofs.\newline
+This review preprint has not been externally peer reviewed.
+
+\begin{thebibliography}{11}
+\bibitem{napp} J. C. Napp, R. L. La Placa, A. M. Dalzell, F. G. S. L. Brand\~ao, and A. W. Harrow, \emph{Efficient Classical Simulation of Random Shallow 2D Quantum Circuits}, Phys. Rev. X \textbf{12}, 021021 (2022), arXiv:2001.00021.
+\bibitem{aharonov} D. Aharonov, X. Gao, Z. Landau, Y. Liu, and U. Vazirani, \emph{A Polynomial-Time Classical Algorithm for Noisy Random Circuit Sampling}, Proc. 55th Annual ACM Symposium on Theory of Computing (STOC 2023), pp. 945--957, arXiv:2211.03999.
+\bibitem{schuster} T. Schuster, C. Yin, X. Gao, and N. Y. Yao, \emph{A Polynomial-Time Classical Algorithm for Noisy Quantum Circuits}, Phys. Rev. X (2025), arXiv:2407.12768.
+\bibitem{watts} A. Bene Watts, D. Gosset, Y. Liu, and M. Soleimanifar, \emph{Quantum Advantage from Measurement-Induced Entanglement in Random Shallow Circuits}, PRX Quantum \textbf{6}, 010356 (2025), arXiv:2407.21203.
+\bibitem{mcginley} M. McGinley, W. W. Ho, and D. Malz, \emph{Measurement-Induced Entanglement and Complexity in Random Constant-Depth 2D Quantum Circuits}, Phys. Rev. X \textbf{15}, 021059 (2025), arXiv:2410.23248.
+\bibitem{zhang} Y. F. Zhang, S.-u. Lee, L. Jiang, and S. Gopalakrishnan, \emph{Classically Sampling Noisy Quantum Circuits in Quasi-Polynomial Time under Approximate Markovianity}, arXiv:2510.06324 (2025).
+\bibitem{wei} Z.-Y. Wei, J. Nelson, J. Rajakumar, E. Cruz, A. V. Gorshkov, M. J. Gullans, and D. Malz, \emph{Measurement-Induced Entanglement in Noisy 2D Random Circuits}, PRX Quantum \textbf{7}, 033023 (2026), arXiv:2510.12743.
+\bibitem{liu} Y. Liu, M. McGinley, T. Schuster, and D. Gosset, \emph{Conditional Dependence and Scrooge Ensembles in Shallow Random Quantum Circuits}, arXiv:2608.12255 (2026).
+\bibitem{pu} L.-Y. Pu, C. Wang, X.-Y. Dong, Y. Wu, and D. Lv, \emph{Efficient Classical Algorithm for Non-Unital Noisy Quantum Circuit Sampling}, arXiv:2612.01582 (2026).
+\bibitem{king} C. King, \emph{Hypercontractivity for Semigroups of Unital Qubit Channels}, Commun. Math. Phys. \textbf{328}, 285--301 (2014), arXiv:1210.8412.
+\bibitem{muller} A. M\"uller-Hermes, D. Stilck Fran\c{c}a, and M. M. Wolf, \emph{Relative Entropy Convergence for Depolarizing Channels}, J. Math. Phys. \textbf{57}, 022202 (2016), arXiv:1508.07021.
+\end{thebibliography}
+\end{document}
