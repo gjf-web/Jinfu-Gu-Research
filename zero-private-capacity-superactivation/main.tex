@@ -1,0 +1,494 @@
+\documentclass[a4paper,10pt,twocolumn]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[left=18.5mm,right=18.5mm,top=21mm,bottom=19mm,
+            headheight=15pt,headsep=12pt,columnsep=7.2mm]{geometry}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+% Text extraction for the extensible delimiters and inline operators in txexs.
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{circleplustext}{2295}
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\usepackage{microtype,booktabs,xcolor}
+\definecolor{ink}{HTML}{164A59}
+\definecolor{quiet}{HTML}{435863}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,
+  pdftitle={Superactivation of quantum capacity by two channels with zero private capacity},
+  pdfauthor={Jinfu Gu}]{hyperref}
+\author{Jinfu Gu}
+\title{Superactivation of quantum capacity\\by two channels with zero private capacity}
+\date{}
+\makeatletter
+\def\running{Quantum information}
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+  \def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\footnotesize\color{ink}%
+   \textbf{\MakeUppercase{\running}}\hfil\color{quiet}JINFU GU\quad\textbar\quad REVIEW PREPRINT\quad\textbar\quad\textbf{\thepage}}%
+   \vskip 4pt\color{ink}\hrule height .45pt}}\let\@evenhead\@oddhead}
+\pagestyle{paper}
+\renewcommand\maketitle{\twocolumn[{%
+  \centering\vspace*{2pt}
+  {\fontsize{19}{21}\selectfont\bfseries\@title\par}\vspace{5pt}
+  {\large\@author\par}\vspace{7pt}
+  \begin{minipage}{.925\textwidth}\small\noindent\abstracttext\end{minipage}\par
+  \vspace{10pt}\hrule height .4pt\vspace{10pt}}]}
+\renewenvironment{thebibliography}[1]{\par\vspace{7pt}\hrule\vspace{1pt}%
+  \footnotesize\list{\@biblabel{\@arabic\c@enumiv}}{\settowidth\labelwidth{\@biblabel{#1}}%
+  \leftmargin\labelwidth\advance\leftmargin\labelsep\usecounter{enumiv}%
+  \topsep 5pt\itemsep 2.5pt\parsep 0pt}\raggedright}{\endlist}
+\makeatother
+\setlength{\parindent}{1em}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{9pt}\noindent{\sffamily\bfseries\large\color{ink}#1}\par\nobreak\vspace{3pt}\noindent\ignorespaces}
+\newcommand{\lead}[1]{\par\addvspace{5pt}\noindent\textit{#1.}\enspace\ignorespaces}
+\newcommand{\result}[2]{\par\addvspace{7pt}\noindent{\bfseries\color{ink}Theorem #1.}\enspace\textbf{#2.}\enspace\ignorespaces}
+\newcommand{\done}{\unskip\nobreak\hfill\ensuremath{\color{ink}\square}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\prj}[1]{\lbrack #1\rbrack}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\ic}{I_{\mathrm c}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\eopt}{\epsilon_0}
+\newcommand{\tsp}{\mathsf T}
+\newcommand{\ot}{\otimes}
+\newcommand{\bigone}{\mathbf 1}
+\newcommand{\absq}[1]{\lVert #1\rVert^2}
+\newcommand{\abstracttext}{%
+Two channels can transmit quantum information together even when neither can send private classical information at positive rate. We construct a fixed $6\to5$ channel that works with every qubit amplitude-damping channel and every flagged qubit erasure channel of survival probability $0<r\le 1/2$. Alone, the first channel lets the environment reproduce the transpose of the receiver's entire output. Together, the channels let the receiver detect a rare message through an outcome forbidden for the common one. At half survival we certify positive coherent information with separate 84-use inputs for damping and erasure. Both arguments extend to a second construction with rational Choi entries. Even a public random choice between two channels of zero private capacity can yield positive quantum capacity.}
+
+\begin{document}
+\maketitle
+\noindent Smith and Yard~\cite{smithyard} showed that two channels of zero quantum capacity can transmit quantum information together. One partner could already send private classical information. What if \emph{both} lack this resource? Zhu and Wang~\cite{zhuwang} obtained positive \emph{private} capacity from two such channels, pairing a four-level channel with a qubit helper at half survival. El Ayachi and Rezki~\cite{elayachi} achieved private superactivation with fully separable discordant inputs. Parentin \emph{et al.}~\cite{parentin} studied the finite-blocklength onset of quantum superactivation for pairs of zero quantum capacity.
+
+We obtain \emph{quantum} transmission. Privacy alone does not imply this, as Ref.~\cite{smithyard} illustrates. We generate privacy inside the product, then spend further uses on a purification. This conversion also applies to other private witnesses with the requisite helper. The challenge is to generate privacy with a fixed partner even as survival tends to zero.
+
+\lead{Conventions}For a channel and its complement with outputs $B,E$, put $\ic=S(B)-S(E)$ and $\chi=S(\bar\rho)-\sum_x p_x S(\rho_x)$ for an ensemble of mean $\bar\rho$. Entropies are in bits. By the standard coding theorems, unassisted quantum and private classical capacities $Q,P$ are the suprema over finite blocks of optimized coherent information $\ic$ and Holevo difference $\chi_B-\chi_E$, respectively, divided by block length; $Q\le P$.
+
+For qubit \emph{amplitude damping} $A_r$, with Bob first, use
+\[
+ \ket0\mapsto\ket{00},\qquad
+ \ket1\mapsto\sqrt r\ket{10}+\sqrt{1-r}\ket{01}.
+\]
+The erasure channel $\EE_r^{(d)}$ delivers a $d$-level input intact to Bob with probability $r$, otherwise to Eve, with orthogonal loss flags. Thus in loss notation $E_p=\EE_{1-p}^{(2)}$. Both helpers are antidegradable for $0\le r\le1/2$: Eve has survival $1-r$ and can simulate Bob by further damping or erasure with survival $r/(1-r)$, retaining any loss flag. Blockwise data processing gives $P=Q=0$.
+
+\result{1}{Superactivation}The two explicit $6\to5$ channels $N\in\{T,T_*\}$ of Appendix A are PPT. Both fail complete observable simulation (COS, Appendix B), so neither is antidegradable. For either helper $H_r\in\{A_r,\EE_r^{(2)}\}$ and every $0<r\le1/2$,
+\[
+ \begin{gathered}
+ P(N)=Q(N)=P(H_r)=Q(H_r)=0,\\
+ P(N\ot H_r)\ge Q(N\ot H_r)>0.
+ \end{gathered}
+\]
+At $r=1/2$, 84 product uses certify $Q(N\ot H_{1/2})>260\eopt$, where $\eopt=2^{-10^7}$. Only $T_*$ has an entrywise rational Choi matrix. We claim no uniform rate in $r$.
+
+\newpage
+\head{Two tests on a single support}
+Let $U:A\to B$ be a channel with real Choi matrix
+$J=\sum_{a,c}\ket a\bra c\ot U(\ket a\bra c)$, with $\Tr_B J=I_A$. Put $b=\dim B$, $\tau=I_B/b$ and $S=\ran J$. With a copy $B'$ and tensors ordered $ABB'$, require
+\begin{align}
+ (S_{AB}\ot B')\cap(S_{AB'}\ot B)&=\{0\}, \tag{A1}\label{eq:int}\\
+ J^\Gamma&\succeq\delta I_A\ot\tau . \tag{A2}\label{eq:ppt}
+\end{align}
+Here $\Gamma$ transposes the output and $0<\delta<1$. With $s=1/(1+f)$, $q=fs$ and $1-\delta\le f<1$, set
+\begin{equation*}
+ T_f(\rho)=sU(\rho)\oplus q\Tr(\rho)\prj e . \tag{A3}\label{eq:tf}
+\end{equation*}
+We write $\prj x=\ket x\bra x$; $e$ is an orthogonal erasure symbol. Use $x\mapsto\sqrt s V_U x+\sqrt q\ket e\ot x$ with orthogonal branches on \emph{both} sides, where $V_U$ dilates $U$. Eve thus receives $U^c$ on success and the input on erasure. Appendix A gives two choices with $(\dim A,b)=(6,4)$, $\delta=1/25$, $f=24/25$, hence $(s,q)=(25,24)/49$.
+
+Condition~\eqref{eq:ppt} makes $T_f$ positive under partial transpose (PPT). More importantly, $T_f$ is \emph{conjugate antidegradable}: Eve can simulate $\Theta T_f$, with $\Theta$ the ordinary matrix transpose. Let $\RR(X)=\Tr(X)\tau$. On the success branch she discards her output and prepares $\tau$ with probability $1-f$, $e$ otherwise. On erasure she applies
+\[
+  (\Theta U-(1-f)\RR)/f .
+\]
+This is completely positive by~\eqref{eq:ppt} since $1-f\le\delta$, and trace preserving. The net map $D$ satisfies $DT_f^c=\Theta T_f$, since $q=sf$. Equivalently, the joint Choi matrix of Bob and the simulation, divided by $s$, has four diagonal sectors:
+\begin{equation*}
+\begin{array}{c|cc}
+ & B' & e'\\ \hline
+ B &(1-f)J\ot\tau & fJ\\
+ e & J^\Gamma-(1-f)I_A\ot\tau & 0
+\end{array} \tag{A4}\label{eq:eve}
+\end{equation*}
+Its marginals are $J\oplus fI_A$ and $J^\Gamma\oplus fI_A$.
+
+On any block, even for entangled inputs, $D^{\ot n}$ produces the \emph{full} transpose of Bob's state. Every codeword and its average retain their spectra. Hence $\chi_E\ge\chi_{D(E)}=\chi_B$ and $P(T_f)=Q(T_f)=0$. Without a reference, $Y=(D^{\ot n})^*(X^\tsp)$ reproduces the mean of any Hermitian $X$ with no larger variance (factor $K=1$), by the unital Schwarz inequality and $(X^\tsp)^2=(X^2)^\tsp$.
+
+With a different partner, transposing only one output is a \emph{partial} transpose. It need not preserve spectra. We exploit this distinction via~\eqref{eq:int}. At $r=0$ the helper is constant and just discards a sender-side system; it cannot increase $Q$.
+
+\clearpage
+\renewcommand{\running}{Quantum superactivation}
+\head{A rare message opens a new subspace}
+Use $n$ copies of $T_f$ on $A^n=A^{\ot n}$ and send $R$ through $\EE_r^{(1+d^2)}$, where $d=b^n$. Label a basis of $R$ by $0$ and the $d^2$ pairs $(i,j)$, $1\le i,j\le d$. For $h>0$ define
+\begin{equation*}
+\begin{aligned}
+ w_i&=\ket{0,i}+h\sum_{j=1}^d\ket{(i,j),j},\\
+ \WW&=\operatorname{span}\{w_i\}\subset R\ot B^{\ot n},\\
+ K&=\ker\big[(\id_R\ot U^{\ot n})^*(P_{\WW})\big].
+\end{aligned}\tag{A5}\label{eq:w}
+\end{equation*}
+Let $P_X$ project orthogonally onto $X$. Use the two states
+\[
+ \rho_0=P_K/\dim K,\qquad \rho_1=\prj0_R\ot\prj\xi_{A^n},
+\]
+with probabilities $1-\eps,\eps$ ($0<\eps<1$) and any unit vector $\xi$. Three support properties separate Bob from Eve.
+
+\lead{The common input has full marginal on $A^n$}Write $L_{aj,\ell}$ for real minimal product Kraus columns of $U^{\ot n}$: the isometry sends $\ket a$ to $\sum_{j,\ell}L_{aj,\ell}\ket{j,\ell}$. The rows cutting out $K$ are
+\begin{equation*}
+ d_{i\ell}(t,a)=\sum_j\overline{w_i(t,j)}L_{aj,\ell},\qquad t\in R . \tag{A6}\label{eq:rows}
+\end{equation*}
+Indeed, the operator in~\eqref{eq:w} is $\sum_{i,\ell}d_{i\ell}^\dagger d_{i\ell}/(1+dh^2)$. For each $i$, the extra coordinates $t=(i,j)$ give a separate copy of the transposed Kraus matrix times $h$, of full row rank. They can cancel the constraints for any prescribed $t=0$ component. Thus projection of $K$ onto that component is onto, and $\rho_{0,A^n}\succ0$.
+
+\lead{Bob can rule out the common message}If $R$ arrives and all $n$ copies succeed, the outcome $P_{\WW}$ is impossible for $\rho_0$. The $w_i$ are orthogonal with squared norm $1+dh^2$. Compressing $P_{\WW}$ at $t=0$ gives the hit probability on $\rho_1$:
+\begin{equation*}
+ m=(1+dh^2)^{-1}. \tag{A7}\label{eq:hit}
+\end{equation*}
+\lead{Eve cannot do the same with even one success}Fix a pattern $J'$ with at least one success. Let $U_{J'}$ denote Bob's conditional channel, with one-dimensional outputs at erased positions. We claim
+\begin{equation*}
+  (\id_R\ot U_{J'}^c)(\rho_0)\succ0 \quad\text{on }R E_{J'}. \tag{A8}\label{eq:full}
+\end{equation*}
+Use minimal product columns $L'$ of $U_{J'}$ (trace at erased sites). For a null vector $\zeta$ the output expectation is a sum of squares over Bob indices $c$ and a basis of $K$, divided by $\dim K$. Hence each row $\sum_k\bar\zeta_{tk}L'_{ac,k}$ annihilates $K$. The row is therefore a linear combination of~\eqref{eq:rows}, with coefficients $\alpha_{ci\ell}$ independent of $t$. At $t=(i,j)$,
+\begin{equation*}
+ \sum_k\bar\zeta_{(i,j)k}L'_{ac,k}=h\sum_\ell\alpha_{ci\ell}L_{aj,\ell}. \tag{A9}\label{eq:slice}
+\end{equation*}
+Fix $i$ and one successful position. Freeze $a,j,c$ at all other positions. On the remaining triple the left side lies in $S$ on the input and $c$ legs, the right in $S$ on the input and $j$ legs. Both vanish by~\eqref{eq:int}. Vary all frozen indices. Column independence of $L$ at fixed $c,i$ forces $\alpha=0$; that of $L'$ at fixed $i,j$ kills all extra components of $\zeta$. The row at $t=0$ then gives $\zeta_{0k}=0$. Total erasure has no such slice.
+
+\newpage
+\head{From a support gap to quantum capacity}
+Flags are independent of the message, so both Holevo quantities average over patterns. Write $L_\eps=\log_2(1/\eps)$ and $h_2$ for binary entropy. Bob's test supplies at least
+\[
+ rs^n\big[h_2(m\eps)-\eps h_2(m)\big]
+ \ \ge\ rs^n\eps(mL_\eps-1).
+\]
+Here $h_2(m\eps)\ge m\eps L_\eps$ and $h_2(m)\le1$. For any conditional states of Eve with $\operatorname{supp}\sigma_1\subseteq\operatorname{supp}\sigma_0$,
+\[
+ \chi_E=\eps D_{\rm rel}(\sigma_1\Vert\sigma_0)-D_{\rm rel}(\bar\sigma\Vert\sigma_0)
+ \le\eps D_{\rm rel}(\sigma_1\Vert\sigma_0).
+\]
+When Eve lacks $R$, the full input marginal gives this inclusion after any channel. When she has $R$, Eq.~\eqref{eq:full} suffices except on total erasure. That exception has probability $(1-r)q^n$ and costs at most $h_2(\eps)\le\eps(L_\eps+2)$ conditionally. At fixed $n,h$ the nonexceptional $D_{\rm rel}(\sigma_1\Vert\sigma_0)$ are finite constants. Thus
+\begin{equation*}
+ \liminf_{\eps\downarrow0}\frac{\chi_B-\chi_E}{\eps L_\eps}
+ \ge s^n\big[rm-(1-r)f^n\big]. \tag{A10}\label{eq:slope}
+\end{equation*}
+Bob's test uses \emph{all successes}; only \emph{all erasures} can give Eve a term of the same logarithmic order. For each $0<r\le1/2$, first choose finite $n\ge1$ so $(1-r)f^n<r/2$, then $h=d^{-1/2}$ so $m=1/2$, and only then sufficiently small $\eps$. The right side of~\eqref{eq:slope} is then positive, so $\chi_B>\chi_E$. No uniform limit is needed.
+
+\lead{Paying for the erasure channel}Encode a $k$-level system in the single-excitation subspace of $k$ qubits. The isometry of $A_r^{\ot k}$ on this code is exactly
+\[
+ \ket x\longmapsto \sqrt r\ket x_B\ket{\mathrm{vac}}_E
+   +\sqrt{1-r}\ket{\mathrm{vac}}_B\ket x_E .
+\]
+This implements $\EE_r^{(k)}$ even on entangled inputs. Sending $R$ this way and padding unused factors with fixed pure inputs proves $P(M)>0$ for $M=T_f\ot A_r$.
+
+\lead{Paying for the purification}Fix $0<\eta<r$. Use a positive-rate sequence of private codes for $M$ with uniform messages of entropy $H$. For decoding error $e$, Fano and data processing give $H-\chi_B\le h_2(e)+eH$. Vanishing trace distance from a product of message and Eve, by continuity of conditional entropy with message dimension $2^H$, gives $\chi_E=o(H)$. Thus on some finite block $H>0$, $\chi_B\ge(1-\eta)H$ and $\chi_E\le\eta H$. The rare ensemble need not itself meet these bounds.
+
+Purify each codeword into a distinct orthogonal subspace $F_i$ of $F=\bigoplus_i F_i$. Send the \emph{mixture} of these purifications, with $F$ going through $\EE_r^{(\dim F)}$ on new product uses. Write $B_i,E_i$ for the old outputs. On delivery, orthogonality and purity give Bob entropy $H+\sum_i p_i S(E_i)$ and Eve entropy $S(\bar E)$. On loss these are $S(\bar B)$ and $H+\sum_i p_i S(B_i)$. Flag entropies cancel, so for any such ensemble
+\begin{equation}
+ \ic=r(H-\chi_E)+(1-r)(\chi_B-H). \label{eq:lift}
+\end{equation}
+For the private code this is at least $(r-\eta)H>0$. Pairing each extra $A_r$ with a pure input on $T_f$ adds zero coherent information. No free side channel is used.
+
+\lead{Flagged qubit erasure}The two-rail case above simulates erasure \emph{from damping}, not the reverse. Appendix D proves the reverse approximation on a fixed positive block and gives a separate 84-use erasure witness requiring no approximation.
+
+\clearpage
+\head{Half survival: 84 damping uses}
+From here on use $f=24/25$. For $r=1/2$ the $H$ terms in~\eqref{eq:lift} cancel. We can use the original two messages directly, without extracting a private code. Choose $n=1$, $b=4$, $h=1/16$. The row count in~\eqref{eq:rows} gives
+\[
+ \dim R=17,\quad \dim K=17\cdot6-4\cdot9=66.
+\]
+Choose any orthonormal basis $\{\phi_i\}$ of $K$. With a 67-dimensional purifier $F$, prepare the mixture $\omega=(1-\eps)\prj{\psi_0}+\eps\prj{\psi_1}$, where
+\[
+ \ket{\psi_0}=\frac1{\sqrt{66}}\sum_{i=1}^{66}\ket{\phi_i}\ket i_F,\qquad
+ \ket{\psi_1}=\ket{0,\xi}_{RA}\ket0_F .
+\]
+We need one $T_f$ and $17+67=84$ copies of $A_{1/2}$. Add 83 pure $T_f$ inputs, not an additional product use.
+
+\lead{An explicit entropy budget}Put $V_0x=\ket0_R\ot x$. Appendix C proves for $T,T_*$ the estimates
+\[
+ V_0^\dagger\rho_0V_0\succeq 2^{-18000} I_A,\qquad
+ (\id_R\ot U^c)(\rho_0)\succeq2^{-18000}I_{RE}.
+\]
+The first also bounds $\rho_{0,A}$ from below. In every nonexceptional Eve branch we may use the second bound or first apply the relative entropy bound on $A$ and then data processing. Each costs at most $18000\eps$, since $\sigma_0\succeq2^{-k}I$ implies $D_{\rm rel}(\sigma_1\Vert\sigma_0)\le k$ for any state $\sigma_1$. The exceptional branch has probability $q/2$. Bob's test fires on the rare input with conditional probability $m=64/65$. Consequently
+\begin{align*}
+ \chi_B-\chi_E
+ &\ge\eps\left[\frac s2(mL_\eps-1)-\frac q2(L_\eps+2)-18000\right]\\
+ &\ge\eps\left[\frac{4}{637}L_\eps-18003\right].
+\end{align*}
+At $\eps=\eopt$ this exceeds $44000\eopt$. Fix this choice from now on and write
+\[
+ S_{1/2}=\EE_{1/2}^{(17)}\ot\EE_{1/2}^{(67)} .
+\]
+Equation~\eqref{eq:lift} now gives
+\begin{equation*}
+ \begin{aligned}
+ \ic(\omega,T_f\ot S_{1/2})&=\tfrac12(\chi_B-\chi_E)>22000\eopt,\\
+ Q(T_f\ot A_{1/2})&\ge\ic/84>260\eopt .
+ \end{aligned}\tag{A11}\label{eq:rate}
+\end{equation*}
+Appendix D gives the same rate guarantee for 84 independent qubit erasures, with a different encoding. Neither bound is a practical rate estimate or a claim of minimal block length.
+
+\head{A public coin instead of a chosen pair}
+Suppose neither sender nor receiver can choose which channel acts, and Eve learns every choice. The same witness still gives a gain.
+
+\result{2}{Random mixture}There exist $M_1,M_2$ with $P(M_1)=P(M_2)=0$ for which the mixture $\FF=pM_1\oplus(1-p)M_2$, $p=1/1000$, has two-use coherent information greater than $11\eopt$. The channel draws the branch independently on every use and reveals it to both Bob and Eve. In particular $Q(\FF)>11\eopt/2$.
+
+\newpage
+\lead{Construction}Use the common input $A\oplus(R\ot F)$ of dimension $6+17\cdot67=1145$. Both channels first measure this sector and copy its label to Bob and Eve. With $\Delta$ complete dephasing in a fixed basis, their actions are
+\[
+\begin{array}{c|cc}
+ & A & R\ot F\\ \hline
+ M_1 & T_f & \Delta_{RF}\\
+ M_2 & \Delta_A & S_{1/2}
+\end{array}
+\]
+Dephasing copies a basis symbol to both parties. Both marginals lose all coherence between sectors. Thus $M_1$ admits the transpose simulation sector by sector, and $M_2$ is self-complementary. Both have zero private capacity even on arbitrary blocks.
+
+The \emph{outside} flag is different from this input sector. Embed both output pairs isometrically into common spaces. For branch isometries $V_i$ use
+\[
+ V_{\FF}=\sqrt p\ket{1,1}_{B_f E_f}V_1+
+ \sqrt{1-p}\ket{2,2}_{B_f E_f}V_2 .
+\]
+Tracing either side kills all off-diagonal flag terms. Both parties receive the same classical coin, independent of the input. For a fixed two-use input, coherent information therefore averages over the four flag strings, \emph{not} over the regularized capacities.
+
+Put $A$ of $\omega$ in use one and $RF$ in use two. Its entropy is $h_2(\eopt)$ by orthogonality. String $12$ gives~\eqref{eq:rate}. Strings $21,22$ give $\Delta_A\ot\Delta_{RF}$ and $\Delta_A\ot S_{1/2}$, both self-complementary, hence zero. For $11$, Araki--Lieb bounds the loss by $S(BE)=h_2(\eopt)$. Altogether
+\begin{align*}
+ \ic(\omega,\FF^{\ot2})
+ &>\eopt\big[22000p(1-p)-p^2(10^7+2)\big]\\
+ &=\tfrac{5988999}{500000}\eopt>11\eopt .
+\end{align*}
+The favorable order has probability $p(1-p)$, whereas the only possible loss has probability $p^2$. On a single use each branch has nonpositive coherent information for every input, so the same flag average cannot give a gain.\done
+
+\lead{Scope}Mix either $N$ with a small positive weight of the replacer $I_5/5$. Mix $s$ times~\eqref{eq:eve} with $I_A\ot(I_5/5)^{\ot2}$ in the same proportions. The marginals remain related by transposition, so the simulation persists by Stinespring uniqueness. At each fixed $r>0$ of Theorem~1 the finite witness persists by continuity. This gives partners of full Choi rank but proves no uniform noise radius as $r\downarrow0$. The classification of zero-quantum-capacity channels remains open.
+
+\par\vspace{7pt}\noindent{\footnotesize\color{quiet}\textbf{Disclosure.} This review preprint has not been externally peer reviewed. AI assistance was used in mathematical development, drafting, and writing the verification code. Not formalized in Lean 4.\par}
+\bibliographystyle{unsrt}
+\bibliography{citation}
+
+\clearpage
+\renewcommand{\running}{Exact constructions and proofs}
+\head{A. Two explicit channels}
+Before input filtering, both constructions use the same nine-dimensional column space. We first specify the space and a positive weight on it. The choice of normalization matters: an inverse square root can destroy entrywise rationality, even for rational data.
+
+\lead{Raw data}
+Index the input by $0\le i<6$, the successful output by $0\le j<4$ and the columns by $0\le k<9$. Put $u=(1,2,3,3,2,1)$, $v=(1,2,2,1)$ and let $\sigma_m=1$ if $m^{128}\equiv1\pmod{257}$, $-1$ otherwise. Define
+\begin{align*}
+ L_{4i+j,k}&=10^4 u_i v_j\bigone_{k=i+j}+\sigma_{9(4i+j)+k+1},\\
+ W&=\operatorname{diag}_{k}\binom8k^{-1},\quad J_0=LWL^\tsp,\quad M_0=\Tr_B J_0.
+\end{align*}
+\lead{Normalization}For either weight $W'$ below put $J'=LW'L^\tsp$ and $M'=\Tr_B J'$. Choose a real filter $P_i$ with $P_i M'P_i^\tsp=I_6$, and put
+\[
+ J_U=(P_i\ot I_4)J'(P_i\ot I_4)^\tsp .
+\]
+This is positive with output trace $I_6$. The choice $W'=W$, $P_0=M_0^{-1/2}$ defines $T$ by~\eqref{eq:tf} with $f=24/25$. The rational variant uses $W_*,P_*$ with the same $f$. In both cases the real minimal Kraus columns of $U$ form the matrix
+\[
+ (P_i\ot I_4)L(W')^{1/2} .
+\]
+In $T_f$ scale these by $\sqrt s$ and append the six operators $\sqrt q\ket e\bra a$ for $0\le a<6$.
+
+\lead{Disjoint supports}Let $F_{12}$ swap the two four-dimensional outputs. The ranks of $L$ and $[L\ot I_4, F_{12}(L\ot I_4)]$ modulo 1009 are 9 and 72. The latter matrix is $96\times72$ and thus has independent columns over $\mathbb C$. Since $W'\succ0$, the raw Choi range is $\ran L$. The invertible transformation $P_i\ot I_4\ot I_4$ acts identically on both support spaces in~\eqref{eq:int}, so their intersection remains trivial.
+
+\lead{Strict positivity tests}For each raw triple $(W',J',M')$ the following are exact rational tests. The table counts positive pivots in symmetric elimination, taking a Schur complement at each step. All three matrices are positive definite.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Matrix & Order & $T$ & $T_*$\\\midrule
+$128W'-I_9$ & 9 & 9 & 9\\
+$M'-I_6$ & 6 & 6 & 6\\
+$100(J')^\Gamma-M'\ot I_4$ & 24 & 24 & 24\\\bottomrule
+\end{tabular}
+\end{center}
+Also $\Tr M'<2^{40}$ in both cases. The filter commutes with partial transposition in the sense that it induces the same congruence on $(J')^\Gamma$. The last row therefore gives $J_U^\Gamma\succ I_{24}/100$, the strict version of~\eqref{eq:ppt} for $\delta=1/25$.
+
+\lead{Ranks after flagging}The two sectors of the Choi matrix of $T_f$ have ranks 9 and 6, becoming 24 and 6 after partial transpose. In~\eqref{eq:eve} the ranks in reading order are $9\cdot4$, $9$, $24$ and $0$. Thus the joint extension has rank 69 in dimension $6\cdot5^2=150$. All tests can be run in raw coordinates by replacing $I_A$ in~\eqref{eq:eve} by $M'$ and $J$ by $J'$, since the input filter is invertible.
+
+\newpage
+\head{Rationality after normalization}
+The entries of $P_0$ are algebraic: one can interpolate the inverse square root on the distinct positive algebraic eigenvalues of $M_0$. To exclude rationality of $J_U$, a nonsquare determinant of $M_0$ alone would not suffice. We also need to control simultaneous similarity of two blocks.
+
+\lead{A scalar commutant}Write $X_{bi}=((J_0)_{ab,ci})_{a,c}$. The linear map on $6\times6$ matrices
+\[
+ Z\longmapsto([Z,X_{00}],[Z,X_{01}])
+\]
+has rank 35 modulo 1009. Scalars already lie in its kernel, so they exhaust it over $\mathbb C$. Suppose both blocks $P_0 X P_0$ of $J_U$ were rational. So would be
+\[
+ Y_X=(P_0 X P_0)M_0=P_0 X P_0^{-1}.
+\]
+The equations $RX=Y_X R$ for these two $X$ then have rational coefficients. Their solutions are precisely $P_0$ times the common commutant, since $P_0^{-1}R$ must commute with each $X$. The one-dimensional kernel has a rational basis, so $P_0=cR$ for some invertible rational $R$.
+
+Now $c^2 I_6=M_0^{-1}R^{-2}$ gives $c^2\in\mathbb Q$. In dimension six this would imply
+\[
+ \det M_0=\big((c^2)^{-3}/\det R\big)^2 .
+\]
+But $\det M_0\equiv11\pmod{13}$ with invertible denominator, and the squares modulo 13 are $0,1,3,4,9,10,12$. Thus $J_U$ cannot be entrywise rational. Neither can $T$'s Choi matrix, since $s$ is nonzero and rational.
+
+\lead{The rational variant $T_*$}Form a lower triangular $C$ in row order. With $[x]_{\rm grid}=2^{-20}\lfloor 2^{20}x\rfloor$, set
+\[
+ \begin{aligned}
+ z_{ij}&=(M_0)_{ij}-\sum_{k<j}C_{ik}C_{jk},\\
+ C_{ii}&=[\sqrt{z_{ii}}]_{\rm grid},\qquad
+ C_{ij}=[z_{ij}/C_{jj}]_{\rm grid}\quad(i>j).
+ \end{aligned}
+\]
+All diagonal entries are positive. The rounding defines the target $M_*=CC^\tsp$, not an approximate normalization. Change only the leading symmetric $6\times6$ block of $W$ by solving
+\[
+ \Tr_B\big[L(W_*-W)L^\tsp\big]=M_*-M_0 .
+\]
+For row $(a,c)$ and unknown $(i,j)$, with $a\ge c$ and $i\ge j$, the coefficient is
+\[
+ \sum_{b=0}^3\big(L_{4a+b,i}L_{4c+b,j}
+ +\bigone_{i\ne j}L_{4a+b,j}L_{4c+b,i}\big).
+\]
+This $21\times21$ system has rank 21 modulo 1013 and hence a unique rational solution. With $P_*=C^{-1}$ we get exact trace preservation, $\det M_*=(\det C)^2$, and rational Choi entries without requiring rational Kraus entries.
+
+The standalone script \texttt{verify\_paper.py} checks the floors, solves the system and tests its residual. It also checks the ranks, strict inequalities, Eve's map and both marginals of the joint extension for each construction.\done
+
+\clearpage
+\renewcommand{\running}{Support and spectral bounds}
+\head{B. Complete observable simulation fails}
+Call a channel $N$ with minimal complement $C$ COS if a single complex-linear Hermiticity-preserving map $S$ takes Bob's observables to Eve's such that, for every reference $R$ and Hermitian $X$ on $RB$, $Y=(\id_R\ot S)X$ satisfies
+\[
+ C_R^*(Y)=N_R^*(X),\qquad C_R^*(Y^2)\preceq N_R^*(X^2),
+\]
+where a subscript $R$ tensors the channel with $\id_R$. This is complete observable simulation with no variance increase. Antidegradability implies COS by taking the adjoint of the simulating channel and using the unital Schwarz inequality. We do not assume positivity of $S$.
+
+\lead{A necessary matrix inequality}Write the isometry as $V\ket a=\sum_b\ket b v_{ab}$, so $J_{ab,ci}=\langle v_{ci}|v_{ab}\rangle$ for $J=J_N$. The $v_{ab}$ span the minimal environment. At $X=I$ the two moments imply
+$\absq{(I\ot(S(I)-I))Vx}=0$ for every $x$, hence $S(I)=I$. Put $E_{db}=\ket d\bra b$ and form column families
+\[
+ l_{abd}=\ket d v_{ab},\qquad
+ k_{abd}=\sum_j\ket j S(E_{db})v_{aj}.
+\]
+Use a Hermitian reference block matrix whose first row after the zero diagonal entry lists all $E_{db}$, whose first column lists their adjoints, and which is otherwise zero. The lower-right block of the second-moment inequality says $k^\dagger k\preceq l^\dagger l$ after ordering indices as $(a,b,d)$. Define
+\[
+ H_{ajb,cid}=\langle v_{ci}|S(E_{db})v_{aj}\rangle
+            =\langle l_{cij}|k_{abd}\rangle .
+\]
+Hermiticity preservation makes $H$ Hermitian. Summing over $b=d$ uses unitality; summing over $j=i$ uses the mean identity extended by linearity to $E_{db}$. Both marginals equal $J$.
+
+Let $F$ swap the two outputs. Replacing $H$ by $FHF$ replaces the cross matrix $Z_{abd,cij}=H_{ajb,cid}$ by $Z^\dagger$. Average these choices so $H=FHF$. Now $Z^\tsp$ is the Hermitian part of $l^\dagger k$. Since $\|ku\|\le\|lu\|$, Cauchy--Schwarz gives $|u^\dagger l^\dagger ku|\le\|lu\|^2$ for all $u$. Transposing the resulting bounds and using $l^\dagger l=(J\ot I)^\tsp$ gives
+\[
+ -G\preceq Z\preceq G,\qquad G=J\ot I .
+\]
+Both positive matrices $G\pm Z$ kill $\ker G$, hence so does $Z$. For fixed $d,j$ and $x\in\ker J$ this says $\sum_{ci}H_{ajb,cid}x_{ci}=0$. Hermiticity gives the row constraint. Thus $H$ is supported on $\ran J$ in the first input-output pair; symmetry gives the other support. We did not assume $H\succeq0$.
+
+\lead{Separation}For $T_f$ at $f=24/25$ divide $H,Z,G,J$ by $s$. The sector where both outputs succeed compresses $H$ to zero by~\eqref{eq:int}. The two marginals then force the $Be,eB$ diagonal sectors to be $J_U$ and the $ee$ sector to be $(f-1)I_A$. For any input basis index $a$ let $z=\sum_{j\in B}\ket{ajj}-\ket{aee}$. Since $Z_{ajj,akk}=H_{akj,akj}$ even for flag indices, only these diagonal sectors enter:
+\[
+ \bra z(G+Z)\ket z=1+f+(f-1)-2=2(f-1)=-2/25 .
+\]
+This contradicts $G+Z\succeq0$. Thus $T,T_*$ fail COS and cannot be antidegradable, despite their reference-free simulation on every block.\done
+
+\newpage
+\head{C. Lower bounds without diagonalization}
+We prove the two spectral estimates at half survival. Set $h=2^{-g}$, with $g=4$ for damping or $512$ for erasure. Form $D_g$ from~\eqref{eq:rows} for $n=1$, using the \emph{integer} $L$ and zero-based indices of Appendix A and multiplying every row by $2^g$. Let $P$ project onto $\ker D_g$, and $L_j=(L_{4a+j,k})_{a,k}$. Stack the four matrices $I_{17}\ot L_j$ vertically into $B_0$. For both $g$, the following ranks are certified modulo 1009:
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Matrix & Shape & Rank\\\midrule
+$D_g$ & $36\times102$ & 36\\
+$[V_0,D_g^\tsp]$ & $102\times42$ & 42\\
+$[B_0,I_4\ot D_g^\tsp]$ & $408\times297$ & 297\\\bottomrule
+\end{tabular}
+\end{center}
+For $g=4$ the last two squared Frobenius norms are respectively $7279979256166$ and $29595915668312$, both below $2^{60}$. The Gram determinant of $k$ independent integer columns is at least one. All Gram eigenvalues are below $2^{60}$, so the smallest is at least $2^{-60(k-1)}$.
+
+For $g=512$, multiply the $t=0$ rows in each copy by $2^{4-g}$. This restores the $D_4^\tsp$ entries and only shrinks the other columns. At least one nonzero maximal minor remains of magnitude at least $2^{-u(g-4)}$, with $u=6$ or 24 affected rows. By Cauchy--Binet the Gram determinant is at least its square. Undoing the row contraction cannot reduce the smallest singular value. Hence put
+\[
+ a(k,u)=60(k-1)+2u(g-4).
+\]
+For either concatenation $[X,Y]$ we thus have $\|Xx+Yy\|^2\ge2^{-a(k,u)}(\|x\|^2+\|y\|^2)$. Minimize the left side over $y$ to project off $\ran D_g^\tsp$ in each copy, giving
+\begin{align*}
+ V_0^\tsp P V_0 &\succeq 2^{-a(42,6)}I,\\
+ B_0^\tsp(I_4\ot P)B_0 &\succeq 2^{-a(297,24)}I .
+\end{align*}
+The second matrix is the $RE$ output on $P$ for the unweighted integer columns: its $(t\ell,t'k)$ entry is
+\[
+ \sum_{j,a,c} L_{4a+j,\ell}\,P_{ta,t'c}\,L_{4c+j,k} .
+\]
+Here $P$ is real symmetric, so the compression and output conventions agree.
+
+\lead{Restoring the channel}Write $P_i$ for either input filter in Appendix A and $A_0=I_R\ot P_i^{-\tsp}$. The normalized row matrix is $2^{-g}(I_4\ot(W')^{1/2})D_g A_0^{-1}$, using the symmetric root. Thus $K=A_0\ker D_g$. Since $P_i^{-1}P_i^{-\tsp}=M'$, the squared singular values of $A_0$ lie between 1 and $2^{40}$. Since $A_0 P A_0^\tsp$ has range $K$ and norm at most $2^{40}$,
+\[
+ P_K\succeq2^{-40} A_0 P A_0^\tsp .
+\]
+Divide by $66<2^7$. The $t=0$ compression loses at most $40+7$ additional bits in the exponent. On applying the complement, the input filter cancels $A_0$, leaving just the column weights $W'\succ I/128$, costing at most seven more bits. The two final exponents are $(2507,17814)$ for $g=4$ and $(8603,42198)$ for $g=512$. Thus one may use $18000$ or $43000$, respectively, for either estimate.\done
+
+\clearpage
+\renewcommand{\running}{Flagged qubit erasure}
+\head{D. Genuine qubit erasure}
+Each rail now undergoes an independent $2\to3$ channel. With Bob first, its isometry is
+\[
+ \ket x\mapsto\sqrt r\ket{x,e}+\sqrt{1-r}\ket{e,x},\qquad x=0,1 .
+\]
+The symbol $e$ is orthogonal to both input levels. Unlike the vacuum of a damping rail, the vacuum $\ket0$ here can itself be erased. In terms of erasure probability $p=1-r$, the range of interest is $1/2\le p<1$.
+
+\lead{Every positive survival in this range}Fix the finite positive coherent-information block for $T_f\ot A_r$ already obtained. Replace each damping input by $k$ qubit erasure inputs, encoding $\ket0$ as vacuum and $\ket1$ as the uniform one-excitation state. Condition on a pattern with $j$ surviving rails. Ignoring the fixed flags, the excitation splits as
+\[
+ \sqrt{j/k}\ket{1_B,0_E}+\sqrt{1-j/k}\ket{0_B,1_E},
+\]
+where each $1$ is uniform on the corresponding subset; omit zero terms. Bob decodes vacuum as $\ket0$ and his uniform excitation as $\ket1$. This gives $A_{j/k}$ even at $j=0,k$, with the empty receiver preparing vacuum.
+
+Discard the flags after decoding. For $X=j/k$ with $j\sim\operatorname{Bin}(k,r)$, the decoded channel has exactly the populations of $A_r$ since $\mathbb E X=r$. Its coherence multiplier satisfies
+\[
+ |\mathbb E\sqrt X-\sqrt r|\le \frac{\mathbb E|X-r|}{\sqrt r}
+ \le\sqrt{(1-r)/k} .
+\]
+Hence the decoded output with any fixed purifying reference $R_0$ converges in trace norm on the fixed block. Coherent information $-S(R_0|B)$ is continuous there and cannot increase under Bob's decoding. Thus some finite $k$ gives positive coherent information before decoding. For a block of length $m$ this costs $mk$ product uses, padding the extra $T_f$ inputs with pure states.
+
+\head{An independent 84-use witness}
+For $r=1/2$ we can avoid the approximation. The aim is to preserve two support tests, not to reconstruct either register. Use the purification recipe for $\omega$ with $g=512$ ($h=2^{-512}$), $\eps=\eopt$, one active $T_f$ input and 83 pure pads.
+
+\lead{Two real isometries}For $(m,k)=(51,16)$ or $(\binom{32}4,66)$, set $G_{ij}=i^j\bmod 65537$, $1\le i\le m$, $0\le j<k$, using least nonnegative residues. Put $Z=G(G^\tsp G)^{-1/2}$. Any $k$ rows have nonzero determinant modulo this prime by Vandermonde. For any row set $L$ of size at least $k$, $\det(G_L^\tsp G_L)\ge1$. Since $\|G\|_F^2\le mk\,65536^2<2^{55}$, we get
+\[
+ G_L^\tsp G_L\succeq 2^{-55(k-1)}I,\qquad
+ Z_L^\tsp Z_L\succeq 2^{-55k}I .
+\]
+
+Encode $\ket0_R$ by an excitation in one dedicated rail and the other 16 basis vectors by the first isometry in the one-excitation space of 51 other rails. On the remaining 32 rails encode the rare purifier $\ket0_F$ by vacuum and the 66 common basis vectors by the second isometry in the weight-four space, with rows indexed by four-element subsets in lexicographic order.
+
+\newpage
+\head{What survives a given loss pattern?}
+Condition on all flags, which are independent of the message. A missing rail goes to the other party. Vacuum below refers to the rails held by the indicated party, excluding flags.
+
+\lead{Bob's test}Require $T_f$ success, reception of the dedicated rail and a set $L$ of at least 16 of the 51 other $R$ rails. Ignore $F$. Project onto one received $R$ excitation. Eve then has $R$ vacuum, so the unnormalized filter on $R$ is $C_L=1\oplus Z_L$. Define $Y_L=Z_L(Z_L^\tsp Z_L)^{-1}$ and replace each $w_i$ by
+\[
+ w'_i=((1\oplus Y_L)\ot I_4)w_i .
+\]
+Since $(C_L^\tsp\ot I_4)w'_i=w_i$, testing their span is still impossible on the common message. Let $W_L$ collect the four new columns. The original extra sums are orthogonal with squared norm four, and $Y_L^\tsp Y_L\preceq 2^{880} I$. Thus
+\[
+ I\preceq W_L^\dagger W_L\preceq (1+4h^2\cdot2^{880})I .
+\]
+On the rare message the first projection succeeds with certainty. The dedicated component of $W_L$ is the identity, so compressing the span projector there gives $(W_L^\dagger W_L)^{-1}$. The hit probability is at least $(1+2^{-142})^{-1}>1023/1024$.
+
+\lead{Eve's information}If Eve misses at least eight purifier rails, the set $L$ of weight-four rows entirely lost to her has size at least $\binom84=70\ge66$. Tracing Bob's $F$ rails leaves the following unnormalized common state on $RA$ in Eve's $F$ vacuum block:
+\[
+ \tfrac1{66}\sum_{i,j}(Z_L^\tsp Z_L)_{ji}\ket{\phi_i}\bra{\phi_j}\succeq 2^{-3630}\rho_0 .
+\]
+There is no coherence with other blocks: different numbers of excitations on Eve's side imply orthogonal weights on Bob's. The rare state always has $F$ vacuum.
+
+On $T_f$ success, Appendix C gives $(\id_R\ot U^c)(\rho_0)\succeq2^{-43000}I_{RE}$, dominating $2^{-43000}$ times the corresponding rare state. Eve's subsequent $R$ channel preserves this order. On $T_f$ erasure, if Eve misses the dedicated rail, the rare state has $R$ vacuum and input $\prj\xi_A$. The common $R$ vacuum block for $\rho_0$ contains $V_0^\dagger\rho_0 V_0\succeq 2^{-43000}I_A$: tracing Bob removes cross terms with his orthogonal dedicated excitation. Again fixed weight separates vacuum from nonvacuum.
+
+Thus in either case $\sigma_1\preceq 2^{47000}\sigma_0$ for Eve's conditional states since $43000+3630<47000$. Operator monotonicity of $\log$ gives $D_{\rm rel}(\sigma_1\Vert\sigma_0)\le47000$ (add $tI$ to both states, trace against $\sigma_1$ and let $t\downarrow0$).
+
+\lead{Budget}For $b(n,k)=2^{-n}\sum_{j=0}^{k-1}\binom nj$, put $d_R=b(51,16)<1/400$ and $d_F=b(32,8)<1/800$. Bob can test with probability $s(1-d_R)/2$. Eve's exceptions cost at most $q/2+d_F$ in probability: erasure with Eve receiving the dedicated rail, or fewer than eight lost purifier rails. Each message gives a pure input, so $\chi_B-\chi_E=\ic$. The bounds used for~\eqref{eq:slope}, with loss $47000+1+2$ in the constant term, give
+\[
+ \frac{\ic}{\eopt}\ge 10^7\!\left[\frac{s(1-d_R)}2\frac{1023}{1024}-\frac q2-d_F\right]-47003.
+\]
+The bracket exceeds $323849/40140800>1/128$. Thus $\ic>31122\eopt$ and $Q(T_f\ot\EE_{1/2}^{(2)})\ge\ic/84>260\eopt$.\done
+\end{document}
