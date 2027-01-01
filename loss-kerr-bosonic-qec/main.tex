@@ -1,0 +1,1199 @@
+\documentclass[11pt,letterpaper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\edef\LoadTextEncoding{\noexpand\usepackage[T\number 1]{fontenc}}
+\LoadTextEncoding
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,booktabs,xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[margin=1in,footskip=28pt]{geometry}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\definecolor{navy}{HTML}{143D54}
+\definecolor{teal}{HTML}{105569}
+\definecolor{clay}{HTML}{A34B22}
+\definecolor{ice}{HTML}{E1F1EF}
+\definecolor{sky}{HTML}{DBE9F4}
+\definecolor{sand}{HTML}{F9EADB}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
+ pdftitle={An exact phase diagram for bosonic quantum error correction under loss, dephasing, and Kerr nonlinearity},
+ pdfauthor={Jinfu Gu},pdfsubject={Single-mode quantum error correction and coherent information}]{hyperref}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\urlstyle{same}
+\setlength{\bibsep}{3.5pt plus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\op}[2]{\ket{#1}\!\bra{#2}}
+\newcommand{\proj}[1]{\op{#1}{#1}}
+\newcommand{\nn}{\hat n}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Loss}{\mathcal L}
+\newcommand{\Enc}{\mathcal E}
+\newcommand{\Rec}{\mathcal R}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ic}{I_{\mathrm c}}
+\newcommand{\cp}{\preceq_{\mathrm{CP}}}
+\newcommand{\dif}{\,\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tl}{tl}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\Pois}{Pois}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\lead}[1]{\par\smallskip\noindent{\color{teal}\bfseries #1.}\enspace}
+\newcommand{\appref}[1]{Appendix~\ref{#1}}
+\title{An exact phase diagram for bosonic quantum error correction\\[3pt]
+under loss, dephasing, and Kerr nonlinearity}
+\author{Jinfu Gu}
+\date{}
+\begin{document}
+\begin{center}
+\makeatletter
+{\LARGE\bfseries\color{navy}\@title\par}
+\vspace{8pt}{\large\@author}\par
+\makeatother
+\end{center}
+\begin{abstract}
+How accurately can one oscillator transmit a qubit when a known nonlinearity acts during photon loss? Let the loss, dephasing, and Kerr strengths be $\lambda$, $\lambda^\beta$, and $c\lambda^\delta$, and write $L=\ln(1/\lambda)$. We prove that the optimal Bell infidelity $\eps^*$ has double-logarithmic exponent $\alpha^*(\beta,\delta)=a=\min\{1,\beta/3,\delta/2\}$. More precisely, $-\ln\eps^*$ is $\Theta(L)$ for fixed nonzero Kerr strength, $\Theta(\lambda^{-\delta/2}L)$ for $0<\delta<2\min\{1,\beta/3\}$, and otherwise $\Theta(\lambda^{-\beta/3}L^{2/3})$ for $\beta<3$ or $\Theta(1/\lambda)$ for $\beta\ge3$. A fixed mean photon budget $E\ge E_0$ suffices for the exponent, whereas a hard cutoff of order $\lambda^{-\gamma}$ gives $\min\{a,\gamma/2\}$. The proof of existence of $E_0$ is nonconstructive and gives no efficient encoder. At zero Kerr strength any fixed number of independent modes gives the same exponent. For $\beta\ge2$, the optimized one-use coherent information instead loses $\ln L+O(1)$ nats below $\delta=1$, a strictly positive constant at equality, and $o(1)$ above it. The sharp $L^{2/3}$ prefactor and general closed forms for the critical constants $C_{s,d}$ remain open.
+\end{abstract}
+
+\section{One oscillator, one use}\label{sec:model}
+A known Kerr unitary can be undone. A photon lost halfway through that unitary changes the rotation accumulated afterwards, and the receiver does not know when the photon left. The distinction matters even if losses are rare. To bound very small logical errors, one must count histories that are themselves rare on the scale of ordinary observables.
+
+Grid states encode a qubit in phase space~\cite{GKP2001}; binomial and cat codes exploit structure in photon number~\cite{Michael2016,Li2017}. Comparisons of single-mode codes~\cite{Albert2018}, Gaussian loss capacity bounds~\cite{Noh2019}, exact pure-dephasing capacity results~\cite{LamiWilde2023}, and studies of the loss--dephasing channel~\cite{Leviant2022,Mele2024} motivate a different optimization here. We fix the transmitted dimension and the duration, let the rates tend to zero together, and optimize over \emph{all} encoders and recoveries. A rate per use and the error of a single encoded qubit need not have the same transition.
+
+Let $a_{\rm osc}$ annihilate a photon, $\nn=a_{\rm osc}^\dagger a_{\rm osc}$, and $\mathcal D[X]\rho=X\rho X^\dagger-\{X^\dagger X,\rho\}/2$. The channel $\N_\chi$ evolves for $t=1$ under
+\begin{equation}\label{eq:generator}
+ \dot\rho=\lambda\mathcal D[a_{\rm osc}]\rho+v\mathcal D[\nn]\rho-i\chi[\nn^2,\rho],\qquad
+ \kappa_1=\lambda,\quad \kappa_\phi=v=\lambda^\beta,\quad \chi_K=\chi=c\lambda^\delta .
+\end{equation}
+Here $\lambda\downarrow0$, $\beta,c>0$, $\delta\ge0$, and $\delta=\infty$ denotes $\chi=0$. Put $\eta=e^{-\lambda}$, $p=1-\eta$ and $L=\ln(1/\lambda)$. All logarithms are natural unless a base is indicated.
+
+We ask how rapidly the smallest achievable infidelity vanishes, allowing the code itself to depend on the rates. The natural observable is the negative logarithm of the error. It distinguishes a polynomially small error from one exponentially small in a power of $1/\lambda$. Even after the power is fixed, an extra factor of $L^{2/3}$ in this observable changes the error by orders of magnitude. The first result gives matching orders at both levels of resolution.
+\newpage
+Let $\Phi$ be a normalized Bell projector on a reference qubit $R$ and the logical qubit. For completely positive trace-preserving (CPTP) maps $\Enc$ into the oscillator and $\Rec$ back to a qubit, set
+\begin{equation}\label{eq:error}
+ \eps=1-\Tr\!\left[\Phi\, (\id_R\otimes\Rec\N_\chi\Enc)(\Phi)\right],\qquad
+ \eps^*_{\infty,\chi}=\inf_{E<\infty}\eps^*_{E,\chi},\qquad D_*=-\ln\eps^*_{\infty,\chi}.
+\end{equation}
+We minimize $\eps$ over both maps to define $\eps^*_{E,\chi}$, subject to $\Tr\nn\Enc(\rho)\le E$ for every logical state. Ancillas and measurements are allowed within each map. There is no noiseless bypass, control during the evolution, or access to the loss record.
+
+\section{The error phase diagram}\label{sec:phase}
+\begin{theorem}[Optimal one-qubit precision]\label{th:main}
+The following limit exists, including at the ties:
+\begin{equation}\label{eq:power}
+ \alpha^*(\beta,\delta)=\lim_{\lambda\downarrow0}\frac{\ln D_*}{L}
+ =\min\{1,\beta/3,\delta/2\}=:a,\qquad
+ \delta_c(\beta)=2\min\{1,\beta/3\}.
+\end{equation}
+Table~\ref{tab:laws} gives two-sided orders with positive constants that may depend on the fixed parameters. No uniformity across a boundary is assumed.
+\end{theorem}
+\begin{table}[h!]
+\centering
+\caption{Four disjoint regimes. The orders concern $-\ln\eps^*$, not $\eps^*$.}\label{tab:laws}
+\small\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcl@{}}
+\toprule
+Domain & Limiting mechanism & $a$ & $D_*$ \\
+\midrule
+$\delta=0$ & Full phase turn & $0$ & $\Theta(L)$\\
+$0<\delta<\delta_c(\beta)$ & Jump-time spread & $\delta/2$ & $\Theta(\lambda^{-\delta/2}L)$\\
+$0<\beta<3$, $\delta\ge 2\beta/3$ & Phase resolution & $\beta/3$ & $\Theta(\lambda^{-\beta/3}L^{2/3})$\\
+$\beta\ge3$, $\delta\ge2$ & Pure loss & $1$ & $\Theta(1/\lambda)$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[x=2.2cm,y=1.48cm,>=Stealth,font=\small,text=navy]
+\fill[ice] (0,0)--(3,2)--(3,3.5)--(0,3.5)--cycle;
+\fill[sky] (3,2) rectangle (6,3.5);
+\fill[sand] (0,0)--(3,2)--(6,2)--(6,0)--cycle;
+\draw[navy,thick,->] (0,0)--(0,3.76) node[left] {$\delta$};
+\draw[navy,thick,->] (0,0)--(6.22,0) node[right] {$\beta$};
+\draw[navy!55,densely dashed] (0,2) node[left] {$2$}--(3,2)--(3,0) node[below] {$3$};
+\draw[navy,very thick] (0,0)--(3,2)--(6,2);
+\draw[navy,thick] (3,2)--(3,3.5);
+\fill[navy] (3,2) circle (2pt);
+\draw[clay,line width=2.1pt] (0.025,0)--(6,0);
+\node[below left] at (0,0) {$0$};
+\node[align=center] at (1.42,2.72) {\textbf{Dephasing} $\;a=\beta/3$\\[4pt]$\Theta(\lambda^{-\beta/3}L^{2/3})$};
+\node[align=center] at (4.5,2.75) {\textbf{Loss} $\;a=1$\\[4pt]$\Theta(1/\lambda)$};
+\node[align=center] at (3.92,0.86) {\textbf{Kerr} $\;a=\delta/2$\\[4pt]$\Theta(\lambda^{-\delta/2}L)$};
+\node[anchor=west,text=clay] at (0.1,-0.33) {\textbf{Fixed Kerr} $\;a=0:\ \Theta(L)$};
+\node[anchor=east] at (5.92,1.72) {$\delta_c(\beta)$};
+\end{tikzpicture}
+\caption{The boundary is $\delta_c(\beta)=2\min\{1,\beta/3\}$. The exponent is continuous but the logarithmic factor changes at the boundary. The dark rising and horizontal segments belong to the regions above them. The vertical boundary and the vertex belong to the loss regime. The colored baseline is a separate case.}\label{fig:regions}
+\end{figure}
+\newpage
+\subsection{Why the logarithmic factor changes}\label{sec:mechanism}
+After undoing the deterministic output unitary, a loss of $\ell$ photons acts by
+\begin{equation}\label{eq:jump}
+ K_\ell\ket n=\sqrt{P_n(\ell)}\ket{n-\ell},\qquad
+ P_n(\ell)=\binom n\ell p^\ell\eta^{n-\ell},\qquad
+ \phi=\theta+2\chi\sum_{i=1}^\ell T_i .
+\end{equation}
+The operator is zero for $n<\ell$. The input is rotated by $e^{-i\phi\nn}$, where $\theta$ is centered normal with variance $v$, independent of the mutually independent $T_i$ on $[0,1]$ with density $\lambda e^{-\lambda u}/p$. This is a channel identity, not a measurement prescription. The law of $\ell$ is binomial conditional on $n$, not Gaussian. A quadratic phase before the channel and its inverse afterwards remove the mean time per jump (\appref{app:kernel}). They cannot remove its fluctuations.
+
+Even a full winding does not erase the time dependence. For number difference $k$, the extra one-jump multiplier is $\int_0^1e^{-2i\chi k u}\lambda e^{-\lambda u}\dif u/p$. If $\chi k=\pi j$ for a nonzero integer $j$, it equals $\lambda/(\lambda+2\pi i j)$, neither zero nor a phase of unit modulus. At any nonzero $\chi k$ the strict triangle inequality gives a modulus below one because the phase varies over an interval of positive density. For $\ell$ jumps the multiplier is raised to the $\ell$th power.
+
+\lead{Achievability}Use two parity classes of a binomial envelope of degree $M$ on the lattice $0,S,\ldots,SM$. Spacing $S$ separates the first $S$ loss syndromes. For $pM\ll1$ the exact factorial moment bounds the probability of leaving them by $(epM)^S$. The phase tail beyond an angle of order $1/S$ costs $\exp[-\Omega(1/(vS^2))]$. On the remaining branches the parity difference in the complementary output is exponentially small in $M$, provided $\abs\chi S^2$ is small. One factor of $S$ counts the jumps; the other resolves a rotation on the lattice.
+
+If $0<a<1$, then $-\ln(pM)$ can be of order $L$. The two integer parameters need not coincide: one may increase $M$ to order $SL$. Balancing the three constraints gives
+\begin{equation}\label{eq:balance}
+ M\asymp SL,\qquad vS^3 L\lesssim1,\qquad \abs\chi S^2\lesssim1 .
+\end{equation}
+Thus at $\delta=2\beta/3<2$ it is the dephasing constraint that binds, by a power of $L$. At $a=1$ the binomial tail no longer supplies the extra logarithm; both parameters can be of order $1/\lambda$. The proof estimates the full environment trace norm, including the continuous time record. For example, at $\beta=1$ and zero Kerr strength, $S\asymp(\lambda L)^{-1/3}$ and $M\asymp\lambda^{-1/3}L^{2/3}$. Taking both parameters of order $\lambda^{-1/3}$ would miss the logarithmic improvement.
+
+\lead{Converse}It would not suffice to optimize these three inequalities within the code family. Instead we identify completely positive parts of the channel on which \emph{every} decoder fails. For pure loss, heterodyne detection at the unused port retains a smoothed image of the reference correlations. A bounded Fourier test detects them even for states of arbitrarily large energy. For joint loss and dephasing we use two tests at the number scale $S^2$. Below it a filter on the phase environment synthesizes stronger loss. Above it a filter chosen separately for each jump count cancels the tangent of the log binomial weight. The resulting nearly uniform shifts have a common output interval on which they measure and reprepare phase (\appref{app:comparison}).
+
+Kerr evolution adds a third test. For $\ell\ge b\asymp\abs\chi^{-1/2}$ an angle interval of width proportional to $b\abs\chi$ survives with density at least $e^{-O(b)}$. We use the first part of a split loss to enforce this count and the second to run the previous converse. Inputs with too little weight above $b$ are controlled instead by a finite dephasing matrix (\appref{app:kerr}). This explains why a replacement of $v$ by $v+O(\chi^2)$ misses the exponent: it ignores the count dependence precisely in the tail that limits recovery.
+\newpage
+\section{A mean is not a cutoff}\label{sec:energy}
+Define $\alpha_E$ by replacing $\eps^*_{\infty,\chi}$ in the limit by $\eps^*_{E,\chi}$, with $E$ possibly depending on $\lambda$. Define $\alpha_{\rm cut}$ analogously by imposing instead support on $0\le n\le N_{\max}$ for every input.
+\begin{theorem}[Energy separation]\label{th:energy}
+There is a universal finite $E_0$ such that $\alpha_E=a$ if $E\ge E_0$ eventually. In particular this holds for every $E(\lambda)\to\infty$. In contrast, for $N_{\max}\asymp\lambda^{-\gamma}$ with $\gamma>0$,
+\begin{equation}\label{eq:cut}
+ \alpha_{\rm cut}=\min\{a,\gamma/2\}.
+\end{equation}
+These statements concern the exponent, not the logarithmic factors in Table~\ref{tab:laws}.
+\end{theorem}
+For example, at $\beta=1$ and $\delta=1$ the unrestricted precision is of order $\lambda^{-1/3}L^{2/3}$. Restricting the support to $n\lesssim\lambda^{-1/3}$ halves the exponent to $1/6$ even though a sufficiently large \emph{constant} mean permits $1/3$. A Markov bound controls the weight one removes by truncation. It does not control the error relative to an exponentially small target.
+
+\lead{What the remote levels do}Consider an isometry with rows $x_n^\dagger$. To conceal the logical state from the environment we balance moments of the two number distributions and cancel matrix elements at different numbers. In particular, loss labels separated by $d$ probe sums of the form
+\begin{equation}\label{eq:shiftintro}
+ \sum_{n\ge0}P(n)\sqrt{(n+d)!/n!}\,x_nx_{n+d}^\dagger .
+\end{equation}
+A very small amplitude can affect this sum appreciably. Our construction places a main amplitude at each of a sequence of quadratic nodes, and smaller adjustable amplitudes beside it. They cancel the displaced sums, while alternating main amplitudes balance the diagonal moments. A uniform polynomial sampling estimate keeps these adjustments small as the number of required identities grows. The simultaneous solution uses Brouwer's theorem, not a sequential correction of individual moments.
+
+A finite illustration shows how fragile the cancellations can be. At $n_j=17j^4$, $0\le j\le17$, form signed weights $a_j=1/\prod_{k\ne j}(n_j-n_k)$. Comparing the leading coefficients in Lagrange interpolation gives $\sum_j a_j n_j^k=0$ for $0\le k\le16$. The positive and negative parts, separately normalized, thus have matching moments. Their common mean is below $68$, yet their combined support reaches $1{,}419{,}857$. Truncating at $68$ leaves only $0$ and $17$, one for each law, so even the means cease to agree. The companion script checks these rational inequalities. This example illustrates the truncation problem; it is not the bounded-mean construction.
+
+\lead{One encoder for all orders}The construction in \appref{app:mean} gives a single limiting isometry whose two number laws are distinct but have identical power moments of every order. This is Stieltjes moment indeterminacy on the nonnegative integers, with the additional matrix constraints in~\eqref{eq:shiftintro}. The proof uses a weight with all polynomial moments and a diagonal subsequence. It supplies neither a numerical threshold $E_0$ nor an efficient state-preparation procedure. For positive $a$ only the decoder needs to vary with the noise. The common moments do not imply exact correction at finite noise: the proof uses only finite Taylor polynomials, with a separate tail bound at each order.
+
+\lead{Why a hard bound changes the answer}On a finite support the phase environment can synthesize stronger loss by a polynomial of degree $O(\sqrt{N_{\max}})$. Its cost bounds $-\ln\eps^*$ by $O(\sqrt{N_{\max}}L)$ in the cutoff-limited region. The same polynomial need not approximate the desired filter off that support. Equal spacing and envelope order, both at most $\sqrt{N_{\max}}$, attain the matching power.
+\newpage
+\section{Fixed mode count and coherent information}\label{sec:info}
+\begin{theorem}[Fixed number of modes]\label{th:modes}
+For any fixed $m\ge1$ independent identical modes at $\chi=0$, with joint encoding and recovery of one qubit and unrestricted finite total mean, the exponent is $\min\{1,\beta/3\}$.
+\end{theorem}
+One mode suffices for the lower bound. The single-mode failure probabilities cannot simply be multiplied: the other modes can carry the qubit. Instead \appref{app:modes} constructs a comparison with an entanglement-breaking map that is uniform in any reference, so that it survives a fixed tensor power.
+
+Now let $Q_1^\chi=\sup_{\rho:\Tr\nn\rho<\infty}\ic(\rho,\N_\chi)$, with $\ic=S(B)-S(RB)$ for a purified input and receiver $B$. Here $S(\cdot)$ denotes von Neumann entropy. There is no common energy budget in this supremum. Write $f_v$ for the wrapped normal density of variance parameter $v$ and $U$ for uniform probability on the circle.
+\begin{theorem}[One-use crossover]\label{th:info}
+For $0<\beta<2$ and all $\delta$, $Q_1^\chi=D(f_v\Vert U)+o(1)=(\beta/2)L+O(1)$ (matching the pure-dephasing capacity $D(f_v\Vert U)$ of Ref.~\cite{LamiWilde2023}). For $\beta\ge2$, put $s=\one_{\{\beta=2\}}$. Then, in nats,
+\begin{equation}\label{eq:info}
+ Q_1^\chi=\begin{cases}
+ L-\ln L-\ln(1-\delta)+o(1), & 0\le\delta<1,\\
+ L+C_{s,c}+o(1), & \delta=1,\\
+ L+C_{s,0}+o(1), & \delta>1\ \text{or }\chi=0.
+ \end{cases}
+\end{equation}
+The constants in~\eqref{eq:functional} satisfy $-\infty<C_{s,c}<C_{s,0}\le0$ for $c>0$, and $C_{0,0}=0$.
+\end{theorem}
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[font=\small,text=navy,>=Stealth,x=1cm,y=1cm]
+\node[anchor=west] at (0,4.25) {\textbf{(a)}\quad $Q_1^0-Q_1^\chi$, $\beta\ge2$};
+\fill[sand,rounded corners=3pt] (0.05,2.88) rectangle (6.48,3.8);
+\fill[sky,rounded corners=3pt] (0.05,1.72) rectangle (6.48,2.64);
+\fill[ice,rounded corners=3pt] (0.05,0.56) rectangle (6.48,1.48);
+\foreach \y/\lab in {3.34/{\delta<1},2.18/{\delta=1},1.02/{\delta>1}} {
+\node at (0.98,\y) {$\lab$};\draw[white,very thick] (1.9,\y-.31)--(1.9,\y+.31);}
+\node at (4.16,3.34) {$\ln L+O(1)$};
+\node at (4.16,2.18) {$\longrightarrow C_{s,0}-C_{s,c}>0$};
+\node at (4.16,1.02) {$o(1)$};
+\begin{scope}[shift={(7.35,0)}]
+\node[anchor=west] at (-0.18,4.25) {\textbf{(b)}\quad Reliability exponent, $a>0$};
+\fill[ice] (0.48,0.61)--(3.68,3.17)--(0.48,3.17)--cycle;
+\draw[navy,->] (0.48,0.61)--(0.48,3.91) node[left] {$\alpha$};
+\draw[navy,->] (0.48,0.61)--(6.3,0.61) node[right] {$\gamma$};
+\draw[navy!50,dashed] (3.68,0.61) node[below] {$2a$}--(3.68,3.17);
+\draw[clay,line width=1.5pt] (0.48,0.61)--(3.68,3.17)--(6.02,3.17);
+\draw[teal,line width=1.35pt,dashed] (0.48,3.17) node[left] {$a$}--(6.02,3.17);
+\node[text=teal] at (3.33,3.57) {Mean $E\ge E_0$};
+\node[anchor=west,text=clay,align=left] at (3.85,1.64) {Hard cutoff\\ $\min\{a,\gamma/2\}$};
+\node at (1.44,2.55) {Gap};
+\node[below left] at (0.48,0.61) {$0$};
+\end{scope}
+\end{tikzpicture}
+\caption{Two different comparisons. (a) The loss in coherent information at fixed $\delta$ changes from divergent to strictly positive and finite, then to vanishing. (b) The solid cutoff curve joins the dashed mean-budget line at $\gamma=2a$. Shading marks the separation in power, not an estimate of the prefactor.}\label{fig:cross}
+\end{figure}
+
+The scaled coordinate $x=\lambda n$ has a simple interpretation in the last two lines of~\eqref{eq:info}: it is the limiting mean loss count of a number state. The constants are suprema of a differential entropy in $x$ minus the entropy of an environment state. The parameter $s$ records whether Gaussian dephasing survives at that scale. In particular, for $\beta>2$ and $\delta>1$ the leading term $L$ is accurate to $o(1)$, whereas for $\beta=2$ the limiting environment still resolves part of the number distribution. The expansion for $\delta<1$ is for fixed $\delta$ and cannot be extrapolated through a shrinking neighborhood of~$1$.
+\newpage
+\subsection{Which jump counts carry information?}\label{sec:strategy}
+The constant in Theorem~\ref{th:info} comes from a continuum of scaled photon numbers $x=\lambda n$. To see why, first consider $\beta<2$. There is then room for an almost lossless uniform input on $N$ consecutive levels with $1/\sqrt v\ll N\ll1/\lambda$. Its phase measurement resolves the wrapped Gaussian. Comparing that Gaussian to uniform phase gives the matching upper bound, without imposing a number cutoff on the optimizer.
+
+For $\beta\ge2$ the same interval of widths disappears. A state with entropy close to $L$ needs a range of order $1/\lambda$ in photon number. At that scale each unknown jump time gives an order-one phase difference precisely when $\chi$ is of order $\lambda$. There are two qualitatively different optimization problems.
+
+\lead{Below the transition}Let $y$ be the probability of at least one jump. Revealing the count to the receiver gives an upper bound. A branch with a jump has coherent information at most $\delta L+O(1)$ nats because the angle density has height $O(\lambda^{-\delta})$. In the no-jump branch the cost of making $y$ small is a reduced conditional mean, at most $y/[(1-y)\lambda]$. The thermal entropy bound gives, near the optimum,
+\begin{equation}\label{eq:saddleintro}
+ \ic\le L+1+\ln(y+\lambda)-(1-\delta)Ly+o(1).
+\end{equation}
+The maximum is attained to this accuracy at $y\sim1/[(1-\delta)L]$. A truncated geometric input achieves the bound without any count flag. In particular the coefficient of the divergent penalty is one, not $1-\delta$ (\appref{app:entropy}).
+
+\lead{At and above the transition}Revealing every jump count is now too generous. On a bounded interval in $x$, we instead approximate the complementary channel by a phase measurement on the receiver followed by state preparation. The same operation works on an entire phase orbit of the input. Data processing on that ensemble allows the input to be replaced by its number diagonal up to $o(1)$ in coherent information. A histogram of the received number, with discrete probabilities $b$, then has differential entropy $H(b)-L$ in the scaled coordinate. The environment retains a Poisson count and, conditional on that count, a quantum record of the angle. Subtracting its entropy gives the variational problem in \appref{app:critical}.
+
+The unrestricted supremum needs an additional argument. Coarse count flags distinguish extremely high photon numbers while revealing almost nothing within a typical count fluctuation. Comparing the retained flags to number projections requires controlling the entropy of subnormalized states without using the original mean as a uniform bound. A separate estimate then rules out concentration on inputs for which Kerr would be immaterial: high no-jump entropy forces well-separated pairs of occupied numbers, and a positive fraction of these pairs survive into the one-jump branch.
+
+At $\delta=1$, a pair with scaled separation $u=\lambda|m-n|$ has a limiting one-jump multiplier of modulus $|\sin(cu)/(cu)|$. A nonzero separation bounded away from both zero and infinity makes its squared modulus uniformly less than one, while dephasing leaves a nonzero fraction of the coherence. Pinsker's inequality converts the resulting fluctuation into an entropy gain for the environment. It is the \emph{uniform} weight of such pairs near the optimum, rather than strictness for one trial input, that yields the gap in Fig.~\ref{fig:cross}(a).
+
+\lead{An instructive exception}Kerr can improve the recovery of a \emph{particular} code. For example, the two packets $(\ket0+\ket3)/\sqrt2$ and $(2\ket{1}+\ket4)/\sqrt5$ have a loss that is confused with a logical state at $\chi=0$. Random rotation makes part of this error distinguishable. For $\beta>1$, moving from $\chi=0$ to $\chi=\pi$ increases the best Bell fidelity of this code by $\lambda/5+o(\lambda)$ and the coherent information of its maximally mixed input by $2\lambda L/5+o(\lambda L)$ (Section~\ref{sec:packets}). Thus neither converse follows from a pointwise ordering of the two channels.
+\newpage
+\section{Discussion and scope}\label{sec:discussion}
+The two transitions answer different questions. For one qubit the dominant obstruction can come from a branch containing order $\abs\chi^{-1/2}$ losses. For optimized coherent information, when $\beta\ge2$, even the one-jump branch can impose a nonvanishing penalty. At $\beta=4$, $\delta=3/2$, for instance, the reliability exponent is reduced from $1$ to $3/4$ while the difference in optimized coherent information tends to zero. Conversely, making the mean large is unnecessary for the reliability exponent if the encoder may populate very distant levels.
+
+The distinction between preparation and recovery matters here. The binomial construction gives finite codes for the sharp orders in Table~\ref{tab:laws}. The fixed-mean result is an existence statement based on exact moment cancellation, and the recovery in the achievability proofs follows from purification. Neither result bounds circuit depth or robustness to control errors. The channel does not model active feedback, observation of the bath, a shared ancilla that bypasses the oscillator, or uncertainty in the deterministic Kerr coefficient.
+
+\lead{Open problems}The bounds do not determine the sharp coefficient of $\lambda^{-\beta/3}L^{2/3}$ or whether the normalized precision has a limit. Closed forms for general $C_{s,d}$ remain open; their behavior under regularization at the transition is also unknown here. An explicit useful $E_0$, an efficient encoder with controlled tails, and the logarithmic orders at small fixed mean would clarify the operational cost of the separation. The fixed-mode proof does not treat a growing mode count or multimode Kerr coupling. Finally, these small-noise results do not identify a finite-parameter zero-capacity boundary. One-use coherent information is not identified with quantum capacity.
+
+\lead{Reproducibility}The accompanying \texttt{verify.py} tests finite identities with integer and rational arithmetic, including the jump recurrence, phase selection rules, the principal-block obstruction, and the compressed loss products. Deliberately incorrect variants serve as negative controls. The tests do not establish the uniform estimates, infinite-dimensional limits, or existence of the codes.
+
+\paragraph{Scope and assistance.} This manuscript proves the asymptotic ($\lambda\downarrow 0$) single-mode precision phase diagram (Theorem~\ref{th:main}), mean-energy versus hard-cutoff exponent separation (Theorem~\ref{th:energy}), fixed-mode-count exponent invariance at zero Kerr (Theorem~\ref{th:modes}), and one-use coherent-information crossover (Theorem~\ref{th:info}). It does not establish an explicit numerical threshold $E_0$, an efficient encoder, the sharp $\lambda^{-\beta/3}L^{2/3}$ prefactor, closed forms for general $C_{s,d}$, finite-parameter zero-capacity boundaries, or regularization of $Q_1^\chi$ at $\delta=1$, and is not formalized in Lean~4. The accompanying Python script verifies finite exact-rational identities and negative controls only. Artificial-intelligence assistance was used during derivation, verification scripting, and typesetting. This review preprint has not been externally peer reviewed.
+
+\begingroup
+\small
+\bibliographystyle{unsrtnat}
+\bibliography{citation}
+\endgroup
+\clearpage
+\appendix
+\numberwithin{equation}{section}
+\begin{center}
+{\Large\bfseries\color{navy}Supplementary proofs}\par\smallskip
+\small \hyperref[app:kernel]{A--C: optimal error orders} \quad \hyperref[app:mean]{D: energy constraints} \quad \hyperref[app:modes]{E: fixed mode count} \quad \hyperref[app:entropy]{F--G: information}
+\end{center}
+\noindent Constants denoted by $C,c_0,c_1,\ldots$ may change between estimates. Unless stated otherwise they are independent of the input, the decoder and sufficiently small $\lambda$. We use $X\lesssim Y$ for $X\le CY$, and $X\asymp Y$ for both inequalities. All channels act as the identity on unnamed reference systems. Trace norms are not divided by two.
+
+\section{Exact dynamics and the achievable orders}\label{app:kernel}
+\subsection{The ordered jump integral}\label{sec:kernel}
+Write $G_w(x)=(2\pi w)^{-1/2}e^{-x^2/(2w)}$ and let $D_w$ rotate by $e^{-i\theta\nn}$ with $\theta\sim G_w$. Its multiplier on $\op mn$ is $e^{-w(m-n)^2/2}$. Write $\Loss_\eta$ for pure loss of transmissivity $\eta$. We temporarily restore time $t$ and put $\eta_t=e^{-\lambda t}$, $p_t=1-\eta_t$, and $P_{n,t}(\ell)=\binom n\ell p_t^\ell\eta_t^{n-\ell}$.
+
+Starting with $\op mn$, the generator~\eqref{eq:generator} only reaches $\op{m-\ell}{n-\ell}$, $0\le\ell\le\min(m,n)$. For $k=m-n$ the coefficient $u_\ell$ satisfies
+\begin{align}
+ \dot u_\ell&=a_\ell u_\ell+\lambda\sqrt{(m-\ell+1)(n-\ell+1)}\,u_{\ell-1},\qquad u_\ell(0)=\one_{\{\ell=0\}},\nonumber\\
+ a_\ell&=-\tfrac{\lambda}{2}(m+n-2\ell)-\tfrac{v}{2} k^2-i\chi k(m+n-2\ell),\qquad u_{-1}=0 .
+\end{align}
+In the equation for $e^{-a_\ell t}u_\ell$, the preceding level carries $e^{(a_{\ell-1}-a_\ell)t}=e^{-(\lambda+2i\chi k)t}$. Iteration integrates the same factor at every ordered time. The integrand is symmetric, so the ordered simplex gives $1/\ell!$ times the cube integral. With $(n)_\ell=n!/(n-\ell)!$ this yields
+\begin{equation}\label{eq:ordered}
+ u_\ell(t)=e^{a_\ell t}\frac{\sqrt{(m)_\ell(n)_\ell}}{\ell!}\,[p_t F_k(t)]^\ell,\qquad
+ F_k(t)=\frac{\lambda}{\lambda+2i\chi k}\frac{1-e^{-(\lambda+2i\chi k)t}}{p_t} .
+\end{equation}
+Undoing $U_t=e^{-i\chi t\nn^2}$ on the output cancels the imaginary part of $a_\ell t$. The real amplitude is the geometric mean of two binomial probabilities times the dephasing multiplier. Thus
+\begin{equation}\label{eq:channel}
+ U_t^\dagger\N_{\chi,t}(\op mn)U_t=
+ e^{-vtk^2/2}\sum_{\ell=0}^{\min(m,n)}\sqrt{P_{m,t}(\ell)P_{n,t}(\ell)}\,F_k(t)^\ell\,\op{m-\ell}{n-\ell}.
+\end{equation}
+In~\eqref{eq:ordered}, $F_k(t)=p_t^{-1}\int_0^t\lambda e^{-\lambda u} e^{-2i\chi k u}\dif u$ is the characteristic function of $2\chi T$ at frequency $k$, for $T$ of density $\lambda e^{-\lambda u}/p_t$ on $[0,t]$. This proves~\eqref{eq:jump} at $t=1$. The resulting map is CPTP since $\sum_\ell P_n(\ell)=1$ and the rotations preserve number. Finite matrix truncations are dense in trace class; the contractive channels therefore extend the matrix-unit solution to all states. We henceforth omit the reversible output unitary and put $F_k=F_k(1)$.
+
+On each branch put $A_{\ell,\phi}=K_\ell e^{-i\phi\nn}$, integrating in the probability measure of the angles conditional on the label $\ell$. Moving a rotation past $K_\ell$ introduces only a scalar phase, which disappears in its completely positive (CP) map. Hence $D_v$ may be applied first or last. In contrast, $m^2-n^2-(m-\ell)^2+(n-\ell)^2=2\ell k$. Applying $e^{i\chi\E T\nn^2}$ at input and its inverse at output multiplies~\eqref{eq:channel} by $e^{2i\chi\ell k\E T}$ term by term, centering every $T_i$. We call this the centered representation. It preserves the two optimization problems and the input constraints. We use uncentered times unless stated otherwise.
+
+\subsection{Trace estimates and the recovery criterion}\label{sec:decouple}
+For a positive state $\sigma$ of trace $t_0$ and a projection $P$, let $q=\Tr[(I-P)\sigma]/t_0$ if $t_0>0$. Then
+\begin{equation}\label{eq:gentle}
+ \norm{\sigma-P\sigma P}_1\le 2t_0\sqrt q .
+\end{equation}
+For a unit vector $u$, write the projector difference as $\op{u-Pu}u+\op{Pu}{u-Pu}$ and use $\norm{u-Pu}=\sqrt q$. For mixtures of trace one, convexity and concavity of the square root give $\sum_i2t_i\sqrt{q_i}\le 2\sqrt{\sum_i t_i q_i}$. Scaling proves the assertion, with the zero state trivial. Also, for operators $W,V$ with a common target and a density matrix $\rho$,
+\begin{equation}\label{eq:stack}
+ \norm{W\rho W^\dagger-V\rho V^\dagger}_1\le(\norm W+\norm V)\norm{W-V}.
+\end{equation}
+Indeed insert $V\rho W^\dagger$ and use the ideal property of the trace norm. Both estimates hold after adjoining any reference.
+
+Suppose an isometric encoder followed by the channel isometry gives a pure Bell-input state on $RBE$, with $E$ here denoting the entire environment. For a trace-class operator on $RE$ set
+\begin{equation}\label{eq:tl}
+ \tl_R X=X-\tfrac12 I_R\otimes\Tr_R X.
+\end{equation}
+Its norm as a map on Hermitian trace class is at most two. If $\norm{\tl_R\rho_{RE}}_1\le u$, the root fidelity with $I_R/2\otimes\rho_E$ is at least $1-u/2$ by the fidelity--trace-distance inequality. A purification of the latter factors into a Bell pair and a purification of $\rho_E$. Uhlmann's theorem supplies a receiver isometry, enlarging its ancillary space if necessary, with squared overlap at least $(1-u/2)^2$ for $u\le2$ (or arbitrarily close to it). Tracing the ancillary system gives Bell failure at most $u$ in the infimum. Conversely, purify any recovery. Projection of the resulting vector onto the Bell factor has squared norm $1-\eps$; normalizing that projection gives a Bell product at trace distance in our norm $2\sqrt\eps$. For $\eps=1$ the bound is automatic. These statements require no knowledge of environmental outcomes by the receiver.
+
+\subsection{Independent choice of spacing and degree}\label{sec:binomial}
+For integers $S\ge1$, $M\ge3$ encode $r=0,1$ as
+\begin{equation}\label{eq:binomial}
+ \ket{r_{\rm L}}=\sum_{\substack{0\le j\le M\\j\equiv r\ (2)}}
+ \sqrt{2^{1-M}\binom Mj}\,\ket{Sj} .
+\end{equation}
+The two supports are disjoint. Evaluating $(1+x)^M$ and its derivative at $1$ and $-1$ gives normalization and mean $SM/2$ in either word. The cross matrix element of $\nn$ vanishes, so this mean is the same for every logical state.
+
+Let $a>0$ and fix a sufficiently small constant $h>0$. Choose
+\begin{equation}\label{eq:combscales}
+ \begin{cases}
+ S=\lfloor h\min\{(vL)^{-1/3},\abs\chi^{-1/2}\}\rfloor,\quad M=\lfloor SL\rfloor,& a<1,\\
+ S=M=\lfloor h/\lambda\rfloor,&a=1,
+ \end{cases}
+\end{equation}
+with infinite second entry for $\chi=0$. Project the environment onto $\ell<S$ and $|\theta|\le1/(16S)$; $\theta$ is the Gaussian part alone. For $X\sim\Bin(n,p)$, $\one_{\{X\ge k\}}\le\binom Xk$ and $\E\binom Xk=\binom nk p^k$ by counting $k$ marked trials. Consequently the rejected mass is at most
+\begin{equation}\label{eq:tail}
+ \binom{SM}S p^S+2e^{-1/(512vS^2)}\le(epM)^S+2e^{-1/(512vS^2)}\le e^{-\Omega(M)} .
+\end{equation}
+For $a<1$, $\ln M=aL+O(\ln L)$, so $-\ln(epM)\ge(1-a)L/2$ eventually and $vS^2M\le h^3$. At $a=1$, $epM\le eh$ and $vS^3\le h^3$ because $\beta\ge3$. In both cases $\abs\chi S^2$ can be made arbitrarily small by decreasing $h$ (allowing dependence on $c$).
+
+For retained labels $Sj-\ell=Sj'-\ell'$ implies $\ell=\ell'$ by reduction modulo $S$, then $j=j'$. The complementary off-diagonal logical block vanishes. With respect to the angle probability measures, the difference of the two diagonal blocks at a common $\ell$ has kernel
+\begin{equation}\label{eq:parity}
+ 2^{1-M}\sum_{j=0}^M(-1)^j\binom Mj e^{-iSjz}P_{Sj}(\ell)
+ =2[x^\ell]\left(\frac{1-e^{-iSz}(\eta+px)^S}{2}\right)^M,
+\end{equation}
+where $z=\phi-\phi'$ and $[x^\ell]$ extracts a coefficient. This follows by expanding the binomial generating function for each $j$. Since $S|z|\le1/8+4\abs\chi S^2$ and $|\eta+px|\le1$ on $|x|=1$, telescoping the $S$th power bounds the numerator by $S|z|+2pS\le1/2$. Cauchy's coefficient bound gives kernel magnitude at most $2\cdot4^{-M}$. This also bounds the Hilbert--Schmidt norm because the measures have mass at most one. Each $j$ contributes one angle vector, so the rank is at most $M+1$. Cauchy--Schwarz on the singular values gives trace norm at most $2\sqrt{M+1}\,4^{-M}$ per count. Summing over $S$ counts, applying~\eqref{eq:gentle} to restore the rejected labels and using~\eqref{eq:tl} gives $\norm{\tl_R\rho_{RE}}_1\le e^{-\Omega(M)}$. Recovery thus achieves $D_*\ge\Omega(M)$.
+
+In the open Kerr region the smaller spacing scale in~\eqref{eq:combscales} is $\abs\chi^{-1/2}$; at a tie with $\beta<3$ it is $(vL)^{-1/3}$. This gives every positive-power lower bound in Table~\ref{tab:laws}. For the hard support use instead $S=M=\lfloor h\min\{\lambda^{-a},\sqrt{N_{\max}}\}\rfloor$. The same proof needs just $pS$, $vS^3$ and $\abs\chi S^2$ small, which follows from $a\le1$, $3a\le\beta$ and $2a\le\delta$, respectively. Its support ends at $S^2$ and its exponent is at least $\min(a,\gamma/2)$.
+
+\section{Converse tests for loss and dephasing}\label{app:comparison}
+For a positive, possibly subnormalized $RA$ input and a CP map $\mathcal M$, let $\mathfrak e(\mathcal M;\rho)$ be the trace against $I-\Phi$ after $\mathcal M$ and a fixed CPTP decoder. It is positive and linear in either argument separately. Thus $\mathcal M\cp\N$, meaning that $\N-\mathcal M$ is CP, implies $\mathfrak e(\N;\rho)\ge\mathfrak e(\mathcal M;\rho)$. For a separable output of trace $u$ the failure is at least $u/2$: on pure product vectors the squared Bell overlap is at most $1/2$ by Cauchy--Schwarz, and convexity and closure suffice. This also applies to non-trace-preserving entanglement-breaking (EB) maps.
+
+\subsection{Pure loss without an energy bound}\label{sec:pure}
+\begin{lemma}\label{lem:pure}
+For $q>0$ sufficiently small, $\mathfrak e(\Loss_{1-q};\rho)\ge e^{-C/q}\Tr\rho$ for every qubit--oscillator input and every decoder.
+\end{lemma}
+\begin{proof}
+Normalize first. For $\rho_{RA}=\sum_i t_i\proj{\psi_i}$, Bell failure with the \emph{same} decoder is $\sum_i t_i\mathfrak e(\Loss_{1-q};\proj{\psi_i})$. By affinity it suffices to bound a unit vector $\ket\psi$, without a condition on its reference marginal. Define the reference-valued heterodyne density and its traceless part by
+\begin{equation}
+ M(z)=\pi^{-1}\bra z\psi\rangle\langle\psi\ket z,\qquad
+ X(z)=M(z)-\tfrac12 I_R\Tr M(z),\qquad
+ \norm X_{1,1}=\int_{\mathbb C}\norm{X(z)}_1\dif^2z .
+\end{equation}
+Here $\ket z$ is a normalized coherent vector. The two eigenvalues of $X(z)$ are $\pm\Tr M(z)/2$ because $M(z)$ has rank at most one. The coherent-state resolution of identity therefore gives $\norm X_{1,1}=1$.
+
+Translating the density by $w$ translates its vacuum seed by a Weyl displacement. The seed difference has trace norm $2\sqrt{1-e^{-|w|^2}}\le2|w|$. For a positive trace-class seed $T$, displacement averaging gives $\int D(z)TD(z)^\dagger\dif^2z/\pi=(\Tr T)I$ in the weak sense. To see this for $T=\proj f$, take position coordinates with $z=(u+iv')/\sqrt2$, so $D(z)f(x)=e^{iv'(x-u/2)}f(x-u)$. Integrate $|\langle g,D(z)f\rangle|^2$ first in $v'$ with measure $\mathrm dv'/(2\pi)$. Plancherel gives $\int |g(x)|^2|f(x-u)|^2\dif x$; integrating over $u$ gives $\norm g^2\norm f^2$. Polarization and the positive spectral expansion of $T$ give the identity. In particular the vacuum seed gives the coherent-state resolution. Split the seed difference into positive and negative parts. The integrated trace of each positive reference density equals the trace of its seed, so the integrated trace norm of the difference of $M$ is at most $2|w|$. Thus
+\begin{equation}\label{eq:translate}
+ \norm{X(\cdot-w)-X}_{1,1}\le4|w| .
+\end{equation}
+A beam splitter maps coherent vectors to coherent vectors with the same linear transformation of their labels. Simultaneous heterodyne outcomes at the output ports therefore have the law of the rotated input outcomes, also with the reference retained. In particular $z_e=-\sqrt q\,z_{\rm in}+\sqrt{1-q}\,z_{\rm vac}$, where the vacuum density is $e^{-|z|^2}/\pi$. Rescale the \emph{coordinate} as
+\begin{equation}\label{eq:coordinate}
+ z=-z_e/\sqrt q,\qquad M_{\rm res}(z)=q M_e(-\sqrt q\,z),\qquad
+ Y=\tl_R M_{\rm res}=G*X,\quad \widehat G(\xi)=e^{-(1-q)|\xi|^2/(4q)} .
+\end{equation}
+The planar Jacobian is $q$; the density is not divided by $\sqrt q$. The Fourier convention uses $e^{-i\xi\cdot z}$ on the real plane. Purifying the recovery as in Section~\ref{sec:decouple}, then tracing, measuring the loss port and removing the scalar part, gives $\norm Y_{1,1}\le4\sqrt\eps$, since the ideal Bell product has zero traceless density.
+
+Choose a real Schwartz kernel $h$ with smooth compactly supported Fourier transform equal to one at zero. By spatial dilation toward zero arrange $4\int|w||h(w)|\dif^2w\le1/2$. Equation~\eqref{eq:translate} implies $\norm{h*X}_{1,1}\ge1/2$. On that fixed Fourier support the derivatives through order four of $\widehat K=\widehat h/\widehat G$ have $L^1$ norms at most $C(1+q^{-4})e^{C/q}$. Integrating by parts with $(1-\Delta_\xi)^2$ yields $|K(z)|\le e^{C'/q}(1+|z|^2)^{-2}$, an integrable bound. Hence
+\begin{equation}
+ 1/2\le\norm{K*Y}_{1,1}\le\norm K_1\norm Y_{1,1}\le4e^{C''/q}\sqrt\eps .
+\end{equation}
+Absorb numerical factors into the exponent and scale back by the trace. This Fourier test is not implemented as an inverse physical channel.
+\end{proof}
+
+\subsection{Extracting phase filters}\label{sec:filters}
+Allow $\lambda_0\asymp\lambda$, $\eta_0=e^{-\lambda_0}$, $p_0=1-\eta_0$. Throughout this appendix $P_n,K_\ell$ use these parameters unless primed. A Stinespring isometry for $\Loss_{\eta_0}D_w$ has columns $\sum_\ell K_\ell\ket n\ket\ell e_n$, with $e_n(\theta)=\sqrt{G_w(\theta)}e^{-in\theta}$ in $L^2(\R,\mathrm d\theta)$. Choose vectors $u_{j\ell}$ and factors $d_{j\ell}$ satisfying
+\begin{equation}
+ \sup_\ell\Big\|\sum_j\proj{u_{j\ell}}\Big\|\le B,\qquad
+ \sup_{j,\ell}|d_{j\ell}|^2\le H_0 .
+\end{equation}
+Let $\mathcal W$ have Kraus operators $d_{j\ell}K_\ell g_{j\ell}(\nn)$ with $g_{j\ell}(n)=\langle u_{j\ell},e_n\rangle$. Then
+\begin{equation}\label{eq:extract}
+ \mathcal W/\max\{1,BH_0\}\cp\Loss_{\eta_0}D_w .
+\end{equation}
+Indeed the environmental effect is block diagonal in $\ell$ with blocks $\sum_j|d_{j\ell}|^2\proj{u_{j\ell}}$ divided by the stated maximum. The complementary positive effect realizes the CP difference. Bounded increasing finite sums justify countably many tests. We compare failures \emph{before} dividing by this normalization.
+
+For real $N,z,\tau$, put $x=n-N$ and extend $G_w$ by its entire exponential. Direct Gaussian integration gives
+\begin{equation}\label{eq:tilt}
+ \overline{u(\theta)}=e^{iN\theta}\frac{G_w(\theta-z+i\tau)}{\sqrt{G_w(\theta)}},\quad
+ g(n)=e^{-wx^2/2-\tau x-izx},\quad \norm u^2=e^{(\tau^2+z^2)/w} .
+\end{equation}
+In fact the complex shift multiplies $G_w(\theta-z)$ by $e^{\tau^2/(2w)-i\tau(\theta-z)/w}$; integration at frequency $x+\tau/w$ cancels the constant exponential. For the norm use $G_w(\theta-z)^2/G_w(\theta)=e^{z^2/w}G_w(\theta-2z)$. A probability average in $z$ averages the amplitudes, not the corresponding CP maps.
+
+\begin{lemma}[Joint comparison]\label{lem:joint}
+Let $S\to\infty$, $\ln S=O(L)$, $\lambda_0 S\le1$, and $w=1/(S^3L)$. Uniformly in the input and decoder,
+\begin{equation}\label{eq:joint}
+ \mathfrak e(\Loss_{\eta_0}D_w;\rho)\ge e^{-CSL}\Tr\rho .
+\end{equation}
+\end{lemma}
+We prove the lemma for trace one in the next three subsections. The low and high tests overlap at $n=S^2$; at least one side has probability at least $1/2$.
+
+\subsection{Low numbers: synthesizing stronger loss}\label{sec:low}
+Suppose $\Pr(n\le S^2)\ge1/2$. Set $\lambda'=1/S$, $\eta'=e^{-\lambda'}$, $p'=1-\eta'$, $\tau=1/S+(\lambda'-\lambda_0)/2$. In~\eqref{eq:tilt} take $N=z=0$, and set
+\begin{equation}\label{eq:synthetic}
+ d_\ell=\left(\frac{p'/\eta'}{p_0/\eta_0}\right)^{\ell/2},\qquad
+ d_\ell K_\ell g(\nn)=K'_\ell H(\nn),\qquad H(n)=e^{-n/S-wn^2/2}.
+\end{equation}
+Indeed $\sqrt{P_n(\ell)}=\sqrt{\binom n\ell}(p_0/\eta_0)^{\ell/2}e^{-\lambda_0n/2}$. Keep $\ell\le J=\lceil K S\rceil$ for a constant $K$. The log cost in~\eqref{eq:extract} is $O_K(SL)$ because $\tau^2/w=O(SL)$ and $|\ln p_0|=O(L)$.
+
+The filtered input $H\rho H$ has trace at least $e^{-2S-S/L}/2$. With all $\ell$ included, Lemma~\ref{lem:pure} gives failure at least $e^{-C_1S}$ since $p'\asymp1/S$. The discarded trace at $n>A S^2$ is at most $e^{-2AS}$ from $H^2$. At smaller $n$ the binomial tail is at most $(ep'n/(J+1))^{J+1}\le(eA/K)^{J+1}$. First choose $2A>C_1+2$ and then $K$ so that $K\ln(K/(eA))>C_1+2$. The sum is below half the full failure, and failure removed is at most trace removed. This proves~\eqref{eq:joint} by~\eqref{eq:extract}. No projection was made on the original input.
+
+\subsection{High numbers: an infinite grid with count-dependent tilt}\label{sec:high}
+Suppose $\Pr(n\ge S^2)\ge1/2$. Take $0<h<1/16$, $r=\sqrt h$, and centers $N=S^2+jhS$, $j=0,1,\ldots$. For each center put
+\begin{equation}\label{eq:grid}
+ \mu=p_0N,\quad D_N=\lceil S+\sqrt\mu\rceil,\quad
+ I_N=\{\lfloor\mu\rfloor,\ldots,\lfloor\mu\rfloor+D_N-1\},\quad |n-N|\le rS\quad\text{(core)}.
+\end{equation}
+For $x>\ell-1$ use the falling product $(x)_\ell$ in $P_x(\ell)$ and write $f_\ell(x)=\ln P_x(\ell)$. This continuation is only a weight. Uniformly for $\ell\in I_N$ we claim
+\begin{equation}\label{eq:gridbounds}
+ (D_N P_N(\ell))^{-1}\le e^{CSL},\qquad |f'_\ell(N)|\le C/S,\qquad
+ 0\le-f''_\ell(x)\le C/S^2\quad (|x-N|\le rS).
+\end{equation}
+For $N'=\lfloor N\rfloor$, $P_N(\ell)\ge\eta_0 P_{N'}(\ell)$ by monotonicity of the falling product. As $N\ge S^2$ and $p_0\le1/S$, the endpoint of $I_N$ is below $N'/2$ for large $S$. The mode $\lfloor(N'+1)p_0\rfloor$ is the first count or its successor. Chebyshev puts at least $3/4$ of the mass within $2\sqrt\mu+1$ of $N'p_0$, so the mode has mass at least $c_0/(1+\sqrt\mu)$. The ratio
+\begin{equation}
+ \frac{P_{N'}(\ell+1)}{P_{N'}(\ell)}=
+ \frac{p_0(N'-\ell)}{\eta_0(\ell+1)}=1-\frac{\ell+\eta_0-p_0N'}{\eta_0(\ell+1)}
+\end{equation}
+is at most $1/\eta_0$ on a possible step up from the first count. When $\mu\ge S^2$ all steps are at least $1-C/\sqrt\mu$ and there are $O(\sqrt\mu)$ of them, giving a constant lower bound on their product. Otherwise at most $2S+1$ steps each cost a factor at worst $p_0/2$. Multiplication by $D_N\ge\max(1,\sqrt\mu)$ absorbs the mode denominator in both cases.
+
+Differentiating gives $f'_\ell(x)=\sum_{i<\ell}(x-i)^{-1}-\lambda_0$ and $f''_\ell(x)=-\sum_{i<\ell}(x-i)^{-2}$, with $i$ starting at zero. Comparing the sum at $N$ with $\int_0^\ell (N-y)^{-1}\dif y$ gives error at most $1/(N-\ell)$. Since $-\ln(1-p_0)=\lambda_0$, the mean value theorem gives $|f'_\ell(N)|\le C(1+|\ell-\mu|)/N\le C/S$. On the core each denominator is at least $N/3$, so $|f''_\ell|\le9\ell/N^2\le C/S^2$, and every core integer is at least $\ell$. This proves~\eqref{eq:gridbounds}.
+
+For each $(N,\ell)$ use $\tau=f'_\ell(N)/2$ in~\eqref{eq:tilt} and average $z$ as a sum of two independent uniforms on $[-1/(hS),1/(hS)]$. Write $\sinc x=\sin(x)/x$ with value one at zero. With $d_{N\ell}=(D_NP_N(\ell))^{-1/2}$, the amplitude for $\ket n\mapsto\ket{n-\ell}$ is zero at $n<\ell$ and otherwise equals
+\begin{align}
+ D_N^{-1/2}G_N(n)\exp\!\left(\frac{f_\ell(n)-f_\ell(N)-f'_\ell(N)(n-N)}{2}\right),&\label{eq:tangent}\\[-3pt]
+ G_N(n)=e^{-w(n-N)^2/2}\sinc^2\!\left(\frac{n-N}{hS}\right).&\nonumber
+\end{align}
+The exponential is at most one globally by concavity, and within $Cr^2$ of one on the core by Taylor's theorem. Cancellation of the tangent avoids a growing binomial ratio outside the core.
+
+We must bound the sum of environmental projectors at each fixed $\ell$, not the sum of their individual norms. Before averaging the shifts, the modulus envelope of the inner-product integrand at centers $N,N'$ is
+\[
+ e^{zz'/w+(\tau^2+\tau'^2)/(2w)}G_w(\theta-z-z').
+\]
+The remaining frequency is $N-N'$ shifted by $\pm(\tau-\tau')/w$, up to an overall phase. Integrating and using $(u+v')^2\ge u^2/2-(v')^2$ bounds the Gram element, also after averaging, by
+\begin{equation}\label{eq:gramgrid}
+ \exp\!\left(\frac{C}{h^2wS^2}\right)e^{-w(N-N')^2/4} .
+\end{equation}
+The absolute row sum is at most the first factor times $1+C/(hS\sqrt w)$ by comparison with a Gaussian integral. Schur's test bounds every finite Gram matrix. Since the synthesis operator and its adjoint have equal norm, the same bound applies to finite sums of projectors and hence to their increasing limit. For fixed $h$ this makes $\ln\max(1,BH_0)=O_h(SL)$.
+
+Stack the Kraus operators of~\eqref{eq:tangent} with orthogonal labels $(N,\ell)$ into $W$. Form $V$ by setting the exponential to one on the core and the amplitude to zero elsewhere. Different input numbers give orthogonal columns for each fixed shift. Thus $V^\dagger V$ and $(W-V)^\dagger(W-V)$ are diagonal. On the grid each unit interval of $|n-N|/(hS)$ contains at most four centers, giving
+\begin{equation}\label{eq:gridtails}
+ \sum_N |G_N(n)|^2\le C,\qquad
+ \sum_{|n-N|>rS}|G_N(n)|^2\le C\sum_{k\ge\lfloor r/h\rfloor}(1+k)^{-4}=o_h(1).
+\end{equation}
+Here $o_h(1)$ tends to zero as $h\downarrow0$. For $n\ge S^2$ a nearest center has $|n-N|\le hS/2$ and $wS^2=o(1)$, so its squared amplitude $|G_N(n)|^2$ is bounded below. Each $D_N$ cancels in the sum over its counts. Hence $\norm V\le C$, $\Tr V\rho V^\dagger\ge c_0$, and $\norm{W-V}^2\le Cr^4+o_h(1)$. Equation~\eqref{eq:stack} also bounds the distance after forgetting all labels.
+
+\subsection{The common interval is a phase channel}\label{sec:common}
+Fix a nonempty integer core $[a_0,b_0]$ and counts $[t_0,t_0+D-1]$. Remove the common diagonal core filter temporarily. The intersection of the possible output intervals for all core numbers is
+\begin{equation}
+ J=[b_0-t_0-D+1,a_0-t_0],\qquad |J|=D-(b_0-a_0).
+\end{equation}
+For $i,j\in J$ and $m,n$ in the core, the unique candidate shifts $m-i$ and $n-j$ are both allowed. They coincide exactly when $i-j=m-n$. Projecting the output of the uniform shift mixture onto $J$ therefore gives
+\begin{equation}\label{eq:EB}
+ \op mn\longmapsto D^{-1}\sum_{i,j\in J:\ i-j=m-n}\op ij .
+\end{equation}
+For clarity fix the sign of the phase readout. Use the POVM generated by $\ket\varphi=\sum_{n=a_0}^{b_0}e^{in\varphi}\ket n$ with measure $\mathrm d\varphi/(2\pi)$, and \emph{report the negative of the measured angle}. Thus the effect at reported $\varphi$ is $\proj{-\varphi}$ in this phase notation. Prepare the subnormalized vector
+\begin{equation}\label{eq:preparation}
+ \ket{u_\varphi}=D^{-1/2}\sum_{j\in J}e^{-ij\varphi}\ket j .
+\end{equation}
+The measurement factor on $\op mn$ is $e^{i(m-n)\varphi}$, while the $(i,j)$ preparation element is $D^{-1}e^{-i(i-j)\varphi}$. Integration yields~\eqref{eq:EB}. Reflecting the classical label is essential with this preparation sign. The input filter, measurement, and preparation together are EB.
+
+Every basis input loses fraction $(b_0-a_0)/D\le2r$ in the projection; off-diagonal units have trace zero before and after projection. The fraction thus applies to every filtered input with a reference. By~\eqref{eq:gentle}, the trace-norm cost per window is at most $2\sqrt{2r}$ times its trace. Summing costs $O(\sqrt r)$ since $\norm V$ is bounded. The projected map has trace at least $(1-2r)c_0$ on the state under consideration. Its failure is at least half that trace. Equations~\eqref{eq:stack} and~\eqref{eq:gridtails} now give a positive constant lower bound on the failure of $\mathcal W$, taking $h$ small first and then $\lambda$ small. Division by~\eqref{eq:extract}'s normalization proves~\eqref{eq:joint}, completing Lemma~\ref{lem:joint}. With $S=(vL)^{-1/3}$ and $\beta<3$, $\lambda_0 S\to0$ and $SL=v^{-1/3}L^{2/3}$.
+
+\subsection{Polynomial synthesis on a hard support}\label{sec:hard}
+Let $S=\sqrt{N_{\max}}\asymp\lambda^{-\gamma/2}$, $0<\gamma<2\min(1,\beta/3)$, with $w=v$ or $v/2$. Then $\lambda_0 S=o(1)$ and
+\begin{equation}\label{eq:hardpowers}
+ vS^3=o(1)\quad\Longleftrightarrow\quad\gamma<2\beta/3,\qquad vS^2=o(1),\qquad vS^4=o(S).
+\end{equation}
+In~\eqref{eq:synthetic} the filtered trace is now at least $e^{-2S-wS^4}=e^{-2S-o(S)}$. The same pure-loss and count-truncation argument gives failure $\ge e^{-C_1S}$, adjusting $C_1$. But the exact filter may cost too much when $w$ is very small. Replace $e^{-\tau n}$ by its degree $k=\lceil C_2S\rceil$ Taylor polynomial $Q(n)$ at zero. For $0\le n\le S^2$, $0\le\tau n\le2S$ and
+\begin{equation}
+ |e^{\tau n}Q(n)-1|\le e^{2S}(2S)^{k+1}/(k+1)!\le e^{-C_3S}
+\end{equation}
+for any prescribed $C_3$ by choosing $C_2$ large. The retained target stack is a contraction, and the replacement right-multiplies it by $e^{\tau\nn}Q(\nn)$ on this support. By~\eqref{eq:stack} the error is negligible for $C_3>C_1+1$.
+
+For later use let $Q(n)=\sum_j a_j(n-N)^j$. The probabilists' Hermite polynomials have generating function $e^{tX-t^2/2}=\sum_j\mathrm{He}_j(X)t^j/j!$. Integrating against $e^{-iyX}$ for a standard normal $X$ gives $e^{-y^2/2-ity}$; integrating two generating functions gives $e^{tt'}$. Equating coefficients proves the Fourier identity and orthogonality with squared norm $j!$. Thus the vector
+\begin{equation}\label{eq:hermite}
+ u(\theta)=e^{-iN\theta}\sqrt{G_w(\theta)}\sum_j\overline{\frac{a_j}{(-i\sqrt w)^j}}\,\mathrm{He}_j(\theta/\sqrt w),\qquad
+ \norm u\le\sum_j|a_j|w^{-j/2}\sqrt{j!}
+\end{equation}
+implements $e^{-w(n-N)^2/2}Q(n)$. Here $N=0$, $|a_j|=\tau^j/j!$, $k=O(S)$, $|\ln w|+\ln S=O(L)$, so $\ln\max(1,\norm u)=O(SL)$. The remaining factors $d_\ell$ are unchanged. Equation~\eqref{eq:extract} proves $-\ln\eps\le O(SL)$ under the hard restriction. Outside the support the relative Taylor estimate fails; this is precisely where the support assumption enters.
+
+\section{Kerr converse and the finite principal block}\label{app:kerr}
+\subsection{A floor only on the low-number subspace}\label{sec:principal}
+Let $b\ge1$ be an integer, possibly growing, and $\Pi_{<b}=\sum_{i=0}^{b-1}\proj i$. We first prove a bound only on the indicated principal block. Put $u=\min(v,b^{-2})$, $V_{ik}=i^k$ for $0\le i,k<b$ (including $i^0=1$), and $D_{ii}=e^{-ui^2/2}$. With $\norm{\cdot}_2$ here the induced Euclidean matrix norm,
+\begin{equation}\label{eq:principal}
+ G_{[0,b-1]}=\left(e^{-v(i-j)^2/2}\right)_{0\le i,j<b}\succeq q_b I_{[0,b-1]},\qquad
+ q_b=\frac{e^{-1}u^{b-1}}{(b-1)!\,\norm{V^{-1}}_2^2} .
+\end{equation}
+Indeed $D[e^{uij}]D$ is a sum of positive rank-one terms from the exponential series. Retaining $k=0,\ldots,b-1$ gives $DV\diag(u^k/k!)V^\mathsf{T}D$. Its least eigenvalue is at least $q_b$ since $u\le1$, $\min D_{ii}\ge e^{-1/2}$ and $\norm{V^\mathsf{T} y}_2\ge\norm y_2/\norm{V^{-1}}_2$. Entrywise multiplication by the positive correlation matrix at variance $v-u$ preserves the order by the Schur product theorem and leaves $I$ fixed. For the norm estimate, column $i$ of $V^{-1}$ lists the coefficients of $\prod_{j\ne i}(x-j)/(i-j)$. Its absolute sum is bounded by $\prod_{j\ne i}(1+j)/|i-j|\le b!$. It follows that
+\begin{equation}\label{eq:vnorm}
+ \norm{V^{-1}}_1\le b!,\qquad
+ \norm{V^{-1}}_2\le\sqrt b\,\norm{V^{-1}}_1\le\sqrt b\,b!,\qquad
+ \ln q_b^{-1}=O\big(b(1+\ln b+|\ln v|)\big).
+\end{equation}
+The first norm is the maximum column sum; the second inequality follows from the Frobenius bound. For fixed $b$ and small $v$, $q_b$ is a positive constant times $v^{b-1}$.
+
+\lead{Why one more level matters}On $0,\ldots,b$, take $a_i=(-1)^i\binom bi$. For a standard normal $Z$, the quadratic form of the larger matrix is
+\begin{equation}\label{eq:witness}
+ \sum_{i,j=0}^b a_i a_j e^{-v(i-j)^2/2}
+ =\E\left|1-e^{-i\sqrt v Z}\right|^{2b}\le v^b\E |Z|^{2b} .
+\end{equation}
+At fixed $b$, dividing by $\sum a_i^2\ge1$ contradicts a floor of order $v^{b-1}$ on this larger block for small $v$. The positive lower bound in~\eqref{eq:principal} must not be used on the full oscillator.
+
+\lead{Coherence across the boundary}Purify the encoded Bell state, retaining the purifying ancilla but not giving it to the receiver. Write the two unnormalized pieces as $\psi_<=(I\otimes\Pi_{<b})\psi$ and $\psi_>=\psi-\psi_<$, with $d=\norm{\psi_>}^2$. Place $D_v$ first. On the low piece alone the Schur multiplier in~\eqref{eq:principal} contains $q_b$ times complete number dephasing: the positive matrix difference factors into diagonal Kraus operators. Complete dephasing makes the receiver's system separable from the reference and the ancillary system, and subsequent local operations preserve this property. Thus the failure on $\psi_<$ alone is at least $(1-d)q_b/2$. Let $V_{\rm all}$ be one isometry for the full channel and decoder and $P_{\rm fail}$ the final failure projection. The reverse triangle inequality gives
+\begin{equation}\label{eq:reverse}
+ \sqrt\eps=\norm{P_{\rm fail}V_{\rm all}(\psi_<+\psi_>)}
+ \ge\sqrt{(1-d)q_b/2}-\sqrt d .
+\end{equation}
+Since $q_b\le1$, $d\le q_b/32$ implies $\eps\ge q_b/8$. No measurement between low and high numbers is made on the input. Only the norm of the high component was used to bound destructive interference.
+
+\subsection{Fixed nonzero nonlinearity}\label{sec:fixed}
+If $0<|\chi|<\pi$, take $b=\lfloor\pi/|\chi|\rfloor+1$; otherwise take $b=1$ for $|\chi|\ge\pi$. On $[0,1]$ the density of $T$ is bounded below uniformly for $0<\lambda\le1$. Thus the one-jump angle dominates a constant times a uniform law on an interval of length $2|\chi|$. For $b>1$ the convolution of $b$ such uniforms has continuous positive density inside its support: any interior sum has a positive-volume neighborhood of choices of the first $b-1$ variables leaving the last one in the interior. The support length exceeds $2\pi$, so a closed subinterval of length $2\pi$ has a positive minimum. If $b=1$ the original interval already covers the circle up to null sets. After wrapping, all $\ell\ge b$ therefore retain a common positive Haar component, since Haar measure is invariant under further convolution. This component is EB. For $n\ge b$ the probability of at least $b$ losses is at least $p^b$ by specifying $b$ photons to be lost. Hence $\eps\ge c_\chi p^b d/2$.
+
+Combine this bound for $d>q_b/32$ with~\eqref{eq:reverse} otherwise. Conversely use the code $\ket0,\ket{1}$. After undoing the Kerr unitary its Bell overlap is $(1+\eta+2\sqrt\eta\,e^{-v/2})/4$ by~\eqref{eq:channel}: the coherence has only the zero-jump term. We obtain
+\begin{equation}\label{eq:fixed}
+ c'_\chi p^b v^{b-1}\le\eps^*_{\infty,\chi}\le C(p+v).
+\end{equation}
+Both sides have logarithms of magnitude $\Theta(L)$, with $b$ fixed. This also proves exponent zero for any budget permitting the two levels. The whole-circle argument is not uniform as $\chi\to0$.
+
+\subsection{Uniform bounds for the sum of centered jump times}\label{sec:density}
+Use $X=2(T-\E T)$, let $h_\ell$ be the real density of $\sum_{j\le\ell}X_j$ for independent copies, and $r_\ell$ its density after multiplication by $\chi\ne0$ and wrapping modulo $2\pi$, relative to ordinary angle length. We prove, uniformly for small $\lambda$ and $\ell\ge1$,
+\begin{align}
+ \norm{h_\ell}_\infty&\le C/\sqrt\ell,\quad h_\ell(x)\ge c_0/\sqrt\ell\quad(|x|\le c_0\sqrt\ell),\quad
+ \operatorname{TV}(h_\ell)\le C/\sqrt\ell,\label{eq:realjump}\\
+ \norm{r_\ell}_\infty&\le C\big(1+(|\chi|\sqrt\ell)^{-1}\big),\quad
+ r_\ell(\theta)\ge c_1\quad (|\theta|\le c_1\min(1,|\chi|)),\label{eq:wrappedjump}\\
+ \norm{r_{\ell'}-r_\ell}_1&\le C\sqrt{(\ell'-\ell)/\ell}\qquad (\ell'\ge\ell).
+ \label{eq:jumpdistance}
+\end{align}
+Here $\operatorname{TV}$ is total variation of a function on the line. The density of $X$ is a truncated exponential on a bounded interval. Including its uniform limit at $\lambda=0$, it has variance $\sigma^2$ in a positive compact interval, uniformly bounded third absolute moment, and a common positive density floor near zero.
+
+Let $\phi(t)=\E e^{itX}$. The expansion $1-\sigma^2 t^2/2+O(|t|^3)$ gives $|\phi(t)|\le e^{-c_0t^2}$ for $|t|\le t_0$ uniformly. On $t_0\le |t|\le A$ the modulus is strictly below one by the strict triangle inequality for a nonconstant phase on an interval. Continuity in both variables and compactness give a uniform bound $q<1$. Integration by parts on the density interval, including its two endpoint terms, gives $|\phi(t)|\le C/|t|$; choose $A>2C$. For $\ell\ge2$ Fourier inversion of $\phi(t/\sqrt\ell)^\ell$ applies. The integral of its modulus on the middle region is at most $2A\sqrt\ell\,q^\ell$, and beyond $A\sqrt\ell$ it is at most $2A\sqrt\ell(C/A)^\ell/(\ell-1)$. In the inner region the Gaussian bound dominates and the Taylor expansion gives uniform convergence on each bounded $t$-interval to $e^{-\sigma^2 t^2/2}$ in the sense of a vanishing difference, even if $\lambda$ varies. Truncate at fixed large $|t|$ and then let $\ell$ grow to see that the difference tends to zero in $L^1$. Inversion thus approximates $\sqrt\ell\,h_\ell(\sqrt\ell\,x)$ in uniform absolute error by the corresponding normal density. This proves the first two bounds for large $\ell$. The finitely many smaller counts follow by convolving the common density floor near zero and bounding the peak by that of one summand. The original density is log-concave, and so are its convolutions by Prékopa's marginal theorem. Unimodality bounds the variation by twice the peak, proving~\eqref{eq:realjump}.
+
+For a mesh of spacing $a'>0$, the difference between the integral and $a'$ times a shifted sum of samples is at most $a'\operatorname{TV}(h_\ell)$, by summing the oscillation on each cell. Apply it with spacing $2\pi/|\chi|$ to the wrapped sum divided by $|\chi|$. It differs from $1/(2\pi)$ by at most $C/(|\chi|\sqrt\ell)$, which gives both estimates in~\eqref{eq:wrappedjump} when $|\chi|\sqrt\ell$ is large. When that product is bounded, the central image alone gives the stated lower bound by~\eqref{eq:realjump}. Finally a real translation by $y$ changes the density in $L^1$ by at most $|y|\operatorname{TV}(h_\ell)$, by integrating its variation measure. Translate by the independent sum of the last $\ell'-\ell$ variables; its mean absolute value is at most $C\sqrt{\ell'-\ell}$ by centering and the second moment. Scaling and wrapping cannot increase the distance. This proves~\eqref{eq:jumpdistance}.
+
+\subsection{The two zero-Kerr bounds survive}\label{sec:survive}
+At positive finite $\delta$, the mass of $r_\ell$ on $|\theta|\le\sqrt v$ is at least $c_0\min(|\chi|,\sqrt v)$ by~\eqref{eq:wrappedjump}. For each such shift,
+\[
+ \frac{G_v(x-\theta)}{G_{v/2}(x)}=2^{-1/2}\exp\!\left(\frac{(x+\theta)^2}{2v}-\frac{\theta^2}{v}\right)\ge 2^{-1/2}e^{-1}.
+\]
+Summing over images preserves this inequality. At count zero the unshifted comparison suffices. Thus the centered channel contains $c_0\min(|\chi|,\sqrt v)\Loss_\eta D_{v/2}$ in CP order, by comparing positive rotation measures at each count separately. Its prefactor costs only $O(L)$ in negative log failure. At zero Kerr no prefactor is needed. Lemma~\ref{lem:pure} with dephasing absorbed into the input gives $D_*\le O(1/\lambda)$. For $\beta<3$ Lemma~\ref{lem:joint} with $S=((v/2)L)^{-1/3}$ gives $D_*\le O(\lambda^{-\beta/3}L^{2/3})$. The bound of Section~\ref{sec:hard} transfers in exactly this CP order since the chirps preserve support. Combined with Section~\ref{sec:binomial} and the unrestricted converse below, this proves the cutoff assertion, including $\gamma=2a$ by the unrestricted bound.
+
+\subsection{Triggering a rare band of angles}\label{sec:band}
+It remains to bound $D_*$ for $0<\delta<\delta_c(\beta)$. Let $S=|\chi|^{-1/2}$, $b=\lceil B S\rceil$ for fixed large $B$, and $w=1/(S^3L)$. Here $\lambda S\to0$ and $b|\chi|\to0$. We first show that
+\begin{equation}\label{eq:band}
+ r_\ell(\theta)\ge e^{-Cb}\quad\text{for all }\ell\ge b,\qquad |\theta|\le c_2 b|\chi| .
+\end{equation}
+For $|x|\le c_3 b$ with $c_3$ small, the density of each of the first $b$ copies of $X$ dominates a fixed multiple of a uniform density on a fixed-width interval centered at $x/b$. The sum of these uniforms is symmetric unimodal about $x$ and has variance $O(b)$. Chebyshev gives mass at least $3/4$ on an interval there of length $C\sqrt b$, so its density at $x$ is at least $c_0/\sqrt b$. The product of the $b$ minorization constants costs $e^{-O(b)}$. Scaling gives a lower bound $e^{-O(b)}/(|\chi|\sqrt b)$ on the corresponding angular interval before wrapping. When $\ell>b$, the remaining centered angle lies in $|\theta|\le c_1|\chi|$ with probability at least $c_0|\chi|$ by~\eqref{eq:wrappedjump}. Restricting the convolution to this interval and reducing $c_2$ proves~\eqref{eq:band}; for $\ell=b$ no restriction is needed. In particular the exponential cost does not grow with $\ell$ beyond $b$.
+
+Place $D_v$ in the input. Write $D_w^{\rm cut}$ for the rotation mixture with real density $G_w$ restricted, without renormalization, to the interval in~\eqref{eq:band}. Its density is bounded by $(2\pi w)^{-1/2}$. Hence on each $\ell\ge b$ the centered rotation dominates $e^{-O_B(SL)}D_w^{\rm cut}$ in CP order. To exploit these counts, split pure loss into two stages of transmissivity $u=e^{-\lambda/2}$. For first-stage count $j$ and total $\ell$, multiplying the two binomial amplitudes gives
+\begin{equation}\label{eq:split}
+ K_{\ell-j}^{(u)}K_j^{(u)}=\sqrt{a_{j\ell}}\,K_\ell^{(u^2)},\qquad
+ a_{j\ell}=\binom\ell j\left(\frac{1-u}{p}\right)^j\left(\frac{u(1-u)}p\right)^{\ell-j}.
+\end{equation}
+The identity uses $\binom nj\binom{n-j}{\ell-j}=\binom n\ell\binom\ell j$ and the same output shift for every $j$. The coefficients sum to one since $(1-u)(1+u)=p$. Thus retaining $j\ge b$ is a valid CP sub-sum supported on $\ell\ge b$.
+
+Let $\omega$ be the unnormalized output after $D_v$ and the first loss with $j\ge b$. The remaining comparison is $D_w^{\rm cut}\Loss_u$ on $\omega$. Without the angular restriction Lemma~\ref{lem:joint} gives failure $\ge e^{-C SL}\Tr\omega$ with $C$ \emph{independent of $B$}. Cutting removes at most
+\[
+ 2\exp[-c_2^2 b^2\chi^2/(2w)]\Tr\omega\le2e^{-c_2^2 B^2SL/2}\Tr\omega .
+\]
+Choose $B$ so the discarded trace is eventually below half the unrestricted bound. As before $\Tr\omega\ge(1-u)^b d$ with $d=\Pr(n\ge b)$, and $-b\ln(1-u)=O_B(SL)$. Including the rotation minorization gives
+\begin{equation}\label{eq:rare}
+ \eps\ge e^{-O_B(SL)}d .
+\end{equation}
+By~\eqref{eq:vnorm}, $q_b\ge e^{-O_B(SL)}$. For $d>q_b/32$ use~\eqref{eq:rare}; for smaller $d$ use~\eqref{eq:reverse}. Thus $D_*\le O(SL)$ throughout the open Kerr region. Together with~\eqref{eq:fixed}, Section~\ref{sec:survive} and the achievability proof this completes Theorem~\ref{th:main}. The only extra factors when taking $\ln D_*$ are $O(\ln L)$, which vanish after division by $L$.
+
+\section{Number clusters at bounded mean energy}\label{app:mean}
+The cutoff part of Theorem~\ref{th:energy} is already proved. For the mean constraint we first construct a family of finite-support isometries. This gives a separate proof for every diverging budget, with explicit control of the support power. We then change the weight once to obtain a single isometry at a fixed finite budget. No constants from a limit of exponents of weights are assumed uniform.
+
+\subsection{The finite system to be solved}\label{sec:moments}
+Write the $n$th row of the encoder $V_{\rm enc}$ as $x_n^\dagger$ with $x_n\in\mathbb C^2$, and set $\tl A=A-I\Tr A/2$ on two by two matrices. The integer $t$ below denotes a moment order, not the channel duration.
+\begin{lemma}[Displaced moment matching]\label{lem:moments}
+Fix $0<r<1$. For every sufficiently large integer $t$ there are rows with
+\begin{equation}\label{eq:rows}
+ \sum_n x_nx_n^\dagger=I,\qquad \sum_n n\norm{x_n}^2\le C_r,\qquad x_n=0\quad(n>C_r t^{2/r})
+\end{equation}
+such that for every complex polynomial $P$ of degree at most $t$,
+\begin{align}
+ \tl\sum_{n\ge0}P(n)x_nx_n^\dagger&=0,\label{eq:zeromoment}\\
+ \sum_{n\ge0}P(n)\sqrt{(n+d)!/n!}\,x_nx_{n+d}^\dagger&=0,\qquad 1\le d\le t .\label{eq:shiftmoment}
+\end{align}
+\end{lemma}
+The trace bound on $V_{\rm enc}^\dagger\nn V_{\rm enc}$ in~\eqref{eq:rows} bounds its largest eigenvalue, as required for all logical inputs. The proof occupies Sections~\ref{sec:analytic}--\ref{sec:brouwer}.
+
+\subsection{A degree-independent analytic estimate}\label{sec:analytic}
+Use $W(y)=e^{-|y|^r}$ and $\norm q_W=\int_{\R}W(y)|q(y)|\dif y$. We require constants independent of the degree and coefficients of $q$. For any polynomial,
+\begin{align}
+ \int_{\R} W(x)\sup_{|u|\le1}\big(|q(x+u)|+|q'(x+u)|\big)\dif x&\le C\norm q_W,\label{eq:analytic}\\
+ |q(z)|&\le C e^{C(1+|z|)^r}\norm q_W,\qquad z\in\mathbb C .\label{eq:growth}
+\end{align}
+To prove this set $A_+(z)=\exp[-(-iz)^r/\cos(\pi r/2)]$ in the upper half-plane, using the principal power on the right half-plane; reflect by $A_-(z)=\overline{A_+(\bar z)}$ below. On the real axis both moduli are $W$. In the corresponding closed half-plane, the argument of the base lies in $[-\pi/2,\pi/2]$, so $|A_\pm(z)|\le e^{-|z|^r}$. Each product $qA_\pm$ therefore tends uniformly to zero at infinity for fixed $q$.
+
+The Poisson integral of $W|q|$ majorizes the subharmonic modulus $|qA_\pm|$: subtract that positive harmonic function on a half-disk, apply the maximum principle, and send the radius to infinity, using the preceding decay on the arc and equality on the diameter. Integrating horizontally and using that the Poisson kernel has integral one gives
+\begin{equation}\label{eq:horizontal}
+ \int_{\R}|q(x+iy)A_{\operatorname{sgn}y}(x+iy)|\dif x\le\norm q_W .
+\end{equation}
+On $|z-x|\le3$ in the appropriate half-plane, $|A_\pm(z)|\asymp W(x)$ uniformly: for $|x|\le6$ use boundedness of the power on a compact disk, and otherwise integrate its bounded derivative along the segment. The disk mean-value inequality bounds the supremum of $|q|$ on $|z-x|\le2$ by $C\int_{|z-x|\le3}|q(z)|\dif^2z$. Cauchy's derivative estimate bounds $|q'|$ on the unit disk by the same expression. Multiply by $W(x)$ and exchange the disk and $x$ integrals. For each $z$ the allowed real $x$ have total length at most six, and $|\Im z|\le3$. Applying~\eqref{eq:horizontal} proves~\eqref{eq:analytic}. For~\eqref{eq:growth} use the unit disk about $z$ and $|A_\pm(\zeta)|^{-1}\le e^{(1+|z|)^r/\cos(\pi r/2)}$ there, splitting the disk at the real axis if needed.
+
+In particular, writing $\operatorname{TV}$ for total variation,
+\begin{equation}\label{eq:weightvariation}
+ \operatorname{TV}(Wq)+\operatorname{TV}(W|q|)\le C\norm q_W .
+\end{equation}
+Indeed $|(|q|)'|\le|q'|$ almost everywhere. The derivative of the weight is bounded in magnitude by $r|x|^{r-1}W(x)$; use integrability of $|x|^{r-1}$ and~\eqref{eq:growth} near zero, and $|x|^{r-1}\le1$ outside. This step makes the mesh size independent of $t$.
+
+\subsection{Sampling on two sublattices}\label{sec:samples}
+Choose large integers $M,B$ in that order, and put
+\begin{equation}\label{eq:nodes}
+ K=BM,\quad y_j=j/M,\quad N_j=B^2j^2,\quad w_j=W(y_j)/M,\quad
+ 1\le j\le J=\lceil M A t^{1/r}\rceil .
+\end{equation}
+Here $A$ is a sufficiently large constant. We first bound the discarded weighted integral and mesh sum for $\deg q\le3t$. On $|z|=R=t^{1/r}$,~\eqref{eq:growth} gives a bound $Ce^{Ct}\norm q_W$. On the exterior use the maximum principle for $q(z)/z^{3t}$, including its finite value at infinity. For $|y|=uR$, $u\ge A$, this gives
+\[
+ W(y)|q(y)|\le C\exp\{t(C+3\ln u-u^r)\}\norm q_W\le C e^{-|y|^r/2}\norm q_W.
+\]
+Choose $A$ so that $C+3\ln u\le u^r/2$ throughout this range. The decreasing majorant has integral and mesh sum (including mesh width) $O(e^{-c_0t})$ there, by factoring out $e^{-A^rt/4}$ and summing the remaining integrable stretched exponential.
+
+For $0\le d\le t$ define
+\begin{equation}\label{eq:radial}
+ f(n)=P(n)\sqrt{(n+d)!/n!},\qquad q(y)=(Ky)^d P(K^2y^2),\qquad
+ \mathcal J_d=\{1\le j\le J:j\ge d\}.
+\end{equation}
+This $q$ has degree at most $3t$ and parity $(-1)^d$. We claim, with the same constants for all $d,t$ and all sufficiently large $M,B$, that
+\begin{align}
+ \sum_{\substack{j\in\mathcal J_d\\j\equiv a_0\ (2)}} w_j|f(N_j)|&\ge c_0\norm q_W\qquad (a_0=0,1),\label{eq:samplower}\\
+ \sum_{j\in\mathcal J_d}w_j\max_{u\in\{0,\ldots,j\}}|f(N_j+u)|&\le C\norm q_W,\label{eq:sampupper}\\
+ \left|\sum_{j=1}^J(-1)^j w_j P(N_j)\right|&\le C(M^{-1}+e^{-c_0t})\norm q_W\qquad(d=0).\label{eq:alternating}
+\end{align}
+On each positive parity mesh of spacing $2/M$ the Riemann-sum error is at most the spacing times the variation: integrate the pointwise difference from the mesh sample on each cell and add. Either the right endpoint or midpoint of each cell realizes one of the two meshes. Because $|q|$ is even, each sum with weight $1/M$ is $\norm q_W/4+O(M^{-1}+e^{-c_0t})\norm q_W$ before removal of $j<d$. The signed version for even $q$ on subtracting the two sums gives~\eqref{eq:alternating}.
+
+For $d\ge1$ the zero of $q$ at zero has multiplicity at least $d$. Apply the maximum principle to $q(y)/y^d$ on $|y|\le d$. The removed positive samples satisfy
+\begin{equation}\label{eq:discardnodes}
+ \sum_{1\le j<d}w_j |q(y_j)|\le C(d/M)e^{C(d+1)^r} M^{-d}\norm q_W.
+\end{equation}
+The bound can be made uniformly small since $r<1$ and $M$ is large. For $j\ge d$ and $n=N_j+u$, $0\le u\le j$, the conversion to the factorial weight is exact:
+\begin{equation}\label{eq:factorialsample}
+ f(n)=q(\sqrt n/K)\prod_{i=1}^d(1+i/n)^{1/2},\qquad
+ 1\le\prod_{i=1}^d(1+i/n)^{1/2}\le e^{d(d+1)/(4n)}\le e^{C/B^2}.
+\end{equation}
+At $u=0$ the argument is $y_j$, proving~\eqref{eq:samplower}. For general $u$, $0\le\sqrt n/K-y_j\le u/(2K\sqrt{N_j})\le1/(2B^2M)$. Subadditivity of the power $r$ bounds $W(y_j)/W(\sqrt n/K)$ by $e^{(1/(2B^2M))^r}$. The sum of the cell suprema of $W|q|$ times the mesh width is at most its integral plus $M^{-1}\operatorname{TV}(W|q|)$. This proves~\eqref{eq:sampupper}. All uses of~\eqref{eq:analytic}--\eqref{eq:weightvariation} are uniform over polynomials, including the rescaling by $K$.
+
+\subsection{Between distinct clusters}\label{sec:crossclusters}
+The occupied sites are $N_j+u$, $0\le u\le\min(j,t)$. Suppose $n=N_j+u$ and $n+d=N_k+u'$ are in distinct clusters with $k>j$. Then
+\begin{equation}\label{eq:crossgap}
+ d\ge B^2(k^2-j^2)-j\ge(B^2-1)k,\qquad \sqrt{n+d}\le(B+1)k.
+\end{equation}
+Indeed $k^2-j^2\ge2k-1\ge k$ and $u'\le k$. In particular $\sqrt n/K\le d$. On $|y|=d$,~\eqref{eq:growth} bounds $|P(K^2y^2)|$ by $Ce^{C(d+1)^r}\norm q_W/(Kd)^d$. Continue this bound inside using the maximum principle and multiply by $\sqrt{(n+d)!/n!}\le(n+d)^{d/2}$. We obtain
+\begin{equation}\label{eq:crossbound}
+ |f(n)|\le C e^{C(d+1)^r}
+ \left(\frac{B+1}{BM(B^2-1)}\right)^d\norm q_W .
+\end{equation}
+For fixed $d$ every such starting cluster has $j\le d$ and at most $j+1$ possible starts. There are at most $C(1+d)^2$ terms, and none unless $d\ge B^2-1$. Even after multiplication by an extra $(1+d)^2$, the bound divided by $\norm q_W$ tends uniformly to zero as $B\to\infty$; take logarithms and use $(d+1)^r=o(d)$. This controls the factorial, not just the row probabilities.
+
+\subsection{Simultaneous solution and continuity of the selection}\label{sec:brouwer}
+Let $e_j$ alternate between the two coordinate unit columns according to parity. Before normalization put
+\begin{equation}\label{eq:satellites}
+ x_{N_j+u}=\sqrt{w_j}\big(\one_{\{u=0\}}e_j+z_{ju}\big),\qquad
+ \norm z_*=\max_{j,u}(1+u)^2\norm{z_{ju}}\le\rho,
+\end{equation}
+with $0<\rho<1/4$, and put all other rows equal to zero. These variables form a finite-dimensional real space, using real and imaginary parts. The left sides of~\eqref{eq:zeromoment}--\eqref{eq:shiftmoment} define a polynomial map $\mathcal A z+R(z)$, where the chosen real-linear part is
+\begin{align}
+ (\mathcal A z)_0(P)&=\sum_j w_jP(N_j)\tl(e_j z_{j0}^\dagger+z_{j0}e_j^\dagger),\nonumber\\
+ (\mathcal A z)_d(P)&=\sum_{j\in\mathcal J_d}w_j f(N_j)e_j z_{jd}^\dagger\qquad(d>0).
+ \label{eq:linear}
+\end{align}
+Thus only the within-cluster terms linear in the adjustable amplitudes have been taken out. In particular all the terms between clusters, even those of first order, belong to $R$. At $d=0$ consider real polynomials and real-linear functionals valued in traceless Hermitian matrices; complex extension follows by linearity in $P$. For $d>0$ take complex-linear functionals on complex polynomials valued in arbitrary two by two matrices. Equip their product with the norm
+\begin{equation}\label{eq:outnorm}
+ \norm Y_{\rm out}=\max_{0\le d\le t}(1+d)^2\sup_{P\ne0}\frac{\norm{Y_d(P)}}{\norm q_W},
+\end{equation}
+where the denominator uses~\eqref{eq:radial} at that $d$ and the matrix norm is the operator norm.
+
+\lead{Uniformly bounded preimages}For $d>0$, choose the parity giving the desired row of the matrix in~\eqref{eq:linear}. By~\eqref{eq:samplower}, $P\mapsto(w_j f(N_j))_j$ on that parity is injective, with $\ell^1$ norm at least $c_0\norm q_W$. Each scalar entry of $Y_d$ defines a linear functional on the image of norm at most $c_0^{-1}(1+d)^{-2}\norm Y_{\rm out}$. Hahn--Banach extends it to the full coordinate space with that same norm; the dual of $\ell^1$ gives coefficients bounded in $\ell^\infty$ by this number. Taking those coefficients as the entries of $z_{jd}^\dagger$ realizes both columns of the chosen row. Use the other parity for the other row. At $d=0$ one parity suffices: for $e_j=(1,0)^\mathsf{T}$ the map on a column $(z_1,z_2)^\mathsf{T}$ gives diagonal entries $\pm\Re z_1$ and upper entry $\bar z_2$. These are three freely specified real coordinates with a bounded real-linear right inverse. Apply the real extension argument to each. Since different $d$ use disjoint variables and the norm is a maximum, this proves
+\begin{equation}\label{eq:preimage}
+ \text{for every }Y\text{ there exists }z:\qquad \mathcal A z=Y,\qquad \norm z_*\le C_0\norm Y_{\rm out},
+\end{equation}
+with $C_0$ independent of the number of displacements. We do not assume that these Hahn--Banach choices are continuous.
+
+\lead{Size of the residual}At zero displacement the constant term is an alternating sum times a fixed traceless diagonal matrix, bounded by~\eqref{eq:alternating}. Within a cluster, after removing~\eqref{eq:linear}, every other nonconstant term is quadratic: for $d>0$ the larger site cannot be the center. A product $z_{ju}z_{j,u+d}^\dagger$ has norm at most $\rho^2(1+u)^{-2}(1+u+d)^{-2}$. The sum over $u\ge0$ is at most $C\rho^2(1+d)^{-2}$. Multiply by the maximum over sites and use~\eqref{eq:sampupper}, with an extra factor at most two for $\tl$ when $d=0$. For different clusters use~\eqref{eq:crossbound} and $\norm{x_n}\le2$, together with the count after that equation. Consequently
+\begin{equation}\label{eq:residual}
+ \sup_{\norm z_*\le\rho}\norm{R(z)}_{\rm out}
+ \le C_1\rho^2+C_1(M^{-1}+e^{-c_0t})+o_{B\to\infty}(1).
+\end{equation}
+First choose $\rho$ so $C_0 C_1\rho^2<\rho/4$. Then take $M$, $B$ and finally $t$ large enough that $C_0\norm{R(z)}_{\rm out}\le\rho/2$ on the ball.
+
+\lead{Interior points and Brouwer}For each $z$ in the closed ball minimize squared Euclidean norm over
+\begin{equation}\label{eq:selection}
+ \mathcal K(z)=\{y:\norm y_*\le\rho,\ \mathcal A y=-R(z)\}.
+\end{equation}
+By~\eqref{eq:preimage} there is a feasible $y_0$ with $\norm{y_0}_*\le\rho/2$. Compactness gives a minimizer $s(z)$ and strict convexity gives uniqueness. To prove continuity, let $z_k\to z$ and pass to a convergent subsequence of $s(z_k)$, say with limit $y$. Continuity of $R$ makes $y$ feasible at $z$. For $0<\xi<1$, $y_\xi=(1-\xi)s(z)+\xi y_0$ is feasible with $\norm{y_\xi}_*\le\rho-\xi\rho/2$. Since $\mathcal A$ is surjective in finite dimension, choose any fixed linear right inverse $B_t$ by lifting a basis; its norm need not be uniform in $t$. Then
+\[
+ y_{\xi,k}=y_\xi+B_t\big(R(z)-R(z_k)\big)
+\]
+is feasible at $z_k$ for sufficiently large $k$, by the strict slack. Minimality, first letting $k\to\infty$ and then $\xi\downarrow0$, gives $\norm y_{\rm Eucl}\le\norm{s(z)}_{\rm Eucl}$. Uniqueness forces $y=s(z)$ for every convergent subsequence. The continuous self-map $s$ has a fixed point by Brouwer's theorem on the compact convex ball. At that point $\mathcal A z+R(z)=0$, simultaneously for all the equations.
+
+With $P=1$,~\eqref{eq:zeromoment} now gives $\sum_n x_nx_n^\dagger=\zeta I$. Since $\sum_j w_j\asymp1$ by the sampling estimate at the constant polynomial, the centers alone give $2\zeta\ge(1-\rho)^2\sum_j w_j$. The squared satellite bounds sum uniformly, so $\zeta\le C$. Divide the rows by $\sqrt\zeta$; both moment systems remain zero. The resulting energy obeys
+\begin{equation}\label{eq:clusterenergy}
+ \sum_n n\norm{x_n}^2\le C\sum_{j\ge1}w_j(B^2j^2+j)<\infty .
+\end{equation}
+This bound is independent of $t$, and the last site is at most $B^2J^2+J\le C_r t^{2/r}$. This proves Lemma~\ref{lem:moments}.
+
+\subsection{From exact moments to approximate recovery}\label{sec:products}
+Fix $0<z<a$ and set $t=\lfloor\lambda^{-z}\rfloor$. For $r<1$ sufficiently close to one,
+\begin{equation}\label{eq:slack}
+ 2z/r-z<1,\qquad 4z/r-z<\beta,\qquad 2z/r<\delta .
+\end{equation}
+At $r=1$ these are strict by the choice of $z$; the last is omitted at zero Kerr. With $H=\lceil C_r t^{2/r}\rceil$ it follows that
+\begin{equation}\label{eq:scalesmean}
+ \lambda H=o(t),\qquad \sqrt{vt}\,H=o(t),\qquad |\chi|H=o(1).
+\end{equation}
+Keep counts $\ell\le\lfloor t/3\rfloor$ and Gaussian angles $|\theta|\le\sqrt{vt}$. The factorial-moment bound of~\eqref{eq:tail} with $n\le H$ and $pH=o(t)$, and the Gaussian tail $2e^{-t/2}$, yield rejected mass $e^{-\Omega(t)}$. Consider two kept labels $(\ell,\phi)$ and $(\ell+d,\phi')$ with $d\ge0$; exchanging the labels takes an adjoint. The surviving number equality is $n-\ell=(n+d)-(\ell+d)$, so the compression is exactly
+\begin{align}
+ V_{\rm enc}^\dagger A_{\ell,\phi}^\dagger A_{\ell+d,\phi'}V_{\rm enc}
+ &=e^{-id\phi'}\sum_n e^{i(\phi-\phi')n}\sqrt{P_n(\ell)P_{n+d}(\ell+d)}\,x_nx_{n+d}^\dagger\nonumber\\
+ &=e^{-id\phi'}p^{d/2}\sqrt{\frac{\ell!}{(\ell+d)!}}\sum_n\binom n\ell (p/\eta)^\ell
+ e^{\alpha n}\sqrt{\frac{(n+d)!}{n!}}\,x_nx_{n+d}^\dagger ,\label{eq:compressed}\\
+ \alpha&=-\lambda+i(\phi-\phi').\nonumber
+\end{align}
+In fact $\binom{n+d}{\ell+d}/\binom n\ell=(n+d)!\ell!/[n!(\ell+d)!]$ for $n\ge\ell$, and the two powers of $\eta$ inside the root have the same exponent $n-\ell$. Terms with $n<\ell$ vanish. The adjoint is on the smaller count, which fixes the sign in~\eqref{eq:compressed}.
+
+The total angles satisfy $|\phi-\phi'|\le2\sqrt{vt}+4|\chi|t$. Thus $|\alpha|H=o(t)$ by~\eqref{eq:scalesmean}, and, since $t/H\to0$, also
+\begin{equation}\label{eq:smallalpha}
+ |\alpha|=o(1)\le1
+\end{equation}
+for all sufficiently small $\lambda$. Replace $e^{\alpha n}$ by $\sum_{j=0}^{k}(\alpha n)^j/j!$ with $k=\lfloor t/2\rfloor$. Multiplication by $\binom n\ell$ gives a polynomial of degree $\ell+k\le t$, so its contribution is scalar for $d=0$ and zero for $d>0$. Uniformly on the support the remainder is bounded by $e^{|\alpha|H}(|\alpha|H)^{k+1}/(k+1)!\le e^{-\Omega(t)}$, using $(k+1)!\ge((k+1)/e)^{k+1}$. Crucially the weight still multiplying that remainder satisfies
+\begin{equation}\label{eq:cancel}
+ p^{d/2}\sqrt{\frac{\ell!}{(\ell+d)!}}\binom n\ell(p/\eta)^\ell\sqrt{\frac{(n+d)!}{n!}}
+ =e^{\lambda n}\sqrt{P_n(\ell)P_{n+d}(\ell+d)}\le e^{\lambda H}=e^{o(t)} .
+\end{equation}
+Bounding the isolated factorial by a power of $H$ would destroy the estimate. Also $\sum_n\norm{x_n}\norm{x_{n+d}}\le\sum_n\norm{x_n}^2=2$. The traceless part of each kernel matrix is therefore $e^{-\Omega(t)}$ uniformly.
+
+For a Bell input, the reference entries of the complementary kernel are the transposed compressed matrix entries divided by two, with the order of labels determined by the kernel convention. Taking the adjoint or transpose does not change the norm. Each of at most $(t+1)^2$ pairs of counts has angle measure at most one, so the Hilbert--Schmidt norm of the traceless kernel is at most $C(t+1)e^{-\Omega(t)}$. The retained environment lies in the span of one angle vector per $(n,\ell)$, of dimension at most $(H+1)(t+1)$. Including the reference doubles this bound. Passing to trace norm costs only the square root of this polynomial rank. Restoring the rejected part by~\eqref{eq:gentle} and applying Section~\ref{sec:decouple} proves $\eps\le e^{-\Omega(t)}$. For fixed $z$ the mean bound $C_r$ suffices eventually along any diverging budget. First take the liminf in $\lambda$, then send $z\uparrow a$. Theorem~\ref{th:main} supplies the matching limsup.
+
+\subsection{One limiting encoder and the Stieltjes moment problem}\label{sec:stieltjes}
+A bound on $C_r$ uniform as $r\uparrow1$ has not been proved or used. To obtain one fixed finite mean, replace the weight throughout the sampling argument by
+\begin{equation}\label{eq:weightstar}
+ r_i=\frac{i}{i+1},\qquad V(y)=\sum_{i\ge1}2^{-i}|y|^{r_i},\qquad W_*(y)=e^{-V(y)} .
+\end{equation}
+For each fixed $0<r'<1$, choose one $i$ with $r_i\ge r'$. On $|y|\ge1$, $V(y)\ge2^{-i}|y|^{r'}$. The very same weight works for every such $r'$.
+
+In the upper half-plane use $A_+(z)=\exp[-\sum_i2^{-i}(-iz)^{r_i}/\cos(\pi r_i/2)]$ and reflect below. Since $\cos(\pi r_i/2)=\sin(\pi/(2(i+1)))\ge1/(i+1)$ and $\sum_i2^{-i}(i+1)=3$, the series converges locally uniformly. Each power has real part at least $|z|^{r_i}\cos(\pi r_i/2)$, so $\ln|A_+(z)|\le -V(|z|)$. The boundary modulus is $W_*$. On compact disks the series is uniformly bounded. Away from the unit disk, $|r_i(-iz)^{r_i-1}|\le1$ before the summable coefficients, giving the bounded increments used in~\eqref{eq:horizontal}. The disk proof yields~\eqref{eq:analytic} unchanged and the new bound
+\begin{equation}\label{eq:starbound}
+ |q(z)|\le C e^{C(1+|z|)}\norm q_{W_*} .
+\end{equation}
+Since $|V'(y)|\le1$ for $|y|\ge1$ and $|V'(y)|\le |y|^{-1/2}$ for $0<|y|<1$,~\eqref{eq:weightvariation} holds as well. For shifts of size $u\le1$, subadditivity gives $|V(y+u)-V(y)|\le V(u)\le\sqrt u$, sufficient for the cell argument.
+
+This time allow arbitrary growth of $J(t)$. At fixed $t$ the unit ball of the degree-$3t$ polynomial norm is compact, so every coefficient is bounded there by a constant depending on $t$. The mesh sums of $W_*$ times each of the finitely many monomials converge absolutely. Thus one can choose $J(t)$ so the discarded weighted sum is bounded by $e^{-t}\norm q_{W_*}$ uniformly. The right side of~\eqref{eq:discardnodes} now contains $e^{C(d+1)}$ in place of $e^{C(d+1)^r}$. Increase $C\ge1$ to include the outside constant. Require explicitly
+\begin{equation}\label{eq:chooseM}
+ e^C/M<1/2,\qquad M>16Ce^C .
+\end{equation}
+Then the removed fraction is at most $(Ce^C/M)d(e^C/M)^d\le Ce^C/M$, since $d2^{-d}\le1$. Enlarge $M$ further to satisfy the Riemann-sum and residual tolerances. In~\eqref{eq:crossbound}, the changed exponential combines with the geometric factor to give base $e^C(B+1)/(BM(B^2-1))$; choosing $B$ large makes the weighted cross terms uniformly small even with their polynomial multiplicity. Thus~\eqref{eq:samplower}--\eqref{eq:alternating} and the full preimage, residual and interior-selection proof apply with $M,B,\rho$ fixed independently of $t$.
+
+After normalization, at every occupied site $n=B^2j^2+u$ we have $\norm{x_n^{(t)}}^2\le C W_*(j/M)$ and $n\le (B^2+1)j^2$. Including unoccupied sites by zeros, this proves simultaneously for each fixed $0<r'<1$ that
+\begin{equation}\label{eq:rowtail}
+ \norm{x_n^{(t)}}^2\le C_{r'}e^{-c_{r'} n^{r'/2}}\qquad(n\ge0),
+\end{equation}
+with constants independent of $t$. Extract a subsequence converging on row zero, a further one on row one, and so on; the diagonal subsequence converges at every row to $x_n$. For each fixed $P,d$ the norm of its summand is dominated by a constant times $(1+n)^{\deg P+d/2}e^{-c_{r'}n^{r'/2}}$ by~\eqref{eq:rowtail}. This is summable, as is its product with $n$. Dominated convergence therefore passes the isometry, the energy estimate and every fixed moment identity to the limit, because those identities hold eventually at each finite degree and displacement. In particular
+\begin{equation}\label{eq:fixedmean}
+ E_0=\max\left\{1,\sum_{n\ge0}n\norm{x_n}^2\right\}<\infty
+\end{equation}
+is independent of all channel parameters. This defines an existence threshold, not an evaluated one. The two logical number laws are different: in either parity of centers one coordinate has modulus at least $1-\rho$ and the other at most $\rho$ before their common scale, which stays bounded away from zero at each fixed center. Their power moments agree by~\eqref{eq:zeromoment}. They are distinct representing measures for the same Stieltjes moments. Equal moments alone would not ensure~\eqref{eq:shiftmoment}; that is why the satellite variables were needed.
+
+\subsection{Finite Taylor order for the infinite code}\label{sec:tailpass}
+It is not legitimate to exchange the limiting moments with an infinite Taylor series. Fix $0<z<a$, choose $r$ as in~\eqref{eq:slack}, then choose $r<r'<1$. Set $t=\lfloor\lambda^{-z}\rfloor$, $H=\lceil t^{2/r}\rceil$ and project to $n\le H$ only for the estimate. The removed mass on any logical input is at most $\sum_{n>H}\norm{x_n}^2\le C e^{-c_0 H^{r'/2}}$, by~\eqref{eq:rowtail} and summing half the exponent. Equation~\eqref{eq:gentle} allows the unnormalized state to be used throughout. The retained supports satisfy~\eqref{eq:scalesmean} and~\eqref{eq:smallalpha}. The previous remainder estimate is unchanged. What remains is the lost part of the finite \emph{polynomial} in~\eqref{eq:compressed}.
+
+A lost pair obeys $n>H-t$ since $d\le t$. For the polynomial part use $p/\eta\le1$, $\binom n\ell\le(1+n)^\ell$, $\sqrt{(n+d)!/n!}\le(n+t)^{d/2}$, and $|\sum_{j=0}^k(\alpha n)^j/j!|\le(k+1)(1+n)^k$ by~\eqref{eq:smallalpha}. The total coefficient is bounded by $[C(1+n+t)]^{Ct}$. Uniformly on that tail,
+\begin{equation}\label{eq:tailratio}
+ \sup_{n>H-t}\frac{t\ln[C(1+n+t)]}{n^{r'/2}}=O(t^{1-r'/r}\ln t)=o(1).
+\end{equation}
+Indeed $H-t\ge H/2$ eventually and $\ln(C'n)/n^{r'/2}$ is decreasing beyond a fixed threshold. Multiplying by the row norms absorbs this growth into half the exponent of~\eqref{eq:rowtail}. The omitted sum is at most $C e^{-c_0 H^{r'/2}}=e^{-\Omega(t^{r'/r})}$. Hence the polynomial part on the projected code is scalar up to this error by the exact full-code identities, with zero scalar at positive displacement. The low-rank kernel argument of Section~\ref{sec:products} applies to the unnormalized projection. Restoring the full state and applying~\eqref{eq:tl} gives failure $e^{-\Omega(t)}$ for the original fixed isometry with a noise-dependent recovery. Sending $z\uparrow a$ proves the lower bound on the exponent at $E\ge E_0$; the upper bound is unrestricted. For $a=0$ use~\eqref{eq:fixed} and the two-level code. This proves Theorem~\ref{th:energy} without an efficient construction of the limiting encoder.
+
+\section{A fixed number of independent modes at zero Kerr strength}\label{app:modes}
+\subsection{What must be uniform}\label{sec:tensor}
+The lower bound in Theorem~\ref{th:modes} uses one mode and vacuum in the others. When $\beta\ge3$, apply the proof of Lemma~\ref{lem:pure} to the joint heterodyne density on $\mathbb C^m$ after absorbing all dephasings into the input. For a pure input the conditional qubit matrix still has rank at most one. The joint vacuum overlap is $e^{-\norm w^2/2}$, so the translation modulus is at most $4\norm w$. The Fourier multiplier is $e^{-(1-p)\norm\xi^2/(4p)}$ in real dimension $2m$. A scaled smooth cutoff as before and integration by parts with $(1-\Delta)^{m+1}$ bound the inverse kernel by $e^{C_m/p}(1+\norm z^2)^{-m-1}$, integrable in that dimension. The pure-component argument gives $-\ln\eps_m^*\le C_m/p$. This proves the required upper bound on the power at $\beta\ge3$.
+
+For $0<\beta<3$ set
+\begin{equation}\label{eq:multiscales}
+ A=v^{-1/3},\qquad D=\lceil\ln(2+A)\rceil,\qquad r=D^{-1/2} .
+\end{equation}
+We construct two CP maps $\mathcal W,\mathcal V$ such that, for \emph{every} state $\rho$ with any reference,
+\begin{align}
+ e^{-C_\beta AD^4}\mathcal W&\cp\Loss_\eta D_v,\quad \mathcal V\text{ is EB},\nonumber\\
+ c_0\le\Tr\mathcal V(\rho)&\le C,\qquad
+ \sup_\rho\norm{\mathcal W(\rho)-\mathcal V(\rho)}_1=o(1).
+ \label{eq:uniformeb}
+\end{align}
+The low-number proof of Lemma~\ref{lem:joint} by itself bounds failure for one qubit but does not give~\eqref{eq:uniformeb}. We need a low-number comparison to an EB map as well.
+
+On $n\ge A^2$ use the high grid in Sections~\ref{sec:high}--\ref{sec:common} with $S=A$, $h=1/D$, $w=v=A^{-3}$. In~\eqref{eq:gridbounds} only $\lambda A\le1$ and $|\ln p|=O_\beta(D)$ were used, so the count cost is $e^{O_\beta(AD)}$. The logarithm of the Gram bound including its row sum in~\eqref{eq:gramgrid} is $O(AD^2)+O(\ln(1+D\sqrt A))$. The nearest-center lower bound uses $wA^2=1/A\to0$. The core error is $O(r^2)$ in amplitude, the sum in~\eqref{eq:gridtails} starts at $\lfloor\sqrt D\rfloor$, and the projection costs $O(\sqrt r)$ in trace norm. These estimates hold uniformly on the entire axis for the upper and error bounds, and on $n\ge A^2$ for the positive lower bound. The identity $w=1/(S^3L)$ is not needed here.
+
+\subsection{Low-number grid and exact binomial ratios}\label{sec:lowgrid}
+Use centers $s=j/D$, $j=0,\ldots,\lfloor AD\rfloor$, $N=s^2$, distance $d=|\sqrt n-s|$, counts $I_s=\{0,\ldots,\lfloor s\rfloor\}$, and let $D_s=|I_s|$. For a window $g_s$ to be constructed, use amplitudes
+\begin{equation}\label{eq:lowamp}
+ \frac{g_s(n)}{\sqrt{D_s}}\sqrt{\frac{P_n(\ell)}{P_N(\ell)}}\qquad (\ell\in I_s),
+\end{equation}
+followed by the shift $n\mapsto n-\ell$, with zero amplitude if $n<\ell$. For $s<1$ only $\ell=0$ occurs; otherwise $N\ge\ell$. The continued binomial coefficient is at least one since each falling factor in $(N)_\ell$ is at least its counterpart in $\ell!$. Thus $P_N(\ell)\ge p^A e^{-\lambda A^2}$ and $\ln(D_sP_N(\ell))^{-1}\le O_\beta(AD)$, since $\lambda A\le1$. We have
+\begin{equation}\label{eq:lowratio}
+ P_n(\ell)/P_N(\ell)\le e^{C d},\qquad
+ |\ln(P_n(\ell)/P_N(\ell))|\le Cr\quad(d\le r).
+\end{equation}
+For $n<N$ the falling ratio is at most one and $\lambda(N-n)\le2\lambda s d\le2d$. For $n\ge N$ and $s\ge1$, $N-i\ge N/2$ for $i<\ell$. Each factor is at most $1+2(n/N-1)\le(n/N)^2$. Summing logs gives at most $4s\ln(\sqrt n/s)\le4d$. The attenuation can only decrease it. For $s<1$ this side has just attenuation. In the core $|n-N|\le2sr+r^2$. If $s\ge1$, $n\ge(s-r)^2>s-1\ge\ell-1$ for small $r$, so $n\ge\ell$. The factors $1+(n-N)/(N-i)$ have perturbation at most $C r/s$, below $1/2$ eventually. The absolute log of their product is at most $C\ell r/s\le Cr$, and $\lambda|n-N|\le Cr$. For $s<1$ the latter term alone applies. This proves~\eqref{eq:lowratio}.
+
+\subsection{Even windows, the cross term and the remote tail}\label{sec:even}
+Let $J=\lceil\log_2(A^3)\rceil$, $T=2D(J+1)$, $H=A^2D^2$, and form
+\begin{equation}\label{eq:even}
+ \mathcal F(x)=\prod_{k=0}^J\sinc(x/2^k)^{2\cdot2^k},\qquad
+ \mathcal F_{\rm even}=\mathcal F(D(\sqrt n-s))+\mathcal F(D(\sqrt n+s)).
+\end{equation}
+The product lies in $[0,1]$. For $|x|\le1$, $\sinc y\ge1-y^2/6\ge e^{-y^2}$ on $|y|\le1$ gives $\mathcal F(x)\ge e^{-4}$ by summing the geometric series. For $1\le|x|\le2^J$ select $k=\lfloor\log_2|x|\rfloor$. The base modulus is bounded by a fixed number below one on $[1,2]$ and its exponent is at least $|x|$, giving $\mathcal F(x)\le e^{-c_0|x|}$.
+
+Each sinc is a symmetric uniform characteristic function. After multiplying the argument by $D$, the sum $\omega$ of the corresponding independent uniforms has support in $[-T,T]$, since each level contributes at most $2D$. The addition formula gives $\mathcal F_{\rm even}=2\E\cos(\omega s)\cos(\omega\sqrt n)$. Replace the second cosine by $\sum_{j=0}^{M_0}(-1)^j\omega^{2j}n^j/(2j)!$, $M_0=\lceil3T\sqrt H\rceil$, obtaining a polynomial $Q_s(n)$. Put $g_s(n)=e^{-v(n-N)^2/2}Q_s(n)$. For $n\le H$ use the real Taylor remainder through degree $2M_0+1$ (the odd term vanishes). With $R_s=Q_s-\mathcal F_{\rm even}$,
+\begin{align}
+ |R_s|&\le 2(T\sqrt H)^{2M_0+2}/(2M_0+2)!\le 2\cdot2^{-2M_0},\nonumber\\
+ |\mathcal F_{\rm even}+R_s|^2&\le |\mathcal F_{\rm even}|^2+4|R_s|+|R_s|^2 .\label{eq:crosssquare}
+\end{align}
+The factorial bound uses $eT\sqrt H/(2M_0+2)\le e/6<1/2$. The cross term uses $|\mathcal F_{\rm even}|\le2$ and has order $2^{-2M_0}$, not $2^{-4M_0}$. Multiplying both error terms by $e^{C(\sqrt H+A)}$ and summing over $O(AD)$ centers still gives $o(1)$ because $M_0\asymp AD^3$. Both arguments in~\eqref{eq:even} are bounded in modulus by $D(\sqrt H+A)\le2^J$ for large $A$, and the second modulus is at least the first. Thus the main squared envelope times $e^{Cd}$ is bounded by $C e^{-c_0 Dd}$, increasing $C$ for $Dd\le1$.
+
+For $n>H$ the absolute Taylor series gives $|Q_s(n)|\le2e^{T\sqrt n}$. Now $N\le A^2\le n/D^2$, $d\le\sqrt n+A$, and $vn^{3/2}\ge D^3$ while $T=O(D^2)$. Consequently
+\begin{equation}
+ |g_s(n)|^2e^{Cd}\le 4\exp\{-v(n-N)^2+2T\sqrt n+C(\sqrt n+A)\}\le4e^{-c_0vn^2} .
+\end{equation}
+Even the sum over centers is $o(1)$ there since $vH^2=AD^4$. At $n\le H$ each interval $k\le Dd<k+1$ contains at most four centers. The squared envelopes thus have bounded sum and their sum outside $d\le r$ is at most $C\sum_{k\ge\lfloor\sqrt D\rfloor}e^{-c_0 k}+o(1)=o(1)$, including the weight $e^{Cd}$. For $n\le A^2$ a nearest low center satisfies $Dd\le1$, $v(n-N)^2\le C/(AD^2)$; nonnegativity of both terms in~\eqref{eq:even} and the Taylor bound give a positive lower bound there.
+
+For the environmental norm expand $Q_s(n)=\sum_k a_k(n-N)^k$. The binomial formula gives $\sum_k|a_k|\le2\sum_{j\le M_0}T^{2j}(1+N)^j/(2j)!\le2e^{T\sqrt{1+N}}$. In~\eqref{eq:hermite} the extra factors have logarithms bounded by $O(M_0(|\ln v|+\ln(M_0+1)))=O(AD^4)$. The same log bound holds on summing squared norms over the finite $O(AD)$ low grid. Adding these projectors to the high-grid effect at each count and using the larger count cost gives the first inequality of~\eqref{eq:uniformeb}.
+
+\subsection{Uniform projection and tensor powers}\label{sec:multifinish}
+For the two grids together stack the actual amplitudes and compare with core-restricted uniform shifts: on the low grid drop the square root ratio in~\eqref{eq:lowamp}, on the high grid drop the exponential in~\eqref{eq:tangent}. The stack difference has squared norm $o(1)$ by the diagonal-column calculation of Section~\ref{sec:high}, using~\eqref{eq:lowratio} on low cores and the weighted tail estimate elsewhere. The ideal core stack has squared norm bounded above, and its squared column norms are uniformly bounded below by the two nearest-center bounds. For $s\ge r$ the low core's integer width is at most $(s+r)^2-(s-r)^2=4sr$; for $s<r$ it contains at most the integer zero. Hence the fraction lost on common-interval projection is at most $4r$ since $D_s\ge s$. High cores lose at most $2r$. Section~\ref{sec:common} gives an EB sum $\mathcal V$; forgetting the labels,~\eqref{eq:gentle} and~\eqref{eq:stack} give the remaining bounds of~\eqref{eq:uniformeb}.
+
+The trace bounds mean $c_0 I\preceq\mathcal V^\dagger(I)\preceq C I$, and $\mathcal W^\dagger(I)\preceq C'I$. Thus the tensor power of $\mathcal V$ has output trace at least $c_0^m$ on any state. Its product measurements and preparations make it EB even on entangled inputs. Expand $\mathcal W^{\otimes m}-\mathcal V^{\otimes m}$ as the sum with one difference in each position, preceding factors $\mathcal W$ and following factors $\mathcal V$. Apply all other factors first; their joint output is positive of trace at most $\max(C,C')^{m-1}$. By homogeneity and the arbitrary-reference estimate in~\eqref{eq:uniformeb}, the output norm of the sum is $o_m(1)$. Similarly a telescoping sum with the CP difference in~\eqref{eq:uniformeb} proves CP domination of the scaled tensor power. Every decoder therefore has failure at least
+\begin{equation}\label{eq:multifail}
+ e^{-m C_\beta AD^4}\big(c_0^m/2-o_m(1)\big).
+\end{equation}
+For fixed $m$, $\ln(AD^4)/L\to\beta/3$, proving Theorem~\ref{th:modes}. This comparison is not asserted to preserve the sharp single-mode logarithmic factor.
+
+\section{Coherent information: entropy bounds and rare jumps}\label{app:entropy}
+\subsection{Finiteness, flags and phase comparison}\label{sec:finiteness}
+For a fixed input state $\rho$ of finite mean, take a purification on $RA$ and write $B$ for the channel output. Let $S$ be von Neumann entropy, $H$ discrete entropy, $h$ differential entropy with respect to the stated Lebesgue measure, and $D$ relative entropy. Our convention is $\ic(\rho,\N)=-S(R|B)=S(B)-S(RB)$. The single-mode entropy at mean $x$ is at most
+\begin{equation}\label{eq:thermal}
+ g(x)=(1+x)\ln(1+x)-x\ln x\le 1+\ln(1+x).
+\end{equation}
+For $x>0$ the Gibbs variational inequality with Hamiltonian $\nn\ln(1+1/x)$ bounds entropy by $x\ln(1+1/x)+\ln(1+x)$, since the partition sum is $1+x$. Equality is attained by the geometric thermal state. At zero mean the only state is vacuum and $g(0)=0$. Consequently $S(\rho_R)=S(\rho)<\infty$ and $S(B)\le g(\eta\Tr\nn\rho)<\infty$; subadditivity gives finite joint entropy.
+
+For an instrument with flag $\theta$ of probability measure $\mu$, the unconditioned reference is $\int\rho_{R|\theta}\dif\mu$. Concavity and the mean bound give
+\begin{equation}\label{eq:ae}
+ \int S(\rho_{R|\theta})\dif\mu\le S(\rho_R)<\infty,\qquad
+ \int S(\rho_{B|\theta})\dif\mu\le g\!\left(\int\Tr\nn\rho_{B|\theta}\dif\mu\right)<\infty .
+\end{equation}
+Thus each marginal and hence the joint entropy is finite almost everywhere; also $|S(R|B)|\le S(R)$ branchwise by Araki--Lieb and subadditivity. In particular the conditional entropies are integrable. A flag available to the receiver gives the average of the branch coherent informations, an upper bound on the unflagged value by concavity of conditional entropy. Equivalently, apply data processing to discard the classical record. For continuous outcomes the average inequality also follows directly by subtracting the two entropy concavity gaps: the average relative entropy to the marginal mixture on $RB$ dominates that on $B$ by partial trace. This avoids a differential entropy of a classical flag.
+
+On any such $RB$ state apply a number rotation on $B$ with angular density $f$ or with the Haar law $U(\mathrm d\theta)=\mathrm d\theta/(2\pi)$, obtaining $\tau$ or $\sigma$. Haar averaging produces $\sigma=\sum_n X_n\otimes\proj n$ with $X_n\ge0$, hence $\sigma\le I_R\otimes\sigma_B$ since $X_n\le(\Tr X_n)I_R$. Moreover $\sigma_B=\diag\tau_B$ and, before taking any entropy differences,
+\begin{equation}\label{eq:finitephase}
+ S(\tau_B)\le S(\sigma_B)\le g(\Tr\nn\tau_B)<\infty .
+\end{equation}
+The first inequality is entropy concavity for phase averaging. Data processing from the angle distribution to the rotated state, followed by operator monotonicity of the logarithm, gives
+\begin{align}
+ D(f\Vert U)&\ge D(\tau\Vert\sigma)\ge -S(\tau)-\Tr\tau_B\ln\sigma_B\nonumber\\
+ &= -S(R|B)_\tau+D(\tau_B\Vert\sigma_B)\ge -S(R|B)_\tau .\label{eq:phasebound}
+\end{align}
+One may add $\varepsilon I$ inside both operator logarithms, use monotonicity and let $\varepsilon\downarrow0$ by spectral integration. The cross entropy on $B$ is $S(\sigma_B)$ because the diagonals agree. All subtractions are now finite unless the initial divergence is infinite, when the upper bound is trivial.
+
+Since $D_v$ can be placed last,~\eqref{eq:phasebound} gives $Q_1^\chi\le D(f_v\Vert U)$. The peak of $f_v=\sum_{k\in\mathbb Z}G_v(\theta+2\pi k)$ is $O(v^{-1/2})$ by summing the Gaussian images on $[-\pi,\pi]$. Also $h(f_v)\le\tfrac12\ln(2\pi e v)$ since the entropy of the real Gaussian equals the wrapped differential entropy plus the nonnegative conditional entropy of the winding number. Thus $D(f_v\Vert U)=\ln(2\pi)-h(f_v)=(\beta/2)L+O(1)$.
+
+\subsection{Pure-loss bound and number-diagonal inputs}\label{sec:diagonal}
+For $0<u\le1$, pure attenuation obeys $S(\Loss_u\sigma)\ge S(\sigma)+\ln u$. Indeed the thermal law $\tau_M$ of mean $M$ has probabilities $M^n/(M+1)^{n+1}$ and binomial thinning gives $\Loss_u\tau_M=\tau_{uM}$ (substitute $1-u+uz$ in its generating function). At input mean $x$ its cross entropy is $\ln(M+1)+x\ln(1+1/M)$. Data processing for $D(\sigma\Vert\tau_M)$ bounds the entropy difference below by the output cross entropy minus the input cross entropy. Let $M\to\infty$ to obtain $\ln u$. The pure-loss complementary channel is $\Loss_p$ up to a phase by the beam splitter, and this equals $\Loss_{p/\eta}\Loss_\eta$ for $p\le\eta$. Thus adding $D_v$ after loss and using data processing gives
+\begin{equation}\label{eq:pureinfo}
+ Q_1^0\le\ln(\eta/p)=L+o(1).
+\end{equation}
+We will also use concavity of pure-loss coherent information in this range. Dilate the degrading map from $B$ to the simulated environment $E'$ and an extra output $C$. Then $S(B)-S(E')=S(C|E')$, concave by strong subadditivity. Phase covariance therefore lets us average any input to its number diagonal without lowering the \emph{pure-loss} value.
+
+For a number-diagonal input of probabilities $q_n$, define the count law, output law and posterior by
+\begin{equation}\label{eq:laws}
+ w_\ell=\sum_n q_nP_n(\ell),\qquad b_j=\sum_{\ell\ge0}q_{j+\ell}P_{j+\ell}(\ell),\qquad
+ q_{n|\ell}=q_nP_n(\ell)/w_\ell .
+\end{equation}
+Omit zero-probability branches. Purify by $\sum_n\sqrt{q_n}\ket n_R\ket n_A$. The output $RB$ vectors $\ket n_R\ket{n-\ell}_B$ have orthogonal number differences for distinct $\ell$. By~\eqref{eq:channel} the block of weight $w_\ell$ has normalized matrix $T_\ell^\chi$ on those labels. Consequently
+\begin{align}
+ (T_\ell^\chi)_{mn}&=\sqrt{q_{m|\ell}q_{n|\ell}}\,e^{-v(m-n)^2/2} F_{m-n}^\ell,\nonumber\\
+ \ic^\chi(q)&=H(b)-H(w)-\sum_\ell w_\ell S(T_\ell^\chi).\label{eq:diaginfo}
+\end{align}
+Each $T_\ell^\chi$ is a mixture of rotations of $T_\ell^0$. The entropy difference equals the average relative entropy of the rotated states to their mixture, by expanding the logarithms and using the common entropy of the rotated states. Thus diagonal inputs cannot gain from Kerr. The zero-Kerr matrix is also the Gram matrix of coherent vectors $\ket{\sqrt v\,n}$ weighted by $\sqrt{q_{n|\ell}}$: their overlaps are $e^{-v(m-n)^2/2}$. The column operator and its adjoint give the same nonzero squared singular values, so its Gram matrix has the entropy of the corresponding mixture. We will use
+\begin{equation}\label{eq:diagbounds}
+ S(T_\ell^0)\le g(v\E[n^2|\ell]),\qquad H(w)\le g(p\E n),\qquad H(b)\ge H(q)-H(w).
+\end{equation}
+The first is used when the second moment is finite. The second uses the mean count. The last follows because the pair $(n-\ell,\ell)$ determines $n$, and its joint entropy is at most $H(b)+H(w)$.
+
+\subsection{When phase diffusion dominates}\label{sec:fejer}
+For $0<\beta<2$ take the uniform diagonal law on $0\le n<N=\lfloor\lambda^{-(1+\beta/2)/2}\rfloor$. In this subspace $\norm{I-K_0}\le\lambda N/2$ and the trace of all jumping terms is at most $pN$. After undoing the deterministic output phase, the $RB$ state is within $O(\lambda N)$ in trace norm of the output of $D_v$ alone, independently of $\chi$. The dimension is at most $N^2$. The finite-dimensional entropy continuity bound $|S(\rho)-S(\sigma)|\le u\ln(d-1)+h_2(u)$ for $u=\norm{\rho-\sigma}_1/2$ in dimension $d\ge2$ (with $h_2$ binary entropy) gives $o(1)$ since $\lambda N\ln N\to0$.
+
+For dephasing alone, $\ic=D(T\Vert I/N)$ with $T_{ij}=e^{-v(i-j)^2/2}/N$. The canonical phase POVM on these $N$ levels sends $I/N$ to $U$ and $T$ to the convolution of $f_v$ with the Fejér density
+\[
+ \mathcal F_N(x)=\frac1{2\pi N}\left|\sum_{j=0}^{N-1}e^{ijx}\right|^2\le C\min\{N,1/(Nx^2)\},\qquad |x|\le\pi .
+\]
+The inequality uses the geometric sum and $|\sin(x/2)|\ge |x|/\pi$. Splitting at $1/N$ gives first absolute moment $O(\ln N/N)$. Summing the images of the Gaussian derivative yields $\norm{f_v'}_1\le\norm{G_v'}_1\le C/\sqrt v$. Thus $\Delta=\norm{f_v*\mathcal F_N-f_v}_1\le C\ln N/(N\sqrt v)$. Both densities are bounded by $M=C/\sqrt v\ge1$. For $x,y\in[0,1]$, $|x\ln x-y\ln y|\le d\ln(e/d)$, $d=|x-y|$, from the endpoint increments of the convex function $x\ln x$. Divide the densities by $M$, cancel the integrated linear term in $\ln M$, and apply Jensen on the circle with normalized measure. The original length is $2\pi$, so
+\begin{equation}\label{eq:jensen}
+ |h(f_v*\mathcal F_N)-h(f_v)|\le\Delta\ln(2\pi eM/\Delta)=o(1),
+\end{equation}
+where $N\sqrt v$ diverges as a positive power of $1/\lambda$. Data processing under the measurement gives $D(T\Vert I/N)\ge D(f_v*\mathcal F_N\Vert U)$. Together with~\eqref{eq:phasebound} this proves the first claim of Theorem~\ref{th:info}.
+
+\subsection{The jump flag below the critical Kerr scale}\label{sec:rareinfo}
+Assume $\beta\ge2$, $0\le\delta<1$. Give the count $\ell$ to the receiver. Every positive-count angular law has density relative to Haar bounded by $C_c\lambda^{-\delta}$: one scaled jump has this bound by counting its wrapped images, and convolution does not increase it. Equation~\eqref{eq:phasebound} bounds each such branch by $\delta L+O_c(1)$. Write $a_0=\E e^{-\lambda n}=1-y$ for the no-jump probability, taking the input diagonal only to evaluate number observables. Since $\lambda n e^{-\lambda n}\le1-e^{-\lambda n}$, the no-jump mean is at most $y/(a_0\lambda)$. Its coherent information is at most the entropy of its output. Thus for arbitrary inputs
+\begin{equation}\label{eq:flag}
+ \ic\le a_0g\left(\frac{y}{a_0\lambda}\right)+y(\delta L+C_c).
+\end{equation}
+Using~\eqref{eq:thermal} and $y+a_0\lambda\le y+\lambda$ gives the bound
+\[
+ L-(1-\delta)Ly+a_0+a_0\ln(y+\lambda)-a_0\ln a_0+C_c y .
+\]
+Here $-y\ln(y+\lambda)\le-y\ln y\le1/e$ and $-a_0\ln a_0\le1/e$. Any sequence reaching $L-\ln L-O(1)$ must have $y=O(\ln L/L)$ by dropping the bounded-above $\ln(y+\lambda)$ term. Such sequences exist by the lower bound below. On them these two entropy corrections tend to zero and $a_0=1-o(1)$. This proves~\eqref{eq:saddleintro}; its right side is maximized at $y=1/[(1-\delta)L]-\lambda$, which lies in $(0,1)$ eventually. Substitution gives $L-\ln L-\ln(1-\delta)+o(1)$.
+
+For the lower bound let $N=1/[(1-\delta)\lambda L]$ and truncate the geometric law of mean $N$ at $H=\lceil NL^2\rceil$, renormalizing below and including $H$. With ratio $r=N/(1+N)$, the removed mass $r^{H+1}\le e^{-(H+1)/(1+N)}$ is exponentially small in $L^2$. By memorylessness the normalized tail is a translated copy of the law; decomposing entropy by the tail indicator shows that truncation changes $g(N)$ by $o(1)$. Hence $H(q)=1+\ln N+o(1)$, $\E n\le N$, $\E n^2\le 2N^2+N$. In~\eqref{eq:diagbounds} this gives $H(w)=o(1)$, and $w_0\ge1-pN\to1$ gives $S(T_0^0)\le g(O(vN^2))=o(1)$. The no-jump block is unchanged by Kerr.
+
+For one jump the phase is $\sqrt v Z+2\chi T$. Bin this real angle at width $1/H$ with integer index $K=\lfloor H\phi\rfloor$. Its absolute first moment is at most $1+C H(\sqrt v+|\chi|)$. Splitting off its sign and using~\eqref{eq:thermal} on $|K|$ gives
+\begin{equation}
+ H(K)\le\ln2+g(1+C H(\sqrt v+|\chi|))\le(1-\delta)L+O(\ln L).
+\end{equation}
+Within one bin remove its left endpoint by a fixed rotation. The remaining vector has entries $\sqrt{q_{n|1}}e^{-in\theta}$ with $0\le n\theta\le1$. Its Taylor polynomial through order $k-1$ lies in the span of the $k$ vectors with entries $n^j\sqrt{q_{n|1}}$, $0\le j<k$. The vector error is at most $1/k!$ by the real integral remainder. Hence the bin mixture has mass at most $1/(k!)^2$ off this span. By the variational principle the sum of its ordered eigenvalues beyond the first $k$ is at most that number. The distribution of the zero-based eigenvalue index has mean at most $\sum_{k\ge1}1/(k!)^2$, so its entropy is bounded by a universal constant using~\eqref{eq:thermal}. Entropy of mixing is at most the flag entropy plus average entropy; the one-jump block therefore costs at most $(1-\delta)L+O(\ln L)$ before weighting.
+
+The one-jump probability is at most $pN$, and by the second factorial moment the probability of two or more is at most $p^2\E n^2/2=O(L^{-2})$. Each of the latter blocks has entropy at most $\ln(H+1)=O(L)$. The total weighted block entropy is thus at most $pN[(1-\delta)L+O(\ln L)]+o(1)=1+o(1)$. Inserting in~\eqref{eq:diaginfo} and using $H(b)\ge H(q)-H(w)$ gives the required lower bound $\ln N+o(1)$. This establishes the rare-jump line of~\eqref{eq:info}.
+
+\subsection{A product-channel consequence}\label{sec:regular}
+For clarity define $Q_{\rm reg}^\chi=\sup_{m\ge1}m^{-1}\sup_\rho\ic(\rho,\N_\chi^{\otimes m})$, with finite total input mean for each trial. For $\beta<2$ the proof of~\eqref{eq:phasebound} applies to the joint independent rotations and the classical divergence is $mD(f_v\Vert U)$, so the same asymptotic holds after division by $m$. For $\beta\ge2$ and $\delta<1$ give the vector of counts to the receiver. Conditional on it, write $J$ for positions with jumps, $B_0$ for all others. Replace just the rotations on $B_J$ by Haar, obtaining $\sigma$ from the same pre-rotation state that gives the actual $\tau$. Its number blocks on $B_J$ have positive operators on $RB_0$, so $\sigma\le I_{RB_0}\otimes\sigma_{B_J}$. As in~\eqref{eq:phasebound},
+\begin{align}
+ |J|(\delta L+C_c)&\ge D(\tau\Vert\sigma)\ge S(\tau_{B_J})-S(\tau_{RB_JB_0}),\nonumber\\
+ -S(R|B_J B_0)_\tau&\le D(\tau\Vert\sigma)+\sum_{i\notin J}S(\tau_{B_i}).
+\end{align}
+The second line uses subadditivity of the full receiver entropy; it does not bound a conditional mutual information by a single marginal entropy. Average all flags. At each no-jump position concavity bounds the averaged marginal entropies by the entropy conditioned only on that position not jumping. Its weighted contribution is at most $a_i g((1-a_i)/(a_i\lambda))$ with marginal no-jump probability $a_i$. Thus~\eqref{eq:flag} sums over the positions, and the scalar maximum above is independent of $m$. The matching product lower bound proves $Q_{\rm reg}^\chi=L-\ln L-\ln(1-\delta)+o(1)$ there. For the zero-Kerr comparison, apply the pure-loss entropy argument of Section~\ref{sec:diagonal} with reference state $\tau_M^{\otimes m}$. Its log is the sum of the single-mode logs, and the product degrading map satisfies the lower bound $S(E')-S(B)\ge m\ln(p/\eta)$, giving $Q_{\rm reg}^0\le m\ln(\eta/p)=m(L+o(1))$ even for correlated inputs. Thus $Q_{\rm reg}^0\le L+o(1)$. The one-use trials in Section~\ref{sec:trials} give $Q_{\rm reg}^0\ge L-O(1)$ for $\beta\ge2$, so the regularized difference below $\delta=1$ is $\ln L+O(1)$. This argument makes no assertion of a single-letter formula at the critical point.
+
+\subsection{A fixed code that benefits from Kerr evolution}\label{sec:packets}
+Consider $\beta>1$ and the logical words $u=(\ket0+\ket3)/\sqrt2$, $w=(2\ket{1}+\ket4)/\sqrt5$. Let $P$ project onto their span, $t_0=3/2$, $r_0=8/5$, $h=(t_0+r_0)/2$. Directly $a_{\rm osc}u=\sqrt{t_0}\ket2$ and $a_{\rm osc}w=\sqrt{r_0}u$. On these five levels~\eqref{eq:channel} gives, to error $O(\lambda^2+v)$ in trace norm including a qubit reference, a no-jump operator $I-\lambda\nn/2$ and jumps $J_s=e^{-2i\chi s\nn}a_{\rm osc}$ with measure $\lambda\dif s$ on $[0,1]$. Indeed two or more losses have weight $O(\lambda^2)$, the one-jump density is $1+O(\lambda)$ relative to the uniform law, the attenuation factors are $1+O(\lambda)$ there, and the dephasing multipliers differ from one by $O(v)$. Uniform jump time is used only in this first-order coefficient.
+
+No-jump Bell success is at most the branch trace $1-h\lambda+o(\lambda)$. Decoding the projection onto $P$ attains it to first order, since the squared normalized trace of the compressed operator is $(1-h\lambda/2)^2$. Any limit point of optimal decoders must perfectly decode the code at zero noise: their Choi matrices restricted to the five-dimensional output form a compact set, and the projection decoder already gives success tending to one. At $\chi=0$ the jump from $w$ is therefore decoded to logical zero, so it has zero logical-one diagonal amplitude in every limiting Kraus operator. The jump from $u$ contributes at most $t_0/4$ in the coefficient of $\lambda$, by the Bell formula $\sum_j|\Tr K_j|^2/4$ for effective logical Kraus operators. This formula follows by contracting each operator with both Bell vectors. Sending $\ket2$ to logical zero saturates the bound.
+
+For $\chi=\pi$, all cross terms between frequencies $2,0,3$ integrate to zero. The jump from $w$ has equal incoherent weights $r_0/2$ in $u$ and $u_-=(\ket0-\ket3)/\sqrt2$. Only the latter can be decoded as one, and doing so while decoding $\ket2$ as zero is feasible on the orthogonal subspaces. The gain in optimized Bell success for this code is exactly $r_0\lambda/8+o(\lambda)=\lambda/5+o(\lambda)$.
+
+For input $P/2$, the coefficient of $\lambda L$ in the entropy of a finite matrix $\sigma_0+\lambda\Delta+O(\lambda^2+v)$ is $\Tr(\Pi_{\ker\sigma_0}\Delta)$. Indeed the eigenvalues emerging from zero have first derivatives given by the compression of $\Delta$ to the kernel, while the positive spectrum changes entropy by $O(\lambda)$. Eigenvalues $o(\lambda)$ contribute $o(\lambda L)$ in fixed dimension. On $RB$ the initial state is pure and $\Tr(PJ_s)=0$, so the jump contribution outside it is $h$ in both cases. On $B$ the mass leaving $P$ increases from $t_0/2$ to $t_0/2+r_0/4$; the anticommutator term has zero kernel compression. Thus the coherent information increases by $2\lambda L/5+o(\lambda L)$. This example precludes a general argument by output degradation at each input.
+
+\section{The critical coherent-information constants}\label{app:critical}
+Throughout, $\beta\ge2$ and $|\chi|\le C\lambda$, including zero. The proof first treats all states on a growing but finite interval. The restriction is removed only after the limiting variational formula has been established there. In particular we do not assume that an optimizer is diagonal or has a polynomially bounded mean.
+
+\subsection{One simulator for a full phase orbit}\label{sec:orbit}
+Fix $A>0$ and $H=\lfloor\lambda^{-1}L^A\rfloor$. We claim that uniformly over states supported on $0\le n\le H$,
+\begin{equation}\label{eq:diagonalize}
+ \ic(\rho,\N_\chi)\le \ic(\diag\rho,\N_\chi)+o(1).
+\end{equation}
+Here $\ic(\rho)$ always uses a \emph{pure} input on $RA$ purifying $\rho$ on $A$; $\rho$ itself may be mixed. In particular $\ic(\rho)=S(\N_\chi\rho)-S(\N_\chi^c\rho)$ for any isometric complement, and a pure marginal $\rho$ gives zero. Applying the channel to an unpurified ensemble and averaging its individual coherent informations would be a different quantity.
+
+Use an isometry from~\eqref{eq:jump} of the form
+\begin{equation}\label{eq:envorbit}
+ V\ket n=\sum_{\ell=0}^n\sqrt{P_n(\ell)}\,\ket{n-\ell}_B\ket{\ell,e_{n,\ell}}_E,\qquad
+ e_{n,\ell}=e^{-in(\sqrt v Z+2\chi\sum_{i\le\ell}T_i)} .
+\end{equation}
+The second factor is a unit vector in the probability $L^2$ space at count $\ell$, and distinct counts lie in an orthogonal direct sum. Let $J=\lceil L^{A+3}\rceil$, $W=\lfloor\lambda^{-1/2}\rfloor$. First truncate to $\ell\le J$ and renormalize each column. The missing mass is at most $(epH/(J+1))^{J+1}$ by the factorial-moment bound. It decays faster than any fixed power of $\lambda$, as its negative logarithm grows at least as $c_0 L^{A+3}\ln L$. For each column the squared vector change is at most twice that mass. The difference columns are orthogonal because equality of count and output number fixes the input. The same estimate is thus an operator-norm bound after taking square roots.
+
+Partition all of $\mathbb Z$ into intervals of $W$ consecutive integers with offset chosen uniformly from $0,\ldots,W-1$. Each integer is within $J$ sites of a block edge for at most $2(J+1)$ offsets. Average over $\rho_{nn}$ to find one offset whose boundary mass is at most $2(J+1)/W$. This very offset works for every $\rho_\vartheta=e^{-i\vartheta\nn}\rho e^{i\vartheta\nn}$ and for the average, since their diagonals agree. For each block meeting the support choose a representative $n_0\in[0,H]$ in that block. Freeze the normalized count amplitudes at $n_0$, writing them as $a_\ell\ge0$, $\sum_{\ell\le J}a_\ell^2=1$, and freeze the phase vector at $e_\ell=e_{n_0,\ell}$. Keep the actual shift $\ket{n-\ell}$, embedding the output into $\ell^2(\mathbb Z)$ temporarily. These columns still define an isometry because the count labels are orthogonal. This avoids removing input mass near zero: any negative output is present only in the approximating map, and no representative is chosen at a negative number.
+
+To bound the difference, couple binomials at $n,n_0$ by adding at most $W$ trials. The probability of any extra success is at most $pW$, so the total variation distance is at most $pW$. Since $(\sqrt x-\sqrt y)^2\le|x-y|$, the square-root vectors differ in Euclidean norm by $O(\sqrt{pW})$, plus the already bounded truncation error. The angle vectors differ in $L^2$ norm by at most $W(\sqrt v+2|\chi|J)$, by $|e^{ix}-e^{iy}|\le|x-y|$ and the triangle inequality in $L^2$. The difference columns are again orthogonal, so the frozen approximation error in operator norm is the sum of these two bounds up to the negligible tail.
+
+Remove boundary sites for the moment. Every retained shift of an interior site stays in its original block. The complement therefore drops cross-block coherences upon tracing $B$. In a single block $I$ the receiver measures the block and the phase POVM generated by $\ket\varphi_I=\sum_{j\in I}e^{ij\varphi}\ket j$, with measure $\mathrm d\varphi/(2\pi)$. Prepare the unit vector
+\begin{equation}\label{eq:simulator}
+ \ket{u_{I,\varphi}}=\sum_{\ell=0}^J a_\ell e^{i\ell\varphi}\ket{\ell,e_\ell} .
+\end{equation}
+The sign here refers to the raw, unreflected phase outcome. For an interior $\op nm$ the frozen receiver channel gives $\sum_k a_k^2\op{n-k}{m-k}$, whose phase density is $\sum_k a_k^2 e^{-i(n-k)\varphi+i(m-k)\varphi}=e^{-i(n-m)\varphi}$. Preparing~\eqref{eq:simulator} and integrating retains just the matrix elements with $n-m=\ell-\ell'$, precisely the condition $n-\ell=m-\ell'$ in the complement of~\eqref{eq:envorbit}. The initial block measurement removes the cross-block elements there as well. On unused blocks the simulator prepares any one fixed admissible vector. This defines a trace-preserving map $\mathcal S$ on the extended receiver.
+
+For the original orbit, deleting and restoring boundary mass costs $O(\sqrt{J/W})$ by~\eqref{eq:gentle}. Compare the frozen and true channels on both outputs of the isometry by~\eqref{eq:stack} and trace-norm contraction, and apply contraction also through $\mathcal S$. This proves for a \emph{single} $\mathcal S$ that
+\begin{equation}\label{eq:simerror}
+ \sup_\vartheta\norm{\N_\chi^c(\rho_\vartheta)-\mathcal S\N_\chi(\rho_\vartheta)}_1
+ \le C\left(\sqrt{J/W}+\sqrt{pW}+W(\sqrt v+2|\chi|J)\right)+o(1/L)=o(1/L).
+\end{equation}
+Both outputs lie in a common span of dimension at most $(H+1)(H+J+2)+1$: include all true angle vectors for $n\le H$ and the representatives for $\ell\le J$. Its logarithm is $O(L)$. The entropy continuity bound of Section~\ref{sec:fejer} applies both to the orbit average and to each member, so the Holevo informations of the true and simulated environments differ by $o(1)$.
+
+For an ensemble, the Holevo information is the entropy of its average minus its average entropy. In~\eqref{eq:envorbit} an input phase factors into the product of a phase at $n-\ell$ and a phase at $\ell$ on the environment. Thus both output entropies are invariant along the orbit, and its input average is $\diag\rho$. Denoting the two orbit Holevo informations by $\mathcal X_B,\mathcal X_E$, we have
+\begin{equation}
+ \ic(\diag\rho)-\ic(\rho)=\mathcal X_B-\mathcal X_E\ge-o(1)
+\end{equation}
+by data processing through $\mathcal S$. A simulator chosen separately for each angle would not justify this inequality. This proves~\eqref{eq:diagonalize} without a degradability assumption on the full channel.
+
+\subsection{The continuum experiment}\label{sec:continuum}
+Set $s=\one_{\{\beta=2\}}$ and take $d=c$ at $\delta=1$, $d=0$ at $\delta>1$ or $\chi=0$. Let $Z$ be standard normal and $U_i$ independent uniforms on $[0,1]$, also independent of $Z$. In the direct sum of the count-indexed probability spaces define, for $x\ge0$,
+\begin{equation}\label{eq:Omega}
+ e_{x,\ell}=\exp\!\left[-ix\left(sZ+2d\sum_{i=1}^\ell U_i\right)\right],\qquad
+ \Omega_x=\bigoplus_{\ell\ge0} e^{-x}\frac{x^\ell}{\ell!}\proj{e_{x,\ell}} .
+\end{equation}
+Centering $U_i$ would just multiply the vector in each block by $e^{2idx\ell\E U_i}$. The scalar cancels in the rank-one projector \emph{before} integrating in $x$; there are no cross terms between different $\ell$ because of the direct sum. Hence omitting $-\E U_i$ in~\eqref{eq:Omega} is harmless. The same observation applies to the exact $T_i$ for diagonal inputs.
+
+Let $\mathscr F$ be the bounded probability densities on $[0,\infty)$ of compact support that are constant on finitely many intervals of a partition of their support, up to null sets. Define
+\begin{equation}\label{eq:functional}
+ C_{s,d}=\sup_{f\in\mathscr F}\left\{h(f)-S\!\left(\int_0^\infty f(x)\Omega_x\dif x\right)\right\},\qquad
+ h(f)=-\int_0^\infty f\ln f .
+\end{equation}
+We will prove for $n\le H$ as in Section~\ref{sec:orbit} that $\ic(\rho)\le L+C_{s,d}+o(1)$ uniformly, and that each fixed trial in~\eqref{eq:functional} can be attained to $o(1)$ after subtracting $L$.
+
+For a diagonal input $q$ the true environment $\Sigma_\lambda$ is the mixture with weights $q_n$ of the direct sums $\bigoplus_\ell P_n(\ell)\proj{e_{n,\ell}}$ in~\eqref{eq:envorbit}: tracing the receiver removes all unequal counts for each $n$. Let $j$ have output law $b$ from~\eqref{eq:laws}, and $U'$ be an additional independent uniform variable. The histogram density $f_b$ of $X=\lambda(j+U')$ is $b_j/\lambda$ on the $j$th cell of length $\lambda$, hence
+\begin{equation}\label{eq:histogram}
+ f_b\in\mathscr F,\qquad h(f_b)=H(b)-L .
+\end{equation}
+We claim that for some $\nu>0$ depending only on the fixed rates,
+\begin{equation}\label{eq:Omegaapprox}
+ \left\|\Sigma_\lambda-\int f_b(x)\Omega_x\dif x\right\|_1\le C\lambda^\nu(1+L)^{C_A} .
+\end{equation}
+To compare on common spaces realize $T_i$ by applying its inverse distribution function to $U_i$. Its density $\lambda e^{-\lambda t}/p=1+O(\lambda)$ uniformly on $[0,1]$ makes the distribution function uniformly within $C\lambda$ of the identity; the same bound holds for its inverse. This realizes the finite and limiting phase vectors in the same probability spaces without changing their inner products.
+
+First compare $P_n$ to $\Pois(\lambda n)$. A Bernoulli variable of probability $p$ and a Poisson variable of mean $p$ have total variation distance $O(p^2)$ by comparing the masses at zero, one and above one. Couple the $n$ trials independently and sum. Poisson means $np$ and $n\lambda$ can be coupled by an independent increment with probability of change at most $n|p-\lambda|$. The resulting error in trace norm on the direct sums is $O(n(p^2+|p-\lambda|))=O(\lambda L^A)$. Missing blocks can be assigned the same phase formula at all counts. Next write $x=\lambda n$, $s_\lambda=\sqrt v/\lambda$, $d_\lambda=\chi/\lambda$. The $L^2$ difference of the angle vectors at count $\ell$ is at most
+\[
+ x\big(|s_\lambda-s|+2\ell(|d_\lambda-d|+C\lambda)\big).
+\]
+The pure-projector distance is at most twice this. Each nonzero difference of coefficients here is a positive power of $\lambda$ times a constant. Averaging with mean count $x\le L^A$ proves the claim up to replacement of $x=\lambda n$ by the output histogram. Finally
+\begin{equation}\label{eq:lipschitz}
+ \norm{\Omega_x-\Omega_y}_1\le C(1+x+y)|x-y|
+\end{equation}
+by the Poisson increment bound and the vector estimate $\norm{e_{x,\ell}-e_{y,\ell}}\le C(1+\ell)|x-y|$. Couple $j=n-\ell$ by the true binomial law. Then $\E|X-\lambda n|\le\lambda(1+pH)$ and $X,\lambda n\le2L^A$. Equation~\eqref{eq:lipschitz} completes~\eqref{eq:Omegaapprox}. This Poisson approximation is for the entropy limit with an explicit error, not for exponentially small recovery tails.
+
+\subsection{Uniform entropy control on the direct sum}\label{sec:shell}
+Trace-norm convergence by itself does not suffice here. Put $X_0=2L^A$, or take a fixed $X_0$ for a compactly supported trial. Both the exact and limiting angle variables are of the form $Y_\ell=s' Z+2d'\sum_{i=1}^\ell V_i$ with bounded coefficients and $|V_i|\le1$; only two choices are needed at fixed $\lambda$. The associated mean counts are at most $X_0$. For any integer $K\ge C_0(1+X_0)^2$, take the projection $P_K$ onto the sum of the following spaces: for each $\ell\le K$ span $1,Y_\ell,\ldots,Y_\ell^{K^2-1}$ for both choices of $Y_\ell$. These spaces are nested in $K$ and have rank at most $2(K+1)K^2$.
+
+For either a binomial or a Poisson law with mean at most $X_0$, the factorial-moment estimate gives mass above $K$ at most $(eX_0/(K+1))^{K+1}\le e^{-c_0 K}$. At smaller counts use the real-variable Taylor remainder for $e^{-ixY_\ell}$ through order $k-1$, $k=K^2$. Its $L^2$ norm is bounded by
+\begin{equation}\label{eq:polyshell}
+ \frac{x^k}{k!}(\E|Y_\ell|^{2k})^{1/2}
+ \le\frac{[C x(\sqrt k+\ell)]^k}{k!}\le\left(\frac{C' X_0}{K}\right)^{K^2}\le e^{-c_0 K} .
+\end{equation}
+Here Minkowski and $\E Z^{2k}=(2k)!/(2^k k!)\le(2k)^k$ bound the moments, and $C_0$ can be increased once. For either mixture $\sigma$ in~\eqref{eq:Omegaapprox}, $\Tr(I-P_K)\sigma\le C e^{-c_0K}$. The same bound holds for every limiting mixture supported on $[0,X_0]$.
+
+To see the entropy implication, let $P^{(0)}=P_K$, $P^{(j)}=P_{2^jK}-P_{2^{j-1}K}$ for $j\ge1$, and $p_j=\Tr P^{(j)}\sigma$. The leftover orthogonal subspace has zero mass by the bound at increasing cutoffs. For $j\ge1$, $p_j\le C e^{-c_0 2^{j-1}K}$ and $\rank P^{(j)}\le C(2^jK)^3$. Hence $H(p)$ and $\sum_{j\ge1}p_j\ln\rank P^{(j)}$ tend to zero uniformly as $K\to\infty$, ignoring zero blocks. For example use $-u\ln u\le C\sqrt u$ on the tail and $-p_0\ln p_0\le1-p_0$. With $\mathcal D(\sigma)=\sum_j P^{(j)}\sigma P^{(j)}$, the block entropy formula and the bounds give finite $S(\mathcal D(\sigma))$. Moreover
+\begin{equation}\label{eq:AL}
+ S(\sigma)\le S(\mathcal D(\sigma))\le S(\sigma)+H(p).
+\end{equation}
+For the upper inequality copy the label by the isometry $\sum_j P^{(j)}\otimes\ket j$. The joint entropy is $S(\sigma)$, the label entropy is $H(p)$ and the system entropy is $S(\mathcal D(\sigma))$. The bound is the \emph{Araki--Lieb inequality}. Finiteness of the two marginals already implies finiteness of the joint entropy. The lower inequality follows by averaging phase unitaries $\sum_j e^{ij\theta}P^{(j)}$ on the supported subspace and using entropy concavity. In particular $S(\sigma)$ differs from $p_0 S(P_K\sigma P_K/p_0)$ by at most $H(p)+\sum_{j\ge1}p_j\ln\rank P^{(j)}$.
+
+For~\eqref{eq:Omegaapprox} take $K=\lceil C_0(1+2L^A)^2\rceil$. The leading mass tends to one and the normalized leading states have trace-norm difference at most $4$ times the original difference for small $\lambda$, by compression and the triangle inequality for the normalizing factors. Their dimension has log $O(\ln L)$, so the finite-dimensional continuity estimate, including the change in the leading mass times log rank, gives $o(1)$. Thus
+\begin{equation}\label{eq:entropylimit}
+ S(\Sigma_\lambda)=S\!\left(\int f_b(x)\Omega_x\dif x\right)+o(1)
+\end{equation}
+uniformly on the low-number interval. For fixed compact support the same argument, first choosing $K$ large and then sending the density $L^1$ error to zero, proves continuity of the limiting mixture entropy there. In~\eqref{eq:histogram}, $S(B)=H(b)$ for diagonal inputs. Subtract~\eqref{eq:entropylimit} and apply~\eqref{eq:diagonalize} to obtain the desired upper bound $L+C_{s,d}+o(1)$.
+
+\subsection{Recovery of all trials and finiteness of the constants}\label{sec:trials}
+Fix $f\in\mathscr F$ supported on $[0,M]$ and let $q_n=\int_{\lambda n}^{\lambda(n+1)} f(x)\dif x$. Its cell-average histogram converges to $f$ in $L^1$: only cells touching a discontinuity need contribute for a step function. For each fixed $\ell$ the histogram of $q_{j+\ell}/\lambda$ is a translation by $\lambda\ell$ of this histogram, restricted to $x\ge0$, and converges to $f$ as well. Uniformly on $j\lambda\le M+1$,
+\[
+ P_{j+\ell}(\ell)=e^{-\lambda j}\frac{1}{\ell!}\prod_{i=1}^\ell p(j+i)\longrightarrow e^{-x}x^\ell/\ell!\quad (\lambda j\le x<\lambda(j+1)).
+\]
+This follows from $p/\lambda\to1$ and fixed $\ell$. The summed $L^1$ tail at $\ell>K$ is at most $M/K$ for the binomial mixture by its mean, and similarly for the limiting Poisson mixture. Summing first through $K$ and then letting $K\to\infty$ proves $f_b\to f$ in $L^1$. Also
+\[
+ \sum_{\ell\ge0}P_{j+\ell}(\ell)=\eta^j\sum_{\ell\ge0}\binom{j+\ell}\ell p^\ell=\eta^j(1-p)^{-j-1}=1/\eta .
+\]
+Thus $f_b\le\norm f_\infty/\eta$ on a common compact interval. Uniform continuity of $u\ln u$ there (in density values) and $L^1$ convergence imply $h(f_b)\to h(f)$, for instance by splitting where the density difference is above a fixed tolerance. By Section~\ref{sec:shell} the corresponding environment entropies converge. These inputs therefore achieve
+\begin{equation}\label{eq:trial}
+ \ic^\chi(q)=L+h(f)-S\!\left(\int f(x)\Omega_x\dif x\right)+o(1).
+\end{equation}
+A single explicit test establishes the finite lower bound: take $f = \one_{[0,1]}$. Its differential entropy is zero and the estimate~\eqref{eq:polyshell} with $X_0=1$, followed by the summable shell entropy bounds, proves $S(\int_0^1\Omega_x\dif x)<\infty$. Therefore
+\begin{equation}\label{eq:constbound}
+ -\infty<-S\!\left(\int_0^1\Omega_x\dif x\right)\le C_{s,d}\le0 .
+\end{equation}
+The upper bound follows by applying the diagonal comparison after~\eqref{eq:diaginfo} and~\eqref{eq:pureinfo} to~\eqref{eq:trial} for each trial before taking the supremum. This finite lower bound will permit a uniform comparison to the high-number branches.
+
+If $s=d=0$, there is a single vector per count independent of $x$, and the mixture entropy is just that of the mixed Poisson count, at most $g(\int x f(x)\dif x)$. The exponential density of mean $M$ has entropy $1+\ln M$. At each fixed $M$ first truncate and renormalize this density; the lost integrals of $f$, $xf$ and $f\ln f$ tend to zero by exponential decay. On the retained compact interval approximate it by its step averages, preserving normalization and converging in mean and entropy by boundedness and continuity. These are admissible trials, so $C_{0,0}\ge1+\ln M-g(M)$. Letting $M\to\infty$ gives $C_{0,0}=0$. No trial attaining the supremum is required.
+
+\subsection{Entropy continuity under polynomial moment bounds}\label{sec:energycontinuity}
+We give a uniform estimate for subsequent comparisons. Suppose two states on a fixed number $m_0$ of oscillators and an extra finite register of dimension $d_0\le\lambda^{-C}$ have total oscillator mean at most $M\le\lambda^{-C}$, and their trace-norm distance is $o(1/L)$. Their entropy difference is $o(1)$. Indeed project on total number at most $K=\lceil(1+M)L^{10}\rceil$ and its complement. The latter has probability $q\le L^{-10}$. By~\eqref{eq:AL} the entropy cost of this dephasing is at most $h_2(q)$. The weighted tail entropy is bounded, by subadditivity and~\eqref{eq:thermal}, by
+\begin{equation}\label{eq:energyshell}
+ q\left[\ln d_0+m_0 g\!\left(\frac{M}{m_0 q}\right)\right]\le q\,[O(L)+O(\ln(1/q))]=o(1).
+\end{equation}
+At zero mass take the expression as zero. The main rank is at most $d_0(K+1)^{m_0}$, of logarithm $O(L)$. Compression, normalization and finite-dimensional entropy continuity as in Section~\ref{sec:shell} prove the claim. It applies to each marginal used in a conditional entropy. For a purification with input mean $M$ one can number the Schmidt basis of $R$ by decreasing eigenvalues so its reference mean is at most $M$: the largest $k$ eigenvalues sum to at least any $k$ diagonal entries, and the mean is the sum of tail probabilities over $k\ge1$. Projecting the input on a number interval only decreases the unnormalized reference marginal in positive order. Thus the same numbering also controls the normalized projection when its mass is close to one.
+
+\subsection{Removing the input restriction at zero Kerr strength}\label{sec:localize}
+For $\beta>2$,~\eqref{eq:pureinfo} and $C_{0,0}=0$ already close the zero-Kerr bound. For $\beta=2$ split off variance $u=\lambda^2 L^{-8}$ from $v=\lambda^2$ and apply $D_u$ first. Give the receiver the continuous flag $x$ of the diagonal measurement
+\begin{equation}\label{eq:measurement}
+ M_x(n)=\sqrt{G_{1/(4u)}(x-n)} .
+\end{equation}
+Completing the square gives $\int M_x(n)M_x(n')\dif x=e^{-u(n-n')^2/2}$; discarding the flag implements $D_u$. The conditional $RA$ vector remains pure. Its diagonal uses the posterior of $n$ given $x=n+Z/(2\sqrt u)$, so averaging $\E[(n-x)^2|x]$ over $x$ gives $L^8/(4\lambda^2)$ without a second-moment assumption on the input. By Markov, outside a flag set of probability $O(L^{-6})$,
+\begin{equation}\label{eq:goodflag}
+ \E[(n-x)^2|x]\le L^{14}/\lambda^2 .
+\end{equation}
+All normalized branches in use have finite entropy almost everywhere by~\eqref{eq:ae}. On the exceptional set drop the residual dephasing and use~\eqref{eq:pureinfo}.
+
+For good flags $x\le L^{40}/\lambda$ we have $\E[n^2|x]\le C L^{80}/\lambda^2$: when $x<0$ use $n\le|n-x|$, otherwise $n^2\le2x^2+2(n-x)^2$. The mass above $L^{60}/\lambda$ is at most $CL^{-40}$. Projecting the pure input and normalizing changes it in trace norm by $O(L^{-20})$. Replacing $D_{v-u}$ by $D_v$ after loss costs another $O(u/v)=O(L^{-8})$, because $\partial_w G_w(y)=G_w(y)(y^2/w-1)/(2w)$ has $L^1$ norm $O(1/w)$. Both input and reference means have polynomial bounds in the common Schmidt numbering of Section~\ref{sec:energycontinuity}; loss does not increase them. Thus the two changes together cost $o(1)$ in coherent information, uniformly. Equations~\eqref{eq:diagonalize} and~\eqref{eq:entropylimit} at $A=60$ give $L+C_{1,0}+o(1)$ as upper bound.
+
+For a good flag $x>L^{40}/\lambda$ put $m=px\ge c_0L^{40}$. Drop the residual dephasing and use pure-loss concavity from Section~\ref{sec:diagonal} to rotate to the number diagonal. Its coherent information is $H(n-\ell)-H(\ell)$ since both outputs are diagonal. By conditional variance,
+\[
+ \Var(n-\ell)=\eta^2\Var(n)+p\eta\E n\le C(L^{14}/\lambda^2+m),
+\]
+using~\eqref{eq:goodflag} and $p|\E n-x|\le p L^7/\lambda$. Add independent uniform noise of width one to the integer $n-\ell$; its differential entropy equals the discrete entropy and its variance increases by $1/12$. Gaussian maximum entropy bounds $H(n-\ell)$ by $\frac12\ln[C(1+L^{14}/\lambda^2+m)]$. On the other side,
+\[
+ H(\ell)\ge\E H(\Bin(n,p))\ge\tfrac12\ln m-O(1).
+\]
+Indeed $\Pr(n<x/2)\le4L^{14}/(\lambda^2x^2)\le C L^{14}/m^2$, whose product with $\ln m$ is uniformly bounded. On the complement $np\ge m/2$. The binomial peak is at most $C/\sqrt{np\eta}$ by Fourier inversion: $|\eta+pe^{it}|^n=(1-4p\eta\sin^2(t/2))^{n/2}\le e^{-c_0np\eta t^2}$ for $|t|\le\pi$. Entropy is at least minus the log peak, proving the claim. Subtracting gives at most
+\begin{equation}\label{eq:highflag}
+ \tfrac12\ln\!\left[C\left(1+\frac{L^{14}}{m\lambda^2}\right)\right]\le L-10\ln L+O(1)
+\end{equation}
+for small $\lambda$. This is below $L+C_{1,0}$ by~\eqref{eq:constbound}. Averaging all flags, the exceptional set contributes at most $O(L^{-6})(L+o(1))$ to the upper estimate. Together with~\eqref{eq:trial} this proves $Q_1^0=L+C_{s,0}+o(1)$ without restricting the original mean.
+
+\subsection{Coarse flags for nonzero Kerr strength}\label{sec:coarse}
+Let $1\le\delta<\infty$ and $\chi=c\lambda^\delta$. Use the centered representation of Section~\ref{sec:kernel}. The optimization is unchanged by the chirps. Put $T=L^{40}$, $h=L^{-8}$ and, initially, choose $U_0$ uniformly in $[0,h]$. Set boundaries on the count axis at $T e^{U_0+jh}$, starting at $j=0$. Below the first boundary is one low bin, including count zero. For $\delta=1$ stop at the first boundary. For $\delta>1$ stop at the first boundary $K\ge\lambda^{-2\delta-2}$, using each intermediate interval as one bin. Write $K$ also for the final boundary when $\delta=1$. Endpoints belong to the interval on the right. In both cases $K\le\lambda^{-O(1)}$ and there are at most $O(1+L/h)$ bins below $K$.
+
+The receiver is given the bin of $\ell$ when $\ell<K$, and the exact count when $\ell\ge K$. By~\eqref{eq:wrappedjump} and~\eqref{eq:phasebound}, each top count has coherent information at most
+\begin{equation}\label{eq:topflag}
+ \ln[C(1+1/(|\chi|\sqrt\ell))]\le
+ \begin{cases}
+ L-20\ln L+O_c(1),&\delta=1,\\
+ O_c(1),&\delta>1 .
+ \end{cases}
+\end{equation}
+For the first inequality the conditioning on $\ell$ leaves the normalized output of $K_\ell$ followed by a rotation with density $r_\ell$ convolved with the Gaussian. The Gaussian cannot raise the peak. In the second line $|\chi|\sqrt K\ge c/\lambda$. By~\eqref{eq:constbound} both bounds are eventually below $L+C_{s,d}$.
+
+\lead{Replacing a count bin by an input projection}For the comparison of the retained bins only, merge all top counts into a discard label. Let $g$ map a nonnegative real to its bin or that label. A real flag uses $g(\ell)$. An ideal flag measures $g(pn)$ on the input and then applies the \emph{complete} channel, without conditioning its subsequent losses. We show that an offset exists for which the retained flagged $RB$ states are within $O(L^{-6})$ in trace norm uniformly in the initial mean.
+
+For $\mu=pn\ge T/2$ and $|\ell-\mu|\le\mu/2$, the chance over the offset of separation is at most $|\ln\ell-\ln\mu|/h\le2|\ell-\mu|/(h\mu)$. Indeed any separating boundary has its log in this interval, and the finite grid is a subset of the translated lattice of step $h$. The complementary event has probability at most $4/\mu$ under the given binomial law. Since $\E|\ell-\mu|\le\sqrt\mu$, this gives $O(1/(h\sqrt T))$ after averaging. If $\mu<T/2$, crossing the first boundary requires $\ell-\mu\ge T/2$, of probability at most $4\mu/T^2=O(1/T)$. Averaging over the number law proves that some common offset has mismatch probability at most $C/(h\sqrt T)=O(L^{-12})$.
+
+Write a pure input as $\sum_n\ket{r_n}_R\ket n_A$; the reference vectors are neither necessarily normalized nor orthogonal, and $\sum_n\norm{r_n}^2=1$. In the two channel isometries append two copies of the respective bin label, one for the receiver and one for the environment. Copying $g(pn)$ before the channel indeed implements the ideal measurement after tracing the environmental copy. With a common count and phase environment, terms with unequal $\ell$ are orthogonal. For fixed $\ell$, unequal $n$ give orthogonal $\ket{n-\ell}$ even when the $r_n$ overlap. The squared difference between the pure output vectors is therefore exactly
+\begin{equation}\label{eq:mismatch}
+ 2\sum_n\norm{r_n}^2\sum_\ell P_n(\ell)\one_{\{g(\ell)\ne g(pn)\}}=O(L^{-12}).
+\end{equation}
+Partial trace and projection off the discard label give the asserted $O(L^{-6})$ difference for the subnormalized retained outputs.
+
+\lead{Entropy comparison with a dummy state}One cannot apply a finite-dimensional continuity bound using the initial energy. For each retained flagged state $\omega$ form the normalized state
+\begin{equation}\label{eq:dummy}
+ \widetilde\omega=\omega\ \oplus\ (1-\Tr\omega)\,\proj{0_R,0_B,\perp},
+\end{equation}
+where the orthogonal dummy label $\perp$ is available at the receiver, and the two quantum factors in this branch are a fixed pure product. The distance increases by at most a factor of two since the difference in missing masses is bounded by the original trace norm. The negative conditional entropy of the reference given receiver and flag is exactly the sum of retained branch coherent informations weighted by their \emph{original} probabilities: the flag Shannon terms cancel and the dummy contribution is zero. This avoids dividing by a potentially tiny retained mass.
+
+For the real and ideal retained states the reference marginals before padding are, respectively,
+\begin{equation}\label{eq:realideal}
+ \sum_n\Pr_n(\ell<K)\proj{r_n},\qquad
+ \sum_n\one_{\{pn<K\}}\proj{r_n} .
+\end{equation}
+For example, in the first expression tracing both the count environment and output forces equal $n$ on the two sides. Order a reference basis by Gram--Schmidt on $r_0,r_1,\ldots$, skipping dependent or zero vectors. Each $r_n$ then lies in the first $n+1$ coordinates. Identify these with the first oscillator levels, padding if necessary. The contribution of $r_n$ to the reference mean is at most $n\norm{r_n}^2$ times the corresponding retention weight. The receiver mean obeys the same bound since $n-\ell\le n$. Hence both padded states have both means at most
+\begin{equation}\label{eq:dummyenergy}
+ \sup_{n\ge0} n\,[\Pr_n(\ell<K)+\one_{\{pn<K\}}]\le C(K+1)/p .
+\end{equation}
+For $pn<2K$ this is immediate. Otherwise Markov applied to $2^{-\ell}$ gives $\Pr_n(\ell<pn/2)\le 2^{pn/2}(1-p/2)^n\le e^{-pn/8}$, and $n e^{-pn/8}\le C/p$. The register dimension and the means in~\eqref{eq:dummyenergy} are polynomially bounded independently of the input. Section~\ref{sec:energycontinuity} applies to~\eqref{eq:dummy} and to its receiver marginal. The retained conditional entropy sums therefore differ by $o(1)$, and their total probabilities differ by $O(L^{-6})$.
+
+\lead{Bounding the ideal bins}The ideal low bin has $n\le2T/p\le L^{41}/\lambda$ eventually. Its conditional input is pure on $RA$ since the bin is one projection. Undoing the centering convention just changes the input by a diagonal unitary and the output by a unitary, with no support change. Sections~\ref{sec:orbit}--\ref{sec:shell} bound its value by $L+C_{s,d}+o(1)$.
+
+Intermediate ideal bins occur only if $\delta>1$. In such a bin let $a_0$ be its left endpoint and $\ell_0=\lfloor a_0\rfloor\ge T-1$. Uniformly over its number support, $a_0\le pn<a_0e^h$, so $|pn-\ell_0|\le Ch\ell_0$ since $hT\to\infty$. Chebyshev gives $|\ell-\ell_0|\le C'h\ell_0$ except for probability $O(1/(Th^2))$. On the good counts~\eqref{eq:jumpdistance} bounds $\norm{r_\ell-r_{\ell_0}}_1\le C\sqrt h$ since the smaller count is at least $\ell_0/2$. Replace every count's centered angle law by $r_{\ell_0}$, using the trivial distance two on the exceptional counts, including zero if it occurs. The error on the joint state is at most
+\begin{equation}\label{eq:frozenlaw}
+ C\big(\sqrt h+1/(Th^2)\big)=o(1/L).
+\end{equation}
+Indeed for each positive operator $K_\ell\rho K_\ell^\dagger$ with the reference carried along, the difference of two mixtures of its rotations is bounded by its trace times the $L^1$ distance. Sum these bounds over the counts. The conditional support is below $K/p$ and the reference Schmidt rank is at most $1+\lfloor K/p\rfloor$. Thus finite-dimensional entropy continuity makes the coherent-information error $o(1)$ uniformly for every ideal intermediate bin. After replacement the rotation is a \emph{common} postprocessing of the zero-Kerr loss--dephasing channel; the bound is $Q_1^0+o(1)=L+C_{s,0}+o(1)$ by Section~\ref{sec:localize}.
+
+The uniform errors in the ideal bins are averaged with weights summing to at most one. Switching their total mass back to the real mass costs $O(L^{-6})\,|L+C_{s,d}|=o(1)$. Adding the exactly flagged top part using~\eqref{eq:topflag} proves the unrestricted upper bound. For the lower bound take any fixed trial in~\eqref{eq:trial}, then take the supremum after the liminf. This proves the last two asymptotic formulas of~\eqref{eq:info}, except for strictness of the critical loss.
+
+\subsection{A uniform strict gap at the critical point}\label{sec:gap}
+Fix $c>0$ and $\chi=c\lambda$. A strict decrease for each fixed trial in~\eqref{eq:functional} would not imply strictness of the supremum. Instead choose a diagonal sequence of trials approaching $C_{s,c}$ and noise strengths tending to zero for which~\eqref{eq:trial} has error tending to zero. Explicitly, for the $j$th density within $1/j$ of the supremum choose a smaller $\lambda_j$ than $1/j$ and half the previous one with approximation error at most $1/j$. The resulting diagonal inputs satisfy
+\begin{equation}\label{eq:nearopt}
+ \ic^\chi(q)=L+C_{s,c}+o(1)\ge L-C
+\end{equation}
+by~\eqref{eq:constbound}. We prove a positive lower bound on $\ic^0(q)-\ic^\chi(q)$ independent of this sequence once $C$ is fixed.
+
+\lead{Tight counts and positive no-jump mass}Write $a_0=w_0$. By~\eqref{eq:wrappedjump} and~\eqref{eq:phasebound}, each flagged positive count has upper bound
+\[
+ \ln[C(1+1/(c\lambda\sqrt\ell))]\le L-\min\{\tfrac12\ln\ell,L\}+O_c(1).
+\]
+The weighted zero-count bound in~\eqref{eq:flag} is at most $a_0 L+O(1)$, since $-a_0\ln a_0$ is bounded. The flagged upper bound and~\eqref{eq:nearopt} imply
+\begin{equation}\label{eq:tight}
+ \sum_{\ell\ge1} w_\ell\min\{\ln\ell,2L\}\le C' .
+\end{equation}
+For each fixed $K>1$ the tail at $\ell\ge K$ is thus at most $C'/\ln K$ eventually. Also $\Pr(pn\ge2K)\le\Pr(\ell\ge K)+e^{-K/4}$ by the binomial lower-tail argument of~\eqref{eq:dummyenergy}. Choose $K$ fixed so this is below $1/2$. On $pn\le2K$ we have $\lambda n\le4K$ eventually, hence $a_0=\E e^{-\lambda n}\ge e^{-4K}/2$. This is independent of the selected density.
+
+\lead{The no-jump posterior cannot concentrate}For a diagonal input the no-jump output entropy is $H(q_{\cdot|0})$. Using this in place of the thermal upper bound and bounding all positive counts by $L+O_c(1)$ gives $L-C\le a_0 H(q_{\cdot|0})+(1-a_0)(L+O_c(1))$. Hence $H(q_{\cdot|0})\ge L-C''$. Moreover $\lambda\E[n|0]\le(1-a_0)/a_0$ by the no-jump mean inequality. Relative to the geometric law $g_n=p\eta^n$ we obtain
+\begin{equation}\label{eq:relativegeo}
+ D(q_{\cdot|0}\Vert g)=-H(q_{\cdot|0})-\ln p+\lambda\E[n|0]\le C_2 .
+\end{equation}
+An interval of length $b$ in the coordinate $x=\lambda n$ contains at most $b/\lambda+1$ lattice points and has geometric mass at most $C_3(b+\lambda)$. If its posterior mass is $u$ and geometric mass $v_0$, binary data processing gives $C_2\ge u\ln(1/v_0)-\ln2$ by discarding the nonnegative term $(1-u)\ln(1/(1-v_0))$. Consequently
+\begin{equation}\label{eq:antic}
+ u\le\frac{C_2+\ln2}{\ln(1/[C_3(b+\lambda)])}
+\end{equation}
+whenever the denominator is positive. Choose $d_0>0$ small enough to put at most $1/8$ of the mass below $d_0$ for all sufficiently small $\lambda$. Markov and the bounded conditional first moment put at most $1/8$ above some finite $D_0$. The compact interval $I=[d_0,D_0]$ thus has mass at least $3/4$. Choose $b>0$ still smaller so any interval of length $2b$ has mass at most $1/4$. For two independent posterior draws the probability of both lying in $I$ with separation at least $b$ is at least $(3/4)(3/4-1/4)=3/8$.
+
+\lead{The one-jump branch detects these pairs}The exact binomial ratio gives
+\begin{equation}\label{eq:posteriorratio}
+ w_1 q_{n|1}=q_n n p\eta^{n-1}=a_0q_{n|0}\,np/\eta\ge c_4 q_{n|0}\quad(\lambda n\in I),
+\end{equation}
+with $c_4>0$ since $p/\lambda\to1$. In particular $w_1>0$. By~\eqref{eq:diaginfo} the gap is a sum of nonnegative weighted entropy gains. Keep only the one-jump term, write its entropy gain as an average relative entropy to the mixture, and apply Pinsker in nats, $D(\rho\Vert\sigma)\ge\norm{\rho-\sigma}_1^2/2$. The trace norm dominates the Hilbert--Schmidt norm. For entry $(m,n)$ the mean square fluctuation of the unit phase is $1-|F_{m-n}|^2$. Therefore
+\begin{equation}\label{eq:pinsker}
+ \ic^0(q)-\ic^\chi(q)\ge\frac{w_1}{2}\sum_{m,n}q_{m|1}q_{n|1}
+ e^{-v(m-n)^2}\big(1-|F_{m-n}|^2\big).
+\end{equation}
+Restrict to the pairs above. Their weighted mass $w_1 q_{m|1}q_{n|1}$ summed over the pairs is at least $3c_4^2/8$ by~\eqref{eq:posteriorratio} and $w_1\le1$. The Gaussian factor is at least $e^{-D_0^2}$ since $v\le\lambda^2$. Finally $F_{m-n}$ differs by $O(\lambda)$ uniformly from $\int_0^1e^{-2ic\lambda(m-n)t}\dif t$ because the jump-time density is $1+O(\lambda)$. The modulus of this integral is $|\sinc(c\lambda(m-n))|$, strictly below one on the compact range $b\le|\lambda(m-n)|\le D_0$. Its maximum there is bounded away from one for each fixed $c>0$. Thus~\eqref{eq:pinsker} has a uniform positive lower bound $\kappa$.
+
+For those same inputs $Q_1^0\ge\ic^0(q)$. Subtracting~\eqref{eq:nearopt} from the zero-Kerr expansion and taking the chosen limit yields $C_{s,0}-C_{s,c}\ge\kappa>0$. No uniform gap as $c\downarrow0$ is asserted. This completes Theorem~\ref{th:info}.
+\end{document}

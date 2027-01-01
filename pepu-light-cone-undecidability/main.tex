@@ -1,0 +1,829 @@
+\documentclass[11pt,letterpaper]{article}
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+% Text extraction for large operators and extensible matrix parentheses.
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{circlemultiplydisplay}{2A02}
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenlefttpA}{239B}
+\pdfglyphtounicode{parenleftexA}{239C}
+\pdfglyphtounicode{parenleftbtA}{239D}
+\pdfglyphtounicode{parenrighttpA}{239E}
+\pdfglyphtounicode{parenrightexA}{239F}
+\pdfglyphtounicode{parenrightbtA}{23A0}
+\usepackage[scaled=0.96]{inconsolata}
+\usepackage{microtype}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.02in,top=0.98in,headheight=23pt,headsep=14pt,footskip=27pt]{geometry}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{143D54}
+\definecolor{teal}{HTML}{105569}
+\definecolor{sea}{HTML}{24847D}
+\definecolor{rust}{HTML}{A64C2E}
+\definecolor{pale}{HTML}{E4F1F0}
+\definecolor{mist}{HTML}{E8EFF4}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{titlesec,fancyhdr,caption}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Undecidable light cones at fixed bond dimension in two-dimensional projected entangled-pair unitaries},pdfauthor={Jinfu Gu},pdfsubject={Uniform locality of translation-invariant quantum dynamics on finite tori}}
+\title{Undecidable light cones at fixed bond dimension in two-dimensional projected entangled-pair unitaries}
+\author{Jinfu Gu}
+\date{}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 1pt}{4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{teal}\itshape Undecidable light cones at fixed bond dimension}
+\fancyhead[R]{\small\color{navy}Jinfu Gu}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!37}\leaders\hrule height .4pt\hfill}}
+\captionsetup{font=small,labelfont={bf,color=navy},labelsep=period,skip=5pt}
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{1.2pt plus 0.5pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\raggedbottom
+\newtheoremstyle{result}{6pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.45em}{}
+\theoremstyle{result}\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}\newcommand{\N}{\mathbb N}\newcommand{\C}{\mathbb C}
+\newcommand{\B}{\mathcal B}\newcommand{\id}{\mathbf 1}\newcommand{\ii}{\mathrm i}
+\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}\newcommand{\Sig}{\Sigma^0_2}
+\newcommand{\eps}{\varepsilon}\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Ad}{\operatorname{Ad}}\newcommand{\FIN}{\mathsf{FIN}_{\rm pulse}}
+\newcommand{\ex}{\mathsf{ex}}\newcommand{\off}{\mathsf{off}}\newcommand{\sep}{\mathtt{|}}
+\newcommand{\blank}{\mathord{\cdot}}\newcommand{\lb}{\mathord{\blacktriangleleft}}\newcommand{\rb}{\mathord{\blacktriangleright}}
+\newcommand{\db}{\mathord{\blacktriangledown}}\newcommand{\ub}{\mathord{\blacktriangle}}
+\newcommand{\lead}[1]{\par\noindent\textbf{\color{teal}#1.}\enspace}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doilink}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\app}[1]{Appendix~\ref{#1}}
+\newcommand{\tbl}[1]{Table~\ref{#1}}
+\newcommand{\fig}[1]{Fig.~\ref{#1}}
+\newcommand{\eqn}[1]{Eq.~\eqref{#1}}
+\tikzset{art/.style={font=\small,text=navy,line cap=round,line join=round},
+  wire/.style={draw=navy,line width=.65pt},axis/.style={draw=teal,line width=.65pt,-{Stealth[length=3.5pt]}},
+  panel/.style={font=\small\bfseries,anchor=west,text=navy},
+  strip/.style={fill=mist,draw=teal!60,line width=.45pt},
+  mass/.style={fill=pale,draw=sea,line width=.8pt},
+  dot/.style={circle,inner sep=0pt,minimum size=4.5pt,fill=rust,draw=white,line width=.35pt}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{navy}\bfseries\fontsize{19.4}{22.4}\selectfont
+Undecidable light cones at fixed bond dimension\\
+in two-dimensional projected entangled-pair unitaries\par}
+\vspace{7pt}{\large Jinfu Gu\par}
+\end{center}
+\vspace{1pt}
+\begingroup\small\leftskip=1.5em\rightskip=1.5em
+\noindent\textbf{\color{teal}Abstract.}
+Can one read a light cone from a single translation-invariant tensor known to give a unitary on every rectangular torus? We prove that the existence of a uniform exact radius, a single-site operator-norm approximation radius, or a one-step exponential Lieb--Robinson bound is $\Sig$-complete. This holds over $\Z[1/5]$ at physical and bond dimensions $(d,D)=(4,99)$ and $(2,109)$, with horizontal and vertical dimensions $(96,99)$ and $(98,109)$, respectively. These are sufficient dimensions, not minimality claims. The approximation result holds for every fixed computable $0\le\eps<1/\sqrt2$, in particular for $\eps<3/10$. Even a promise of exact finite range does not allow an algorithm to return any valid bound. On negative instances of the reduction, two single-site flips witness a commutator of norm at least $\sqrt2$ at unbounded distances. In contrast, every identically prepared site product input gives exponentially decaying local connected correlations in this construction. For one fixed pure product input and one fixed projector, deciding whether that tail vanishes exactly beyond some distance is nevertheless $\Sig$-complete.\par
+\endgroup
+\section{Introduction and related work}\label{sec:intro}
+An operator specified by a small local tensor need not act locally. Cutting its virtual bonds bounds the entanglement it can create across the cut, but does not say how far a disturbance can travel. We ask whether a translation-invariant projected entangled-pair unitary (PEPU) has a finite propagation range for a \emph{single} application on all rectangular tori. No iteration time or boundary word is supplied to the algorithm. The obstruction persists when the physical sites are qubits and only two rational coordinates of a rotation carry the instance.
+
+For a unitary, the open-input condition of Piroli and Cirac~\cite[Def.~3]{PiroliCirac2020} expresses two-sided causality across a buffered cut. The caps in that condition contract the actual environments; testing the condition on all sizes is quite different from inspecting a fixed patch. In one dimension, the structure of matrix product unitaries~\cite{Cirac2017} and generation criteria~\cite{Shukla2025} provide a useful contrast. We give a direct periodic-chain argument and use a trace-power observation related to Ref.~\cite[Lemma~12]{DeLasCuevas2017}. Classifying matrix product channels~\cite{Stucchi2026} or classifying already causal fermionic dynamics in two dimensions~\cite{FermionicQCA2026} asks a different question from recognizing causality of a spin tensor.
+
+Classical precedents include Kari's reversibility and surjectivity problems~\cite{Kari1994} and Durand's work on the complexity of inversion in two dimensions~\cite{Durand1994,Durand1995}. Here reversibility on every finite torus is guaranteed. Tensor-network precedents include zero tests for projected entangled-pair states~\cite{Scarpa2020} and positivity for matrix product operators~\cite{Kliesch2014}. Neither a zero test nor a positivity test is the quantifier at issue here. At fixed shape, even the infinitely many polynomial equations for a \emph{specified} exact radius reduce to a finite subfamily. Our reduction exploits the freedom to look for a radius, however large, after the tensor has been given.
+
+The key is to make mistakes harmless at small sizes. A rectangle in a physical basis word records a computation of a proposed program. A product of rational rotations erases the action of every wrong proposal up to a size-dependent threshold. For any given tensor only finitely many smaller mistakes survive. The true program can still act on arbitrarily large rectangles, and a bounded amplification step makes each such action detectable at constant strength. The same rectangles explain why a spatially uniform probe behaves differently: their activation probabilities are small, but their mutual exclusion leaves a signed trace in the connected correlation.
+
+\newpage
+\section{Model, promise and main results}\label{sec:model}
+Let $\Lambda=\Z_m\times\Z_n$, with $m,n\ge1$. Connect each positive nearest-neighbor leg of a copy of $T^{o,i}_{l,r,b,t}$ to the corresponding negative leg of its neighbor, keeping self-loops and parallel edges distinct. Summing matched virtual indices, with no volume factor, gives $U_\Lambda(T)$ on $(\C^d)^{\otimes mn}$. We use shortest-path distance $d_\Lambda$ on the undirected graph. Write $N_r(z)$ for a closed ball and $\B(S)$ for the matrix algebra on $S$, extended by the identity. Horizontal and vertical alphabets of sizes $H,V$ are padded with zeros to $D=\max(H,V)$. The input is the finite table of exact numbers in $\Z[1/5]$, not a procedure for approximating its entries.
+
+The promise is $U_\Lambda^\dagger U_\Lambda=\id$ for every $\Lambda$. Write $\alpha(O)=U_\Lambda^\dagger O U_\Lambda$. The test matrices $O_z,P_w$ are arbitrary single-site matrices of operator norm at most one. Define
+\begin{equation}\label{eq:approx}
+ A_\eps(r):\qquad \forall\Lambda,z,O_z\quad\exists B\in\B(N_r(z)):\quad
+ \norm{\alpha(O_z)-B}\le\eps .
+\end{equation}
+The approximant may depend on the size and on the observable. At zero error this is equivalent to commutation with the individual site algebras outside the ball. Those algebras generate the exterior algebra. Multiplicativity then gives the corresponding support inclusion for arbitrary regions. We call such a uniformly finite-range family a quantum cellular automaton (QCA). The one-step Lieb--Robinson test is
+\begin{equation}\label{eq:lr}
+ L(C,\mu):\qquad \forall\Lambda,z,w,O_z,P_w:\quad
+ \norm{[\alpha(O_z),P_w]}\le C\exp[-\mu d_\Lambda(z,w)].
+\end{equation}
+A language is in $\Sig$ if membership has the form $\exists a\,\forall b\,R(x,a,b)$ with a decidable predicate on natural numbers. Completeness uses computable many-one reductions. We include all-size unitarity in each language; every output of the hardness reduction satisfies it.
+
+\begin{theorem}[Uniform light cones]\label{th:cones}
+At $(d,D)=(4,99)$ or $(2,109)$, each of the following is $\Sig$-complete: existence of an exact radius; existence of $r$ satisfying \eqref{eq:approx} for any fixed computable $0\le\eps<1/\sqrt2$; and existence of $C,\mu>0$ satisfying \eqref{eq:lr}. Even on the promise of an exact QCA no algorithm is guaranteed to return any such radius or effective pair of constants.
+\end{theorem}
+\begin{theorem}[A fixed product probe]\label{th:probe}
+At each of these shapes, fix the state and projector of Section~\ref{sec:ti}. It is $\Sig$-complete to decide if the output connected covariance vanishes beyond some uniform distance on all tori. On the reduction family it decays exponentially even when no such cutoff exists.
+\end{theorem}
+\begin{table}[ht]
+\centering\small
+\caption{Sufficient dimensions. A body with $k$ computation rows has width $k+1$ and height $h$. The diameter includes the four side guards but no diagonal corners. The last two rows are comparison encodings; the six-bit vertical count is reserved capacity.}\label{tab:dimensions}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrcc@{}}
+\toprule
+Encoding & $d$ & $H$ & $V$ & $D$ & $h$ & Diameter \\
+\midrule
+\texttt{short} & 4 & 96 & 99 & 99 & $2k+1$ & $3k+2$ \\
+\texttt{ring} & 2 & 98 & 109 & 109 & $2k+3$ & $3k+4$ \\
+\addlinespace[2pt]
+\texttt{old} & 4 & 173 & 164 & 173 & $2k+1$ & $3k+2$ \\
+\texttt{six} & 2 & 178 & 1476 & 1476 & $12k+6$ & $13k+7$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The same computable map yields both theorems. In particular the hard instances of the approximation problem are not tensors that narrowly miss unitarity. Their entries can have arbitrarily long rational descriptions, even though the table has a fixed number of slots. No polynomial bound on the output length of the reduction is assumed.
+
+\newpage
+\section{Compiling a computation into an isolated rectangle}\label{sec:compiler}
+\subsection{Finitely many exceptions instead of a program comparator}
+Use programs that can emit a pulse. Let $J_j$ consist of those $t\ge0$ for which instruction number $t+1$ executed by program $j$ emits a pulse. The set $\FIN=\{e:|J_e|<\infty\}$ is $\Sig$-complete. Indeed, guess a last time bound for membership. Conversely, for a decidable predicate $R$, at stage $s$ compute
+\[
+ z_s=\min\bigl(\{z\le s:\ \forall t\le s\ R(x,z,t)\}\cup\{s+1\}\bigr).
+\]
+Pulse initially and whenever $z_s$ changes. If a witness exists, the least one eventually wins; otherwise every bounded set of candidates is eventually eliminated. Each stage takes finite time, so counting executed instructions instead of stages preserves finiteness. \app{app:machine} fixes an enumeration and a compiler for this computation.
+
+The tensor does not store $e$ in its edge alphabet. A physical basis pattern proposes $j,t$ and certifies $t\in J_j$. Its top row multiplies a word of rotations, with lowercase letters denoting inverses. In left-to-right matrix order set
+\[
+ X=\frac15\begin{pmatrix}5&0&0\\0&3&-4\\0&4&3\end{pmatrix},\qquad
+ Y=\frac15\begin{pmatrix}3&0&4\\0&5&0\\-4&0&3\end{pmatrix},\qquad Z=X^e.
+\]
+Only the entries for $Z,z$ depend on the instance. Starting at $W=X$, for $i=0,\ldots,j+t$ other than $j$ perform the word substitution
+\begin{equation}\label{eq:word}
+ W\longleftarrow [YWy,Zx^i]_{\rm g},\qquad [P,Q]_{\rm g}=PQP^{-1}Q^{-1}.
+\end{equation}
+Let $M$ be the final evaluation. The exact selection rule is
+\begin{equation}\label{eq:selector}
+ M=\id\quad\Longleftrightarrow\quad e\le j+t\ \text{ and }\ e\ne j.
+\end{equation}
+Indeed, $X,Y$ generate a free group. Conjugation by $Y$ shifts the word into the subgroup freely generated by $Y^aXY^{-a}$ with $a>0$. A nonidentity element there cannot commute with a nonzero power $X^{e-i}$. Thus a zero exponent kills the word, and only a zero exponent can do so. The finite set of false matches $j+t<e$ is intentional. A single Laurent polynomial on the rotation circle cannot vanish on all but one of the infinitely many distinct points $X^e$.
+
+\subsection{Amplification with a stopping rule}
+Let $\ell$ be the unreduced word length and $m_*=(j+t+1)\ell$. When $j=e$, the entries of $M$ have denominator dividing $5^{m_*}$. Its principal rotation angle satisfies $\theta\ge\norm{M-\id}\ge5^{-m_*}$. Since $(8/5)^{m_*}>\pi/2$, the first doubling to reach $\pi/2$ gives an angle in $[\pi/2,\pi]$ within $3m_*$ doublings. The controller offers every
+\[
+ Q=M^{2^u},\qquad 0\le u\le 3m_*,
+\]
+without measuring an angle. Unbounded repetition would let a single pulse produce arbitrarily large bodies. Instead each accepted $(j,t,u)$ has a fixed row count $k\ge t+1$ with no waiting loop. An eight-stack controller with 145 program counters produces the unreduced word. To address a later stack it marks a delimiter and consumes the mark on the next computation row. This extra row removes the need to carry a stack number and a letter together across the tape.
+
+\newpage
+\subsection{Two locality tests: an environment and a frame}\label{sec:frame}
+For comparison with our geometric test, cut the lattice into $X_0=Aa$ and $Y_0=bB$ and write $U=\sum_s V_s\otimes W_s$ by opening the cut bonds. In the open-input convention of Ref.~\cite[Def.~3]{PiroliCirac2020}, the cap on $V_s,V_t$ is $\Tr(W_s W_t^\dagger)/\dim\mathcal H_{Y_0}$ and conversely. Let $\Phi,\Psi$ be the marginal maps with the opposite input maximally mixed. For a unitary the cut equation is exactly
+\begin{equation}\label{eq:cut}
+ \Tr_{ab}\circ\Ad_U=\Phi\otimes\Psi\quad\Longleftrightarrow\quad
+ \begin{cases}\alpha(\B(A))\subseteq\B(X_0),\\ \alpha(\B(B))\subseteq\B(Y_0).\end{cases}
+\end{equation}
+Here $\Ad_U(\rho)=U\rho U^\dagger$. Both inputs remain open. The equivalence follows by taking adjoints and then using multiplicativity (\app{app:tests}). Our construction instead identifies the exact controlled gates in the contraction.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[art,x=1cm,y=1cm]
+\node[panel] at (0,4.32) {(a)\quad Open inputs and environment caps};
+\node[panel] at (8.28,4.32) {(b)\quad Periodic frame and zero guards};
+\draw[teal!26] (8.02,.04)--(8.02,4.47);
+\begin{scope}[shift={(0,.57)}]
+\foreach \x/\lab in {.6/A,1.31/a,2.02/b,2.73/B}{
+ \draw[wire] (\x,.69)--(\x,1.44) (\x,2.04)--(\x,2.4);
+ \node at (\x,2.66) {$\lab$};}
+\filldraw[fill=mist,draw=navy] (.25,1.26) rectangle (3.08,2.05);
+\node at (1.665,1.65) {$\Ad_U$};
+\foreach \x in {1.31,2.02}{\draw[rust,line width=1.1pt] (\x-.16,2.4)--(\x+.16,2.4);}
+\draw[teal!65,dashed] (1.665,.55)--(1.665,1.19);
+\node at (.96,.37) {$X_0$};\node at (2.38,.37) {$Y_0$};
+\node at (3.62,1.66) {\large $=$};
+\foreach \x/\inlab/\outlab/\map in {4.77/X_0/A/\Phi,6.92/Y_0/B/\Psi}{
+ \draw[wire] (\x-.22,.69)--(\x-.22,1.38) (\x+.22,.69)--(\x+.22,1.38) (\x,1.97)--(\x,2.4);
+ \filldraw[mass] (\x-.58,1.26) rectangle (\x+.58,2.05);
+ \node at (\x,1.65) {$\map$};\node at (\x,.37) {$\inlab$};\node at (\x,2.66) {$\outlab$};}
+\draw[sea,line width=1.1pt] (5.35,1.45) .. controls (5.86,1.45) and (5.86,1.88) .. (5.35,1.88);
+\draw[sea,line width=1.1pt] (6.34,1.45) .. controls (5.83,1.45) and (5.83,1.88) .. (6.34,1.88);
+\node[font=\scriptsize,text=teal] at (5.84,2.27) {caps};
+\end{scope}
+\node[font=\small,text=teal] at (3.93,.31) {$\Longleftrightarrow\quad\alpha(\mathcal B(A))\subseteq\mathcal B(X_0)\quad\text{and}\quad\alpha(\mathcal B(B))\subseteq\mathcal B(Y_0)$};
+\begin{scope}[shift={(9.77,.37)},x=.735cm,y=.255cm]
+\foreach \i in {0,...,5}{\foreach \j in {0,...,12}{
+ \filldraw[draw=white,fill=pale] (\i,\j) rectangle ++(1,1);}}
+\fill[sea] (0,0) rectangle (6,1) (0,12) rectangle (6,13) (0,1) rectangle (1,12) (5,1) rectangle (6,12);
+\foreach \j in {10,11}{\filldraw[draw=white,fill=rust!31] (1,\j) rectangle ++(1,1);}
+\foreach \j in {1,3,5,7,9,10,11}{\foreach \i in {2,3,4}{\fill[teal] (\i+.5,\j+.5) circle[radius=1pt];}}
+\foreach \i in {0,...,5}{\foreach \j in {-.7,13.7}{\node[font=\scriptsize] at (\i+.5,\j) {0};}}
+\foreach \j in {0,...,12}{\foreach \i in {-.5,6.5}{\node[font=\scriptsize] at (\i,\j+.5) {0};}}
+\foreach \x/\y/\lab in {.5/6.5/L,5.5/6.5/R,3/.5/B,3/12.5/J}{\node[white,font=\footnotesize\bfseries] at (\x,\y) {\lab};}
+\node[font=\footnotesize] at (1.5,6.5) {$F$};\node[font=\footnotesize] at (3.5,6.5) {$P$};
+\draw[navy,densely dashed] (4,-1.05)--(4,14.05);
+\foreach \y in {-.7,13.7}{\draw[axis] (-.97,\y)--(-1.47,\y);\draw[axis] (6.97,\y)--(7.47,\y);}
+\end{scope}
+\end{tikzpicture}
+\caption{Two distinct uses of a boundary. (a) Bars trace the buffer outputs $a,b$. Each cap is the normalized Gram matrix of the opposite environment. (b) A qubit body with five computation rows, shown for a small controller, crosses a periodic seam (dashed). Its frame is all ones; dots mark further forced ones on tape columns. Only the shaded pair is rotated. No corner zero is required.}\label{fig:frame}
+\end{figure}
+
+An active body has columns $L,F,P^{k-2},R$ and rows $B(CS)^{k-1}CT$, followed by $A,J$ for qubits. The $C$ rows compute, the $S$ rows shift a flag, and $T$ reads out $Q-\id$. An outgoing arrow on each external edge requires a background zero. Internal colors lock the endpoints of adjacent rows together, even across a seam. Initially only $L$ has flag one. Each $S$ extends the prefix of ones by one site; $R$ must remain zero and $T$ requires every other flag to be one. This forces the width $k+1$. Without horizontal ends there is no source of ones; without vertical ends the prefix overruns $R$. On a doubly winding strip, positive digit sums on successive $S$ rows would be multiplied by $4/3$ or $2/3$; no nonempty product is one. This excludes even very short periodic cycles (\app{app:rules}).
+
+In the four-level encoding a body is a whole connected component of nonzero sites. For qubits its interior need not be occupied. Instead, a connected all-one frame meeting another body cannot leave it across a zero guard. Overlap therefore forces containment. A strictly internal frame would require two vertical zero strips, at least one outside column $F$. On $P$, rows $B,C,T,A,J$ are all one, so a zero run has length at most one. Shared endpoints and adjacency are excluded by the same guards. This argument is independent of the two target bits.
+
+Consequently any subset of the eligible bodies can be active, with a unique background completion. Changing a legal target cannot create or destroy another eligible body. Summing the subsets gives a product of commuting controlled rotations, since $\id+(Q-\id)=Q$. Illegal words require no promise: the remaining blocks are identities. Thus every output tensor is unitary on every torus.
+
+\newpage
+\section{A single-site commutator at the full diameter}\label{sec:guard}
+For a body $[0,k]\times[0,h-1]$ let $S$ include the body and its edge neighbors. Removing the four corners of the bounding box decreases each signed coordinate-sum span by two. Thus $\operatorname{diam}_1 S=k+h+1$, attained at $z=(-1,0)$ and $w=(k+1,h-1)$. Periodic identification can only shorten distances. Group all controls of the same size and position into one gate. Gates missing a measured site cancel in its conjugation because the gates commute. The largest nontrivial diameter therefore bounds the exact radius.
+
+For the reverse bound, isolate one accepted rectangle in zeros on a torus large enough to preserve this distance. Let $X_z,X_w$ interchange levels zero and one at the two guards, fixing all other levels. With both guards zero the target sees $Q$; after either or both flips it sees the identity. A single protruding one cannot be a new vertical side, and no smaller body can lie inside the original one (\app{app:rules}). Suppressing fixed sites, for every legal target vector $v$ we have
+\begin{equation}\label{eq:guard}
+ [\alpha(X_z),X_w]\ket{00,v}=\ket{11,(\id-Q)v},\qquad
+ \norm{\id-Q}=2\sin(\theta_Q/2).
+\end{equation}
+Hence the exact uniform radius is the largest such diameter, zero for an empty set and infinite for unbounded sizes. The amplified rotations give a lower bound of $\sqrt2$ using \emph{single-site} tests even for the two-qubit encoding of the target.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[art,x=1cm,y=1cm]
+\node[panel] at (0,3.69) {(a)\quad Two guard flips};
+\node[panel] at (7.18,3.69) {(b)\quad Two target offsets at each site};
+\draw[teal!26] (6.89,0)--(6.89,3.84);
+\filldraw[strip] (.66,.39)--(1.05,.39)--(1.05,.03)--(5.25,.03)--(5.25,.39)--(5.64,.39)--(5.64,2.8)--(5.25,2.8)--(5.25,3.16)--(1.05,3.16)--(1.05,2.8)--(.66,2.8)--cycle;
+\filldraw[mass] (1.05,.39) rectangle (5.25,2.8);
+\draw[teal!27,step=.6cm] (1.05,.4) grid[xstep=.6cm,ystep=.6cm] (5.24,2.79);
+\draw[rust,line width=.9pt,dashed,-{Stealth[length=4pt]}] (.85,.58)--(5.44,.58)--(5.44,2.61);
+\node[dot] at (.85,.58) {};\node[dot] at (5.44,2.61) {};
+\node[anchor=east,text=rust] at (.63,.58) {$z$};\node[anchor=west,text=rust] at (5.7,2.61) {$w$};
+\node[fill=pale,inner sep=3pt] at (3.13,1.85) {$\norm{[\alpha(X_z),X_w]}\ge\sqrt2$};
+\node[fill=pale,inner sep=2pt] at (3.13,1.23) {$d_\Lambda(z,w)=k+h+1$};
+\foreach \y/\endpoint/\lab/\note in {2.31/9.60/{k\le r-3}/{disjoint},1.19/10.25/{k=r-2}/{shared zeros},.07/10.9/{k\ge r-1}/{excluded}}{
+\begin{scope}[shift={(0,\y)}]
+\filldraw[strip] (7.25,.02) rectangle (\endpoint+.25,.69);
+\filldraw[strip] (10.25,.25) rectangle (12.69,.92);
+\filldraw[mass] (7.5,.02) rectangle (\endpoint,.69);
+\filldraw[draw=navy,fill=mist,fill opacity=.75,line width=.75pt] (10.5,.25) rectangle (12.44,.92);
+\foreach \x/\yy in {7.98/.4,10.98/.63}{\node[dot] at (\x,\yy) {};\node[dot] at (\x,\yy+.18) {};}
+\node[anchor=west] at (12.91,.62) {$\lab$};\node[font=\scriptsize,anchor=west,text=teal] at (12.91,.23) {\note};
+\end{scope}}
+\fill[rust!42] (10.26,1.45) rectangle (10.49,1.87);
+\draw[rust,line width=.65pt] (10.57,.38)--(10.80,.61) (10.57,.61)--(10.80,.38);
+\end{tikzpicture}
+\caption{(a) The corners are not controls. The dashed path joins the measured guards of an amplified body. (b) For \eqref{eq:cov} the measured sites are instead $z=(0,0)$ and $w=(r,6)$. Each red pair shows the two possible bit positions relative to a body. Only lateral guards are drawn. At the middle width the shared zeros cannot be counted twice.}\label{fig:guard}
+\end{figure}
+
+If $J_e$ is finite, \eqref{eq:selector} and the bounded budget leave finitely many nonidentity sizes. An exact radius $R$ gives \eqref{eq:approx} and the bound $2^{R+1-d_\Lambda(z,w)}$. If $J_e$ is infinite, $j=e$ gives amplified witnesses at unbounded distance. Outside radius $r$, \eqref{eq:approx} would bound the commutator by $2\eps$, while \eqref{eq:lr} would force it to tend to zero. Both are impossible. This proves simultaneous hardness, not an equivalence of the three notions for arbitrary tensors. The norm gap concerns the physical evolution: changing the global unitary by at most $\delta$ in operator norm changes the commutator by at most $4\delta$ by the triangle inequality. A small change of one tensor entry need not give such a volume-independent error.
+
+For membership, real closed fields decide finite-volume norm tests at algebraic thresholds. Strict violations at a computable threshold can be enumerated. Real exponential parameters exist exactly when some positive integers $a,b$ give
+\begin{equation}\label{eq:dyadic}
+ \norm{[\alpha(O_z),P_w]}\le 2^{a-d_\Lambda(z,w)/b}.
+\end{equation}
+The right side is algebraic. Guessing $r$ or $(a,b)$ and excluding all finite violations gives the $\Sig$ upper bounds; \app{app:tests} supplies the quantifier details.
+
+\newpage
+\section{Translation-invariant product probes}\label{sec:ti}
+\subsection{Why the constant signal disappears}
+The commutator optimizes over inputs that can contain a particular long computation. Such a computation is rare in \emph{every} identically prepared site product state $\rho^{\otimes\Lambda}$. For either compact encoding, an enabled gate of width $k+1$ requires a row of ones and the adjacent row of zeros below it. With $p_i=\bra{i}\rho\ket{i}$ their probability is at most $(p_0p_1)^{k+1}\le4^{-k-1}$. The two rows are distinct whenever a body fits. On a sitewise purification $\Psi$, this gives $\norm{(G-\id)\Psi}\le 2\cdot 2^{-k-1}$ for the entire gate $G$ at one anchor, not just one control word.
+
+For a fixed number of measured sites only $O((k+1)^2)$ anchors per size can matter. Commutativity and a telescoping sum therefore bound the change of a norm-one expectation after deleting $k>L$ by
+\[
+ O\!\left(\sum_{k>L}(k+1)^2\,2^{-k}\right).
+\]
+Once the distance between the two measured sites exceeds twice the largest retained diameter, the truncated connected correlation vanishes by product factorization. Taking $L$ a sufficiently small fixed fraction of the distance proves exponential decay, uniformly even if $\rho$ depends on size. In this family no such product probe has a constant-strength long-distance connected signal.
+
+\subsection{A nonvanishing tail with a definite sign}
+Fix the following vectors in basis order starting at zero, and the corresponding single-site projectors:
+\[
+ \psi_4=\tfrac1{\sqrt{12}}(1,3,\ii,\ii)^{\mathsf T},\quad f_4=\id-\ket1\bra1;
+ \qquad \psi_2=\tfrac1{\sqrt{10}}(3,\ii)^{\mathsf T},\quad f_2=\ket1\bra1 .
+\]
+Use $\psi_d^{\otimes\Lambda}$ for every program and size. Write $\langle f_z f_w\rangle_c=\langle f_z f_w\rangle-\langle f_z\rangle\langle f_w\rangle$ in the output. For each translated gate $G$ with count $k$ targeting a fixed site, compare the expectation at that site after $G$ alone with its input value. Let $A_k$ sum these increments on the plane, including both target offsets for qubits. This sum is local and finite for every $k$. An unmeasured target drops out of the probability expansion because its three probabilities have unchanged sum. As proved in \app{app:probe}, $A_k\ge0$, strictly so exactly at nontrivial sizes. Put $A=\sum_k A_k$. With $z=(0,0)$ and $w=(r,6)$, for integers $r\ge4$ we obtain
+\begin{equation}\label{eq:cov}
+ \boxed{\displaystyle\lim_{\min(m,n)\to\infty}\langle f_z f_w\rangle_c
+       =-A\sum_{k\ge r-1} A_k}\qquad\text{if } A_{r-2}=0 .
+\end{equation}
+Why restrict to a missing width? Intersecting or adjacent bodies cannot both be active, whereas disjoint guarded bodies contribute independently. Between these cases a shared zero strip couples the probabilities (\fig{fig:guard}b). At a missing width this term is absent, leaving exactly the negative of the products lost to exclusion. Such gaps are abundant: the unreduced word length grows at least exponentially with $j+t$, and only $O_e((1+\log N)^2)$ nontrivial row counts lie below $N$.
+
+On the infinite-pulse side, \eqref{eq:cov} is strictly negative at arbitrarily large separations, hence nonzero already on sufficiently large finite tori for each such separation. On the finite side an exact radius $R$ gives zero covariance beyond $2R$. For the upper bound in Theorem~\ref{th:probe}, guess a cutoff and test the algebraic equalities at every finite size. This is a decision problem about \emph{exact zero}, not distinguishability at fixed precision.
+
+\newpage
+\section{What a bound would compute}\label{sec:scope}
+\subsection{The difference between existence and extraction}
+Compile an arbitrary halting computation into a program that emits just one pulse upon halting and is otherwise silent. Both outcomes give exact QCAs. If the pulse occurs at instruction $t+1$, there is a witness of norm at least $\sqrt2$ at distance at least $k\ge t+1$. Any valid $\eps$-radius must cover that distance. For \eqref{eq:dyadic}, distances beyond $ab$ have bound strictly below one. Thus an algorithm producing either kind of bound on this promise would decide halting by a bounded simulation. This completes Theorem~\ref{th:cones}. The argument also rules out a computable upper bound in terms of input bit length alone. It does not preclude calculating a signal cutoff \emph{from given} effective decay constants.
+
+At fixed $d,D$ the entries of $U_\Lambda^\dagger U_\Lambda-\id$ are polynomials in finitely many tensor variables. So are the matrix-unit commutators outside a \emph{fixed} radius. The Hilbert basis theorem gives a finite subfamily with the same common zeros: expand each member of a finite generating set in the original polynomials. For each fixed shape and radius a machine with that finite window hard-coded decides the equations. This is a nonuniform statement. The closed sets for increasing radius form an ascending chain; Noetherianity controls descending chains instead. Indeed, supplying the radius as part of the input already gives a co-recursively enumerable complete problem (\app{app:tests}).
+
+\subsection{Range, entanglement and spatial dimension}
+A cut through $b$ virtual edges gives an operator Schmidt decomposition with at most $D^b$ terms. On a pure product input the output entropy is therefore at most $b\log_2 D$ bits, regardless of the range. In the four-level construction a single distant guard in an equal superposition can nevertheless create one ebit with the target. For an amplified rotation choose unit vectors $a$ on the rotation axis and $b'$ perpendicular to it. With $p=-\cos\theta_Q/(1-\cos\theta_Q)$, the vector $v=\sqrt p\,a+\sqrt{1-p}\,b'$ is orthogonal to $Qv$. The two guard branches then have orthogonal target states. This input is a product but is not translation invariant.
+
+For qubits one can choose a two-bit product vector $v$ with $|\langle v,Qv\rangle|\le4/5$. A basis vector works if any $|Q_{ii}|\le4/5$. Otherwise $\Tr Q\in[-1,1]$ forces both signs on the diagonal. Pair $00$ with the oppositely signed $01$ or $10$ and take the equal superposition, still a product. The diagonal average has magnitude at most $1/10$, and each cross entry at most $3/5$ by row normalization. The two target branches thus have trace distance $\sqrt{1-|\langle v,Qv\rangle|^2}\ge3/5$.
+
+The results extend to any fixed spatial dimension above two by giving every extra direction one used color. The operator is a tensor product over parallel slices. By contrast, the one-dimensional periodic unitary condition itself gives a radius bound, as shown in \app{app:tests}.
+
+\subsection{Certification and open questions}
+The companion \texttt{verify.py} constructs the sparse tables in two independent ways for the compact encodings. It contracts long computation rows and, for small controllers, leaves every physical leg open before checking the full Gram matrix. A single machine with two accepted widths tests both \eqref{eq:cov} and the shared-guard case it excludes. \app{app:checks} separates these finite checks from the all-size proofs.
+
+The sufficient dimensions in \tbl{tab:dimensions} leave a large gap: what happens at $(d,D)=(2,2)$? Does approximate locality at fixed small error, or an exponential tail, imply exact locality for general all-torus PEPUs? Equality of the physical operators on all tori has a finite test at each pair of fixed shapes by the same polynomial argument as above. Can physical equivalence of promised PEPUs be recognized uniformly as the shapes vary? Finally, a one-step exponential bound does not supply a continuous-time generator. It remains to determine how locality recognition changes when a compatible continuous-time limit is required.
+
+\clearpage
+\appendix
+\section{Programs, rotations and the fixed controller}\label{app:machine}
+\subsection{An effective pulse source}
+Number finite strings over \texttt{0,1,;} by bijective base three. The empty string is zero. The displayed letters have digit values $1,2,3$, respectively, with the first letter least significant. Semicolons separate instructions, numbered from zero. An address $a$ is $1^a0$. The address and two nonnegative counters start at zero. The interpreter reads only the needed prefix of a segment. Missing or invalid reads halt silently; the event at a pulse opcode occurs before its destination is read. With $c\in\{0,1\}$ the instruction set is
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Word & Action \\ \midrule
+$0\,a$ & Pulse and jump to $a$.\\
+$10c\,a$ & Increment counter $c$ and jump to $a$.\\
+$11c\,a\,b$ & If positive, decrement $c$ and jump to $a$; if zero, jump to $b$.\\
+\bottomrule\end{tabular}
+\end{center}
+Here $a,b$ in the word column stand for the unary codes. In particular program 1, the one-character string \texttt{0}, pulses once and then fails to read an address. Program 0 never pulses.
+
+For completeness, a finite-register machine with increment and conditional decrement simulates a tape by two stacks for the two halves and a symbol in finite control. Use a fixed base larger than the stack alphabet, nonzero digits and zero for the empty stack. Pushing multiplies by the base and adds a digit; popping divides with remainder, returning a blank on the empty stack. Transfer to a scratch register one unit at a time, using either a fixed number of increments per unit or a remainder in finite control. Transfer back and clear the scratch register. Two counters suffice for all the registers: initialize one to $1$ and represent register contents $n_i$ by $\prod_i p_i^{n_i}$ for distinct fixed primes $p_i$. Use the second counter for the same transfer algorithms. Multiplication by $p_i$ increments. Trial division by $p_i$ decrements on zero remainder; otherwise multiply the quotient back and add the saved remainder before taking the zero branch. Unconditional jumps can increment and immediately decrement. This gives an effective compilation, with finite overhead for each simulated step. A designated output instruction emits each event once. This justifies the reduction to $\FIN$ without any running-time assumption.
+
+\subsection{Freeness and the selection rule}
+Multiply $X,x,Y,y$ by five and reduce modulo five. Each numerator has rank one: its nonzero $2\times2$ block has diagonal $3,3$ and off-diagonal entries $1,-1$ in some order. Two consecutive numerators have zero product exactly for inverse letters. On the same axis this follows by squaring the block or multiplying by its transpose. On different axes the only shared coordinate is the third, giving a nonzero outer product. A product of rank-one matrices is the outer product of its endpoints times the successive inner products. Hence a nonempty reduced word of length $s$ has numerator nonzero modulo five, unlike $5^s\id$. This proves freeness.
+
+In a reduced product of powers of $Y^aXY^{-a}$, first combine consecutive equal indices. Distinct adjacent indices leave a nonzero intervening power of $Y$, so these conjugates freely generate their cyclic factors. In \eqref{eq:word} the first factor uses only positive indices after the shift; the second is $X^{e-i}$ in the zeroth factor. If both are nontrivial their commutator is reduced as a product of four alternating factors. An identity persists forever. This proves \eqref{eq:selector}. Nontrivial words stay nontrivial on taking a positive power: remove inverse end pairs, then concatenate the nonempty cyclically reduced core.
+
+\newpage
+\subsection{Assembly specification}\label{sec:assembly}
+The stacks in order are $W,V,U,I,J,H,L,N$, numbered $1$ to $8$; locally $P=V$, $R=U$. Here $U$ is a stack, not the lattice unitary. Let $G=\texttt{XxYyZz}$ in that order. The allowed lists $A_s$ are $G$ for $s\le3$, \texttt{Xx} for $4\le s\le7$, and \texttt{X} for $s=8$. A point is \texttt{X}; a separator on $L$ is \texttt{x}. Program digits are \texttt{XxY}. Use the following assembler, numbering instructions from zero in insertion order. A missing branch rejects; jumping costs no extra instruction.
+
+\lead{Primitives} \texttt{+S:a:q} pushes $a$ on $S$ and goes to $q$. The instruction \texttt{-S\{a:q,...\}} pops and branches; \texttt{|} tests empty and does not pop data. The instruction \texttt{?(p,q)} chooses $p,q$ on physical symbols $1,2$ before bit recoding. The sole terminal \texttt{!} has no successor.
+
+\lead{Macros} \texttt{move(l,S,[D,...],q,A,after)} inserts at label \texttt{l} a pop of $S$ with empty exit $q$. For each letter of $A$ in order insert a chain of pushes to the listed destinations, using the inverse letter for a negative destination. The pop branches to that chain on the letter, and the chain ends at \texttt{after}. Defaults are $A=G$ and \texttt{after=l}. Chain labels concatenate \texttt{l}, the letter and a zero-based position. \texttt{read(l,p,q)} pops $P$ on \texttt{X,x} only; two successive instructions labelled \texttt{l0,l1} push the respective letter to $R$ and go to $p,q$. The following listing is ordered left to right within each line. In loops, concatenate the index or letter to form a label.
+\begingroup\small
+\begin{verbatim}
+time ?(moreT,mark)     moreT +L:X:step    step +N:X:time     mark +L:x:prog
+prog ?(moreP,lookup)   moreP +L:X:carry
+carry -P{|:put0,X:put1,x:put2,Y:owe}
+put0 +P:X:low    put1 +P:x:low    put2 +P:Y:low    owe +R:X:carry
+low -R{X:zero,|:prog}    zero +P:X:low
+lookup -I{|:op,X:seek}   seek -P{X:saveX,x:savex,Y:saveY}
+saveX +R:X:seek   savex +R:x:seek   saveY +R:Y:lookup
+read(op,pulse,type)   read(type,inc,dec)   read(inc,upC,upD)   read(dec,dnC,dnD)
+upC +J:X:normal   upD +H:X:normal   dnC -J{X:normal,|:skip}   dnD -H{X:normal,|:skip}
+read(skip,normal,skip)   pulse -N{X:address,|:wipe2}   normal -N{X:address}
+read(address,restore,count)   count +I:X:address   move(restore,R,[P],lookup,XxY)
+for s=2..6: wipe(s) -s{a:wipe(s) for a in A_s, |:wipe(s+1) if s<6 else seed}
+seed +W:X:roots    roots -L{X:invZ,x:nextI,|:length}   nextI +I:X:roots
+invZ +V:z:pos     move(pos,I,[J,V],invY,X)    invY +V:y:first
+move(first,W,[-V,U],outY)   outY +V:Y:neg   move(neg,J,[I,-V],outZ,X)
+outZ +V:Z:invY2    invY2 +V:y:second    move(second,U,[V],outY2)
+outY2 +V:Y:rev    move(rev,V,[U],back)    move(back,U,[W],nextI)
+move(length,W,[U],finish,G,budget)    move(budget,I,[J,H,H,H],reset,X)
+move(reset,J,[I],length,X)   move(finish,U,[W],test)
+test -H{|:ready,X:double?}    double? ?(twice,ready)
+move(twice,W,[V,U],copy)    move(copy,V,[W],finish)    ready !
+\end{verbatim}
+\endgroup
+A move with $a$ possible letters and $b$ destinations costs $1+ab$ instructions; a read costs three. The blocks before \texttt{seed}, from \texttt{seed} to just before \texttt{length}, and from \texttt{length} through \texttt{ready} cost $52,49,44$. In particular the initial counter is 0 and the accepting counter is 144.
+
+\newpage
+\subsection{Stack invariants and exact length}\label{sec:invariants}
+\lead{Guessing} All stacks start empty. Take the positive branch of \texttt{time} exactly $t$ times, then the negative branch, and similarly take $j$ positive branches of \texttt{prog}. A carry across a digit \texttt{Y} records one low digit owed in $R$. The first empty position, \texttt{X}, or \texttt{x} is changed to \texttt{X}, \texttt{x}, or \texttt{Y}, respectively. The debt is then repaid by pushing one \texttt{X} for each point in $R$. This increments the bijective numeral with least significant digit on top. On entry to \texttt{lookup}, $P$ holds program $j$, the time counter $N$ holds $t$ points, and $L$ reads $X^j x X^t$ from top to bottom.
+
+\lead{Interpreting} At each lookup the stack $I$ holds the address in unary. For each point, \texttt{seek} skips through the next semicolon, copying all consumed letters to $R$. The read macros also save every letter. Stacks $J,H$ hold the two data counters of the simulated program. A zero decrement branch consumes the first address using \texttt{skip}. A nonempty $N$ is decremented and the chosen destination read into $I$; restoring $R$ to $P$ reconstitutes the entire program. With $N$ empty only a pulse proceeds to cleanup. Thus a pulse before the requested time cannot substitute for one at that time, and an unfinished instruction after the requested pulse is irrelevant. Stacks 2 through 6 are now emptied; $L$ has been untouched.
+
+\lead{Building the word} The seed is $X$. At \texttt{roots}, $|I|=i$ counts symbols already consumed from $L$, including its delimiter. The delimiter skips index $j$, merely incrementing $I$. For a point, suppose $W$ reads $g_1\cdots g_s$ from its top. The push sequence onto $V$ is
+\[
+ z,\ X^i,\ y,\ g_1^{-1},\ldots,g_s^{-1},\ Y,\ x^i,\ Z,\ y,\ g_s,\ldots,g_1,\ Y.
+\]
+Indeed, moving $I$ to $J$ and back generates the opposite powers, while $U$ saves the unreversed letters as $W$ is consumed. Reading the sequence backwards gives $YWy\,Zx^i\,YW^{-1}y\,X^iz$. Two reversals through $U$ return exactly this word to $W$, restoring empty scratch stacks. At the end $|I|=j+t+1$. If the current length is $s$, a substitution at $i$ gives length $2s+2i+6$ before free reduction. In particular $\ell\ge2^{j+t}$.
+
+\lead{Budgeting} Each letter transferred from $W$ to $U$ makes one excursion through \texttt{budget} and \texttt{reset}. Each point of $I$ adds three points to $H$ during this excursion; $I$ is restored. Thus $H$ receives exactly $3m_*$ points. The routine \texttt{finish} restores the word and enters \texttt{test}. If a point is available one may either stop or double: empty $W$ onto $V,U$ simultaneously, reverse $V$ onto $W$, then reverse $U$ onto $W$ via \texttt{finish}. The new top-to-bottom string is the old string twice. Exhaustion forces acceptance. This realizes all and only the stated values of $u$.
+
+\lead{Lengths} No instruction can idle. The finitely many choices on an accepting path are fixed by $(j,t,u)$; all other branches test actual data. The number of computation rows is the number of instructions before \texttt{ready}, plus one additional row for each operation on a stack other than the first in the compact tables. Thus $k$ is fixed for that triple, independently of all arithmetic witnesses. It is at least $t+1$ and at least the final length $2^u\ell$ since the stacks start empty and a push adds just one symbol. The word is read directly, never reduced on the tape.
+
+\lead{A complete example} Take $(e,j,t,u)=(1,1,0,2)$. The one-character program pulses before any address is needed. The delimiter skips index one, so only $i=0$ is processed. The resulting word is \texttt{YXyZYxyz}, of length eight. There are 48 doubling opportunities; taking two gives four copies of this word and then stopping consumes one further budget point. The interpreter executes 415 instructions, of which 307 operate beyond the first stack. Thus the compact body has $k=722$ and width 723. These are counts for this certificate, not upper bounds for every certificate of program 1.
+
+\clearpage
+\section{Sparse tensors and proof on arbitrary tori}\label{app:rules}
+\subsection{Conventions and vertical registers}
+A rule specifies $(l,r;b,t;i,o)$ with a scalar weight. The first two pairs give left/right and bottom/top virtual colors; the last gives physical input/output. We list arrows from left to right and from bottom to top. Unlisted entries vanish. Sum weights for coinciding keys and delete zeros. Colors with different tags are distinct within a direction. Unless specified otherwise, an active site has $i=o=1$ and weight one. A specified physical symbol means equal input and output. The first specification gives \texttt{short}; the modifications in Section~\ref{sec:ring} give \texttt{ring}.
+
+\lead{Background} In each direction reserve the null color $\blank$ and two outward-pointing arrowheads. For each $i=o\ne0$ include the all-null entry. For $i=o=0$ include, once each, all combinations
+\[
+ l\in\{\blank,\rb\},\quad r\in\{\blank,\lb\},\quad b\in\{\blank,\ub\},\quad t\in\{\blank,\db\}.
+\]
+An active exterior leg is $\lb,\rb,\db,\ub$ on the left, right, bottom or top, respectively. Only a background zero can receive an arrow. Two background sites can share only a null edge. Thus a zero meeting several arrows, even from opposite sides, has exactly one entry for those incident edges.
+
+\lead{Columns} Write $L=L_0,F,P=P_0,R=R_0$ for first, second, tape and last column. The first horizontal color of a core row joins $L$ to $F$ only. Ordinary colors join $F$ or $P$ to $P$ or $R$. All are tagged by row type. Let $q=19h+l$ be the program counter (here $h$ is a high digit, not the body height). Values $q\ge145$ have no instruction. Set $\Gamma=G\cup\{\sep\}$ and $\Gamma_*=\Gamma\cup\{*\}$. A phase $f=0$ goes from $B,S$ to $C$ and $f=1$ from $C$ to $S,T$. The vertical internal colors are exactly
+\begin{center}\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lll@{}}\toprule
+Color & Domain & Count \\\midrule
+$L(h)$ & $0\le h<8$ & 8\\
+$F(r,l)$ & $r=1,\ 0\le l<19$ or $r=0,\ l\in\{0,1,3\}$ & 22\\
+$P^f(a,r,s)$ & $f,r\in\{0,1\},\ a\in\{1,2\},\ s\in\Gamma_*$ & 64\\
+$R(f)$ & $f\in\{0,1\}$, implicit flag 0 & 2\\
+\bottomrule\end{tabular*}
+\end{center}
+Only $P,R$ carry a phase. Flag $r=0$ at $F$ is called cold. The table below gives initialization and the entire structural row. In $S$, $p\in\{2,4\}$, $z\in\{0,1\}$, and both carries obey $-p<c,c'<3$ with $c'=c+pa-3b$. The letter $b$ here denotes a new digit, not a leg.
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}\toprule
+Site & Horizontal & Vertical & Symbol or restriction \\\midrule
+$B,L$ & $\lb\to B_1$ & $\db\to L(0)$ & 1\\
+$B,F$ & $B_1\to B$ & $\db\to F(0,0)$ & 1\\
+$B,P$ & $B\to B$ & $\db\to P^0(1,0,\sep)$ & 1\\
+$B,R$ & $B\to\rb$ & $\db\to R(0)$ & 1\\
+\addlinespace[2pt]
+$S,L$ & $\lb\to S_1$ & $L(h)\to L(h)$ & 1\\
+$S,F$ & $S_1\to S(p,0,r)$ & $F(r,l)\to F(1,l)$ & $4/p$; cold input $l=1,3$ only\\
+$S,P$ & $S(p,c,z)\to S(p,c',r)$ & $P^1(a,r,s)\to P^0(b,z,s)$ & $b\in\{1,2\}$\\
+$S,R$ & $S(p,c,0)\to\rb$ & $R(1)\to R(0)$ & 1; no outgoing carry test\\
+\bottomrule\end{tabular*}
+\end{center}
+In particular $S$ transmits the \emph{old} flag to the right, including at $F$. Mode $p$ is fixed by the symbol at $F$. Only the tape columns perform arithmetic.
+
+\newpage
+\subsection{Computation rows and the cold transition audit}\label{sec:cold}
+The four site types on a $C$ row have the following legs. The physical letter at $F$ is specified below. All the other letters are one.
+\begin{center}\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}llll@{}}\toprule
+Column & Horizontal & Vertical & Restriction \\\midrule
+$L$ & $\lb\to C_1(h,g)$ & $L(h)\to L(g)$ & high pair below\\
+$F$ & $C_1(h,g)\to m$ & $F(r,l)\to F(r,l')$ & $q=19h+l,\ q'=19g+l'$\\
+$P$ & $m\to n$ & $P^0(a,r,s)\to P^1(a,r,t)$ & tape relation below\\
+$R$ & $m\to\rb$ & $R(0)\to R(1)$ & $m\in\{I_c,D_{\sep},E_{\sep}\}$\\
+\bottomrule\end{tabular*}
+\end{center}
+For $h=0,\ldots,7$, respectively, the allowed lists of $g$ (one digit per choice) are
+\[
+ \texttt{01},\quad\texttt{12},\quad\texttt{0235},\quad\texttt{234},\quad
+ \texttt{2345},\quad\texttt{456},\quad\texttt{567},\quad\texttt{67}.
+\]
+These 23 pairs are obtained by taking high digits of all instruction edges, including the marking self-transitions. Define $\ex(+,b)=D_b$, $\ex(-,\sep)=Z_0$ and $\ex(-,b)=E_b$ for $b\in G$. The color $Z_0$ tests empty and is unrelated to the letter $Z$.
+
+\lead{Instruction at $F$} An ask emits $I_c$ and moves to its yes or no successor with physical $1$ or $2$, respectively. Every other transition uses $1$. The sign $+$ denotes push and $-$ denotes pop. A push and each listed pop branch give a tuple $(j,\sigma,b,q')$ consisting of stack, sign, letter and successor. Emit $\ex(\sigma,b)$ if $j=1$ and $F_{\sigma,b}$ otherwise. Additionally, for each instruction with $j>1$, \emph{once per instruction}, allow $q'=q$ and $m=M_{j-1}$. The terminal produces nothing.
+
+\lead{Cold pruning} With $r=0$ allow only $q=0$, hence $l=0$, $g=h=0$, $l'=1$ or $3$, and $m=I_c$. Merely restricting the low digits would also admit
+\[
+ C_1(h,h)\to F_{\sigma,b},\qquad F(0,0)\to F(0,1),\qquad
+ (h,\sigma,b)\in\{(2,-,X),(3,+,X),(7,+,Z)\}.
+\]
+Delete all three search entries (\texttt{find} in the code) in both compact encodings. Row $B$ is the sole producer of $F(0,0)$ and its $B_1$ edge pins the neighboring $L(0)$. No deleted entry can occur in any periodic contraction. In particular the change is an equality of operators, not just of their unitarity tests.
+
+\lead{Tape relation} The table is exhaustive. Indices on $D,E$ range over $\Gamma$, those on $M$ over $1,\ldots,7$. For $F_{+,b}$ use $b\in G$ and for $F_{-,b}$ use $b\in\Gamma$.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}llll@{}}\toprule
+Incoming $m$ & Old $s$ & Outgoing $n$ & New $t$ \\\midrule
+$I_c$ & $s\in\Gamma$ & $I_c$ & $s$\\
+$D_b$ & $s\in\Gamma$ & $D_s$ & $b$\\
+$E_b$ & $s=b$ & $E_t$ & any $t\in\Gamma$\\
+$Z_0$ & $\sep$ & $I_c$ & $\sep$\\
+$M_j$ & $s\in G$ & $M_j$ & $s$\\
+$M_j$, $j>1$ & $\sep$ & $M_{j-1}$ & $\sep$\\
+$M_1$ & $\sep$ & $I_c$ & $*$\\
+$F_{\sigma,b}$ & $s\in\Gamma$ & $F_{\sigma,b}$ & $s$\\
+$F_{\sigma,b}$ & $*$ & $\ex(\sigma,b)$ & $\sep$\\
+\bottomrule\end{tabular*}
+\end{center}
+
+\newpage
+\subsection{Why the horizontal sum implements the stacks}
+Represent the stacks consecutively, top first, each terminated by $\sep$, and fill any unused suffix with $\sep$. Extend a finite tape conceptually by infinitely many such symbols. A right shift $D_b$ writes $b$ and carries the overwritten symbol. Termination at $R$ allows only the loss of a delimiter. A left shift $E_b$ verifies its predicted old symbol, guesses the new one, and requires this guess to equal the next old symbol. Its terminal prediction must be $\sep$. Thus all guesses are forced, including the last. The color $Z_0$ succeeds exactly at an empty top and copies from then on. An invalid pop branch cannot pass these tests.
+
+To operate on stack $j>1$, $M_{j-1}$ must first mark delimiter $j-1$. With no mark, a search $F_{\sigma,b}$ would arrive unfinished at $R$ and fail. With a mark, a second marking pass fails: it encounters $*$ either in a counting state or after switching to copy, neither of which reads it. The intermediate $S$ preserves the mark and the program counter. A search restores $\sep$ and begins the operation on the very next cell. If the mark is at the last cell, none of the initial execution colors can terminate: a push carries a letter, a nonempty pop predicts a letter and an empty pop emits $Z_0$. Thus addressing cannot be bypassed. The unmarked first stack needs no extra row. This proves uniqueness or rejection for each lower tape and physical instruction symbol.
+
+Conversely there is room for all accepting histories. Every acceptance has at least ten non-push instructions: two initial asks, lookup, the opcode pop, the pulse test and five cleanup pops. So the $k-2$ tape cells hold every prefix's stack contents and eight explicit delimiters. Marking rows only increase this capacity. In particular one cannot obtain longer accepting rectangles by padding a completed run.
+
+\subsection{Readout and color count for the four-level table}\label{sec:readout}
+The first horizontal readout color is $T_1$; the ten ordinary ones are $T(\off)$ and $T(a,i)$ with $a,i\in\{1,2,3\}$. Below, $d'$ ranges over the digits 1 and 2. All top legs are $\ub$. The target at $F$ uses physical $i\to o$ in $\{1,2,3\}$; all other sites use $1\to1$. A matrix letter $s$ is evaluated as in Section~\ref{sec:compiler}, with coordinates numbered from one in this table.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}llll@{}}\toprule
+Column & Lower leg & Horizontal & Weight \\\midrule
+$L$ & $L(7)$ & $\lb\to T_1$ & 1\\
+$F$ & $F(1,11)$ & $T_1\to T(o,i)$ or $T_1\to T(\off)$ & $1$ or $-\delta_{oi}$\\
+$P$ & $P^1(d',1,s),\ s\in G$ & $T(a,i)\to T(b,i)$ & $s_{ab}$\\
+$P$ & $P^1(d',1,\sep)$ & $T(a,i)\to T(\off)$ & $\delta_{ai}$\\
+$P$ & $P^1(d',1,s),\ s\in\Gamma$ & $T(\off)\to T(\off)$ & 1\\
+$R$ & $R(1)$ & $T(a,i)\to\rb$ or $T(\off)\to\rb$ & $\delta_{ai}$ or 1\\
+\bottomrule\end{tabular*}
+\end{center}
+The split counter must be $19\cdot7+11=144$. The first delimiter closes the matrix product against the carried input index, or $R$ closes it if no delimiter intervenes. The negative branch subtracts the identity once. No $*$ passes. With $6+4$ possibilities for $(p,c)$, the inventory is
+\[
+ \begin{aligned}
+ H&=3+2+(1+20)+(23+\underbrace{1+7+7+1+7+13}_{36})+(1+10)=96,\\
+ V&=3+8+(19+3)+64+2=99.
+ \end{aligned}
+\]
+
+\newpage
+\subsection{The binary outer frame}\label{sec:ring}
+Replace the background by the two-level background. Before adding any rows, replace every non-target active symbol $i=1,2$ by bit $2-i$ on input and output. At the target write
+\[
+ i=1+2b+c,\qquad o=1+2B+C,\qquad bc,BC\in\{00,01,10\}.
+\]
+The two letters are vertical, with $b$ at $T$ and $c$ directly above it at $A$. The new top row is $J$. Retain all horizontal transitions and weights of $T$, with the following upper legs and physical letters. For $A,J$ the table gives the complete new rules, all of weight one. Each multi-choice row is read componentwise, not as a Cartesian product.
+\begin{center}\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}llll@{}}\toprule
+Site & Horizontal & Vertical & Physical \\\midrule
+$T,L/P/R$ & unchanged & old lower leg $\to a_L/a_P/a_R$ & $1\to1$\\
+$T,F$ & unchanged, using $o,i$ & $F(1,11)\to a_F(c,C)$ & $b\to B$\\
+\addlinespace[2pt]
+$A,L$ & $\lb\to A$ & $a_L\to j_L$ & $1\to1$\\
+$A,F$ & $A\to A$ & $a_F(c,C)\to j_M$ & $c\to C$\\
+$A,P$ & $A\to A$ & $a_P\to j_M$ & $1\to1$\\
+$A,R$ & $A\to\rb$ & $a_R\to j_R$ & $1\to1$\\
+\addlinespace[2pt]
+$J,L$ & $\lb\to J$ & $j_L\to\ub$ & $1\to1$\\
+$J,F/P$ & $J\to J$ & $j_M\to\ub$ & $1\to1$\\
+$J,R$ & $J\to\rb$ & $j_R\to\ub$ & $1\to1$\\
+\bottomrule\end{tabular*}
+\end{center}
+The four $a_F(c,C)$ carry both low bits. There are two more horizontal colors and $3+4+3$ vertical colors. Thus $(H,V)=(98,109)$. No condition is imposed on an input bit pair by the background branch. In particular a target $11$ is not rotated by this body.
+
+\subsection{Locking the endpoints and reading the clock}\label{sec:clock}
+In a nonzero virtual assignment, consider a maximal horizontal segment of active sites. Horizontal colors force its row type. In a core row with ends it consists of $L,F$, zero or more $P$ and $R$, in order. An endless core row consists only of $P$: an $L$ or $R$ would require an external arrow and an $F$ requires an $L$. The presence or absence of an internal upper leg is common to the whole segment, as is that of a lower leg. On a continuing side, every vertical color preserves the column type, in particular the two ends. Hence the next segment cannot extend or contract or split. For the added rows the middle label $j_M$ forgets $F$ versus $P$ but not either end. Each $J$ has $A$ below it and each $A$ has $T$ below it. Neither can introduce a new segment or an independent origin.
+
+It follows by iteration in both directions that an active component is a product of two cyclic intervals, allowing for the moment a whole cycle in either direction. A finite horizontal segment has $R$ to enforce the alternating phases; a horizontal cycle has $P$ to do so. Losing the phase at $L,F$ therefore adds no row sequences. With vertical ends the sequence is precisely $B(CS)^{k-1}CT$ with the indicated optional pair $A,J$. Index columns starting at $x=0$. Regard $L$ as carrying flag one. After $y$ structural updates the flags are $[x\le y]$ by induction, provided the terminal flag remains zero. Just before $T$, $y=k-1$ and all except the last flag must be one. This forces width $k+1$, not merely a lower bound on width.
+
+\newpage
+\subsection{No winding component, including on thin tori}\label{sec:winding}
+An endless horizontal row with vertical ends starts from all flags zero. No flag source exists, so it cannot pass $T$. With horizontal ends but no vertical ends, successive $S$ rows inject ones through $F$ until the rightmost flag would have to be one. This violates the incoming test at $R$. If both directions are endless there are only $C,S$ rows. On a horizontal cycle the mode $p$ is constant, the carries telescope, and the strictly positive row sums satisfy $3\sum_x b_x=p\sum_x a_x$. The intervening computation leaves the digits unchanged. After a vertical period one would have $4^u2^v=3^{u+v}$ with $u+v>0$, an impossibility. These arguments use equality of individual oriented legs; they never need the two neighbors of a site along an axis to be distinct. An arrow cannot end on its own active site. Thus all surviving intervals are proper, also at circumferences one and two.
+
+\lead{Existence on every required open tape} Starting at $\lambda=1$, use $p=4$ if $\lambda<3/2$ and $p=2$ otherwise. Set $\lambda'=p\lambda/3$, again in $[1,2)$. Number the first $P$ by $x=0$ and use
+\[
+ a_x=\lfloor(x+1)\lambda\rfloor-\lfloor x\lambda\rfloor,\quad
+ b_x=\lfloor(x+1)\lambda'\rfloor-\lfloor x\lambda'\rfloor,\quad
+ c_x=p\lfloor x\lambda\rfloor-3\lfloor x\lambda'\rfloor .
+\]
+Both differences lie in $\{1,2\}$. Subtract consecutive carries to get the local equation. In fact $c_x=3\{x\lambda'\}-p\{x\lambda\}$ in fractional-part notation, so $-p<c_x<3$ and $c_0=0$. No denominator need divide the width. Conversely, for a fixed physical word the mode and the new digits are specified, so all carries are unique. Distinct digit histories do not multiply a single control amplitude.
+
+\subsection{Exclusion on a cyclic interval}\label{sec:exclusion}
+For \texttt{short}, a connected nonzero component cannot touch a proper subbody's required exterior zeros. For \texttt{ring}, the four sides $L,R,B,J$ form a connected frame of ones. If one frame meets a second body, the whole frame stays inside that body: a first step out would meet its zero guard. Projection to both axes then contains the entire first body in the second. Whenever two bodies intersect, some frame meets the other body. Indeed, start at a common point and follow a path inside one body to its frame. If the path first exits the other body, it has already met that body's frame.
+
+Suppose body $B'$ with row count $k_B$ is contained in another. A shared coordinate endpoint gives a shared side line. On it, the shorter side's end guards would hit ones of the longer side unless the intervals coincide. The perpendicular sides then force equality in the other direction as well. With no shared endpoints, both vertical guards of $B'$ lie inside the outer body in distinct columns, at most one of which is $F$. Columns $L,R$ are ones. On $P$, even the $T,A,J$ rows are one, as are $B$ and every $C$; only isolated $S$ rows may be zero. The longest possible zero run there has length one. Moreover $k_B\ge2$: after the first ask the program counter is 1 or 3, neither of which is the terminal 144, so one computation row cannot reach acceptance. The inner guard has length $2k_B+3\ge7$, a contradiction. Edge contact without overlap also places a frame one on a required zero. All interval arguments work after cutting the circle outside the containing proper interval. The proof does not depend on the values of the two target bits.
+
+\newpage
+\subsection{From a sum over virtual colors to a product of unitaries}\label{sec:blocks}
+For a fixed basis input, call a body eligible if the guard, the non-target physical checks, the computation and the legal target alphabet all pass, regardless of the numerical value of its rotation. Exclusion is a statement about these tests before summing any readout weights. Replacing one legal target by another preserves its own eligibility. If it changed any other body's test, that body or its guard would have to meet the first body. On the side of the replacement on which both are eligible this contradicts exclusion. Thus the set of eligible bodies and their control words is constant under any sequence of legal target replacements.
+
+Partition the basis into the resulting classes. In a class all non-target letters are fixed and the legal triples are independently variable. The empty active choice contributes the identity. Every subset of eligible bodies has one background completion, even with shared zeros. The diagonal checks and the stack transitions admit exactly one history per selected body; only the matrix-product paths at $T$ remain to be summed. Thus on a class with set of bodies $\mathcal E$ the operator is
+\[
+ \sum_{S\subseteq\mathcal E}\ \bigotimes_{g\in\mathcal E} K_g(S)
+ =\bigotimes_{g\in\mathcal E} Q_g,\qquad K_g(S)=
+ \begin{cases}Q_g-\id,&g\in S,\\ \id,&g\notin S.\end{cases}
+\]
+This follows by expanding the tensor product of $\id+(Q_g-\id)$ on each legal target. Classes with no eligible bodies give the identity. For each anchor and size define one gate, block diagonal in its control word and identity on ineligible states. Its support lies in the guarded body. The class decomposition proves commutativity of all these gates, even when the geometric supports overlap but activation is mutually exclusive. No restriction to an encoded input space has been made.
+
+\lead{Changing the two extreme guards} Work on a torus with both circumferences more than twice the corresponding bounding-box spans plus two. Fill the complement of one eligible body with zeros. In \texttt{short} an added site joins the component and makes it nonrectangular. In \texttt{ring} each of the two exterior columns contains at most one new one, hence cannot contain a vertical side. The two vertical sides of any proposed frame must lie in the original horizontal extent and within its vertical extent. Nor can a horizontal side run the long way around through the empty columns. The proposed body must therefore be inside the original. For such a body, changing outside zeros to ones cannot improve a zero-guard test. No distinct internal body was possible before the flips, and the original now fails. This works simultaneously for all three legal target values.
+
+In the four control sectors $00,01,10,11$ the actions on the target are consequently $Q,\id,\id,\id$. Starting in $00$, applying $X_w$ before $\alpha(X_z)$ gives $\ket{11,v}$, whereas the reverse order gives $\ket{11,Qv}$. This proves \eqref{eq:guard}, including its sign. The two guard flips are site matrices, not operations on an encoded logical pair. In particular a local approximation $B$ at $z$ of error $\eps$ would give
+\[
+ \norm{[\alpha(X_z),X_w]}=\norm{[\alpha(X_z)-B,X_w]}\le 2\eps
+ \quad\text{when } d_\Lambda(z,w)>r.
+\]
+The chord bound thus has a strictly positive margin throughout the stated interval. For the geometric upper bound, the $\ell^1$ diameter is the maximum span over the four linear functions $\pm x\pm y$. Each loses one unit at each extreme relative to the bounding box. The opposite guards used above attain the resulting span. Shared guards on a smaller torus cannot increase it.
+
+\newpage
+\subsection{Comparison encoding with one row per instruction}\label{sec:old}
+For reproducibility we give the differences defining \texttt{old}. Retain the background and row order but use $q=21h+l$ with $0\le h<7$, $0\le l<21$. Both phases are explicit everywhere. There is no $*$. Each vertical color has a digit $a\in\{1,2\}$ and a flag $r$, except where fixed:
+\begin{center}\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lll@{}}\toprule
+Color & Restriction & Count\\\midrule
+$L^f(h)$ & $a=r=1$ & 14\\
+$F^f(a,r,l)$ & warm: unrestricted $a,l$; cold: $a=1$, $l=0$ for $f=0$, $l=1,3$ for $f=1$ & 87\\
+$P^f(a,r,s)$ & $s\in\Gamma$ & 56\\
+$R^f(a)$ & $r=0$ & 4\\\bottomrule
+\end{tabular*}
+\end{center}
+\lead{Initialization and arithmetic} Row $B$ uses phase zero, all digits one, $h=l=0$, tape filled with $\sep$ and flag one only at $L$. The horizontal colors are as before. Each $S$ converts phase one to zero. At $L$ replace $S_1$ by $S_1(p)$ with $p=2,4$, pass $h$ and set the implicit carry to $p-3$. At $F$ require $p=4$ for old digit 1 and $p=2$ for 2. Update the digit to physical $b\in\{1,2\}$, keep $l$, set the flag to one and send $S(p,p-3+pa-3b,r)$. Use the same $P$ update as before. At $R$ consume $S(p,c,0)$, set the new digit to physical $b$ and still require $-p<c+pa-3b<3$. Every incoming and outgoing carry is in the indicated range. The floor construction now begins at $L$, so the first digit stays one and the second selects precisely the specified mode.
+
+\lead{Direct addressing} At $C$ retain all $7^2$ high pairs, change phase zero to one and preserve all digits and flags. Use the same successor and symbol rules at $F$ with the new radix and the stated vertical domains; without a mark step, every stack operation emits $K_{j,\sigma,b}$. Low-digit aliases on cold input away from $h=0$ cannot occur above $B$. Ask emits $I_c$ as before. For $j>1$ the color $K_{j,\sigma,b}$ copies $s\in\Gamma$ and decrements $j$ by $[s=\sep]$. For $j=1$ apply the $\ex(\sigma,b)$ rule on the current cell immediately. No separate $Z_0$ color is needed. The $I_c,D,E$ and terminal tests are unchanged. Here $b\in A_j$ for push, $b\in A_j\cup\{\sep\}$ for pop. These lists are nested in the right direction for countdown. This gives $3\cdot13+4\cdot 5+3=62$ addressing colors.
+
+\lead{Readout} At $T$ the target moves to $L_0$. Let $(h_*,l_*)=(6,18)$ be the digits of 144. Require $L^1(h_*)$ and send $T_1(o,i)$ with weight one or $T_1(\off)$ with weight $-\delta_{oi}$. At $F$ require $F^1(a,1,l_*)$ and copy $T_1(m)$ to $T(m)$ with physical one. Use the previous $P,R_0$ readout, ignoring the last digit. All upper legs are $\ub$. Thus
+\[
+ H=3+2+(2+20)+(49+62+15)+(10+10)=173,\qquad V=3+14+87+56+4=164.
+\]
+The same flag and positive-sum arguments exclude winding, and the nonzero-component proof gives the same exact-radius formula. The target position does not enter the two-guard argument.
+
+\lead{Where the savings occur} Moving the target from $L$ to $F$ saves nine first-edge readout colors. The largest horizontal savings come from restricting the high-digit pairs and separating delimiter counting from letter transport. The latter replaces $62+15$ ordinary computation colors by 36. In the vertical direction, the extra marked letter costs eight tape colors, but dropping the phase at $L,F$ and confining arithmetic to $P$ more than pays for it. The price is additional rows, not a larger physical alphabet. In particular the two descriptions need not realize their largest gates at the same geometric scale.
+
+\newpage
+\subsection{Six-site subdivision of the comparison table}\label{sec:six}
+In \texttt{six} subdivide only active vertices of \texttt{old}, using the bit background on the actual lattice. An old physical symbol $i=1+2b+c\le3$ becomes \texttt{11bc01} from bottom to top, and $o=1+2B+C\le3$ becomes \texttt{11BC01}. Neither bit pair may be 11. There is no global choice of origin. For an active entry $(l,r;d,u;i,o)$ of weight $v$, let side class $s$ be $L$ at a left exterior, $R$ at a right exterior and $M$ otherwise. Set $d_*=d$ internally and $(d,s)$ at the exterior; define $u_*$ likewise. Internal colors already determine their class. At offset $p\ne2$, $H_p(s)$ means a pair of legs: the left is $\lb$ for class $L$ and $m_p$ otherwise; the right is $\rb$ for class $R$ and $m_p$ otherwise. The five colors $m_p$ are distinct and new.
+\begin{center}\small\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}clllc@{}}\toprule
+Offset & Horizontal pair & Bottom $\to$ top & Physical & Weight\\\midrule
+0 & $H_0(s)$ & $d\to (0,d_*)$ & $1\to1$ & 1\\
+1 & $H_1(s)$ & $(0,d_*)\to(1,d_*)$ & $1\to1$ & 1\\
+2 & $(l,r)$ & $(1,d_*)\to(2,u_*,c,C)$ & $b\to B$ & $v$\\
+3 & $H_3(s)$ & $(2,u_*,c,C)\to(3,u_*)$ & $c\to C$ & 1\\
+4 & $H_4(s)$ & $(3,u_*)\to(4,u_*)$ & $0\to0$ & 1\\
+5 & $H_5(s)$ & $(4,u_*)\to u$ & $1\to1$ & 1\\\bottomrule
+\end{tabular*}
+\end{center}
+Take a \emph{set} of relay entries at offsets other than 2, not a multiset weighted by the number of old vertices using them. Only the central rule sums original weights. Five new horizontal colors give 178. Each intermediate vertical interface carries at most 161 internal or three exterior-class labels, with four possibilities for $(c,C)$ on the central interface. Reserving $164+(1+1+4+1+1)164=1476$ vertical colors suffices. Adjacent active sites synchronize the horizontal offset; in a column there is no intermediate endpoint. A vertically endless cycle has circumference divisible by six and contracts to a forbidden endless macro-cycle.
+
+\lead{Synchronization from physical bits} Consider a guarded concatenation of codewords in one column. A different start inside it cannot occur at offset 0 of a later word or at offset 1 or 2, since the preceding bit is one. Offset 3 has next bit zero; offset 4 is zero. From offset 5 either the following guard prevents the prefix \texttt{11}, or the prospective last bit is offset 4 of the next word and is zero. On a circle, of two intersecting proper intervals at least one starts in the other. Their starts therefore agree; a shorter interval would put its end guard on the first one of the next word. Thus overlapping column intervals coincide. The row of initial ones and its two side guards now force the same horizontal interval. Vertical contact hits a first one, and at horizontal contact the initial one of at least one overlapping vertical interval hits a side guard. As in Section~\ref{sec:blocks}, legal target replacements preserve all eligibility tests.
+
+In the isolated-guard experiment, an exterior column with one extra one contains no codeword. A column inside has a unique complete guarded interval. Thus the guard argument applies without assuming that arbitrary exterior words are encoded. Here $h=6(2k+1)$, and the exact diameter is $k+h+1=13k+7$, not the full box span $13k+9$.
+\clearpage
+\section{Causal cuts and the quantifiers in the decision problems}\label{app:tests}
+\subsection{An open-input derivation of the cut identity}\label{sec:caps}
+Use the partition of \eqref{eq:cut} and write $n_X=\dim\mathcal H_{X_0}$ and $n_Y=\dim\mathcal H_{Y_0}$. There is no need to minimize the decomposition of $U$. For input matrices $P,Q$ on the two sides, define
+\[
+ \begin{aligned}
+ L_{st}(P)&=\Tr_a(V_s P V_t^\dagger), & R_{st}(Q)&=\Tr_b(W_s Q W_t^\dagger),\\
+ c_{st}&=\Tr(W_sW_t^\dagger)/n_Y, & d_{st}&=\Tr(V_sV_t^\dagger)/n_X .
+ \end{aligned}
+\]
+The ket index is $s$ and the bra index is $t$ on both sides. For example, $c_{st}$ is the sum of $(W_s)_{oi}\overline{(W_t)_{oi}}$ over both physical indices divided by $n_Y$. This is exactly the result of closing the opposite output and feeding that input a normalized identity. The two halves capped in this manner give
+\[
+ \begin{aligned}
+ \Phi(P)&=\sum_{s,t}c_{st}L_{st}(P)=\Tr_{aY_0}U(P\otimes\id/n_Y)U^\dagger,\\
+ \Psi(Q)&=\sum_{s,t}d_{st}R_{st}(Q)=\Tr_{X_0 b}U(\id/n_X\otimes Q)U^\dagger.
+ \end{aligned}
+\]
+The uncapped contraction with only buffer outputs traced gives $\sum_{s,t}L_{st}(P)\otimes R_{st}(Q)$. Product matrices span the entire input space. Equating these contractions therefore means equality of maps, not that the output on every entangled input must factorize.
+
+For a unitary both marginal maps preserve trace. Take adjoints of the product identity and insert the identity first on $B$, then on $A$. This gives $\alpha(O_A)=\Phi^*(O_A)\otimes\id$ and $\alpha(O_B)=\id\otimes\Psi^*(O_B)$. Conversely, given the two support inclusions, normalized partial traces force these very factors. Multiply the two equations using unitarity and extend from product matrices by linearity. This proves \eqref{eq:cut}. Neither injectivity of the tensor nor invertibility of a cap entered the argument. The use of unitarity is essential: the site filter $\operatorname{diag}(7/5,1/5)$ has normalized squared Hilbert--Schmidt norm one. Its tensor powers pass the product-map identity but are not unitary.
+
+For the radius test take $X_0=N_r(A)$, $B=\Lambda\setminus N_{2r}(A)$ and $Y_0=\Lambda\setminus X_0$. Then $N_r(B)\subseteq Y_0$. Exact locality gives both inclusions; conversely testing all singletons $A$ suffices for the first inclusion to give the radius. If only nonempty separated regions are allowed, test first on sufficiently large tori and apply the next argument. It is not enough to test some cuts leaving sites uncovered.
+
+\subsection{Exact identities descend to all positive circumferences}\label{sec:descent}
+If $\Tr C^k=\Tr D^k$ for all sufficiently large consecutive integers $k$, the same equality holds at $k=1$. Combine distinct nonzero eigenvalues $\lambda_j$ of the two finite matrices, with differences of algebraic multiplicities $m_j$. The vanishing sums $\sum_j m_j\lambda_j^{K+i}$ for $i=0,\ldots,s-1$ and $s$ distinct eigenvalues form a Vandermonde system. Hence every $m_j\lambda_j^K=0$. No diagonalizability is needed. This trace-power argument is also useful in the theory of matrix product states~\cite{DeLasCuevas2017}.
+
+\newpage
+For one axis, fix the other circumference and repeat a physical input and output word $k$ times around the first axis. A matrix element of $U^\dagger U$ on these words is a trace of the $k$th power of the transfer matrix for one block. Indeed all legs within a block are contracted except the two matching cross sections. The identity has the same description, with a scalar transfer. Thus all sufficiently large sizes imply the identity at the original size. Descend one axis at a time, keeping the others large until their turn.
+
+For an exact radius take base points $z,w$ at distance greater than $r$. In the $k$-fold cover place a copy of $O_z$ at every lift of $z$ and a copy of $P_w$ at every lift of $w$, taking products $O^{[k]},P^{[k]}$. Projection cannot increase distance, so every pair of opposite lifts is still too far apart. Unitarity and multiplicativity give
+\[
+ U_k^\dagger O^{[k]} U_k P^{[k]}=P^{[k]}U_k^\dagger O^{[k]} U_k
+\]
+for large $k$. Matrix elements between repeated basis words are again trace powers on both sides. Descending to $k=1$ and iterating over axes includes the thin tori. The argument neither descends an inequality nor works from an arbitrary subsequence of sizes, such as only even circumferences.
+
+\subsection{Finite-volume decisions over real closed fields}\label{sec:rcf}
+Fix $\Lambda,z,r$. Construct $U$ by the finite rational contraction. Split each variable matrix entry into its real and imaginary parts. For $s\ge0$ the predicate $\norm{M}\le s$ is equivalent to $s^2\id-M^\dagger M\succeq0$, expressed by nonnegativity of all principal minors. They are real polynomials after splitting the entries. For a rational or real algebraic $s$, the statement
+\[
+ \forall O\quad \norm{O}\le1\ \Longrightarrow\
+ \exists B\quad\norm{U^\dagger O_z U-B\otimes\id_{N_r(z)^c}}\le s
+\]
+is therefore decidable by quantifier elimination for real closed fields. Here $B$ ranges over matrices on the ball; a real algebraic coefficient can be given by its polynomial and an isolating interval. The same reasoning applies to two universally quantified tests of a commutator. There is no assertion about the efficiency of either contraction or quantifier elimination.
+
+For an arbitrary fixed computable $\eps$, equality with the threshold need not be decidable by evaluating approximations. Instead first reject any nonunitary finite volume. When $U$ is unitary and $\norm{O}\le1$, the zero approximant already has error at most one. A best approximant exists: one can minimize on the compact ball $\norm{B}\le2$, since larger norms cannot improve the error. If \eqref{eq:approx} fails, some $O$ thus has minimum error strictly greater than $\eps$. There is a rational $s>\eps$ at which the finite-volume statement still fails. Conversely each such rational failure is a failure at $\eps$. Enumerate the rationals, certifying $s>\eps$ from a converging sequence of rational intervals, and dovetail the finite tests over sizes and sites. This enumerates exactly the violations, including at $\eps=0$.
+
+Thus a fixed layer is co-recursively enumerable, uniformly in the input radius. The universal integer quantifier in the definition of $\Sig$ can ask that the enumeration has not produced a violation within the first $b$ steps. No computability of a witness observable is needed. The lower bound applies without a computability restriction on the threshold, but the upper-bound assertion is for computable thresholds.
+
+\newpage
+\subsection{Dyadic decay and a radius supplied as data}\label{sec:dyadic}
+If \eqref{eq:lr} holds, choose positive integers $a,b$ with $2^a\ge C$ and $(\log 2)/b\le\mu$. Then \eqref{eq:dyadic} holds. Conversely use $C=2^a$ and $\mu=(\log 2)/b$. At integer distance $s$ the new right side is the unique positive root of $x^b=2^{ab-s}$, an algebraic comparison even for negative $ab-s$. This is an exact change of the existential quantifier, not a numerical approximation to an exponential. For computable real parameter names one can find strictly looser integers by interval search. Beyond $ab$ the new bound is less than one. A cutoff at this threshold is not a strict support bound.
+
+If the radius in \eqref{eq:approx} or the pair in \eqref{eq:dyadic} is part of the input, the resulting language is co-recursively enumerable complete, even with fixed tensor shape. For hardness, compile a program $e$ silent until a given computation halts and then pulsing forever. Enumerate all $j+t<e$, simulate $j$ through instruction $t+1$, and for each pulse found run all finitely many allowed choices of $u$ to completion. Compute the maximum of their guarded diameters, defaulting to $R_e=0$ if none occur. This finite procedure does not test whether $e$ halts. If the simulated computation never halts, $r=R_e$ and $(a,b)=(R_e+1,1)$ suffice by \eqref{eq:selector}. Otherwise the unbounded amplified witnesses defeat every finite choice. This reduces nonhalting to the supplied-bound tests. It does not contradict finite generation at \emph{fixed} exact radius.
+
+\subsection{A periodic-chain contrast}\label{sec:chain}
+In one dimension the local matrices $E_{ij}$ of $U^\dagger U$ have size $q=D^2$. All nonempty words must have trace $\prod_s\delta_{i_sj_s}$. This is decidable: span nonempty products of $E_{ij}\oplus\delta_{ij}$ by repeated right multiplication until the span stabilizes, in dimension at most $q^2+1$, and test the difference of the two block traces. Assume this holds and change physical basis to the identity component $E$ (normalized trace) and traceless components $F_i$. Then $\Tr E^n=1$ for $n\ge1$, and any word containing some $F_i$ has zero trace.
+
+The ideal $\mathcal I$ spanned by words containing an $F_i$ consists of nilpotent matrices: every positive power of any of its elements has zero trace. It has a nonzero common kernel. Indeed, if nonzero, choose $A\in\mathcal I$ of least positive rank. Then $ASA=0$ for all $S\in\mathcal I$, since equal nonzero rank would make $AS$ surjective on $\operatorname{im}A$, contradicting nilpotence. For nonzero $v\in\operatorname{im}A$ either $\mathcal I v=0$ or one applies induction to the invariant proper subspace $\mathcal I v\subseteq\ker A$. The common kernel is $E$-invariant. Choose an eigenvector there and induct on the quotient. In the resulting basis all $F_i$ are strictly upper triangular and $E$ is upper triangular with just one nonzero diagonal entry, equal to one by its trace powers.
+
+Cut the transfer trace at the insertion for $U^\dagger O_z U$. Everywhere else matrix indices can only increase weakly, with at most $q-1$ strict increases. Staying put is possible only in the unique diagonal slot of $E$. A traceless insertion farther than $q$ from the cut in both directions would require a stay on each side and a strict increase between them. Hence its coefficient vanishes. This gives the uniform bound $D^2$ for a periodic chain without any boundary assumptions beyond the periodic trace.
+
+\subsection{Why rational rotations matter at fixed shape}
+For two equal-shaped tensors, use the real and imaginary parts of the differences of their physical matrix elements on all tori as polynomials in both tables. As in Section~\ref{sec:scope}, finitely many tests determine physical equality. If all entries are integers and every contraction is unitary, every finite operator is a signed permutation: an integral column of squared length one has only a single entry $\pm1$. The finite tests can then see only finitely many distinct families. The same holds for real diagonal unitary families. Thus merely allowing large integers or diagonal signs at fixed shape would not give the infinite collection of actions needed here. The nondiagonal rational rotations avoid this obstruction.
+\clearpage
+\section{Exact covariance for the two compact encodings}\label{app:probe}
+\subsection{Uniform tails and the thermodynamic limit}\label{sec:tail}
+Let $G$ denote one of the commuting gates of Section~\ref{sec:blocks}. If $\Pi$ tests just the mandatory bottom row and its lower guard, then $G-\id=(G-\id)\Pi$. Both encodings have a bottom row of ones. On a purification of any $\rho^{\otimes\Lambda}$, with the purifying factors left untouched,
+\[
+ \norm{(G-\id)\Psi}\le2\norm{\Pi\Psi}=2(p_1p_0)^{(k+1)/2}\le 2^{-k}.
+\]
+This uses no independence of different gates. For an expectation at a fixed set of $s$ sites, cancel all gates whose supports miss that set. For each remaining $k$ there are at most $s(k+3)(2k+5)$ possible anchors, by translating a bounding box over each site. On a torus some translates can coincide, which only decreases the bound. Factor out the retained gates and telescope the product of the deleted ones as a sum of terms $G_1\cdots G_{i-1}(G_i-\id)$. Every difference now acts directly on $\Psi$. An expectation of norm at most one changes by at most twice the vector error. The error is bounded by
+\[
+ 2s\sum_{k>L}(k+3)(2k+5)2^{-k} .
+\]
+After truncation the range is at most $3L+4$. For two measured sites a distance $s_0>2(3L+4)$ apart, the two pulled-back observables have disjoint supports and their expectation factors. For instance $L=\lfloor s_0/12\rfloor$ suffices for $s_0>16$. Apply the expectation estimate to the product and each factor, absorbing the polynomial into a slightly slower exponential. This proves a uniform exponential covariance bound. For fixed $\rho$ and fixed sites each truncated expectation also stabilizes on sufficiently large tori, since only finitely many bounded supports occur. The uniform tail proves convergence without interchanging uncontrolled infinite products.
+
+\subsection{The probability expansion}\label{sec:prob}
+Use the pure input of Section~\ref{sec:ti}. Write $P_0(y)$ for its product basis probability, everywhere positive. For an anchor and size $g$ on a finite torus, fix all non-target letters. On an eligible target triple let $v$ be the three input amplitudes from its target site or pair, without conditioning on the triple. For the target label $a$ in $y$, put
+\[
+ D_g(y)=\frac{|(Q_gv)_a|^2}{|v_a|^2}-1,
+ \qquad P_{\rm out}(y)=P_0(y)\prod_g(1+D_g(y)),
+\]
+setting $D_g=0$ on all ineligible or identity blocks. The second equality follows by applying the classwise product of rotations to the amplitudes \emph{before} squaring. In the binary case the fourth label $11$ is omitted from the triple and contributes no change. Grouping all control words for $g$ is essential.
+
+For fixed outside letters the sum of $D_g$ over the triple with weights $|v_a|^2$ vanishes by orthogonality. On that same triple all other factors are constant in $a$, since they are either always ineligible or independent of this target. Thus every term of the expanded product with an unmeasured target sums to zero. At most one factor survives in a one-site increment and at most two in the joint expectation at our two sites. This cancellation, not just positivity of certificate probabilities, reduces the covariance calculation to the single-body increments and their geometric compatibility.
+
+\newpage
+\subsection{Positivity after summing the target offsets}\label{sec:gains}
+For a fixed site on the plane define $A_k$ by summing $\mathbb E_0[f_zD_g]$ over $g$ with $k$ computation rows and target containing $z$. Each expectation uses only finitely many letters. For qubits there are two translations; by translation invariance we may instead hold the anchor fixed and sum the changes at its two target sites. Every eligible non-target control pattern contributes its positive product probability times the increment on the legal triple. We now number its coordinates $0,1,2$.
+
+For four levels $v=(3,\ii,\ii)^{\mathsf T}/\sqrt{12}$. Since $f_4$ measures the complement of physical level 1, the increment for a rotation $Q$ is
+\[
+ \frac{9-9Q_{00}^2-(Q_{01}+Q_{02})^2}{12}
+ \ \ge\ \frac7{12}(1-Q_{00}^2).
+\]
+For two bits $v=(9,3\ii,3\ii)^{\mathsf T}/10$ on $00,01,10$. The sum of the two projectors counts excitations, hence on this triple it is zero on $00$ and one on the other two labels. The summed increment is
+\[
+ \frac{81-81Q_{00}^2-9(Q_{01}+Q_{02})^2}{100}
+ \ \ge\ \frac{63}{100}(1-Q_{00}^2).
+\]
+Both estimates use $(Q_{01}+Q_{02})^2\le2(1-Q_{00}^2)$ and reality of $Q$. The phase $\ii$ removes the cross term with $Q_{00}$. Neither estimate requires the two bit increments to be individually positive.
+
+\lead{The axis cannot be preserved} Suppose $|Q_{00}|=1$. Then $Q$ preserves the unoriented axis of $X$, so $QXQ^{-1}=X^{\pm1}$ in $SO(3)$. By freeness this is a word identity. Strip maximal initial and final powers of $X$ from the reduced word for $Q$. A remaining nonempty word starts and ends with $Y^{\pm1}$, so its conjugation of $X$ retains those letters and cannot give a pure power of $X$. Thus $Q\in\langle X\rangle$. The case $j+t=0$ does not accept because the empty program has no pulse. Every accepted word has therefore undergone at least one commutator substitution. Its two exponent sums after substituting $Z=X^e$ vanish, also after taking a positive power. A power of $X$ with zero exponent sum is the identity. This proves $|Q_{00}|<1$ for every nonidentity accepted rotation, including the exceptional indices in \eqref{eq:selector}.
+
+It follows that $A_k>0$ exactly when a nontrivial certificate exists at that size. If there is one, the open arithmetic construction gives a control pattern of positive probability. Conversely the absence of such a pattern makes every corresponding $D_g$ identically zero. The sum $A=\sum_k A_k$ converges absolutely by the bottom-row probability bound, or by Section~\ref{sec:tail}.
+
+\subsection{Sparsity of the occupied widths}\label{sec:gaps}
+For fixed $e$ there are finitely many pairs $j+t<e$, each with finitely many budgets. For every other nonidentity certificate $j=e$. Its final stack contains $2^u\ell$ letters, where $\ell\ge 2^{j+t}$. Hence $k\le N$ implies $u+j+t\le\log_2 N$. There are at most $O((1+\log N)^2)$ pairs $(t,u)$ satisfying this, and each fixes the row count. Thus the set of nontrivial widths has density zero. In particular there is an unbounded sequence of $r$ with $A_{r-2}=0$, without any need for an algorithm that locates all the gaps.
+
+\newpage
+\subsection{The shared strip and the sign of the connected correlation}\label{sec:joint}
+First truncate to $k\le L$, and take the torus large enough that all bodies affecting $z=(0,0)$ or $w=(r,6)$ and their guards embed in the plane with no unintended intersections. Take $r\ge4$. A body targeting either measured site has that site in column $F$, at horizontal offset one from its left boundary. In \texttt{short} that target is on the top row. In \texttt{ring} it is one or two rows below the top. Thus the second measured site is above the first body's entire guarded support, and the first site lies strictly left of the second body's guarded support. The vertical projections of the \emph{bodies} overlap: the second one reaches down at least $2k'$ rows from its target, where its own count $k'\ge10$ by Section~\ref{sec:invariants} and the non-push count. These statements hold for every combination of the two bit offsets.
+
+The left boundaries differ by exactly $r$. If the first body has count $k$, its right boundary lies $r-k$ columns to the left of the second body's left boundary, with the difference understood as signed. The pair term in the expansion of Section~\ref{sec:prob} consequently has three possibilities:
+\begin{center}\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lll@{}}\toprule
+First count & Geometry & Pair contribution \\\midrule
+$k\le r-3$ & disjoint guarded supports & product of the increments\\
+$k=r-2$ & one possible common guard column & common zeros counted once\\
+$k\ge r-1$ & bodies touch or overlap & zero by exclusion\\\bottomrule
+\end{tabular*}
+\end{center}
+For example, if the common strip consists of $s$ sites, independent multiplication charges its zero probability twice instead of once and would miss a factor $p_0^{-s}$. The geometry need not give the same $s$ at both target offsets. At a gap, positivity from Section~\ref{sec:gains} implies not just a zero net increment but the absence of every nonzero $D_g$ at $k=r-2$. That is why one can omit the middle case in \eqref{eq:cov}.
+
+Let $m_0=\langle\psi_d,f_d\psi_d\rangle$ and $A^{(L)}=\sum_{k\le L}A_k$. Each marginal is $m_0+A^{(L)}$. A single-factor contribution to the joint expectation is its one-site increment times $m_0$, since the other site is outside its support. For a pair there is one factor at each site; no ordering factor of two arises. For $A_{r-2}=0$ the table gives
+\[
+ \langle f_z f_w\rangle_{L}=m_0^2+2m_0 A^{(L)}+
+ A^{(L)}\sum_{k\le\min(L,r-3)}A_k .
+\]
+Subtracting $(m_0+A^{(L)})^2$ leaves $-A^{(L)}\sum_{r-1\le k\le L}A_k$. For fixed $r$ take arbitrarily large tori, then remove the truncation using the uniform expectation estimate. This proves \eqref{eq:cov} with a genuine two-variable size limit. Infinite pulses imply an unbounded set of occupied sizes and hence a strictly positive tail sum at every finite $r$. At each gap a sufficiently large finite torus then has strictly negative connected covariance. There is no claim that one can resolve these numbers with any fixed experimental tolerance.
+
+The finite-side converse needs no thermodynamic limit. Exact range $R$ places the two conjugated projectors in disjoint balls whenever $d_\Lambda(z,w)>2R$. Product expectations factor there on every torus. Together with the finite-volume algebraic tests, these two arguments give precisely the uniform finite-size language in Theorem~\ref{th:probe}.
+\clearpage
+\section{Exact finite checks and reproducibility}\label{app:checks}
+\subsection{Reconstructing the arrays}\label{sec:checktables}
+The companion runs offline in one Python process using the standard library. Its numerical core uses integers, rational fractions and pairs of real and imaginary components. There are no floating-point tolerances. The default command and two optional examples are
+\begin{verbatim}
+python3 -I -B verify.py
+python3 -I -B verify.py --dump pc 1
+python3 -I -B verify.py --dump ring 1
+\end{verbatim}
+The last two commands write JSON Lines to standard output: index, label and instruction for \texttt{pc}, or $[l,r,b,t,i,o,\text{numerator},\text{denominator}]$ for \texttt{old}, \texttt{six}, \texttt{short} and \texttt{ring}. The last argument is the program number, unused in the instruction listing. Color tags are strings or arrays. A vertical register records column, phase, digit, flag and datum, with phase $-1$ when suppressed. For a common numbering across instances one can number colors by first occurrence in the $e=1$ dump separately in each direction, reserving any remaining indices for zeros. The only varying coefficients are on matrix-letter transitions for $Z,z$.
+
+\lead{Production tables} The function \texttt{compile\_table} expands the rules. For the compact encodings \texttt{compact\_crosscheck} independently generates a second dictionary: it uses the explicit high-pair lists, inverts the shifts by specifying both tape symbols, and enumerates both carries before imposing their difference. At $e=0,1,2$ the two dictionaries agree on all keys and weights. The function \texttt{audit\_cpu\_table} compares the decoded instructions separately for $r=1$ and $r=0$. It reconstructs the three deleted high-digit aliases from the unrestricted instruction relation and checks the two unique initialization entries that rule them out. For the subdivided table \texttt{invert\_six} checks every relay and recovers the macro-table. The resulting counts at $e=1$ are
+\begin{center}\small
+\begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Table & Nonzero entries & Used $(H,V)$ & Reserved $(H,V)$ \\\midrule
+\texttt{short} & 2426 & $(96,99)$ & $(96,99)$\\
+\texttt{ring} & 2434 & $(98,109)$ & $(98,109)$\\
+\texttt{old} & 3652 & $(173,164)$ & $(173,164)$\\
+\texttt{six} & 4480 & $(178,994)$ & $(178,1476)$\\\bottomrule
+\end{tabular*}
+\end{center}
+\lead{Independent histories} The stack interpreter at $(j,t,u)=(1,0,2)$ takes 415 instructions before acceptance and 722 computation rows with marking. The verifier reconstructs the two vertical boundaries and physical word of each row, then sums over its horizontal colors, including the nine input/output choices at the top. This is not an exhaustive physical contraction of the large body. Short tapes are also tested by summing all possible outputs. Separate tests cover all 16 generator pairs modulo five, 105 selector instances, amplification, product witnesses, and the clock. Periodic masks with counts two through six detect a forced bit conflict in all 8,795 distinct tested contacts or overlaps.
+
+\lead{Cut checks} All input matrix units are tested for a cyclic shift and a nonorthogonal gauge, comparing caps to separately contracted normalized marginals. A directed exclusive-or example has 32 mismatches. A nonunitary filter passes the cut test, as it must. These are finite checks of the distinction in Section~\ref{sec:caps}.
+
+\newpage
+\subsection{Open physical legs and a full Gram calculation}\label{sec:gram}
+For small positive instances replace only the controller, using radix two for the following five states in the displayed order:
+\begin{verbatim}
+time ?(load,stop)   load +W:Z:pulse   pulse ?(ready,stop)   stop -W{}   ready !
+\end{verbatim}
+Both asks must choose yes. The controller uses one stack and accepts after three computation rows, with a single tape cell. A push can discard its trailing delimiter, and readout can terminate at $R$. At $e=2$, $Q=X^2$ has two diagonal entries $-7/25$ and the squared guard chord is $64/25$.
+
+The routine \texttt{trace\_tiny} closes the legs directly at all four combinations of circumferences one and two. With either direction self-contracted, removing the vacuum loop leaves a directed graph with no cycle, tested by repeatedly removing edges without successors. This checks all remaining one-site-thick tori for these controllers.
+
+For the positive sizes, first use the component and no-winding lemmas. The routine \texttt{panels} starts at exterior arrows and eliminates every internal horizontal and vertical index, keeping all physical input and output indices open. It prescribes no row sequence, computation, code phase or sign. A separate enumeration by prefix carry inequalities and the known three-step program checks the entire sparse result. At the minimal positive size at most one body fits. The routine \texttt{close\_torus} contracts the actual background entries receiving opposite arrows on the same row or column, sums over the free corner, and includes every translation across both seams.
+
+Write the resulting real matrix as $U=\id+\Delta$. Indexing the sparse correction both by columns and by rows, \texttt{full\_gram} computes every entry of
+\[
+ U^{\mathsf T}U-\id=\Delta^{\mathsf T}+\Delta+\Delta^{\mathsf T}\Delta .
+\]
+The difference vanishes. Off the union of row and column supports the action is exactly the identity, so the check is on the whole Hilbert space, not just the legal words. The last column below gives the measured radius on the minimal torus and the sharp radius on a larger torus without shortcuts. On the latter, \texttt{large\_seam} tests all candidate translations for the four guard inputs; it does not enumerate that larger matrix.
+\begin{center}\small
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lcrrc@{}}\toprule
+Table & Minimal $(m,n)$ & Panel entries & Nonzero $\Delta$ columns & Radii\\\midrule
+\texttt{short} & $(5,8)$ & 32 & 2560 & $6,11$\\
+\texttt{ring} & $(5,10)$ & 32 & 1600 & $7,13$\\
+\texttt{old} & $(5,8)$ & 16 & 1280 & $6,11$\\
+\texttt{six} & $(5,43)$ & 16 & 3440 & $23,46$\\\bottomrule
+\end{tabular*}
+\end{center}
+The minimal-torus commutator is evaluated from the full correction and its transpose at graph diameter. The tests also flip the last ask, which must remove that correction. In \texttt{marked\_toy}, an extra push onto stack 2 forces a mark and search. The $6\times13$ body has 368 panel entries; the $7\times14$ periodic correction has 36,064 nonzero columns and zero Gram difference. Incorrectly accepting an unfinished search gives 68 premature entries on a $5\times11$ body. Checking the intended action matters: removing all legal computations could leave an identity operator with a perfect Gram test.
+
+\newpage
+\subsection{A two-width test of the covariance identity}\label{sec:twowidths}
+In \texttt{ti\_toy} first replace the pushed letter by $Y$. On an $8\times13$ torus two $4\times9$ bodies cannot coexist. The verifier applies the open-panel correction to the amplitudes of $\psi_2^{\otimes\Lambda}$, adds the identity amplitude, then takes the squared modulus. Each zero guard is weighted by its physical probability; exterior variables not tested are integrated out. Summing all translates at $(0,0)$ and $(4,6)$ yields the same positive marginal gain $g$ and connected covariance $-g^2$ without using \eqref{eq:cov} to generate the distribution.
+
+For the second test, \texttt{ti\_two\_widths} branches at the first ask of a single controller. The short path pushes $Y$ and reaches the final ask. The other pushes $Y$ and then $X$, passes one more ask and reaches the same final ask. The latter top-to-bottom word is $XY$, which changes both target offsets. Contracting all panels through $6\times13$ gives 768 nonzero entries at exactly the sizes $4\times9$ and $6\times13$, with counts $k=3,5$. For each size, \texttt{ti\_changes} again adds amplitudes before squaring them. Denote the resulting summed gains by $a=A_3>0$ and $b=A_5>0$. A second check resolves each gain by target position. For $Y$ the increments are $(a,0)$. For $XY$ the two amplitudes on $01,10$ are $(144+9\ii,-108+87\ii)/250$ after the rotation. Subtracting their initial probabilities gives the ratio of bit increments $189:211$ in bottom-to-top order. The contraction gives exactly $(189b/400,211b/400)$.
+
+On a $23\times31$ torus join the signed changes at each pair of possible target offsets by constructing the actual periodic body and guard sets. Unmeasured targets sum to zero. When a body hits the other guarded body, the pair term vanishes. Otherwise divide the product of the changes by $(9/10)^s$ for $s$ common guard sites. This calculation uses set intersections, not the predicted thresholds in $r$. The tests are
+\begin{center}\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}cll@{}}\toprule
+$r$ & Geometry of the first body & Check on the covariance \\\midrule
+4 & both counts excluded & $-(a+b)^2$\\
+5 & count 3 shares zeros & differs from $-(a+b)b$\\
+6 & count 3 disjoint, 4 absent, 5 excluded & $-(a+b)b<0$\\
+7 & count 5 shares zeros & differs from zero\\
+8 & both counts disjoint & zero\\\bottomrule
+\end{tabular*}
+\end{center}
+In particular the gap case simultaneously tests a nonempty independent part and a nonempty excluded part of the sum. At the two neighboring separations the missing-width assumption is deliberately violated. Treating shared guards as independent gives an incorrect answer at both.
+
+\lead{What is certified} The default run rejects 34 named negative controls, including broken color matches, an incorrect identity subtraction, a wrong terminal matrix index, a changed synchronization bit and an exterior that admits a one. It terminates with \texttt{PASS} only after the exact equalities and the negative controls have succeeded. The two-width join relies on the proved target cancellation, and positive-size panel contraction relies on the shape theorem. These finite tests make the local specifications and numerical counts reproducible; the all-size and computability conclusions rest on the proofs above.
+
+\paragraph{Scope and assistance.} This manuscript proves fixed-dimension $\Sigma_2^0$-completeness (and uncomputability of effective bounds) for exact, single-site approximate ($\varepsilon < 1/\sqrt{2}$), and exponential Lieb--Robinson light cones and for uniform vanishing of a fixed product-probe covariance within an all-torus-unitary promise class over $\mathbb{Z}[1/5]$ at $(d,D)=(4,99)$ and $(2,109)$. It does not settle decidability of all-torus unitarity, minimal bond dimensions such as $(2,2)$, local simpleness, or bounded entry precision, and is not formalized in Lean~4. The accompanying Python script verifies finite exact-rational instances and negative controls only. Artificial-intelligence assistance was used during derivation, verification scripting, and typesetting. This review preprint has not been externally peer reviewed.
+\clearpage
+\bibliographystyle{unsrt}
+\bibliography{citation}
+\end{document}

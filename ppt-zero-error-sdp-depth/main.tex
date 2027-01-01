@@ -1,0 +1,952 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.6in,textheight=9.05in,headheight=15pt,headsep=15pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{microtype,booktabs,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{fancyhdr,accsupp}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\definecolor{ink}{HTML}{17354B}
+\definecolor{sea}{HTML}{006D72}
+\definecolor{clay}{HTML}{AD4623}
+\definecolor{slate}{HTML}{48657C}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Quadratic depth for exact PPT entanglement cost and nontermination in distillation},pdfauthor={Jinfu Gu},pdfsubject={Zero-error entanglement transformations and semidefinite hierarchies},pdfkeywords={quantum information, partial transpose, entanglement cost, distillation}}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Exact PPT entanglement cost and distillation}
+\fancyhead[R]{\small\sffamily\color{slate}Jinfu Gu}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\linespread{1.018}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.25em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\sgn}{sign}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\op}[1]{\lVert #1\rVert_{\infty}}
+\newcommand{\trn}[1]{\lVert #1\rVert_1}
+\newcommand{\EC}{E_{\rm C}}
+\newcommand{\ED}{E_{\rm D}}
+\newcommand{\pmin}{p_{\min}}
+\newcommand{\sw}{\mathsf{F}}
+\newcommand{\PB}{P_{\mathrm{buf}}}
+\newcommand{\Bo}{B_{\mathrm{o}}}
+\newcommand{\Bd}{B_{\mathrm{d}}}
+\newcommand{\Wd}{W_{\mathrm{d}}}
+\newcommand{\Pd}{P_{\mathrm{d}}}
+\newcommand{\Po}{P_{\mathrm{o}}^+}
+\newcommand{\No}{N_{\mathrm{o}}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\EX}{\mathbb E}
+\newcommand{\GridLabel}{\BeginAccSupp{method=hex,unicode,ActualText=00522082}\ensuremath{\mathsf R_{2}}\EndAccSupp{}}
+\newcommand{\CrownLabel}{\ensuremath{\mathsf D_{3}}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\sg}{\mathsf S}
+\newcommand{\minR}{R_{\min}}
+\newcommand{\crossfill}{\nu}
+\newcommand{\diagblock}{\mathsf V}
+\newcommand{\linkop}{\mathcal U}
+\newcommand{\gridstate}{\rho_{72}}
+\newcommand{\crownstate}{\rho_{14}}
+\newcommand{\heading}[1]{\textsf{\textbf{#1}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Quadratic depth for exact PPT entanglement cost\\[4pt]and nontermination in distillation\par}
+\vspace{11pt}
+{\large Jinfu Gu\par}
+\vspace{5pt}
+{\small\sffamily\color{slate}Review preprint}
+\end{center}
+\begin{abstract}
+How deep must the semidefinite hierarchy for PPT entanglement cost be to recover the exact asymptotic cost? We prove that the worst-case depth on $d\times d$ states is $\Theta(d^2)$. The lower bound uses a chain of complementary primal and dual matrices. A signed one-factorization of the complete graph on six vertices controls the partial transposes of its internal blocks. The family starts at local dimension $936$; a separate rational state in dimension $11$ already separates levels two and three. For an additive tolerance $\epsilon_d$ in the cost in bits, quadratic depth is necessary and sufficient precisely when $\ln(1/\epsilon_d)=\Omega(d^2)$. The upper estimate follows by deleting a whole prefix of a dual chain after bounding its squared step sizes by Schmidt truncation.
+
+Distillation behaves differently. On a fixed rational $14\times14$ state every finite support-effect program gives a strictly suboptimal rate. We prove minimality in a class of regular bipartite graph states. An off-center three-circles argument also gives a necessary condition for asymptotic equality with logarithmic negativity. A $72\times72$ state violates it even though its cost and min-Rains bounds agree and two separate equality certificates exist at every tensor power.
+\end{abstract}
+
+\section{Two meanings of finite depth}\label{sec:intro}
+A zero-error transformation must give the target state exactly, at each block length. Even under this requirement, a formula for the asymptotic rate can involve a limit. We study two ways such a limit arises for operations that completely preserve positivity under partial transpose (PPT). For preparation one adds inequalities to a semidefinite program (SDP) on a \emph{single} copy. For distillation one optimizes an effect on \emph{more} copies. These indices have different operational meanings, and their termination properties differ.
+
+All dimensions below are local unless otherwise specified. Write $\EC$ for exact PPT cost, $\ED$ for exact PPT distillable entanglement, and $T$ for partial transpose on Bob. The cost hierarchy starts at $\chi_0(\rho)=\trn{T\rho}$; $\chi_j$ uses $j+1$ successive two-sided matrix bounds. Let $\pmin(d)$ be the least $j$ such that $\log\chi_j(\rho)=\EC(\rho)$ for every $d\times d$ state. Here and below $\log$ has base two and $\ln$ is natural.
+
+\begin{theorem}[Exact depth]\label{thm:depth}
+The cost depth is $\pmin(d)=\Theta(d^2)$. More explicitly,
+\begin{equation}\label{eq:depth}
+\begin{aligned}
+ d\ge 11 &: \quad \pmin(d)\ge 3,\\
+ d\ge 936 &: \quad \pmin(d)\ge 2+\max\left\{1,2\left\lfloor\frac{d-144}{1584}\right\rfloor^2\right\}.
+\end{aligned}
+\end{equation}
+The first bound has a rational witness with $\chi_3>\chi_2$. The second uses matrices over $\mathbb Q(\sqrt{-3})$ and realizes every intermediate strict step starting at $p=3$ by truncating the construction.
+\end{theorem}
+
+\paragraph{Precision.} There is a distinction between estimating an exact rate and allowing a small error in the output. We consider only the former. If $p_{\epsilon_d}(d)$ is the first level with worst-case additive error at most $\epsilon_d$ bits, then it is quadratic in $d$ if and only if $\ln(1/\epsilon_d)=\Omega(d^2)$, for $0<\epsilon_d\le1$; see \eqref{eq:phase}. In particular, a fixed tolerance requires at most $O(d)$ levels. The upper bound is uniform over all input states, whereas the matching obstruction at exponential precision uses a different state for each prescribed depth.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily,>=Stealth,text=ink]
+\fill[sea!8] (8.35,1.16) rectangle (15.55,4.46);
+\draw[->,ink,semithick] (.8,1.16)--(15.95,1.16);
+\draw[->,ink,semithick] (.8,1.16)--(.8,5.02);
+\node[rotate=90] at (.29,3.13) {depth $p_{\epsilon_d}(d)$};
+\draw[slate,dashed,thick] (.8,4.46)--(15.55,4.46);
+\node[anchor=south west,slate] at (1.04,4.54) {Exact upper bound: $\lfloor d_A d_B/2\rfloor$ \quad Mele--Sen--Lami};
+\draw[sea,densely dotted,thick] (8.35,1.16)--(8.35,4.46);
+\node[align=center] at (4.59,3.35) {\heading{Subquadratic depth}\\[4pt] $\ln(1/\epsilon_d)=o(d^2)$};
+\node[align=center,font=\footnotesize\sffamily] at (4.59,2.03) {Fixed tolerance: $O(d)$\\[2pt] Inverse polynomial: $O(d\sqrt{\ln d})$};
+\draw[sea,line width=1.5pt] (8.99,3.69)--(14.9,3.69);
+\node[align=center,sea] at (11.94,2.71) {\heading{Quadratic plateau}\\[5pt] $p_{\epsilon_d}(d)=\Theta(d^2)$\\[3pt] $\Longleftrightarrow\ \ln(1/\epsilon_d)=\Omega(d^2)$};
+\node[anchor=north] at (8.35,1.09) {order $d^2$};
+\node[anchor=north east] at (15.92,1.09) {log precision $\ln(1/\epsilon_d)$};
+\draw[slate!55] (.53,.16)--(15.91,.16);
+\foreach \x in {2.91,8.04,13.27}{\fill[clay] (\x,.16) circle(2.1pt);}
+\node[align=center,font=\footnotesize\sffamily] at (2.91,-.54) {$d=3$: $p^*=2$\\Song--Zong--Yang};
+\node[align=center,font=\footnotesize\sffamily] at (8.04,-.54) {$d=11$: $\chi_3>\chi_2$\\rational state};
+\node[align=center,font=\footnotesize\sffamily] at (13.27,-.54) {$d_0=936$: $6+6$ splitting\\analytic family};
+\end{tikzpicture}
+\caption{Cost depth versus precision, schematically. The vertical divider separates asymptotic scales, not a universal coefficient of $d^2$. The horizontal segment indicates an order of growth, not an exact interpolation. The three dimension landmarks below the axis concern exact cost and are not precision coordinates.}\label{fig:scale}
+\end{figure}
+
+\paragraph{Distillation.} Write $\beta_n$ for the least partial-transpose norm of a support effect on $n$ copies, defined in \eqref{eq:beta}. For a single rational crown-graph state $\crownstate$ we prove
+\[
+ -\log\beta_1<\frac{15}{43}<-\tfrac12\log\beta_2<\ED,\qquad
+ -\frac{\log\beta_n}{n}<\ED\quad\text{for every }n\ge1.
+\]
+Thus even taking the better of the first two levels, or any fixed finite list, fails. A different example, a signed grid $\gridstate$, has $0<\ED<\log(7/6)=\EC$. It rules out checking positivity and the effect upper bound on two different completions of the sign of $T\rho$, even at all tensor powers. Equation~\eqref{eq:joint} explains why those tests lose information. The examples concern these specific programs and tests, not all possible SDP representations of $\ED$.
+
+\paragraph{Relation to prior work.} Wang and Wilde studied exact cost under PPT-preserving operations~\cite{WangWilde2018}; subsequent errata concerning non-additivity of $\kappa$-entanglement matter for the distinction between a single-copy quantity and its regularization. We do not assume additivity of that quantity. Lami, Mele and Regula introduced an exponentially convergent cost hierarchy~\cite{LamiMeleRegula2024}. Mele, Sen and Lami give the finite upper bound $p^*(d_A,d_B)\le\lfloor d_A d_B/2\rfloor$~\cite{MeleSenLami2026}. Theorem~\ref{thm:depth} matches its \emph{order} for equal local dimensions, not its leading constant. We also give an independent, looser upper bound so that the asymptotic conclusion does not require that result. The second-level termination for two qutrits of Song, Zong and Yang~\cite{SongZongYang2026} concerns \emph{cost}. It does not imply termination of distillation at $d=3$ or at any larger dimension. Zhu and Wang rule out general tightness of the min-Rains relative entropy for exact PPT distillation~\cite{ZhuWang2026}. Our questions are whether separate sign completions suffice even at cost equality, and whether the finite-block effect formula ever attains the rate on a fixed input.
+
+\paragraph{Plan.} Section~\ref{sec:interface} derives both operational formulas. Section~\ref{sec:upper} shortens dual chains. Sections~\ref{sec:cells} and~\ref{sec:chains} construct the matching lower examples, and Section~\ref{sec:precision} proves the precision equivalence. Sections~\ref{sec:circle}--\ref{sec:graphs} treat equality via analytic interpolation. Section~\ref{sec:crown} proves nontermination and the restricted dimension lower bound. The proofs do not require running the accompanying code.
+
+\section{Operational formulas}\label{sec:interface}
+Fix finite-dimensional product bases. In a matrix unit $\ket{a,b}\bra{c,e}$, $T$ exchanges $b$ and $e$. On multiple copies or registers it transposes \emph{all} Bob indices. It preserves trace, squares to the identity, and is self-adjoint and isometric for the Hilbert--Schmidt inner product. In general it does not preserve positivity. We write $\op{\cdot}$ for operator norm, $\trn{\cdot}$ for trace norm and $\|\cdot\|_2$ for Hilbert--Schmidt norm. For a vector $v$ put $[v]=vv^*$. Let $\phi_q=q^{-1/2}\sum_a\ket{aa}$, $\Phi_q=[\phi_q]$, and $\sw_q$ be swap, so $T\Phi_q=\sw_q/q$.
+
+A channel $\Lambda$ is allowed when both $\Lambda$ and $T_{\rm out}\Lambda T_{\rm in}$ are completely positive and trace preserving. We require deterministic exact transformations. For $n$ copies of $\rho$, let $j_n$ be the largest $j$ obtainable as $\Phi_j$, and $m_n$ the smallest $m$ from which the copies can be prepared. Then $\ED=\lim_n n^{-1}\log j_n$ and $\EC=\lim_n n^{-1}\log m_n$. Tensoring channels makes the logarithms superadditive and subadditive, respectively. For clarity, if $a_{n+k}\le a_n+a_k$, writing $n=ql+r$ with $0\le r<l$ gives $\limsup a_n/n\le a_l/l$ (set $a_0=0$), hence the limit equals the infimum. Negating gives the other case. Finiteness also follows from the bounds below.
+
+\subsection{Support effects}
+Let $P=\supp\rho$ be the support projection, $Q=I-P$, $P_n=P^{\otimes n}$, and $t=\trn{T\rho}$. A positive contraction $M$ with $MP_n=P_n$ is equivalently a matrix in $[P_n,I]$: split the space into $P_n$ and its complement. We have
+\begin{equation}\label{eq:beta}
+\begin{gathered}
+ \beta_n=\min_{P_n\le M\le I}\op{TM},\qquad j_n=\lfloor 1/\beta_n\rfloor,\\
+ \ED=\lim_{n\to\infty}\frac{-\log\beta_n}{n}
+     =\sup_{n\ge1}\frac{-\log\beta_n}{n}\le\log t\le\EC .
+\end{gathered}
+\end{equation}
+Indeed, for $j\ge2$ a successful channel gives $M=\Lambda^*(\Phi_j)$ with $\Tr M\rho^{\otimes n}=1$, whence $MP_n=P_n$. The adjoint of $T_{\rm out}\Lambda T_{\rm in}$ is positive and unital and sends $\sw_j/j$ to $TM$. Thus $-I/j\le TM\le I/j$. Conversely, measure $M,I-M$ and prepare $\Phi_j,(I-\Phi_j)/(j^2-1)$, respectively. After conjugation this channel measures $(I\pm jTM)/2$ and prepares the corresponding normalized symmetric and antisymmetric projections, as follows by substituting $T\Phi_j=\sw_j/j$. It is therefore completely positive. The trivial output $j=1$ is always allowed. In particular $TM\ge0$ is \emph{not} required.
+
+By trace duality $1=\Tr(TM)T(\rho^{\otimes n})\le\op{TM}t^n$. Effects tensor, giving $\beta_{n+k}\le\beta_n\beta_k$. Fekete's argument above applied to $\ln\beta_n$, and the loss of at most one bit from rounding, give the limit and supremum in \eqref{eq:beta}. We prove the cost inequality next.
+
+\subsection{Cost chains and their duals}
+Starting with $A_{-1}=\rho$, minimize $\Tr A_j$ subject to $A_i\ge\pm TA_{i-1}$ for $0\le i\le j$; call the result $\chi_j$. A double sign denotes both inequalities. All $A_i$ are positive semidefinite, and their traces do not decrease. At the first step the minimum is $t$, attained by $|T\rho|$: in an eigenbasis of $T\rho$, the diagonal entries must dominate the absolute eigenvalues. The dual is
+\begin{equation}\label{eq:dual}
+\begin{aligned}
+ \chi_j(\rho)&=\max\ \Tr Z_{j+1}\rho,\\
+ Z_0&=I,\qquad D_i\ge0,\quad F_i=Z_i-D_i\ge0,\quad
+ Z_{i+1}=T(F_i-D_i)\quad(0\le i\le j).
+\end{aligned}
+\end{equation}
+There is no positivity constraint on $Z_{j+1}$. Assign positive multipliers $F_i,D_i$ to the minus and plus slacks in reverse order. The coefficient of $A_j$ vanishes exactly when $F_0+D_0=I$; each preceding coefficient gives $F_{i+1}+D_{i+1}=T(F_i-D_i)$. This yields \eqref{eq:dual}. Primal sublevel sets are compact by the trace bounds.
+
+For a direct justification of dual attainment, let $\mathcal S(A)$ be the tuple of primal slacks and separate the point $(\chi_j,0)$ from the open convex set of $(r,B)$ with $r>\Tr A_j$ and $B\prec\mathcal S(A)$ componentwise for some Hermitian chain. The separating inequality has form $\lambda r-\langle Y,B\rangle\ge\lambda\chi_j$ with $\lambda\ge0$ and $Y\ge0$, since $r$ may increase and $B$ may decrease freely. Here the pairing is the sum of trace pairings. Taking successively large scalar multiples of $I$ gives strictly positive slacks, excluding $\lambda=0$. Normalize to $\lambda=1$ and pass to the boundary. The affine function $\Tr A_j-\langle Y,\mathcal S(A)\rangle$ is bounded below for all Hermitian chains, so all its variable coefficients vanish. The resulting multipliers are precisely those in \eqref{eq:dual}; their constant value is at least $\chi_j$ and at most $\chi_j$ by evaluating on a primal optimum.
+
+The quantities $\chi_j$ are multiplicative. If $A\ge\pm B$ and $C\ge\pm D$, adding equal-sign or opposite-sign positive tensor products and dividing by two gives $A\otimes C\ge\pm B\otimes D$. This tensors primal chains. In the dual use $F\otimes F'+D\otimes D'$ and $F\otimes D'+D\otimes F'$ at each step: their sum and difference give the required recursions. Applying $T\Lambda T,\Lambda,T\Lambda T,\ldots$ to successive primal matrices proves monotonicity under allowed channels. For $\Phi_m$ the first bound $I/m$ can be used at every level, so $\chi_j(\Phi_m)=m$. Consequently $\EC\ge\log\chi_j\ge\log t$.
+
+\begin{lemma}[A flat step gives exact cost]\label{lem:flat}
+If $\chi_{j+1}=\chi_j$ on a state, then $\EC=\log\chi_j$ on that state.
+\end{lemma}
+\begin{proof}
+Use the first $j+1$ matrices $A_0,\ldots,A_j$ of a minimizing chain for $\chi_{j+1}$. The last positive difference $A_{j+1}-TA_j$ has zero trace, so $TA_j\ge0$. Set
+\[
+ Z=\sum_{i=0}^j T^i(A_i^{\otimes n}),\qquad L=\Tr Z\le(j+1)\chi_j^n.
+\]
+In $Z-A_0^{\otimes n}$ pair terms starting at $i=1,3,\ldots$; in $TZ$ pair starting at $i=0,2,\ldots$. Each pair is positive by the tensor chain, and an unpaired transposed last term is positive as well. Thus $Z\ge\pm T(\rho^{\otimes n})$ and $TZ\ge0$.
+
+Measure $\Phi_m,I-\Phi_m$ and prepare $\rho^{\otimes n},TZ/L$. For the channel after conjugation by $T$, the input swap sectors of signs $\pm1$ give output matrices $[\pm T(\rho^{\otimes n})+(m\mp1)Z/L]/m$. Both are states for $m\ge1+L$. Taking the least such integer and then the rate proves the upper bound. This preparation argument with $Z=I$ also shows finiteness without a flat step, since $\op{T(\rho^{\otimes n})}\le\|\rho^{\otimes n}\|_2\le1$.
+\end{proof}
+
+\section{Deleting levels of a cost dual}\label{sec:upper}
+In this section $D=d^2$. For $0<\epsilon\le1$ let $p_\epsilon(d)$ be the least $j\ge0$ with $\sup_\rho(\EC-\log\chi_j)\le\epsilon$, over all $d\times d$ inputs. The following estimate depends on the \emph{number of steps retained}, not on the length of the original dual.
+
+\begin{proposition}[Uniform compression]\label{prop:compress}
+For $j\ge1$,
+\begin{equation}\label{eq:compress}
+\begin{aligned}
+ \chi_j&\ge 1+\bigl(1-e^{-j^2/(60D)}\bigr)(2^{\EC}-1),\\
+ p_\epsilon(d)&\le\left\lceil\sqrt{60D\ln\frac{1}{1-2^{-\epsilon}}}\right\rceil .
+\end{aligned}
+\end{equation}
+Moreover, $\pmin(d)\le60D$ and $2^{\EC}\le d$.
+\end{proposition}
+
+\subsection{A squared-step bound by Schmidt truncation}
+Take any feasible dual of level $p$. Denote by $A_i^{\parallel}$ the sum of $D_l$ with $l<i$ of the same parity as $i$, and by $A_i^{\perp}$ the opposite-parity sum. Iterating \eqref{eq:dual} gives
+\[
+ Z_i=I-2A_i^{\parallel}-2TA_i^{\perp},\qquad
+ F_{i+2}=F_i-D_i-2TD_{i+1}-D_{i+2}.
+\]
+On a unit product vector $TA_i^{\perp}$ has nonnegative expectation, by conjugating Bob's component. It follows that each of $F_i,D_i,A_i^{\parallel}+D_i$ has product expectations at most one. For any such positive matrix $H$, a Schmidt expansion with coefficients $s_l(w)$ gives $\|H^{1/2}w\|\le\sum_l s_l(w)$ by the triangle inequality. Thus $\op H\le d$. Two further bounds are
+\[
+ \sum_{i<p}\Tr D_i\le D/2,\qquad
+ \sum_{i\le p}\Tr F_iD_i\le D/4.
+\]
+The first uses $\Tr Z_p\ge0$. The second telescopes $\|Z_i\|_2^2-\|Z_{i+1}\|_2^2=4\Tr F_iD_i$, by Hilbert--Schmidt isometry. In particular $\|Z_{p+1}\|_2\le d$, so every $\chi_p\le d$.
+
+Put $\mu_i=\op{D_i}$. We claim that
+\begin{equation}\label{eq:squares}
+ \sum_{i=0}^{p-2}\mu_i^2\le(4+256/5)D .
+\end{equation}
+For $\mu=\mu_i>0$ take a corresponding unit eigenvector $v$. If $\langle v,F_iv\rangle\ge\mu/16$, then $\mu^2\le16\Tr F_iD_i$. Otherwise remove the $q=\lfloor\mu/16\rfloor$ \emph{largest} Schmidt terms of $v$, leaving $w$ unnormalized. The discarded coefficients sum to at most $\sqrt q\le\sqrt\mu/4$. The preceding product-vector estimate gives
+\[
+ \|D_i^{1/2}w\|\ge3\sqrt\mu/4,\qquad
+ \|F_i^{1/2}w\|\le\sqrt\mu/2 .
+\]
+Use $F_{i+2}\ge0$ to get $2\Tr((-T[w])D_{i+1})\ge5\mu/16$. Even for unnormalized $w$, the eigenvalues of $T[w]$ are the squared Schmidt coefficients and the signed pairwise products: the two orders of each distinct pair form a swap block. The remaining squared coefficients are at most $1/(q+1)$. Hence
+\[
+ \Tr D_{i+1}\ge 5\mu(q+1)/32>5\mu^2/512.
+\]
+Each successor is used at most once. Summing the two alternatives with the two trace bounds proves \eqref{eq:squares}. Removing the largest terms is what recovers a second power of $\mu$.
+
+\subsection{One interpolation for an entire prefix}
+\begin{proof}[Proof of Proposition~\ref{prop:compress}]
+Fix $p>j\ge1$, set $s=p-j$, and put $D'_i=0$ for $0\le i<s$. Take $\lambda_i=\delta_i=0$ for all $i<s$, including negative indices. For $s\le i<p$ define
+\[
+ q_s=d,\qquad q_i=\max\{1,\mu_i,q_{i-1}-1\}\ (i>s),\qquad
+ \delta_i=\frac{1-\lambda_{i-1}}{q_i},\qquad \lambda_i=\lambda_{i-1}+\delta_i .
+\]
+Take $\delta_p=0$, $\lambda_p=\lambda_{p-1}$. For $s\le i\le p$ set
+\[
+ D'_i=\lambda_iD_i+(\lambda_i-\lambda_{i-2})A_i^{\parallel}.
+\]
+These matrices are positive. The same-parity sum through $i$ is $\lambda_i(A_i^{\parallel}+D_i)$ by telescoping. Recompute $Z'_i,F'_i$ from \eqref{eq:dual}. Substitution gives
+\[
+ F'_i=\lambda_{i-1}F_i+(1-\lambda_{i-1})I
+       +(\delta_{i-1}-\delta_i)A_i^{\parallel}-\delta_iD_i .
+\]
+At entry this is $I-(A_s^{\parallel}+D_s)/d\ge0$. Thereafter $1-\lambda_{i-1}=\delta_{i-1}(q_{i-1}-1)$, so $\delta_i\le\delta_{i-1}$ and $\delta_i\mu_i\le1-\lambda_{i-1}$. This proves feasibility, including at $p$. Both parity sums now have the same factor. Deleting the first $s$ steps, which leave $I$ unchanged, gives a level-$j$ dual with final operator $(1-\lambda_p)I+\lambda_p Z_{p+1}$.
+
+If any $q_i=1$, then $\lambda_p=1$. Otherwise each height $q_i$ is the maximum of terms descending by one per step from $d$ or from some later $\mu_l$. A starting height $a$ contributes at most $a^2$ to the sum over positions where its term exceeds one: at most $a$ positions of height at most $a$. Thus by \eqref{eq:squares} and $\mu_{p-1}\le d$,
+\[
+ \sum_{i=s}^{p-1}q_i\le d^2+\sum_{i=s+1}^{p-1}\mu_i^2<60D,\qquad
+ 1-\lambda_p=\prod_{i=s}^{p-1}(1-1/q_i)\le e^{-\sum_i1/q_i}\le e^{-j^2/(60D)}.
+\]
+The last step is Cauchy--Schwarz. When $j\ge60D$, the sum bound precludes all heights being greater than one. Taking $p=j+1$ and an optimal dual gives a flat step, proving exact termination by Lemma~\ref{lem:flat} and $2^{\EC}\le d$. Now compress an optimal dual with $p>j$ already at exact cost. This proves the first bound of \eqref{eq:compress}; dividing by $2^{\EC}$ and requiring the ratio to be at least $2^{-\epsilon}$ proves the second.
+\end{proof}
+
+\section{The local construction for strict cost steps}\label{sec:cells}
+The lower bound needs two ingredients. First, a chain must remain feasible under repeated transposition while transmitting a strictly positive objective difference. Second, $p$ steps must fit in local dimension $O(\sqrt p)$. We first give the comparison and the layout, then construct the one repeated block. The constants and the full time order appear in Section~\ref{sec:chains}.
+
+\subsection{Comparing different lengths}
+Fix $p\ge3$. Write a short primal chain in reverse order as $S_{p+1}\to S_p\to\cdots\to S_1$, with $X_i=TS_{i+1}$ and $S_i\ge\pm X_i$. Its input $S_{p+1}$ is positive but not yet normalized, and its level is $p-1$. Use a \emph{long} dual of level $p$. It suffices to arrange
+\begin{equation}\label{eq:complement}
+ F_i(S_i-X_i)=D_i(S_i+X_i)=0\quad(1\le i\le p),\qquad
+ -2\Tr D_0TS_1>0 .
+\end{equation}
+Indeed, $\Tr Z_iS_i-\Tr Z_{i+1}S_{i+1}$ equals the sum of the traces of the two products. Since $Z_1=I-2TD_0$, summing gives $\Tr Z_{p+1}S_{p+1}-\Tr S_1=-2\Tr D_0TS_1$. After division by the input trace this strictly separates $\chi_p$ and $\chi_{p-1}$. We need no orthogonality of $D_i$ and $F_i$ themselves.
+
+\subsection{Cells and crossed labels}\label{sec:layout}
+Decompose each local space into coordinate subspaces called labels. A \emph{cell} is the tensor product of a row label and a column label. Number the selected cells $e=0,\ldots,h$, where $h=p-1$. A matrix is viewed on the right face of cell $e$ at a level of parity $e$ and on its left face otherwise. Passing between these views applies $T$, not a positivity-preserving identification. On these faces specify projections $R_e,L_e$, called ports. Node $i$ couples the equal-rank ports $L_{i-1}$ and $R_i$ in parity $i$, with their orthonormal bases paired in order. There is also a starting port $R_0$ and a final port $L_h$.
+
+For the analytic family, the head and tail have dedicated labels of widths $12$ and $132$, respectively. Each internal label has width $km=66\cdot12=792$. A single internal cell needs one such label per side, so $d_0=936$. For $N=p-2$ internal cells in general, use $2s$ labels per side with $N\le2s^2$. In lexicographic order of $(a,b)\in\{0,\ldots,s-1\}^2$ take the two cells
+\[
+ ((0,b),(0,a)),\qquad ((1,b),(1,a))
+\]
+in that order, stopping at $N$. Here $a,b$ are only layout indices. A coherence between successive cells $(u,v)$ and $(u',v')$ moves under $T$ to one between $(u,v')$ and $(u',v)$. These crossed cells are disjoint from the selected cells, since their colors differ or they mix dedicated labels.
+
+Each crossed cell is used at most twice. Within-pair transitions use each crossed cell at most once. For a transition between pairs, the two possible crossed index pairs, distinguished by color order, are $(b,a+\ones_{b=s-1})$ and $((b+1)\bmod s,a)$. Each determines the original $(a,b)$. Transitions touching a dedicated label use their crossed cells only once. This multiplicity bound will allow positive diagonal matrices on the crossed cells to control every coherence. The first full two-color square has $d=1728$, $p=4$; the single-cell dimension $936$ is not the coefficient in the quadratic bound.
+
+\paragraph{How the two chains use a cell.} The pairs are arranged so that node $i$ sees the left face of cell $i-1$ and the right face of cell $i$. In the dual, subtracting a positive matrix at a node must leave enough space for all future subtractions. A negative eigenvalue of $TL_i$ on $R_i$ makes the subtraction at node $i+1$ \emph{increase} the coefficient at $R_i$ two steps after its use. The primal runs in the opposite direction and exploits the same negative eigenvalue to reach a prescribed two-by-two block at exactly one step. The difficulty is to control the other eigenvalues at the same time. The matchings below bound them; complementary Gram matrices then enforce the two zero products in \eqref{eq:complement}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llp{7.9cm}@{}}
+\toprule
+Object & Indices & Role in the construction\\
+\midrule
+$R_e,L_e$ & cell $0\le e\le h$ & Projections used in opposite parities of one cell.\\
+$\diagblock$ & word pair $x<y$ & Noise-diagonal matrix within an internal cell.\\
+$\linkop_i$ & node $1\le i\le h$ & Map from $R_i$ to $L_{i-1}$; its transpose connects crossed cells.\\
+$W_e,\PB$ & internal cell & Dual and primal matrices on unequal words.\\
+$Z_i,D_i,F_i$ & forward $0\to p$ & Dual recursion with $Z_i=D_i+F_i$ up to level $p$.\\
+$S_i,X_i,J_i$ & backward $p\to1$ & Primal upper bound, transposed input and their difference.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Five matchings and a six-plus-six decomposition}\label{sec:match}
+Let $\omega=e^{2\pi\ii/3}$. Of the $81$ words in $\mathbb F_3^5$ with coordinate sum zero, take the first $k=66$ in lexicographic order using $0,1,2$. The noise vertices are $(i,\sigma)$, $1\le i\le6$, $\sigma=\pm1$; their complete graph has $m=12$ vertices and $k$ edges. Use the signed color table
+\[
+ \mathsf M=\begin{pmatrix}
+ 0&3&5&-1&2&4\\3&0&4&-2&-5&-1\\5&4&0&3&1&-2\\
+ -1&-2&3&0&4&-5\\2&-5&1&4&0&3\\4&-1&-2&-5&3&0
+ \end{pmatrix}.
+\]
+For $a=\{(i,\sigma),(j,\eta)\}$ define $H_{xa}=1$ if $i=j$ and otherwise set
+\[
+ H_{xa}=\omega^{\sigma\eta\,\sgn(\mathsf M_{ij})x_{|\mathsf M_{ij}|}}.
+\]
+For distinct words $x,y$, put $H_{xa}\overline{H_{ya}}$ on edge $a$ of a complex symmetric matrix $C_{xy}$ with zero diagonal. Orthogonality of rows of $H$ is not needed.
+
+\begin{lemma}[Eisenstein phases]\label{lem:phases}
+For all distinct words above,
+\begin{equation}\label{eq:spectral}
+                         \op{C_{xy}}^2\le37 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Represent $v=x-y$ by entries $0,\pm1$. Its weight $w$ is in $\{2,3,4,5\}$. Taking the sum and difference within each of the six vertex pairs splits $C_{xy}$ orthogonally into
+\[
+ C_+=2I-J+3A,\qquad C_-=-I+\ii\sqrt3\,B .
+\]
+Here $J$ is all ones, $A$ is the union of the matchings of the zero coordinates, and $B_{ij}=\sgn(\mathsf M_{ij})v_{|\mathsf M_{ij}|}$ off the diagonal, with $B_{ii}=0$. Indeed the pair of phases $\omega^l,\omega^{-l}$ sums to $2$ or $-1$ and differs by $\ii\sqrt3$ times the signed coordinate; the within-pair edge gives $+1,-1$.
+
+Each absolute color occurs once per row, so the five colors partition $K_6$ into perfect matchings. Any two give a six-cycle: the cycles alternate and no two-cycle is possible. On constants $C_+$ has eigenvalue $-4+3(5-w)$ of modulus at most five. On the orthogonal complement there are zero to three zero-color matchings. For zero or one the bound is immediate. For two, the six-cycle has eigenvalues $2\cos(2\pi l/6)$ by the Fourier vectors, hence spectrum in $[-2,1]$ after removing the constant. For three, $A$ on that complement is $-I$ minus a six-cycle, with the same spectral interval. Therefore $\op{C_+}\le5$.
+
+The real symmetric $B$ has norm at most $w$ by row sums, enough if $w\le3$. For the other weights, the color permutations $(12345)$ and $(123)$ are realized by signed permutations of the six positions
+\[
+ (1,6,-4,-5,2,3),\qquad (-4,1,6,-2,-3,-5),
+\]
+respectively. Explicitly, for each displayed list $u$ and its color permutation $\pi$, the table satisfies
+$\sgn(u_i u_j)\mathsf M_{|u_i|,|u_j|}=\sgn(\mathsf M_{ij})\pi(|\mathsf M_{ij}|)$ for $i\ne j$, by reading its rows. Thus color permutations in the group preserve the norm by signed orthogonal conjugation. The generators give $A_5$: conjugating the three-cycle gives consecutive three-cycles, which generate the alternating group (on four letters the first two generate all three-cycles, and conjugating $(345)$ by that group supplies each pair of the first four with $5$).
+
+The zero-sum constraint now reduces weights four and five to $(1,1,-1,-1,0)$ and $(1,1,1,1,-1)$, respectively, up to overall negation. Repeated entries allow adjustment of permutation parity. Substitution gives $B^2=5I$ in the latter case and in the former
+\[
+ B^2=\begin{pmatrix}4&2&4&0&2&0\\2&4&2&2&0&2\\4&2&4&0&2&0\\0&2&0&4&-2&4\\2&0&2&-2&4&-2\\0&2&0&4&-2&4\end{pmatrix} .
+\]
+The largest absolute row sum is $12$. Hence $C_-^*C_-=I+3B^2\le37I$. This bounds singular values, as required for the complex matrix.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small\sffamily,text=ink]
+\node at (3.9,5.98) {\heading{Two colors of the $A_5$ action}};
+\node at (12.08,5.98) {\heading{Off-center interpolation}};
+\draw[slate!35] (7.95,.06)--(7.95,6.1);
+\foreach \j/\lab in {0/1,1/4,2/2,3/6,4/3,5/5}{
+ \coordinate (n\j) at ($(3.88,3.27)+({90-60*\j}:1.86)$);
+ \node[font=\footnotesize\sffamily] at ($(3.88,3.27)+({90-60*\j}:2.36)$) {\lab};}
+\foreach \a/\b in {0/1,2/3,4/5}{\draw[sea,line width=1.55pt] (n\a)--(n\b);}
+\foreach \a/\b in {1/2,3/4,5/0}{\draw[clay,line width=1.5pt,dashed] (n\a)--(n\b);}
+\foreach \j in {0,...,5}{
+ \draw[ink,fill=white,thick,rounded corners=4pt] ($(n\j)+(-.27,-.136)$) rectangle ($(n\j)+(.27,.136)$);
+ \fill[ink] ($(n\j)+(-.119,0)$) circle(1.55pt);
+ \draw[ink,thick,fill=white] ($(n\j)+(.119,0)$) circle(1.55pt);}
+\node[align=center] at (3.88,3.27) {$\omega,\ \bar\omega$\\[3pt] $6+6$ sectors};
+\draw[sea,very thick] (.91,.48)--(1.61,.48);
+\node[anchor=west,font=\footnotesize\sffamily] at (1.65,.48) {color 1};
+\draw[clay,very thick,dashed] (4.62,.48)--(5.32,.48);
+\node[anchor=west,font=\footnotesize\sffamily] at (5.36,.48) {color 2};
+\coordinate (ctr) at (12.02,3.32);
+\draw[slate,thick,fill=slate!5] (ctr) circle (2.18);
+\draw[sea,very thick,fill=sea!4] (ctr) circle (1.33);
+\draw[clay,thick,fill=clay!9] (ctr) circle (.47);
+\draw[slate!85,->] (9.27,3.32)--(14.82,3.32) node[right] {$\Re s$};
+\draw[slate!85,->] (ctr)--++(38:2.18);
+\fill[ink] (ctr) circle(1.9pt) node[below=1pt] {$1$};
+\fill[sea] ($(ctr)+(-1.33,0)$) circle(2.15pt) node[below left=1pt] {$0$};
+\node[clay] at (11.74,4.06) {$u$};
+\node[sea] at (11.16,4.74) {$1$};
+\node[slate] at (13.68,5.22) {$R$};
+\node[align=center,font=\footnotesize\sffamily] at (12.04,.48) {\GridLabel{} grid, $72\times72$: $2\zeta>t$};
+\end{tikzpicture}
+\caption{Left: the matchings of absolute colors 1 and 2 in the signed table. Each pair of dots represents $(i,+1),(i,-1)$; the cycle is on the six pair labels. Right: the three circles in the proof of \eqref{eq:joint}, with radii drawn out of scale. Positivity anchors the value at $0$, the effect upper bound controls the disk about $1$, and partial transpose controls the outer circle. The grid violates the resulting joint test.}\label{fig:geometry}
+\end{figure}
+
+\subsection{Partial transpose inside one internal cell}\label{sec:ptcell}
+Regroup the two word registers and the two noise registers by type. Write $E=\sum_x[\ket{xx}]$, $E'=I-E$ on the word registers. In the noise space write $\sw=\sw_m$, $P_\pm=(I\pm\sw)/2$, and let $\No$ project onto the ordered unequal pairs. Denote the symmetric part of $\No$ by $\Po$, so $\No=P_-+\Po$. For $a=\{v,w\}$ in a fixed order set
+\[
+ h_a=k^{-1/2}\sum_x H_{xa}\ket{xx},\quad
+ \psi_a^\pm=(\ket{vw}\pm\ket{wv})/\sqrt2,\quad
+ R=E\otimes\Phi_m,\quad L=\sum_a[h_a\otimes\psi_a^-].
+\]
+Let $L^+$ use $\psi_a^+$ instead. The displayed spanning vectors for $L$ and the vectors $\ket{xx}\otimes\phi_m$ for $R$ give bases of size $k$; orthogonality for $L$ follows from distinct noise edges. Use lexicographic orders throughout.
+
+We have $TR=E\otimes\sw/m$. The $E$ part of $TL$ is $E\otimes(I-m\Phi_m)/(2k)$, since the equal-word terms sum over all antisymmetric edges. Its eigenvalue on $R$ is $-1/m$ and on $E\otimes I-R$ is $1/(2k)$. The $E'$ part is $\Bo+\Bd$, defined as follows. Order each word pair as $\ket{xy},\ket{yx}$ for $x<y$.
+\begin{itemize}
+\item On each ordered unequal noise pair of edge $a$, $\Bo$ has block $\frac1{2k}\left(\begin{smallmatrix}0&\xi\\\bar\xi&0\end{smallmatrix}\right)$ with $\xi=H_{xa}\overline{H_{ya}}$. Thus $|\Bo|=E'\otimes\No/(2k)$.
+\item On the two copies of the span of $\ket{vv}$, $\Bd$ has block $\frac1{2k}\left(\begin{smallmatrix}0&\diagblock\\\diagblock^*&0\end{smallmatrix}\right)$ with $\diagblock=-C_{xy}$. No positivity of this block is inferred from the $E$ part.
+\end{itemize}
+These formulas follow by applying $T$ to the four terms of $[\psi_a^-]$ with each word matrix unit. The two noise diagonal entries of the edge projector give $\Bo$; the two exchange entries give $\Bd$. Reversing the transpose gives
+\begin{align}
+ 2T\Bo&=L+L^+-E\otimes\No/k,\label{eq:ordered}\\
+ 2T\Bd&=L-L^+-E\otimes(P_--\Po)/k .\label{eq:noisediag}
+\end{align}
+Indeed $T(\ket{xx}\bra{yy})=\ket{xy}\bra{yx}$ on words, and the subtractions remove precisely $x=y$. Also $T|\Bo|=|\Bo|$.
+
+\subsection{Complementary positive matrices}\label{sec:gram}
+Fix the constants
+\[
+ \begin{gathered}
+ r=25/32,\qquad \ell=539/50,\qquad z=\ell/(1-r)=1232/25,\\
+ g=\frac{k}{k-1}(z-1-2r/m)-\ell=1981749/52000,\qquad
+ \tau=k/\ell=300/49 .
+ \end{gathered}
+\]
+On the diagonal-noise block of each $x<y$ put
+\[
+ \Wd=\frac{\ell}{2k}\begin{pmatrix}\tau I&-\diagblock\\-\diagblock^*&\diagblock^*\diagblock/\tau\end{pmatrix},\qquad
+ \Pd=\frac{1}{2k}\diag(\diagblock\diagblock^*/\tau,\tau I).
+\]
+Use the same symbols for the corresponding direct sums, extended by zero. Define
+\[
+ W=g(|\Bo|-\Bo)+\Wd,\qquad \PB=2|\Bo|+\Bo+\Pd .
+\]
+The first matrix is used in the dual, the second in the primal. The local complementarity identity is
+\begin{equation}\label{eq:gram}
+ W,\ \PB,\ \PB+\Bo+\Bd\ \ge0,\qquad W(\PB+\Bo+\Bd)=0 .
+\end{equation}
+Indeed $2k(\Pd+\Bd)$ and $2k\Wd/\ell$ on a diagonal-noise block are the outer products of the respective rectangular columns
+\[
+ \binom{\diagblock/\sqrt\tau}{\sqrt\tau I},\qquad
+ \binom{\sqrt\tau I}{-\diagblock^*/\sqrt\tau} .
+\]
+Their column spaces are orthogonal. For ordered unequal pairs use $\Bo^2=|\Bo|^2$ and commutativity with $|\Bo|$.
+
+\paragraph{Right face.} On $E'\otimes I$ we need $W\le I$ at the time it is used and $2W+2\ell TL\le I$ at the next visit of the same parity. On unequal pairs the three required scalar bounds are $g/k\le1$, $(2g-\ell)/k\le1$ and $\ell/k\le1$. On the noise diagonal, $\op{\Wd}\le\ell(\tau+37/\tau)/(2k)<1$ by \eqref{eq:spectral}. At the next visit the off-diagonal cancels and the remaining matrix is $\ell\diag(\tau I,\diagblock^*\diagblock/\tau)/k\le I$, since $37<\tau^2$. On $E\otimes I-R$ the later subtraction is only $\ell/k$. It is essential that $W$ is first used at its own node; the intermediate condition $2W\le I$ is not needed.
+
+\paragraph{Left face.} Equations~\eqref{eq:ordered}--\eqref{eq:noisediag} give, on $E\otimes I$,
+\[
+ I-2TW-2rTR= I+(g+\ell)(L-E\otimes P_-/k)
+ +(g-\ell)(L^+-E\otimes\Po/k)-2r E\otimes\sw/m .
+\]
+The coefficient on $L$ is $z$ by the choice of $g$. The others are nonnegative since $(g+\ell)/k<1$ and $(g-\ell)/k+2r/m<1$. On $E'\otimes I$ both $\diagblock\diagblock^*$ and $\diagblock^*\diagblock$ have diagonal $11$ and off-diagonal moduli at most $10$ (at most ten common nonzero positions). Under noise transpose $\ket{vv}\bra{ww}$ becomes $\ket{vw}\bra{wv}$. Thus the subtraction on the noise diagonal is at most $\ell\max(\tau,11/\tau)/k=1$, and on ordered unequal pairs at most $(g+10\ell/\tau)/k<1$.
+
+The same computation for $T\PB$ gives positivity on $E'\otimes I$: its noise diagonal is nonnegative, and after multiplication by $2k$ the unequal-pair blocks have diagonal $2$ and off-diagonal modulus at most $10/\tau<2$. On $E\otimes I$ the contribution is exactly $T\Bo$. The primal below compensates its component on $L$ explicitly.
+
+\section{Assembling the cost witnesses}\label{sec:chains}
+We give one recipe for the large family and the $11\times11$ example. The latter uses only ordinary cells and a tail. In particular, its construction can be read independently of the phase lemma.
+
+\subsection{Ports, parameters and coherences}
+An \emph{ordinary} cell of local width $n$ has $R=\Phi_n$, $L=P_-$ with the antisymmetric edge basis, and $W=0$. In an \emph{internal} cell use Section~\ref{sec:ptcell} and set $n=m$ for its noise width, not its total local width. Use $\alpha_e$ for the magnitude of the negative eigenvalue of $TL_e$ on $R_e$. The two conventions are
+\[
+ \begin{array}{c|ccc}
+ &\alpha_e & TL_e\text{ on the remaining equal-word space}& TR_e\text{ on } L_e\\ \hline
+ \text{ordinary}&(n-1)/2&1/2&-1/n\\
+ \text{internal}&1/m&1/(2k)&-1/m
+ \end{array}
+\]
+For ordinary cells the equal-word space here means the whole cell. The tail consists of $q_{\rm t}$ dedicated two-dimensional sublabels on each side, paired in order. Use the direct sums of $\Phi_2$ and $P_-$ on matched pairs for $R_h,L_h$. Unmatched tail subcells have zero primal entries. For the large family apply the real unitary $2^{-1/2}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$ on Alice of each matched pair and multiply each $R_h$ basis vector by $\ii$. This commutes with Bob transpose at the projector level and fixes the field of the terminal coherence. The small example uses no rotation or phase.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Parameter & Analytic family & Rational example\\
+\midrule
+$p$, cells before tail & $N+2$: ordinary $12$, then $N\ge1$ internal & $3$: ordinary $2$, ordinary $3$\\
+$q_{\rm t}$, local dimension & $66$, as in Section~\ref{sec:layout} & $3$, $2+3+6=11$\\
+$r_0$ & $246/343$ & $1/5$\\
+$(r_i,\ell_i,\kappa_i)$, $i=1$ & $(r,12/49,1)$ & $(5/6,1/5,1)$\\
+$(r_i,\ell_i,\kappa_i)$, $2\le i\le h$ & $(r,\ell,1)$ & $(7/15,112/135,4)$\\
+Tail coefficient $c$, crossed fill $\crossfill$ & $2,1$ & $8/3,2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use distinct labels throughout the small example. Put $z_i=\ell_i/(1-r_i)$. After an ordinary cell $z_i=1+2r_{i-1}/n_{i-1}$ (in particular $z_1=384/343$ in the family); after an internal cell $z_i=z$.
+
+In the paired bases $l_a$ of $L_{i-1}$ and $r_a^{\rm port}$ of $R_i$, write $\linkop_i=\sum_a\ket{l_a}\bra{r_a^{\rm port}}$. A two-by-two scalar matrix with subscript $i$ acts on these two ports tensored with the identity in the paired index. Its upper-right scalar multiplies $\linkop_i$. This intercell map is distinct from the local block $\diagblock=-C_{xy}$. Reshape $l_a,r_a^{\rm port}$ into Alice-by-Bob matrices $U_a,B_a$. The entries of $T\linkop_i$ are $(U_a)_{ij}\overline{(B_a)_{kl}}$ summed over $a$, with row $(i,l)$ and column $(k,j)$. After column reordering this is $\sum_a U_a\otimes B_a^*$. The $B_a$ have mutually disjoint row and column supports. Thus the sum is a direct sum up to reordering, of norm at most $\max_a\op{U_a}\op{B_a}$. An internal left vector has largest Schmidt coefficient $1/\sqrt{2k}$; an ordinary left vector has $1/\sqrt2$. Consequently we can take the following bounds $\op{T\linkop_i}^2\le\theta_i$:
+\[
+\begin{array}{c|ccc}
+ & i=1 & 1<i<h & i=h\\\hline
+ \text{family} & 1/24 & 1/(2km) & 1/(4k)\\
+ \text{small} &1/6 &\text{--}&1/4
+\end{array}
+\]
+We reserve $c$ for the terminal coefficient and $\crossfill$ for the per-transition diagonal fill. The twin entry and the exponential tilt in the distillation argument will instead be $\zeta$ and $\gamma_{\rm t}$.
+
+\subsection{The long dual, in forward order}\label{sec:forward}
+Set $d_i=(\sqrt{\ell_i},\sqrt{r_i})^{\mathsf t}$ and take
+\begin{equation}\label{eq:long}
+ D_0=r_0R_0,\qquad D_i=(d_id_i^*)_i+W_i\ (1\le i\le h),\qquad
+ D_p=(1+r_h)L_h .
+\end{equation}
+Here $W_i$ is $W$ of cell $i$ if internal, zero otherwise. All $D_i\ge0$. To check $F_j\ge0$, expand $Z_j=I-2\sum_{i<j}T^{j-i}D_i$. On a node of parity $j$, preceding visits before its use see the identity. At $j=i$ the two-port block of $Z_i$ is $\diag(z_i,1)$: only the left cell has received the previous $r_{i-1}R_{i-1}$ and $W_{i-1}$ after transposition. Subtracting $d_id_i^*$ leaves a positive singular matrix since $\ell_i/z_i+r_i=1$.
+
+For $i<h$ the next visit at $i+2$ has also received $\ell_{i+1}L_i$ after transposition. From then on the block is
+\[
+ \begin{pmatrix}
+ z_i-2\ell_i&-2\sqrt{\ell_i r_i}\\
+ -2\sqrt{\ell_i r_i}&1-2r_i+2\alpha_i\ell_{i+1}
+ \end{pmatrix} .
+\]
+Its determinant is $z_i[(2r_i-1)2\alpha_i\ell_{i+1}-1]$. For $i<h$, $r_i>1/2$, and the product before subtracting one is $1617/1600$ in the family and $448/405$ in the small example. In particular, $\alpha_i=1/m$ only for an internal cell. The ordinary cell $i=1$ of the small example uses $\alpha_1=(3-1)/2=1$, giving $(2\cdot5/6-1)2\cdot112/135=448/405$.
+
+At the head $F_0\ge0$ and later $R_0$ sees $1-2r_0+2\alpha_0\ell_1>0$. There is no later same-parity visit at node $h$ within the constraints. At $p$ the $L_h$ coefficient before subtraction is $1+r_h$ and the matched symmetric coefficient is $1-r_h$. In an ordinary cell the remaining right-face directions require $\ell_{e+1}\le1$, and the left symmetric directions have coefficient $1-2r_e/n_e\ge0$. In an internal cell Section~\ref{sec:gram} covers every remaining direction: $W_i$ is orthogonal to the ports at use, and on the next right visit one subtracts $2W_i$ \emph{together with} $2\ell_{i+1}TL_i$.
+
+On crossed cells only transposed coherences occur in the dual. Each costs at most $2\sqrt{\ell_i r_i\theta_i}$ times the sum of the squared norms on its two endpoints, by $2xy\le x^2+y^2$. This coefficient is less than one at each end transition and in both small transitions. For an internal-to-internal transition even $4\sqrt{\ell r/(2km)}<1$. The multiplicities in Section~\ref{sec:layout} therefore keep the entire crossed-cell block positive. All unused subspaces retain the identity. This proves dual feasibility.
+
+\subsection{The short primal, in backward order}\label{sec:backward}
+Set $a_0=0$, $a_i=4096^{i-1}$ for $1\le i\le h$, $a_p=a_h$. The large integer $4096$ is an explicit propagation factor, not a precision or a numerical fit. Put
+\[
+\begin{aligned}
+ v_i&=(\sqrt{\ell_i}/z_i,\sqrt{r_i})^{\mathsf t},&
+ w_i&=(\sqrt{r_i},-\sqrt{\ell_i})^{\mathsf t},\\
+ f_i&=2\ell_i/z_i^2,&u_i&=\kappa_i r_i-f_i/2,\\
+ x_i&=a_i(\kappa_i\ell_i-r_i)\quad (1\le i\le h),&x_0&=-\alpha_0 f_1/2 .
+\end{aligned}
+\]
+Use updates $J_i=2a_i(v_iv_i^*)_i$ for $1\le i\le h$ and $J_p=2ca_h L_h$. We specify two base matrices $U^{[0]},U^{[1]}$ related by $T$; these need not both be positive. Define
+\begin{equation}\label{eq:short}
+ S_j=U^{[j\bmod2]}+\sum_{i=j}^p T^{i-j}J_i\qquad (1\le j\le p+1).
+\end{equation}
+This gives $S_j-X_j=J_j$ without any further choice.
+
+\paragraph{Base on selected cells.} For $e=i-1<h$ write $A=a_i$, $n=n_e$, and set
+\[
+ \delta_e^{\rm port}=x_e+\alpha_e f_i A,\qquad
+ \widetilde u_i=u_i-\ones_{\{e\ \mathrm{internal}\}}\frac{f_i}{2}(1-1/k),\qquad
+ y_e=\frac{(n-1)\widetilde u_i A+2\delta_e^{\rm port}}{n+1} .
+\]
+Use $E=1$ and $\PB=0$ for an ordinary cell. The right-face base is
+\begin{equation}\label{eq:base}
+ E\otimes T(\widetilde u_i A P_-+y_eP_+)+f_i A\PB .
+\end{equation}
+Its coefficient on $R_e$ is $\delta_e^{\rm port}$ by $T\sw_n=n\Phi_n$. On the left face the coefficient on $L_e$ is $u_i A$: the correction is exactly $f_i A(1-1/k)/2$ from $T\Bo$ in \eqref{eq:ordered} when internal.
+
+For each matched tail pair the left-face base is $a_h(-cP_-+y_{\rm t}P_+)$ in the specified local basis, where $y_{\rm t}=(c+2x_h/a_h)/3$. Its right-face coefficient on $R_h$ is $x_h+ca_h$ and on the complement it is $(y_{\rm t}-c)a_h/2\ge0$. The negative left base is not the input: level $p+1$ has the parity of $h$.
+
+\paragraph{Base coherences and crossed cells.} In parity $i$ include
+\[
+ -a_i\sqrt{\ell_i r_i}(\kappa_i+1/z_i)(\linkop_i+\linkop_i^*)
+\]
+and in the other parity its transpose under $T$. For each transition include $\crossfill a_i I$ on each of its two crossed cells in both parities. These terms add on repeated cells. All other entries are zero. The prescriptions determine the two matrices since each term in one parity determines its partner in the other.
+
+\paragraph{At the active node.} In $X_i$ the right port has already received the transposed update $i+1$, subtracting $\alpha_i f_{i+1}a_{i+1}$, or $ca_h$ at the tail. The left and off-diagonal entries are still base entries. Hence, restricted to the paired ports,
+\begin{equation}\label{eq:atnode}
+ X_i=a_i(\kappa_i w_iw_i^*-v_iv_i^*),\qquad
+ S_i=a_i(\kappa_i w_iw_i^*+v_iv_i^*).
+\end{equation}
+In fact the first matrix divided by $a_i$ has diagonal $u_i,\kappa_i\ell_i-r_i$ and the base coherence above. The two determinants after division by $a_i$ are $-\kappa_i,+\kappa_i$, since $|\det(w_i,v_i)|=r_i+\ell_i/z_i=1$. Thus both slacks are positive on this block. Moreover $F_i v_i=0$ there and $d_i^*w_i=0$. At $p$, the $L_h$ coefficient changes from $-ca_h$ to $ca_h$ and $F_p$ vanishes there.
+
+\subsection{Checking every other block and time}\label{sec:alltimes}
+For a given parity the paired port spaces are mutually orthogonal. All remaining pieces are either within the other directions of selected cells or on crossed cells. We check these spaces explicitly, including the input $S_{p+1}$.
+
+\paragraph{Paired ports before and after use.} Before update $i+1$ reaches the pair in the backward construction, the right diagonal in the first matrix of \eqref{eq:atnode} is larger by the amount just described. The determinant after scaling by $a_i$ is therefore
+\[
+ -\kappa_i+u_i\alpha_i f_{i+1}\,4096\quad(i<h),\qquad
+ -\kappa_h+u_h c\quad(i=h).
+\]
+Both are positive. For the family $u_1>1/2$, $f_{i+1}=25/2816$ for $i<h$, and $u_i>3/4$ for $i\ge2$. For the small example $u_1=25/36$, $u_2=32/21$, $f_2=24/35$, and $u_2c=256/63>4$. In all cases the left diagonal is positive. At the next same-parity visit after \eqref{eq:atnode}, only the left diagonal can decrease, for $i\ge2$, by $2r_{i-1}a_{i-1}/n_{i-1}$ from $TR_{i-1}$. The scaled determinant remains at least
+\[
+ \kappa_i-(\kappa_i\ell_i+r_i)\frac{2r_{i-1}}{4096\,n_{i-1}}>0
+\]
+by the table. No earlier update acts on the pair again. On $R_0$ every tested right-face base has coefficient $-x_0>0$; the negative $x_0$ appears only in the extra $TS_1$.
+
+\paragraph{Ordinary and internal complements.} For specificity, the inequalities for \eqref{eq:base} can be checked from the following values. The two internal rows distinguish whether the preceding node was the first. Write $\delta=\delta_e^{\rm port}/A$.
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Cell $e=i-1$ & $f_i$ & $\widetilde u_i$ & $\delta$\\
+\midrule
+Family head & $2401/6144$ & $7199/12288$ & $26411/24576$\\
+First internal & $25/2816$ & $287125/371712$ & $25/(12\cdot2816)-841/(4096\cdot1568)$\\
+Later internal & $25/2816$ & $287125/371712$ & $25/(12\cdot2816)+7999/(4096\cdot800)$\\
+Small head & $5/18$ & $25/36$ & $5/72$\\
+Small ordinary $3$ & $24/35$ & $32/21$ & $24/35-19/(4096\cdot30)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $0<\delta<2$, $1/2<\widetilde u_i\le u_i<2$, $0<f_i<1$ and $1/6<y_e/A<2$ by its formula. On the left face one starts with the base, adds $f_i A L_e$, and may add $2r_ea_e TR_e$ if $e\ge1$. Let $\sigma_i=f_i/(2k)$ for internal cells and zero otherwise. On antisymmetric directions outside the port the coefficient is at least $(\widetilde u_i-\sigma_i)A-2r_ea_e/n_e>0$, since $a_e/A\le1/4096$. On symmetric directions it is at least $y_e-\sigma_i A>0$. Here we used \eqref{eq:ordered}, including its subtraction. On $E'\otimes I$ use $T\PB\ge0$ there from Section~\ref{sec:gram}.
+
+On the right face in $E\otimes I-R_e$ the base coefficient is $(\widetilde u_i A+y_e)/2$, and the addition from $f_i A TL_e$ is nonnegative. On $E'\otimes I$ the matrix changes from $f_i A\PB$ to $f_i A(\PB+\Bo+\Bd)$, both positive by \eqref{eq:gram}. The noise-diagonal part of $E'$ thus uses the rectangular Gram factors, not the positive eigenvalue on $E\otimes I-R_e$.
+
+\paragraph{Tail and crossed cells.} We have $x_h/a_h>c>r_h$. After $J_p$, the left antisymmetric coefficient is $ca_h$ and can subsequently decrease by at most $r_h a_h$; the symmetric coefficient only increases. On crossed cells a transposed coherence has factor $\kappa_i+1/z_i$ before its update and $\kappa_i-1/z_i$ afterwards, up to a common sign. For either choice its norm divided by $a_i$ is bounded by
+\[
+ \sqrt{\ell_i r_i\theta_i}\,(\kappa_i+1/z_i)\le\crossfill .
+\]
+Indeed the squared left side is less than $1/20$ in all three family cases, less than $1/10$ at the first small node and $169/81<4$ at the second. Each coherence with its own two fills therefore gives a positive block, and these blocks can be added even where they overlap.
+
+This exhausts the spaces. Outside the active ports $X_i=S_i$; on the ports \eqref{eq:atnode} and the tail sign change give $S_i\ge\pm X_i$. For the additional term $W_i$ in \eqref{eq:long}, its block at use is $X_i=S_i=f_{i+1}a_{i+1}(\PB+\Bo+\Bd)$ on $E'\otimes I$. Its product with $W_i$ is zero by \eqref{eq:gram}. Together with the two node kernels this proves all equalities of \eqref{eq:complement}. Finally $R_0$ has rank one and the $TS_1$ coefficient there is $-x_0-\alpha_0 f_1=x_0$, so
+\begin{equation}\label{eq:raw}
+ -2\Tr D_0TS_1=-2r_0x_0=r_0\alpha_0 f_1=:\Delta_*>0 .
+\end{equation}
+It is $3157/2048$ in the family and $1/36$ for the small witness, before trace normalization.
+
+\subsection{Field, trace and normalization}\label{sec:normal}
+The individual unit vectors need not be defined over the field of the matrices. The port projections and the Gram blocks are over $\mathbb Q(\omega)=\mathbb Q(\sqrt{-3})$. In $\sqrt{\ell_i r_i}\linkop_i$, the moduli of nonzero entries at the first, middle and final transitions are respectively $5/56,7/96,7\sqrt3/96$. They follow by multiplying the two basis amplitudes: their squared factors before $\ell_i r_i$ are $1/24,1/(2km),1/(2k\cdot4)$. At the last transition the rotated $R_h$ vectors have amplitudes of modulus $1/2$ and the factor $\pm\ii$ turns $\sqrt3$ into a field element. The other phases are signed powers of $\omega$. All remaining coefficients are rational, as is the trace. For the small example the corresponding two absolute entries are $1/6,14/45$, with real signs only. This constructs rational matrices on the full $121$-dimensional tensor product.
+
+The trace can be bounded on each selected cell in its right view since $T$ preserves the trace within a cell. Equation~\eqref{eq:base} has equal-word eigenvalues bounded by $2A$ there. The additional diagonal entries of $\PB$ on $E'$ are $1/k$ on unequal pairs and at most $\max(11/\tau,\tau)/(2k)$ on the noise diagonal. For the family tail, in units of $a_h$ the largest coefficient is
+\[
+ \frac{x_h}{a_h}+c=\frac{9599}{800}=11.99875 .
+\]
+This leaves a margin of $0.00125$ below $12$, while the average diagonal in a matched two-by-two cell is $x_h/(2a_h)=7999/1600<5$ (the trace there is $2x_h$). The small tail has $77/27+8/3<6$. Each crossed cell receives at most two fills of size at most $2a_p$ each; coherences have zero trace. The input is nonzero, for instance by its head trace. For $\rho=S_{p+1}/\Tr S_{p+1}$ we conclude
+\begin{equation}\label{eq:step}
+ 0<\Tr S_{p+1}\le12d^2a_p,\qquad
+ \chi_p(\rho)-\chi_{p-1}(\rho)\ge\frac{\Delta_*}{12d^2\,4096^{p-2}} .
+\end{equation}
+An independent trace identity is useful for checking the normalization. Subtracting $\Tr S_{p+1}$ from the long dual value gives $-2\sum_{i=0}^p\Tr D_i U^{[i\bmod2]}$ by the expansion of $Z_{p+1}$. Subtracting it from the short primal value gives $\sum_{i=1}^p\Tr J_i$. For an internal cell the first sum uses $\Tr W_e U_{\rm right}=f_{e+1}a_{e+1}(k-1)(g+\ell)/2$: use \eqref{eq:gram} to replace $\PB$ by $-\Bo-\Bd$ in the pairing with $W$, and then \eqref{eq:ordered}--\eqref{eq:noisediag} on $L$. The difference is \eqref{eq:raw}.
+
+\paragraph{The compact witness in numbers.} For $p=3$ put $A=4096$. In $S_4$ the two ordinary traces are $55/36$ and $3u_2 A+6y_1$, with $u_2=32/21$ and $y_1/A=1900411/1720320$. The three matched tail pairs contribute $6x_2$, and the crossed cells contribute $4(6+18A)$. Thus $\Tr S_4=73961629/180$. The two node multiplicities are $1,3$, and the tail has three matched pairs. Hence the updates have total trace
+\[
+ \sum_{i=1}^2(2i-1)a_i(f_i+2r_i)+6cA=10764533/126 .
+\]
+Consequently $\Tr S_1=208458911/420$ and the long dual exceeds it by $1/36$. For the normalized rational state $\rho_{11}$ this gives the explicit comparison
+\[
+ \chi_2(\rho_{11})\le\frac{625376733}{517731403}
+ <\frac{625376768}{517731403}\le\chi_3(\rho_{11}) .
+\]
+The certified gap is at least $5/73961629$; optimality of either displayed certificate is unnecessary.
+
+\begin{proof}[Proof of Theorem~\ref{thm:depth}]
+At any smaller level $j<p$, $\chi_j\le\chi_{p-1}<\chi_p\le2^{\EC}$. A coordinate embedding into larger local spaces preserves the comparison: extend the primal by zero, and the dual $D_i$ by zero with identity on the unused part of $Z_i$. For the compact example this proves the first line of \eqref{eq:depth}. One internal cell gives $p=3$ at $936$; a full square gives $p=2+2s^2$ at $144+1584s$, and prefixes give all smaller positive internal counts. This proves the second line and hence the quadratic lower bound. Proposition~\ref{prop:compress} proves the upper order independently of the sharper bound in~\cite{MeleSenLami2026}.
+\end{proof}
+
+\section{When does precision force quadratic depth?}\label{sec:precision}
+\begin{theorem}[Precision threshold]\label{thm:precision}
+For every sequence $0<\epsilon_d\le1$, with the supremum taken over states on $\mathbb C^d\otimes\mathbb C^d$,
+\begin{equation}\label{eq:phase}
+\begin{gathered}
+ p_{\epsilon_d}(d):=\min\{j\ge0:\ \sup_\rho[\EC(\rho)-\log\chi_j(\rho)]\le\epsilon_d\},\\[2pt]
+ \boxed{\quad p_{\epsilon_d}(d)=\Theta(d^2)\quad\Longleftrightarrow\quad
+                 \ln(1/\epsilon_d)=\Omega(d^2).\quad}
+\end{gathered}
+\end{equation}
+The tolerance is additive error in the numerical cost in bits per copy. It is neither an infidelity nor an allowance for imperfect state preparation.
+\end{theorem}
+\begin{proof}
+For each $p\ge3$ take $s=\lceil\sqrt{(p-2)/2}\rceil$ and truncate the square after $p-2$ internal cells. Its local dimension $d_p\le3000\sqrt p$. In the original dimension, $\chi_p\le d_p$, so
+\[
+ \log\chi_p-\log\chi_{p-1}\ge\frac{\chi_p-\chi_{p-1}}{d_p\ln2}
+ \ge \frac{\Delta_*}{12d_p^3(\ln2)\,4096^{p-2}} .
+\]
+Embedding preserves both values, since primal and dual optima at a fixed level can be extended as in the preceding proof. Thus there are constants $a_*,b_*>0$ such that whenever $3\le p\le a_*d^2$, some state has level-$(p-1)$ error at least $e^{-b_*p}$. For example take $a_*=3000^{-2}$ and absorb the polynomial in $p$ into the exponent.
+
+If $\ln(1/\epsilon_d)\ge\lambda d^2$ eventually for a constant $\lambda>0$, choose $p=\lfloor\eta d^2\rfloor$ with $0<\eta<\min(a_*,\lambda/b_*)$. The displayed error is strictly larger than $\epsilon_d$, so $p_{\epsilon_d}\ge p$ eventually. Exact termination supplies the upper bound. Conversely, if the logarithmic condition fails, nonnegativity gives a subsequence with $\ln(1/\epsilon_d)=o(d^2)$. Since $1-2^{-\epsilon}\ge\epsilon/2$ on $[0,1]$ by concavity, \eqref{eq:compress} gives $p_{\epsilon_d}(d)=o(d^2)$ on that subsequence, contradicting a uniform quadratic lower bound.
+\end{proof}
+For fixed precision \eqref{eq:compress} gives $O(d)$, and for inverse-polynomial precision it gives $O(d\sqrt{\ln d})$. The lower construction yields $\Omega(\min\{d^2,\ln(1/\epsilon)\})$ for sufficiently small tolerances and large $d$ by choosing a smaller constant in $p$. The two estimates do not determine every intermediate regime.
+
+\section{A joint necessary condition for distillation equality}\label{sec:circle}
+Return to a general state $\rho$. The symbols $P,Q,t$ refer to its support, orthogonal complement and partial-transpose trace norm as in \eqref{eq:beta}. In this part $\sg=\sgn(T\rho)$, with zero on the kernel, and $K$ is the kernel projection of $T\rho$. The set of sign completions and the set of effects are
+\[
+ \BB=\{T(\sg+KZK)/t: Z=Z^*,\ \op Z\le1\},\qquad
+ \EE=\{M:P\le M\le I\}.
+\]
+We call $B_+\in\BB$ with $B_+\ge P$ a positive certificate, and $B_{\rm s}\in\BB$ with $-I\le B_{\rm s}\le I$, $B_{\rm s}P=P$ a signed certificate. A common certificate belongs to $\EE\cap\BB$. It gives $\beta_1=1/t$, hence $\ED=\log t$. Conversely if $\beta_1=1/t$, trace duality is saturated against $T\rho$, so $tTM$ equals $\sg$ off its kernel and is a contraction on the kernel. This is exactly a common certificate. The point at issue is equality of the \emph{regularized} rate, not equality at one copy.
+
+\paragraph{Cost and min-Rains tests.} Here are two useful exact comparisons. First,
+\[
+ \EC=\log t\quad\Longleftrightarrow\quad T|T\rho|\ge0 .
+\]
+For sufficiency use $|T\rho|,T|T\rho|$ at levels zero and one and apply Lemma~\ref{lem:flat}. For necessity, $\chi_1=\chi_0=t$ forces the first bound to be $|T\rho|$. Indeed, equality of the diagonal lower bounds in an eigenbasis of $T\rho$ makes one positive slack have zero diagonal at each position, hence its whole corresponding row and column vanish. The next bound is then $T|T\rho|$ by equality of traces.
+
+Second, in the support convention the min-Rains relative entropy is
+\[
+ \minR(\rho)=-\log\max\{\Tr P X:X\ge0,\ \trn{TX}\le1\}.
+\]
+The test $X=\rho/t$ gives $\minR\le\log t$. For any feasible $X$ and any optimal effect $M_n$, positivity and trace duality give
+\[
+ (\Tr PX)^n\le\Tr M_n X^{\otimes n}\le\beta_n\trn{TX}^n,
+\]
+so $\ED\le\minR$. If $B_+$ exists then $\Tr PX\le\Tr B_+X\le1/t$, proving $\minR=\log t$. Conversely, equality requires an intersection of $P+\{Y:Y\ge0\}$ with the compact convex set $\{TY/t:Y=Y^*,\ \op Y\le1\}$. Otherwise a strictly separating Hermitian test $X$ must be positive (the first set is unbounded in all positive directions) and satisfy $\Tr PX>\trn{TX}/t$, a contradiction. At the intersection the pairing with $\rho$ equals one, so $Y$ is a sign completion by trace duality. In particular $\ED=\log t$ implies existence of a positive certificate. For any such certificate $(B_+-P)P=0$ by positivity and zero pairing with $\rho$.
+
+The next result keeps both effect inequalities but dispenses with the norm bound on the kernel. Its proof uses two different input points, not a tensor-power assumption on an optimal effect.
+
+\begin{theorem}[Off-center three-circles condition]\label{thm:circles}
+In arbitrary finite dimensions,
+\begin{equation}\label{eq:joint}
+ \boxed{\quad \ED(\rho)=\log t\quad\Longrightarrow\quad
+ \EE\cap\{T(\sg+KZK)/t: Z=Z^*\}\ne\varnothing .\quad}
+\end{equation}
+In particular, disjointness from this larger affine space implies a strict asymptotic rate gap. No sufficiency of the relaxed condition is asserted.
+\end{theorem}
+
+\subsection{Two analytic tools}
+For a Hermitian $A$ with kernel projection $K_A$ and an arbitrary complex matrix $B$, the one-sided trace-norm expansion is
+\[
+ \trn{A+uB}=\trn A+u\bigl(\Re\Tr((\sgn A)B)+\trn{K_A B K_A}\bigr)+o(u)\qquad(u\downarrow0).
+\]
+The remainder is uniform on compact sets of directions. To see this, maximize $\Re\Tr Y^*A$ over complex contractions $Y$; the maximum is the trace norm by singular value decomposition. In an eigenbasis of $A$, equality forces every diagonal entry on the nonzero spectrum to be its sign, hence all other entries of those rows and columns vanish by contractivity. On the kernel $Y$ is arbitrary subject to contractivity. Maximizing the directional pairing on this face gives the stated coefficient and a lower bound. For the upper bound use maximizers at the perturbed points: any convergent subsequence as $u\downarrow0$ has limit on the face. If uniformity failed, extract a convergent subsequence of directions as well and use continuity of the coefficient. This proves the expansion and the saturation assertions above.
+
+For an analytic function $G$ on a neighborhood of $u\le|s-1|\le R$, $0<u<1<R$, let $M_G(r)=\max_{|s-1|=r}|G(s)|$. The three-circles inequality is
+\[
+ \ln M_G(1)\le\frac{\ln R}{\ln(R/u)}\ln M_G(u)
+            +\frac{\ln(1/u)}{\ln(R/u)}\ln M_G(R).
+\]
+Indeed subtract from $\ln|G|$ the affine function of $\ln|s-1|$ interpolating the two boundary bounds. The difference is harmonic away from the zeros, tends to $-\infty$ at zeros, and is nonpositive by the maximum principle. One may remove small disks around the zeros first. The identically zero case is immediate. Crucially, the circle of radius one contains $s=0$.
+
+\subsection{Separating the effect interval from the affine space}
+\begin{proof}[Proof of Theorem~\ref{thm:circles}]
+Choose optimal $M_n$ in \eqref{eq:beta}. Put $e_n=\ln t+n^{-1}\ln\beta_n\ge0$. Since $\beta_{n+l}\le\beta_n\beta_l$, Fekete's subadditivity lemma applied to $\ln\beta_n$ yields
+\[
+ \lim_n e_n=\ln t-(\ln2)\ED .
+\]
+Thus equality implies $e_n\to0$ along the full sequence, not just that the infimum is zero.
+
+Suppose the sets in \eqref{eq:joint} are disjoint. Strict separation of the compact convex effect interval and the closed affine space gives a Hermitian $X$ orthogonal to the linear directions, i.e. $K(TX)K=0$, such that
+\[
+ A_X:=\min_{M\in\EE}\Tr MX=\Tr PX-\Tr(QXQ)_-
+    >B_X:=\Tr(\sg\,TX)/t .
+\]
+Here $H_\pm$ for a Hermitian $H$ are its positive and negative parts, both positive. The minimum follows by choosing the effect on $Q$ to be the negative spectral projection of $QXQ$. Put $Y=(QXQ)_+$. For $\lambda>0$ use the entire function
+\[
+ G_n(s)=\exp(n\lambda B_Xs)\Tr M_n[\rho+\lambda(Y-sX)]^{\otimes n} .
+\]
+At $s=0$ the term with no $Y$ is one and every other tensor term pairs nonnegatively with $M_n$, so $G_n(0)\ge1$.
+
+At $s=1$ use $\op{M_n}\le1$ and the trace-norm expansion at $\rho$. As $Q(Y-X)Q=(QXQ)_-$, the bound on $n^{-1}\ln|G_n(1)|$ is $\lambda(B_X-A_X)+o(\lambda)$. On $|s-1|=u$ the coefficient changes by at most $u(|B_X|+\trn X)$ by the triangle inequality for the linear and kernel terms. Fix $u\in(0,1)$ small enough, then take $\lambda$ small enough, to get the uniform inner bound $-\lambda(A_X-B_X)/2$.
+
+On any fixed outer circle $|s-1|=R>1$ instead use $\op{TM_n}=\beta_n$ and transpose all factors. The expansion at $T\rho$ gives
+\[
+ \frac1n\ln|G_n(s)|\le e_n+\lambda\frac{\Tr(\sg\,TY)+\trn{K(TY)K}}{t}+o_R(\lambda) .
+\]
+The linear $\Re s$ term cancels the exponential, and $K(TX)K=0$ removes $s$ from the kernel term. The displayed first-order coefficient is therefore independent of $R$.
+
+In the three-circles inequality the inner weight tends to one as $R$ increases. First fix $R$ so the weighted linear coefficient is strictly negative. Then fix $\lambda>0$ small enough to preserve this sign including the remainders. Finally take $n\to\infty$, using $e_n\to0$. This contradicts $M_{G_n}(1)\ge |G_n(0)|\ge1$.
+\end{proof}
+
+\paragraph{Why consider the separate signed certificate?} It too is necessary for equality, even before imposing the joint test. For completeness, let $\mathcal A=\{M=M^*:-I\le M\le I,\ MP=P\}$. If $\mathcal A$ and $\BB$ are disjoint, separate them by $X=X^*$ with $a=\min_{M\in\mathcal A}\Tr MX>b'=\max_{B\in\BB}\Tr BX$. For $f_n(z)=\Tr M_n(\rho+zX)^{\otimes n}$, we have $f_n(0)=1$ and
+\[
+ \frac1n\ln|f_n(z)|\le\min\{\ln\trn{\rho+zX},\ e_n+\ln(\trn{T\rho+zTX}/t)\}.
+\]
+The real slopes of these two norm logarithms at zero from the left and right, respectively, are $a$ and $b'$ by the trace-norm expansion. For $z=x+\ii y$ sufficiently small, the right side is thus at most
+\[
+ a x\ones_{x<0}+b'x\ones_{x\ge0}+\tfrac14(a-b')|x|+L|y|+e_n,
+\]
+where $L=2\max\{\trn X,\trn{TX}/t\}$ suffices by the triangle inequality, keeping the two normalized real-axis norms at least $1/2$.
+
+Fix $0<r'<1$ and set $z(w)=\ii h'((1+r'w)/(1-r'w)-1)$ with $h'>0$ small enough to map the closed unit disk into this neighborhood. On its boundary the circle averages satisfy $\EX x=0$, $\EX|y|\le2h'$ and
+$\EX|x|=(2h'/\pi)\ln((1+r')/(1-r'))$. Indeed the real part of the fraction is the positive Poisson kernel of mean one, and integrating $2r'|\sin\theta|/(1-2r'\cos\theta+r'^2)$ gives the last formula. The mean of $\ln|f_n(z(w))|$ is at least its value zero at the center: factor out the zeros in the disk by factors $(w-w_0)/(1-\bar w_0 w)$ of boundary modulus one and use the harmonic mean property, or take slightly smaller radii first. Passing to the limit gives $0\le-(a-b')\EX|x|/4+2Lh'$. Choosing $r'$ close enough to one before choosing $h'$ contradicts this. Hence a signed certificate is necessary. Neither of the two separate certificates imposes both inequalities on the same matrix.
+
+\section{Twin vertices and a strict rate gap}\label{sec:graphs}
+We now give two rational inputs. The larger one satisfies the cost test and all the separate tests. The smaller one will also admit a seven-variable reduction at one copy, which makes it possible to prove strict suboptimality at every block length.
+
+\subsection{Graph states and their transposes}
+Let $G$ be a real symmetric signed adjacency matrix on $d$ vertices, zero on the diagonal and with $\Delta$ nonzero entries $\pm1$ in each row. For its unordered edges set
+\[
+ P=\sum_{\{i,j\}\ \mathrm{edge}}\left[\frac{\ket{ij}+G_{ij}\ket{ji}}{\sqrt2}\right],\qquad
+ \rho=\frac{2P}{d\Delta} .
+\]
+These edge vectors are orthonormal, so $P$ is the support and $\rho$ is a rational state. The block of $d\Delta\,T\rho$ on $\ket{ii}$ is $G$, each edge pair $\ket{ij},\ket{ji}$ gives $I_2$, and every other block vanishes. This follows by moving the exchange entries to $\ket{ii}\bra{jj}$.
+
+In the graph sections let $q$ be the number of positions per axis, $C_q=J_q-I_q$ with $J_q$ all ones, $U_\pm$ the projections onto $(1,\pm1)^{\mathsf t}/\sqrt2$, and $\sigma_x$ the two-by-two swap. Vertices differing only in their last bit are \emph{twins}. We use:
+\begin{itemize}
+\item The signed grid (\GridLabel{}): $q=6$, vertices $(i,j,s)\in\{1,\ldots,q\}^2\times\{0,1\}$, $d=2q^2=72$, $\Delta=4(q-1)=20$, and
+\[
+ G=2I_q\otimes C_q\otimes U_+-2C_q\otimes I_q\otimes U_- .
+\]
+Different positions in a common row or column are connected in all four bit combinations.
+\item The crown (\CrownLabel{}): $q=7$, vertices $(i,s)\in\{1,\ldots,q\}\times\{0,1\}$, $d=2q=14$, $\Delta=q-1=6$, and $G=C_q\otimes\sigma_x$. It is the complete bipartite graph with the matching of twins removed.
+\end{itemize}
+Define $\zeta=1-2/q$ and $\xi=1/q$ for the grid, $\xi=2/q$ for the crown. The eigenvalues $q-1,-1$ give
+\[
+ \sgn C_q=2J_q/q-I_q,\qquad |C_q|=I_q+\zeta J_q.
+\]
+Both adjacency matrices are invertible with all absolute eigenvalues at least one. For the grid, the two sectors $U_+$ and $U_-$ are orthogonal. In the sign, drop the factors two and replace $C_q$ by $\sgn C_q$; in the absolute value retain the twos, change minus to plus and use $|C_q|$. For the crown the sign and absolute value are $(\sgn C_q)\otimes\sigma_x$ and $|C_q|\otimes I_2$. Thus the entries are as follows:
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Position & $\sgn G$ & $|G|$ on grid & $|G|$ on crown\\
+\midrule
+Diagonal & $0$ & $2(1+\zeta)$ & $1+\zeta$\\
+Edge & $\xi G_{ij}$ & modulus $\zeta$ & $0$\\
+Twin nonedge & $-\zeta$ & $0$ & $0$\\
+Other nonedge & $0$ & $0$ & $\zeta$ in same part, $0$ otherwise\\
+\bottomrule
+\end{tabular}
+\end{center}
+The diagonal of $|G|$ equals $\xi\Delta$, so $t=1+\xi$, namely $7/6$ and $9/7$. On the grid, $d\Delta\,T|T\rho|$ has a positive scalar diagonal block on $\ket{ii}$ and edge-pair eigenvalues $1\pm\zeta$, with zero elsewhere. This proves $\EC(\gridstate)=\log(7/6)$. The crown has instead the two eigenvalues $\pm\zeta$ on each same-part nonedge; it does not pass the cost equality test.
+
+\subsection{Separate certificates at every power}
+Let $H$ be the sum of the identity projections onto the two-dimensional twin-pair spaces. Then $0\ne H\le K$, $TH=H$, $HP=0$. In particular the real-linear map $Z\mapsto(TZ)P$ on Hermitian $Z=KZK$ is not injective. Set
+\begin{equation}\label{eq:two}
+ B_{\rm s}=T\sg/t,\qquad B_+=T(\sg+\zeta H)/t .
+\end{equation}
+Both are in $\BB$. After multiplication by $t$, their edge blocks are $I_2+\xi G_{ij}\sigma_x$, with eigenvalue $t$ on each support vector. Their twin blocks are respectively $-\zeta\sigma_x$ and $\zeta(I_2-\sigma_x)$, and all other blocks vanish. Thus $B_{\rm s}$ is a signed certificate and $B_+$ a positive one. The effect $(I+B_{\rm s})/2$ is feasible with partial-transpose norm at most $(1+1/t)/2<1$, so both states have positive rate. The certificates tensor separately: each underlying sign completion is still a contraction agreeing with $\sg^{\otimes n}$ on the nonkernel of $(T\rho)^{\otimes n}$; the lower bound by $P_n$ and the signed constraints persist for their respective tensor powers. In particular $\minR(\rho^{\otimes n})=n\log t$ for these inputs.
+
+Even allowing an \emph{unbounded} kernel completion cannot change the twin off-diagonal entry $-\zeta$ after multiplication by $t$. It comes from the $\ket{ii},\ket{jj}$ entry of the sign on the invertible $G$ block, and $K$ annihilates that block. The expectations of a candidate in the two twin directions $(\ket{ij}\pm\ket{ji})/\sqrt2$ must then differ by $2\zeta/t>1$. This is impossible in $[0,I]$, so \eqref{eq:joint} fails. For general $q\ge2$ the inequality $2\zeta>t$ means $q>5$ for the grid and $q>6$ for the crown. At or below the respective thresholds $B_+$ itself is an effect, giving $\beta_1=1/t$. These are exact boundaries within the two families.
+
+\subsection{An explicit annulus estimate}\label{sec:annulus}
+\begin{theorem}[Grid separation and a uniform bound]\label{thm:grid}
+For both graph states and every $n$, $e_n=\ln t+n^{-1}\ln\beta_n\ge2^{-50}/100$. In particular,
+\begin{equation}\label{eq:grid}
+ \log(14/13)\le\ED(\gridstate)\le\log(7/6)-\frac{2^{-50}}{100\ln2}
+       <\EC(\gridstate)=\minR(\gridstate)=\log(7/6).
+\end{equation}
+The grid satisfies the cost test and both separate tests at every power but has no common certificate at any power.
+\end{theorem}
+\begin{proof}
+Let $Y_+,Y_-$ be the sums of the symmetric and antisymmetric twin-line projections, respectively, each divided by $d/2$. They are states. Put $\gamma_{\rm t}=2\zeta/t$ and choose the following explicit parameters:
+\[
+ g_n(s)=e^{-n\lambda\gamma_{\rm t}s}\Tr M_n[\rho+\lambda((1-s)Y_++sY_-)]^{\otimes n},\qquad
+ u=2^{-5},\quad R=2^{16},\quad \lambda=2^{-50} .
+\]
+As before $g_n(0)\ge1$. For $s=1+w$, $|w|=u$, the ordinary trace norm inside the tensor power is at most $1+\lambda(u+|1+w|)$. Using $|1+w|\le1+\Re w+u^2/[2(1-u)]$ (rationalize the difference from $1+\Re w$) and $\ln(1+x)\le x$ gives
+\[
+ \frac1n\ln|g_n(s)|\le \lambda\left[1-\gamma_{\rm t}+\gamma_{\rm t}u+\frac{u^2}{2(1-u)}\right]<-\lambda\eta .
+\]
+The bracket is $-1481/13888$ for the grid and $-1355/17856$ for the crown; take $\eta=1/10,3/40$, respectively.
+
+On $|s-1|=R$, the transposed perturbation adds $\lambda I_2/d$ to each empty twin block, a total trace norm $\lambda$. It also adds $\lambda(1-2s)J_*/d$ to the diagonal-vertex block, where $J_*$ permutes all twins simultaneously. The formulas for $G$ show that $J_*$ commutes with $G$, and $\Tr(J_*\sgn G)=-d\zeta$. In a common eigenbasis use
+\[
+ |a+v|\le |a|+\sgn(a)\Re v+\frac{|v|^2}{2|a|},\qquad
+ a\in\mathbb R,\quad |a|\ge1/(d\Delta),
+\]
+which follows from the tangent bound for the square root at $a^2$. The sum of the linear terms on this block is $-\lambda\zeta(1-2\Re s)$, and the quadratic terms sum to at most $\Delta\lambda^2(1+2R)^2/2$. Dividing the norm by $t$ and using the exponential to cancel the remaining $\Re s$ term yields
+\[
+ \frac1n\ln|g_n(s)|\le e_n+\lambda L_{\rm out},\qquad
+ L_{\rm out}=\frac{1-\zeta}{t}+\Delta\lambda(1+2R)^2 .
+\]
+This includes the cost of opening the kernel blocks. The exact inner and outer weights are $16/21$ and $5/21$. For the grid $L_{\rm out}<287/1000$; for the crown $L_{\rm out}<223/1000$, by substitution. Thus $16\eta>5(L_{\rm out}+1/100)$ in either case. The middle circle contains zero, so $0\le-16\lambda\eta+5(e_n+\lambda L_{\rm out})$, proving the claimed bound.
+
+Take the limit in \eqref{eq:beta} and use the grid effect with norm at most $13/14$ from \eqref{eq:two}. This proves \eqref{eq:grid}. A common certificate on $n$ copies would give $\beta_n\le t^{-n}$, contrary to the uniform bound. Cost equality tensors since $T|T\rho|\ge0$ tensors, completing the claim.
+\end{proof}
+The factor $2^{-50}$ is a deliberately conservative symbolic choice, not a numerical estimate of the optimal gap. The strict sign of the gap at the family thresholds follows already from \eqref{eq:joint}. In particular the grid rules out a simplification that checks the separate conditions only at one or two levels, or even checks them separately at every level.
+
+\section{A fixed state with no optimal finite distillation block}\label{sec:crown}
+The strict upper gap alone does not prove nontermination: a smaller value of $\ED$ could still be attained at a finite $n$. We now combine the gap with an improvement argument for a box-constrained linear program. The essential point is to test several directions against the \emph{same} optimal multiplier.
+
+\subsection{A second-moment argument}
+\begin{lemma}[One law for all directions]\label{lem:box}
+Let $A$ be a real matrix, $S_0$ a nonempty set of column indices, and let $x$ minimize $\|Ax\|_\infty=\gamma$ over $0\le x\le1$, $x_{S_0}=1$ (coordinatewise). Suppose $y\ge0$, $y_{S_0}=1$ and $\gamma'=\|Ay\|_\infty<\gamma$. Define $h_j=(y_j-1)_+\ones_{x_j=1}$ and $H_0=\|Ah\|_\infty$. For every positive integer $k$,
+\begin{equation}\label{eq:moment}
+ k(\gamma-\gamma')^2>H_0^2\quad\Longrightarrow\quad
+ \min_{0\le v\le1,\ v_{S_0^k}=1}\|A^{\otimes k}v\|_\infty<\gamma^k .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose $x^{\otimes k}$ were optimal. Active signed rows are indexed by tuples $(j_1,\ldots,j_k)$ of active rows, with signs $\prod_i s_{j_i}$ where $s_j=\sgn((Ax)_j)$. Indeed $\gamma>0$ and absolute products equal $\gamma^k$ only then. There is a probability distribution on these signed rows whose expected pairing with \emph{every} feasible one-sided direction is nonnegative. To see this, map the cone of feasible directions linearly to the vector of pairings with the active signed rows. Its image misses the open negative orthant: otherwise a short step would lower all active rows and the finitely many inactive rows would still be strictly below the optimum. Separation gives a nonzero nonnegative vector of multipliers, which we normalize to sum one. Equivalently these are the multipliers of the upper and lower row constraints in the epigraph LP.
+
+With this one law fixed, define $U_i=s_{j_i}(Ah)_{j_i}$. In position $i$ insert $y-x-h$ and elsewhere $x$ in a tensor direction. It vanishes on the fixed coordinates, is nonnegative where the product is zero, and nonpositive where the product is one. Pairing and dividing by $\gamma^{k-1}$ yields $\EX U_i\le\gamma'-\gamma$. For $i\ne l$ instead take the negative of the tensor with $h$ at both positions and $x$ elsewhere. A nonzero entry decreases only a positive, nonfixed coordinate because $h$ is supported where $x=1$ and vanishes on $S_0$. Thus $\EX U_iU_l\le0$ after division by $\gamma^{k-2}$. Consequently
+\[
+ k^2(\gamma-\gamma')^2\le\bigl(\EX\textstyle\sum_i U_i\bigr)^2
+ \le\EX\bigl(\textstyle\sum_i U_i\bigr)^2\le kH_0^2 .
+\]
+This contradicts the premise. No independence between the row indices was assumed.
+\end{proof}
+
+\subsection{Exactly seven coordinates for the crown}
+On each copy average first over independent diagonal phases of a common $U\otimes U$, then over simultaneous permutations of the seven positions and the global interchange of the two parts, acting on both local spaces. Each such product unitary preserves $P$, and conjugation by $U\otimes U$ becomes conjugation by $U\otimes\bar U$ after $T$. Averaging therefore preserves the constraints and cannot increase the objective. The phase average retains only the singletons $\ket{ii}$ and the two-dimensional unordered-pair blocks, since only equal unordered multisets of indices have the same phase for every choice. For each pair type a group element reverses the pair. Its block hence commutes with swap, and simultaneous permutations make its coefficients constant on that type. This is a commutative algebra; no exchange of Alice with Bob is needed.
+
+Use the seven coordinates
+\[
+ (o,S_+,S_-,E_+,E_-,H_+,H_-)
+\]
+for the singleton coefficient, and the two swap eigenvalues for each of same-part unequal positions, edges and twins. Here $E_+=1$ is the only fixed coordinate. In the transformed algebra the first three eigenvalues are the three pair averages $(S_++S_-)/2,(E_++E_-)/2,(H_++H_-)/2$. The other four are
+\begin{equation}\label{eq:seven}
+ o+\lambda\frac{S_+-S_-}{2}
+ +\sigma\left(\lambda\frac{E_+-E_-}{2}+\frac{H_+-H_-}{2}\right),
+ \quad (\lambda,\sigma)\in\{6,-1\}\times\{1,-1\} .
+\end{equation}
+Indeed on the diagonal-vertex space the three exchange terms become multiples of $C_7\otimes I_2$, $C_7\otimes\sigma_x$ and $I_7\otimes\sigma_x$. Their joint eigenvalues give \eqref{eq:seven}. Write $\mathcal T$ for this seven-row real map, ordering the last four pairs as $(6,1),(6,-1),(-1,1),(-1,-1)$. The averaging on $n$ copies is the tensor product of the one-copy projections onto the invariant algebra. Its range is exactly the span of the tensor products of the seven input projections; these are orthogonal and sum to the identity. The output eigenprojections similarly tensor. Thus $\beta_n$ is \emph{equal} to the box minimum for $\mathcal T^{\otimes n}$ with the sole fixed coordinate $E_+^{\otimes n}$, not just bounded by that minimum.
+
+\subsection{Strict improvement and a rate threshold}
+\begin{theorem}[Crown nontermination]\label{thm:crown}
+The rational $14\times14$ crown state satisfies
+\begin{equation}\label{eq:never}
+ \forall n\ge1:\qquad -\frac1n\log\beta_n(\crownstate)<\ED(\crownstate).
+\end{equation}
+In fact $\beta_{nk}<\beta_n^k$ for all sufficiently large $k$ at each fixed $n$. Its one- and two-copy values lie on opposite sides of the rate threshold $15/43$.
+\end{theorem}
+\begin{proof}
+The positive certificate in \eqref{eq:two} has coordinates $y=(0,0,0,9,5,0,10)^{\mathsf t}/9$ and $\|\mathcal T y\|_\infty=7/9$. Only the last coordinate exceeds one. Theorem~\ref{thm:grid} implies $\beta_n>(7/9)^n$ for every $n$. Apply Lemma~\ref{lem:box} to $\mathcal T^{\otimes n}$, an optimal capped vector, and $y^{\otimes n}$. This proves the strict improvement and \eqref{eq:never} by \eqref{eq:beta}.
+
+For an explicit sufficient repetition count, the same theorem gives $\beta_n-(7/9)^n\ge(7/9)^n n2^{-50}/100$ by $e^x\ge1+x$. The maximum absolute row sum of $\mathcal T$ is $14$ and $\|y\|_\infty=10/9$, so $H_0\le14^n(10/9)^n$ for the $n$-block application. Thus $k>(100\cdot2^{50}\cdot20^n/n)^2$ suffices. This is a bound for improving a given block, not a stopping rule for approximating the limiting rate.
+
+For one copy put $a=(1-E_-)/2$. The edge average bounds the objective below by $1-a$. The two $\lambda=6$ rows in \eqref{eq:seven} have maximum absolute value at least $6a-1/2$ by taking their half-difference. Minimizing the larger bound gives $11/14$. Set
+\[
+ x=(0,0,0,7,4,0,7)^{\mathsf t}/7,\qquad w=(0,0,0,0,1,0,-7)^{\mathsf t}.
+\]
+Then
+\[
+ 14\mathcal T x=(0,11,7,11,-11,-10,10)^{\mathsf t},\qquad
+ 2\mathcal T w=(0,1,-7,1,-1,8,-8)^{\mathsf t},
+\]
+so $\beta_1=11/14$. For two copies take $x\otimes x-w\otimes w/256$. It changes only the four entries indexed by $E_-,H_-$. The two mixed entries increase by $7/256$, while the two diagonal entries decrease by $1/256,49/256$, respectively. All remain in the box and the fixed entry is unchanged.
+
+On each pair of active rows the absolute output becomes $b_2=(11/14)^2-1/1024$. With one inactive row the bound is $110/196+8/1024$, and with two it is $100/196+64/1024$, both less than $b_2$. Thus $\beta_2\le b_2$. The integer inequalities $2^{15}\cdot11^{43}>14^{43}$ and $2^{30}b_2^{43}<1$ (clear denominators in the latter) give
+\begin{equation}\label{eq:rates}
+\begin{gathered}
+ -\log(11/14)<15/43<-\tfrac12\log b_2\le-\tfrac12\log\beta_2<\ED(\crownstate)\\
+ \le\log(9/7)-\frac{2^{-50}}{100\ln2} .
+\end{gathered}
+\end{equation}
+The last two bounds use \eqref{eq:never} and Theorem~\ref{thm:grid}. This is a comparison of rates, not a claim that two copies already yield one ebit.
+\end{proof}
+
+\subsection{A dimension lower bound for regular bipartite inputs}
+\begin{theorem}[Restricted minimality]\label{thm:minimal}
+Among states from unsigned, unweighted, positive-degree regular bipartite graphs with invertible adjacency matrix and a positive certificate $B_+\in\BB$, the least local dimension for \eqref{eq:never} is $14$. Invertibility refers to the graph adjacency matrix, not to $T\rho$.
+\end{theorem}
+\begin{proof}
+Regularity makes the two parts equal in size, say $v$, with degree $s$. Write $A$ for the $v\times v$ zero-one biadjacency matrix. Invertibility implies
+\[
+ G=\begin{pmatrix}0&A\\ A^{\mathsf t}&0\end{pmatrix},\qquad
+ \sgn G=\begin{pmatrix}0&U\\ U^{\mathsf t}&0\end{pmatrix},\qquad
+ U=A(A^{\mathsf t}A)^{-1/2}\quad\text{orthogonal} .
+\]
+The trace of $|G|$ is twice the sum $\|A\|_*$ of the singular values, hence $\xi=t-1=\|A\|_* /(vs)$. Since $B_+-P\ge0$ pairs to zero with $\rho$, it annihilates $P$. In an edge pair the diagonal entries of $tB_+$ are fixed at one by the nonzero edge blocks of $T\rho$, and the off-diagonal is fixed at $U_{ij}$ by the invertible diagonal-vertex block. Testing the symmetric edge vector thus gives $U_{ij}=\xi$ on every edge. Row normalization implies $|U_{ij}|^2\le1-s\xi^2$ on any cross-part nonedge.
+
+The constant vector gives an eigenvalue $s$ and a singular value $s$ of $A$, since row and column sums both equal $s$. The integer characteristic polynomial is divisible over the integers by the monic polynomial $X-s$. Consequently the product of the other singular values, $|\det A|/s$, is a positive integer. By the arithmetic--geometric mean their sum is at least $v-1$. For $v\le6$ this implies
+\[
+ \xi\ge\frac{s+v-1}{vs}\ge a_s:=\frac{s+5}{6s} .
+\]
+Degree $s=v>1$ would give a singular matrix; $v=1$ is immediate. For the remaining possibilities $s=1,\ldots,5$, direct substitution gives, in order,
+\[
+ (1+a_s)^2-4(1-sa_s^2)\ =\ 4,\quad 59/48,\quad 37/81,\quad 9/64,\quad 0 .
+\]
+The expression increases with $a_s\ge0$, so $2|U_{ij}|\le1+\xi=t$ on each cross-part nonedge. Within a part the corresponding sign entry vanishes.
+
+In the kernel of $T\rho$ now put $|U_{ij}|I_2$ on each cross-part nonedge and zero elsewhere. This is a contraction. After adding it to $\sg$ and transposing, the nonedge spectra are $0,2|U_{ij}|$ or zero, and the edge spectra are $1\pm\xi$ with $\xi\le1$ by orthogonality. Dividing by $t$ gives a common certificate and $\beta_1=1/t$. This excludes \eqref{eq:never} for $v\le6$. The crown has $v=7$, satisfies all hypotheses by \eqref{eq:two} and realizes \eqref{eq:never}.
+\end{proof}
+The argument permits disconnected graphs and arbitrary missing-edge patterns within the stated class. It is not a global dimension lower bound. In the other direction a coordinate embedding of the crown preserves each $\beta_n$: compress an effect to the embedded subspace or extend it by zero, and use that the product coordinate projection commutes with partial transpose under compression. Thus nontermination persists, for example, at local dimension $16$.
+
+\section{Implications and limits}\label{sec:end}
+The cost and distillation results turn on different properties of the dual variables. In cost, a trace bound on the successor of a large step becomes quadratic after Schmidt truncation. The resulting estimate allows deletion of arbitrarily many levels at once. In distillation it is the coexistence of two matrix inequalities on a \emph{single} effect that matters: their separate certificates can survive tensor powers even when the optimal rates stay strictly apart. In the crown example an optimizer without the upper bound can be used to improve every capped block, because a putative product optimum would impose inconsistent first and second moments on one distribution.
+
+The results leave open the optimal constants in the cost depth, the general intermediate-precision law, and a sufficient analogue of \eqref{eq:joint} when the kernel is nontrivial. No conclusion about the computability of the regularized distillation rate follows from \eqref{eq:never}. Neither the crown nor the grid decides nontermination in arbitrary lower dimensions, including two qutrits.
+
+\paragraph{Scope and assistance.} This is an unrefereed review preprint. AI assistance was used in preparing the manuscript and checking its arguments and calculations. The accompanying finite exact-rational verifier is not a Lean~4 formalization. The asymptotic quantifiers and the analytic estimates are proved in the text, not inferred from finite tests.
+
+\appendix
+\section{An operator version of the moment argument}\label{app:operator}
+We record a sufficient condition for using the same argument without a commutative input algebra. This extension is not required for the crown example.
+
+\begin{proposition}
+Suppose $P\le M\le I$ minimizes $\op{TM}=\gamma$ and $Y\ge P$, $YP=P$, $\op{TY}=\gamma'<\gamma$. Choose $a\ge0$ with $Y\le P+(1+a)Q$ and put $H=a(M-P)$. If $TH$ has no matrix elements between the $+\gamma$ and $-\gamma$ eigenspaces of $TM$, then $k(\gamma-\gamma')^2>\op{TH}^2$ implies
+\[
+ \min_{P^{\otimes k}\le B\le I}\op{TB}<\gamma^k .
+\]
+\end{proposition}
+\begin{proof}
+Suppose $M^{\otimes k}$ minimizes the norm. The direction inserting $Y-M-H$ at one position with $M$ elsewhere is feasible: for small $u>0$, the single-factor perturbation is
+\[
+ M+u(Y-M-H)=(1-u(1+a))M+uY+uaP,
+\]
+which fixes $P$ and on $Q$ lies between zero and $I$. The negative direction inserting $H$ in two positions with $M$ elsewhere is feasible as well: $0\le H\le aM$ and $HP=0$.
+
+Let $\Pi$ project onto the absolute-$\gamma$ eigenspace of $TM$, and $J$ be its sign there. The active space of $(TM)^{\otimes k}$ is $\Pi^{\otimes k}$ with sign $J^{\otimes k}$. On Hermitian matrices the norm is the maximum of the linear forms $B\mapsto\pm\Tr [v]B$ over unit vectors. Supporting forms at this point are the convex hull of the active signed projections, equivalently the matrices $J^{\otimes k}\sigma$ with $\sigma$ a density matrix on the active space commuting with the total sign. Indeed the directional derivative is the maximum over active forms by compactness, just as for the trace-norm expansion. A single supporting form is nonnegative on all transformed feasible directions: otherwise separate this compact convex hull from the closed cone of forms nonnegative on those directions. The separating direction belongs to the closure of the transformed feasible cone by duality of closed convex cones, and strict negativity on the compact hull persists for a nearby feasible direction. That would give a negative directional derivative at a minimum.
+
+Use the resulting one state $\sigma$. The compression $U=J\Pi(TH)\Pi$ is Hermitian by the additional spectral hypothesis. Let $U_i$ denote its copy at site $i$. Pair the single-site direction after transposition with the supporting form and divide by $\gamma^{k-1}$. Since the real expectation of $J\Pi(TY)\Pi$ is at most $\gamma'$, we obtain $\Tr\sigma U_i\le\gamma'-\gamma$. Pair the negative double insertion and divide by $\gamma^{k-2}$ to obtain $\Tr\sigma U_iU_l\le0$ for $i\ne l$. The commuting site observables now give the same second-moment contradiction as in Lemma~\ref{lem:box}, with $H_0=\op{TH}$. Without the spectral condition $U$ need not be Hermitian; commutation with the total sign alone does not justify this step.
+\end{proof}
+
+\section{Finite verification and reproducibility}\label{app:check}
+The companion \texttt{verify.py} uses Python's standard library. Run \texttt{python3 -I -B verify.py}. Integers, rational arithmetic and pairs of integers representing $a+b\omega$ suffice. Positivity tests on real sparse matrices eliminate a positive diagonal pivot by a Schur complement; a zero pivot is allowed only for a zero row. The program tests 28 intentionally incorrect variants and ends with \texttt{PASS} when they have all been rejected and every positive check succeeds.
+
+\paragraph{Cost checks.} The verifier checks the signed generators, all $66$ phase rows and all $80$ nonzero difference words, the two spectral sectors and the complementary Gram products. On a smaller $m=4,k=6$ cell it checks the complete partial transpose, including both Bob registers, with $864$ nonzero entries of $L$. At $m=12,k=66$ it keeps every word diagonal and representatives of every ordered difference class with all noise edges. This gives $59{,}664$ nonzero entries of $L$ for literal partial-transpose checks, including \eqref{eq:ordered} and \eqref{eq:noisediag}. The calculation is exact by block identities and difference classes. It does \emph{not} instantiate a dense matrix of order $936^2$ for the $936\times936$ state or expand every larger chain.
+
+The whole rational $11\times11$ example is rebuilt as sparse matrices of order $121$, with primal and dual positivity, complementarity and the raw difference $1/36$ checked directly. For the family, finite layouts test label multiplicities, forward and backward updates, the two trace computations and the bound in \eqref{eq:step}. Further checks cover the deletion coefficients and truncation constants. The signed-permutation and arbitrary-length arguments in Sections~\ref{sec:upper}--\ref{sec:precision} are independent of these loops.
+
+\paragraph{Distillation checks.} Both graph states are built on the full product basis. The code checks the literal transpose, sign, absolute value, kernel, certificates and rational annulus margins, as well as the seven input projections of the crown, all $49$ two-copy outputs, the rational threshold and the degree margins for $v\le6$. The three-circles argument and the existence of a common multiplier are analytic steps, not program assertions about infinitely many blocks.
+
+\bibliographystyle{unsrt}
+\bibliography{citation}
+\end{document}

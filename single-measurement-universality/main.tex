@@ -1,0 +1,824 @@
+\documentclass[11pt,letterpaper]{article}
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=15
+\edef\loadfontencoding{\noexpand\usepackage[T\number 1]{fontenc}}
+\loadfontencoding
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+% Preserve extensible delimiters and large operators in searchable PDF text.
+\pdfglyphtounicode{parenleftbig}{0028}\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{summationtext}{2211}\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{producttext}{220F}\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{circleplusdisplay}{2A01}\pdfglyphtounicode{circlemultiplytext}{2A02}
+\usepackage{microtype,booktabs,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[letterpaper,hmargin=1in,top=.92in,bottom=.94in,headheight=14pt,headsep=15pt,footskip=28pt]{geometry}
+\usepackage{titlesec,caption,fancyhdr}
+\definecolor{navy}{HTML}{143D54}
+\definecolor{teal}{HTML}{105569}
+\definecolor{ice}{HTML}{EAF4F5}
+\definecolor{sea}{HTML}{137972}
+\definecolor{sand}{HTML}{FBF3E5}
+\definecolor{copper}{HTML}{92501F}
+\definecolor{slate}{HTML}{486173}
+\definecolor{mist}{HTML}{EFF2F5}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={When One Two-Qubit Measurement Suffices: Resets and Local Feedback},pdfauthor={Jinfu Gu},pdfsubject={Computational power of binary quantum instruments},pdfkeywords={quantum measurement, universality, subset resets, singlet encoding}}
+\title{When One Two-Qubit Measurement Suffices: Resets and Local Feedback}
+\author{Jinfu Gu}
+\date{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Jinfu Gu}
+\fancyhead[R]{\small\itshape\color{slate}When one two-qubit measurement suffices}
+\fancyfoot[C]{\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{13pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 1pt}{3pt}
+\captionsetup{hypcap=false,font=small,labelfont={bf,color=teal},labelsep=period,skip=5pt}
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{2.2pt plus .4pt minus .3pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\clubpenalty=6000 \widowpenalty=6000 \displaywidowpenalty=3000
+\newtheoremstyle{claim}{5pt}{5pt}{\normalfont}{}{\bfseries\color{navy}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\itshape #3)}}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+\newenvironment{result}{\par\smallskip\noindent\begingroup\setlength\fboxsep{7pt}\begin{lrbox}{\resultbox}\begin{minipage}{\dimexpr\linewidth-14pt\relax}}{\end{minipage}\end{lrbox}\colorbox{ice}{\usebox{\resultbox}}\endgroup\par\smallskip}
+\newsavebox{\resultbox}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1\vert #2\rangle}
+\newcommand{\pr}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\id}{I}
+\newcommand{\iu}{\mathrm i}
+\newcommand{\Csim}{\ensuremath{\mathsf{C}}}
+\newcommand{\Univ}{\ensuremath{\mathsf{U}}}
+\newcommand{\CX}{\mathrm{CX}}
+\newcommand{\CZ}{\mathrm{CZ}}
+\newcommand{\CCZ}{\mathrm{CCZ}}
+\newcommand{\cJ}{\mathrm{c}J}
+\newcommand{\SW}{\mathrm{SWAP}}
+\newcommand{\bqp}{\mathrm{BQP}}
+\newcommand{\bpp}{\mathrm{BPP}}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\pboxtext}[1]{\textbf{\color{teal}#1.}\enspace}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\poly}{poly}
+\DeclareMathOperator{\atan}{atan2}
+\tikzset{flow/.style={-{Stealth[length=4pt,width=4pt]},draw=teal,line width=.72pt},lab/.style={font=\sffamily\footnotesize,text=navy},tag/.style={font=\sffamily\bfseries\footnotesize,text=teal}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{23}{25}\selectfont\bfseries\color{navy}When One Two-Qubit Measurement Suffices:\\[3pt] Resets and Local Feedback\par}
+\vspace{8pt}{\large Jinfu Gu\par}
+\end{center}
+\vspace{3pt}
+\noindent\begin{minipage}{\linewidth}
+\small\noindent\textbf{\color{teal}Abstract.}\enspace
+Can a measurement become universal when it sometimes destroys the qubits it has just measured? We classify a fixed binary two-qubit Lüders measurement with identical pure or maximally mixed inputs. Without noise a deterministic first outcome freezes a pure supply. For every sufficiently small positive probability $\lambda$ of an independent, unannounced subset reset, exactly this preliminary test disappears, even if only the first qubit can reset. At $\lambda\ge 2/3$ (independent per-qubit rate $p_m\ge1-1/\sqrt3$) every two-qubit output becomes separable, giving a full-record classical simulation. The constant is sharp for separability, not known to be a computational threshold. For a product ray with local unitaries after either outcome, outside absorption the classical criterion is commutation of the ray projectors and normalization of their basis by the complementary-branch unitary. The constructions use independent source frames, four-spin singlets, and the exact complete-bipartite Heisenberg gap $\min(a,b)/2$ for $a+b\ge3$. The sufficient $\lambda_0\ll10^{-120}$ is existential and the overhead polynomial in $\log(1/\eta)$ is not optimized. The general boundary inside $(0,2/3)$ and arbitrary four-dimensional feedback remain open.
+\end{minipage}
+\section{Introduction and related work}
+A device supplied only with fresh qubits and a single yes-or-no question can create entanglement without gaining any computational advantage detectable by its record. For instance, ask whether both qubits occupy $\ket+$, where $\ket{\pm}=(\ket0\pm\ket1)/\sqrt2$. On $\ket{00}$ the negative branch has coefficient matrix
+\[
+ \frac14\begin{pmatrix}3&-1\\-1&-1\end{pmatrix}.
+\]
+Its determinant is $-1/4$, yet all future questions concern the same classical basis. Sampling two signs per fresh pair suffices. Conversely, the rays $\ket{0+}$ and $\ket{1-}$ are related by the same rotation on both factors. With the vacuum fixed at $\ket0$, the first gives universal computation, the second no dynamics at all. The object to classify is $(P,\rho_{\rm in})$, not the entanglement of a branch or the orbit of $P$ alone.
+
+Nielsen's measurement-and-memory construction uses teleportation \cite{Nielsen2003}. Leung reduced the measurement arity \cite{Leung2004}, and Jorrand and Perdrix related projective schemes to one-way computation \cite{JorrandPerdrix2004}. Here even a choice among distinct two-qubit observables is unavailable. In the spin setting, Freedman, Hastings, and Shokrian Zini studied symmetry-protected computation \cite{Freedman2021}; Rudolph and Virmani established universality of total-spin measurements with maximally mixed input \cite{RudolphVirmani2023}. Here even the singlet construction uses only edges between two prescribed colors. More importantly, its outputs can be joined without sharing a spin direction. This matters when a single long-lived reference would accumulate faults.
+
+The proofs reduce the universal cases to real operations. In the spirit of the universality results of Shi and Aharonov \cite{Shi2002,Aharonov2003}, we give a direct translation of complex output probabilities. No gate, change of basis, reference frame, or error-correcting operation is supplied for free. Changing the operation following a recorded answer, while preserving both effects, gives a second way to change computational power.
+
+Our classification separates three questions. Which algebraic features of the projector survive a change of input? Can a reset that the controller never sees supply a missing resource? And which part of the measurement update, beyond the two outcome probabilities, must be preserved? The first two have a common answer in terms of a table and one exceptional test. The third has a different answer even for product rays.
+\newpage
+\section{Exact classification and main results}
+\pboxtext{Device} A fresh qubit is always $\rho_{\rm in}=\pr z$ or always $I/2$. A polynomial-time adaptive classical controller chooses any two distinct qubits in order, called roles A and B. It may discard qubits, remember records and use random bits; idle quantum memory is ideal. There are no other quantum operations. For the Lüders instrument, $Q=I-P$ and an answer $E=P,Q$ has unnormalized update $\rho\mapsto E\rho E$. After recording that true answer apply
+\begin{equation}\label{eq:reset}
+ \calD=q\,\mathrm{id}+rT_A+sT_B+tT_AT_B,\qquad q+r+s+t=1,\qquad \lambda=1-q.
+\end{equation}
+Here $T_i$ traces out site $i$ and inserts an independent $I/2$ there. The four nonnegative probabilities do not depend on the answer. The subset is hidden, sampled independently on each call; the two resets within a call may be correlated.
+
+\pboxtext{Meaning of the labels} \Csim{} gives a polynomial-time classical sampler for the entire adaptive record to inverse-polynomial total variation error. \Univ{} gives a uniform simulation of the specified output distribution of any polynomial-size quantum circuit, not of all the simulator's internal records. We take $\bqp$ to use uniform bounded-error Hadamard, $\pi/4$ phase and controlled-NOT circuits, and $\bpp$ to denote bounded-error randomized polynomial time. Throughout, the hardware and its exact stratum are fixed. Standard complexity statements assume polynomial-time bit approximations of the fixed parameters. The constructions are unconditional; interpreting the two labels as mutually exclusive, including the ``if and only if'' below, assumes $\bpp\ne\bqp$.
+
+\begin{result}
+\begin{theorem}[Small positive unflagged subset resets]\label{th:small}
+At $\lambda=0$, first assign \Csim{} if the input is pure and $\bra{zz}P\ket{zz}\in\{0,1\}$; otherwise use Table~\ref{tab:strata}. For each fixed device there is a $\lambda_0>0$ such that for \emph{every} distribution in \eqref{eq:reset} with $0<\lambda<\lambda_0$ use the table \emph{without} the first test. This includes $r=\lambda$, $s=t=0$. Every \Csim{} entry in the table persists for all reset strengths.
+\end{theorem}
+\end{result}
+\begin{center}
+\begin{minipage}{\linewidth}
+\captionof{table}{Classification after the preliminary test, if applicable. Exchange $P,Q$ at rank three. A root is a product ray in a rank-two range. For two orthogonal local pairs write $2P-I=A\otimes B$ with Pauli axes $\mathbf a,\mathbf b$; parallel includes antiparallel.}\label{tab:strata}
+\small\centering
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ccr@{}}
+\toprule
+Projector stratum & $I/2$ & Pure & Mechanism\\
+\midrule
+Ranks zero, four; local rank two & \Csim & \Csim & Diagonal\\
+Product $uv$, $\abs{\ip uv}=0,1$ & \Csim & \Csim & Diagonal\\
+Product $uv$, $0<\abs{\ip uv}<1$ & \Univ & \Univ & Partner states\\
+Entangled ray, unequal Schmidt values & \Univ & \Univ & Filtering\\
+Entangled ray, equal Schmidt values & \Univ & \Univ & Singlet ports\\
+Double root & \Univ & \Univ & Cooling\\
+Two roots, one orthogonal side & \Univ & \Univ & Controlled probe\\
+Two roots, neither side orthogonal & \Univ & \Univ & Root chains\\
+Two orthogonal sides, parallel axes & \Csim & \Csim & Diagonal\\
+\quad Neither parallel nor perpendicular & \Univ & \Univ & Tilted parity\\
+\quad Perpendicular axes & \Csim & $\Csim^{\dagger}$ or $\Univ$ & Pauli parity\\
+\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright\footnotesize $\dagger$ \Csim{} exactly for a pure Bloch vector on one of the axes $\mathbf a,\mathbf b,\mathbf a\times\mathbf b$; otherwise \Univ. Local means a single-site projection tensored with the identity, in either order.
+\end{minipage}
+\end{center}
+\noindent The distinction between two ordered roles and two physical species is essential. A qubit can change roles on its next call. Separate coordinates for the two roles are bookkeeping, not a license to rotate stored states independently.
+\newpage
+\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=.01\linewidth,y=1cm,lab]
+\fill[ice,rounded corners=3pt] (0,2.15) rectangle (48.7,5.06);
+\fill[mist,rounded corners=3pt] (50.6,2.15) rectangle (100,5.06);
+\node[tag,anchor=west] at (1.5,4.74) {(a)\quad Fixed input $\ket0$, no reset};
+\node[tag,anchor=west] at (52,4.74) {(b)\quad $0<\lambda<\lambda_0$};
+\foreach \yy/\rr/\desc/\cl in {4.06/{++}/{entangled branch}/C,3.38/{0+}/{two bases}/U,2.70/{1-}/{frozen}/C}{
+\node at (7.2,\yy) {$\ket{\rr}$}; \node[anchor=west] at (13,\yy) {\desc};\node[font=\bfseries\sffamily\small] at (43.5,\yy) {\cl};}
+\foreach \yy/\desc/\cl in {4.06/{common basis}/C,3.38/{still universal}/U,2.70/{unfrozen, even A only}/U}{
+\draw[flow] (46,\yy)--(54,\yy);\node[anchor=west] at (55,\yy) {\desc};\node[font=\bfseries\sffamily\small,text=teal] at (95,\yy) {\cl};}
+\node[tag,anchor=west] at (0,1.76) {(c)\quad Nonempty reset probability $\lambda$};
+\node[anchor=east,text=slate] at (100,1.76) {schematic, not to scale};
+\fill[sea] (2,.76) rectangle (15,1.39);
+\fill[sand] (15,.76) rectangle (63,1.39);
+\fill[navy] (63,.76) rectangle (98,1.39);
+\node[text=white] at (8.5,1.075) {Table 1};
+\node[text=copper] at (39,1.075) {general boundary open};
+\node[text=white] at (80.5,1.075) {separable outputs: C};
+\foreach \x/\txt in {2/0,15/\lambda_0,63/{2/3},98/1}{\draw[navy] (\x,.76)--(\x,.65);\node at (\x,.40) {$\txt$};}
+\draw[navy,fill=white] (2,1.075) circle (2pt);\fill[navy] (63,1.075) circle (2pt);
+\end{tikzpicture}
+\captionof{figure}{Product tests $P=\pr{w}$ for the three words shown, and the noise boundary. The simultaneous rotation $XZ$ takes the second ray to the third, but the input is not rotated. Within $(0,2/3)$ only a device-dependent neighborhood of zero is classified in general. Independent equal per-qubit replacement reaches the dark region at $p_m=1-1/\sqrt3$.}\label{fig:phase}
+\end{minipage}
+\par\medskip
+\begin{result}
+\begin{theorem}[Sharp separability region]\label{th:strong}
+The channel \eqref{eq:reset} sends every two-qubit state into the separable cone if and only if $\lambda\ge2/3$. There, any fixed memoryless finite-outcome instrument returning only the two qubits and a classical result, followed by this channel, is \Csim. For independent equal per-qubit depolarization $\rho\mapsto(1-p_m)\rho+p_m I/2$, the condition is $p_m\ge1-1/\sqrt3$. This is not an assertion of a sharp BQP threshold.
+\end{theorem}
+\end{result}
+\noindent Now remove the resets. Write $P=P_u\otimes P_v$ with $P_u=\pr u$, $P_v=\pr v$, and take
+\begin{equation}\label{eq:kicks}
+ K_P=(U_P\otimes I)P,\qquad K_Q=(U_Q\otimes I)Q
+\end{equation}
+for arbitrary fixed single-qubit unitaries. The positive operator-valued measure (POVM) is unchanged.
+\begin{result}
+\begin{theorem}[One-sided feedback at fixed effects]\label{th:kicks}
+Assign \Csim{} first if the input is pure and both $K_P\ket{zz},K_Q\ket{zz}$ lie in $\mathbb C\ket{zz}$, allowing zero. Outside this absorbing case the classification is \Csim{} if and only if
+\[
+ [P_u,P_v]=0\quad\text{and}\quad U_Q P_v U_Q^\dagger\in\{P_v,I-P_v\};
+\]
+otherwise it is \Univ. In particular $U_P$ matters only for absorption.
+\end{theorem}
+\end{result}
+\begin{proposition}[Exact Heisenberg exchange gap]\label{prop:gap}
+For $S_{ij}=(I-\SW_{ij})/2$ the full-space gap of $\sum_{i\in A,j\in B}S_{ij}$ is $\min(a,b)/2$ on $K_{a,b}$, $a,b\ge1$, $a+b\ge3$; it is $1$ for one edge. On the single-defect span of any nonnegatively weighted graph the minimum off the symmetric space is half the graph Laplacian's second eigenvalue.
+\end{proposition}
+\noindent Here a single defect means one arbitrary spin inserted in a string of identical spins, with the span taken over all strings and all positions. In the balanced case the full-space gap is $\lfloor(a+b)/2\rfloor/2$, sharpening a comparison bound of $(a+b)/20$. The gap controls the probability of a missed defect. The fact that a detected pair can be removed without losing the remaining reference requires a separate argument.
+\newpage
+\section{Why a rare reset can restore computation}
+A reset does two different jobs. It can spoil a gate, but it can also release the computer from an invariant initial state. The proof separates the calls used to make fresh mixed qubits from those used to compute with them. This avoids demanding a reset at a known time or charging the long wait for a reset as a string of gate failures.
+
+\subsection{Mixing by reversing the ordered pair}
+Ignore the records on a fresh pair. Alternate the two orders for $h$ rounds of two calls. For every projector, even if the reset distribution is supported on the empty set and A alone, the final state satisfies
+\begin{equation}\label{eq:mix}
+ \norm{\rho_h-I_4/4}_1\le 2(1+\lambda/4)^{-h/2}.
+\end{equation}
+Indeed the unrecorded map $\Pi(X)=PXP+QXQ$ is an orthogonal projection in Hilbert--Schmidt norm, as are the commuting replacements $T_i$. Denote the sites by $L,R$, with $L$ occupying the more often reset role on the first call; its marginal reset probability is $u\ge\lambda/2$. For a traceless deviation $X$ write $Y=\calD\Pi X$, $Z=\calD'\Pi'Y$, with primes reversing the roles. On the range of $I-T_L$ the first noise map has norm at most $1-u$; on the complementary range it is contractive. Thus
+\begin{align*}
+ \norm X_2^2-\norm Y_2^2&\ge u\norm{(I-T_L)Y}_2^2,\\
+ \norm Y_2^2-\norm Z_2^2&\ge\norm{(I-\Pi')Y}_2^2+u\norm{(I-T_R)\Pi'Y}_2^2
+ \ge\tfrac u2\norm{(I-T_R)Y}_2^2 .
+\end{align*}
+The last inequality uses the triangle inequality and $(a+b)^2\le2(a^2+b^2)$. Since $T_LT_RY=0$, the two squared outside components sum to at least $\norm Y_2^2$. Therefore $\norm X_2^2\ge(1+u/2)\norm Z_2^2$. The initial deviation has norm at most one and $\norm X_1\le2\norm X_2$ in dimension four. This proves \eqref{eq:mix}. Keep just one qubit per independent pair.
+
+\subsection{A finite interface, not a persistent reference}
+The building blocks are sources of states on at most four logical qubits and destructive single-qubit or Bell measurements. We call the physical system carrying one such qubit a \emph{port}. The ideal subspace of a port factors as a logical qubit times an auxiliary space. The latter can contain a local choice of basis, or \emph{chart}. It need not be readable by the controller. A source has small error if almost all its weight is on the specified logical state times that space. A readout has small error if it reports the right result on every vector in each specified eigenspace, uniformly over the auxiliary inputs.
+
+Appendix~\ref{app:ft} proves that error probabilities below a fixed $\sigma$ suffice. Design each ideal factory for error at most $\sigma/2$ and fix its worst-case limits $D$ on nonsupply calls and $N$ on mixed qubits, both at least one. Choose
+\begin{equation}\label{eq:lambda}
+ \lambda_0=\frac{\sigma}{8D},\qquad \norm{\rho_{\rm supply}-I/2}_1\le\frac{\sigma}{8N}.
+\end{equation}
+The second requirement fixes $h$ only \emph{after} $\lambda$ is given: $h\ge2\log(16N/\sigma)/\log(1+\lambda/4)$ suffices. Replacing the supplies one at a time and drawing potential resets for all $D$ slots bounds the actual bad probability by $\sigma/2+\sigma/8+D\lambda<\sigma$. No small conditional success probability divides this bound. On the perpendicular parity stratum the nonaxial pure input itself is needed; its factories retain that input and charge every measurement to $D$.
+
+For example, the singlet test on identical pure spins always returns triplet and does nothing. Reversing the order alone does not help. Once the probability of replacement is positive, \eqref{eq:mix} instead supplies arbitrarily good mixed spins. A singlet then has probability close to $1/4$ on a fresh pair. This example explains why a lower bound proved using mixed inputs can apply to a pure device for every sufficiently small positive rate, yet fail exactly at zero.
+\newpage
+\subsection{Joining ports from unrelated sources}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=.01\linewidth,y=1cm,lab]
+\fill[ice,rounded corners=3pt] (0,2.87) rectangle (100,6.49);
+\node[tag,anchor=west] at (1.4,6.13) {(a)\quad Independent spin charts};
+\node[anchor=east] at (98.6,6.13) {$L_0=s\otimes u,\quad L_1=u\otimes s$};
+\foreach \yy/\rot/\bit in {5.35/U/x,3.72/V/y}{
+\node[anchor=west] at (1.8,\yy) {$\rot^{\otimes8}L_{\bit}$};
+\foreach \start in {19,44}{\draw[teal,rounded corners=3pt,fill=white] (\start,\yy-.29) rectangle (\start+21,\yy+.29);}}
+\foreach \i/\j in {0/1,1/0,2/0,3/1,5/1,6/0,7/0,8/1}{
+\pgfmathsetmacro{\pos}{22+5*\i}
+\draw[slate,line width=.65pt] (\pos,5.35)--(\pos,3.72);
+\ifnum\j=1\def\topcol{teal}\def\botcol{copper}\else\def\topcol{copper}\def\botcol{teal}\fi
+\fill[\topcol] (\pos,5.35) circle (3.2pt);\fill[\botcol] (\pos,3.72) circle (3.2pt);
+\draw[teal,fill=ice,line width=.6pt] (\pos,4.535) circle (2.45pt);}
+\node at (9.7,4.535) {work};
+\draw[flow] (66,4.535)--(73,4.535);
+\node[align=center] at (85.5,4.535) {eight singlets\\[2pt] $[x=y]/16$};
+\node[anchor=west] at (1.8,3.135) {Retained rails: $S_{12}$ reads a bit; $S_{13}$ tilts each four-spin block.};
+\fill[mist,rounded corners=3pt] (0,0) rectangle (100,2.68);
+\node[tag,anchor=west] at (1.4,2.34) {(b)\quad Same effects, different returned states};
+\node[draw=teal,fill=white,rounded corners=2pt,inner sep=4pt] at (10.5,1.13) {$(A,B)$};
+\draw[flow] (14.3,1.13)--(20,1.13)|-(26,1.65);
+\draw[flow] (20,1.13)|-(26,.60);
+\node[draw=teal,fill=white,rounded corners=2pt,minimum width=2.6cm] at (34,1.65) {$(U_P\otimes I)P$};
+\node[draw=teal,fill=white,rounded corners=2pt,minimum width=2.6cm] at (34,.60) {$(U_Q\otimes I)Q$};
+\draw[slate!45] (47,.28)--(47,1.98);
+\node[tag,anchor=west] at (49,2.34) {Proxy readout};
+\node[anchor=west] at (49,1.65) {B $\to$ A};\node[anchor=west] at (62,1.65) {pair with $v$};\node[anchor=west] at (82,1.65) {read $u_*$};
+\node[anchor=west] at (49,.60) {A $\to$ B};\node[anchor=west] at (62,.60) {pair with $\tau$};\node[anchor=west] at (82,.60) {read $v$ ($m$ calls)};
+\end{tikzpicture}
+\captionof{figure}{Two ways to avoid an unavailable operation. (a) Each white box contains four spins. Filled dots distinguish the two colors; open circles denote singlet projections. The two local rotations cancel separately, with no estimate of $U^\dagger V$. (b) Changing an ordered role, not rotating a qubit, gives the terminal readout of a hidden vertex. The two panels describe different instruments.}\label{fig:ports}
+\end{minipage}
+\par\medskip
+A finite chart ambiguity can be carried by samples attached to each port. Comparing the samples tells the reader whether to exchange the two rails of a working copy. The reader must erase that copy coherently on success: just learning that two bits agree can leave a second, unwanted record of their common value. On failure it reads the retained bits and updates a classical Pauli label. The unknown data survive on the rest of the source.
+
+A continuous spin direction requires a different construction. Write $[ij]$ for a normalized singlet, $s=[12][34]$ and $u=(2[13][24]-s)/\sqrt3$. Both are rotation invariant and $\ip su=0$. Encoding the bit in their order uses one of each, so relative amplitudes never require a separately synthesized factor $\sqrt3$. Inside a source an unknown common direction suffices to manufacture these states. Outside it, the two sources in Fig.~\ref{fig:ports}(a) need not agree on any direction. Proposition~\ref{prop:gap} quantifies the rate at which a cross-color test removes a defect while growing the internal reference.
+
+The useful feature of a successful match is that it adds two amplitudes rather than two probabilities. With $J=XZ$ and $D=J$ or $J\otimes Z$, the induced map on the remaining data is proportional to $\alpha I+\beta D$ for real $\alpha,\beta$. Since $D^t=-D$ and $D^2=-I$, its squared norm on any unit input is $\alpha^2+\beta^2$. Unequal coefficients therefore cause a random rotation, not a weak measurement of the data. A return walk on the unwanted angle and a single parity bit implements the desired rotation; a hard time limit turns a long excursion into a small readout error.
+
+The physical constructions in Appendices~\ref{app:algebra}--\ref{app:spin} give independent finite ports on every universal stratum. The fault analysis in Appendix~\ref{app:ft} allows a damaged port to leave its prescribed subspace. Together with \eqref{eq:lambda} this proves Theorem~\ref{th:small}; for zero noise one simply uses the corresponding unfrozen factories without the mixing step.
+\newpage
+\section{What the classical and instrument boundaries measure}
+\subsection{Separability is a trajectory invariant}
+Consider a simulator holding one private pure product state, not the entire conditional density matrix. At the next call it samples the true result on the selected pair. The rest of this particular trajectory still factors from that pair. If the noisy two-qubit output is separable, the simulator can draw one term in a product decomposition and repeat. This is a statement about conditioning on the simulator's hidden variables. The public record alone can correlate arbitrarily many qubits.
+
+For a pure Schmidt input $\alpha\ket{00}+\beta\ket{11}$, the only off-diagonal entry to be reproduced, up to its conjugate, is $c=q\alpha\beta$. Let $d_{ij}$ be the output populations. A product-state decomposition requires $d_{01}d_{10}\ge c^2$ by positivity after partial transposition. It also suffices for this matrix: four phases of a product vector reproduce the coherence while leaving only nonnegative diagonal residuals. With $z=\alpha^2-\beta^2$, the test reduces to
+\begin{equation}\label{eq:sharp}
+ 16(d_{01}d_{10}-c^2)=(1-z^2)\big[(1-q)^2-4q^2\big]
+       +z^2\big[(1-q)^2-(r-s)^2\big].
+\end{equation}
+The second bracket is nonnegative even for noise on just one role. The first is tested by a Bell state. Thus the relevant quantity is the probability $q$ of leaving \emph{both} qubits intact, not the smaller of the two local reset probabilities. This is separability across the two sites, not entanglement breaking against an external reference. Appendix~\ref{app:bounds} proves the decomposition, sharpness even for complementary product-ray outputs, and the finite-precision simulation without division by rare probabilities.
+
+\subsection{Why the complementary operation matters}
+A POVM fixes the probability of the next answer but need not fix the questions that become accessible after it. The Kraus operators specify the part of the experiment that the two effects $K_a^\dagger K_a$ leave out: which states a later call will encounter. Take $P=\pr{++}$ and $\ket z=\ket0$. With $U_P=U_Q=I$ this is the diagonal example on page one. With
+\[
+ U_P=U_Q=e^{\iu\epsilon Z},\qquad 0<\epsilon<\pi/2,
+\]
+the overlap $\abs{\bra+U_Q\ket+}=\abs{\cos\epsilon}$ is strictly between zero and one. The device is universal, even for an arbitrarily small common kick. Thus robustness under subset replacement cannot be read as robustness of the classical entries under arbitrary nearby unital channels.
+
+The asymmetry between the two operations has a physical origin. On a hit, the second particle comes back in $v$, regardless of $U_P$. On a miss, discarding the first particle removes $U_Q$ from the remaining marginal. Repeated misses can therefore supply $v^\perp$, a partner that forces the miss operation on any first particle. Positive powers of this operation approximate its inverse. After undoing it, we obtain a tilted complementary projection, but the other branch can still return the wrong state. The proxy circuit in Appendix~\ref{app:bounds} prepares the missing ray without assuming that it was returned. The order switch in Fig.~\ref{fig:ports}(b) is necessary precisely at this step.
+
+Absorption is a test on branch vectors, not on the first probability. For $z=v$, choose $u$ neither parallel nor orthogonal to $v$, $U_Pu=v$ and $U_Qu^\perp=v$. Both answers are possible and both restore $zz$. In the other direction, $P=\pr{1-}$, $U_P=I$, $U_Q=X$ gives a certain first miss on $00$ but returns $10$; the same pair now has hit probability $1/2$.
+\newpage
+\section{Costs, scope and open questions}
+\subsection{An existence bound with explicit quantifiers}
+Let $n\ge2$ count circuit locations, $0<\eta<1/4$ the requested output error in total variation, and $L=\lceil\log_2(8n/\eta)\rceil$. At a fixed universal point covered here the number of physical calls admits the nonoptimal bound
+\begin{equation}\label{eq:cost}
+ O_{\rm device}\!\left((n+L^2)L^{18}\right).
+\end{equation}
+A three-qubit phase register converts the target computation to a real one; its initialization costs $O(L^2)$ real circuit locations. After that, a concatenated construction squares the amplitude error per level with fewer than $2^{18}$ lower-level calls per location. The crucial order of limits is to fix a finite physical resource for a \emph{constant} accuracy, then increase the number of levels. Asking a single unprotected reference to last for $n$ steps would invalidate that reasoning. The same local factories apply to the noiseless entries, so no global reference cost is needed there either.
+
+For clarity, let $B=75580$ be the bound on locations in one source attempt, $A_F=32B^2$ and $\sigma=(32A_F)^{-2}\simeq2.923\times10^{-26}$. As summarized in Fig.~\ref{fig:phase}, a conservative choice in \eqref{eq:lambda} is to budget at least $\lceil\sigma^{-4}\rceil$ nonsupply calls per box. This scale already arises if the two unequal branches of the port walk are tracked separately: for slot error $e\le\sigma/24$ the walk bound allows a hard length at least $e^{-2}$, and a balanced joining tree with success probability at most $1/2$ budgets at least the square of that length. Such a budget may always be enlarged, including for simpler strata. It yields the explicit sufficient choice
+\[
+ 0<\lambda_0=\sigma/(8D)\le\sigma^5/8<2.7\times10^{-129}\ll10^{-120}.
+\]
+This very small number describes the proof, not a predicted transition or a necessary operating condition. The waiting time for mixed supplies is outside $D$ and grows as $\lambda$ tends to zero. No uniform efficiency is asserted near any degeneracy.
+
+\subsection{Unresolved regimes}
+For whole-pair reset or independent equal per-qubit replacement, one positive rate can simulate a larger one by independently discarding and replacing more qubits. This ordering need not extend through zero: the device may freeze there. For the initially universal positive-rate strata the general question inside $(0,2/3)$ remains open beyond the small interval proved here. In particular, the two sufficient regions need not meet on the evidence of the present arguments. Neither a unique transition nor the absence of intermediate computational behavior follows from the one-step separability criterion.
+
+For general $U_P,U_Q\in U(4)$, neither a known returned partner nor a forced local miss need exist. Higher-dimensional rank-one measurements pose a further problem: the complementary space to a local ray need not itself be a ray. The bootstrap below does not classify those cases. Noise with memory, errors during storage, and noisy classical control are also outside the model.
+
+\pboxtext{Finite checks} The companion \texttt{verify.py} uses exact rational arithmetic, including complex pairs, to test local identities and failure cases. Its 28,534 checks include the paths that reject 61 designated mutations. For example, it checks the exchange spectrum by weight sector through seven spins, contracts the eight singlet pairs in independent spin frames, and tests the injection signs separately for each three-bit record. These tests do not substitute for the parameter-uniform algebra, the leakage estimates, or the circuit-family arguments that follow.
+
+\paragraph{Scope and assistance.} This review preprint is not externally peer reviewed; AI assistance was used in checking, drafting, and scripting. All hypotheses and existential bounds ($\lambda_0\ll10^{-120}$, unoptimized $\operatorname{poly}(\log(1/\eta))$) are stated explicitly; \texttt{verify.py} provides finite exact checks, not a Lean~4 formalization.
+\clearpage
+\appendix
+\numberwithin{equation}{section}
+\section{Algebraic reduction and error conventions}\label{app:algebra}
+\subsection{Exhaustion of the strata}
+We use $X\ket x=\ket{1-x}$, $Z\ket x=(-1)^x\ket x$, $Y=\iu XZ$, and juxtapose kets or site operators for tensor products. Brackets $[\cdot]$ denote indicators when their contents are predicates. Associate to $\sum_{ij}M_{ij}\ket{ij}$ the matrix $M$. A nonzero vector is a product exactly when $\det M=0$. The two eigenvalues of $MM^\dagger$ for a normalized vector are its squared Schmidt values, since diagonalizing this matrix and using the orthogonal rows gives the Schmidt decomposition. This settles the tests at ranks one and three. At rank two choose any basis $S,T$ of the range in matrix notation. The binary quadratic
+\[
+                         f(x,y)=\det(xS+yT)
+\]
+has two projective roots counted with multiplicities over $\mathbb C$, including a root at infinity, or vanishes identically. In the last case the two basis products must share a left or a right factor: otherwise their sum has rank two by independence of the two pairs of factors. The range is then local. With a double root put it at $\ket{00}$ in role coordinates. The other orthogonal vector has zero $11$ coefficient (the linear term in the determinant), and both remaining coefficients are nonzero, or the plane would be local. Rephasing gives the range
+\begin{equation}\label{eq:tangent}
+ \spn\{\ket{00},\ a\ket{01}+b\ket{10}\},\qquad a,b>0,\quad a^2+b^2=1.
+\end{equation}
+With distinct roots both local pairs are independent. One orthogonal side gives a controlled direct sum; two give the equal-label space of two bases. In the latter case $2P-I=A\otimes B$ with $A=\mathbf a\cdot\boldsymbol\sigma$, $B=\mathbf b\cdot\boldsymbol\sigma$, where $\boldsymbol\sigma=(X,Y,Z)$ denotes the Pauli triple. The tests for parallelism and perpendicularity use $\tr(AB)/2=\mathbf a\cdot\mathbf b$ in the \emph{same physical coordinates}. The tests concern exact algebraic equalities, not a promise to infer them from a finite decimal expansion.
+
+\subsection{All classical entries}
+If $\bra{zz}P\ket{zz}=0$ or $1$, the corresponding projector $Q$ or $P$ fixes $\ket{zz}$. With no resets, induction gives a fixed answer on every pair. For the local, commuting-product and parallel-parity cases there is one basis diagonalizing every question in either order. Sample its diagonal bits initially. Multiplying on both sides by an outcome projection deletes the disallowed words and leaves the other diagonal entries unchanged. A replacement sums over the old bit and inserts a fair bit. Thus classical predicate evaluation and hidden bit resampling propagate the correct unnormalized diagonal for each public history, even if the conditional state is entangled.
+
+For perpendicular parity a common basis change makes the observable $Z\otimes X$. On the three distinguished axes the pure input is a Pauli eigenstate; sample $I/2$ as an equal mixture of the two $Z$ eigenstates. On $k$ qubits store $k$ independent commuting signed Pauli generators fixing the state. Their group average is the density matrix, since the product of the $k$ commuting positive-eigenvalue projectors has trace one. Write a Pauli up to phase as $(x,z)\in\mathbb F_2^{2k}$ for $X^xZ^z$. Two commute precisely when $x\cdot z'+z\cdot x'=0$. This nondegenerate form makes a commuting $k$-space its own orthogonal complement. Hence a question commuting with the generators has a determined sign found by binary elimination. Otherwise its mean vanishes by anticommutation. Multiply all but one anticommuting row by the chosen row to make them commute with the question; replace the chosen row by the question with a fair result sign. Sandwiching the group average by the outcome projector gives exactly this update. A hidden $T_i$ is uniform conjugation by $I,X,Y,Z$ on site $i$, as seen on the Pauli basis. Discarded sites can be kept inert. This proves polynomial simulation for every subset law and arbitrary classical feedforward.
+
+\subsection{Fixed hardware, finite factories and classical randomness}\label{app:errors}
+Use $\norm{\cdot}_1$ for trace norm, $\norm{\cdot}_2$ for Hilbert--Schmidt or vector norm and $\norm{\cdot}$ for operator norm. Trace distance is half the trace norm of a difference. For Hermitian differences a trace-preserving positive map is contractive in trace norm: apply it separately to the positive and negative parts and use the triangle inequality. Include all reported flags and tensor with the identity on any reference. Thus on a list of at most $N$ calls, per-call trace errors $e_i$ of this kind cost at most $\sum_i e_i$ by replacement, also for adaptive lists padded with idle calls. For isometries a norm error $e$ costs at most $2e$ in trace norm, by changing one factor at a time in $V\rho V^\dagger$.
+
+All contractions denoted by $\sim$ suppress only a common nonzero scalar, never one depending on the bit value. A successful Kraus matrix $cM$ has probability $|c|^2\norm{M\psi}_2^2$ on unit input $\psi$. Only offline blocks, before they meet unknown data, can be discarded wholesale. A join of independently prepared blocks of expected costs $C_i$ with cost $c$ and success probability $p>0$ has expected cost $(\sum_i C_i+c)/p$ by restarting at that node. For a fixed finite graph a nonzero final tensor ensures positive joint probability. First truncate the ideal procedure, by Markov's inequality or a tail bound; an overrun of probability $d$ costs at most $2d$ in trace norm if replaced by a fixed output. Then approximate its bounded list of primitives. Alternatively, if an unnormalized branch of trace $p$ changes by $e<p/2$, the normalized states differ by at most $2e/p$, by inserting the new state with the old denominator. This order avoids conditioning an approximation on a sequence of arbitrarily rare successes.
+
+If the ideal fresh supply is not mixed, a useful source of full rank is the equal mixture of a fresh qubit and the two marginals of one unrecorded fresh-pair call. Were its support a line, both marginals would be supported on $z$; positivity would force every nonzero branch to lie on $zz$. Thus this mixture, denoted $\tau$, is full rank outside absorption. Independent copies always use separate pairs. We can use rational slack in success bounds for fixed devices. For example, independent signs of mean $m$ have sample mean within $d$ of $m$ except with probability at most $1/(kd^2)$ for $k$ samples, by the variance bound. This suffices for all constant-accuracy calibrations. Independent nontrivial first outcomes give fair random bits by keeping only unequal successive pairs and recording their order. With positive noise one can instead measure fresh near-mixed pairs from \eqref{eq:mix}. A constant lower bound on the success probability gives a geometric tail and a finite cap for any fixed accuracy.
+
+Without computable parameters the classical conclusions are parameterized sampling statements, not uniform bit algorithms. For example, in a commuting product test $u=v=\sqrt p\ket0+\sqrt{1-p}\ket1$, the probability of the first hit on $00$ is $p^2$. Arbitrarily accurate uniform sampling would make it computable by enumerating the finite random trees of the approximants. With efficient constants, fixed biased choices can instead be rounded to dyadic probabilities at cost equal to their rounding error. One does not have to decide equality of arbitrary real numbers to run a compiler for a fixed stratum.
+
+\subsection{A local chart is part of a port}\label{app:charts}
+A port has a specified isometry from $\mathbb C^2\otimes\mathcal A$ into its physical space. In a chart $i$ the map is $\ket x\ket i\mapsto W_i\ket x\otimes t_i$, where $W_i$ is an isometry and $t_i$ is an attached tag. Orthogonal tags define this map literally. For two nonorthogonal unit tags fix phases so that $\ip{t_0}{t_1}=\epsilon\ge0$. Use $t_0$ and $(t_1-\epsilon t_0)/\sqrt{1-\epsilon^2}$ in the \emph{definition} of the subspace. The second tag moves by at most $\sqrt2\epsilon$ in norm. There is no physical orthogonalization step. A source with at most four legs changes by at most $4\sqrt2\epsilon$ in vector norm for each given assignment of charts. A mixture over the chart in a source is harmless because each assignment represents the same pure logical state; its auxiliary systems may be correlated.
+
+For a reader, suppose the projected wrong-record amplitude of a purified readout on each original chart combination is bounded by $e$ for every correct unit eigenvector. Replacing up to two tags costs $2\sqrt2\epsilon$. By decomposing an arbitrary eigenvector among $d$ orthogonal chart combinations and applying Cauchy--Schwarz, the wrong amplitude is at most $\sqrt d(e+2\sqrt2\epsilon)$. Here $d$ is fixed independently of accuracy. Classical choices such as the index of a tilted basis are orthogonal tags as well. These estimates concern an entire eigenspace, not just a prior on charts. Each call uses only incoming ports and new private systems. No two sources must share an unreported state.
+
+\newpage
+\section{From physical contractions to a real circuit}\label{app:compiler}
+\subsection{The source and readout interface}
+For an isometry $U$ on $k$ input qubits write $\ket{\Phi_U}=2^{-k/2}\sum_x\ket x\otimes U\ket x$ for its normalized Choi vector. The finite list required by Appendix~\ref{app:ft} is
+\begin{equation}\label{eq:sources}
+ \ket0,\quad\ket+,\quad \ket{\Phi_U}\ (U=I,H,\CX,\CZ),\qquad
+ \ket{M}=\CCZ\ket{+++}.
+\end{equation}
+Here $H_{xy}=(-1)^{xy}/\sqrt2$, $\CX$ adds its control to the target modulo two, and $\CZ,\CCZ$ multiply by $(-1)^{xy},(-1)^{xyz}$ respectively. Readouts are destructive $X,Z$ and a complete Bell measurement (the signs of $XX$ and $ZZ$ together). A Pauli frame is a classical label specifying the product of Pauli matrices by which a physical state differs from its intended version. A sign change in a readout or a relabeling of a subsequent operation implements the corresponding correction. Global phases are immaterial.
+
+We give a sufficient recipe for these boxes. A bit can be encoded in any two orthogonal words. A common choice is the dual rail $\ket{x,1-x}$. Offline, require computational readout, a successful contraction proportional to $\bra{00}+\bra{11}$, and the tensors
+\[
+ C_k=\sum_{x=0}^1\ket x^{\otimes k}\quad(1\le k\le3),\qquad
+ \ket0-\ket1,\qquad F=\begin{pmatrix}1&1\\1&0\end{pmatrix}.
+\]
+We identify a two-leg array with its ket. A contraction sums a common index, $C_3$ repeats it, and complementing a label exchanges rails. Thus $F$ forbids simultaneous ones. Contracting with $(1,1)^t$ gives $(2,1)^t$; exchange the entries and multiply the second by $-1$ to get $(1,-2)^t$. Give a hidden bit $z$ that weight and sum $\prod_i F(z,1-x_i)$ over $z$. The answer is $1-2\prod_i x_i$. Two arguments give the sign array of $H$ and three give $\ket M$. Applying the Hadamard array to all legs of $C_3$ gives even parity, since $\sum_z(-1)^{z(i+j+k)}=2[i\oplus j\oplus k=0]$. Control copies and parity give $\CX$; two copies and the Hadamard sign give $\CZ$. One can pin a bit by reading its copy. This builds \eqref{eq:sources} and the Choi vectors of
+\begin{equation}\label{eq:suffix}
+ V_T\ket x=\frac1{\sqrt2}\sum_{s=0}^1\ket s\,T^s\ket x,\qquad
+ T=I,Z,J,\qquad J=XZ=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\end{equation}
+Indeed $J^s\ket x=(-1)^{xs}\ket{x\oplus s}$. The control $s$ will be measured; the last output carries the data onward. All graphs here have fixed size at fixed accuracy.
+
+\subsection{Two destructive fusion rules}\label{app:erase}
+The two controls in \eqref{eq:suffix} will have $T=J$ and $T'=Z$ or $I$. Put $D=T\otimes T'$, omitting a trivial factor. We need a joint read with fine outcomes supported either on one pair $(x,y)$, or on $00,11$ with the following real coefficient pairs up to a common multiplier $\ell$:
+\begin{equation}\label{eq:four}
+ (ab,ab),\quad(-ab,-ab),\quad(-a^2,b^2),\quad(b^2,-a^2),\qquad a^2+b^2=1,\quad ab\ne0 .
+\end{equation}
+The multiplier may include a common phase. In a single-excitation implementation, read each of two cross-color pairs in the basis $00,11,w=a\ket{01}+b\ket{10},v=b\ket{01}-a\ket{10}$. The two codewords are $\ket{x,1-x}$ and $\ket{1-y,y}$. Unequal bits have a unique pair of computational results; for equal bits the results $ww,vv,wv,vw$ give \eqref{eq:four} directly, with $\ell=1$.
+
+In the retained-copy implementation, a filter succeeds with amplitude $g[x=y]$, leaving at each end an orthogonal pair encoding $\ket{x,1-x}$. Any residual environment on success must be common to the two terms. On failure read both retained bits, or the original bits if the filter is diagonal there. On success tilt the first pair, measuring both constituents in rows $(c,d),(d,-c)$ with $cd\ne0$. Unless the result is $00$, read the second pair in the bit basis and stop. The $00$ result supplies a common $cd$. Read both constituents of the second pair in rows $(a,b),(b,-a)$. Outcomes $00,11,01,10$ give \eqref{eq:four} with $\ell=g\,c\,d$. The two tilts may differ. Stopping on a bad first prefix prevents two independent angles from entering a single walk.
+
+For a one-pair record with environment vector $v_{xy}$ the resulting isometry times scalar on the data is $v_{xy}\otimes(T^x\otimes {T'}^y)/2$. Its probability is $\norm{v_{xy}}_2^2/4$ and the update is a known Pauli. For a two-term record with coefficients $\alpha,\beta$ including the multiplier it is $(\alpha I+\beta D)/2$, with probability $(|\alpha|^2+|\beta|^2)/4$. These identities hold on entangled inputs as well. They use $D^t=-D$ and a real ratio of the two amplitudes. In particular failure branches form a mixture of Paulis \emph{weighted by their actual probabilities}, not an unweighted sum of unitaries.
+
+\subsection{The finite walk and frame invariant}\label{app:walk}
+Write $R_D(\phi)=\exp(\phi D)$. The first two outcomes implement $R_D(\pi/4)$ up to phase. The next two implement $R_D(\theta)$ and $D R_D(-\theta)$ for a formal angle $\theta=\atan(b^2,-a^2)$: the product of the two unnormalized matrices is $(a^4+b^4)D$. Keep even coincident angles as formally different outcomes. A slot has a fixed second tilt and hence a fixed $\theta$; for a single $J$ all $I$ partners can be prepared as independent plus controls within its source, with one common tilt. For a paired slot the two ports keep the same assignments throughout. Thus the walk probabilities are fixed conditional on the charts. The cap is chosen for the worst of the finitely many choices, not for an average pair of sources.
+
+With frame $F_P$ satisfying $DF_P=sF_PD$, $s=\pm1$, the processed prefix of a slot acting on $\psi$ has the form
+\[
+ F_P R_D(k\theta+h\pi/4)\psi,\qquad k\in\mathbb Z,\quad h\in\{0,1\}.
+\]
+Start at $(0,0)$ with the incoming frame. For either balanced outcome write $h+s=h'+2j$ with $h'\in\{0,1\}$, replace $h$ by $h'$ and multiply the frame on the right by $D^j$. For the third outcome increment $k$ by $s$; for the fourth decrement it by $s$ and multiply the frame on the right by $D^s$. A single-pair Pauli multiplies the frame on the left. Recompute $s$ after each change. These rules follow from $R_D(\phi)F_P=F_PR_D(s\phi)$; retaining $j=-1$ covers negative wraparound. Stop at $(0,1)$. Thus no numerical estimate of the angle is needed.
+
+The flip probability for $h$ is $p=|\ell|^2a^2b^2>0$, and the walk moves by either sign with probability $q_w/2$, $q_w=|\ell|^2(a^4+b^4)/2$. If all unequal outcomes have instead been eliminated, $q_w=0$ is a geometric wait. Otherwise, at zero ignore idle outcomes. A flip wins with probability $p/(p+q_w)$; after a move keep updating $h$ on the excursion and stop on return if it is one. Starting at distance one, the probability of reaching $M$ before zero is $1/M$ and the expected number of moves to either boundary is $M-1$: the harmonic hitting function is $i/M$ and the duration function $i(M-i)$ has discrete drift $-1$. With at most $R$ departures or attempts at zero, the failure bound and expected time to a stopping condition are respectively
+\[
+ \frac RM+\left(\frac{q_w}{p+q_w}\right)^R,\qquad
+ R\left(\frac1{p+q_w}+\frac{M-1}{q_w}\right).
+\]
+For error $e$ choose the power term at most $e/3$, $M\ge3R/e$, then cap time at $3/e$ times the expectation bound. Return an arbitrary readout if the cap is reached. The walk is finite by design; recurrence alone would not imply finite expected return time.
+
+\subsection{Preparing a port and reading a Bell pair}\label{app:bell}
+Join the last output of a Choi isometry to the input of the next by $\nu(\bra{00}+\bra{11})$. Direct contraction gives the normalized composite Choi state times $\nu/\sqrt2$, including all earlier controls. The join probability is $p_b=|\nu|^2/2$, summed over equivalent successful branches. The first two outcomes of \eqref{eq:four} give $p_b=p$. A balanced binary preparation tree satisfies $C(2j)=(2C(j)+c)/p_b$, whence $C(j)=O(j^{\log_2(2/p_b)})$ after padding. An entire source can also be prepared as a fixed, possibly very inefficient, graph. Nothing is joined probabilistically to live unknown data. The unused suffix of a line is an isometry, so prefix contractions have exactly the statistics computed above. Skipping a control by reading its bit applies a known Pauli.
+
+Every leg gets the same four successive slots: single $J$, paired $J$, paired $Z$, single $J$, followed by a bit readout. Each slot has room for the fixed cap of interactions. A single $J$ uses an independent $I$ control. For Bell readout let the second leg be the target. Use Slot 1 on that leg and pair its Slot 2 with Slot 3 of the control after skipping the control's Slot 2. Skip the target's Slot 3. The result, with frames accounted for, is
+\[
+ R_J(\pi/4)_{\rm target}\,R_{J_{\rm target}\otimes Z_{\rm control}}(-\pi/4)=\cJ,
+\]
+where the negative rotation differs from the positive one by a Pauli. Unused places are read through in order. Put $R=(I+J)/\sqrt2$; $R^t ZR=-X$ and $H=RZ$. \emph{After} $\cJ$ and \emph{before Slot 4} insert a virtual $Z$ on the control frame, and then execute its single $J$ slot and read $Z$. Equivalently flip the frame-corrected bare $R$ result once, not twice. With control result $j$ and target result $m$ the bra is
+\begin{equation}\label{eq:bell}
+ \bra{j,m}(RZ\otimes I)\cJ\ket{x,y}
+ =2^{-1/2}[m=x\oplus y](-1)^{x(j\oplus1\oplus m)} .
+\end{equation}
+Thus the Bell labels for $ZZ,XX$ are $m,j\oplus1\oplus m$. A single $X$ read uses the same final convention; a $Z$ read skips all slots. The prescribed port space is the image of this entire isometric suffix, not just its terminal pair. A timed-out source supplies a physical register of the right size; it need not be in that image.
+
+\subsection{Logical operations and real universality}\label{app:real}
+Contraction with the Bell bra $2^{-1/2}\sum_x(-1)^{nx}\bra{x,x\oplus m}$ and one half of a normalized Choi state gives $UX^mZ^n\ket\psi/2$ per teleported input, with the common $U$ applied once. For the Clifford gates $H,\CX,\CZ$ these Pauli labels pass to products of output Paulis by conjugation, as follows directly on basis words. In particular a controlled $J$ is controlled $Z$ followed by controlled $X$. Two such controls $x,y$ acting on the same zero ancilla yield $(-1)^{xy}\ket{x\oplus y}$; an $X$ read gives $\CZ$ up to known signs. To inject $\ket M$, use three $\CX$ gates from data to the resource and read the latter in $Z$. For result $m$ and $f(x)=x_1x_2x_3$, the phase is $(-1)^{f(x\oplus m)}$. The difference $f(x\oplus m)\oplus f(x)$ has degree at most two, so conditioned $\CZ$ and $Z$ give $\CCZ$. Conjugate its target by $H$ for Toffoli. Only the listed sources and destructive reads are needed.
+
+For a direct simulation of circuits on $H,\CX,T_{\rm ph}=\diag(1,e^{\iu\pi/4})$, let $c_j=\cos(j\pi/4)/2$ for $j=0,\ldots,7$ and let $S$ add one modulo eight. Product-to-sum gives $\ip{S^a c}{S^b c}=\cos((a-b)\pi/4)$. Replace each $T_{\rm ph}$ by controlled $S$ on this shared three-bit register. For each output word, expanding the norm squared of its real vector gives exactly the real cross terms of the squared modulus of the original complex amplitude. All imaginary cross terms cancel in conjugate pairs. Reversible carries use $X,\CX$ and Toffoli; a conjunction is computed into zero by Toffoli, used, and uncomputed. This also implements a multi-controlled bit flip with linear work in the number of controls.
+
+To prepare $c$, start with uniform $j$ and a uniform $b$-bit integer $t$. Apply the sign $(-1)^{[t\ge m_j]}$ for $m_j$ nearest to $2^{b-1}(1+\cos(j\pi/4))$, using a reversible comparison, $Z$ and uncomputation. Endpoints are exact and the other constants use integer square comparison. Read $t$ in the Hadamard basis and keep all-zero. The retained amplitudes are $(2m_j/2^b-1)/\sqrt8$, within vector norm $2^{-b}$ of $c/\sqrt2$. For $b\ge4$ success is at least $1/4$ and normalized vector error at most $2\sqrt2\,2^{-b}$. Storing and then reversing the successive borrow bits costs $O(b)$ gates. Taking $b=O(L)$ and $O(L)$ independent trials, choosing the first success or reporting failure, costs $O(L^2)$ and gives error at most $\eta/3$ with suitable constants. Hence $O(n+L^2)$ ideal locations suffice.
+
+\subsection{The reverse circuit inclusion}\label{app:upper}
+For completeness the efficiently specified devices do not require a larger circuit model. A zero flag and $P\otimes I+Q\otimes X$ record the outcome; apply the appropriate post-unitary controlled on that flag if needed. Mixtures and discards use independent random choices and halves of Bell pairs. A fixed pure input is the first column of a one-qubit unitary whose second column is its conjugate orthogonal complement. Classically computed feedforward can be done reversibly by saving intermediate bits. Toffoli belongs to the stated complex gate set: on bits,
+\[
+ 4xyz=x+y+z-(x\oplus y)-(y\oplus z)-(x\oplus z)+(x\oplus y\oplus z).
+\]
+Compute each parity, apply $T_{\rm ph}^{\pm1}$, and uncompute for $\CCZ$. One extra real/imaginary bit converts each unitary $A+\iu B$ to the real orthogonal block matrix $\left(\begin{smallmatrix}A&-B\\B&A\end{smallmatrix}\right)$; ignoring that bit sums the two probabilities.
+
+Here is a gate approximation argument for any such fixed-dimensional orthogonal $O$, of dimension $d$ a power of two. Let $\Pi_0$ project onto zero ancillas and $\xi=\sin(\pi/(4d+2))<1/d$. Uniformly superpose a shift $s<d$ and a $b$-bit integer. As above, give the integer a comparison sign of mean within $O(2^{-b})$ of $d\xi O_{x\oplus s,x}$, then xor $s$ into $x$ and undo the ancillary Hadamards. The resulting real circuit $W$ has zero block $B_0=\Pi_0W\Pi_0=\xi O+O_d(2^{-b})$ in norm. This is not a postselection. For each right singular vector $v$ write $Wv=u\sin\theta+w\cos\theta$, $u$ the left singular vector and $w$ orthogonal to the zero space. These planes are mutually orthogonal. On each, $(2W\Pi_0W^t-I)(I-2\Pi_0)$ adds $2\theta$ to the angle from $w$, by reflection first across $w$ then across $Wv$. After $d$ applications the angle is $(2d+1)\theta=\pi/2+O_d(2^{-b})$. The singular-vector polar factor is within $O_d(2^{-b})$ of $O$, by comparing with $B_0/\xi$ in the singular basis. Reflections use comparisons to zero and $W,W^t$. Choosing logarithmic $b$ gives arbitrary inverse-polynomial circuit accuracy, including on reference systems. This proves the usual BQP upper inclusion without an assumption of exact arbitrary rotations.
+
+\section{Product, parity, and single-excitation constructions}\label{app:fixed}
+In this appendix all primitives are noiseless. For pure supplies we assume the failure of the preliminary freezing test. For positive noise we instead design with mixed supplies, except in the perpendicular parity case. Section~3.2 replaces these ideal factories only after their finite limits are fixed. A ``read in a basis'' below is a destructive measurement unless the returned system is explicitly used.
+
+\subsection{Noncommuting product factors}\label{app:prod}
+Take $P=\pr{uv}$ with $0<\abs{\ip uv}<1$. A hit on fresh inputs gives independent $u,v$; for an unfrozen pure input its probability is positive. With $v$ as second partner one measures the $u$ basis on the first qubit, and with $u$ as first partner one measures the $v$ basis on the second. Alternating these measurements supplies both eigenstates of both bases because every transition has positive probability. Use $u,v$ as logical ones in the respective roles. The other basis on each role has real rows $(c,d),(d,-c)$ after rephasing, $cd\ne0$. In the storage bases $Q$ acts diagonally by $F(x,y)=1-xy$.
+
+Here is a physical realization of the Boolean tensors of Appendix~\ref{app:compiler}. Initialize every variable in the tilted row $f_0=(c,d)$, take $Q$ for each edge between opposite roles and read hidden variables in $f_1=(d,-c)$. A hidden bit has weight $cd(-1)^x$. One hidden neighbor of several visible bits gives, up to a common factor, $1-\prod_i(1-x_i)$, the OR predicate. A chain of three edges with two hidden inner vertices has endpoint matrix
+\begin{equation}\label{eq:proxy}
+ FZFZF=-Z.
+\end{equation}
+Making the far endpoint a hidden proxy adds its own $Z$ weight, leaving a constant times $[x=y]$. Other edges can be incident on that proxy before summing it. This copies a variable to the opposite role, so any desired same-role edge or OR can be implemented with bipartite edges. Use fresh proxies for distinct paths. The signs require the final hidden weight; the path alone is not an equality tensor.
+
+NAND and OR together force opposite values. Encode each output as a pair so constrained; its initial product weight is constant. Equality of two encoded words forbids $01$ and $10$, using NAND on the corresponding literals. A hidden vertex constrained opposite to $1-x$ contributes the optional sign $(-1)^x$. This gives $C_k$, the signed unary vector and $F$ on any desired output roles. Online apply $Q$ to each crossed pair $(x,1-y),(1-x,y)$. Both successes give exactly equality, and any hit fixes both bits. Use retained-copy readout with $g=1$ on the original rails. This also supplies the offline Bell contraction. Neither a single-qubit gate nor a product of local negations has been substituted for $Q$.
+
+\subsection{Two orthogonal sides: a relative bit and its tilt}\label{app:parity}
+For $2P-I=A\otimes B$ with nonparallel axes, retain a qubit used only in role A, and call its hidden eigenvalue zero. Dephasing that anchor in its A basis is exact for this analysis: all its uses commute with its eigenprojections and it is ultimately traced out. Measuring against it reads a B bit and leaves its eigenstate. Use this in reverse to make A eigenstates. A full-rank supply from Appendix~\ref{app:errors} or alternation of the two bases gives either sign with positive probability. There are only two charts, obtained by simultaneous bit reversal. Their tags can be actual zero samples of both colors attached to each leg, made from the original control but not sharing it between boxes. In either chart the overlap matrix can be written, by local phase conventions, as
+\[
+ H_t=\frac1{\sqrt{1+t^2}}\begin{pmatrix}1&t\\t&-1\end{pmatrix},\qquad 0<t<\infty .
+\]
+A storage bit may be read in the other basis by presenting it in the other role. Complementary rails absorb rephasing of the storage basis as a common phase.
+
+Suppose $t\ne1$. Initialize rails in tilted zero and project onto opposite labels. The two legal words have equal amplitudes. Equality and inequality measurements on opposite colors give copies. For like colors, an intermediate opposite-color bit fixed equal to both by two parity checks, initialized in tilted zero and read in tilted one, contributes $(-1)^x$ up to a common factor. Two such intermediates remove the sign; one gives the signed copy when needed. This realizes arbitrary equality and complementary-rail constraints.
+
+To realize a forbidden configuration, make two disposable copies of the input bits in the \emph{same} storage color A. A fresh auxiliary in $\ket{0_B}$ now acts as A, the copies act as B. Require equality twice, read the auxiliary in $\ket{1_B}$ and each copy in $\ket{0_A}$. For intermediate bit $z$ the auxiliary contributes a sign $(-1)^z$ and the two terminal overlaps contribute $1,t^2$ up to common factors. The initial overlaps are the two entries of the corresponding column of $H_t$. Hence the resulting array is
+\[
+ H_t\diag(1,-t^2)H_t\sim F_h=\begin{pmatrix}h&1\\1&0\end{pmatrix},\qquad h=(1-t^2)/t\ne0.
+\]
+On the complementary copies multiply by $F_h(1-x,0)F_h(1-y,0)$, pinning fresh bits to zero. The three factors give $hF(x,y)$. These uses consume only copies. For the online match compare one A and one B zero tag to learn the relative flip $f$. Compare the first rail $x$ to the second port's rail labeled $y\oplus f$ in its own chart. Equality now has weight $[x=y]$ with no unknown phase; on inequality read both bits. Apply the retained-copy rule locally, using each leg's own tags. All operations with a tag use it solely as an eigenstate control. No unknown label is held across sources.
+
+\subsection{Perpendicular parity with a nonaxial pure input}\label{app:distill}
+Use common coordinates $A=Z,B=X$. At least one of the input Bloch components $x,z$ is nonzero off the three axes. A hidden control sign multiplied by that component is the mean parity against repeated independent fresh targets in the appropriate role. If necessary first create a control in the opposite role by a relative measurement. The variance bound of Appendix~\ref{app:errors} calibrates the simultaneous sign choice to any fixed accuracy within each box. Thus ideal $Z,X,ZX$ measurements and eigenstate preparation may be used in the following finite designs.
+
+Measure $ZX$ on data and a new zero, then $X$ on the old data. For outcome signs $(-1)^i,(-1)^j$ the column $x$ on the new qubit is $(-1)^{jx}H\ket{x\oplus i}/2$. This is $H$ up to a Pauli frame. Conjugating one factor gives $ZZ,XX$ tests (undoing $H$ afterwards). With a $+$ ancilla measure $Z_cZ_a,X_aX_t,Z_a$ in that order. For bits $i,j,k$ the first measurement fixes $a=x\oplus i$, and contraction of the second and third applies $X_t^{x\oplus i\oplus k}$ with sign $(-1)^{j(x\oplus i\oplus k)}$. This gives $\CX$ up to a frame, hence $\CZ$ and $\cJ$. Conjugating $XX$ by $\CZ$ gives $YY$. Sequential commuting $ZZ,XX$ tests read a Bell pair. Real Clifford preparations in \eqref{eq:sources} now follow without any suffix.
+
+If the input $Y$ component $y$ is nonzero, measure the adjacent $YY$ parities on an odd number $k$ of fresh copies. Align their relative signs to the majority by $Z$ labels. In the $Y$ basis the outcomes group words with their complements. Tracing out all but one qubit removes the cross term for $k>1$. The retained qubit is wrong with probability at most $1/(ky^2)$ by the independent-sign variance bound. A $J=-\iu Y$ eigenstate as target of $\cJ$ supplies $S=\diag(1,\iu)$ or its conjugate by phase kickback. Either complex convention works because the desired operations are real. The retained state can be replaced by its ideal version once per box; a perfect eigenstate is unchanged by reuse. Conjugation by $H,S$ permutes Bloch coordinates as $(x,y,z)\mapsto(z,-y,x),(-y,x,z)$, and Pauli frames give every even sign reversal. Thus the two largest absolute components can be placed positively on $X,Z$, the third sign immaterial. When $y=0$, $H$ and Pauli frames alone suffice. Alternatively try the finite choices and estimate $X,Z$ on fresh copies to find a sum strictly larger than one.
+
+Indeed if $a\ge b\ge c\ge0$ are the absolute components, $b>0$ and $2ab>c^2$, so $a+b>1$. Mixing equally with the Hadamard conjugate cancels the remaining $Y$ component and gives Bloch vector $(v,0,v)$ with $v=(a+b)/2>1/2$. It remains to purify this state using only the operations just obtained.
+
+Let $D_7$ be the eight binary strings formed by evaluating linear functions on the seven nonzero vectors of $\mathbb F_2^3$ in binary order. The seven nonzero strings have weight four and distinct such strings meet in two places. Therefore $D_7\subset D_7^\perp$ and $D_7^\perp=D_7\sqcup(\mathbf1+D_7)$. Define a code by the uniform sums over these two cosets. Its checks are $X^u,Z^u$ for the three basis vectors $u$ of $D_7$; logical Paulis are the all-ones strings. Checks can be measured by accumulating parity into an ancilla, conjugating by $H$ for the other basis. An invertible binary linear circuit mapping three free bits and the logical bit to these words, completed to a basis, encodes using $\CX$ and three $+$ states; invert it to decode.
+
+Project seven copies onto the positive checks. In the group average only the identity and fourteen pure weight-four checks survive because a $Y$ has zero mean. For logical $X$ the nonzero terms are seven weight-three terms, one weight-seven term, and seven disjoint mixed weight-seven terms: the complement of a nonzero word can be paired with that word. The same holds for $Z$, and the state is real. Hence success probability and the new component are
+\begin{equation}\label{eq:distill}
+ p_s=(1+14v^4)/64,\qquad f(v)=\frac{7v^3+8v^7}{1+14v^4},\qquad
+ f(v)-v=\frac{v(4v^2-1)(1-2v^2)(1-v^2)}{1+14v^4}.
+\end{equation}
+Positivity of the decoded qubit gives $f(v)\le1/\sqrt2$. The iteration increases strictly below that endpoint and must converge to it by the displayed factorization. The continuous ratio $(f(v)-v)/(1/\sqrt2-v)$ extends there with value $2/9$, so convergence is geometric for each fixed starting value. Each round uses independent successful children with expected cost at most $64(7C+c)$.
+
+The limiting state is $\cos(\pi/8)\ket0+\sin(\pi/8)\ket1$. Use it as control of $J$ and read the control in $X$ to get $R_J(\pm\pi/8)$; correct the negative sign by $R_J(\pi/4)=HZ$. On an auxiliary qubit combine an unconditional $\pi/8$ with $-\pi/8$ conjugated by a controlled $Z$. This implements $R_J(x\pi/4)$ since $ZJZ=-J$. Applying these rotations with signs to the seven parities in Appendix~\ref{app:upper} accumulates $R_J(\pi xyz)=(-1)^{xyz}I$. This produces $\CCZ$ and hence the last source. Finite iteration, calibrated signs and any catalyst are local to one box. Errors may all be made arbitrarily small before introducing resets.
+
+\subsection{Unequal Schmidt values and a double root: making seeds}\label{app:cool}
+For a nonmaximal entangled ray choose role coordinates in which it is $\alpha\ket{01}-\beta\ket{10}$, $\alpha>\beta>0$. A hit gives an exact copy. Take two copies and project their inside B and A endpoints onto this ray, in role order. The two surviving coefficients on the outer endpoints multiply and acquire one further Schmidt factor, including its sign. A balanced tree of depth $l$ gives powers $2^{l+1}-1$; each merge succeeds with probability at least $\alpha^2/4$ from the dominant word. Tracing one side gives arbitrarily accurate A zero and B one. To make A one, take the original A marginal, pair it with B one, require $Q$, then confirm the partner by a hit with a new A zero. On the target this is $\alpha\diag(\beta^2,1)$, since $\bra{1_B}Q\ket{1_B}=\diag(\beta^2,1)$. After $k$ repetitions the unwanted odds are $(\alpha/\beta)^2\beta^{4k}$ and success is at least $\beta^2\alpha^{2k}$. Interchanging roles and labels gives B zero. The near-pure partners replace ideal ones after fixing $k$ and the retry cap.
+
+For the double root \eqref{eq:tangent}, first suppose the supply is $I/2$. A useful accounting distinction concerns the old labels and the new quantum output. Set $A=a^2,B=b^2$ in this calculation and let two independent diagonal inputs, divided by their vacuum weight, have diagonal $(1,r_B,r_A,r_A r_B)$. Write $w=a\ket{01}+b\ket{10}$ and $t=Br_A+Ar_B$. A hit weights the \emph{input labels} by $(1,Ar_B,Br_A,0)$, so their posterior odds are
+\[
+ r'_A=\frac{Br_A}{1+Ar_B},\qquad r'_B=\frac{Ar_B}{1+Br_A}.
+\]
+Both single-excitation paths are actually re-prepared in $w$. The Lüders output is proportional to $\pr{00}+t\pr w$, so the \emph{output} marginal odds satisfy
+\begin{equation}\label{eq:cool}
+ \widehat r_A=\frac{Bt}{1+At},\qquad \widehat r_B=\frac{At}{1+Bt},\qquad
+ \max_i\widehat r_i\le\max(A,B)t\le\max(A,B)\max_i r_i.
+\end{equation}
+For $(A,B,r_A,r_B)=(3/4,1/4,1/4,3/4)$ one has $t=5/8$: the B input posterior is $9/17>At=15/32$, whereas its true output odds are $15/37$. On side A these numbers are $1/25$ and $5/47$, respectively. Only \eqref{eq:cool} is iterated. Starting at unit odds, success is at least $1/4$ from the vacuum term. Take each input from a separate subtree and keep just the required marginal. Thus both colors approach zero geometrically with depth, at ideal expected leaf cost at most $8^l$ at depth $l$.
+
+For a pure unfrozen start we show how to reach either the same mixed starting point or a common vacuum. Suppose first that the two physical zero rays differ. Iterate the operation of pinching two independent copies of the current single-qubit state and retaining a uniformly chosen marginal. If the Bloch length is $x>0$ with major vector $n$, the gap from the largest to the second eigenvalue of the two-copy input is $g=x(1+x)/2$. Pinching averages conjugation by $I$ and by $W=2P-I$. On any test word $mm$ the averaged top probability falls below the original largest eigenvalue by at least
+\[
+ \tfrac g2(1-\abs{\bra{nn}W\ket{nn}})=g\min\{\norm{P\ket{nn}}_2^2,\norm{Q\ket{nn}}_2^2\},
+\]
+because the largest eigenvalue of the sum of the two top ray projectors is $1+\abs{\bra{nn}W\ket{nn}}$. The probability of $m^\perp m^\perp$ is at least the original smallest eigenvalue. Their difference is the retained polarization along $m$. The displayed minimum is uniformly positive by compactness: the unique product rays of $P,Q$ are $0_A0_B,1_A1_B$, neither a repeated physical ray. Consequently the length contracts by a fixed factor $<1$. Truncate the ideal cooling tree first, then approximate each mixed leaf independently by this iteration; no assertion about the actual leaves remaining diagonal is needed.
+
+If the zero rays coincide, use a common basis and allow complex coefficients $a,b$ in $w$. Start from a full-rank $\rho$ as above, and use either $00,P$ or $11,Q$ as the vacuum and preserving outcome. For two copies write $p$ for the nonvacuum population. The excitation weight is $p(1-p)(1+u)$ with $u=2\Re(a\bar b)|\rho_{01}|^2/[p(1-p)]$ for the first convention, with opposite sign for the second by orthogonality. Choose once the sign giving $u\le0$; this choice remains valid at subsequent levels. Retain the side of excitation weight $h\le1/2$ in the normalized excitation vector. Its new population is
+\[
+ p'=\frac{hp(1+u)}{1+pu}\le p/2,
+\]
+with success at least $(1-p)^2$. The same physical ray supplies both roles. Vanishing nonvacuum population gives a pure vacuum directly; otherwise convergence in trace distance follows from the bound $\sqrt p$ obtained by purifying and projecting onto vacuum. Reversing both labels and the outcome if necessary returns the notation of \eqref{eq:tangent}.
+
+\subsection{Destructive readout by spreading the excitation}\label{app:spread}
+In all these cases use a vacuum-preserving outcome $R$ whose restriction to one excitation is the projector onto $w=a\ket{01}+b\ket{10}$ with positive coefficients in role coordinates. For the unequal Schmidt ray it is $Q$, with $a=\beta,b=\alpha$; for the tangent plane it is $P$. Couple every live wire to a new opposite-color vacuum and require $R$ on every pair, keeping \emph{both} outputs of each pair. Stop on a failure and report nonvacuum. A vacuum passes exactly. For a single excitation the contributions in different pairs remain orthogonal, and each entire layer retains squared norm at most $\max(a^2,b^2)<1$ times the incoming weight. After $k$ layers the false-vacuum probability is at most $\max(a^2,b^2)^k$. The all-pass effect has no vacuum--excitation cross term, so the destructive read has this bound even with a reference. If a second seed is still needed in the tangent case, take the other outcome on full-rank inputs and read one site as zero. It kills $11$ and leaves precisely a one on the opposite site, at positive ideal probability.
+
+Consequently the four-state basis $00,11,w,v$ of Appendix~\ref{app:erase} is destructively readable: resolve $R$ versus its complement, then read both sites in the bit basis, grouping the two one-excitation records in each outcome. The same measurement on $01$ or $10$ can prepare $w$ or $v$. Contract a data site and the opposite-color member of a resource with one of the two excitation bras. The remaining site has the original color. On A, the two coefficient matrices are $W=\left(\begin{smallmatrix}0&a\\b&0\end{smallmatrix}\right)$ and $V=\left(\begin{smallmatrix}0&b\\-a&0\end{smallmatrix}\right)$. Their products with transposes give $\pm abZ$ for mixed choices and the two diagonal squared-coefficient filters for equal choices. On B use the transposed matrices. These are heralded offline filters, not deterministic gates.
+
+\subsection{A shear on fixed total excitation}\label{app:shear}
+Take two A sites $i,j$ and a B mediator initially zero. Apply $R_{iB}$, then the B filter $\diag(a^2,1)$, then $R_{jB}$, and read B as zero. In the tangent case the filter follows by taking $I-R$ with A one and reading A one again. In the rank-one case the same experiment with $R$ gives $\diag(b^2,1)$, which multiplied by the B filter $V^tV=\diag(a^2,b^2)$ gives the desired operation times $b^2$. Ignoring just this common factor, no transfer contributes $a^2 D_iD_j$, $D=\diag(1,b^2)$, while the only transfer $10\to01$ has amplitude $(ab)^2$. Each spectator can receive $D$ by taking $R$ against B zero and reading back zero. Thus at fixed total charge $m$ on the entire register the operation is
+\begin{equation}\label{eq:shear}
+ a^2 b^{2m}\big(I+\ket{01}\!\bra{10}_{ij}\big),
+\end{equation}
+where the dyad acts on $i,j$ and identity on the other sites. Exchange order for the transpose, and conjugate by $Z$ for the minus sign. The B version exchanges $a,b$. The spectators need not separately have fixed charge.
+
+In the ordered excitation basis the product of a lower positive, upper negative and lower positive shear is $J$; $00,11$ are fixed. Exchanging the wire names turns this into a sign on just one excitation word, and a single physical $Z$ moves the sign to $11$, giving $\CZ$. On two dual rails use their representative bits. During these three shears only total charge is fixed, not each pair's charge. A single shear on a basis word gives a logical $+$ and the transposed construction gives its bra. Applying $\CZ$ to two such words gives the Hadamard array. Joining a $+$ by $\CZ$ and reading the old bit with a $+$ bra teleports $H$ up to a scalar. Thus one can make $\CX$, Bell states and copies. A shear on a Bell leg gives a triangular array; exchanging one rail label gives $F$. All steps are offline. To change the color of a complete output use a Bell pair of the destination color and the successful cross-color contraction of Appendix~\ref{app:erase}. This gives the source and readout interface for both single-excitation strata.
+
+\section{Product planes with a nonorthogonal side}\label{app:roots}
+The two remaining kinds of secant plane have a discrete labeling ambiguity. The issue is not just to prepare a tensor inside one laboratory frame, but to join two such tensors when the names of their roots may be reversed.
+
+\subsection{One orthogonal side: a controlled probe}\label{app:controlled}
+Place the orthogonal side in role B. Write $P=\sum_i D_i\otimes\pr{i_B}$ with $D_i=\pr{d_i}$, $d_0=(1,0)^t$, $d_1=(c,s)^t$ in probe coordinates, $c,s>0$ and $c^2+s^2=1$. A B anchor, used only to control the probe and ultimately discarded, defines the local zero as in Appendix~\ref{app:parity}. Relabel the $D_i$ at the same time. With a full-rank probe input a positive result prepares the actual $d_0$. On a new full-rank B candidate a negative result against $d_0$ certifies a one: its probability is the one's prior weight times $s^2$. With this second anchor one obtains $d_1$ and can in turn certify consumable zeros. Thus no particular absolute name or sign is assumed available. Both probe bases, including their orthogonal states, can be prepared by alternation. Attach certified B zero and one samples to each leg as local controls.
+
+Read an arbitrary B bit with $m$ independent $d_0$ probes, declaring zero only on all positive results. Its effect is $\pr{0_B}+c^{2m}\pr{1_B}$. Since the bit is discarded, the two-record trace error including any reference is at most $2c^{2m}$. At least one of the two probe bases has both overlaps with the B basis nonzero, else $d_0,d_1$ would be identical or orthogonal. Estimate the B frequencies of the two candidate preparations, choosing a basis whose smaller probability is bounded away from zero. This requires only finite accuracy, for example a quarter of the larger of those two minima. Record the chosen local index on each leg. This is the tilted preparation and readout for B rails: to read, use the rail as a probe with the corresponding B anchor. Use real phases separately for this pair of bases and for the two probe directions, not a presumed real chart for all three.
+
+Use one probe initialized as $d_0$ against B bits $i,j$ in turn. Two positive answers followed by a $d_0$ read, or a positive then negative answer followed by a $d_0^\perp$ read, give the respective diagonal weight tables
+\begin{equation}\label{eq:probe}
+ K_{ij}=\bra{d_0}D_jD_i\ket{d_0},\quad K=\begin{pmatrix}1&c^2\\c^2&c^2\end{pmatrix},\qquad
+ A_{ij}=\bra{d_0^\perp}(I-D_j)D_i\ket{d_0},\quad A=cs\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\end{equation}
+On repeating the second test with a fresh probe the weights multiply \emph{entrywise}, giving $c^2s^2[i\ne j]$, not the matrix $A^2$. This enforces complementary rails and copies. A tilted hidden bit with orthogonal terminal read supplies $(-1)^x$ when tied to $x$, so summing one such bit between two $K$ edges gives $KZK\sim F_h$ with $h=(1+c^2)/c^2$. Pinning the two complementary copies as in Appendix~\ref{app:parity} gives $F$.
+
+For two independent ports prepare $d_0$ under the first zero anchor and compare with the second zero anchor. Equal names always pass; unequal names pass $m$ fresh tests with probability $c^{2m}$. If the inferred relative flip is $f$, the second rail selected is the one locally labeled $1-y\oplus f$. In the first chart this is $1-y$. Applying the two tests for inequality in \eqref{eq:probe} yields $c^2s^2[x=y]$. Failures remain diagonal on the controls and are refined by bit reads. Success uses the two local tilts of Appendix~\ref{app:erase}, keeping the second tilt fixed for a slot. The calibration, comparison and bit errors can be made arbitrarily small on a fixed list. Appendix~\ref{app:charts} upgrades the chartwise statement to a port guarantee.
+
+\subsection{Two nonorthogonal sides: the chain projection}\label{app:chain}
+Let the two roots be $u_i v_i$, $i=0,1$, with overlaps $r,s\in(0,1)$ real positive. Locally write
+\[
+ u_0=v_0=\ket0,\quad u_1=(r,\xi)^t,\quad v_1=(s,\zeta)^t,\quad
+ \xi^2=1-r^2,\quad \zeta^2=1-s^2,\quad t=rs,\quad d=1-t^2,
+\]
+with $\xi,\zeta>0$. These are role coordinates. A chain of $l$ pairs has exactly $2l$ qubits and $2l-1$ adjacent edges, alternately colored, each measured with A first. Denote by $G$ the projection onto the intersection of all positive edge spaces. Expanding in the tensor product of the two local root bases shows that every allowed string has equal neighboring labels. Hence $\im G$ is the span of the two constant root strings. This is a basis expansion, not a physical nonunitary change of basis. The complement plane has roots $u_0^\perp v_1^\perp,u_1^\perp v_0^\perp$ with the same overlap moduli.
+
+We give a quantitative way to realize $G$. For a chain of $n$ sites set $x_i=r,s$ alternately, $h_i=\sqrt{1-x_i^2}$. In the local bisector bases the roots are $(\sqrt{(1+x_i)/2},\pm\sqrt{(1-x_i)/2})$. Put $L_i=Z_{<i}X_i$, $M_i=Z_{<i}Y_i$, where $Z_{<i}$ is the product on preceding sites. These $2n$ Hermitian matrices square to identity and anticommute in distinct positions in the list. Write $L(c)=\sum_i c_iL_i$, and similarly for $M$. Let $c_i,e_i$ now denote columns supported on sites $i,i+1$ with entries
+\[
+ c_i=(x_i h_{i+1},-h_i)^t/\sqrt d,\qquad e_i=(h_{i+1},-x_{i+1}h_i)^t/\sqrt d.
+\]
+Then $2P_i-I=-\iu L(c_i)M(e_i)$. Expanding the right side on $ZI,IZ,XX,YY$ gives the coefficient vector
+\[
+ d^{-1}\big(x_i h_{i+1}^2,\ x_{i+1}h_i^2,\ h_i h_{i+1},\ x_i x_{i+1}h_i h_{i+1}\big).
+\]
+Normalizing the sum and difference of the two root products in the even and odd sectors gives the same coefficients on the left.
+
+Both column families have the same Gram matrix, diagonal one and off-diagonal neighbors $-x_{i+1}h_i^2/d$, all other entries zero. Bounding the off-diagonal quadratic form by $2|ab|\le a^2+b^2$ puts its eigenvalues in $[\gamma,2-\gamma]$ where
+\[
+ \gamma=1-\frac{r(1-s^2)+s(1-r^2)}{1-r^2s^2}=\frac{(1-r)(1-s)}{1+rs}>0.
+\]
+Rotate the column indices together by an orthogonal diagonalizer and divide the resulting vectors by the square roots of the eigenvalues $\lambda_j$. This gives orthonormal families $\hat c_j,\hat e_j$. In the sum of reflections the terms are now $\lambda_j(-\iu L(\hat c_j)M(\hat e_j))$. The bracketed reflections commute by anticommutation of their distinct factors. Since $\sum_j\lambda_j=n-1$, every nonzero eigenvalue of $\sum_i Q_i$ is a nonempty subset sum of $\lambda_j$, hence at least $\gamma$. The same proof applies to the complementary chain.
+
+Let $K=P_{n-1}\cdots P_1$. On $z\perp\im G$ each step loses squared norm equal to the squared length of that displacement. The norm $\norm{Q_i z}_2$ is at most the sum of the first $i$ displacement lengths, by the triangle inequality. Consequently
+\begin{equation}\label{eq:sweep}
+ \gamma\norm z_2^2\le(n-1)^2(\norm z_2^2-\norm{Kz}_2^2),\qquad
+ \norm{K^m-G}\le e^{-m\gamma/[2(n-1)^2]}.
+\end{equation}
+Every step preserves $G^\perp$. A failed sweep discards the entire chain. If the operator error is $e$, the successful unnormalized output changes in trace norm by at most $2e$. The discarded failure output on a reference is the total partial trace minus the successful partial trace, so both flags together cost at most $4e$.
+
+\subsection{A finite supply of consistently named samples}\label{app:rootstock}
+Start with independent $\rho\ge\mu I$, $\mu>0$, from Appendix~\ref{app:errors}. A projected length-$l$ block succeeds with probability at least $2\mu^{2l}$. Its conditional state has the form $\sum_{ij}a_{ij}\ket{w_i}\bra{w_j}$ on the two root strings $w_i=(u_i v_i)^{\otimes l}$. Linear independence gives $a\ge0$ and the Gram eigenvalues $1\pm t^l$ imply $\tr a\le1/(1-t^l)$. Discarding $b$ complete pairs multiplies the cross terms by $t^b$. Since $2|a_{01}|\le\tr a$, replacing the result by the normalized diagonal mixture costs at most $2t^b/(1-t^l)$ in trace norm. Call the surviving, random label zero. Conditional on it the unused pairs in the approximating mixture are independent pure samples. One can first request as many retained pairs as needed, then choose $b$; no guarantee of equal priors is needed.
+
+For a more efficient ideal preparation, merge two independently completed $j$-pair children by projecting their $2j$ pairs ($4j$ qubits) onto the parent space. It is contained in the child product space, so the output equals direct projection of the original input after normalization. For identical child state $\omega$, one of the two string expectations is at least $(1-t^j)/2$ by the smaller Gram eigenvalue. The parent contains the corresponding doubled string, giving success at least $(1-t^j)^2/4$. In particular this is at least $1/16$ once $t^j\le1/2$, giving a polynomial retry tree in $l$ for powers of two. With maximally mixed inputs the child state is its rank-two projector divided by two and the exact merge probability is $1/2$. Direct projection alone already suffices for the fixed-size source argument.
+
+The Gram inverse $d^{-1}\left(\begin{smallmatrix}1&-t\\-t&1\end{smallmatrix}\right)$ on the two roots shows that either crossed pair $u_i v_{1-i}$ has negative-result probability
+\begin{equation}\label{eq:delta}
+               \delta=\xi^2\zeta^2/d>0 .
+\end{equation}
+To make an opposite-label pair, project four independent full-rank sites onto the constant strings, then test one A site with a zero B sample and take $Q$. It kills the entire zero string. An untouched pair is now precisely the other root, with total success probability at least $\mu^4\delta$ by comparison with the all-one string. No long readout is needed to do this. To measure a qubit in the basis of a known root, replace one site in a chain of $j+1$ such pairs by that qubit, test $G$ and discard. The root passes surely; its orthogonal state is orthogonal to that string and has overlap at most $t^j$ with the other. The false-positive probability is bounded by
+\[
+                      t^{2j}/(1-t^{2j+2}).
+\]
+The effect has eigenvalue one on the desired root and thus no off-diagonal term in this basis. Twice this bound controls the flagged trace error even with a reference. If orthogonal samples are desired, project two full-rank pairs onto the complementary chain and select $u_i$ on a disposable A site. This eliminates the string with $u_i^\perp$ there and leaves the other complement pair.
+
+The order of these choices matters. Fix the finite graph and its ideal retries, then the read lengths and comparison sizes, then cap the opposite-label factories using \eqref{eq:delta}. This determines a finite count of zero samples. Produce all of them in one retained block \emph{per source}, with sufficient discarded pairs for dephasing. Finally cap the block retries and replace all ideal projections by \eqref{eq:sweep} on the resulting bounded list. This argument charges neither a fresh long read for each opposite-label trial nor a common imperfect direction on every call of the computer.
+
+\subsection{Signed variables, orthogonal output and matching}\label{app:sockets}
+A chain with an even number of pairs initialized half in each root has equal nonzero overlaps with the constant strings. Its $G$ projection is an equal-amplitude sum of the strings, by their Gram matrix. Such a string represents a variable, not a qubit with orthogonal codewords. Put $w=u_1v_1-t\ket{00}$; then $P=\pr{00}+\pr w/d$. Taking one A and one B site from different strings, measuring and reading $01$ gives the arrays on the two variable indices
+\begin{align}
+ \bra{01}P\ket{u_i v_j}&=\frac{r\zeta}{d}\,B_{ij},& B&=\begin{pmatrix}0&m\\ n&d\end{pmatrix},&m&=r\zeta^2,\quad n=s\xi^2,\notag\\
+ \bra{01}Q\ket{u_i v_j}&=\frac{\zeta\xi^2}{d}\,E_{ij},& E&=\begin{pmatrix}0&1\\-t&0\end{pmatrix}.\label{eq:rootbras}
+\end{align}
+These follow by contracting the two terms of $P$; terminal reads use the root-basis tests just constructed. For two equal-amplitude strings use $E$ on the first A and second B, enforcing opposite labels $(x,1-x)$. Read the second A in $u_0$ and first B in $v_1$. The two weights, apart from the common prefactor, are $rs,-rs$. One such group supplies a sign and two supply equal weights. Retain sites in same-color pairs, one per string, closing any unused pair by two zero-root reads for a common factor $r$ or $s$. The initial strings can be padded to a sufficient even number of pairs.
+
+Now $B(x,y)B(1-x,1)B(1,1-y)=mnd[x\lor y]$, by checking the four entries. The pins are independent opposite-root samples. Complementing labels gives every forbidden pair and hence equality, copies, and NAND. For a physical orthogonal output introduce a signed hidden variable $z$ with $z\le x$. Leave its positive A site unmeasured and read its complementary A site in $u_0$. Summing over $z$ gives
+\[
+ x=0:\ r\ket0,\qquad x=1:\ r\ket0-u_1=-\xi\ket1.
+\]
+Do this also for $1-x$. The combined coefficient is $-r\xi$ on the orthogonal dual rail $\ket{x,1-x}$. Both members must use the same color; using one of each generally gives unequal amplitudes. Two B members instead give $-s\zeta$. All contractions are multilinear on the nonorthogonal strings; e.g., the two-term sum has squared norm $2\pm 2\Re\ip{w_0}{w_1}$, not automatically two. Orthogonality is obtained by cancellation and successful readings, not by a unitary discrimination of roots.
+
+For an internal offline Bell contraction on bare orthogonal rails, the matrix of $\bra{01}P$ is $(r\zeta/d)\left(\begin{smallmatrix}0&r\zeta\\\xi s&\xi\zeta\end{smallmatrix}\right)$. Its two crossed evaluations give a constant nonzero multiple of $[x=y]$. For an exposed control leave instead a working socket $u_xu_{1-x}$ or $v_xv_{1-x}$ on the variable, as well as an orthogonal retained A pair. These extra sites are unit vectors; the retained pair ensures an isometric bit encoding. This can be done on the same graph that produces the whole suffix, so there is no recursive need for an already equipped port.
+
+Attach $h$ zero-root pairs to each leg. The two possible tags have overlap $t^h$. With $b$ disjoint pairs from each, compare the names by crossed tests; unequal names pass all with probability $(1-\delta)^b$. Reserve more samples for the basis tests, taking $h$ last to cover all consumptions and the orthogonalization tolerance of Appendix~\ref{app:charts}. Exchange the two B work rails when the comparison indicates reversal. In the first port's chart the work pairs now read $u_xu_{1-x}$ and $v_yv_{1-y}$. On the two crossed pairs take the second bra of \eqref{eq:rootbras}, using \emph{the first port's samples for both terminal reads}. The product is
+\begin{equation}\label{eq:rootmatch}
+             (\zeta\xi^2/d)^2 E_{x,1-y}E_{1-x,y}=-t(\zeta\xi^2/d)^2[x=y].
+\end{equation}
+Rephasing the two roots changes only the common phase of the complementary pair. Both work pairs have been contracted to bras; merely announcing two negative outcomes and discarding potentially distinguishing states would not suffice. On failure read the retained pairs; on success use each local $u_1$ basis as the tilt. No direct comparison of orthogonal outputs written in unrelated charts has been assumed. This proves the required interface for the final discrete case.
+
+\section{Cross-color spin measurements and invariant ports}\label{app:spin}
+A maximally entangled coefficient matrix times $\sqrt2$ is unitary, so fixed coordinates for roles A and B put the ray in singlet form $[ij]=(\ket{0_i1_j}-\ket{1_i0_j})/\sqrt2$. We keep these color assignments throughout. Only cross-color pairs can be measured as $S_{ij}=\pr{[ij]}$ versus $I-S_{ij}$. In the noiseless unfrozen pure case a hit on fresh qubits followed by discarding either half supplies $I/2$. Thus it suffices to work with independent mixed qubits.
+
+\subsection{The exchange spectrum: proof of Proposition~\ref{prop:gap}}\label{app:gap}
+Write $G_n$ for the symmetric projector. For fixed spinors $\phi,\psi$ let $V e_i$ be the word of $n$ copies of $\phi$ with site $i$ replaced by $\psi$. Let $\calV_n$ be the span over all choices. A swap permutes the columns of $V$. For symmetric weights $w_{ij}\ge0$ and graph Laplacian $(Lx)_i=\sum_j w_{ij}(x_i-x_j)$,
+\begin{equation}\label{eq:lap}
+ \left(\sum_{i<j}w_{ij}S_{ij}\right)V=VL/2,\qquad G_nV=V\mathbf1\mathbf1^t/n.
+\end{equation}
+The images of an eigenbasis of $L$ span the asserted space as the spinors vary; nonzero images have the corresponding half-eigenvalues. Orthogonal unit spinors make $V$ an isometry, so every value occurs, including zero off the constant vector for a disconnected graph. For $K_{a,b}$ the eigenvalues are $0,n=a+b,b$ with multiplicity $a-1$ for the last, and $a$ with multiplicity $b-1$: use constants, the two-color contrast, and the zero sums within each color. This gives the claimed attaining vectors.
+
+For the full space use $\mathbf s_i=(X_i,Y_i,Z_i)/2$, $\mathbf J_A=\sum_{i\in A}\mathbf s_i$, $\mathbf J_B$ likewise and $\mathbf J=\mathbf J_A+\mathbf J_B$. The identity $\SW=(I+XX+YY+ZZ)/2$ gives
+\begin{equation}\label{eq:spin}
+ H_{AB}=\sum_{i\in A,j\in B}S_{ij}=\frac{ab}{4}I-\frac{\mathbf J^2-\mathbf J_A^2-\mathbf J_B^2}{2}.
+\end{equation}
+The three squares commute by the Pauli commutators. For any of these spins, $J_\pm=J_x\pm\iu J_y$ satisfy $[J_z,J_\pm]=\pm J_\pm$ and $J_-J_+=\mathbf J^2-J_z(J_z+1)$. In a fixed square eigenspace let $j$ be the largest magnetic number. The raising operator kills that vector, giving square eigenvalue $j(j+1)$; the squared lowering norm $2j$ gives $j\ge0$. Thus $j_A\le a/2,j_B\le b/2$ in integral steps from the maxima. In the joint color sector the total magnetic number never exceeds $j_A+j_B$ and total raising preserves this sector, so $j\le j_A+j_B$.
+
+Consequently \eqref{eq:spin} is at least $ab/4-j_A j_B$ on each joint sector. If a color is below its maximum the loss is at least half the opposite color size. If both are maximal and $j<n/2$, substitution gives at least $n/2$. Finally $j=n/2$ is precisely the symmetric sector: the complete-graph sum is $n(n+2)I/8-\mathbf J^2/2$, with kernel fixed by every transposition. With \eqref{eq:lap} this proves the exact full-space value $\min(a,b)/2$ for $n\ge3$. For $n=2$ the single term is a nonzero projector. The general graph argument alone would not justify the full-space conclusion.\hfill$\square$
+
+\subsection{Growing an internal direction without seeing it}\label{app:growth}
+The symmetric space has one normalized constant superposition per weight. A rotation-invariant state supported there must be $\omega_j=G_j/(j+1)$: common $Z$ rotations force diagonality in weight, and commuting with $\sum_i X_i$ equates adjacent weights. Equivalently
+\[
+ \omega_j=\int \pr\phi^{\otimes j}\,d\phi,\qquad
+ \ket\phi=\sqrt{1-u}\ket0+e^{\iu\alpha}\sqrt u\ket1,
+\]
+where $u,\alpha/(2\pi)$ are independent uniform variables on $[0,1]$. Integrating the phase removes cross weights and integration by parts gives $\binom jk\int_0^1 u^k(1-u)^{j-k}\,du=1/(j+1)$. The controller is not handed $\phi$.
+
+Balance the color counts to within one. Adjoin an $I/2$ of a deficient color to $\omega_j$ with $n=j+1$; at zero just advance to one. For $j>0$ measure randomly chosen cross edges up to a cap. On the first singlet remove both sites; otherwise retain all on reaching the cap. The input is supported on $\calV_n$ by the integral above. This span is preserved by every pair projection. On a word with a single possible defect, contraction with a singlet is zero unless the defect is in the chosen pair, in which case the remaining word is constant. By linearity, after any sequence of triplets followed by a singlet the residual support is symmetric. Every fixed record is covariant under common rotations; thus the remaining state is exactly $\omega_{j-1}$. Removing one site of each color preserves balance. This deletion property is separate from the gap.
+
+The initial state commutes with $G_n$ since $G_n\le G_j\otimes I$. The symmetric mass $p_j=(j+2)/(2j+2)$, by taking the trace, always passes and gives $\omega_{j+1}$. For comparison, the complete-graph energy on $\calV_n\cap G_n^\perp$ is $n/2$ by \eqref{eq:lap}. A same-color swap is $ABA$ through any opposite-color midpoint, where $A,B$ are the two edge swaps. Telescoping gives $\norm{(I-ABA)z}_2^2\le3(2\norm{(I-A)z}_2^2+\norm{(I-B)z}_2^2)$. Averaging the midpoint and endpoint order gives load at most $1+\tfrac92[(a-1)/b+(b-1)/a]\le10$ per cross edge for balanced colors. This would yield only $n/20$ there.
+
+Instead, by Proposition~\ref{prop:gap}, taking each edge with probability at least $1/(2ab)$ removes at least a fraction $\min(a,b)/(4ab)\ge1/(4n)$ of the remaining nonsymmetric mass per test. Such sampling uses $\lceil\log_2(ab)\rceil$ fair bits reduced modulo $ab$. After $\lceil4n\log(1/e)\rceil$ tests the mistaken upward mass is at most $e$. Forgetting the internal records, the step differs in trace norm by at most $2e$ from moving up with probability $p_j$ and down otherwise to the corresponding $\omega$ states.
+
+Stop at an even $M$. The conditional drift of $j^2$ before stopping is $1+2j/(j+1)\ge1$ including the zero boundary. Summing up to a truncated stopping time bounds the expected duration by $M^2$, from any starting count. Each $2M^2$ further steps halve the probability of not having finished. Cap at $A_0=2M^2\lceil\log_2(8/\delta_0)\rceil$ steps and use $e=\delta_0/(8A_0)$. Timeout and step replacements together cost less than $\delta_0$ in trace norm. This produces a finite reference shared \emph{only within one factory}.
+
+\subsection{The invariant dual rail and its two-block readout}\label{app:invariant}
+With four spins ordered by their indices set
+\begin{equation}\label{eq:L}
+ s=[12][34],\qquad s'=[13][24],\qquad u=(2s'-s)/\sqrt3,\qquad
+ L_0=s\otimes u,\quad L_1=u\otimes s.
+\end{equation}
+Expansion gives $\ip{s}{s'}=1/2$, so $s,u$ are orthonormal. A common $U\in SU(2)$ fixes each singlet by its determinant, and $U(2)$ gives only a common phase. Encode an exposed control $x$ as $L_x^{\rm work}\otimes L_x^{\rm keep}$; a terminal bit needs only one $L_x$. Within each four-spin block assign colors ABBA or BAAB. Both edges 12 and 13 then cross colors. On the $s,u$ plane $S_{12}$ projects onto $s$ and $S_{13}$ onto $s'$: after contracting a singlet the remaining pair is invariant, hence on the antisymmetric line (also immediate by expanding \eqref{eq:L}). Thus $S_{12}$ on the first block reads the word, and the two rows for $S_{13}$ are $(c,d),(d,-c)$ with $c=1/2,d=\sqrt3/2$.
+
+For a tilted read apply $S_{13}$ to \textbf{both four-spin blocks} of $L_x$, once per block, using local numbering. With singlet recorded as zero, the two coefficients on $L_0,L_1$ for records $00,11,01,10$ are, respectively,
+\begin{equation}\label{eq:tilt}
+ (cd,cd),\quad(-cd,-cd),\quad(-c^2,d^2),\quad(d^2,-c^2),
+ \qquad c=\tfrac12,\quad d=\tfrac{\sqrt3}{2}.
+\end{equation}
+For example $01$ selects $c(-c)$ on $s\otimes u$ and $d^2$ on $u\otimes s$. Tilting only one block would leave an orthogonal which-word record in the other.
+
+For the working copies choose complementary color patterns between ends and project all eight corresponding pairs onto singlets. Their joint bra is
+\begin{equation}\label{eq:singletbra}
+ \bra{\psi^-}^{\otimes8}(L_x\otimes L_y)=2^{-4}L_x^t(\iu Y)^{\otimes8}L_y=\tfrac1{16}[x=y].
+\end{equation}
+Here $\psi^-=[12]$ in two-site notation, and reversing a pair can only change a common sign. The last equality uses reality and invariance. Independent chart rotations on the two ends are absorbed separately before the contraction; they need not be equal. On failure read the retained words, and on success use \eqref{eq:tilt} with the stopping rule of Appendix~\ref{app:erase}. The paired $J,Z$ slots have complementary patterns fixed in advance, as does each $J,I$ pair. Every online physical test is cross-color and no direction samples enter a reader.
+
+\subsection{Manufacturing the invariant sources}\label{app:charge}
+It remains to show that the one physical test can actually make these words with their required relative coefficients. In one component of the integral for $\omega_M$, rotate the coordinates of both colors together to put $\phi$ at zero. The triplet outcome preserves vacuum with $a=b=1/\sqrt2$. Appendix~\ref{app:spread} gives bit reads with error $2^{-k}$ after $k$ layers. Taking a singlet on two mixed qubits and reading one site as zero supplies a one on the other, with ideal probability $1/8$. Thus the shear of Appendix~\ref{app:shear} is available on any finite register of a single color, with spectators included: its scalar on charge $m$ is a nonzero constant times $2^{-m}$.
+
+We claim that any fixed nonzero tensor with weight two in each four-site block and rational ratios of real coefficients can be prepared offline to arbitrary accuracy. Begin with A sites. In each block start at $1100$ and apply the four positive shears $i\to j$ for $i=1,2$ and $j=3,4$. The original word and all four single transfers have coefficient one; $0011$ has two paths and coefficient two. Every weight-two word is present. Copy every physical bit coherently onto a new logical dual rail initialized to zero by logical $H$, physical $\CZ$ on the bit and a representative of the rail, then logical $H$. The offline Hadamard teleportation and $\CZ$ construction were given in Appendix~\ref{app:shear}. In each shear the total charge of active sites \emph{and} spectators is fixed. Adding or terminating an entire dual rail changes that charge by a known integer.
+
+If $a_w$ is the current nonzero coefficient of word $w$ and $v_w$ is the target, apply a bra proportional to $v_w/a_w$ to the copied labels. To construct it clear denominators, obtaining signed integers $b_w$. Prepare a uniform hidden string $y$ with $2^{|y|}>\max_w |b_w|$. Reversibly compute $[y<|b_w|]$ and the sign from the copied bits, copy the pass bit, apply the sign, and uncompute the work. Select pass and contract $y$ and the copied labels with $+$ bras. Exactly $|b_w|$ summands survive with the chosen sign. This is a fixed truth table, implementable by conjunctions and bit flips. The required offline Toffoli follows from the dual-rail tensors already obtained by the shear: construct $\ket M$ as in Appendix~\ref{app:compiler}, use the injection with result $000$ and conjugate by $H$. These are contractions on a fixed offline graph with nonzero final tensor, not an assumption of arbitrary unencoded state preparation.
+
+Finally to change one A site to B, make a BB singlet by the B-color dual-rail minus state, then contract the A site with one B member on a cross edge. The other B member carries the old state times $-1/2$ by direct contraction. No BB measurement is used. In every control word \eqref{eq:L} there is exactly one $u$; hence the normalization involving $\sqrt3$ is common to all bit strings for a fixed number of words. The logical tensors \eqref{eq:sources} and \eqref{eq:suffix} have rational coefficient ratios. Replacing their free bits by one or two $L_x$ words therefore meets the claim. First fix the finite ideal successful graphs and their caps, then allocate enough samples of each color and choose the growth accuracy. Every common-direction component yields the same invariant source, so integrating over the direction leaves it unchanged. This completes the continuous-chart construction.
+
+\section{Fault protection with destructive ports}\label{app:ft}
+\subsection{Statement and full-domain comparison}
+We prove the amplification assertion used in Section~3. Each source in \eqref{eq:sources} must supply its indicated pure logical state on the specified port spaces, tensored with arbitrary, possibly entangled auxiliary systems. Its error probability is the weight outside that target subspace. A destructive read outputs only its specified classical label. Its error probability is the worst probability of a wrong report on any unit vector in a correct eigenspace, including auxiliaries. Outside the specified spaces its behavior is unrestricted. Boxes have fresh private environments and no hidden shared memory. Classical labels are part of the ports; ideal storage and feedforward are as in the model.
+
+\begin{lemma}[Port amplification]\label{lem:port}
+Put $B=75580$, $A_F=32B^2$ and $\sigma=(32A_F)^{-2}$. If each box has error probability at most $\sigma$, a computation of $s$ ideal source and readout locations can be implemented within total variation $\delta$ using $O(s\log^{18}(2s/\delta))$ such boxes, in the worst case.
+\end{lemma}
+
+Purify each box, retaining a permanent environment copy of each classical result. Discard sends a system into that environment; a classically controlled operation is a direct sum. We need a norm estimate on the \emph{whole} physical domain, not just good input. Fix an input classical label sector. Write the actual read isometry as $V=(V_g,V_\perp)$ on the prescribed input and its orthogonal complement. It takes values in the record-equals-environment subspace
+\begin{equation}\label{eq:K}
+ \calK=\bigoplus_a\left(\mathbb C\ket a_{\rm rec}\otimes\mathbb C\ket a_{\rm env}\otimes\mathcal E_a\right).
+\end{equation}
+Unused dimensions in each $\mathcal E_a$ may be padded by zeros so that $\dim\calK\ge\dim(\mathrm{in})$. No visible record is added. Let $r$ bound the wrong-record amplitude on each good eigenspace. Project $V$ on that eigenspace to the right record. Its singular values are in $[\sqrt{1-r^2},1]$; replacing it by its polar isometry costs at most $r^2$ after the projection cost $r$. The images are orthogonal across records, so the resulting $W$ on the good domain has $b=\norm{W-V_g}\le2(r+r^2)\le4r$ by Cauchy--Schwarz over at most four sectors.
+
+For $b<1$ extend it \emph{inside} \eqref{eq:K} by
+\begin{equation}\label{eq:polar}
+ Y=(I_{\calK}-WW^\dagger)V_\perp,\qquad W_\perp=Y(Y^\dagger Y)^{-1/2}.
+\end{equation}
+Indeed $\norm{W^\dagger V_\perp}\le b$ by subtracting $V_g$, so $Y^\dagger Y\ge(1-b^2)I$. Right multiplication preserves the image, hence $\im W_\perp\subset\calK\cap(\im W)^\perp$. Projection and polarization cost at most $b$ and $b^2$, respectively. The combined exact extension is within $2b+b^2\le16r$ of $V$. On the good space certainty on all the eigenvectors forces the stated projective effects times auxiliary identity, since a positive effect vanishing on a vector kills that vector. A purified source needs only projection onto its target followed by normalization, at cost at most $2r$. Both constructions respect classical labels: use input direct sums, and target projections block diagonal in any outgoing frame label. The permanent copies in \eqref{eq:K} make subsequent classical control genuine direct sums even in a difference expansion. These isometries are analytical comparisons, not additional allowed physical operations.
+
+\subsection{A new leg tolerating one arbitrary damaged column}
+Use the seven-bit code of Appendix~\ref{app:distill} twice, an outer copy followed by an inner code at each site, with $w=49$ physical columns per new leg. On seven bits, Paulis commuting with all checks have both exponents in $D_7^\perp$; those in $D_7$ act trivially. The other coset has minimum weight three. A Pauli anticommuting with a check compresses to zero. After concatenation a nontrivial logical Pauli needs at least three nontrivial inner blocks, each of weight at least three. By expansion in Paulis, any operator supported on fewer than nine sites compresses to a scalar times identity. Transversal $H$ exchanges the two check families and logical $X,Z$; transversal $\CX$ adds words, and transversal $\CZ$ has phase determined by the product of logical bits since $u\cdot v$ on the two cosets is that product modulo two. These properties hold at both levels. For $H$ the sign is fixed by the positive $00$ matrix element.
+
+Encode the logical qubit in good sublegs, allowing every auxiliary vector. Apply an arbitrary linear map on any one subleg into its full physical space, including leakage, and take the span over all such choices, also allowing no damage. This span is the new prescribed port space. To see its logical factorization, write $E_i$ for any one of these maps from the logical bit, with the auxiliary input fixed. Expand auxiliary states in product bases. Then $E_i^\dagger E_j$ compresses a logical operator on at most two columns, with the remaining auxiliary inner products scalar. Hence $E_i^\dagger E_j=g_{ij}I$. The positive Gram matrix $g$ defines an auxiliary inner product after quotienting its null space. The linear map $\ket x\otimes\ket i\mapsto E_i\ket x$ is the required isometry onto the span. This argument includes coherent superpositions of damage positions and, by tensor products and linearity, arbitrary correlations between legs with one damaged column per leg.
+
+A local Pauli correction is stored as a classical label, interpreted as a change of the outgoing logical coordinates. The next read converts the relevant sign bits using the label. This is a direct-sum factorization by label, not a physical Pauli on every descendant. A damaged output can itself be expanded over label sectors. In particular the new definition of the good space never requires a decoder to recognize leakage.
+
+\subsection{Promoting the readouts}
+Read all 49 columns in the requested basis, or perform all 49 pairwise Bell reads. In the $Z$ basis the two legal word sets consist of the concatenated cosets: different outer logical bits differ on at least three inner blocks, each differing at at least three sites. Their distance is at least nine. The $X$ read has the same property by transversal $H$. For Bell readout the two bit strings are the $XX$ and $ZZ$ signs. Each satisfies the corresponding checks on the two blocks by multiplication and has the required logical parity by the all-ones logical operators. Thus each is in the appropriate concatenated coset. Decode each whole 49-bit string separately by minimum distance to the two sets, breaking extraneous ties arbitrarily. This corrects four errors; it is not a sequence of possibly suboptimal hard decisions. The minimum is obtained by summing the inner minimum distances for each of the sixteen allowed outer words.
+
+Write every actual lower-level isometry as its exact extension plus a difference. Fix one damage location per incoming leg. In a term with zero or one difference all but at most three columns have exact reads on good inputs. Any assignment on these unaffected columns that cannot extend to a correct word has zero projecting amplitude on the undamaged encoded eigenvector. Its joint projector is disjoint from the damaged sites and the difference site, so the amplitude stays zero after all linear operations there, regardless of their norms. An exact read with auxiliary environment has the same zeros by its specified effects. Every remaining record therefore decodes correctly, even for a Bell measurement. Linearity extends this zero-amplitude assertion to the whole new eigenspace without a factor counting damage patterns.
+
+\subsection{Promoting sources: the verification circuit}\label{app:verify}
+Use the lower-level sources and reads as in Appendix~\ref{app:real}. Each Clifford operation is a fresh Choi state and one Bell read per input. Its corrections are settled immediately as local labels. An identity teleportation is called a refresh. Even if its input leaked, an exact refresh outputs a good subleg: the new leg is taken from a good independent source. Its logical content may be arbitrary.
+
+We need a finer locality property. On good input, every fine Kraus component of an exact Bell read factors as the corresponding logical Bell bra times an auxiliary map: the squared norms sum to zero on the kernel of that bra. Fix all fine records and environment components and expand any entangled auxiliaries in product bases. With one arbitrary incoming leg the uncorrected two-input teleportation is consequently a sum of terms $U(L\otimes P_n)$, suppressing scalars. Here $L$ maps the entire bad leg to a qubit and $P_n$ is the Pauli on the good input from the Bell result. Correcting according to the two reported labels $m,n$ gives
+\begin{equation}\label{eq:leaktele}
+ (U(P_m^\dagger\otimes P_n^\dagger)U^\dagger)\,U(L\otimes P_n)
+             =U(P_m^\dagger L\otimes I).
+\end{equation}
+The arbitrary matrix is \emph{before} the gate on its own input. If both inputs are bad expand over products of such matrices; this use will be confined to one column. A gate containing a difference has no such guarantee and may corrupt every output it touches.
+
+An attempt to make a new source has the following steps.
+
+\pboxtext{Prepare and refresh} Make the raw target from \eqref{eq:sources}, encode each leg into 49 sublegs, then refresh every subleg independently. Encoding may spread a single difference arbitrarily. If that happens, the fault-free refreshes return everything to the good subleg spaces, after which the complete set of checks below projects the accepted part to the unique target.
+
+\pboxtext{Check the code, then the logical state} Require positive signs for the inner and outer code checks on each block. Test $Z$ for a zero, $X$ for a plus. For a Clifford Choi state conjugate the input-output Bell stabilizers $XX,ZZ$ on the output factors by the Clifford. Each has at most three single-block factors. For $\ket M$ the three tests are $X_i\CZ_{jk}$, conjugates of $X_i$ by $\CCZ$. On the code these commuting logical checks have a one-dimensional common positive space, since the original Bell pairs or plus states do. Realize logical Paulis by all-ones strings and logical $\CZ$ columnwise. Commutation with code checks outside the code is not required; the code is checked first.
+
+\pboxtext{Measure one check} Factor a check $D$ into $m_c$ elementary factors, each a single-column $X,Z$ or a same-column $\CZ$ across blocks. Use a fresh cat $(\ket{0^{m_c}}+\ket{1^{m_c}})/\sqrt2$ with one control per factor. Implement a controlled $\CZ$ by $\CCZ$ injection. Read the cat in $X$ and require even parity. At a fixed ideal record the data contraction is proportional to $I\pm D$, not a projection onto all individual plus results. Between checks communicate only continue or discard, never a syndrome-driven change to another column.
+
+\pboxtext{Verify the cat before contact} Fan out one plus into zeros, refresh each site, and check every adjacent $ZZ$ using a fresh zero target, two $\CX$ gates from the two controls to that target, and its $Z$ read. Require equality on each edge. With a single difference in the fanout, good refreshes and the complete list of checks restrict the accepted part to the two constant words, with possibly arbitrary relative amplitudes. A difference later in the cat factory needs the finer analysis below.
+
+\subsection{Fine-record proof of single-difference containment}\label{app:fine}
+All vectors below are unnormalized and may include an external reference. A cat-refresh difference directly affects only one cat site. A faulty verification $\CX$ touches one control and that edge's target. At a subsequent good $\CX$, \eqref{eq:leaktele} gives, for a leaked target or a leaked control respectively, the fine-component maps
+\begin{align*}
+ \ket b\ket t&\longmapsto\ket b X^bL\ket t,\\
+ \ket t\ket v&\longmapsto\sum_{c=0}^1\ket c\bra c L\ket t\otimes X^c\ket v .
+\end{align*}
+In particular a leaking target cannot flip the next good control. The final read contracts just the target and the next edge uses a new one. A bad target source or read can alter weights but not other control values. Expanding from the two initial constant words, the accepted cat therefore has the form
+\[
+ \sum_{b=0}^1\ket b^{\otimes(m_c-1)}_{\bar a}\ket{\xi_b}_{aE}
+\]
+for at most one exceptional site $a$. Its state may include leakage, phases and arbitrary entanglement with the environment. A difference in a contact or final cat read can also be assigned to such a site.
+
+\pboxtext{Exceptional cat site at column $k$} Regroup the full check as $D=\bigotimes_i D_i$, where $D_i$ includes \emph{all} factors of column $i$. Here $D_i=D_i^\dagger=D_i^{-1}$ on its ideal domain. Write $D_{\bar k}=\bigotimes_{i\ne k}D_i$ and let $\ket\Psi$ be the correct encoded source, so $D\ket\Psi=\ket\Psi$. Fix every fine record, including the cat results. Absorb the exceptional contraction, $\xi_b$, the good factors in column $k$, its read signs and common scalars into column maps $M_b$. With $s$ the xor of the other $X$ results, the output is
+\begin{align}\label{eq:cat}
+ [M_0\otimes I+(-1)^sM_1\otimes D_{\bar k}]\ket\Psi
+ &=\big[(M_0+(-1)^sM_1D_k^\dagger)\otimes I\big]\ket\Psi\notag\\
+ &=(M_0\ \pm\ M_1D_k)\ket\Psi .
+\end{align}
+The last line suppresses outside identities. The right multiplication is on the original ideal domain because $(I\otimes D_{\bar k})\ket\Psi=(D_k^\dagger\otimes I)\ket\Psi$. It prescribes no ideal action on leaked states. A faulty injection and its conditioned corrections are confined to the same column and its own cat control.
+
+\pboxtext{An old leaked column and a fresh good cat} A later ideal check must preserve this containment. The nontrivial case is a $\CCZ$ contact, with first input the cat and other inputs data. Fix the frame-corrected three-bit injection transcript $m$ \emph{before} correction, and fix the remaining fine labels and environment component $\omega$. Each of the three $\CX$ gates uses a separate Choi source. By \eqref{eq:leaktele}, before those gates the only arbitrary insertion is $I_{\rm cat}\otimes L_{m,\omega}$ on the data, termwise if expansion is needed. The magic legs are good even though entangled. Contracting them last at index $m\oplus x$ gives, with $f(x)=x_1x_2x_3$,
+\begin{align}\label{eq:transcript}
+ K^{\rm raw}_{m,\omega}&=2^{-3/2}\diag_x\big((-1)^{f(x\oplus m)}\big)(I\otimes L_{m,\omega}),\notag\\
+ C_m&=\diag_x\big((-1)^{f(x\oplus m)\oplus f(x)}\big),\notag\\
+ C_m K^{\rm raw}_{m,\omega}&=2^{-3/2}\CCZ(I\otimes L_{m,\omega}),\\
+ \ket b\ket v&\longmapsto 2^{-3/2}\ket b\,\CZ^b L_{m,\omega}\ket v .\notag
+\end{align}
+Common teleportation factors are in $L_{m,\omega}$. The correction exponent is the xor of $m_i x_j x_k$ over the three choices of $i$, of $m_i m_j x_k$ over the three unordered pairs, and of $m_1m_2m_3$, with distinct indices in each term. All corrections use just this triple. There is no average over $m$, no claim that the leaked input gives uniform fine records, and no broadcast of $m$ to other columns.
+
+For an entering damage $E_k\ket\Psi$, a single such factor gives $LE_k$ and $D_k LE_k$ on the two cat words, hence $(LE_k\pm D_kLE_kD_k)\ket\Psi$. With several contacts in the same column name their two composite maps $M_0,M_1$ and use \eqref{eq:cat}. The Pauli contacts obey the same rule by \eqref{eq:leaktele}. Each fresh control contacts just once. Thus all following checks keep a one-column damage in its linear span. A single difference in the initial data refresh also begins in that span. Together with the projection argument for bad initial encoding, this exhausts the locations of a single difference. A joint map on one column across blocks expands as a sum of products, each damaging at most one subleg per outgoing port. By the Gram construction the logical source in every accepted such term is correct. The argument never models a coherent fault as a random Pauli.
+
+\subsection{Counting locations and squaring amplitude error}\label{app:count}
+Count a lower source or a complete lower read as one location. There are at most four blocks. The inner and outer check factor counts and the logical check count together are bounded by
+\[
+ W=4(7\cdot6\cdot4+6\cdot4\cdot7)+4\cdot3\cdot49=1932.
+\]
+Each cat position costs one preparation, at most three locations amortized for fanout, two for refresh, at most $1+2\cdot3+1=8$ for adjacent verification, at most $1+3\cdot3+3+3\cdot3=22$ for contact (one magic state, three controlled additions, three reads, three conditioned $\CZ$), and one final read. The sum is 37. A seven-bit encoder places the input at position 3, copies it to 5 and 6, initializes $1,2,4$ to plus and the remaining sites to zero, and adds the corresponding linear functions into the four nonsystematic positions. The support $\{3,5,6\}$ is the complement of the word for vector 7. Thus the two inputs give the two uniform cosets. Six preparations and at most fourteen controlled additions suffice. With eight encoders per block, the raw source, encoding and refresh cost at most $1+4\cdot8(6+14\cdot3)+2\cdot4\cdot49<4096$. One attempt costs at most $B=4096+37W=75580$; a read uses 49 locations.
+
+Let $e$ bound the isometry difference of each lower box from its exact extension. Pad branches to $B$ positions; on classically chosen direct sums the norm is the largest branch norm. Expand the product by grouping terms at their \emph{first two} differences, keeping the actual isometries thereafter. The remainder with at least two differences has norm at most $\binom B2 e^2$, because the preceding exact operations and the subsequent actual ones have norm one. The zero- and one-difference terms have zero projection onto a wrong read record or an accepted but bad source, by the preceding subsections. The rejection amplitude of a source attempt is at most $Be$ by a single telescoping replacement, since the ideal attempt always passes. On rejection make one independent new attempt, and after two rejections output a placeholder. Double rejection has amplitude at most $(Be)^2$. Thus even adding amplitudes the bad part is bounded by $2\binom B2 e^2+(Be)^2\le2B^2 e^2$.
+
+Applying \eqref{eq:polar} and the source estimate gives
+\begin{equation}\label{eq:recursion}
+ e_{j+1}\le A_F e_j^2,\qquad e_0\le16\sqrt\sigma=1/(2A_F),\qquad
+ e_j\le 2^{-2^j}/A_F .
+\end{equation}
+With $j=\lceil\log_2\log_2(4s/\delta)\rceil$ the total trace error is at most $2se_j$. There are at most $2B<2^{18}$ lower calls per level per location, proving Lemma~\ref{lem:port}. Each fixed code and control rule uses a finite lookup or polynomial classical computation. The physical boxes of Appendices~\ref{app:compiler}--\ref{app:spin} attain arbitrarily small fixed ideal errors, including errors of the complete physical suffix and all timeouts. For the unannounced resets, \eqref{eq:lambda} brings them below $\sigma$ using fresh supplies. Combining the lemma with the phase register and splitting the output budget between initialization and circuit simulation proves \eqref{eq:cost} and completes Theorem~\ref{th:small}.\hfill$\square$
+
+\section{Separable trajectories and one-sided feedback}\label{app:bounds}
+\subsection{Four phases suffice: proof of Theorem~\ref{th:strong}}\label{app:schmidt}
+The map \eqref{eq:reset} commutes with conjugation by local unitaries. By convexity it is enough to treat $\alpha\ket{00}+\beta\ket{11}$ with $\alpha,\beta\ge0$, $\alpha^2+\beta^2=1$. The output has diagonal $d$ and only the coherence $c=q\alpha\beta$ between $00$ and $11$. Explicitly,
+\begin{align*}
+ d_{00}&=\big(q+(r+s)/2\big)\alpha^2+t/4,&
+ d_{11}&=\big(q+(r+s)/2\big)\beta^2+t/4,\\
+ d_{01}&=(r\beta^2+s\alpha^2)/2+t/4,&
+ d_{10}&=(r\alpha^2+s\beta^2)/2+t/4 .
+\end{align*}
+Multiplication yields \eqref{eq:sharp} using $4\alpha^2\beta^2=1-z^2$. Thus $d_{01}d_{10}\ge c^2$ for $q\le1/3$, and positivity gives $d_{00}d_{11}\ge c^2$. For $c=0$ the diagonal is already a product mixture. Otherwise set $h=d_{00}/c$, $k=d_{01}/c$, both positive. In computational order use the four unnormalized vectors
+\begin{equation}\label{eq:fourphase}
+ v_j=\left(\sqrt h,\ \iu^{-j}\sqrt k,\ \iu^j/\sqrt k,\ 1/\sqrt h\right)^t,\qquad j=0,1,2,3 .
+\end{equation}
+Each is product because its coefficient determinant vanishes. In $(c/4)\sum_j v_jv_j^\dagger$ all unwanted coherences vanish by the fourth-root sum. The desired coherence is $c$ and the diagonal is $c(h,k,1/k,1/h)$. The remaining nonnegative diagonal is a sum of computational product projectors. This proves sufficiency directly without using a converse partial-transpose theorem.
+
+Conversely a separable state's partial transpose is positive since transposing a local projector conjugates its ray. For a Bell input the middle block after partial transposition has eigenvalue $(1-q)/4-q/2<0$ when $q>1/3$. Even restricting to the nonzero Lüders outputs of any fixed product ray on arbitrary product inputs gives the same sharp constant. In role coordinates put the ray at $00$ and use two normalized copies of $\ket0+e\ket1$, $e>0$. The $Q$ output is proportional to $\ket{01}+\ket{10}+e\ket{11}$, with Schmidt product $1/(2+e^2)$ by the determinant. For sufficiently small positive $e$ the right side of \eqref{eq:sharp} remains negative. This tests an arbitrary-input statement, not the reachability of those inputs from the prescribed supply. For equal independent per-qubit replacement $q=(1-p_m)^2$, so $q\le1/3$ gives exactly the stated rate.
+
+\subsection{A compact full-record sampler}\label{app:grid}
+Initialize a private pure product trajectory, sampling any mixed factors. Given this trajectory and the public history, form the selected pair's unnormalized outcome blocks after the instrument and \eqref{eq:reset}. All remaining private sites factor. Split each block into at most four pure contributions before the reset by a spectral decomposition of the instrument output, and apply \eqref{eq:fourphase} in the appropriate local bases to each. This gives at most eight product terms per pure contribution, counting four possible diagonal residuals. Draw a public answer and a private product term jointly with probability equal to the trace of the unnormalized term. Replace the selected two sites by its normalized factors. The sum of private trajectory densities for each public answer is the required unnormalized update. Induction by linearity gives the correct full adaptive record, not merely the output marginal. Neither the hidden term nor a reset flag is given to the physical controller.
+
+Here is a finite-bit implementation that avoids unstable eigenvectors and division by a small branch probability. Approximate the \emph{joint flagged blocks}, not normalized conditional states, to trace error $\varepsilon$. For a binary instrument reserve $2\cdot4\cdot8=64$ terms. Each local pure ray has a chart $(1,w)$ or $(w,1)$ divided by its norm, choosing the larger component as pivot so $|w|\le1$. Its projector is rational in the real and imaginary parts with denominator $1+|w|^2$. On the bounded chart these entries are uniformly Lipschitz. Enumerate a dyadic grid for the two complex coordinates of each product and its joint probability weight, keeping weights in the simplex (round down, then distribute the leftover units). This is a brute-force grid over roughly $64(4+1)=320$ real parameters (times a constant $4^{64}$ discrete pivot-chart choice factor). Its size is formally constant-degree $\poly(1/\varepsilon)$, an existential polynomial-time bound, \emph{not} a practically efficient algorithm.
+
+A small constant times $\varepsilon$ as mesh suffices by the Lipschitz bound and the fixed number of terms. Compare entries to a finer dyadic approximation of the true unnormalized blocks with slack: in fixed dimension the trace norm is at most the square root of the dimension times the Frobenius norm. Thus one may use entrywise tolerances a fixed factor smaller than the target, and the rounded decomposition guarantees a passing candidate. Draw its dyadic weights with fair bits and store only the chosen chart indices and coordinates. The next calculation uses these exact private projectors, rather than updating an ever-growing symbolic expression. Newly supplied pure states may be rounded at the same accuracy. The number of outcomes can be any fixed finite constant, changing only the exponent. Over $T$ calls take $\varepsilon=O(\eta/T)$, also budgeting input preparations. Compare histories by making the first $i$ calls approximate and the remainder exact: at each replacement condition on the present private trajectory and use contractivity of the entire subsequent physical process. This gives $O(T\varepsilon)$ total error without conditioning on rare records. It proves the polynomial full-record assertion for inverse-polynomial $\eta$.\hfill$\square$
+
+For whole-pair replacement or for equal independent site replacement with rate parameter $p$, let $0<p<p'\le1$. After the public outcome discard and replace additionally with probability $(p'-p)/(1-p)$, jointly or independently as appropriate. Composition gives rate $p'$ by multiplication of survival probabilities. Use \eqref{eq:mix} for independent near-mixed replacement stocks, dividing the desired accuracy over the list. The extra calls are polynomial for fixed $p>0$. Discarding their records transfers a full-record simulation upward in noise; applying the construction as a subroutine transfers universality downward among positive rates. This reduction does not start from zero.
+
+\subsection{Absorption and a classical update at fixed effects}\label{app:feedback}
+We prove Theorem~\ref{th:kicks}. Write $M=U_Q$, $w=U_Pu$. Then $K_P=\ket{wv}\bra{uv}$. If both branch vectors are multiples of $\ket{zz}$, every fresh pair is restored on each nonzero branch. The record consists of independent draws with the same bias, even when that bias is not zero or one. Now assume $[P_u,P_v]=0$ and $MP_vM^\dagger\in\{P_v,I-P_v\}$. In the common basis the $Q$ branch excludes one word and applies a permutation with phases to the first bit. In the $P$ branch test for that word, set the second bit to $v$, and draw the first according to the diagonal of $\pr w$. This update closes on all diagonal entries even with an arbitrary external register: each surviving $Q$ row has just one contributing column, and $P$ has just one input column. It therefore simulates the entire record. No basis-preservation assumption on $U_P$ was used.
+
+\subsection{A partner before an inverse}\label{app:partners}
+Outside pure absorption take the full-rank supply $\tau$ of Appendix~\ref{app:errors}, using the nonselective instrument \eqref{eq:kicks}, or take $I/2$ for mixed input. Set $a=\tr(P_u\tau)$ and $b=\tr((I-P_v)\tau)$, both strictly between zero and one. A hit on two such qubits has probability $a(1-b)>0$ and supplies exact $v$, but not necessarily $u$.
+
+Pair a B target with fresh A input $\tau$. Upon a miss discard A. Its unitary disappears under the partial trace; expanding $Q$ gives the trace-decreasing map
+\begin{equation}\label{eq:partner}
+ \mathcal R(\rho)=(1-a)\rho+a(I-P_v)\rho(I-P_v).
+\end{equation}
+The effect of $m$ consecutive misses is $I-P_v+(1-a)^mP_v$, since the compression in \eqref{eq:partner} is idempotent. A hit at any time reports $v$ and all misses report $v^\perp$. This destructive basis read has effect error $(1-a)^m$ and two-record trace error at most twice that, including references. Starting the target in $\tau$, all misses occur with probability at least $b$ and leave a state at trace distance at most $\sqrt{(1-a)^m/b}$ from $v^\perp$: project a purification onto the correct ray and use the pure-state distance $\sqrt{1-\abs{\ip\psi\phi}^2}$, obtained by diagonalizing the difference on their span. Hence accurate independent partners exist.
+
+With an ideal B partner $v^\perp$, the instrument on any A input always misses and applies $M$ exactly. Its inverse can be approximated up to an irrelevant phase by positive powers. Place the multiples $0,1,\ldots,L$ of its eigenphase difference into $L$ equal arcs modulo $2\pi$. Two fall in the same arc, so some $1\le j\le L$ has $M^j$ within $2\pi/L$ of a scalar unitary, and $M^{j-1}$ approximates the inverse. A search with slack over the finite list using approximate matrix entries suffices; one need not decide rationality of an angle. For each power use new independently prepared partners. With imperfect partners an unexpected hit returns a flagged placeholder. This is a trace-preserving flagged procedure, so replacing its partners by accurate ones costs their summed trace errors, even on data entangled with a reference. No unknown data are selected for favorable inverse outcomes.
+
+If no random bits are supplied and the first answer is random, independent unequal trials suffice. A certain first answer outside absorption supplies a second ray $z'$ distinct from $z$ on the first site. If all four ordered pairs from these two rays also have certain answers, at least one must hit because the rays span and the effect is nonzero. Its two factors identify $u,v$ among the rays; varying either factor then forces $z,z'$ to be orthogonal. In a candidate universal case $M$ must therefore fail to normalize this basis. The available $v^\perp$ forces $M$ on a basis vector, which paired with $v$ gives a nontrivial coin. This supplies randomness also before mixing to form $\tau$.
+
+\subsection{The proxy circuit regenerates the missing ray}\label{app:proxy}
+Suppose the classical tests have failed. Choose $j=0$ if the original factors do not commute, and $j=1$ otherwise. Then $u_*=M^{-j}u$ is neither parallel nor orthogonal to $v$, in the second case because $M$ fails to normalize their basis. Preapply $M^j$ on A, and undo $M^{j+1}$ after a miss. The ideal corrected miss is
+\begin{equation}\label{eq:undo}
+ (M^{-(j+1)}\otimes I)K_Q(M^j\otimes I)=I-\pr{u_*v}=:Q_* .
+\end{equation}
+The other effect is $I-Q_*$, but its output is still $wv$. Thus \eqref{eq:undo} alone does not simulate a Lüders instrument. With B partner $v$ it gives a destructive $u_*$-basis read on A. Taking a miss on a full-rank A input also prepares $u_*^\perp$. The $v$ read and $v^\perp$ preparation were obtained independently from \eqref{eq:partner}.
+
+Call $u_*,v$ the ones in A and B. Each $Q_*$ implements the NAND weight $F$. To build an A one without having it as a seed, initialize two visible A sites $0,1$ in $v^\perp$. Use four hidden vertices $2,3,4,5$ of colors B,A,B,B. Initialize B vertices in $u_*^\perp$ and the A vertex in $v^\perp$. Take the corrected miss on the following ordered edges:
+\[
+                (0,2),\quad(3,2),\quad(3,4),\quad(1,4),\quad(0,5),\quad(1,5).
+\]
+For the destructive terminal bras the ordered roles must change. In \texttt{kick\_physical}, move the B proxy qubits $2,4,5$ to role A, paired with $v$ in role B, for the destructive $u_*$ read. Move the A proxy qubit $3$ to role B, paired with a fresh $\tau$ in role A in each round, for the $m$-round $v$ read. This changes which site is presented first, not its quantum state. Select $u_*$ on the three former B sites and $v$ on the former A site. In the ideal read limit each hidden preparation times its terminal bra gives two nonzero opposite weights in its storage basis: their sum is the inner product of orthogonal states. They therefore supply exactly the $Z$ weights of \eqref{eq:proxy} up to nonzero scalars.
+
+The first three edges and the weight of proxy 4 copy the bit on site 0 onto site 4. Edge $(1,4)$ imposes NAND on the two visible bits; the last two edges summed over 5 give OR. Only $01,10$ survive. The identical initial visible amplitudes make their common product equal and nonzero, hence the remaining pair is proportional to $\ket{01}+\ket{10}$. Read one as zero with partner $v$; the other is exactly $u_*$ in the ideal construction. The ideal joint success probability is positive. No $u_*$ was borrowed as a terminal partner: the necessary terminal operations were destructive tests on the opposite ordered role.
+
+For every actual hit of the tilted test, discard $wv$ and supply independent $u_*v$. Since the tilted effect has rank one, the unnormalized external state is already exactly its contraction with that ray, so the replacement restores the whole ideal Lüders update. On a miss use \eqref{eq:undo}. Start Appendix~\ref{app:prod} from these partner states, without requiring a new unfrozen pure vacuum. First design finite boxes with ideal partners, cap the positive-probability proxy preparations, then choose inverse lengths and read accuracies, and finally cap the inner partner factories. Appendix~\ref{app:errors} makes each implemented box as accurate as needed for Lemma~\ref{lem:port}. This proves the universal alternative and Theorem~\ref{th:kicks}.\hfill$\square$
+\clearpage
+\bibliographystyle{unsrt}
+\bibliography{citation}
+\end{document}
