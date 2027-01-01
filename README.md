@@ -95,6 +95,13 @@ How do noisy two-qubit gates, finite memory coherence T_2 < ∞, and asymmetric 
 
 For every planar open convex domain U with B_{1-ε₀} ⊂ U ⊂ B₁ at an explicit universal ε₀ = (1000 K_*)⁻¹, both all-frequency Pólya inequalities hold with margins ≥ K/25 for Neumann (K > 0) and Dirichlet (K ≥ 1). Sharp two-term Weyl estimates hold with remainders o(K) as domains approach the disk and K → ∞ at arbitrary relative rates, together with a uniform two-term estimate for convex polygons of bounded side count between B_{2/5} and B₁.
 
+
+### [Dense strong exposure in the mixed-state Hudson problem](https://gjf-web.github.io/Jinfu-Gu-Research/mixed-state-hudson/) · [Paper guide](mixed-state-hudson/)
+
+混合态 Hudson 问题中的稠密强暴露点与非高斯操作分离 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/mixed-state-hudson.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/mixed-state-hudson/citation.bib) · [Finite checks](https://gjf-web.github.io/Jinfu-Gu-Research/mixed-state-hudson/checks.zip) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/mixed-state-hudson/main.tex)
+
+For any finite number of bosonic modes, strongly exposed Wigner-positive states of finite Fock support are trace-norm dense in W_+(m), which is its own boundary and contains infinite-dimensional proper exposed faces. Faithful extreme states with strictly positive Wigner functions form a dense residual set, and every finite rank r ≥ 2 admits a pair of states with identical support and empty Wigner zero locus but opposite extremality. A weighted displaced-parity criterion characterizes extremality at arbitrary rank, certified energy-bounded distance bounds decide membership and approximate Gaussian conversion, and every state outside the Gaussian convex hull beats the entire hull (without an energy cap on competitors) in a noisy channel-discrimination task with a fixed 1-bit heterodyne readout.
+
 ### [What Bipartite Entanglement Misses in Reversible Tripartite Transformations](https://gjf-web.github.io/Jinfu-Gu-Research/beyond-entanglement-profiles/) · [Paper guide](beyond-entanglement-profiles/)
 
 双体纠缠信息遗漏了哪些三方可逆转换的条件？ · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/beyond-entanglement-profiles.pdf) · [Proof supplement](https://gjf-web.github.io/Jinfu-Gu-Research/papers/beyond-entanglement-profiles-supplement.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/beyond-entanglement-profiles/citation.bib) · [Finite checks](https://gjf-web.github.io/Jinfu-Gu-Research/beyond-entanglement-profiles/checks.zip)

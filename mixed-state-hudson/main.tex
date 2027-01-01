@@ -1,0 +1,846 @@
+\documentclass[11pt,letterpaper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype}
+\usepackage[margin=1.05in,headheight=15pt,headsep=15pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{143D54}
+\definecolor{link}{HTML}{105569}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Dense strong exposure in the mixed-state Hudson problem},
+ pdfauthor={Jinfu Gu},pdfsubject={Wigner-positive states and fixed 1-bit heterodyne readout}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Jinfu Gu}
+\fancyhead[R]{\small\color{ink}The mixed-state Hudson problem}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=5000 \clubpenalty=5000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T_1}
+\newcommand{\Aclass}{\mathfrak A}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\vac}{\omega_0}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dif}{\,\mathrm d}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ext}{ext}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\spanR}{span_{\mathbb R}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\newcommand{\suppref}[1]{Appendix~\ref{#1}}
+\title{Dense strong exposure in the\\mixed-state Hudson problem}
+\author{Jinfu Gu}
+\date{}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{plain}\begin{center}
+ {\LARGE\bfseries\color{ink}\@title\par}\vspace{0.7em}{\large\@author\par}\end{center}}
+\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+For any finite number of bosonic modes, every Wigner-positive state is a trace-norm limit of strongly exposed states of finite Fock support. The Wigner-positive set is its own boundary and has infinite-dimensional proper exposed faces. Faithful extreme states with strictly positive Wigner functions form a dense residual set. At each finite rank $r\ge2$, two states can have the same support and no Wigner zeros, yet only one is extreme. We prove density by placing exact quadratic zeros far from the origin, where a small change of the state can impose a full set of independent constraints. A weighted displaced-parity criterion captures the missing information at arbitrary rank. We also give certified distance bounds under a mean-energy constraint and countably many tests for approximate Gaussian conversion. For each Wigner-positive state outside the closed Gaussian convex hull, we construct a noisy channel-discrimination task with a \emph{fixed 1-bit heterodyne readout} in which that state beats the entire hull, without an energy cap on its competitors.
+\end{abstract}
+
+\section{The geometry of Wigner positivity}\label{sec:geometry}
+Hudson's theorem and its multimode extension identify the pure states with nonnegative Wigner function: they are Gaussian~\cite{hudson,soto}. For mixed states the positivity condition allows much more than classical randomization of Gaussian preparations~\cite{broecker,mandilara}. Which states cannot be resolved into a mixture of two distinct \emph{Wigner-positive} preparations? These are the extreme points. Even a closed convex generation theorem does not say whether a single extreme point can approximate a given mixture.
+
+Fix an integer $1\le m<\infty$, put $\HH=L^2(\RR^m)$, and let $\DD$ denote the positive trace-one operators on $\HH$. We use the full trace norm, without a factor of $1/2$. Write
+\[
+ W=\mathcal W_+(m)=\{\rho\in\DD:W_\rho(x)\ge0\ \text{for all }x\},\qquad
+ G=\mathcal G_{\rm conv}(m)=\overline{\operatorname{conv}\{\text{Gaussian states}\}}^{\norm{\cdot}_1}.
+\]
+A Gaussian state has a Gaussian Wigner function. We use ``positive'' in the weak sense unless qualified by ``strictly.'' For total photon number $N$, let $P_n=\mathbf 1_{[0,n]}(N)$ and $D_n=\binom{n+m}{m}=\Tr P_n$. Write $K_E=\{\rho\in\DD:\Tr N\rho\le E\}$, with energy defined by monotone spectral truncation. A point is \emph{strongly exposed} if a bounded self-adjoint observable has its unique maximum there and every maximizing sequence converges to it in trace norm.
+
+\begin{theorem}[Density, faces and indistinguishable supports]\label{thm:geometry}
+Let $\mathcal S$ consist of the strongly exposed points of $W$ supported in some $P_n$. Then
+\begin{equation}\label{eq:lead}
+ \boxed{\quad\overline{\mathcal S}^{\norm{\cdot}_1}
+ =\overline{\ext W}^{\norm{\cdot}_1}=W=\partial W.\quad}
+\end{equation}
+The boundary is the same relative to $\DD$ and relative to the self-adjoint trace-one affine space. The approximants can have just finitely many zeros, all with positive definite real Hessian. Nevertheless $W$ has an infinite-dimensional proper exposed face in which nonextreme points are dense.
+
+Faithful extreme points with strictly positive Wigner function form a dense $G_\delta$ in $W$. These points and $\mathcal S$ are each dense within $W\cap K_E$ for $0<E<\infty$, with extremality and exposure taken in $W$.
+
+For each finite rank $r\ge2$ there exist two finite-energy states of rank $r$ in $W$ with identical support projection and empty zero locus, exactly one of which is extreme.
+\end{theorem}
+
+Recent work treats closed convex generation and finite Fock faces~\cite{sets}, as well as extreme Wigner functions, quasi-states and extremality-preserving maps~\cite{extreme}. The distinction in \eqref{eq:lead} is between approximating by convex combinations and approximating by \emph{individual strongly exposed states}. The theorem concerns the ambient set, not density at a prescribed support. The dense classes are disjoint: one has finite support, while the other consists of injective operators.
+
+\section{How distant zeros expose a state}\label{sec:mechanism}
+Use $[\hat q_j,\hat p_k]=\ii\delta_{jk}$, $x=(q,p)$, $z=\sqrt2(q+\ii p)$ and $s=|z|^2/2$. For the Weyl displacement $D(z)$ in complex amplitude units and parity $\Pi=(-1)^N$, set
+\begin{equation}\label{eq:parity}
+ J_z=D(z)\Pi=D(z/2)\Pi D(z/2)^*,\qquad
+ f_X(z)=\pi^m W_X(x)=\Tr XJ_z,\qquad F_X=e^s f_X .
+\end{equation}
+Thus $\norm{f_X}_\infty\le\norm X_1$ and $f_X$ vanishes at infinity for every trace-class $X$ (\suppref{app:start}). In particular $G\subset W$ and $W$ is closed. We often use the compression estimate
+\begin{equation}\label{eq:gentle}
+ \norm{\rho-B\rho B}_1\le 2\sqrt{\Tr (I-B^2)\rho}\qquad(0\le B\le I).
+\end{equation}
+Indeed, split $(I-B)\rho+B\rho(I-B)$ at $\sqrt\rho$ and apply the Hilbert--Schmidt product inequality and $(I-B)^2\le I-B^2$. In one mode, for $n\ge1$ and $0\le h\le1$, compressing the state of $\sqrt{1-h}\ket0+\sqrt h\ket n$ to the vacuum without renormalizing gives squared trace-norm error $4h-3h^2$.
+
+For a finite Fock factor $T:\CC^r\to\HH$, write $Te_i=\sum_a c_{ai}\ket a$ and form the holomorphic column $P$ with components $P_i(z)=\sum_a\overline{c_{ai}}z^a/\sqrt{a!}$, in multi-index notation. The finite version of the parity transform is
+\begin{equation}\label{eq:kernel}
+ M_P=e^s T^*J_zT=\sum_\beta\frac{(-1)^{|\beta|}}{\beta!}
+ (\partial^\beta P)(\partial^\beta P)^*,\qquad F_{THT^*}=\tr H M_P .
+\end{equation}
+Here $\tr$ denotes a finite matrix trace. The alternating derivative terms make it possible to have $\tr M_P=0$ while $M_P\ne0$. A zero of the Wigner function can therefore impose a nontrivial linear condition on all states in the same support.
+
+\begin{lemma}[Remote contacts]\label{lem:remote}
+Suppose $TT^*$ is a state, the finite Fock factor $T$ has $r>m$ independent columns, $f_{TT^*}>0$, and the leading homogeneous part $P^{[d]}$ of $P$ is nonzero in every unit direction, $d\ge1$. Put $J=r^2-1$. For any distinct nonzero $a_1,\ldots,a_J\in\CC^m$ and any integer $D\ge d+2J+2$, there are factors $T_R\to T$ of degree $D$, for all sufficiently large $R$, such that
+\begin{enumerate}
+\item $f_{T_RT_R^*}$ is strictly positive off the $Ra_j$, with quadratic zeros of positive definite Hessian there;
+\item the matrices $T_R^*J_{Ra_j}T_R$ form a real basis of the traceless Hermitian matrices.
+\end{enumerate}
+Convergence is in a fixed finite Fock block.
+\end{lemma}
+
+The two scales in the lemma play different roles. At $z=Rw$ we prescribe a vector polynomial $Q(w)$ with simple common zeros at the chosen sites and no other nonzero common zeros. At $z=Ra_j+x$, the limiting local vector is $\sqrt m\,u_j+V_jx$, where $(u_j,V_j)$ is an orthonormal frame. Its matrix at $x=0$ is $mu_ju_j^*-V_jV_j^*$, while its trace at $x$ is $|x|^2$. The frames determine the constraints; the strictly convex trace makes them compatible with positivity. Interpolating these limits alone can give a \emph{negative} trace even at the first site. \suppref{app:remote} tunes the values and gradients exactly and rules out negative points at all intermediate and exterior scales.
+
+\paragraph{Proof of strong exposure.}
+By \suppref{app:start}, strictly Wigner-positive states of full rank on a finite block $P_d$ are dense in $W$, with strict energy slack available if $E>0$. Take $d\ge1$ and an injective factor with $r=D_d>m$. Its top monomial coefficient map is injective, so $P^{[d]}$ is bounded away from zero on the unit sphere. Apply Lemma~\ref{lem:remote}. Normalize $T_RT_R^*$ to $\rho_R$ and fix $R$. With $P_S$ the projection onto $\ran T_R$, the single functional
+\begin{equation}\label{eq:expose}
+ \Phi_R(X)=-\Tr\!\left[\left(I-P_S+\sum_{j=1}^J J_{Ra_j}\right)X\right]
+\end{equation}
+is nonpositive on $W$, and $\Phi_R(\rho_R)=0$. Each cost before negation is nonnegative. At equality, positivity of $X$ first implies $X=P_SXP_S=T_RHT_R^*$ for a unique $H$. The contacts then force $H$ to be scalar, and the trace fixes that scalar. If $\Phi_R(X_l)\to0$, then
+\[
+ \norm{X_l-P_S X_lP_S}_1\le 2\sqrt{-\Phi_R(X_l)}\longrightarrow0.
+\]
+The compressed sequence has compact closure in a fixed finite-dimensional space; its members need not belong to $W$. Every subsequence has a further subsequence converging to a maximizer in $W$, necessarily $\rho_R$. This proves strong exposure. Finally $T_R\to T$ in a fixed block implies convergence in Hilbert--Schmidt norm, hence trace convergence of the states and convergence of their energies. Choose the initial block first, then $R$; no uniform conditioning of \eqref{eq:expose} is required.
+
+\paragraph{Boundary and face.}
+Given $\rho\in W$ and $0<\eps<1$, choose $z$ so far out that $(1-\eps)f_\rho(z)<\eps$. Mix in weight $\eps$ of a total odd-parity number state displaced by $z/2$. Its expectation of $J_z$ is $-1$, so the mixture lies outside $W$ at distance at most $2\eps$. This proves both boundary assertions. The maximizers of $-f_X(0)$ in $W$ form a proper face, since they exclude the vacuum. It contains the half-loss outputs of $\ket j$ in mode one, with vacuum in the other modes, for all $j\ge1$. Their top photon weights $2^{-j}$ give triangular independence, and their Wigner functions vanish at zero by \eqref{eq:guardstate} below. Mixing any member with arbitrarily little of a different member proves density of nonextreme points in that face. This is not a face devoid of extreme points (\suppref{app:fixed}).
+
+\paragraph{Why a typical extreme state has no zeros.}
+For each $l\ge1$, midpoints of pairs in $W$ at distance at least $1/l$ form a closed set. Indeed, a trace-convergent sequence of midpoints has uniformly small photon tails: control the limit and a suffix, then a finite prefix. Both endpoints are bounded in operator order by twice the midpoint. Thus \eqref{eq:gentle} gives relative trace compactness of both endpoint sequences, so a limiting decomposition exists. The nonextreme points are the union of these closed sets. Hence $\ext W$ is a dense $G_\delta$.
+
+Positivity of the minimum of $f_\rho$ on each closed ball of integer radius is open and dense, by mixing with vacuum. Faithfulness is equivalent to dense range: for every basis vector $e_i$ and integer $l\ge1$ there is a vector $v$ with $\norm{\rho v-e_i}<1/l$. Each condition is open, and mixing with a faithful thermal state gives density. Baire's theorem in the complete trace metric proves the intersection claim. In $W\cap K_E$ use the same open sets, the energy version of strong exposure, and a faithful thermal state of energy below $E$. Two different faithful thermal states also have a nonextreme strict mixture with full support and no zeros. To obtain the finite-rank pairs one must instead retain a \emph{single one-sided perturbation} throughout the construction and apply Baire in a space of factors; see \suppref{app:fixed}.
+
+\section{The information missing from a zero set}\label{sec:test}
+For $\rho\in W$ put $S=\overline{\ran\rho}$, $K(z)=\sqrt\rho J_z\sqrt\rho$ on $S$, and $g(z)=\Tr K(z)=f_\rho(z)$. For self-adjoint $Y\in\TT(S)$, the trace class, define
+\begin{equation}\label{eq:cost}
+ d_\rho(Y)=\inf\left\{\left\|Y-\sum_j c_j K(z_j)\right\|_1+\sum_j|c_j|g(z_j)\right\},
+\end{equation}
+over all finite sums with real coefficients. The cost charges a large coefficient even when another coefficient cancels it. In an orthonormal basis of $S$ let $\mathcal T$ consist of $E_{ii}-E_{11}$ for $i>1$, and $E_{ij}+E_{ji}$ and $\ii(E_{ij}-E_{ji})$ for $i<j$, where $E_{ij}=\ket{e_i}\bra{e_j}$.
+
+\begin{theorem}[Compressed-parity criterion, any rank]\label{thm:cost}
+The following conditions are equivalent:
+\begin{enumerate}
+\item $\rho\in\ext W$;
+\item every bounded self-adjoint $H$ on $S$ satisfying
+\begin{equation}\label{eq:dom}
+ \exists C\in[0,\infty)\quad \forall z\in\CC^m:\qquad |\Tr H K(z)|\le C g(z)
+\end{equation}
+is scalar;
+\item $d_\rho(Y)=0$ for all $Y\in\mathcal T$;
+\item $d_\rho(Y)=|\Tr Y|$ for every self-adjoint $Y\in\TT(S)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+A midpoint decomposition $\rho\pm A\in W$ gives $-\rho\le A\le\rho$. The form $b(\sqrt\rho u,\sqrt\rho v)=\langle u,Av\rangle$ is well defined: the two positive forms $\rho\pm A$ annihilate $\ker\rho$ by Cauchy--Schwarz. Its diagonal is bounded in modulus by the squared norm. Polarization and continuous extension to $S$ give a unique self-adjoint contraction $H$ with $A=\sqrt\rho H\sqrt\rho$. Wigner positivity gives \eqref{eq:dom} with $C=1$. Conversely, from a nonscalar solution subtract $(\Tr\rho H)I_S$, which only increases the required bound by at most $|\Tr\rho H|$. Sandwiching gives a nonzero traceless direction, since $\ran\sqrt\rho$ is dense in $S$. Scale it down to satisfy both the operator and Wigner bounds. Any interior point of a nontrivial segment is the midpoint of a smaller one. This proves the first equivalence.
+
+The cost is a continuous seminorm between $|\Tr Y|$ and $\norm Y_1$. By real Hahn--Banach and the real duality between self-adjoint trace-class and bounded self-adjoint operators,
+\begin{equation}\label{eq:polar}
+ d_\rho(Y)=\sup\{\Tr HY:H=H^*,\ \norm H\le1,\ |\Tr HK(z)|\le g(z)\ \forall z\}.
+\end{equation}
+Indeed, domination by the cost implies both bounds by testing the empty sum and a single kernel. The converse follows by the triangle inequality for each finite sum. Scalar contractions give exactly $|\Tr Y|$. If the test list costs zero, every solution of \eqref{eq:dom}, after scaling into \eqref{eq:polar}, annihilates the list. It must be diagonal with constant diagonal. This includes the empty list at rank one.
+\end{proof}
+
+One can synthesize zero-cost directions using only points where $g$ is arbitrarily small. These can approach actual zeros, or escape to infinity. The latter possibility is essential for the strictly positive extreme states of Theorem~\ref{thm:geometry}. \suppref{app:criterion} gives a countable implementation, a finite-rank subspace test and an exact algebraic test for finite Fock data. \suppref{app:split} uses them to repair the finite-input beam-splitter assertion: in one mode with the other port in vacuum, a nonconstant input polynomial gives an extreme output \emph{exactly when it has one distinct root}. The second port matters.
+
+\section{Energy certificates and operational separation}\label{sec:summary}
+The geometry leads to two different ways to test a state. An energy bound makes trace-norm approximation uniform; a fixed optical measurement gives separating scores even without such a bound.
+
+\begin{theorem}[Certified distances]\label{thm:sdp}
+For $0<E<\infty$, $\rho\in K_E$ and $C\in\{W,G\}$, let $v_C(k)=v_C(k;E)$ be the finite semidefinite optimum in \eqref{eq:program}. For $L=4k^4$ and all sufficiently large integers $k$,
+\begin{equation}\label{eq:dist}
+ \max\{0,v_C(k)-b_C(k,E)\}\le\dist_1(\rho,C\cap K_E)
+ \le v_C(k)+4\sqrt{E/(L+1)}.
+\end{equation}
+The errors \eqref{eq:werror} and \eqref{eq:gerror} vanish. For numerical bounds use certified blocks and optima, with an exact budget or converging lower and upper budgets as in \eqref{eq:p1}.
+\end{theorem}
+
+\suppref{app:sdp} certifies the \emph{physical states extending the SDP blocks}. Grid positivity alone is insufficient, and a mean budget need not hold componentwise. With the stated data, positive distance is certified at a finite level; equality may require a limit.
+
+\begin{theorem}[Conversion and discrimination]\label{thm:operation}
+For the deterministic, classically randomized Gaussian protocols of \suppref{app:protocol}, a countable family of trace-norm Lipschitz monotones is complete for approximate conversion. With arbitrary finite squeezing and destructive readout, adding ideal homodyne and heterodyne to the finite-noise model leaves the pointwise output trace-norm closure unchanged.
+
+For each $\rho\in W\setminus G$ there are a Gaussian replacement channel, a pure-loss channel and a common fixed 1-bit heterodyne readout for which $\rho$ has strictly higher optimal single-use, equal-prior discrimination success than the supremum over $G$. For every $E>0$ an explicit example uses a probe of energy at most $E$, half loss and a thermal replacement of mean photon number nine. Neither comparison caps the energy of the Gaussian mixtures.
+\end{theorem}
+
+The explicit advantage has a simple origin. In one mode let $p_j$ be the probability of $j$ photons. Every state in $G$ obeys $1-p_0-p_1\ge p_1^3/18$: a pure Gaussian cannot suppress both its two- and three-photon amplitudes at fixed $p_1>0$, and the bound survives mixing. A vacuum--single-photon mixture violates this bound even after half loss. Two bounded radial functions of the heterodyne record approximate the required low-photon score well enough to retain a strict gap. A thermal state with the same covariance and optical orbit dimensions~\cite{orbits} as the probe cannot do so.
+
+Only the returned bit is available, and either decoding direction is allowed. Releasing the raw record would let large coherent probes drive the free success supremum to one. The advantage is thus specific to the readout in \suppref{app:game}. Efficient classical simulation of specified positive-Wigner circuits~\cite{mari} does not order the success probabilities attainable by different input sets.
+
+\paragraph{Scope and assistance.}
+The theorems are proved analytically in the text and appendices. The accompanying \texttt{verify\_paper.py} checks finite polynomial identities, ranks, error constants and counterexamples by exact arithmetic; it does not solve the large SDPs or certify a continuum by sampling. External priority, exhaustion of all named Vertigo images, and practical finite-shot and SDP runtime bounds remain open here. AI tools assisted with derivation, checking and drafting. The arguments have not been formalized in Lean 4. This review preprint has not been externally peer reviewed.
+
+\clearpage
+\appendix
+\begin{center}{\Large\bfseries\color{ink}Supplemental proofs}\end{center}
+\section{From an arbitrary state to a strictly positive finite block}\label{app:start}
+\subsection{Normalizations and kernels}
+Write $\hat a_j=(\hat q_j+\ii\hat p_j)/\sqrt2$ for the annihilators, and $D(z)=\exp(z\cdot \hat a^\dagger-\bar z\cdot \hat a)$.  We distinguish the quadrature operators from the integration variables $q,p$. In the position representation the action of displacement is translation by $\sqrt2\Rea z$ and multiplication by a plane wave with momentum $\sqrt2\Ima z$, with phase evaluated at the midpoint. Composing with reflection gives \eqref{eq:parity} in the convention
+\begin{equation}\label{eq:wigner}
+ W_X(q,p)=(2\pi)^{-m}\int e^{-\ii p\cdot t}
+ \langle q+t/2|X|q-t/2\rangle\dif^m t .
+\end{equation}
+First use finite sums of Schwartz kernels. Plancherel in $t$ and the unit-Jacobian change to the two kernel arguments give
+\begin{equation}\label{eq:moyal}
+ \Tr(A^*B)=(2\pi)^m\int\overline{W_A(x)}W_B(x)\dif^{2m}x.
+\end{equation}
+The formula extends in Hilbert--Schmidt norm, and in particular the transform is injective on the trace class. The vacuum projector $\vac$ has $f_{\vac}=e^{-s}$.
+
+For multi-indices $a,b$ of occupation numbers, normal ordering $D(z)=e^{-s}e^{z\cdot \hat a^\dagger}e^{-\bar z\cdot \hat a}$ gives
+\begin{equation}\label{eq:monomial}
+ e^s\langle b|J_z|a\rangle=\sqrt{a!b!}\sum_{k\le a,b}
+ \frac{(-1)^{|k|}z^{b-k}\bar z^{a-k}}{k!(a-k)!(b-k)!} .
+\end{equation}
+Here the index $k$ is the occupation after lowering; parity and the lowering operator contribute $(-1)^{|a|+|a-k|}=(-1)^{|k|}$. Expanding $T^*J_zT$ gives \eqref{eq:kernel}. The $k=0$ coefficient is nonzero and all other terms have smaller bidegrees. Thus self-adjoint operators in $P_n$ correspond bijectively to real-valued polynomials of total holomorphic and antiholomorphic degrees each at most $n$. This linear correspondence is not a positivity equivalence. Finite Fock matrices are trace-norm dense, and their $f_X$ are polynomials times $e^{-s}$. The uniform bound in \eqref{eq:parity} proves $f_X\in C_0$ in general and identifies its continuous representative with \eqref{eq:wigner}.
+
+We record two integration facts. Products of independent states give products of Wigner functions, and Gaussian unitaries act by affine symplectic change of variables. The Fourier transform of \eqref{eq:wigner} is the expectation of $\exp[-\ii u\cdot(\hat q,\hat p)]$; conjugating the quadratures gives covariance. This identity holds first for Schwartz kernels, then distributionally by trace-norm approximation (both transforms converge against Schwartz tests). For real $|r|<1$, summing the diagonal of \eqref{eq:monomial} yields
+\begin{equation}\label{eq:thermal}
+ f_{r^N}(z)=(1+r)^{-m}\exp[-s(1-r)/(1+r)].
+\end{equation}
+In one mode the diagonal polynomial at level $j$ is $\sum_{h=0}^j(-1)^{j-h}\binom jh (2s)^h/h!$; sum by the binomial series, then multiply over modes. If $W_\rho\ge0$, apply \eqref{eq:moyal} to $r^N$ and $\rho$ and let $r\uparrow1$. The exponential increases to one, the prefactor in the pairing tends to one, and $\Tr r^N\rho\to1$. Thus $\int W_\rho=1$. Marginalizing a positive Wigner function gives the reduced Wigner function, by setting the omitted Fourier variables to zero. For a Gaussian effect $B$ of finite trace on $l$ discarded modes, the unnormalized conditional Wigner function is
+\begin{equation}\label{eq:condition}
+ (2\pi)^l\int W_{\rm joint}(x,y)W_B(y)\dif^{2l}y .
+\end{equation}
+This follows for product matrices by \eqref{eq:moyal}, then by finite sums and trace-norm approximation: the joint functions converge uniformly and $W_B$ is integrable. In particular no absolute integrability assumption on general signed Wigner functions is needed.
+
+\subsection{A positive term that controls the entire exterior}
+Let $\loss_\eta$ denote pure loss of energy transmissivity $\eta$, realized by mixing each mode with vacuum and tracing the other output. A number state $\ket n$ gives weights $\binom nj\eta^j(1-\eta)^{n-j}$, by expanding the transformed creation operator. At $\eta=1/2$ the coefficient of $s^h$ in the one-mode output polynomial is
+\[
+ \frac{2^{h-n}}{h!}\sum_{j=h}^n(-1)^{j-h}\binom nj\binom jh=\frac{\mathbf 1_{h=n}}{n!}.
+\]
+The identity follows from $\binom nj\binom jh=\binom nh\binom{n-h}{j-h}$. Multiplying over modes and summing over $|a|=j$ uses $\sum_{|a|=j}\prod_i s_i^{a_i}/a_i!=s^j/j!$, $s_i=|z_i|^2/2$. Consequently
+\begin{equation}\label{eq:guardstate}
+ F_{\loss_{1/2}(\proj a)}=\prod_i\frac{s_i^{a_i}}{a_i!},\qquad
+ \tau_L=\loss_{1/2}(P_L/D_L),\qquad f_{\tau_L}=\frac{e^{-s}}{D_L}\sum_{j=0}^L\frac{s^j}{j!}.
+\end{equation}
+Each number vector in $P_L$ has a positive no-loss probability, so $\tau_L$ has full block rank. For $s\le L/2$, the Poisson probability in \eqref{eq:guardstate} is at least $1-s/(L+1)>1/2$ by Markov's inequality. A direct cutoff would not work: the half-loss weights of $\ket2$ are $(1,2,1)/4$, and deleting level two gives parity $-1/4$ at the origin.
+
+For an integer $k\ge2$ set
+\begin{equation}\label{eq:levels}
+ \begin{gathered}
+ n=k^2,\quad t=1-1/k,\quad \delta=2^{-k},\quad L=4n^2,\quad \ell=L/4,\\
+ A=D_n^2(n+1)^m n!,\qquad \alpha=8D_L\delta .
+ \end{gathered}
+\end{equation}
+Use levels satisfying $\alpha<1/2$ and $8\delta 2^\ell\ge2AL^n$. All sufficiently large levels qualify: $D_L$ grows polynomially in $k$ for fixed $m$, while $\log(AL^n)=O_m(n\log n)=o(\ell)$. Also $\alpha L\to0$.
+
+\begin{lemma}[Global positivity after mixing]\label{lem:guard}
+If $X$ is a state on $P_n$ with $f_X\ge-3\delta$ on $s\le L/2$, then
+\begin{equation}\label{eq:mix}
+ Y=(1-\alpha)X+\alpha\tau_L
+\end{equation}
+has full rank on $P_L$ and strictly positive Wigner function everywhere.
+\end{lemma}
+\begin{proof}
+In the inner region $f_Y\ge-3\delta+\alpha/(2D_L)=\delta$. Each matrix entry of $X$ has modulus at most one. In \eqref{eq:monomial} there are at most $(n+1)^m$ summands per entry, each factorial coefficient at most $n!$. Hence $|F_X|\le A(2s)^n$ for $s\ge1$. For $s\ge L/2$ we have
+\begin{equation}\label{eq:outer}
+ \frac{\alpha}{D_L}\frac{s^\ell}{\ell!}\ge 2A(2s)^n .
+\end{equation}
+At $s=L/2=2\ell$ use $\ell!\le\ell^\ell$ and the level condition; thereafter the ratio increases as $s^{\ell-n}$. This single term of $\alpha F_{\tau_L}$ controls the entire exterior. Operator positivity and full block rank follow from the mixture.
+\end{proof}
+
+\subsection{A filter before the cutoff}
+For any $\rho\in W$, not necessarily of finite energy, put
+\begin{equation}\label{eq:filter}
+ B=P_nt^N,\qquad h=1-\Tr B\rho B,\qquad X=B\rho B+h\vac .
+\end{equation}
+The uncut $t^N\rho t^N$ is Wigner-positive. Indeed the Kraus operator for projecting the environment of a vacuum beam splitter back onto vacuum is $t^N$ when its amplitude transmissivity is $t$. Gaussian covariance and \eqref{eq:condition} show the assertion without normalizing the conditional state. This filter is a mathematical approximation device, not a deterministic protocol in Theorem~\ref{thm:operation}.
+
+Since $\norm{(I-P_n)t^N}=t^{n+1}<\delta$ by $t^k\le e^{-1}<1/2$, cutting on both sides changes the trace-class operator by at most $2\delta$ in trace norm. Adding vacuum cannot decrease $f$. Thus $f_X\ge-2\delta$ and Lemma~\ref{lem:guard} applies. Equation~\eqref{eq:gentle} gives $\norm{X-\rho}_1\le2\sqrt h+h$; dominated convergence on the photon probabilities gives $h\to0$. With $\norm{Y-X}_1\le2\alpha$ this proves the unconstrained density used in Section~\ref{sec:mechanism}.
+
+If $\rho\in K_E$, then $X\in K_E$ because $B$ is a contraction commuting with $N$. From $1-t^{2j}\le2j/k$ and the photon tail bound,
+\[
+ h\le h_k(E):=\min\{1,2E/k+E/(n+1)\}.
+\]
+For $E>0$ let $c_E=E/(E+\alpha L)$ and $\omega=c_EY+(1-c_E)\vac$. Then
+\begin{align}
+ \Tr N\omega&\le c_E[(1-\alpha)E+\alpha L]<E,\notag\\
+ \norm{\omega-\rho}_1&\le b_W(k,E):=2\sqrt{h_k(E)}+h_k(E)+2\alpha+2(1-c_E)\longrightarrow0 .\label{eq:werror}
+\end{align}
+The strict inequality leaves room to move the zeros without violating the energy budget. For $E=0$ only the vacuum is possible.
+
+\section{Proof of the remote-contact lemma}\label{app:remote}
+We keep $T,r,d$ and the eventual degree $D$ fixed throughout this proof. We construct the polynomials first and recover the factors using the coefficient convention in \eqref{eq:kernel}.
+
+\subsection{Independent matrices and a common-zero interpolation problem}
+Choose orthonormal frames $(u_j,V_j)$ in $\CC^r$, with $V_j:\CC^m\to\CC^r$ isometric and $V_j^*u_j=0$, so that
+\begin{equation}\label{eq:frames}
+ B_j=m u_j u_j^*-V_jV_j^*,\qquad 1\le j\le J=r^2-1,
+\end{equation}
+form a real basis of traceless Hermitian matrices. To see existence, consider the unitary orbit of $\diag(m,-I_m,0)$. Differences of permutations give every diagonal difference up to scale. Its real span is invariant under conjugation, so real and imaginary two-coordinate rotations through $\pi/4$ give both off-diagonal directions for every pair. Extract a basis from the orbit.
+
+We require a holomorphic vector polynomial $Q:\CC^m\to\CC^r$ such that
+\begin{align}
+ Q(w)&=P^{[d]}(w)+\text{terms of degrees greater than }d,\qquad
+ Q^{[D]}(w)=(w_1^D,\ldots,w_m^D,0,\ldots,0)^t,\notag\\
+ Q(a_j)&=0,\qquad Q'(a_j)=V_j,\qquad Q^{-1}(0)=\{0,a_1,\ldots,a_J\}.\label{eq:macro}
+\end{align}
+Fix the bottom and top homogeneous parts. To prescribe value and first derivative at $a_j$, take a homogeneous linear form nonzero there to power $d+1$. Multiply by the squares of affine forms vanishing at the other sites, one per site, each nonzero at $a_j$. The product is invertible to first order at $a_j$, so multiplying by an arbitrary affine vector adjusts precisely the required first jet. The resulting degree is at most $d+2J$.
+
+In the remaining affine parameter space, evaluation at \emph{each} $w\notin\{0,a_j\}$ is surjective: use the same power, now nonzero at $w$, and squared factors for \emph{all} sites, also nonzero at $w$, times an arbitrary constant vector. The degree is $d+1+2J<D$. To avoid extra zeros simultaneously, let the parameter space have real dimension $p$. The joint evaluation map of the parameter and $w$ off the designated points is a submersion, already in the parameter directions. Its zero fiber has real dimension $p+2m-2r<p$. By Sard's theorem on countably many coordinate charts its projection onto parameter space has measure zero. Choosing outside that projection gives \eqref{eq:macro}. Taking an uncountable union of pointwise exceptional sets would not give this conclusion.
+
+\subsection{Exact tuning on the unit scale}
+Write $\eps=R^{-1}$. Use the same interpolation, now for values only, to choose $C_b$ of degrees $d+1$ through $D-1$, affine in the real parameters $\lambda_j$ and complex parameters $\xi_j\in\CC^m$, with
+\[
+ C_b(a_j)+P^{[d-1]}(a_j)=b_j=(1+\lambda_j)\sqrt m\,u_j+V_j\xi_j .
+\]
+Define
+\begin{equation}\label{eq:remote}
+ P_R(z)=P(z)+R^d\big[Q(z/R)-P^{[d]}(z/R)\big]+R^{d-1}C_b(z/R).
+\end{equation}
+Coefficients through degree $d$ are unchanged, and all higher coefficients tend to zero for bounded parameters. At a site write $U_{j,\eps}(x)=R^{1-d}P_R(Ra_j+x)$. The apparent singularity $\eps^{-1}Q(a_j+\eps x)$ is removable because $Q(a_j)=0$; the other terms have nonnegative powers of $\eps$. All polynomial coefficients depend smoothly on $\eps$ and the parameters, and
+\begin{equation}\label{eq:local}
+ U_{j,0}(x)=V_jx+b_j,\qquad
+ \tr M_{U_{j,0}}(x)=|x+\xi_j|^2+m(1+\lambda_j)^2-m .
+\end{equation}
+Translation does not rescale $x$ derivatives: $M_{U_{j,\eps}}(x)=R^{2-2d}M_{P_R}(Ra_j+x)$.
+
+For every $j$, set the value and all $2m$ real first derivatives of $\tr M_{U_{j,\eps}}$ at $x=0$ equal to zero. At $\eps=0$ the zero parameters solve this system; in value-gradient order its real parameter Jacobian has blocks $\diag(2m,2I_{2m})$ and zero off-block entries. The real implicit function theorem supplies a single branch tending to zero that solves \emph{all} equations exactly for every sufficiently small positive $\eps$. Now $M_{U_{j,\eps}}(0)$ is traceless and tends to $B_j$. Independence persists, and the positive factors $R^{2d-2}e^{-s(Ra_j)}$ do not change it. On any fixed-radius $x$-ball the traces converge in $C^2$ to $|x|^2$. Their real Hessians are uniformly positive definite there for large $R$. Integrating along the segment from zero, using the exact value and gradient, proves strict positivity off the center in that ball.
+
+\subsection{Excluding every escaping scale}\label{sec:scales}
+Suppose there are arbitrarily large $R$ with $\tr M_{P_R}(z)\le0$ at a point other than the designated sites. Pass to such a sequence with $R\to\infty$. Bounded $z$ are impossible by coefficient convergence and strict positivity of the initial state on compact sets. Take $|z|\to\infty$, put $w=z/R$, and write
+\[
+ Q_R(w)=R^{-d}P_R(Rw)=Q(w)+R^{-1}C_b(w)+\sum_{h<d}R^{h-d}P^{[h]}(w).
+\]
+The coefficients are uniformly bounded. Where the denominator is nonzero, for $\nu=|\beta|\ge1$,
+\begin{equation}\label{eq:relative}
+ \frac{\norm{\partial^\beta P_R(z)}}{\norm{P_R(z)}}
+ =R^{-\nu}\frac{\norm{\partial^\beta Q_R(w)}}{\norm{Q_R(w)}} .
+\end{equation}
+We establish the denominator bound in each case before using this ratio. Passing to subsequences exhausts four possibilities.
+
+\paragraph{Beyond the scale $R$.}
+If $a=|w|\to\infty$, the fixed leading vector $Q^{[D]}$ has a strictly positive minimum norm on the unit sphere. The remaining terms are $O(a^{D-1})$. Thus $\norm{Q_R(w)}\ge c a^D$ and the derivative is $O(a^{D-\nu})$ for $1\le\nu\le D$. The ratio is $O((Ra)^{-\nu})$.
+
+\paragraph{Regular points on the scale $R$.}
+If $w\to w_*\notin\{0,a_j\}$ is finite, \eqref{eq:macro} and local coefficient convergence give a fixed positive lower bound on the denominator and bounded derivatives. The ratio is $O(R^{-\nu})$.
+
+\paragraph{Between a bounded set and the scale $R$.}
+If $a=|w|\to0$ then $Ra\to\infty$. After division by $a^d$, the top part of the initial vector has norm bounded below on the sphere. The higher terms of $Q$ contribute $O(a)$, the correction $O(a/R)$, and each lower term $O((Ra)^{h-d})$. Hence $\norm{Q_R(w)}\ge c a^d$. Termwise differentiation gives $\norm{\partial^\beta Q_R(w)}\le C a^{d-\nu}$: for $h\ge\nu$ the relative lower-degree factor is again $(Ra)^{h-d}$ and for $h<\nu$ the term vanishes. The estimate holds also for $\nu>d$. The ratio is $O((Ra)^{-\nu})$.
+
+\paragraph{Approach to a site.}
+If $w\to a_j$, bounded $x=z-Ra_j$ was treated by \eqref{eq:local}. Otherwise take $|x|=Ru\to\infty$, $u=|w-a_j|\to0$. Now
+\[
+ Q_R(w)=V_j(w-a_j)+O(u^2+R^{-1}).
+\]
+The isometry of $V_j$ implies $\norm{Q_R(w)}\ge c u$ and all positive-order derivatives are bounded. The ratio is $O(R^{-\nu}/u)=O(1/|x|)$.
+
+In every case not settled directly by strict convexity, the finite sum of all positive-order squared ratios divided by $\beta!$ tends to zero. By \eqref{eq:kernel} the leading term $\norm{P_R}^2$ then dominates all signed corrections. This contradicts the assumed sequence. Multiplication by $e^{-s}$ preserves the positive definiteness of the Hessian at a zero with zero gradient. Finally fixed $D$ makes convergence of polynomial coefficients equivalent to Hilbert--Schmidt convergence of their factors, despite the factorial weights. The columns remain independent because their low-degree coefficients were unchanged. This proves Lemma~\ref{lem:remote}.
+
+\subsection{Two ways that limiting interpolation can fail}\label{sec:degree8}
+\paragraph{An exact degree-eight example.}
+In one mode use the unnormalized $P=(2,z)^t$, whose trace polynomial is $3+|z|^2$. Set
+\[
+ g_0=w(w-1)(w-2)(w-3),\qquad
+ A_0=g_0+w(w-1)\left(\frac{3-w}{2}+\ii\frac{w-2}{6}\right),\qquad
+ Q=g_0(A_0,-1/6)^t .
+\]
+Here $D=8$ is below the generic sufficient bound nine, but the second component proves directly that the only common roots are $0,1,2,3$. We have $Q'(0)=(0,1)^t$ and $Q^{[8]}=(w^8,0)^t$. The vectors $v_j=Q'(j)$ are $(0,-1/3)^t$, $(-2,1/3)^t$ and $(6\ii,-1)^t$. For $v=(x+\ii y,b)^t$ take $u=(-b,x-\ii y)^t$. These orthogonal pairs have common squared lengths $1/9,37/9,37$, respectively. The rows $(b^2-x^2-y^2,-2bx,-2by)$ for $uu^*-vv^*$ have determinant $16/9$. Equal rescaling of a pair just scales its local trace and Jacobian by the squared length, so the proof applies.
+
+To see why tuning is necessary, freeze $C_b$ at zero parameters:
+\[
+ C_0(w)=\sum_{j=1}^3\big[u_j-(2,0)^t\big]\frac{w^2}{j^2}
+ \prod_{a\in\{1,2,3\}\setminus\{j\}}\frac{w-a}{j-a} .
+\]
+For $P_R=(2,0)^t+RQ(z/R)+C_0(z/R)$ the trace polynomial evaluated at $Rj$ is
+\begin{equation}\label{eq:untuned}
+ F_j(\eps)=\norm{u_j}^2+\sum_{k=1}^8\frac{(-1)^k}{k!}
+ \left\|\eps^{k-1}Q^{(k)}(j)+\eps^k C_0^{(k)}(j)\right\|^2 .
+\end{equation}
+Here $F_j(0)=0$ but $F_j'(0)=-2\Rea\langle v_j,C_0'(j)\rangle$ takes the values $-2/3,40/9,18$. For $j=1$ the sum of the absolute coefficients of degrees at least two in \eqref{eq:untuned} is $35231615/216$ by expansion. Thus $F_1(\eps)<0$ for every $0<\eps\le10^{-6}$. In contrast, differentiating the exact branch gives
+\[
+ \begin{array}{c|rrr}
+ j&\lambda_j'(0)&\Rea\xi_j'(0)&\Ima\xi_j'(0)\\ \hline
+ 1&3&29/6&0\\2&-20/37&-314/111&0\\3&-9/37&1133/222&270/37
+ \end{array}
+\]
+Indeed for $\dot u=\lambda_j'u_j+v_j\xi_j'$ the equations are $F_j'(0)+2\Rea\langle u_j,\dot u\rangle=0$ and $\langle\dot u,v_j\rangle+\langle u_j,C_0'(j)\rangle-\langle v_j,Q''(j)\rangle=0$, with the inner product linear in its second slot. The finite checks verify these coefficients, not the existence of a branch from a truncated expansion.
+
+\paragraph{A missing leading direction.}
+In two modes let $P=(2+\eps z_1z_2^2,z_1,z_2)^t$ with real $\eps$. It always represents a positive operator, but on $z_1=0$, $T=|z_2|^2$, \eqref{eq:kernel} gives $\tr M_P=2+T-\eps^2(T^2-4T+2)$. Taking $\eps=1/d$, $T=2d^2$ gives $10-2d^2-2/d^2<0$ for $d\ge3$. Small coefficients alone do not control a sequence escaping along a degenerate leading direction.
+\section{Keeping rank fixed; what a closed face can contain}\label{app:fixed}
+\subsection{Tensor products}
+We first justify reduction to one mode for the rank assertion. A product $\rho_1\otimes\rho_2$ of Wigner-positive states is extreme if and only if both factors are extreme. A decomposition of either factor proves necessity. For sufficiency use Theorem~\ref{thm:cost} with kernel $K_1(z)\otimes K_2(w)$. If $H$ satisfies \eqref{eq:dom} on the product, fix $w$ and consider the bounded functional
+\[
+ X\longmapsto\Tr H(X\otimes K_2(w))
+\]
+on the first self-adjoint trace class. Its norm is at most $\norm H\norm{K_2(w)}_1$. Its representing operator satisfies \eqref{eq:dom} for the first factor with constant $C g_2(w)$ and so is scalar. Slicing in the other direction as well shows that the product pairing has both forms $g_1(z)a(w)$ and $b(z)g_2(w)$. Fixing a positive point of each $g_i$ gives a constant times $g_1g_2$ everywhere, including the zero sets. Injectivity in \eqref{eq:moyal} makes the sandwiched operator proportional to the product state, and dense range of its square root on the support gives scalar $H$.
+
+\subsection{One fixed direction through a completion of factors}
+Work first in one mode at a prescribed $r\ge2$. The leading-vector hypothesis of Lemma~\ref{lem:remote} holds for every finite Fock factor with $r$ independent columns: take its actual degree $d$ and note that a nonzero vector times $z^d$ has constant positive norm on the unit circle. In particular $d+1$ need not equal $r$.
+
+Fix the frames \eqref{eq:frames}, now denoted $(u_j,v_j)$, once for this $r$. By duality of a basis there is a traceless Hermitian $H$ with $\tr HB_j=1$ for every $j$. Let $A=I+\theta H$ with $\theta>0$ small enough that $A\ge I/2$ and $2\theta\norm H^2<1/2$. In the limiting local model $U=u_j+v_j x$ we have
+\begin{align}
+ \tr A M_U&=(v_j^*Av_j)|x|^2+2\Rea(\bar x v_j^*Au_j)+\theta,\notag\\
+ \min_{x\in\CC}\tr A M_U&=\theta-\theta^2\frac{|v_j^*Hu_j|^2}{v_j^*Av_j}
+ \ge\theta-2\theta^2\norm H^2>\theta/2 .\label{eq:onesided}
+\end{align}
+This margin holds throughout the local plane, not just at the center. For example, for the three Pauli matrices as $B_j$, $H=(B_1+B_2+B_3)/2$ and $\theta=1/8$ give minimum $7/60$.
+
+Choose a normalized factor $T_0$ of $\tau_{r-1}$ from \eqref{eq:guardstate}. By decreasing $\theta$ once more we may arrange $f_{T_0AT_0^*}>0$ everywhere. Indeed a strictly positive polynomial with leading form strictly positive on the unit sphere stays strictly positive under sufficiently small coefficient changes at fixed degree: use the leading form outside a large ball and a positive minimum on the ball. From now on \emph{do not change $A$}.
+
+Let $\mathcal U$ be the set of finite Fock factors $T$ with $\norm T_{\rm HS}=1$, $r$ independent columns, and $f_{TT^*},f_{TAT^*}$ both everywhere strictly positive. In the direct sum of $r$ copies of the form domain of $I+N$, take its closure $\mathcal X$ in the norm
+\[
+ \norm T_{(1)}^2=\sum_{i=1}^r\norm{(I+N)^{1/2}Te_i}^2.
+\]
+This is a nonempty complete metric space, since it contains $T_0$ and the form domain is Hilbert in this norm. It maps continuously into $W$ by $T\mapsto TT^*$; for example $\norm{TT^*-LL^*}_1\le(\norm T_{\rm HS}+\norm L_{\rm HS})\norm{T-L}_{\rm HS}$.
+
+For $T\in\mathcal U$ use the construction of Lemma~\ref{lem:remote} with the fixed frames above, writing $T_R$ now for the normalized factors. They converge also in the form norm since the degree is fixed for this approximation. Moreover $f_{T_RAT_R^*}>0$ everywhere for all sufficiently large $R$. For bounded $z$ use the strict positivity at $T$; for bounded $z-Ra_j$ use \eqref{eq:onesided} and local convergence. In every other case of Section~\ref{sec:scales}, the leading term $P_R^*AP_R\ge\norm{P_R}^2/2$ dominates the derivative terms, since their magnitudes increase by at most a factor $\norm A$ in the estimates of \eqref{eq:relative}. Normalization does not affect signs.
+
+The new factors have zeros and hence are not in $\mathcal U$. To show that they belong to $\mathcal X$, fix a sufficiently large $R$, put $B_h=((1-h)I+hA)^{1/2}$ and normalize $T_R B_h$ for $0<h<1$. The first strict inequality follows by mixing $T_RT_R^*$ with $T_RAT_R^*$. For the second, the middle matrix $B_hAB_h$ tends to $A$ as $h\downarrow0$. At $h=0$ the polynomial is strictly positive, with strictly positive leading form, so fixed-degree stability applies. Column independence persists. Letting $h\downarrow0$ proves membership in $\mathcal X$, and hence density in $\mathcal X$ of factors of strongly exposed states.
+
+The inverse image of $\ext W$ in $\mathcal X$ is therefore a dense $G_\delta$ by Section~\ref{sec:mechanism}. Column independence and strict positivity of both functions on each closed integer ball are open conditions, each dense since it contains $\mathcal U$. By Baire take a $T$ satisfying all of them. Then
+\[
+ \rho=TT^*,\qquad \sigma=\frac{TAT^*}{\Tr(TAT^*)}
+\]
+have finite energy and the same support; they differ because $T$ is injective and $A$ is nonscalar. The requested pair is $\rho$ and $(\rho+\sigma)/2$, not necessarily $\rho$ and $\sigma$. Tensoring with vacuum proves the claim for every $m$ and completes Theorem~\ref{thm:geometry}. In one mode the strictly positive extreme state just obtained cannot have finite Fock support: its positive top term would then control every support perturbation at infinity, while compact sets would have a positive minimum. At rank at least two this would contradict \eqref{eq:dom}.
+
+\subsection{A closed face cannot be devoid of extreme points}
+Here is a direct argument that does not require trace compactness of $W$. Every nonempty trace-closed convex set $C$ of states has a strongly exposed point relative to $C$. For $\eta>0$, consider bounded self-adjoint $H$ for which some slice $\{\rho\in C:\Tr H\rho>\sup_C\Tr H(\cdot)-\gamma\}$, $\gamma>0$, has trace diameter below $\eta$. This is open in operator norm by halving $\gamma$.
+
+For density, fix $H$, arbitrarily small $a>0$, and $0<b<1$ with $4\sqrt b<\eta/2$. Choose a state in $C$ within $ab/8$ of the supremum, then $P_n$ with tail trace below $b/8$ for this state. Under $H'=H+aP_n$ it leads every state of tail trace at least $b$ by at least $3ab/4$. A block perturbation $K=P_nKP_n$ of norm below $ab/8$ preserves a gap of at least $ab/2$. Consider the compact closure of the bounded finite-dimensional image $(t,M)=(\Tr H'\rho,P_n\rho P_n)$ of $C$. The function $K\mapsto\max(t+\tr KM)$ is Lipschitz. By Rademacher's theorem choose such a small $K$ at a differentiability point. All maximizing $M$ coincide, being subgradients there. By compactness the block diameter of a sufficiently thin near-maximal slice is below $\eta/2$. Its tails are below $b$, so \eqref{eq:gentle} bounds the full diameter by $\eta/2+4\sqrt b<\eta$.
+
+Baire in the Banach space of bounded self-adjoint operators gives one functional with such slices for every $\eta=1/j$. Every maximizing sequence is Cauchy, and closedness gives the same unique limit for all of them. Applied to a nonempty closed face of $W$, this gives an extreme point of $W$, not necessarily a point strongly exposed in all of $W$.
+
+\section{Resolving the compressed-parity criterion}\label{app:criterion}
+\subsection{Small costs and escaping points}
+The kernel $K$ is trace-norm continuous, has $\norm{K(z)}_1\le1$, and tends to zero in trace norm at infinity. Indeed approximate both square roots in Hilbert--Schmidt norm by finite Fock matrices. The product error is uniform in $z$ since $\norm{J_z}=1$, and the finite approximants have the asserted properties by \eqref{eq:monomial}.
+
+If $d_\rho(Y)=0$, choose a sum of cost below $l^{-3}$ and remove all terms with $g(z)\ge1/l$. The new trace error increases by at most $l\sum_j|c_j|g(z_j)<l^{-2}$. Thus on any fixed compact set only arbitrarily small neighborhoods of actual zeros are needed; points outside every such compact set cannot in general be omitted. On a compact set where $g$ is strictly positive, vanishing cost forces the sum of the absolute coefficients to vanish. This explains why strictly positive extreme states of rank greater than one require the points at infinity.
+
+Continuity permits restriction to rational coordinates: fix a finite sum first, then approximate its locations to an accuracy depending on its coefficients. For a countable finite-matrix version, use an eigenbasis of $\rho$ on $S$, the first $l$ locations of a dense list and $\sum|c_j|\le l$. Project onto an eigenblock containing the test matrix $Y$ with tail trace at most $l^{-4}$. Each $K$ changes by at most $2l^{-2}$ in trace norm, by splitting at the two square roots. Keeping the original $g$ in the cost, the change in the objective is at most $2/l$. The uncompressed restricted infima decrease to \eqref{eq:cost}, so the compressed problems converge too, without a monotonicity assertion for the latter.
+
+\paragraph{Values alone miss derivatives.}
+For the half-loss single photon, in the $0,1$ block,
+\[
+ e^s K(z)=\tfrac12\begin{pmatrix}1&\bar z\\z&|z|^2-1\end{pmatrix} .
+\]
+The only zero, at the origin, supplies just a diagonal difference. But $[K(t)-K(-t)]e^{t^2/2}/t$ for $t>0$ gives the real off-diagonal test matrix at cost $t$. Taking $\pm\ii t$ gives the other one up to sign. Thus tangency information is already in the cost.
+
+\paragraph{Operator order cannot be replaced by support.}
+In one mode write $T_r=(1-r)\sum_{n\ge0}r^n\proj n$ and $T_r^{\rm even}=(1-r^2)\sum_{j\ge0}r^{2j}\proj{2j}$ for the thermal and even thermal states, $0<r<1$. Let $\rho=(T_{1/2}^{\rm even}+T_{1/4})/2$ and $A=T_{1/2}-\rho$. From \eqref{eq:thermal} and the even part of the same series,
+\[
+ f_\rho=\tfrac18e^{-s/3}+\tfrac38e^{-3s}+\tfrac3{10}e^{-3s/5},\qquad
+ f_{T_{1/2}}=\tfrac13 e^{-s/3}.
+\]
+The state is faithful, $A$ is traceless, and $|f_A|\le(5/3)f_\rho$. Yet at odd $n$, $(T_{1/2})_{nn}/\rho_{nn}=(4/3)2^n$. Every $\rho-aA$, $a>0$, has negative entries far enough along the odd diagonal. A global phase-space bound and support inclusion together still miss the bounded relative operator in \eqref{eq:dom}.
+
+\subsection{A finite-rank iteration and a finite Fock decision procedure}
+For rank $r<\infty$ use the real Hilbert--Schmidt space of Hermitian matrices. Start from $L=\spanR\{K(z):g(z)=0\}$ and put $U(z)=\operatorname{proj}_{L^\perp}K(z)$. Adjoin to $L$ the span of all limiting directions $v$ with
+\begin{equation}\label{eq:iteration}
+ g(z_i)>0,\qquad \norm{U(z_i)}_2/g(z_i)\to\infty,\qquad U(z_i)/\norm{U(z_i)}_2\to v,
+\end{equation}
+where $\norm{\cdot}_2$ denotes the Hilbert--Schmidt norm. Recompute $U$ after each enlargement. Every solution of \eqref{eq:dom} is orthogonal to the current $L$, initially by the zero conditions and then by dividing \eqref{eq:dom} by $\norm U_2$. In particular $I$ is orthogonal, so there are at most $r^2-1$ strict enlargements. At termination the quotient is bounded on $g>0$, or the compact unit sphere in $L^\perp$ would supply a new unit direction. Thus every member of $L^\perp$ satisfies \eqref{eq:dom}, also at $g=0$. The exact condition is $\dim L=r^2-1$. This is a finite number of subspace definitions; it does not make limits of arbitrary wave functions computable.
+
+For $\rho=TT^*$ with independent columns the polar decomposition identifies $T^*J_zT$ unitarily with $K(z)$. On a finite Fock block cancel the common exponential. The solution space is exactly the set of $H=H^*$ such that
+\begin{equation}\label{eq:qe}
+ \exists C\ge0\quad\forall z\in\RR^{2m}:\qquad
+ -C\tr M_P(z)\le\tr H M_P(z)\le C\tr M_P(z) .
+\end{equation}
+For algebraic data this is decidable by real closed field quantifier elimination. Sample a solution outside the span of the ones already chosen until none exists, in at most $r^2$ additions. The orthogonal complement gives a linear system. No sum-of-squares representation of arbitrary nonnegative polynomials is assumed.
+
+A useful shortcut holds if the block degree is at most $d$, $F_\rho\ge c|z|^{2d}$ outside a ball for some $c>0$, and all its zeros are finitely many nondegenerate minima. Then setting the value and real gradient of the perturbation polynomial to zero at each minimum is necessary and sufficient. Necessity follows from the quadratic upper bound near each zero. Taylor's theorem and the positive Hessian give sufficiency locally, a positive minimum controls the remaining compact region, and the degree estimate controls infinity. For flatter contacts this fails: $x^2+y^4$ does not dominate $y^2$ locally even though both first jets vanish.
+\section{Balanced beam splitters and the finite-input assertion (F17)}\label{app:split}
+\subsection{The support and the scale must both be computed}
+We use the sum port of a real balanced mixer and trace out the difference port. Taking the other port is equivalent to changing one input by parity. For pure inputs with conjugate-coefficient Bargmann polynomials $p,q$ as in \eqref{eq:kernel}, set $y=z/\sqrt2$. The normalized output satisfies
+\begin{equation}\label{eq:split}
+ F_{\rm out}(z)=|h(y,\bar y)|^2,\qquad
+ h=\sum_k\frac{(-1)^{|k|}}{k!}\partial^k p(y)\,\overline{\partial^k q(y)} .
+\end{equation}
+If input normalizations are suppressed, the same formula holds up to a positive factor. Indeed the joint polynomial is $p(u)q(v)$ for $u=(z+w)/\sqrt2$, $v=(z-w)/\sqrt2$. Tracing the $w$ modes applies $\exp(\partial_w\cdot\partial_{\bar w})$ to the squared modulus and sets $w=0$, since matching coefficients carry weight $k!$. Equation~\eqref{eq:kernel} applies $\exp(-\partial_z\cdot\partial_{\bar z})$ in the retained modes. The exponents add to $-\partial_u\cdot\partial_{\bar v}-\partial_v\cdot\partial_{\bar u}$, giving the two conjugate factors in \eqref{eq:split}.
+
+The discarded-port coefficients, converted back to vectors with conjugation and factorials, span the support. Dependent columns cannot simply be deleted from the density operator. Factor the actual output as $TT^*$ and use \eqref{eq:qe}; equivalently, in any independent support basis $T_0$ write $\rho=T_0H_*T_0^*$ with $H_*>0$. The space of $H$ satisfying $|F_{T_0HT_0^*}|\le C F_\rho$ for some $C$ must equal $\RR H_*$. This supplies a necessary and sufficient replacement for unconditional extremality of finite pure inputs, for any number of modes. We call the failed assertion F17 to distinguish the different input conventions below.
+
+\subsection{One mode with a vacuum port}
+For $q=1$, $F_{\rm out}=|p(y)|^2$. If $n=\deg p$, the discarded coefficients are proportional to the derivatives $p,p',\ldots,p^{(n)}$ of different degrees. Thus the output has full rank on $P_n$. The constant case gives vacuum; otherwise
+\begin{equation}\label{eq:one-root}
+ \rho_{\rm out}\in\ext W\quad\Longleftrightarrow\quad p(y)=c(y-a)^n.
+\end{equation}
+With one root, translate it to zero. Every dominated polynomial of bidegree bounded by $(n,n)$ must vanish to total order $2n$ and is therefore a multiple of $|y-a|^{2n}$. With distinct roots $a,b$, consider instead
+\[
+ H_0=|p(y)|^2\frac{y-a}{y-b}\frac{\bar y-\bar b}{\bar y-\bar a} .
+\]
+After cancellation it is a polynomial of the allowed bidegree, of modulus $|p|^2$ and nonconstant relative phase. Its real or imaginary part gives a nonproportional dominated direction, legitimate by the full rank and \eqref{eq:monomial}. Centering and scaling as in Theorem~\ref{thm:cost} finishes the proof. More generally the linear conditions at a root of multiplicity $k$ erase exactly the Taylor terms of total order below $2k$, with infinity controlled by degree.
+
+In particular $(\ket0\pm a\ket2)/\sqrt{1+|a|^2}$, $a\ne0$, with a vacuum in the other port, gives a nonextreme output. After rotation and rescaling the polynomial has roots $\pm1$. The value and first derivatives there give rank six, not eight, in a real space of dimension nine. Indeed among real polynomials in $X=\Rea y$, $Y=\Ima y$ the four functions $1,X,|y|^2,X|y|^2$ interpolate the two values and two $X$ derivatives by cubic Hermite interpolation on $Y=0$; $Y,XY$ give the two independent $Y$ derivatives. All six respect the bidegree bound.
+
+\subsection{Opposite inputs and identical inputs give different answers}
+For the two opposite signs entering together, rotate to real $b\ne0$ and write $p=1+by^2$, $q=1-by^2$. With $v=w/\sqrt2$ for the discarded port,
+\[
+ p(y+v)q(y-v)=1+4byv-b^2(y^2-v^2)^2 .
+\]
+The rank is four and the support is spanned by levels $0,1,2,4$. For $t=|y|^2$, \eqref{eq:split} gives $h=R+\ii I$ with $R=1-b^2(t^2-4t+2)$ and $I=2b\Ima(y^2)$. The nonproportional real polynomial $2RI$ is dominated since $R^2+I^2\pm2RI=(R\pm I)^2$. It is a support direction: using unnormalized monomials in $y$, the derivative weight in \eqref{eq:kernel} is $(-1/2)^k/k!$. Thus the $4,2$ and $2,0$ cross terms are $K_{42}=y^2(t^2-4t+3)$ and $K_{20}=y^2$, giving
+\[
+ -b^2K_{42}+(1+b^2)K_{20}=y^2 R .
+\]
+Taking a multiple of the imaginary part proves nonextremality without counting real roots.
+
+With \emph{identical} inputs $p=q=1+by^2$, rotate to $b>0$. The product $p(y+v)p(y-v)$ has only the columns $(1+by^2)^2$, $2b(1-by^2)$ and $b^2$ at powers $0,2,4$ of $v$. The support is the span of levels $0,2,4$. Put $c=1/b$, $y=X+\ii Y$. Now $h$ is real and
+\[
+ h/b^2=t^2-4t+2+c^2+2c(X^2-Y^2).
+\]
+At $X=0$ the two values $Y^2=2+c\pm\sqrt{2+4c}$ are distinct and positive, giving four simple real roots. They persist on an interval of $X$. Any support perturbation has total degree at most eight. If dominated by $h^2$, it has at least a double zero at each of these four roots in $Y$. The coefficient of $Y^8$ is independent of $X$, so it is the same multiple of $h^2$ for the entire interval, including the possibility of a zero multiple. Polynomial identity extends this to the plane. The identical-input output is therefore extreme.
+
+\subsection{A contact example and a multimode factor test}
+To isolate the role of quantum positivity, take the single-mode vector $P=(a+z^2,\sqrt{a^2+2}\,z)^t$ with $a>1+\sqrt3$. At $z=X+\ii Y$,
+\[
+ \tr M_P=|z|^4+(a^2-2+2a)X^2+(a^2-2-2a)Y^2 .
+\]
+At zero the matrix is $(a^2+2)\diag(1,-1)$; the upper off-diagonal entry divided by $\sqrt{a^2+2}$ is $a\bar z-2z+z^2\bar z$. The value and gradients span the traceless space, proving extremality after normalization. At $a=3$ the sum of squares is $|z|^4+13X^2+Y^2$. Without the quantum support restriction $X^2$ would give a nonproportional dominated polynomial, which could then be centered to enforce zero trace.
+
+\begin{proposition}\label{prop:power}
+With a vacuum second port in any number of modes, $p=f^k$ up to a scalar, for a nonconstant complex irreducible polynomial $f$ and $k\ge1$, gives an extreme output.
+\end{proposition}
+\begin{proof}
+Let $d=\deg f$. Every candidate perturbation polynomial $H(y,\bar y)$ has both degrees at most $kd$ and must satisfy $|H|\le C|f|^{2k}$. Make $f$ monic of degree $d$ in $y_1$ by a linear coordinate choice and scaling, using a direction where its leading form is nonzero. Introduce independent variables $v$ for $\bar y$ and $f^\#(v)=\overline{f(\bar v)}$. Repeated monic division separately in the two groups gives
+\[
+ H(y,v)=\sum_{i,j=0}^k f(y)^i f^\#(v)^j H_{ij}(y,v),\qquad
+ \deg_{y_1} H_{ij},\deg_{v_1} H_{ij}<d .
+\]
+Induct on $i+j=h<2k$, assuming the lower layers have been eliminated identically. Near a point of $f=0$ with $\partial_1f\ne0$ use $t=f$ as transverse coordinate and hold the others fixed. Domination forces the entire homogeneous transverse term of degree $h$ to vanish. The functions $t^i\bar t^j$ with fixed $i+j$ have different angular frequencies. Hence each $H_{ij}(y,\bar y)$ in that layer vanishes on the smooth patch.
+
+This vanishing holds on the product of the two complex hypersurfaces. Indeed in local holomorphic parameters, the power series on the conjugate diagonal has all coefficients zero by uniqueness of real analytic expansion. Independent complex parameters give vanishing on a product of open patches. Each patch is Zariski dense in its irreducible hypersurface, since a proper algebraic subset has smaller complex dimension. Apply this first in one group and then the other. For generic remaining coordinates each monic polynomial has $d$ distinct roots, by separability in characteristic zero. On their $d\times d$ grid of pairs, the two remainder degrees below $d$ force $H_{ij}$ to vanish identically in the first variables. Genericity then gives the zero polynomial in all variables. This proves the induction. Only $i=j=k$ remains, and the degree bounds force $H_{kk}$ constant. No full-block rank assumption in several modes was used.
+\end{proof}
+Reducibility does not give the converse: $p=y_1y_2$ is a product of two one-root examples, so the output is extreme by \suppref{app:fixed}.
+
+\subsection{States not obtained by balanced mixing of independent inputs}\label{sec:beyond}
+The normalized approximants from Lemma~\ref{lem:remote} can be chosen outside the outputs of a balanced mixer with arbitrary independent inputs, even followed by a Gaussian unitary. For pure input vectors $\psi,\phi$ one has
+\begin{equation}\label{eq:swap}
+ f_{\rm out}(z)=|\langle\psi|D(z/\sqrt2)\Pi|\phi\rangle|^2 .
+\end{equation}
+Indeed parity on the sum port pulls back to interchange of the two mode groups followed by parity on each, and the displacement pulls back to equal displacements. Taking a product expectation gives \eqref{eq:swap} without any integrability requirement. For mixed inputs spectral decomposition gives a mixture of such Wigner-positive outputs. An extreme output must coincide with every component of positive weight, by separating that component from the rest.
+
+For $m\ge2$ a finite Fock output implies finite second moments for both pure inputs. Under passive mixing independent input heterodyne vectors $X,Y$ transform to $(X\pm Y)/\sqrt2$ since coherent vectors transform in the same way. The output therefore gives $\mathbb E|X+Y|^2<\infty$. On an event $|Y|\le M$ of positive probability use $|X|^2\le2|X+Y|^2+2M^2$ and independence, and then exchange the inputs. In complex amplitude units the heterodyne second moment is $\Tr N\rho+m$, as follows by radial integration in the number basis. The input vectors thus belong to the domains of each position and momentum. The Weyl amplitude in \eqref{eq:swap} is real differentiable: write the displacement as translations and modulations times a smooth phase, using the generator domains and strong continuity. At a zero its squared modulus has quadratic form of rank at most two. This contradicts the rank $2m$ Hessian in Lemma~\ref{lem:remote}.
+
+For $m=1$ choose $D\not\equiv J\pmod2$. Even for infinite input expansions the Bargmann functions $p,q$ are entire by Cauchy--Schwarz. A finite Fock sum port makes $p((z+w)/\sqrt2)q((z-w)/\sqrt2)$ polynomial in $z$ of uniformly bounded degree: the squared norms of all higher rows vanish. At $w=0$ the product is a nonzero polynomial. Removing its finitely many roots and taking entire logarithms gives $p=p_0 e^h$, $q=q_0 e^{-h}$ with polynomial $p_0,q_0$. For fixed $w$, the exponential of the difference of the two shifted $h$ values is rational with neither poles nor zeros, hence constant in $z$. Differentiating and varying $w$ gives constant $h'$. A displacement multiplies a Bargmann function by a linear exponential and translates its polynomial argument, by normal ordering. The inputs are therefore oppositely displaced finite Fock states, and the displacements cancel in the sum port.
+
+By \eqref{eq:split} the output polynomial must now be $|h_0|^2$ for a complex polynomial on the real plane. Its strictly positive leading form of degree $2D$ implies that the degree-$D$ part of $h_0$ does not vanish on the unit circle. Its winding number has parity $D$: under a half-turn it is multiplied by $(-1)^D$, so the two equal half-turn argument increments are $D\pi$ modulo $2\pi$. This also gives the winding on a sufficiently large circle by homotopy. At each positive definite quadratic zero of $|h_0|^2$ the real Jacobian of $h_0$ is invertible, giving local winding $\pm1$. Integrating $\mathrm d\arg h_0$ on the region with small disks removed makes the outer winding the sum of the local windings, of parity $J$, a contradiction. In all modes the same symplectic transformation on both inputs commutes with the real mixer, and a final displacement can be distributed over the inputs. Hence the exclusion also holds with a final Gaussian unitary.
+
+\paragraph{Symmetry and the larger quasi-state cone.}
+Since $J\ge2m+1$, choose the sites to affinely span the real phase space. An affine symplectic stabilizer must permute this finite set, and the images of an affine basis determine the transformation. Thus the stabilizer modulo global phase is finite. Such states are not Gaussian-unitary images of states with a continuous phase symmetry.
+
+On the other hand, drop operator positivity on the entire $P_D$ block, retaining self-adjointness, trace one and Wigner positivity. The value-gradient test of \suppref{app:criterion} imposes at most $(2m+1)J$ real equations on a space of dimension $D_D^2$. For large $D$ this dimension exceeds $(2m+1)J+1$, and the leading form controls infinity. A nonproportional direction survives; centering and scaling it gives a quasi-state decomposition. Thus the same states are not extreme in this larger set. The two obstructions apply respectively to symmetry-preserving images of symmetric seeds and to images of extreme rays under linear cone isomorphisms onto the \emph{full} polynomial cone in question, followed by normalization. Such isomorphisms preserve extreme rays. They do not establish either hypothesis for every version or composition of the Vertigo construction~\cite{extreme}.
+\section{Certified distances at fixed mean energy}\label{app:sdp}
+The energy is the supremum of continuous expectations of the bounded truncations $P_L N P_L$, so $K_E$ is closed. The bound $\Tr(I-P_L)\rho\le E/(L+1)$ and \eqref{eq:gentle} give uniform approximation in finite-dimensional bounded sets, hence total boundedness. Thus $K_E$ is trace compact. Both $W\cap K_E$ and $G\cap K_E$ are nonempty compact sets, so their distance minima exist. No compactness of either unconstrained set is being used.
+
+At each admissible level \eqref{eq:levels} we build physical inner images $\mathcal I_C(k,E)\subset C\cap K_E$ for $C=W,G$ with
+\begin{equation}\label{eq:inner}
+ \sup_{\sigma\in C\cap K_E}\dist_1(\sigma,\mathcal I_C(k,E))\le b_C(k,E).
+\end{equation}
+The finite variables parameterize the images. Only the objective uses compressed operators.
+
+\subsection{The Wigner-positive image}
+Take $X=P_nXP_n\succeq0$, $\Tr X=1$, $\Tr NX\le E$. On the box $[-\sqrt L,\sqrt L]^{2m}$ in the real and imaginary parts of $z$, we have $|z_i|\le\sqrt{2L}$ and $s\le mL$. Each real partial derivative of $f_X$ is bounded in modulus by
+\[
+ H_n=A(2n+\sqrt L)(2L)^n.
+\]
+Indeed differentiation of a monomial in \eqref{eq:monomial} costs at most its degree $2n$ times the same uniform power bound, and differentiation of the exponential costs at most $\sqrt L$. Cover the box with a rational grid such that each real coordinate changes by at most $\delta/(4mH_n)$ to a grid point; $\sqrt L=2n$. Impose just the following linear inequalities at the grid points $v$:
+\begin{equation}\label{eq:grid}
+ F_X(v)+\frac52\delta\sum_{j=0}^{5mL}\frac{s(v)^j}{j!}\ge0.
+\end{equation}
+After multiplication by $e^{-s(v)}$ the sum lies in $[4/5,1]$, by the Poisson tail bound $s(v)/(5mL+1)$. Thus \eqref{eq:filter} constructed from a state of $W\cap K_E$ is feasible. Conversely every feasible $X$ has $f_X(v)\ge-5\delta/2$ on the grid, hence $f_X\ge-3\delta$ throughout the box by the derivative bound and the $2m$ coordinate changes. The box contains $s\le L/2$.
+
+Define $\mathcal I_W$ to consist of the states $\omega=c_E[(1-\alpha)X+\alpha\tau_L]+(1-c_E)\vac$ for these feasible $X$. Lemma~\ref{lem:guard}, in particular the exterior estimate \eqref{eq:outer}, certifies global strict positivity; the finite positive semidefinite constraints and mixing give operator positivity. Equation~\eqref{eq:werror} gives the energy bound and \eqref{eq:inner}. It is $\omega$, not the grid variable $X$, that is certified. All constraints have algebraic coefficients for algebraic $E$.
+
+\subsection{Gaussian parameters and probability barycenters}
+Write $d$ for the quadrature mean and $V$ for the real symmetric covariance with entries given by half the expectations of the anticommutators of centered quadratures. Let $\Omega$ be the commutator matrix, $[\hat x_i,\hat x_j]=\ii\Omega_{ij}$. A Gaussian Wigner function is the normal density on $\RR^{2m}$ of mean $d$ and covariance $V$. Positivity of the squared norm of a complex linear combination of centered quadratures implies $V+\ii\Omega/2\succeq0$. In particular $V>0$, since a real null vector would be annihilated also by $\Omega$. The photon energy is
+\begin{equation}\label{eq:energy}
+ e(d,V)=(|d|^2+\tr V-m)/2 .
+\end{equation}
+For clarity, the symplectic normal form follows by orthogonally reducing the skew matrix $V^{1/2}\Omega V^{1/2}$ to $\Lambda\Omega$ in paired coordinates, with $\Lambda=\bigoplus_i\nu_i I_2$ and $\nu_i>0$. Here paired coordinates permute $(q,p)$ to $(q_1,p_1,\ldots,q_m,p_m)$ throughout, including in $\Omega$. If $O^t V^{1/2}\Omega V^{1/2} O=\Lambda\Omega$, then $S=V^{1/2}O\Lambda^{-1/2}$ satisfies $S^t\Omega S=\Omega$ and $V=S\Lambda S^t$. The uncertainty inequality becomes $\nu_i\ge1/2$. Gaussian unitaries implement the symplectic changes; each $\nu_i I_2$ is the covariance of the thermal state in \eqref{eq:thermal} after normalization, with $r=(2\nu_i-1)/(2\nu_i+1)$. This also proves sufficiency and identifies purity with all $\nu_i=1/2$, equivalently $V\Omega V=\Omega/4$. Replacing $\Lambda$ by $I/2$ leaves a positive semidefinite covariance difference. Random displacements of the resulting pure Gaussian with this classical Gaussian covariance, possibly singular, give the original Gaussian by convolution. The integral is a trace-norm limit of finite mixtures.
+
+We use the heterodyne measurement, with coherent vectors $\ket{\beta}=D(\beta)\ket0$ and probability density
+\begin{equation}\label{eq:q}
+ Q_\sigma(\beta)=\pi^{-m}\langle\beta|\sigma|\beta\rangle,\qquad\beta\in\CC^m .
+\end{equation}
+The coherent expansion $\ket{\beta}=e^{-|\beta|^2/2}\sum_a\beta^a\ket a/\sqrt{a!}$ and Gaussian integration give the resolution of the identity. At $x=\sqrt2(\Rea\beta,\Ima\beta)$, so $z=2\beta$, the density per unit real phase-space volume is $2^{-m}Q_\sigma(\beta)=(W_\sigma*W_{\vac})(x)$ by \eqref{eq:moyal}. In particular a Gaussian produces mean $d$ and covariance $V+I/2$. The measurement contracts trace norm to $L^1$ by applying it to the positive and negative parts of a self-adjoint difference. It is injective since
+\begin{equation}\label{eq:recover}
+ \pi^m e^{|\beta|^2}Q_\sigma(\beta)
+ =\sum_{a,b}\sigma_{ab}\frac{\bar\beta^a\beta^b}{\sqrt{a!b!}}.
+\end{equation}
+The series converges absolutely on compact sets even for independent complex variables; continuity upgrades almost-everywhere equality to equality everywhere, and Wirtinger derivatives at zero recover all entries.
+
+\begin{lemma}[Gaussian barycenters]\label{lem:bary}
+Each $\sigma\in G$ is the trace-class barycenter of a probability measure $\mu$ on pure Gaussian projectors. Moreover $\int e\dif\mu=\Tr N\sigma$, including the value $+\infty$.
+\end{lemma}
+\begin{proof}
+Pure Gaussian projectors form a trace-closed set. Indeed a trace-convergent sequence has $L^1$-convergent, hence uniformly tight, heterodyne laws. Tightness in each coordinate bounds each variance (a diverging variance makes the mass of any fixed interval vanish), then each mean. Positivity bounds the remaining covariance entries. A converging parameter subsequence preserves both the uncertainty inequality and the purity equation. The limiting Gaussian has the limiting heterodyne distribution by convergence of the normal characteristic functions, so \eqref{eq:recover} identifies the state.
+
+Approximate $\sigma$ by finite pure Gaussian mixtures $\sigma_j$ with measures $\mu_j$, using the displacement decomposition above. Trace convergence need not bound their energies, but $\sup_j\Tr(I-P_n)\sigma_j\to0$ by uniform control of a suffix and then the finite prefix. For $\eta>0$ choose $n_l$ making this supremum at most $\eta 2^{-l}/l^2$. Markov's inequality and the union bound give every $\mu_j$ mass at least $1-\eta$ on the pure Gaussian projectors $\psi$ satisfying
+\[
+ \Tr(I-P_{n_l})\psi\le1/l^2\qquad (l=1,2,\ldots).
+\]
+This set is closed and totally bounded by \eqref{eq:gentle}, hence compact. In the complete separable trace metric, Prokhorov's theorem gives a weakly convergent subsequence of the \emph{probability measures}. Testing the limit on bounded continuous matrix entries gives barycenter $\sigma$; the identity map into the trace class is Bochner integrable since the norm is one. Integrate bounded spectral truncations of $N$ and use monotone convergence. This argument does not replace trace closure of states by weak-star closure.
+\end{proof}
+
+\paragraph{Why the budget cannot be imposed component by component.}
+For $J>1$ mix vacuum with weight $1/J$ of the coherent state of amplitude $\sqrt J$. Its mean energy is one. In any Gaussian barycenter of this state almost every component is supported on the same two-dimensional span, by integration against the complementary projection. A nonpure Gaussian has infinite rank by the thermal normal form. In this span a pure vector has Bargmann function $a+b\exp(\sqrt J z)$ up to conventions and constants, with a complex zero if $ab\ne0$. Pure Gaussian Bargmann functions have no zeros: in one mode the transformed vacuum equation is $(\partial_z-b-tz)p=0$ with $|t|<1$, as also used in \suppref{app:game}. Hence only the original two rays are possible. There is no decomposition with every energy at most one. The same obstruction applies to the closed hull with that component cap. The parameter argument of Lemma~\ref{lem:bary}, omitting the purity equation, gives closedness of all Gaussian states. The capped subset is thus compact in $K_1$, and the same probability-limit argument gives a supported barycenter. Conversely the trace-convergent mixtures of vacuum with weight $1/j$ at coherent energy $j^2$ approach vacuum while their mean energy tends to infinity. These are distinct reasons for taking the probability limit before truncating energies.
+
+\subsection{An algebraically checkable Gaussian net}
+Fix $B=k$, $\eps=1/k$. Replace pure components of energy greater than $B$ by vacuum. Lemma~\ref{lem:bary} and Markov give trace cost at most $2E/B$ and energy cannot increase. The remaining parameter set
+\[
+ V=V^t>0,\qquad V\Omega V=\Omega/4,\qquad e(d,V)\le B
+\]
+is compact and semialgebraic: its trace and means are bounded and the determinant is fixed by purity, so its smallest covariance eigenvalue is bounded away from zero. Subdivide a containing rational box and take an algebraic parameter sample from each nonempty cell; include vacuum. Require for any two points in a cell that $|e-e'|\le\eps$ and
+\begin{equation}\label{eq:overlap}
+ 1-u\ge(1-\eps^2/4)\sqrt{\det(V+V')},\qquad
+ u=\tfrac12(d-d')^t(V+V')^{-1}(d-d').
+\end{equation}
+These conditions can be checked by real closed field elimination, introducing the positive square root as a variable. On the diagonal $u=0$, $\det(2V)=1$, so compactness and strict slack guarantee termination of refinement. By completing the square in the product of normal densities in \eqref{eq:moyal}, the squared overlap of the pure states is $e^{-u}/\sqrt{\det(V+V')}$. The two eigenvalues of a difference of pure projectors give trace distance $2\sqrt{1-\text{squared overlap}}$. Using $e^{-u}\ge1-u$, \eqref{eq:overlap} thus gives trace error at most $\eps$.
+
+Assign each remaining component to the sample in its cell, using disjoint measurable cells at shared boundaries. The mean energy is at most $E+\eps$. Keep the resulting mixture with probability $E/(E+\eps)$ and use vacuum otherwise. For sample projectors $\psi_i$ of energies $e_i$, this proves \eqref{eq:inner} with
+\begin{equation}\label{eq:gerror}
+ \mathcal I_G=\left\{\sum_i p_i\psi_i:p_i\ge0,\ \sum_i p_i=1,\ \sum_i p_i e_i\le E\right\},
+ \qquad b_G(k,E)=\frac{2E}{B}+\eps+\frac{2\eps}{E+\eps}.
+\end{equation}
+Samples with $e_i>E$ are allowed. The extension is the \emph{full} mixture, which is quantum positive and Wigner-positive. Even a renormalized Fock compression of a nonzero coherent amplitude to levels zero and one is a non-Gaussian pure state and does not preserve Wigner positivity.
+
+\subsection{Two-sided distances and the data needed for numerical certificates}\label{sec:numeric}
+For $C=W,G$ solve the finite SDP
+\begin{equation}\label{eq:program}
+ v_C(k;E)=\min\{\tr(U+V):\ U,V\succeq0,\ P_L(\rho-\sigma)P_L=U-V,\ \sigma\in\mathcal I_C(k,E)\} .
+\end{equation}
+Here $U,V$ are $D_L$-dimensional matrices; $\sigma$ denotes the affine expression in $X$ or in the sample weights. Complex Hermitian inequalities may equivalently be represented by their real block matrices. For fixed $\sigma$ the minimum is the compressed trace norm, by positive and negative parts in one direction and the triangle inequality in the other. The parameter sets are compact. For $d_C=\dist_1(\rho,C\cap K_E)$ approximate a nearest point by \eqref{eq:inner} and compress contractively to get $v_C\le d_C+b_C$. Conversely for an optimizing extension use \eqref{eq:gentle} once on $\rho$ and once on that extension, giving $d_C\le v_C+4\sqrt{E/(L+1)}$. This proves \eqref{eq:dist}. The inner approximation error is subtracted on the left, while the two compression errors are added on the right.
+
+\paragraph{Certified inputs and evaluation.}
+For shrinking \emph{numerical} intervals suppose the positive budget is known exactly in usable arithmetic (for instance rational or real algebraic), or that certified rational enclosures
+\[
+ 0<E_k^-\le E\le E_k^+,\qquad E_k^-\to E,\quad E_k^+\to E
+\]
+are supplied. Use Hermitian algebraic approximations to the target block $P_L\rho P_L$ and the Gaussian sample blocks, with certified trace-norm errors at most $e_{\rm in}$ and $e_{\rm samp}$ per block, respectively. Put $e_{\rm samp}=0$ on the $W$ side. Including the absolute optimization error $e_{\rm opt}$, require $\eta_k=e_{\rm in}+e_{\rm samp}+e_{\rm opt}\to0$. Explicitly, Hermitian approximations within $\zeta/D_L^2$ in each entry give trace-norm error at most $\zeta$ by the matrix-unit triangle inequality. Such an error for \emph{each} Gaussian block costs at most $\zeta$ in total by convexity of the weights. Sample blocks can be enclosed by pairing \eqref{eq:monomial} with the Gaussian density in \eqref{eq:moyal}: completing the square leaves finite Gaussian moments and an exponential of an algebraic number. Moments follow by differentiation of the Gaussian integral and the exponential admits rational enclosures by its series with remainder. Use the approximations only in the objective difference, preserving the exact constraints and physical extensions. For algebraic data, real closed field feasibility bisection on the trace-norm objective certifies the optimal value to any prescribed tolerance. This does not rely on floating-point solver status or a strict feasibility assumption.
+
+Build the inner images at $E_k^-$, \emph{without changing the target}. The objective in \eqref{eq:program} is defined even if $\rho\notin K_{E_k^-}$. By the reverse triangle inequality the uniform block errors pass to the minimum, giving $|\widehat v_C-v_C(k;E_k^-)|\le\eta_k$. First diluting a nearest point at budget $E$ by vacuum with retention $E_k^-/E$ costs at most $2(1-E_k^-/E_k^+)$. The extensions remain in $K_E$ and the upper endpoint controls both tails. Consequently
+\begin{equation}\label{eq:p1}
+ \begin{aligned}
+ d_C&\ge\max\left\{0,\widehat v_C-\eta_k-b_C(k,E_k^-)-2\left(1-\frac{E_k^-}{E_k^+}\right)\right\},\\
+ d_C&\le\widehat v_C+\eta_k+4\sqrt{E_k^+/(L+1)} .
+ \end{aligned}
+\end{equation}
+Round the remaining radicals outwards with vanishing error. For an exact budget use both endpoints equal to $E$. The widths tend to zero; intersections over completed levels give nested enclosures. A lower approximation alone, with no convergence modulus, gives only a symbolic bound involving the true $E$ and a convergence statement. For example a current lower value one permits both $E=1$ and $E=10^6$, with dilution costs zero and $1.999998$, respectively. It also cannot control the upper tail by substitution for $E$.
+
+Finally, on the promised input domain $\rho\in K_E$, $d_W>0$ means precisely that the Wigner function takes a negative value; $d_W=0<d_G$ means $\rho\in W\setminus G$; $d_G=0$ means $\rho\in G$. A strict separation eventually gives a positive finite-level lower bound. These are distances to the energy-restricted sets, not to their unrestricted counterparts, and this is not a finite stopping rule at equality.
+\section{Gaussian protocols and countable heterodyne tests}\label{app:protocol}
+\subsection{Deterministic operations and the topology of closure}
+Fix $m$ input and $m$ output modes. An element of $\Aclass$ is the overall normal quantum channel of a protocol with finitely many rounds and the following resources:
+\begin{itemize}
+\item finite Gaussian ancillary systems including vacuum, affine symplectic unitaries with arbitrary finite squeezing, and discarding of modes;
+\item destructive Gaussian readouts, with the measured modes discarded. For the finite-noise model use quadrature or coherent-state records with independent centered additive Gaussian detector noise of finite, nonzero variance. Joint readouts on several modes and Gaussian preprocessing are allowed. A fixed finite-noise quadrature detector, or a marginal of a finite-noise heterodyne detector, suffices with the squeezing and classical rescaling below;
+\item measurable classical feed-forward to subsequent allowed operations, classical randomization including mixtures of protocols, and averaging over all records at the end.
+\end{itemize}
+We take all controlled operations to be measurable on trace-class inputs and the full protocol to be completely positive and trace preserving. There is no postselection, no return of a quadrature eigenvector, and no bound on intermediate energy or on the available finite gain. The class contains the identity and is closed under composition and finite classical mixtures. The channel for a fixed protocol is linear even if its design was chosen for a particular source. Branch-dependent processing need not be a single Gaussian channel on forgetting the record.
+
+We use pointwise output trace-norm convergence of channels: $\Lambda_j\to\Lambda$ means $\norm{\Lambda_j(\rho)-\Lambda(\rho)}_1\to0$ for each fixed state. On this separable input space convergence on a countable dense list suffices by contractivity. The reachable set for an individual source is
+\begin{equation}\label{eq:reachable}
+ \mathcal R(\rho)=\overline{\{\Lambda(\rho):\Lambda\in\Aclass\}}^{\norm{\cdot}_1} .
+\end{equation}
+It is closed and convex. Neither this definition nor the channel topology demands uniform approximation over all input energies.
+
+\begin{lemma}[Approximation of ideal measurements]\label{lem:ideal}
+Adjoining ideal destructive homodyne and heterodyne measurements to the finite-noise model leaves the pointwise output trace-norm closure of the channels unchanged. In particular it does not change \eqref{eq:reachable} or the optimized scores below.
+\end{lemma}
+\begin{proof}
+Rotate a measured quadrature to position. A pure state on the measured and remaining systems is a vector-valued wave function $\psi\in L^2(\RR;\HH_{\rm rem})$. The unnormalized state of the remaining system for an ideal position record in a set $B$ is $\int_B F(x)\dif x$ with $F(x)=\proj{\psi(x)}$. This follows by testing against bounded observables of the remaining system and the spectral projection for $B$. In a spectral mixture $\sum_i p_i\proj{\psi_i}$, the sum of $p_i\proj{\psi_i(x)}$ converges in $L^1(\dif x;\TT)$ because its integrated trace norms sum to one. Thus $F$ is a positive Bochner-integrable trace-class density and $\int\norm{F(x)}_1\dif x=1$. This avoids taking the diagonal of an arbitrary representative of an integral kernel.
+
+A Gaussian blur of standard deviation $\delta$ replaces $F$ by $g_\delta*F$, $g_\delta$ the centered Gaussian density. Use squeezing to amplify the quadrature by a finite gain $a>0$, measure and discard the mode, then divide the record by $a$. Let $s_d^2\in(0,\infty)$ be the fixed additive detector variance in real quadrature units, before this division. The effective variance is
+\begin{equation}\label{eq:gain}
+ \delta^2=\begin{cases}
+ s_d^2/a^2 &\text{for homodyne},\\
+ (s_d^2+1/2)/a^2 &\text{for a heterodyne marginal}.
+ \end{cases}
+\end{equation}
+Indeed the latter adds independent vacuum noise of variance $1/2$ by the convolution following \eqref{eq:q}. For an input of finite quadrature variance $V_q$ the rescaled record has variance $V_q+\delta^2$; the convolution identity requires no moment bound. These identities hold also for correlated inputs because testing the remaining modes by any bounded effect tests the same measured-mode POVM.
+
+Ideal heterodyne is realized using one vacuum mode, balanced mixing, and ideal measurements of position and momentum on the two different outputs, with fixed rescaling. Indeed, after rescaling the commuting records are $\hat q+\hat q_0$ and $\hat p-\hat p_0$, with subscript zero denoting vacuum. Their joint characteristic function is the Weyl characteristic function of the input times $e^{-(u^2+v^2)/4}$, precisely the convolution following \eqref{eq:q}. The same effect test gives equality of the unnormalized remaining states. Thus it suffices to approximate quadrature readouts, using product blur kernels for joint records.
+
+Translation is continuous in Bochner $L^1$ (approximate by finite sums of continuous compactly supported scalar functions times trace-class operators). Therefore
+\begin{equation}\label{eq:bochner}
+ \int\norm{(g_\delta*F)(x)-F(x)}_1\dif x
+ \le\int g_\delta(y)\norm{F(\cdot-y)-F}_{L^1(\TT)}\dif y\longrightarrow0 .
+\end{equation}
+For example, split the last integral into small translations and their complement, using $2\norm F_{L^1(\TT)}$ on the latter. Any common measurable continuation followed by averaging contracts this error: for a self-adjoint difference field $D(x)$ and the continuation channels $\Gamma_x$, $\norm{\int\Gamma_x(D(x))\dif x}_1\le\int\norm{D(x)}_1\dif x$. No continuity of feedback as a function of the record is needed.
+
+For a finite adaptive protocol compare successive hybrids with an ideal prefix and a noisy suffix, replacing measurements from last to first. The past record at the step being replaced has the same ideal-prefix law in both hybrids. Conditionally on that past, \eqref{eq:bochner} tends to zero; the error is dominated by twice the branch mass for unnormalized branches, or by two under the normalized past law. Dominated convergence and the finite telescoping sum give output trace-norm convergence. By \eqref{eq:gain} the same gains $a\to\infty$ work for every fixed input. The reverse inclusion follows because the old operations remain allowed (or by adding classical Gaussian noise to an ideal record). This proves equality of the closures.
+\end{proof}
+
+This approximation is not uniform over unbounded energy. For $0<\delta<1$ take a squeezed vacuum with position variance $\delta^4$. The event $|q|\le\delta^{3/2}$ has probability at least $1-\delta$ by Chebyshev. After blur the variance is $\delta^4+\delta^2$, so the Gaussian peak density times the interval length gives an upper bound $\sqrt{2/\pi}\,\delta^{3/2}/\sqrt{\delta^4+\delta^2}\le\sqrt{2/\pi}\,\delta^{1/2}$. Even fixed feedback can retain a gap: displace the same input to mean $\delta^{3/2}$ and prepare one of two distinct coherent states according to the sign of the record. The probability of a positive record tends to one ideally and to $1/2$ with blur. The trace distance of the outputs consequently tends to half the distance between the two coherent projectors.
+
+\paragraph{Preserved sets.}
+Gaussian inputs are Gaussian on each conditioned branch: products, affine changes and marginalization preserve normal densities, and Gaussian readout amounts to multiplying and integrating Gaussian kernels, or conditioning a joint normal law. Averaging the branches gives a probability barycenter in $G$; linearity and trace continuity extend preservation to $G$. For $W$ use nonnegative Wigner densities, their marginals and \eqref{eq:condition} for coherent effects. A noisy quadrature record can be realized by a rescaled marginal of a heterodyne measurement after squeezing, choosing the gain for its noise variance; classical blurring and averaging preserve positivity. Ideal protocols follow by Lemma~\ref{lem:ideal} and trace closedness. These arguments also justify the same preservation statements with a different finite number of output modes.
+
+\subsection{Heterodyne tightness implies quantum tightness}
+\begin{lemma}\label{lem:qclosed}
+For every trace-closed set $C$ of states, the image $Q(C)$ is closed in real $L^1(\CC^m)$. If $C$ is also nonempty and convex and $\rho\notin C$, there is a compactly supported rectangular rational step function $0\le b\le1$ with
+\begin{equation}\label{eq:separate}
+ B_b(\rho)>\sup_{\sigma\in C}B_b(\sigma),\qquad B_b(\sigma)=\int b(\beta)Q_\sigma(\beta)\dif^{2m}\beta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Define the ball effect $A_R=\pi^{-m}\int_{|\beta|\le R}\proj{\beta}\dif^{2m}\beta$. It is a positive contraction of trace $R^{2m}/m!$. Separate angular integrations make it diagonal in the number basis. The variables $|\beta_i|^2$ at occupations $a_i$ have densities $e^{-s_i}s_i^{a_i}/a_i!$, so their sum has gamma shape $|a|+m$ (multiply the Laplace transforms). Thus on total number $n$, with $T=R^2$, its eigenvalue is
+\begin{equation}\label{eq:ball}
+ a_n(R)=\frac{1}{(n+m-1)!}\int_0^T e^{-s}s^{n+m-1}\dif s
+ =\Pr\{\operatorname{Pois}(T)\ge n+m\}.
+\end{equation}
+The last equality is integration by parts. In particular $\norm{A_R-P_L A_RP_L}=a_{L+1}(R)\le T/(L+1+m)$.
+
+If $Q_{\rho_j}$ converges in $L^1$, its limit is a probability density. Choose a ball with outside mass at most $\eps$ uniformly in $j$, by first controlling the limit and a suffix and then the finite prefix. Next choose the photon cutoff so the last operator norm is at most $\eps$. Since $P_L A_RP_L\le P_L$, we have $\Tr(I-P_L)\rho_j\le2\eps$ for every $j$. Equation~\eqref{eq:gentle} gives a trace-convergent subsequence. If $\rho_j\in C$, its limit is in $C$, and contraction of the measurement gives the desired $L^1$ limit. Convexity and injectivity were not needed for closedness.
+
+For separation, \eqref{eq:recover} gives $Q_\rho\notin Q(C)$. By real Hahn--Banach separation from the closed convex image, an $L^\infty$ score separates strictly. Since all densities have mass one, affinely rescale it to $[0,1]$, with gap $\gamma>0$. Set it to zero outside a sufficiently large rational box. This costs the outside state less than $\gamma/4$ and can only decrease the supremum on $C$. Within the box approximate in $L^1$ by a step function with rational values in $[0,1]$ on a finite partition into rational rectangles. Such approximations follow by density of simple rectangular functions and clipping. The bound $Q_\sigma\le\pi^{-m}$ makes the score error at most $\pi^{-m}$ times the $L^1$ error, uniformly over all states. Choose it below $\gamma/4$ on each side. The remaining gap is positive. This is not a separability claim about $L^\infty$ in its norm.
+\end{proof}
+
+The inverse measurement map is not uniformly continuous on the full image. Consecutive one-mode number states have trace distance two. Their heterodyne density ratio $Q_{n+1}/Q_n$ is $r/(n+1)$, $r=|\beta|^2$, and $r$ has mean and variance $n+1$ under $Q_n$. Cauchy--Schwarz gives $\norm{Q_n-Q_{n+1}}_{L^1}\le1/\sqrt{n+1}$. These examples escape every fixed ball, so they do not contradict the tightness argument.
+
+\subsection{A complete countable family}
+Let $b$ run through the countable list in Lemma~\ref{lem:qclosed} and put
+\begin{equation}\label{eq:mono}
+ M_b(\rho)=\sup_{\Lambda\in\Aclass}B_b(\Lambda(\rho)).
+\end{equation}
+Each score is 1-Lipschitz by trace contraction, as is its supremum. Composition makes $M_b$ nonincreasing under the protocols, so continuity gives necessity in
+\begin{equation}\label{eq:convert}
+ \sigma\in\mathcal R(\rho)\quad\Longleftrightarrow\quad M_b(\sigma)\le M_b(\rho)\quad\text{for all }b .
+\end{equation}
+Conversely, separate $\sigma$ from $\mathcal R(\rho)$ if it is outside. The identity protocol and continuity give
+\[
+ M_b(\sigma)\ge B_b(\sigma)>\sup_{\tau\in\mathcal R(\rho)}B_b(\tau)=M_b(\rho).
+\]
+In the same way, using preservation for necessity and the identity for sufficiency, for $C=W,G$ we obtain
+\begin{equation}\label{eq:membership}
+ \rho\in C\quad\Longleftrightarrow\quad M_b(\rho)\le\sup_{\tau\in C}B_b(\tau)\quad\text{for all }b .
+\end{equation}
+The suprema need not be attained or efficiently computable. The completeness statement concerns approximate conversion without an intermediate energy constraint, not exact conversion.
+
+Classical mixing is essential to this argument. If the only operations were the identity and parity conjugation, consider the two states in levels zero and one
+\[
+ \rho_\pm=\begin{pmatrix}3/4&\pm1/4\\\pm1/4&1/4\end{pmatrix},\qquad
+ F_{\rho_\pm}(z)=\big[(\Rea z\pm1)^2+(\Ima z)^2+1\big]/4 .
+\]
+They are exchanged, whereas their midpoint is fixed at trace distance $1/2$ from either. Every linear score at the midpoint is at most its maximum over the two endpoints, so all the inequalities in \eqref{eq:convert} would allow conversion to the midpoint although it is unreachable in that smaller class.
+
+\section{Noisy Gaussian channels with a fixed 1-bit heterodyne readout}\label{app:game}
+\subsection{A separate task for each resource}
+The sender chooses one probe before learning the equiprobable hypothesis. Both sides face the same announced channels $H_0,H_1$ and the same trusted detector: heterodyne, then a classical coin with probability of one given by a fixed function of the record. The decoder sees only this bit, with no reference system, side channel or raw record. For bit probabilities $p_0,p_1$ the optimal success is $1/2+|p_1-p_0|/2$, by choosing the more likely hypothesis for each bit value. This formula optimizes both decoding directions.
+
+Take any $\rho\in W\setminus G$. Pure loss $\loss_\eta$ converges to the identity on each fixed input as $\eta\uparrow1$: verify it on finite Fock matrices by the beam-splitter expansion, then use trace contraction and density. Since $G$ is closed, fix $0<\eta<1$ with $\rho'=\loss_\eta(\rho)\notin G$. Choose $b$ by Lemma~\ref{lem:qclosed} and write
+\[
+ h=\sup_G B_b,\qquad l=\inf_G B_b,\qquad B_b(\rho')=h+\Delta,\qquad \Delta>0 .
+\]
+The infimum is unchanged on the generating Gaussian states by linearity and continuity. In fact $l=0$ since displaced coherent states escape the bounded support. Choose one Gaussian state $\gamma$ with $s=B_b(\gamma)<l+\Delta/2$, without assuming attainment. Use the fixed pair
+\[
+ H_0(X)=(\Tr X)\gamma,\qquad H_1=\loss_\eta,
+\]
+with probability of returning one equal to $b(\beta)$ after heterodyne. The replacement probability is the same $s$ for every probe. For all $\tau\in G$, since $H_1$ preserves $G$,
+\begin{align*}
+ |B_b(H_1\tau)-s|&\le\max(h-s,s-l)\le h-l,\\
+ |B_b(H_1\rho)-s|&=h+\Delta-s>h-l+\Delta/2 .
+\end{align*}
+The success advantage over the supremum is therefore \emph{strictly greater than $\Delta/4$}. The instrument may depend on the resource, not on which hypothesis is realized or which competitor is chosen. This proves the per-state assertion, not a universal task for every resource.
+
+\subsection{An explicit photon-probability obstruction without an energy cap}
+For a one-mode state write $p_j=\langle j|\rho|j\rangle$. Every member of $G$ obeys
+\begin{equation}\label{eq:cubic}
+ 1-p_0-p_1\ge c p_1^3,\qquad c=1/18 .
+\end{equation}
+Indeed a pure Gaussian is the displaced symplectic image of vacuum. Its annihilation equation is linear in the annihilation and creation operators with coefficients of squared moduli differing by one. In the Bargmann representation these act by differentiation and multiplication (or their coefficient-conjugate convention), giving $C\exp(bz+tz^2/2)$, $|t|<1$. Expanding,
+\[
+ p_1=p_0|b|^2,\quad p_2=p_0|b^2+t|^2/2,\quad
+ p_3=p_0|b|^2|b^2+3t|^2/6 .
+\]
+If $|b^2+t|\ge|b|^2/3$, then $p_2\ge p_1^2/18\ge c p_1^3$. Otherwise $|b^2+3t|\ge2|b|^2-3|b^2+t|\ge|b|^2$, giving $p_3\ge p_1^3/6$. This includes $b=0$ through the first case. The Gaussian decomposition, Jensen's inequality and trace continuity prove \eqref{eq:cubic} on $G$. It applies also after a deterministic Gaussian encoding of any multimode free input to one mode, including branch averaging and pure loss.
+
+Given $E>0$, set
+\begin{equation}\label{eq:design}
+ w=\min(E,1/2),\qquad u=w/2,\qquad \lambda=3cu^2/4,\qquad s_0=cu^3/32 .
+\end{equation}
+The probe is
+\begin{equation}\label{eq:probe}
+ \rho_w=\big[(1-w)\proj0+w\proj1\big]\otimes(\proj0)^{\otimes(m-1)} .
+\end{equation}
+Its energy is $w$ and $F_{\rho_w}=1-2w+w|z_1|^2\ge0$. Its first marginal violates \eqref{eq:cubic}, proving also that $G\subsetneq W$. Send that mode directly through the unknown channel. For half loss it has $p_1=u$, $p_0=1-u$. The linear score $L_*=p_0+(1+\lambda)p_1$ on any free output satisfies
+\begin{equation}\label{eq:tangent}
+ L_*\le1+\max_{x\ge0}(\lambda x-cx^3)=1+2c(u/2)^3 ,
+\end{equation}
+by $(x-u/2)^2(x+u)\ge0$. The half-loss probe score $1+\lambda u$ exceeds this by $cu^3/2$. We next implement the comparison without counting photons.
+
+\subsection{From a formal score to a physical bit}
+Let $r=|\beta|^2$ for a one-mode heterodyne outcome and $a_t(r)=t^{-1}\exp[-(1/t-1)r]$, $0<t<1$. Angular integration kills coherences and the radial density at level $j$ is $e^{-r}r^j/j!$. Therefore
+\[
+ A(t)=\mathbb E a_t(r)=\sum_{j=0}^\infty p_j t^j.
+\]
+Fix the following classical readout and let $S=\mathbb E Z$:
+\begin{equation}\label{eq:bit}
+ Z(r)=a_{s_0}(r)+(1+\lambda)\frac{a_{2s_0}(r)-a_{s_0}(r)}{s_0},\qquad
+ \Pr(1\mid\beta)=\frac12+\frac{s_0^2}{8} Z(|\beta|^2) .
+\end{equation}
+The first term in the expectation differs from $p_0$ by at most $s_0$. The difference quotient gives $p_1$ plus nonnegative coefficients $(2^j-1)s_0^{j-1}$ for $j\ge2$, starting at $3s_0$ and with successive ratio at most $3s_0<1$. Hence
+\begin{equation}\label{eq:slack}
+ 0\le S-L_*\le s_0+3(1+\lambda)s_0\le7s_0,\qquad
+ s_0^2|Z|\le s_0+3(1+\lambda)/2<4.
+\end{equation}
+The latter bound uses $a_t\le1/t$ and ensures a valid probability even where $Z$ is negative. The measured quantum observable is standard heterodyne. The coin is classical postprocessing, not a claim that the coarse-grained effects are themselves single Gaussian operators.
+
+\paragraph{A replacement for which reverse guessing cannot win.}
+Use $H_0$ replacing the input by a thermal state of mean photon number nine and $H_1=\loss_{1/2}$ on a single mode. Both are Gaussian channels. The sender can encode a multimode probe to one mode as above; the decoder receives only the bit in \eqref{eq:bit}. The thermal probabilities are $p_j=(1/10)(9/10)^j$, so its score satisfies
+\[
+ 0\le S_0\le1/10+2(9/100)+7s_0<1/2.
+\]
+Every free $H_1$ output has score in $[0,B_*]$ with $B_*=1+2c(u/2)^3+7s_0$. Since $B_*>2S_0$, its absolute score difference is at most $\max(S_0,B_*-S_0)=B_*-S_0$. The resource has $S_1=1+\lambda u+s_0u$ exactly. Optimal bit decoding gives $P_{\rm succ}=1/2+s_0^2|S_1-S_0|/16$. Thus
+\begin{equation}\label{eq:gap}
+ \boxed{\quad P_{\rm succ}(\rho_w)-\sup_G P_{\rm succ}
+ \ \ge\ \frac{s_0^2}{16}\left(\frac{cu^3}{2}-7s_0\right)
+ =\frac{s_0^2}{16}\frac{9cu^3}{32}>0 .\quad}
+\end{equation}
+The comparator includes mixtures of arbitrarily high energy. At $E=0$ only vacuum is available. The small gap at low energy is not a finite-shot efficiency claim. Together with \eqref{eq:convert} and the preceding per-state construction this proves Theorem~\ref{thm:operation}.
+
+Replacing $H_0$ by vacuum would invalidate the explicit advantage. Then $S_0=1$; a coherent input of energy twenty gives a half-loss output of energy ten with $S\le21e^{-10}+7s_0<1/2$, whereas the resource has $|S_1-1|<1/2$. The free probe wins by the opposite decoding direction. Also, releasing the \emph{raw} heterodyne record in either replacement-versus-loss construction lets unbounded coherent inputs drive the free success supremum to one: choose a ball capturing nearly all replacement outcomes and displace the transmitted cloud beyond it. The bit restriction is essential.
+
+The fixed-readout gaps do persist under sufficiently small added independent Gaussian noise on the heterodyne record. For an integrable score $b$ the change is at most $\pi^{-m}\norm{g_\delta*b-b}_{L^1}\to0$ uniformly over all probes. The step scores are integrable, and in \eqref{eq:bit} only the nonconstant, integrable term needs this estimate. Uniformity here comes from the fixed score, not from uniform channel convergence in Lemma~\ref{lem:ideal}.
+
+\subsection{What orbit dimensions do not measure}
+In paired coordinates $\rho_w$ has zero mean and covariance $V=(1/2+w)I_2\oplus I_{2m-2}/2$. A stabilizing affine symplectic transformation has no translation. Its linear part commutes with $V\Omega$, by $SVS^t=V$ and symplecticity. The eigenspaces of $(V\Omega)^2$ separate the first mode from the rest, and in each block the transformation is orthogonal symplectic. Conversely the entire group $U(1)\times U(m-1)$ stabilizes the state, including the trivial second factor when $m=1$. Modulo global phase the passive and full Gaussian-unitary orbit dimensions are therefore
+\begin{align*}
+ m^2-1-(m-1)^2&=2m-2,\\
+ m(2m+1)+2m-1-(m-1)^2&=m^2+5m-2.
+\end{align*}
+The symplectic Lie algebra has the dimension of symmetric real $2m\times2m$ matrices; the additional $2m$ parameters are translations. The thermal state of mean $w$ in the first mode times vacuum elsewhere has the same means, covariance, stabilizer and orbit dimensions, yet is in $G$. The tail test \eqref{eq:cubic} detects information not contained in these data. A known Gaussian unitary can be undone before transmission, but the energy cost of that alignment must be checked independently.
+
+\small
+\begin{thebibliography}{8}
+\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}
+\bibitem{hudson} R. L. Hudson, When is the Wigner quasi-probability density non-negative? \emph{Rep. Math. Phys.} \textbf{6}, 249--252 (1974).
+\bibitem{soto} F. Soto and P. Claverie, When is the Wigner function of multidimensional systems nonnegative? \emph{J. Math. Phys.} \textbf{24}, 97--100 (1983).
+\bibitem{broecker} T. Br\"ocker and R. F. Werner, Mixed states with positive Wigner functions, \emph{J. Math. Phys.} \textbf{36}, 62--75 (1995).
+\bibitem{mandilara} A. Mandilara, E. Karpov, and N. J. Cerf, Extending Hudson's theorem to mixed quantum states, \emph{Phys. Rev. A} \textbf{79}, 062302 (2009).
+\bibitem{sets} N. J. Cerf, U. Chabaud, J. Davis, N. C. Dias, J. N. Prata, and Z. Van Herstraeten, Characterising the sets of quantum states with non-negative Wigner function, arXiv:2512.14820 (December 2025).
+\bibitem{extreme} Z. Van Herstraeten, J. Davis, N. C. Dias, J. N. Prata, N. J. Cerf, and U. Chabaud, Extreme non-negative Wigner functions, arXiv:2512.14831v3 (December 2025; revised January 2026).
+\bibitem{orbits} Eliott Z. Mamon, Orbit dimensions in linear and Gaussian quantum optics, arXiv:2506.07995v5.
+\bibitem{mari} A. Mari and J. Eisert, Positive Wigner functions render classical simulation of quantum computation efficient, \emph{Phys. Rev. Lett.} \textbf{109}, 230503 (2012).
+\end{thebibliography}
+\end{document}
