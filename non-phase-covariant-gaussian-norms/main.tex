@@ -1,0 +1,1483 @@
+\documentclass[a4paper,11pt]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[width=155mm,height=234mm,headheight=24pt,headsep=12pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{titlesec,fancyhdr,caption,needspace}
+\definecolor{ink}{HTML}{172F49}
+\definecolor{sea}{HTML}{006F70}
+\definecolor{blue}{HTML}{2D5F99}
+\definecolor{gold}{HTML}{AF4C1D}
+\definecolor{slate}{HTML}{526378}
+\definecolor{mist}{HTML}{EDF1F6}
+\definecolor{aqua}{HTML}{D6F0EA}
+\definecolor{sand}{HTML}{FBE6CD}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=blue,citecolor=sea,urlcolor=sea,bookmarksnumbered,
+ pdfdisplaydoctitle,pdftitle={Sharp Schatten Norms of Non-Phase-Covariant Gaussian Channels},
+ pdfsubject={Bosonic Gaussian channels, extremizers and matrix norms}]{hyperref}
+\hypersetup{pdfcreator={pdfLaTeX}}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{ink}}{\textcolor{sea}{\thesubsection}}{.66em}{}
+\titlespacing*{\section}{0pt}{3ex plus 1ex minus .4ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{2.6ex plus .6ex minus .2ex}{.9ex}
+\captionsetup{labelfont={sf,bf,color=sea},labelsep=period,font=small,margin=5pt}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
+\fancyhead[L]{\sffamily\small\color{slate}\nouppercase{\leftmark}}
+\fancyhead[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate!40}\leaders\hrule height \headrulewidth\hfill}}
+\raggedbottom
+\setlength{\parindent}{1.22em}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\jot}{4pt}
+\setlength{\textfloatsep}{15pt plus 3pt minus 3pt}
+\setlength{\intextsep}{14pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{.88}\renewcommand{\bottomfraction}{.75}
+\renewcommand{\textfraction}{.1}\renewcommand{\floatpagefraction}{.65}
+\allowdisplaybreaks[2]
+\newtheoremstyle{result}{8pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{Gtheorem}{Theorem G}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace\ignorespaces}
+\newcommand{\tagg}[1]{\tag{#1}\label{e:#1}}
+\newcommand{\eq}[1]{\eqref{e:#1}}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}\newcommand{\cH}{\mathcal H}
+\newcommand{\D}{\mathcal D}\newcommand{\B}{\mathcal B}
+\newcommand{\cL}{\mathcal L}\newcommand{\F}{\mathcal F}
+\newcommand{\id}{\mathrm{id}}\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\dm}{\,\mathrm d\mu}
+\newcommand{\tp}{\mathsf T}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\op}[1]{\ket{#1}\bra{#1}}
+\newcommand{\sym}[1]{\bigoplus_{j=1}^{m} #1 I_2}
+\newcommand{\invT}{^{-\tp}}
+\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\arccoth}{arccoth}\DeclareMathOperator{\atanh}{arctanh}
+\DeclareMathOperator{\csch}{csch}\DeclareMathOperator{\col}{col}
+\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\rank}{rank}
+\tikzset{base/.style={font=\sffamily\small,text=ink},
+ flow/.style={-{Stealth[length=2mm,width=1.45mm]},draw=slate,line width=.72pt},
+ box/.style={rounded corners=2.5pt,draw=slate!55,fill=mist,inner sep=4pt,align=center},
+ ax/.style={-{Stealth[length=1.65mm]},line width=.53pt,draw=slate},
+ curve/.style={line width=1.4pt,line cap=round,draw=sea},
+ guide/.style={dashed,draw=blue,line width=.8pt}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{sea}\rule{\linewidth}{1.2pt}}\par
+\vspace{12pt}
+\noindent{\color{sea}\sffamily\bfseries\small OPERATOR THEORY\enspace /\enspace QUANTUM INFORMATION}\par
+\vspace{13pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont
+Sharp Schatten Norms of\\Non-Phase-Covariant Gaussian Channels\par}
+\vspace{12pt}
+\noindent{\color{slate}\large Thermal extremizers, balanced noise and bosonic convolution}\par
+\vspace{22pt}
+\noindent\textbf{\sffamily\color{sea}Abstract.}\enspace
+For every square bosonic Gaussian channel on finitely many modes, the ordinary Schatten norm from $p$ to $q$ equals its Gaussian supremum when $1<p\le 2\le q<\infty$ and $p<q$. A convex allocation of the noise gives the sharp constant. For invertible linear part and strict complete positivity the centered Gaussian optimizing pair is unique. The norms multiply under tensor products, without a phase symmetry assumption.
+
+The main ingredient is a self-contained proof of the sharp $r\to2$ additive-noise inequality at unequal mode temperatures. Two-sided number filtering produces an extremizer. At this extremizer, a spectral secant bound and a second variation give opposite inequalities for the same first-order directions. Their simultaneous vanishing determines the full operator. Comparing primal and dual directions gives channel-dependent intervals of global optimality beyond the crossing region.
+
+An entropy tangent and a spectral comparison retaining the dilation generator yield a weighted fourth-moment inequality. Its only specialized input is the unweighted balanced beam-splitter Young theorem. We obtain sharp noncanonical bosonic Brascamp--Lieb constants and, separately, evaluate the completely bounded $1\to\infty$ norm by resolving the symplectic defect of the Choi integral. Examples distinguish nonattainment from a strict gain over Gaussian inputs, and ordinary from matrix norms.
+\vfill
+\tableofcontents
+\vfill
+\noindent{\color{slate}\small\sffamily Keywords:\enspace Gaussian channels, Schatten classes, quantum Young inequalities, extremizers.}\par
+\newpage
+
+\section{Gaussian channels and the norm problem}\label{sec:setup}
+
+A bosonic Gaussian channel acts by a linear substitution and a Gaussian multiplier on characteristic functions. This makes its action on Gaussian states explicit, but says little about the largest ratio of two Schatten norms. In particular, a change of variables that simplifies the multiplier need not preserve the commutation relations of the input. Our question is when the finite-dimensional covariance optimization nevertheless gives the norm on the entire operator space.
+
+The decisive exponent is $2$. There the phase-space transform is unitary, and a noise matrix can be split between the input and a dual test. We show that the equations for the two Gaussian best responses are precisely what is needed for both transformed functions to agree. For exponents on the same side of $2$ this split generally requires a negative noise matrix. A different argument, comparing two spectral quadratic forms at a genuine maximizer, still gives open regions of global optimality.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[base]
+\begin{scope}[x=5.25cm,y=5.25cm]
+ \fill[mist] (0,0)--(1,1)--(1,0)--cycle;
+ \fill[aqua] (.5,0) rectangle (1,.5);
+ \fill[sand] (.5,0)--(.5,.5)--(.442,.381) .. controls (.406,.258) and (.39,.12) .. (.365,0)--cycle;
+ \fill[sand] (.5,.5)--(1,.5)--(1,.635) .. controls (.88,.61) and (.742,.594) .. (.619,.558)--cycle;
+ \draw[slate!65] (0,0)--(1,1)--(1,0);
+ \draw[sea,line width=1pt] (.5,0)--(.5,.5)--(1,.5);
+ \draw[gold,densely dashed] (.5,.5)--(.442,.381) .. controls (.406,.258) and (.39,.12) .. (.365,0);
+ \draw[gold,densely dashed] (.5,.5)--(.619,.558) .. controls (.742,.594) and (.88,.61) .. (1,.635);
+ \draw[ax] (0,0)--(1.105,0) node[right] {$1/p$};
+ \draw[ax] (0,0)--(0,1.09) node[above] {$1/q$};
+ \draw[slate!40,densely dotted] (0,.5)--(.5,.5)--(.5,1);
+ \foreach \s/\lab in {.5/{\frac12},1/1}{\node[below=2pt] at (\s,0) {$\lab$};\node[left=2pt] at (0,\s) {$\lab$};}
+ \node[below left] at (0,0) {$0$};
+ \node[rotate=45,text=slate] at (.31,.4) {$p=q$};
+ \node[text=sea,align=center,font=\sffamily\bfseries\small] at (.75,.255) {Crossing\\[2pt] (9)--(14)};
+ \node[text=slate,font=\sffamily\footnotesize] at (.249,.105) {Open};
+ \node[text=slate,font=\sffamily\footnotesize] at (.87,.741) {Open};
+ \fill[blue] (1,0) circle[radius=2.7pt];
+\end{scope}
+\begin{scope}[shift={(7.05,0.13)}]
+ \foreach \y/\col/\tit/\body in {4.68/sea/{Ordinary, all channels}/{Gaussian supremum and\\multiplicativity},3.28/gold/{Same-side certificates}/{(14a), (14b): sufficient,\\channel-dependent regions},1.88/slate/{General same-side problem}/{Sharp values not settled\\by the crossing argument},.48/blue/{Matrix corner (26a)}/{$C_{1,\infty}=\norm{J_\Phi}_\infty$}}{
+ \fill[\col] (0,\y) circle[radius=2.4pt];
+ \node[anchor=west,font=\sffamily\small\bfseries,text=\col] at (.2,\y) {\tit};
+ \node[anchor=north west,align=left,font=\sffamily\small] at (.2,\y-.2) {\body};}
+\end{scope}
+\end{tikzpicture}
+\caption{The triangle $1/q<1/p$. The amber bands are schematic: their widths depend on the channel and the other exponent. The blue point concerns a different norm. The ordinary edge $p=1$, $q\ge2$ is treated by limits in Section~\ref{sec:endpoints}.}\label{fig:map}
+\end{figure}
+
+\step{Scope and related work}
+For background on R\'enyi optimization and optical simulation see Gao and Adesso~\cite{GA}; for sharp Hausdorff--Young and quantum Young inequalities see Qiu and Xiong~\cite{QXH,QXY}. We derive the pure-input comparison needed here by a limit of the crossing theorem. The only specialized external inequality used in the proofs is the equal-weight, unweighted consequence of Li's bosonic Young theorem~\cite{Li}, stated explicitly in Section~\ref{sec:quartic}. It enters there at zero weight only. Theorem~G, the crossing and same-side results, and the matrix norm calculation do not use it. We use standard Hilbert space spectral theory, Fourier inversion, Schatten H\"older, the three-lines theorem and the finite-dimensional canonical commutation relations (CCR).
+
+\subsection{Conventions and physical data}
+
+Let $m\ge1$, $\cH=L^2(\R^m)$, and identify $\cH$ with the $m$-mode Fock space, with number basis $\ket{n}$, $n\in\N_0^m$. Write $a_j\ket n=\sqrt{n_j}\ket{n-e_j}$ (zero for $n_j=0$), $N=\sum a_j^*a_j$, and
+\[
+ \Omega=\bigoplus_{j=1}^m\Omega_1,\qquad
+ \Omega_1=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ \dm(z)=\frac{\dd z}{(2\pi)^m}.
+\]
+Here and below $z=(x_1,y_1,\ldots,x_m,y_m)$, $z_j=(x_j,y_j)$ when referring to a pair, and $\zeta_j=(x_j+\ii y_j)/\sqrt2$. Put
+\[
+ W(z)=\bigotimes_j D(\zeta_j),\qquad D(\zeta)=\exp(\zeta a^*-\bar\zeta a),\qquad
+ \chi_A(z)=\Tr A W(z).
+\]
+Thus $W(z)W(w)=e^{-\ii z^\tp\Omega w/2}W(z+w)$. Conjugating $A$ by $W(u)$ adds the phase $e^{\ii u^\tp\Omega z}$ to $\chi_A$. Displacements preserve every Schatten norm, so we omit the output drift. For a symmetric matrix $T$ write $T[z]=z^\tp Tz$. Our square channels have real $2m\times 2m$ matrices $X,Y$, with $Y=Y^\tp$, and obey
+\begin{equation}
+ \chi_{\Phi(A)}(z)=\chi_A(Xz)e^{-Y[z]/4},\qquad
+ Y+\ii(\Omega-X^\tp\Omega X)\succeq0.\tagg{1}
+\end{equation}
+Strict complete positivity (strict CP) means positive definiteness of the displayed Hermitian matrix. A centered Gaussian state $\rho_V$ has characteristic function $e^{-V[z]/4}$ with $V+\ii\Omega\succeq0$; the vacuum covariance is $I$. Its output covariance is $X^\tp V X+Y$. The additive channel $N_T=\Phi_{I,T}$, $T\succeq0$, averages displacements with mean label $-\Omega u$ of covariance $T/2$, possibly on a proper subspace.
+
+Here is a direct check of the CP condition. Write $\Delta_0=\Omega-X^\tp\Omega X$. Factor $Y+\ii\Delta_0$ as a complex Gram matrix; interleaving real and imaginary rows of its factor gives a real $L$ with $L^\tp L=Y$, $L^\tp\Omega_E L=\Delta_0$. Hence $z\mapsto(Xz,Lz)$ preserves the symplectic form. Extend its columns to a symplectic basis by pairing vectors in the symplectic complement. The corresponding unitary, with auxiliary modes in the vacuum followed by a partial trace, implements \eq{1}. Conversely, apply complete positivity of the adjoint to $[W(z_i)^*W(z_j)]_{ij}$ and remove the diagonal input Weyl unitaries. The remaining scalar kernel is
+\[
+ \exp\{\ii z_i^\tp\Delta_0 z_j/2-Y[z_i-z_j]/4\}.
+\]
+Set $z_i=t e_i$ for the real coordinate vectors and include $0$ as an extra point. On coefficients summing to zero, the term of order $t^2$ is half the form of $Y+\ii\Delta_0$. This proves necessity. The argument also works for rectangular symplectic embeddings.
+
+Write $S_r$ for the Schatten class with norm $\norm A_r=(\Tr|A|^r)^{1/r}$ and use the operator norm at infinity. Set
+\[
+ M_{p,q}=\sup_{0\ne A\in S_1}\frac{\norm{\Phi(A)}_q}{\norm A_p},\quad
+ b=q',\quad \alpha=1-1/p,\quad \beta=1-1/q,\quad
+ \delta=\beta-\alpha,\quad D=|\det X|.
+\]
+Unless specified otherwise, $1<p<q<\infty$ and $r'=r/(r-1)$. A finite norm extends by density. The matrix norm $C_{p,q}$ of Section~\ref{sec:cb} uses auxiliary weights, not ordinary Schatten norms of amplifications.
+
+\subsection{Weyl calculus, positivity and finiteness}
+
+In the Schr\"odinger representation $W(x,y)f(t)=e^{\ii y\cdot(t-x/2)}f(t-x)$. For a smooth finite-rank kernel $A(s,t)$ this gives
+\[
+ \chi_A(x,y)=\int A(u-x/2,u+x/2)e^{\ii y\cdot u}\dd u.
+\]
+The midpoint and difference substitution has unit Jacobian. Fourier inversion and Parseval, followed by density, therefore give the weak inversion and Hilbert--Schmidt (HS) isometry onto $L^2(\mu)$:
+\[
+ A=\int\chi_A(z)W(-z)\dm(z),\qquad
+ \ip BA=\Tr B^*A=\int\overline{\chi_B(z)}\chi_A(z)\dm(z).
+\]
+In particular
+\begin{equation}
+ \Tr\rho_U\rho_V=\frac{2^m}{\sqrt{\det(U+V)}}.\tagg{2}
+\end{equation}
+Different mean labels multiply the right side by a Gaussian Fourier factor at most one.
+
+A physical $V$ is positive definite: otherwise a real null vector of $V$ would be killed by $V+\ii\Omega$ and hence by $\Omega$. For any $V>0$, orthogonally reduce $V^{1/2}\Omega V^{1/2}$ to $O^\tp(\bigoplus_j v_j\Omega_1)O$ with $v_j>0$. Then $S=(\bigoplus_j v_j^{-1/2}I_2)OV^{1/2}$ is symplectic, and
+\[
+ V=S^\tp(\sym{v_j})S,\qquad S^\tp\Omega S=\Omega.
+\]
+This is Williamson form; physicality is equivalent to $v_j\ge1$. Symplectic substitutions are implemented unitarily by the Stone--von Neumann theorem. Concretely, in the polar decomposition of a symplectic matrix the positive factor is symplectic, and its orthonormal eigenvectors pair as $e,-\Omega e$ at reciprocal eigenvalues. Thus only orthogonal symplectic mode mixing and single-mode coordinate dilations are needed. These act by unitary mixing of annihilation operators and by rescaling Schr\"odinger coordinates, respectively.
+
+For one mode the thermal state $\rho_{vI_2}$ has eigenvalues $(1-\ell)\ell^n$ with $\ell=(v-1)/(v+1)$. Indeed, displace the vacuum by a circular complex Gaussian amplitude of second moment $(v-1)/2$. Multiplying characteristic functions gives the covariance; in the expansion $\ket{a}=e^{-|a|^2/2}\sum_{n\ge0}a^n\ket n/\sqrt{n!}$ the angular integral removes off-diagonal terms and the radial integral gives this geometric law. Consequently, for $1<r<\infty$,
+\begin{equation}
+ \begin{aligned}
+ d_r(v)&=\big((v+1)/2\big)^r-\big((v-1)/2\big)^r,&
+ L_r(V)&=\norm{\rho_V}_r=\prod_j d_r(v_j)^{-1/r},\\
+ h_r(v)&=\coth((r-1)\arccoth v),\quad h_r(1)=1,&
+ H_r(V)&=S^\tp\big(\sym{h_r(v_j)}\big)S.
+ \end{aligned}\tagg{3}
+\end{equation}
+The state proportional to $\rho_V^{r-1}$ has covariance $H_r(V)$. In particular the definition is independent of the frame, $H_{r'}\circ H_r=\id$, and a pure Gaussian covariance has all $v_j=1$. We will use $L_2(V)^2=(\det V)^{-1/2}$ and the identity $(\log d_r)'/r=1/(v+h_r(v))$, obtained by differentiation.
+
+\step{Reduction to positive inputs}
+The block matrix with diagonal $|A^*|,|A|$ and off-diagonal $A,A^*$ is positive by polar decomposition. Its image under a CP map has off-diagonal $P^{1/2}K Q^{1/2}$ for diagonal blocks $P,Q$ and a contraction $K$ (add $\varepsilon I$ to both diagonal blocks, use the Schur complement and take a weak limit). H\"older bounds its $q$-norm by $\norm P_q^{1/2}\norm Q_q^{1/2}$. Tensoring such matrices and retaining the two opposite corners proves the analogous multilinear assertion. Duality now gives
+\begin{equation}
+ M_{p,q}=\sup_{A,B\ge0}\frac{\Tr B\Phi(A)}{\norm A_p\norm B_b}.\tagg{4}
+\end{equation}
+Nonzero finite-rank tests suffice, by trace-norm approximation on the input and spectral truncation on the output. Finite number blocks also suffice by strong approximation of finite-rank projections.
+
+For $D>0$, changing variables in the Weyl pairing gives, on trace-class tests,
+\begin{equation}
+ \Phi^*(B)=D^{-1}\widehat\Phi(B),\qquad
+ \widehat\Phi=\Phi_{X^{-1},\,X\invT Y X^{-1}}.\tagg{5}
+\end{equation}
+The CP matrix on the right is a congruence of the complex conjugate in \eq{1}. Thus $\Phi(I)=D^{-1}I$ in the weak sense of increasing finite-rank projections. The $1\to1$ and $\infty\to\infty$ bounds are $1$ and $D^{-1}$, also after matrix amplification, by positivity and the block argument. Interpolation yields $M_{p,q}\le M_{p,p}\le D^{-\alpha}$. To see the interpolation step, interpolate reciprocal exponents by affine functions $u(z),v(z)$ on a strip. Replace a finite-rank unit input $U|A|$ by $U|A|^{p u(z)}$ and a bilinear dual test by its analogous family with exponent $q'(1-v(z))$, using zero off the support. The boundary norms are one, so the scalar three-lines theorem gives the assertion. Taking $V=tI$ as $t\to\infty$ and using $d_r(v)\sim r(v/2)^{r-1}$ gives $M_{p,p}=D^{-\alpha}$.
+
+If $D=0$, choose $0\ne u\in\ker X^\tp$ and $V_t=I+tuu^\tp$. The output is fixed while $\det V_t\to\infty$, so the largest symplectic eigenvalue diverges and $L_p(V_t)\to0$. Thus ordinary finiteness for the strict exponents is equivalent to invertibility. Unless otherwise stated we now take $D>0$.
+
+\Needspace{9\baselineskip}
+\section{The additive-noise theorem and its entropy tangent}\label{sec:G}
+
+\subsection{Gaussian best responses}
+
+Define the covariance optimization
+\begin{equation}
+ G_{p,q}(X,Y)=\sup_{V+\ii\Omega\succeq0}\frac{L_q(X^\tp V X+Y)}{L_p(V)}.\tagg{6}
+\end{equation}
+Displacements do not change the ratio. By \eq{2}--\eq{4} we may equivalently maximize
+\[
+ \frac{2^m}{L_p(V)L_b(W)\sqrt{\det(X^\tp V X+Y+W)}}
+\]
+over two centered Gaussian states. Indeed, for fixed $V$ the optimal positive dual test is proportional to the $(q-1)$st power of the output. Conversely, for fixed $W$ the best positive input is proportional to $(\Phi^*\rho_W)^{p'-1}$. Both powers are Gaussian by \eq{3} and \eq{5}. Equality in positive H\"older is rigid: in the eigenbasis of the tested operator, apply scalar H\"older and $\ip{e_i}{A e_i}^p\le\ip{e_i}{A^p e_i}$. Equality forces each basis vector into one eigenspace of $A$, and the scalar equality determines the proportionality. Thus every Gaussian maximizing pair satisfies
+\begin{equation}
+ X^\tp H_p(V)X=W+Y,\qquad H_b(W)=X^\tp V X+Y.\tagg{7}
+\end{equation}
+These are full operator best responses, not derivatives along a covariance manifold. In particular they remain necessary in the presence of pure modes.
+
+\begin{lemma}\label{lem:exist}
+If $D>0$ and $Y>0$, the Gaussian supremum is attained. The set of maximizing pairs stays bounded on compact exponent sets with $1<p<q<\infty$. Under strict CP, every physical solution of \eq{7} has no pure mode on either side.
+\end{lemma}
+\begin{proof}
+Since $d_r(v)/v^{r-1}$ extends positively and continuously to $1\le v\le\infty$, locally uniformly in $r$, the objective is at most a constant times
+\[
+ (\det V)^{\alpha/2}\det(X^\tp V X+Y)^{-\beta/2}.
+\]
+If $\det V\to\infty$, use $\det(X^\tp V X+Y)\ge D^2\det V$. If $\det V$ stays bounded and $\norm V_\infty\to\infty$, the largest output eigenvalue diverges while the others are bounded below by $\lambda_{\min}(Y)$. Either alternative contradicts the uniform positive lower bound furnished by the vacuum. This excludes every escaping subsequence. The physical set is closed and the objective continuous. The same argument applies to the dual by \eq{5}. Finally $X^\tp(V+\ii\Omega)X$ plus the CP matrix is positive definite under strict CP; the same holds for the normalized adjoint. Taking positive powers preserves the absence of pure modes.
+\end{proof}
+
+\subsection{Theorem G: forcing all modes to thermalize}\label{sec:filter}
+
+Let $K_{r,s}(T)=M_{r,s}(I,T)$. The argument below is independent of any sharp Gaussian optimization or convolution theorem. In particular the one-mode problem is not used as an induction hypothesis.
+
+\begin{Gtheorem}
+Let $1<r<2$, and let $T=S^\tp(\sym{t_j})S$, with $S$ symplectic and $t_j\ge0$. Then
+\begin{equation}
+ \boxed{K_{r,2}(T)=G_{r,2}(I,T)=\prod_{j=1}^m
+ \frac{d_r(u_j)^{1/r}}{(u_j+t_j)^{1/2}}},\qquad h_r(u_j)-u_j=2t_j.\tagg{8}
+\end{equation}
+The roots $u_j\ge1$ are unique. An optimal input covariance is $S^\tp(\sym{u_j})S$. For arbitrary $T\succeq0$ the equality of the two suprema holds by a decreasing positive-definite approximation.
+\end{Gtheorem}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[base]
+ \node[box,minimum width=4.05cm,minimum height=1.22cm,fill=sand,draw=gold!60] (s) at (0,0) {\textbf{Both spectral orders}\\$k_{ih}\ge m_r(v)>1$\quad (8a)};
+ \node[box,minimum width=4.55cm,minimum height=1.22cm] (f) at (4.87,0) {\textbf{Compact maximization}\\$L=F N_{2T} F$,\quad $LA=\lambda B$};
+ \node[box,minimum width=4.05cm,minimum height=1.22cm,fill=blue!9,draw=blue!55] (h) at (9.74,0) {\textbf{Second variation}\\finite spectral blocks (8c)};
+ \node[box,minimum width=4.55cm,minimum height=1.18cm] (j) at (4.87,-2.03) {\textbf{Intertwining (8b)}\\$L J_v A=d\lambda J_{h_r(v)}B$};
+ \node[box,minimum width=3.95cm,minimum height=1.18cm,fill=sand,draw=gold!60] (l) at (0,-2.03) {lower bound\\$d\,m_r(v)\D(H)$};
+ \node[box,minimum width=3.95cm,minimum height=1.18cm,fill=blue!9,draw=blue!55] (u) at (9.74,-2.03) {zero gradient\\upper bound $\D(H)$};
+ \draw[flow] (f)--(j);\draw[flow] (f)--(h);\draw[flow] (s)--(l);\draw[flow] (h)--(u);
+ \draw[flow] (j)--(l);\draw[flow] (j)--(u);
+ \node[box,fill=aqua,draw=sea,minimum width=9.4cm,minimum height=1.08cm] (p) at (4.87,-3.96) {\textbf{The same quadratic form} $\ip H{LH}/\lambda$,\quad $H=J_v A$\\$d\,m_r(v)>1\ \Longrightarrow\ J_{v_j}A=0$ for every mode};
+ \draw[flow] (l.south) -- ++(0,-.37) -| ([xshift=-3.45cm]p.north);
+ \draw[flow] (u.south) -- ++(0,-.37) -| ([xshift=3.45cm]p.north);
+ \draw[flow] (p.south) -- ++(0,-.47) node[below] {vacuum recursion $\longrightarrow$ thermal product $\longrightarrow$ remove $F$};
+\end{tikzpicture}
+\caption{Proof of Theorem G. The filter closes the parameter loop $v\mapsto f(v)\mapsto f(v)+2t_j\mapsto h_r(v)$ before the comparison. All directions are tested at one unrestricted maximizer, not at a prescribed product.}\label{fig:proof}
+\end{figure}
+
+We first work with $S=I$ and all $t_j>0$. The normalization matters: Plancherel gives
+\[
+ \norm{N_T A}_2^2=\int e^{-T[z]/2}|\chi_A(z)|^2\dm(z)=\ip A{N_{2T}A}.
+\]
+We shall compactify this quadratic form and examine a family of directions containing both left and right multiplication by an annihilation operator.
+
+\step{A secant lemma without an ordering hypothesis}
+Fix a mode and write $a$ for its annihilation operator. For $v>1$ set
+\[
+ J_v(A)=(1+v)aA+(1-v)Aa,\qquad [x,y]_s=\frac{x^s-y^s}{x-y},\quad [x,x]_s=s x^{s-1}.
+\]
+For a faithful positive compact $A$ write $A e_i=d_i e_i$, $B=A^{r-1}$. Matrix elements below require the eigenvectors to be in the ladder domains; the filtered maximizers will satisfy much more. Put
+\[
+ m_r(v)=\min\left\{\frac{h_r(v)-1}{v-1},\frac{h_r(v)+1}{v+1}\right\},\qquad
+ M_r(v)=\max\left\{\frac{h_r(v)-1}{v-1},\frac{h_r(v)+1}{v+1}\right\}.
+\]
+The one-index $M_r(v)$ is a scalar slope, not a channel norm.
+
+\begin{lemma}\label{lem:secant}
+For every $r>1$ there are numbers $k_{ih}$ such that
+\begin{equation}
+ (J_{h_r(v)}(B))_{ih}=k_{ih}[d_i,d_h]_{r-1}(J_v(A))_{ih},\qquad
+ m_r(v)\le k_{ih}\le M_r(v).\tagg{8a}
+\end{equation}
+In particular $m_r(v)>1$ for $r<2$ and $M_r(v)<1$ for $r>2$.
+\end{lemma}
+\begin{proof}
+Extend $h_r$ oddly to $(-\infty,-1]$. For $d_i\ne d_h$ set $x=(d_i+d_h)/(d_i-d_h)$. The coefficient of $a_{ih}$ in $J_v(A)$ is $(d_i-d_h)(x-v)$; the corresponding ratio of sum to difference for $B$ is $h_r(x)$. Thus $k_{ih}$ is the slope from $v$ to $x$ of the extended graph. At $x=v$ both entries vanish and the derivative works. Equal eigenvalues give $k_{ih}=1/(r-1)$.
+
+For $u>1$, $z=\arccoth u$, one has
+\[
+ h_r'(u)=(r-1)\frac{\sinh^2 z}{\sinh^2((r-1)z)}.
+\]
+The function $z\coth z$ is strictly increasing since $\sinh(2z)>2z$. Logarithmic differentiation shows that $h_r$ is strictly concave for $1<r<2$ and strictly convex for $r>2$. Its asymptotic slope is $1/(r-1)$ and $h_r(u)=u/(r-1)+O(u^{-1})$ at infinity. In the concave case the positive-branch slopes lie between this limiting slope and the slope from $1$. On the negative branch $x=-u$ the slope is $(h_r(u)+h_r(v))/(u+v)$. Since $h_r(u)<u/(r-1)$, we have explicitly
+\[
+ h_r'(u)>\frac1{r-1}>\frac{h_r(u)+h_r(v)}{u+v}.
+\]
+The negative-branch slope is less than $1/(r-1)$ and is increasing in $u$, by differentiating the quotient. Its minimum is therefore at $u=1$. In the convex case all the slope comparisons reverse. Finally $h_2(u)=u$. In particular no hypothesis on the direction of an eigenvalue transition of $a$ is needed.
+\end{proof}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[base]
+ \foreach \shift/\rr/\ys/\hv/\slope in {0/1/.425/3.73205/2,7.23/2/1.31/1.25/.5}{
+ \begin{scope}[shift={(\shift,0)}]
+  \begin{scope}[x=.91cm,y=\ys cm]
+   \draw[ax] (-3.37,0)--(3.4,0) node[right,inner sep=2pt] {$x$};
+   \draw[ax] (0,{-2.72/\ys})--(0,{2.8/\ys});
+   \draw[guide] (-3.06,{-3.06*\slope})--(3.06,{3.06*\slope});
+   \foreach \sg in {-1,1}{
+    \ifnum\rr=1
+     \draw[curve] plot[domain=0:1.74,samples=60] ({\sg*(exp(\x)+exp(-\x))/2},{\sg*exp(\x)});
+    \else
+     \draw[curve] plot[domain=1:3.08,samples=60] ({\sg*\x},{\sg*(\x+1/\x)/2});
+    \fi}
+   \draw[gold,line width=.95pt] (-1,-1)--(2,\hv)--(1,1);
+   \foreach \x/\y in {-1/-1,1/1,2/\hv}{\fill[gold] (\x,\y) circle[radius=1.8pt];}
+   \foreach \x/\y in {-1/-1,1/1,2/\hv}{\draw[slate!65,densely dotted] (\x,0)--(\x,\y);}
+   \node[below=1pt] at (2,0) {$v$};
+   \node[above=1pt] at (-1,0) {$-1$};
+   \node[below=1pt] at (1,0) {$1$};
+  \end{scope}
+  \ifnum\rr=1
+   \node[font=\sffamily\bfseries\small] at (0,3.18) {Concave branch: $r=3/2$};
+   \node at (0,-3.2) {$1<m_r(v)<1/(r-1)<M_r(v)$};
+  \else
+   \node[font=\sffamily\bfseries\small] at (0,3.18) {Convex branch: $r=3$};
+   \node at (0,-3.2) {$m_r(v)<1/(r-1)<M_r(v)<1$};
+  \fi
+ \end{scope}}
+\end{tikzpicture}
+\caption{The odd extension of $h_r$ (teal), the two extremal secants from $v=2$ (orange) and the asymptote (dashed). The two endpoints exchange roles at $r=2$. The vertical scales differ.}\label{fig:secant}
+\end{figure}
+
+\step{Closing the intertwining relation}
+For $\varepsilon>0$ put
+\[
+ F(A)=e^{-\varepsilon N}Ae^{-\varepsilon N},\quad
+ c(v)=\cosh\varepsilon+v\sinh\varepsilon,\quad
+ f(v)=\frac{v+\tanh\varepsilon}{1+v\tanh\varepsilon}.
+\]
+Indeed, $e^{-\varepsilon N}a=e^\varepsilon a e^{-\varepsilon N}$, and $c(v)(1\pm f(v))=e^{\pm\varepsilon}(1\pm v)$. Thus $F J_v=c(v)J_{f(v)}F$. Normal ordering $D(\zeta)=e^{-|\zeta|^2/2}e^{\zeta a^*}e^{-\bar\zeta a}$ gives
+\[
+ \chi_{J_v(A)}=-2(\partial_{\bar\zeta}+v\zeta/2)\chi_A,
+ \qquad N_T J_v=J_{v+t_j}N_T
+\]
+in mode $j$. First these identities hold for number-block inputs; the regularity justification below gives them at the maximizer. Composing them gives a closed relation:
+\begin{equation}
+ \begin{aligned}
+ L&=F N_{2T}F, & L J_v&=d J_{h_r(v)}L,\\
+ h_r(v)&=f(f(v)+2t_j), & d&=c(v)c(f(v)+2t_j)>1.
+ \end{aligned}\tagg{8b}
+\end{equation}
+Choose $v=v_j(\varepsilon)$ by the lower left equation. Its right side exceeds $1$ at $v=1$, has derivative less than $1$ and is bounded. The left side starts at $1$ with derivative greater than $1$ on $(1,\infty)$ and is unbounded. There is exactly one root. As $f(u)\le u$ for $u\ge1$, it is bounded above by the unique $u_j$ in \eq{8}; continuity and uniqueness give $v_j(\varepsilon)\to u_j$ as $\varepsilon\downarrow0$.
+
+\step{A genuine maximizer and its domains}
+The map $F:S_r\to S_2$ is compact: truncating both exponential weights in total number gives finite-rank maps converging in operator norm. In fact $F:S_s\to S_1$ is compact for every $1\le s\le\infty$, by HS bounds on the weights and an operator norm bound in between. The positive unit ball is weakly compact in $S_r$, and the quadratic form
+\[
+ \ip A{LA}=\norm{N_T F A}_2^2
+\]
+is weakly continuous on it. By the CP block argument its maximum $\lambda>0$ is the unrestricted maximum and has a positive maximizer $A$ with $\norm A_r=1$. Alternatively, diagonal extraction on the number matrix of a maximizing sequence gives a weak operator limit. Every finite compression has $S_r$ norm at most one, so the limit does too by finite-rank dual tests. Truncating the weights uniformly shows convergence of the filtered sequence in HS, and homogeneity gives the unit norm. Cauchy--Schwarz for this quadratic form gives $\norm{LA}_{r'}\le\lambda$, with equality against $A$. H\"older equality yields
+\[
+ LA=\lambda A^{r-1}=\lambda B.
+\]
+The operator $B$ is faithful. A strictly positive noise density makes the displacement average of any nonzero positive trace-class operator faithful: otherwise, by continuity, all Weyl matrix coefficients between a nonzero vector and a nonzero eigenvector in its support would vanish. Rank-one Plancherel forbids this. The outside number weight is injective.
+
+The outer filter gives $0\le B\le C e^{-2\varepsilon N}$. In particular $\sum_i d_i^{r-1}\norm{(1+N)^k e_i}^2<\infty$ for every integer $k\ge0$, by summing the number-basis diagonal. This proves the required domain statements for every $e_i$. More generally if $Z\ge0$ has exponentially decreasing number diagonal, so does $Z^s$ for every $s>0$: for $s<1$ use scalar Jensen on each number vector, and for $s\ge1$ use $Z^s\le\norm Z_\infty^{s-1}Z$. The off-diagonal entries are bounded by geometric means of diagonal entries. Consequently $A,B$ and their products on either side with any finite ladder polynomial have absolutely summable number matrices and are trace class. This also justifies cycling these products in traces by truncation. Their kernels are Schwartz: the Hermite expansion has exponentially decreasing coefficients, and polynomial weights and derivatives are controlled by ladder recursions. The midpoint Fourier formula transfers this property to $\chi_A$. The intermediate Gaussian multipliers and invertible linear substitutions preserve the Schwartz class. Thus all differentiations in \eq{8b} are valid, including those before the outer filter.
+
+\step{The second variation}
+Write $g(H)=\Tr BH$ and
+\[
+ \D_{r,A}(H)=\sum_{i,h}[d_i,d_h]_{r-1}|H_{ih}|^2,\qquad \D(H)=\D_{r,A}(H).
+\]
+If $H$ is self-adjoint and supported in a finite spectral block of $A$, the block remains positive for small perturbations of either sign. The first two derivatives of $\Tr(A+sH)^r$ at zero are $r g(H)$ and $r\D(H)$. Indeed, in the contour formula for the derivative of $A^{r-1}$ on that block the two resolvents contribute $(z-d_i)^{-1}(z-d_h)^{-1}$; taking residues gives the divided difference, also at collisions. The complementary block is constant. Expanding $\ip{A+sH}{L(A+sH)}\le\lambda\norm{A+sH}_r^2$ now gives
+\begin{equation}
+ \lambda^{-1}\ip H{LH}\le\D(H)+(2-r)|g(H)|^2.\tagg{8c}
+\end{equation}
+For complex $H$ add this inequality for its self-adjoint real and imaginary parts. The mixed terms cancel by symmetry of the spectral weights and because $L$ is self-adjoint and preserves adjoints.
+
+Apply \eq{8c} to increasing finite spectral compressions of $H=J_v(A)$. Both $H$ and $B$ are HS. Moreover
+\[
+ [x,y]_{r-1}(x+y)^2\le C_r\max(x,y)^r\qquad(x,y>0),
+\]
+by scaling the larger variable to one and using continuity up to zero. After multiplication by $|a_{ih}|^2$ the bound is summable: row and column sums are controlled by $\norm{a^* e_i}^2$ and $\norm{a e_i}^2$ with weights $d_i^r$. Thus all three terms pass to the limit, using HS boundedness of $L$. In particular we never require $A+sJ_v(A)$ to be positive on the full space.
+
+\step{Simultaneous vanishing}
+Trace cyclicity gives
+\[
+ g(H)=2\Tr A^r a=\Tr A J_{h_r(v)}(B).
+\]
+Pairing \eq{8b} at $A$ with $A$ gives $\lambda g(H)=d\lambda g(H)$, hence $g(H)=0$. With \eq{8a} and \eq{8c} this implies
+\[
+ \D(H)\ \ge\ \lambda^{-1}\ip H{LH}
+ =d\ip H{J_{h_r(v)}(B)}\ \ge\ d\,m_r(v)\D(H).
+\]
+Since $d\,m_r(v)>1$ and the divided differences are positive, $J_{v_j}(A)=0$ in every mode of the same $A$. Equivalently, $a_j A=\ell_j A a_j$ with $\ell_j=(v_j-1)/(v_j+1)$. Applied to the joint vacuum this says $A\ket0$ is a multiple of $\ket0$. Taking adjoints gives $A a_j^*=\ell_j a_j^* A$. Raising the vacuum in every possible mode therefore determines every column:
+\[
+ A\ket n=\bra0 A\ket0\prod_j\ell_j^{n_j}\ket n,
+\]
+where the prefactor denotes the vacuum expectation. This proves thermal product structure without any ansatz on the input.
+
+\step{Removing the filter}
+For fixed $A\in S_r$, $F A\to A$ in $S_r$, first on finite number blocks and then by density and contraction. Hence $\norm{N_T F}_{r\to2}\to K_{r,2}(T)$ by testing fixed inputs and using the opposite contractive bound. The normalized thermal maximizers converge in trace norm by the geometric series and $v_j(\varepsilon)\to u_j$. Their filtered images converge as well. Formula \eq{3} yields \eq{8}. Symplectic conjugation removes the restriction $S=I$.
+
+For any $T\succeq0$, $N_{T+\eta I}=N_{\eta I}N_T$ and $N_{\eta I}\to\id$ pointwise on $S_1$ by trace-norm continuity of displacements. The regularized suprema increase to the original ones, separately over all inputs and over Gaussians, by testing one fixed input at a time. In diagonal coordinates a zero block has limiting root $1$, and the asserted product still attains equality. This completes the proof of Theorem G.\hfill$\square$
+
+\step{Recovering a covariance in a repeated spectrum}
+We record a useful uniqueness fact. If $V+H_r(V)$ is given, invert the strictly increasing scalar function $u+h_r(u)$ in its Williamson frame. The result does not depend on the frame. Indeed, if the symplectic matrix $P$ preserves a diagonal block matrix $D_f=\bigoplus f_j I_2>0$ by congruence, then $Q=D_f^{1/2}P D_f^{-1/2}$ is orthogonal and commutes with $D_f^{-1/2}\Omega D_f^{-1/2}$. Squaring shows it preserves the subspaces of equal $f_j$, on which $P$ is orthogonal. The same argument applies to the strictly increasing function $(h_r(u)-u)/2$ for $1<r<2$ when the given matrix is positive definite.
+
+For comparison, if $1<r<s<2$ and $T>0$, the Gaussian optimum alone is given by $\prod_j d_r(u_j)^{1/r}d_s(u_j+t_j)^{-1/s}$ with $h_r(u_j)-h_s(u_j+t_j)=t_j$. Indeed \eq{7} gives $V+H_r(V)=U+H_s(U)$, $U=V+T$, so both covariances are recovered in the same frame. The derivative formula in Lemma~\ref{lem:secant} gives $h_r'(u)>h_s'(u+t)$: at fixed $u$ the derivative decreases with the exponent since $2z\coth z>1$, and $h_s$ is concave. The sign at $1$ and at infinity gives the root. This calculation does not assert equality of the ordinary norm with that Gaussian value.
+
+\subsection{The entropy tangent and a two-sided spectral comparison}\label{sec:tangent}
+
+We need two consequences of the quadratic analysis for the fourth moment. The first differentiates a proved sharp inequality only at its Hilbert-space endpoint. The second explains why controlling heat dissipation alone is not enough.
+
+Let $\rho$ be a state supported in a finite number block, extended by zero, or a faithful state with exponentially decreasing number diagonal. Write $d_i$ for its eigenvalues and $S(\rho)=-\Tr\rho\log\rho$, with $0\log0=0$. In the finite case complete the eigenbasis by a null basis inside the block and the outside number vectors. For $0<a<1$ define
+\[
+ E_{a,j}(\rho)=\sum_{i,h}|(a_j)_{ih}|^2(d_i^a-d_h^a)(d_i^{1-a}-d_h^{1-a}).
+\]
+The generator $\cL_j$ of unit-covariance additive noise in mode $j$ is $-\tfrac12[a_j^*,[a_j,\cdot\,]]$. Its characteristic-function symbol is $-|z_j|^2/4$ in real coordinates, equivalently $-|\zeta_j|^2/2$. This follows from the two Weyl commutators. For positive $A$ with $\norm A_u=1$ and $\rho=A^u$, expanding the trace gives
+\begin{equation}
+ \Tr A^{u-1}\cL_j A=-\tfrac12 E_{1/u,j}(\rho),\qquad
+ \partial_u\log\norm A_u=-\frac{S(A^u/\Tr A^u)}{u^2}.\tagg{8d}
+\end{equation}
+In the second identity the exponent varies with $A$ fixed. The spectral sums converge by the preceding decay bounds. For the vacuum $E_{a,j}=1$; dropping the first exterior zero level would already give a wrong answer in this example.
+
+\begin{proposition}[Entropy tangent at two]\label{prop:tangent}
+Choose $F_j>2$ and define $v_j(u)>1$ by $v_j(u)+h_u(v_j(u))=F_j$. Set $x_j(u)=\arccoth v_j(u)$ and $c_j(2)=2\dot v_j(2)$. Let $\tau_2$ be the normalized square of the thermal product of variances $v_j(2)$. Then
+\begin{equation}
+ S(\rho)+\sum_j c_j(2)E_{1/2,j}(\rho)\ \ge\
+ S(\tau_2)+\sum_j c_j(2)E_{1/2,j}(\tau_2).\tagg{8e}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Implicit differentiation gives, writing $x_j=x_j(u)$,
+\[
+ \dot v_j(u)=\frac{x_j}{\sinh^2((u-1)x_j)+(u-1)\sinh^2 x_j}>0.
+\]
+For $h>0$ small apply Theorem G to $A=\sqrt\rho$, exponent $2-h$, and $T_h=\bigoplus_j(v_j(2)-v_j(2-h))I_2$. The thermal input with variances $v_j(2-h)$ satisfies \eq{8} exactly, since $F_j=2v_j(2)$. Compare $\log\norm{N_{T_h}A}_2-\log\norm A_{2-h}$ to the logarithm of this sharp value. Both vanish at $h=0$. By \eq{8d} the right derivative of the former is
+\[
+ -S(\rho)/4-\tfrac12\sum_j\dot v_j(2) E_{1/2,j}(\rho).
+\]
+The sharp value has the corresponding derivative with $\tau_2$: variations of the thermal input at $h=0$ cancel between the two identical norms. This also follows by differentiating \eq{3}. Comparing derivatives proves \eq{8e}. No supremum was differentiated; the temperatures may be chosen independently.
+\end{proof}
+
+Let $1<r<2$, $\gamma=r-1$, $k=1/\gamma$, and $A\ge0$, $\Tr A^r=1$, $\rho=A^r$ as above. On characteristic functions let $Q$ denote multiplication by $|z|^2/2$, $\Gamma=z\cdot\nabla$ the dilation derivative and $\Delta$ the real Laplacian. Use the same notation after pulling back by the Weyl transform. Set
+\[
+ E=\ip{A^{r-1}}{QA}=\sum_j E_{1/r,j}(\rho),\quad
+ Z=-\ip{A^{r-1}}{\Gamma A},\quad E_*(\rho)=\sum_j E_{1/2,j}(\rho).
+\]
+\begin{lemma}[Dilation retained]\label{lem:dilation}
+For any $v>1$ there are $a,b>0$ and $l\in\R$, continuous in $(r,v)$, such that
+\begin{equation}
+ E_*(\rho)\le a E-b Z+l,\tagg{8f}
+\end{equation}
+with equality for $A$ proportional to $\rho_{vI}$.
+\end{lemma}
+\begin{proof}
+Let $s_i$ be the eigenvalues of $A$. Sum over modes and ordered unequal eigenvalue pairs with weights and parameters
+\[
+ P=|(a_j)_{ih}|^2(s_i-s_h)(s_i^\gamma-s_h^\gamma),\quad
+ u=\tfrac12\log(s_i/s_h),\quad x=\coth u,\quad y=\coth(\gamma u).
+\]
+Zero eigenvalues are treated by limits. The following four identities are central:
+\[
+ \sum P=E,\quad \sum Px=Z,\quad \sum P(x+y)=2m,\quad
+ E_*(\rho)=\sum P R,\quad R=\frac{\sinh^2((1+\gamma)u/2)}{\sinh u\,\sinh(\gamma u)}.
+\]
+For the second, the normal-order derivative gives $\Gamma A=\sum_j(a_j^* A a_j-a_j A a_j^*-A)$. In its trace use the CCR to express the constant as $\sum_{j,i,h}|(a_j)_{ih}|^2(s_i^r-s_h^r)=m$; the resulting summand for $Z$ is $|(a_j)_{ih}|^2(s_i+s_h)(s_i^\gamma-s_h^\gamma)$. The third identity follows from the same CCR sum. For the last, divide $(s_i^{r/2}-s_h^{r/2})^2$ by the two spectral differences in $P$. Absolute summability follows from $\sum_i s_i^r\ip{e_i}{(N+1)e_i}<\infty$ and scalar Young's inequality for mixed powers.
+
+The proper coordinate for a supporting line is $D_0=kx-y$, not $x$ alone. On $u>0$ it increases from $0$ to $k-1$ since $\sinh(\gamma u)<\gamma\sinh u$. The function $R(D_0)$ is even and concave. To see this put $h=(1+\gamma)/(1-\gamma)$, $d=(1-\gamma)u/2$. Then
+\[
+ R-1=\frac{\sinh^2 d}{\sinh((h+1)d)\sinh((h-1)d)},\qquad
+ -\frac{\dd R}{\dd D_0}=\frac{h-1}{2(h\coth d-\coth(hd))}.
+\]
+For the derivative, differentiate the first fraction and $D_0$ in $d$ and divide. Factoring the difference $(h-1)^2\sinh^2((h+1)d)-(h+1)^2\sinh^2((h-1)d)$ cancels the common factor $h\cosh(hd)\sinh d-\sinh(hd)\cosh d$. The denominator's parenthesis has derivative $h(\csch^2(hd)-\csch^2 d)<0$. Thus the negative slope increases from zero to $1/2$. Oddness of $D_0$ and evenness of $R$ give concavity across zero, including the reverse spectral pairs.
+
+Take the tangent $R\le a-\kappa D_0$ at $u=\arccoth v$; $a,\kappa>0$. As $\sum PD_0=(k+1)Z-2m$, summation gives \eq{8f} with $b=(k+1)\kappa$, $l=2m\kappa$. The thermal product has nonzero weights only at that contact point. Retaining $Z$ is essential: replacing an oriented difference by a CCR constant before establishing the bound on both branches need not preserve the inequality.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\section{Crossing two and global same-side certificates}\label{sec:cross}
+
+\subsection{Sharpness by a balanced allocation of noise}
+
+\begin{theorem}[Crossing theorem]\label{thm:cross}
+For every square channel \eq{1}, if $1<p\le2\le q<\infty$ and $p<q$, then
+\begin{equation}
+ \boxed{M_{p,q}(X,Y)=G_{p,q}(X,Y).}\tagg{9}
+\end{equation}
+For $D>0$, a physical pair $V,W$ is a centered Gaussian maximizing pair if and only if it solves \eq{7}. There is such a pair whenever $Y>0$. At every solution,
+\begin{equation}
+ \boxed{M_{p,q}=D^{-1/2}K_{p,2}(T_1)K_{b,2}(T_2)},\qquad
+ \begin{aligned}
+ T_1&=(H_p(V)-V)/2,\\
+ T_2&=(H_b(W)-W)/2.
+ \end{aligned}\tagg{10}
+\end{equation}
+An exponent $2$ contributes $T_i=0$ and factor $1$. Under strict CP and $D>0$ the centered Gaussian pair is unique. For $D=0$ equality in \eq{9} is in the extended sense, with both sides infinite.
+\end{theorem}
+\begin{proof}
+Necessity and existence for $Y>0$ follow from Section~\ref{sec:G}. Given a solution, both $p$ and $b$ are at most $2$, so $T_i\succeq0$, each in the corresponding Williamson frame. The two equations \eq{7} are equivalent to the two balances
+\begin{equation}
+ X^\tp T_1 X+T_2=Y,\qquad X^\tp(V+T_1)X=W+T_2.\tagg{11}
+\end{equation}
+The first splits the noise multiplier, and the second makes Cauchy--Schwarz exact. Indeed for trace-class $A,B$,
+\begin{equation}
+ \begin{aligned}
+ |\Tr B^*\Phi(A)|
+ &=\left|\int\chi_{N_{T_1}A}(Xz)\overline{\chi_{N_{T_2}B}(z)}\dm(z)\right|\\
+ &\le D^{-1/2}\norm{N_{T_1}A}_2\norm{N_{T_2}B}_2\\
+ &\le D^{-1/2}K_{p,2}(T_1)K_{b,2}(T_2)\norm A_p\norm B_b.
+ \end{aligned}\tagg{12}
+\end{equation}
+On $A=\rho_V,B=\rho_W$, the functions in the first line agree before conjugation, by \eq{11}. The root equations in \eq{8} are precisely the definitions of $T_1,T_2$ in \eq{10}. Hence both inequalities are equalities. This proves sufficiency, the sharp value, and \eq{9} for $Y>0$.
+
+For $Y\succeq0$ use $\Phi_{X,Y+\eta I}=N_{\eta I}\Phi_{X,Y}$ and the fixed-input limiting argument of Theorem G for both suprema. No compactness of the optimizing covariances is claimed at a singular $Y$. The case $D=0$ was settled in Section~\ref{sec:setup}.
+
+\step{The optimal split}
+For $D>0$ the solution-free version of \eq{10} is
+\begin{equation}
+ M_{p,q}=D^{-1/2}\min_{\substack{T_i\succeq0\\X^\tp T_1X+T_2=Y}}
+ K_{p,2}(T_1)K_{b,2}(T_2).\tagg{13}
+\end{equation}
+Here $K_{2,2}(T)=1$ since the multiplier has essential supremum one on $L^2(\mu)$. Every feasible split gives \eq{12}. For singular $Y$, optimal splits for $Y+\eta I$ stay bounded, by invertibility of $X$, and have a feasible limit along a subsequence. Each $K$ is lower semicontinuous as the supremum of continuous fixed-input quantities (use dominated convergence in the squared integral). Thus this limit realizes \eq{13}. In particular the value at $p=2$ is $D^{-1/2}K_{b,2}(Y)$, and at $q=2$ it is $D^{-1/2}K_{p,2}(X\invT YX^{-1})$.
+
+The logarithm of each $K_{r,2}$ is convex in the noise. For a fixed unit input the squared norm is the integral of $e^{-T[z]/2}$ against $|\chi_A|^2\dm$; H\"older gives log convexity and taking a supremum preserves it. The feasible set in \eq{13} is a compact affine section of the positive cones.
+
+\step{Uniqueness}
+If a Gaussian maximizing pair $(V,W)$ exists, any minimizing split in \eq{13} must give equality in the first inequality of \eq{12} on that pair. The two continuous functions have value one at zero, so proportionality means equality. Hence the second equation of \eq{11} holds as well, identifying any minimizing split with $(H_p(V)-V)/2$ and $(H_b(W)-W)/2$ for every maximizing pair $(V,W)$. The two linear equations determine $X^\tp T_1 X$ and $T_2$ uniquely. Under strict CP, Lemma~\ref{lem:exist} excludes pure modes and at least one of $p,b$ is strictly less than $2$. Its $T_i$ is positive definite and determines the corresponding covariance uniquely by the repeated-spectrum argument following Theorem G. Equation \eq{7} then determines the other covariance.
+\end{proof}
+
+The restriction to centered Gaussian pairs in this uniqueness assertion matters. Displacing an optimal input preserves its ratio, and the proof does not classify all non-Gaussian equality cases.
+
+\subsection{Tensor stability and the obstruction to a positive split}
+
+\begin{corollary}\label{cor:tensor}
+For any two square Gaussian channels at common crossing exponents,
+\begin{equation}
+ M_{p,q}(\Phi_1\otimes\Phi_2)=M_{p,q}(\Phi_1)M_{p,q}(\Phi_2).\tagg{14}
+\end{equation}
+The ordinary norm is also unchanged by adjoining a finite-dimensional identity channel.
+\end{corollary}
+\begin{proof}
+For invertible linear parts and positive noise take direct sums of solutions of \eq{7}. Equations \eq{8} and \eq{10} multiply, proving the upper bound even for entangled inputs. For singular noise regularize both factors simultaneously. If one norm is infinite, tensor its diverging sequence with a fixed state in the other factor. An identity on a bosonic mode has norm one by Schatten inclusion and rank-one tests. Embed any finite auxiliary space isometrically into that mode and use the product lower bound.
+\end{proof}
+
+For $p>2$, any mixed mode of $V$ gives a negative direction of $H_p(V)-V$. For $q<2$ the analogous obstruction is on the dual side. Equality for a fixed Gaussian pair in \eq{12} would determine the split by \eq{11}; it is not possible to evade the sign by a different positive allocation. This is a restriction on the proof, not evidence of non-Gaussian improvement. The ordinary duality relation
+\[
+ M_{p,q}(\Phi)=D^{-1}M_{q',p'}(\widehat\Phi)
+\]
+interchanges the two same-side regions. We next give global criteria that do not use a positive split.
+
+\subsection{Two-ended secant separation}
+
+\begin{theorem}[Orthogonal blocks]\label{thm:orth}
+Suppose $X=\sqrt g\,O$, $g>0$, $O$ real orthogonal, $Y=yI$, subject to \eq{1}. Let $1<p<q<2$ or $2<p<q<\infty$. If $v,w>1$ satisfy
+\begin{equation}
+ w=gv+y,\qquad g h_p(v)=h_q(w)+y,\qquad \boxed{m_p(v)>M_q(w)},\tagg{14a}
+\end{equation}
+then
+\[
+ M_{p,q}=\left(\frac{d_p(v)^{1/p}}{d_q(w)^{1/q}}\right)^m.
+\]
+The thermal input of covariance $vI$ attains the norm. For direct sums of blocks satisfying \eq{14a} separately the sharp values multiply. Independent Gaussian unitaries on the two sides are allowed.
+\end{theorem}
+
+The following contraction, evaluated at an actual maximizer, is the distinction between a global proof and a sign test of the Gaussian Hessian. We give the finite-block details because for an exponent below two the spectral weights need not be bounded.
+
+\begin{lemma}[Tangential contraction]\label{lem:metric}
+Let $L=F\Phi F$ with strict CP, $D>0$, and $F$ as in \eq{8b}. There are positive faithful operators $A,C,B,D_0$ and $\lambda=\norm L_{p\to q}>0$ with
+\[
+ \norm A_p=\norm C_q=1,\quad LA=\lambda C,\quad B=C^{q-1},\quad
+ D_0=A^{p-1},\quad L^*B=\lambda D_0.
+\]
+If $H=H^*\in S_2$ has $\Tr D_0 H=0$ and $\D_{p,A}(H)<\infty$, then
+\[
+ \D_{q,C}(LH/\lambda)\le\D_{p,A}(H).
+\]
+The analogous statement holds for $L^*$ from $b$ to $p'$ at $B$.
+\end{lemma}
+\begin{proof}
+Compactness of $F:S_p\to S_1$, positivity reduction and H\"older equality give the asserted pair as in Theorem G. Both $\Phi$ and $\widehat\Phi$ can be followed in a factorization by a small positive-definite additive noise: subtract a sufficiently small multiple of $I$ from their CP matrices. Hence $C,D_0$ are faithful. Both have exponentially decreasing number diagonals by their outer filters, and so do all their positive powers.
+
+For self-adjoint $H,K$ in finite spectral blocks of $A,B$, with $\Tr D_0 H=\Tr CK=0$, expand
+\[
+ \Tr(B+tK)L(A+sH)\le\lambda\norm{B+tK}_b\norm{A+sH}_p.
+\]
+The constant terms coincide, the linear terms vanish, and nonnegativity of the remaining quadratic form gives
+\[
+ |\Tr K LH|/\lambda\le \D_{p,A}(H)^{1/2}\D_{b,B}(K)^{1/2}.
+\]
+For a general $H$ as stated, truncate spectrally and subtract a multiple of a fixed spectral rank-one projection with nonzero gradient to restore zero gradient. The coefficient tends to zero since $D_0$ is HS. Convergence holds in HS and in the weighted form norm, and $L$ is bounded on HS by Plancherel.
+
+Put $Z=LH/\lambda$; $\Tr BZ=0$. In the common eigenbasis of $B,C$ the weights of $\D_{b,B}$ and $\D_{q,C}$ are reciprocals, since the power functions are inverse. Write $P'_M$ for increasing finite spectral projections in that basis. For any self-adjoint test $K_M=P'_M K_M P'_M$ use the correction
+\[
+ K_M^0=K_M-\frac{\Tr(CK_M)}{\Tr(C P'_M B P'_M)}\,P'_M B P'_M.
+\]
+This stays in the same finite block. It is the $\D_{b,B}$-orthogonal projection onto the zero-gradient space, because applying the divided-difference weight to $P'_M B P'_M$ gives $(b-1)P'_M C P'_M$. For a fixed finite test $K$ and all sufficiently large $M$ take $K_M=K$. The correction pairs with $Z$ by a quantity tending to zero since $\Tr BZ=0$ and the denominator tends to one. Therefore the bilinear bound holds for every finite test without its gradient constraint. Taking the supremum by weighted Cauchy--Schwarz on each block, then increasing the blocks, gives the assertion, including finiteness of the left side. Interchanging the primal and dual data proves the adjoint version.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:orth}]
+Assume first strict CP. We work block by block on the full maximizing operators of Lemma~\ref{lem:metric}. For small $\varepsilon>0$ perturb the two parameters of each block, retaining the names $v,w$, to solve
+\[
+ w=f(g f(v)+y),\qquad h_p(v)=f\big((f(h_q(w))+y)/g\big).
+\]
+At $\varepsilon=0$, elimination of $w$ gives a simple root because $h_p'(v)\ge m_p(v)>M_q(w)\ge h_q'(w)$. The implicit function theorem gives these choices converging to the prescribed solution with the strict gap intact.
+
+For a block diagonal parameter $V=\bigoplus v_i I_2$ let $U_V(A)$ denote the column of operators whose characteristic functions are $\ii(\nabla+Vz/2)\chi_A$. The entries are self-adjoint when $A$ is, by the conjugate symmetry at $-z$. For each pair of real coordinates, $J_v=\ii\sqrt2(U_{v,1}+\ii U_{v,2})$. Thus the sum of their squared form lengths is half the length squared of $J_v$; the weights are symmetric in the two spectral indices. Write $U_v$ when the parameter is scalar on a block. The chain rule gives
+\[
+ U_{X^\tp V X+Y}(\Phi A)=X^\tp\Phi U_V(A).
+\]
+Apply this rule, \eq{5} and $F J_v=c(v)J_{f(v)}F$ in both directions. On each block we get
+\[
+ \frac{L U_v(A)}{\lambda}=d O U_w(C),\qquad
+ \frac{L^* U_{h_q(w)}(B)}{\lambda}=e O^\tp U_{h_p(v)}(D_0),
+\]
+where $d=c(v)c(g f(v)+y)/\sqrt g$ and $e=\sqrt g\,c(h_q(w))c((f(h_q(w))+y)/g)$ satisfy $de>1$. The scalar in \eq{5} is included in $L^*B=\lambda D_0$.
+
+The vector of gradients of $U_v(A)$ against $D_0$ equals that of $U_{h_p(v)}(D_0)$ against $A$, by the trace identity $2\Tr A^p a$ in Theorem G. The same holds at $C,B$. Denoting these real vectors by $u,u'$, pairing the last two relations gives $u=d O u'$ and $u'=e O^\tp u$. Thus both vanish. The summability estimate following \eq{8c} is valid for every exponent $>1$, so all these direction lengths are finite.
+
+Let $P,Q_0$ be the sums of $\D_{p,A},\D_{q,C}$ over the corresponding real primal columns in the block, and $\widetilde P,\widetilde Q$ the analogous sums for the dual columns with $\D_{p',D_0},\D_{b,B}$. By Lemma~\ref{lem:metric} and real orthogonality,
+\[
+ d^2Q_0\le P,\qquad e^2\widetilde P\le\widetilde Q.
+\]
+By \eq{8a} and reciprocal weights,
+\[
+ \widetilde P\ge m_p(v)^2 P,\qquad \widetilde Q\le M_q(w)^2 Q_0.
+\]
+Indeed the dual direction is obtained entrywise by multiplying the complex primal direction by its divided difference and by $k_{ih}$; one divided difference cancels in its dual length. This comparison precedes any real orthogonal mixing. Since $de\,m_p(v)>M_q(w)$, it forces $P=0$. Applying the vacuum recursion in every block proves that $A$ is the corresponding thermal product. No complex linearity of $O$ was used.
+
+Letting $\varepsilon\downarrow0$ gives the asserted ratio: the thermal parameters converge, $F$ converges strongly on trace class, and fixed finite inputs test the limiting upper bound. If CP is not strict, add $\eta I$ to $Y$ in each block. The simple roots and strict margins persist for small $\eta$; pointwise convergence and contraction remove this regularization. Symplectic unitary changes preserve the norms.
+\end{proof}
+
+\step{Size of the region}
+For $2<p<q$, the last inequality of \eq{14a} is equivalent, at a scalar solution, to
+\[
+ (y-g-1)w+(y+g+1)h_q(w)+2y>0.
+\]
+It holds whenever $y\ge g+1$. In this case $g h_p(v)-h_q(gv+y)-y$ is negative at $1$ and tends to positive infinity, so a root exists. Duality gives low-side examples. The criterion also works outside the scalar noise hypotheses of the quadratic result \eq{34}. For instance take $g=1$, $y=9/10$, $p=3$, $q=4$. Substitution of $h_3(v)=(v^2+1)/(2v)$ and $h_4(w)=(w^3+3w)/(3w^2+1)$ gives opposite signs at $v=7,8$. At the intervening root $w<9$ and $h_4(w)>w/3$, so the last display is greater than $9/5-2w/15>0$. The two-mode example below allows a strictly physical noncanonical $O$ here. This is a global assertion; it does not require violation of the numerical inequality in \eq{34}.
+
+\subsection{Arbitrary invertible strict data near two}\label{sec:arbitrary}
+
+Strict CP implies $Y>0$: testing $Y+\ii(\Omega-X^\tp\Omega X)>0$ on a nonzero real vector eliminates the skew-symmetric part. In particular Gaussian maximizing pairs exist for all the strict exponents considered here. We now dispense with orthogonality and scalar noise.
+
+\begin{theorem}[General separation]\label{thm:general}
+Let $D>0$ and assume strict CP. Suppose $V,W$ is any physical solution of \eq{7} and put $U=X^\tp V X+Y$. Let $v_i,w_j$ be the symplectic eigenvalues of $V,U$, respectively, so $w_j$ refers to the actual output, not the dual test. If
+\begin{equation}
+ \boxed{\min_i m_p(v_i)>\max_j M_q(w_j)},\tagg{14b}
+\end{equation}
+then $M_{p,q}=L_q(U)/L_p(V)$. Direct sums whose combined spectra satisfy the same separation have multiplicative ordinary norms.
+\end{theorem}
+\begin{proof}
+Take independent symplectic coordinates in which $V,U$ are diagonal in scalar pairs. Retain $X,Y$ for the transformed data and put $P=H_p(V)$, $R=H_q(U)=W$. Equation \eq{7} implies
+\[
+ X^\tp(V+P)X=U+R,\qquad X=(V+P)^{-1/2}O(U+R)^{1/2}
+\]
+with $O$ orthogonal. Filtering the original channel would generally move both frames. Instead hold the four diagonal covariances fixed and change the channel slightly before filtering.
+
+Apply $c,f$ entrywise, with $f^{-1}(u)=(u-\tanh\varepsilon)/(1-u\tanh\varepsilon)$ well defined above one for our finite list and small $\varepsilon$. Set
+\[
+ \begin{aligned}
+ L_0&=f(V)+f^{-1}(P),& L_1&=f^{-1}(U)+f(R),\\
+ X_\varepsilon&=L_0^{-1/2}O L_1^{1/2},&
+ Y_\varepsilon&=f^{-1}(U)-X_\varepsilon^\tp f(V)X_\varepsilon.
+ \end{aligned}
+\]
+These data converge to $X,Y$, hence remain strictly CP. The forward parameter goes from $V$ to $U$ through the two filters. The adjoint parameter goes from $R$ to $P$, since $X_\varepsilon^\tp f^{-1}(P)X_\varepsilon=Y_\varepsilon+f(R)$.
+
+Take the unknown maximizers of Lemma~\ref{lem:metric} for $L=F\Phi_{X_\varepsilon,Y_\varepsilon}F$. The matrices in the forward and dual direction relations for the unweighted columns are now
+\[
+ c(V)X_\varepsilon\invT c(f^{-1}(U)),\qquad
+ c(R)X_\varepsilon^\tp c(f^{-1}(P)).
+\]
+Premultiply both columns on the input side by $L_0^{-1/2}$ and both on the output side by $L_1^{-1/2}$. The two intertwining matrices become exactly
+\[
+ D_1=c(V)O c(f^{-1}(U)),\qquad D_2=c(R)O^\tp c(f^{-1}(P)).
+\]
+Their least singular values $s_1,s_2$ exceed one. The identically weighted gradients satisfy $u=D_1u'$, $u'=D_2u$, and are zero by the two Euclidean length inequalities. Define $P_0,Q_0,\widetilde P,\widetilde Q$ as in the preceding proof, now for the weighted columns summed over all modes. The singular value inequalities hold for Hilbert space valued columns by orthogonal diagonalization. Lemma~\ref{lem:metric} and \eq{8a} give
+\[
+ \begin{aligned}
+ P_0&\ge s_1^2 Q_0,&\widetilde Q&\ge s_2^2\widetilde P,\\
+ \widetilde P&\ge (\min_i m_p(v_i))^2 P_0,&
+ \widetilde Q&\le (\max_j M_q(w_j))^2 Q_0.
+ \end{aligned}
+\]
+The last line works because each weight is the same on the real and imaginary directions of a mode. Thus $P_0=0$, so $A$ is proportional to $\rho_V$. No condition number of $X$ enters this argument.
+
+Filtering a thermal factor changes its variance from $v$ to $f(v)$, since the eigenvalue ratio is multiplied by $e^{-2\varepsilon}$. Its trace factor tends to one. Therefore $L\rho_V$ is a multiple of $\rho_U$ with multiplier tending to one, and $\norm L_{p\to q}\to L_q(U)/L_p(V)$. For fixed finite number-block input and test the pairings converge to the unfiltered pairing by \eq{1} and dominated convergence (the test is a polynomial times a Gaussian). Taking the dense supremum proves the original upper bound. The given Gaussian input gives the reverse inequality. Direct sums preserve \eq{7} and the ratios multiply.
+\end{proof}
+
+\begin{corollary}[One-sided intervals]\label{cor:intervals}
+For every fixed invertible strictly CP channel and every fixed $q>2$ there is $\xi>0$ such that Gaussian optimality holds for $2<p<\min(q,2+\xi)$. For each fixed $1<p<2$ it holds for $\max(p,2-\xi)<q<2$ with a possibly different $\xi>0$.
+\end{corollary}
+\begin{proof}
+Choose Gaussian maximizing pairs as the varying exponent approaches two, staying in a compact exponent set separated from the diagonal. Lemma~\ref{lem:exist} gives convergent subsequences, and every limit solves \eq{7} with no pure modes. At the endpoint either $m_2=1>\max M_q$ or $\min m_p>1=M_2$. Continuity gives \eq{14b} along every such subsequence eventually, precluding a sequence of failures. No uniform width over the CP boundary is asserted.
+\end{proof}
+
+\Needspace{9\baselineskip}
+\section{Symplectic orbits, coupling and nonattainment}\label{sec:examples}
+
+\subsection{Changes of frame and the one-mode case}
+
+Independent Gaussian unitaries give the replacements $X\mapsto S_1 X S_2$, $Y\mapsto S_2^\tp Y S_2$ with symplectic $S_1,S_2$. All Schatten norms are unchanged; unitality alone would not imply this isometry. For $X=I$ any positive $Y$ reduces to independent scalar blocks by taking $S_2$ a Williamson frame change and $S_1=S_2^{-1}$. Singular noise is accessible by limits.
+
+In one mode let $d=\det X\ne0$. First reduce $Y>0$ to $\sqrt{\det Y}I$; a left multiplication then reduces $X$ to $\sqrt{|d|}I$ or $\sqrt{|d|}\diag(1,-1)$ because determinant one is the symplectic condition in two dimensions. In the latter case transposing the entire input in the number basis implements the reflection up to a symplectic sign. The original CP condition requires $\sqrt{\det Y}\ge1+|d|$, so the resulting positive-determinant channel is still CP. Full transposition is an ordinary Schatten isometry. This argument neither licenses a partial transpose on coupled inputs nor identifies matrix norms.
+
+\subsection{A coupled two-mode family}\label{sec:coupled}
+
+Write $J=\Omega_1$, $Z=\diag(1,-1)$, $K=J\otimes Z$, $\Omega=I_2\otimes J$. Then $K^2=\Omega^2=-I$ and $K\Omega=-\Omega K$. Define
+\[
+ R_\theta=\cos(\theta/2)I-\sin(\theta/2)\Omega K,\qquad
+ X=\sqrt g R_\theta,\qquad Y=yI.
+\]
+Multiplication gives $R_\theta^\tp R_\theta=I$ and $R_\theta^\tp\Omega R_\theta=\cos\theta\,\Omega+\sin\theta\,K$. The skew defect squares to $-(1+g^2-2g\cos\theta)I$. Thus CP is exactly $y\ge\sqrt{1+g^2-2g\cos\theta}$. In particular $g=1$, $\cos\theta=3/4$ works strictly in the $y=9/10$ example of Section~\ref{sec:cross}.
+
+The spectrum of $\Omega^{-1}X^\tp\Omega X$ consists of $g e^{\pm\ii\theta}$. A two-sided symplectic change conjugates this matrix by similarity. When $X$ commutes with the standard phase rotations it equals $X^\tp X$, and for a phase-conjugating $X$ it equals $-X^\tp X$. Direct sums of one-mode blocks likewise have real spectrum. Nonreal spectrum excludes all these reductions. Both strict CP and separation of the spectrum from the real axis persist under small arbitrary perturbations. Thus the crossing result applies on open sets of genuinely coupled data; Corollary~\ref{cor:intervals} applies there as well.
+
+For $g=1$, $\theta=\pi/3$, $y=4/3$, $p=3/2$, $q=3$ we have $h_{3/2}(v)=v+\sqrt{v^2-1}$. The pair $V=W=(5/3)I$ solves \eq{7}, the output covariance is $3I$, and the sharp value is $d_{3/2}(5/3)^{4/3}/d_3(3)^{2/3}$. The same calculation at $y=1$ gives $V=W=\sqrt2 I$. Here the noise is minimal in positive order: the defect is an orthogonal complex structure, so the kernel of the CP matrix and its conjugate span the complexified space. Any removable real positive semidefinite matrix would have to annihilate both kernels. Not every point on a CP boundary has this property.
+
+\step{A same-side family outside the scalar-noise orbit}
+Start from the $3\to4$ example with $g=1$, $y=9/10$, $\cos\theta=3/4$ and its root $7<v<8$, $w=v+y$. Set $O=R_\theta$ and for small $\eta\ne0$ take
+\[
+ V=\diag((v+\eta)I_2,(v-\eta)I_2),\qquad U=wI,\qquad W=h_4(w)I,
+\]
+\[
+ X=(V+H_3(V))^{-1/2}O(U+W)^{1/2},\qquad Y=U-X^\tp V X.
+\]
+These data solve \eq{7} by construction. Strict CP, the nonreal pencil and the gap \eq{14b} persist by continuity, so Theorem~\ref{thm:general} gives the global norm. To see why the scalar calculation of Section~\ref{sec:Hess} does not apply in any symplectic frame, note that $OYO^\tp=\diag(y_+ I_2,y_- I_2)$ where
+\[
+ y_\pm=w-(w+h_4(w))\,\frac{v\pm\eta}{v\pm\eta+h_3(v\pm\eta)}.
+\]
+They are positive and distinct, since $u/(u+h_3(u))$ increases strictly. If $Y$ were symplectically congruent to $\nu I$, it would satisfy $Y\Omega Y=\nu^2\Omega$. In the $O$ coordinates, $O\Omega O^\tp=\cos\theta\,\Omega-\sin\theta\,K$ has two equal nonzero diagonal blocks. Comparing those blocks would force $y_+^2=y_-^2$. Thus the new global criterion reaches nonscalar data, not just a different presentation of the quadratic regime.
+
+\subsection{A supremum without a normal maximizing state}\label{sec:nonattain}
+
+For one mode take $X=I$, $Y=\diag(1,0)$ and any $1<p<q<\infty$. A random unitary average and the Schatten inclusion give $M_{p,q}\le1$. The pure covariance $V_u=\diag(u,1/u)$ has output symplectic eigenvalue $\sqrt{1+1/u}\to1$. Thus $G_{p,q}=M_{p,q}=1$.
+
+If a state attains the ratio, equality in $\norm{\Phi\rho}_q\le\norm\rho_q\le\norm\rho_p$ forces the input and output both to be pure. This $Y$ averages over momentum shifts $W(0,s)$, acting by multiplication by $e^{\ii s x}$. A pure average requires almost all displaced vectors to be collinear, by testing on the orthogonal complement of the output ray. Two distinct shifts then give a nonzero modulation with an $L^2$ eigenvector. Such a vector would be supported on a level set of $e^{\ii s x}$ of Lebesgue measure zero. This is impossible. The example shows nonattainment, not a strict gain over the Gaussian supremum. Its matrix norm will instead be infinite.
+
+\Needspace{9\baselineskip}
+\section{Weighted bosonic Brascamp--Lieb inequalities}\label{sec:BL}
+
+\subsection{Finiteness and an exact discrete dual}
+
+Consider $k$ independent inputs of $m$ modes each and an $m$-mode output. With real square blocks $X_j$, write $D_j=|\det X_j|$ and assume
+\[
+ Y+\ii\Big(\Omega-\sum_j X_j^\tp\Omega X_j\Big)\succeq0,\qquad
+ \chi_{\Psi(A_1,\ldots,A_k)}(z)=e^{-Y[z]/4}\prod_j\chi_{A_j}(X_jz).
+\]
+This is the joint channel with vertically stacked blocks, restricted to product operators. At $Y=0$ the imaginary skew term must vanish, so the stacked map is a symplectic embedding and the operation is a symplectic mixing followed by discarding modes. For $1<p_j<q<\infty$, $\alpha_j=1-1/p_j$, define
+\[
+ \B=\sup\frac{|\Tr B^*\Psi(A_1,\ldots,A_k)|}{\norm B_{q'}\prod_j\norm{A_j}_{p_j}}.
+\]
+This product-input constant is distinct from a norm on arbitrary joint inputs. It has an elementary finiteness criterion within this square-block class.
+
+\begin{proposition}\label{prop:BLfinite}
+One has
+\begin{equation}
+ \boxed{\B<\infty\quad\Longleftrightarrow\quad D_j>0\text{ for all }j,\quad \sum_j\alpha_j\le\beta.}\tagg{15}
+\end{equation}
+In the finite range $\B\le\prod_jD_j^{-\alpha_j}$.
+\end{proposition}
+\begin{proof}
+A singular block gives divergence by the fixed-output escape in Section~\ref{sec:setup}, with other inputs vacuum. If all are invertible, taking all covariances $tI$ gives growth of order $t^{m(\sum\alpha_j-\beta)}$.
+
+Choose complete orthonormal bases on all legs. Write $T(y\mid x_1,\ldots,x_k)$ for the probability of the output basis label $y$ given the product of input basis projections. It sums to one in $y$. For fixed other basis labels, $\sum_{x_j} T=1/D_j$. To prove the latter, insert on that input
+\[
+ \sum_{n\in\N_0^m} s^{|n|}\op n=(1-s)^{-m}\rho_{(1+s)I/(1-s)},\qquad s\uparrow1.
+\]
+The associated factor in the Weyl integral is an approximate identity at zero, with mass $(2/(1+s))^m/D_j$. All other factors are continuous and bounded with value one there. The limit is the trace of a positive operator representing the functional on that leg, hence the basis sum is independent of the chosen basis.
+
+For a finitely supported law $P$ on the labels, supported where $T>0$, let $H(P)$ be its Shannon entropy with natural logarithms, and $H_j,H_Y$ its marginal entropies. Then
+\begin{equation}
+ \log\B=\sup_{\text{bases},P}\left\{H(P)+\E_P\log T-\sum_j H_j/p_j-\beta H_Y\right\}.\tagg{16}
+\end{equation}
+Indeed positive finite-rank inputs and tests suffice by the block reduction in Section~\ref{sec:setup}. Diagonalize them and apply $\log\sum w=\sup_P(H(P)+\E_P\log w)$ to the nonnegative sum, obtained by subtracting the relative entropy to the normalized weights. Optimizing the eigenvalues on each unit $\ell^r$ sphere gives the marginal probabilities to power $1/r$. Conversely those finite choices realize the variational lower bound for any $P$.
+
+The expression is affine in $(\alpha_1,\ldots,\alpha_k,\beta)$. At $(0,0)$, normalization in $y$ bounds $H(P)+\E\log T$ by the joint input entropy and hence by $\sum H_j$; at $(0,1)$ the same bound suffices. At $(e_j,1)$ use the conditional probability $D_j T$ in $x_j$ given all remaining labels. Conditional relative entropy and subadditivity bound the expression by $-\log D_j$. The respective convex weights $1-\beta$, $\beta-\sum\alpha_j$, $\alpha_j$ prove the stated upper bound.
+\end{proof}
+
+\subsection{A sharp weighted fourth moment}\label{sec:quartic}
+
+The fourth moment is the point at which a classical H\"older split can use two input factors and a quadratic dual factor. We first need the sharp single-factor inequality in the presence of a Gaussian weight. It is not obtained here by factoring through an unproved same-side Schatten estimate.
+
+\begin{theorem}[Weighted fourth moment]\label{thm:four}
+Take $w>1$ and let $s$ satisfy $h_s(w)=3w$. For $1<v\le w$ put $t=w-v$ and define $r$ by $h_r(v)=4w-v$. Then $1<r\le s<4/3$, with $r<s$ for $t>0$. For any symplectic $S$ and $T=S^\tp(tI)S$,
+\begin{equation}
+ \norm{\chi_{N_T A}}_{L^4(\mu)}\le F_r(v,w)\norm A_r,\qquad
+ F_r(v,w)=(2w)^{-m/4}d_r(v)^{m/r}.\tagg{17}
+\end{equation}
+Equality holds on the Gaussian state of covariance $S^\tp(vI)S$.
+\end{theorem}
+
+Indeed $s=1+\arccoth(3w)/\arccoth w<4/3$ by strict convexity of $\atanh$ on $(0,1)$. The comparison of $r$ and $s$ follows since $v+h_s(v)$ increases in $v$ and $h_s(v)$ decreases with $s$. A symplectic change of variables reduces the proof to $S=I$.
+
+\step{The only external sharp input: the boundary $t=0$}
+Use the following equal-weight case of Li's sharp bosonic Young inequality~\cite{Li}, denoted by $\mathrm{Yg}$. For the noise-free beam splitter
+\[
+ \chi_{A\star B}(z)=\chi_A(z/\sqrt2)\chi_B(z/\sqrt2),
+\]
+the sharp $s,s\to2$ ratio for $1<s<4/3$ is given by thermal product inputs. This is the only assertion used from that theorem. By Plancherel and scaling,
+\[
+ \norm{A\star B}_2=2^{m/2}\norm{\chi_A\chi_B}_{L^2(\mu)},\qquad
+ \norm{A\star A}_2=2^{m/2}\norm{\chi_A}_{L^4(\mu)}^2.
+\]
+Scalar Cauchy--Schwarz bounds the first ratio by the geometric mean of the two equal-input ratios. Thus identical thermal products suffice. The logarithmic derivative of the one-mode objective $(2u)^{-1/4}d_s(u)^{1/s}$ is $1/(u+h_s(u))-1/(4u)$. The ratio $h_s(u)/u$ increases strictly from $1$ to $1/(s-1)$: with $x=\arccoth u$ it equals $\tanh x/\tanh((s-1)x)$, whose logarithmic derivative in $x$ is
+\[
+ 2/\sinh(2x)-2(s-1)/\sinh(2(s-1)x)<0.
+\]
+This proves \eq{17} at $t=0$ with maximum at $w$. We now propagate this boundary bound, using only Theorem G and the spectral comparison above.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[base]
+ \node[font=\sffamily\bfseries\small] at (0,4.94) {One tangent for both orientations};
+ \begin{scope}[x=1.32cm,y=4.1cm]
+  \draw[ax] (-2.27,0)--(2.4,0) node[right] {$D_0$};
+  \draw[ax] (0,-.04)--(0,1.02) node[above left] {$R$};
+  \draw[slate!50,densely dotted] (-2,.1)--(2,.1);
+  \draw[curve] plot[domain=-1:1,samples=70] ({8*\x/(3+\x*\x)},{4/(3+\x*\x)-.9});
+  \draw[gold,line width=1pt] (-2,{20/11-.9})--(2,{12/11-.9});
+  \fill[gold] (1.230769,.330769) circle[radius=2.1pt];
+  \draw[guide] (1.230769,.312)--(1.230769,0);
+  \node[below] at (1.230769,0) {$D_*$};
+  \foreach \x in {-2,2}{\fill[sea] (\x,.1) circle[radius=1.65pt];\node[below] at (\x,0) {$\x$};}
+  \node[text=gold,anchor=west] at (.21,.845) {$a-\kappa D_0$};
+  \node[text=sea] at (-.99,.193) {$R(D_0)$};
+ \end{scope}
+ \node[align=center] at (0,-.91) {$\sum P D_0=(k+1)Z-2m$};
+ \begin{scope}[shift={(7.22,0)}]
+  \node[box,fill=blue!9,draw=blue!60,minimum width=2.86cm,minimum height=1.05cm] (a) at (-1.72,4.07) {\textbf{Boundary}\\$\mathrm{Yg}$ at $t=0$};
+  \node[box,fill=aqua,draw=sea!70,minimum width=2.86cm,minimum height=1.05cm] (b) at (1.72,4.07) {\textbf{Theorem G}\\entropy (8e)};
+  \node[box,minimum width=6.3cm,minimum height=1cm] (c) at (0,2.32) {Tilted maximum (17a) and moments (17c)\\$+$ dilation comparison (8f)};
+  \node[box,minimum width=6.3cm,minimum height=.94cm,fill=sand,draw=gold!65] (d) at (0,.72) {Weighted fourth moment (17)};
+  \node[box,minimum width=6.3cm,minimum height=.94cm,fill=aqua,draw=sea!70] (e) at (0,-.87) {Balanced $(4,4,2)$ inequality (19)};
+  \draw[flow] (a)--(a.south |- c.north);\draw[flow] (b)--(b.south |- c.north);
+  \draw[flow] (c)--(d);\draw[flow] (d)--(e);
+ \end{scope}
+\end{tikzpicture}
+\caption{Left: for $\gamma=1/3$, with $a_0=\tanh(u/3)$, the curve is $(D_0,R)=(8a_0,4)/(3+a_0^2)$; the tangent touches at $a_0=1/2$. The horizontal baseline is $R=0.9$. Right: the weighted argument and the final H\"older split, whose third factor uses Theorem G again.}\label{fig:weight}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four} for positive weight]
+\step{A compact comparison rectangle}
+For $1<r<4/3$ and $t\ge0$, define $v=v(r,t)$ by $h_r(v)=3v+4t$ and put $w=v+t$. The derivative $h_r'>1/(r-1)>3$ gives a unique smooth root. It maximizes the thermal objective, whose logarithmic derivative in $v$ is $m/(v+h_r(v))-m/(4(v+t))$. Denote its value by $F_0(r,t)=F_r(v,w)$. Stationarity in $v$ and \eq{8d} give
+\[
+ \partial_t\log F_0=-e_0/2,\quad e_0=\frac{m}{2w},\qquad
+ \partial_r\log F_0=\frac{S(\rho_0)}{r^2},\quad
+ \rho_0=\rho_{vI}^r/\Tr\rho_{vI}^r.
+\]
+For $A_0=\rho_0^{1/r}$ the quantities $E,Z$ of Section~\ref{sec:tangent} are $e_0,ve_0$: the normalized pairing has Gaussian weight $e^{-w|z|^2}$, and $\Gamma\chi_{A_0}=-v Q\chi_{A_0}$.
+
+Suppose \eq{17} fails at $(r_0,t_0)$. By the equal-input identity for $\star$ applied to $N_{tI}A$, and the multilinear CP block argument, the supremum is unchanged if inputs are positive. The same is true with a filter before $N_{tI}$. Trace-class approximation, using $L^2$ and $L^\infty$ continuity of characteristic functions, gives a fixed positive finite number-block counterexample with logarithmic excess $\delta_0>0$. Fix $T>t_0$. Uniformly for $0\le t\le T$, the unweighted bound limits any excess to
+\[
+ \log F_0(r,0)-\log F_0(r,t)\le\frac{mT}{4v(r,0)}\longrightarrow0\quad(r\uparrow4/3).
+\]
+Here $v(r,t)$ increases with $t$, and $v(r,0)\to\infty$ since $h_{4/3}(v)<3v$ at finite $v$. Choose $r_1\in(r_0,4/3)$ so that the right edge has excess less than $\delta_0/4$.
+
+Using the number filter $F$ of Section~\ref{sec:filter}, maximize on $[r_0,r_1]\times[0,T]$ and nonzero positive inputs the functional
+\begin{equation}
+ \begin{aligned}
+ &\tfrac14\log I-\log\norm A_r-\log F_0(r,t)+\eta(r-r_0),\\
+ &U=FA,\qquad f=\chi_U,\qquad I=\int e^{-t|z|^2}|f(z)|^4\dm(z).
+ \end{aligned}\tagg{17a}
+\end{equation}
+Choose $\eta>0$ with $\eta(r_1-r_0)<\delta_0/4$ and then $\varepsilon$ sufficiently small that the fixed counterexample retains more than $\delta_0/2$. Since $F$ contracts every $S_r$, no maximum lies on $t=0$ or $r=r_1$.
+
+Existence follows by normalizing $\norm A_r=1$ and extracting convergent parameter and matrix-element subsequences. Finite compressions show the limiting positive operator has limiting-exponent norm at most one. The filtered operators converge in trace norm by the uniform HS tails of both exponential weights. Hence the characteristic functions converge in $L^2$ and $L^\infty$, and the weighted integrals converge by $L^4$ convergence and dominated convergence at the fixed limit. The limit cannot be zero and renormalization does not lower the candidate value.
+
+\step{The optimizing equation}
+At such a maximum define $B$ by $\chi_B=I^{-1}e^{-t|z|^2}|f|^2 f$. Then
+\begin{equation}
+ FB=A^{r-1}.\tagg{17b}
+\end{equation}
+Indeed $\Tr BFA=1$, and scalar H\"older bounds $|\Tr BFH|$ by $I^{-1/4}\norm{\chi_{N_{tI} F H}}_4\le\norm H_r$ for any test $H$, by maximality at fixed parameters. The function defining $B$ is conjugate symmetric and square integrable. Moreover $B$ is positive and faithful. To see this, $|f|^2$ is a classical positive definite function: it is the trace against $U\otimes\overline U$ of the commuting unitary representation $W(z)\otimes\overline{W(z)}$, in which the phases cancel. Its spectral measure expresses $|f|^2$ as a positive mixture of $e^{+\ii z^\tp\xi}$. With our conventions
+\[
+ u=\Omega\xi=-\Omega^{-1}\xi,\qquad
+ \chi_{W(u)U W(u)^*}(z)=e^{+\ii z^\tp\xi}\chi_U(z).
+\]
+Thus $B$ is a scaled displacement mixture of $U$ followed by $N_{4tI}$, faithful since $t>0$. H\"older equality proves \eq{17b}; the outer filter gives the regularity of $A$ and all its positive powers as before.
+
+\step{Two controlled moments and one upper bound}
+With real parts understood put $e=\ip B{QU}$, $z_1=-\ip B{\Gamma U}$, $l_1=\ip B{\Delta U}$. We claim
+\begin{equation}
+ 0\le e\le e_0,\qquad z_1=m/2-te,\qquad l_1\le t(-m+2te).\tagg{17c}
+\end{equation}
+The $t$-derivative of \eq{17a} at fixed input is $(e_0-e)/2$. It is zero in the interior and \emph{nonnegative as a left derivative} at $t=T$. This one-sided sign suffices. Integration by parts using $\Re(|f|^2\bar f\nabla f)=\nabla |f|^4/4$ gives the second identity. For the last, the derivative of the weight contributes $-2t z_1$, and the remaining term is
+\[
+ -I^{-1}\int e^{-t|z|^2}\left(|f|^2|\nabla f|^2+2|\Re(\bar f\nabla f)|^2\right)\dm(z)\le0.
+\]
+The functions are Schwartz by filtering.
+
+The spectral comparison uses the \emph{unfiltered} $A$. Write $C=\cosh\varepsilon$, $H=\sinh\varepsilon$. Comparing coefficients of $v$ in the first-order filter identity shows that multiplication by $z$ and differentiation by $\nabla$ intertwine through $F$ to $Cz+2H\nabla$ and $C\nabla+Hz/2$, respectively. Expanding in real coordinates and using $\nabla\cdot z-z\cdot\nabla=2m$ gives
+\[
+ \begin{aligned}
+ FQ&=(C^2Q+2CH(\Gamma+m)+2H^2\Delta)F,\\
+ F\Gamma&=((C^2+H^2)\Gamma+CHQ+2CH\Delta+2mH^2)F.
+ \end{aligned}
+\]
+Consequently \eq{17b}--\eq{17c} imply
+\[
+ \begin{aligned}
+ E&=C^2 e+2CH(m-z_1)+2H^2 l_1\le e_0+O(\varepsilon),\\
+ Z&=(C^2+H^2)z_1-CH e-2CH l_1-2mH^2\ge v e_0-O(\varepsilon).
+ \end{aligned}
+\]
+Here $m/2-te_0=ve_0$. All errors are uniform on the compact rectangle; only an upper bound on $l_1$, not an absolute bound, is used.
+
+\step{Excluding the maximum by the exponent derivative}
+The coefficients of \eq{8f} remain bounded on the rectangle, and the comparison is exact on $A_0$. Its signs now give $E_*(A^r)\le E_*(\rho_0)+O(\varepsilon)$. Choose equal temperatures in \eq{8e} with $v_j(2)=\coth((r/2)\arccoth v)$, so that $\tau_2=\rho_0$. These parameters stay in a compact subset of $(1,\infty)$. It follows that $S(A^r)\ge S(\rho_0)-O(\varepsilon)$. The fixed-input right derivative of \eq{17a} in $r$ is therefore
+\[
+ \frac{S(A^r)-S(\rho_0)}{r^2}+\eta\ \ge\ \eta-O(\varepsilon)>0.
+\]
+The derivative exists because every positive power of $A$ is trace class. Since $r<r_1$, this contradicts maximality, including at $r=r_0$. The estimate extends from trace class to $S_r$ by density: the transforms converge in $L^2$ by Plancherel and are Cauchy in $L^4$ by the bound just proved, so the two limits agree. Finally the thermal characteristic function gives equality directly in \eq{17}.
+\end{proof}
+
+\subsection{Balancing the three factors}
+
+\begin{theorem}[Noncanonical weighted $(4,4,2)$ inequality]\label{thm:BL}
+Let $k=2$, $D_i>0$ and assume joint CP. For $i=1,2$ choose $p_i=r_i$, $v_i,w_i,t_i,S_i$ as in Theorem~\ref{thm:four}, with $V_i=S_i^\tp(v_i I)S_i$, $T_i=S_i^\tp(t_i I)S_i$. Take $2\le q<\infty$, $b=q'$, and any physical $W$. Set $T_3=(H_b(W)-W)/2$. If
+\begin{equation}
+ \begin{aligned}
+ Y&=X_1^\tp T_1 X_1+X_2^\tp T_2 X_2+T_3,\\
+ 4 X_i^\tp(V_i+T_i)X_i&=2(W+T_3)\qquad(i=1,2),
+ \end{aligned}\tagg{18}
+\end{equation}
+then the sharp product-input constant is
+\begin{equation}
+ \boxed{\B=(D_1D_2)^{-1/4} F_{p_1}(v_1,w_1)F_{p_2}(v_2,w_2)K_{b,2}(T_3).}\tagg{19}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The first balance places one multiplier on each input characteristic function and one on the dual test. Apply scalar H\"older with $4,4,2$. Substituting $X_i z$ into the first two integrals gives factors $D_i^{-1/4}$; \eq{17} and Theorem G give the remaining factors, with the identity at $b=2$. For the three centered states of covariances $V_1,V_2,W$, the two fourth powers and the square coincide pointwise by the second balance. Every norm bound is an equality. No transpose on an individual input is needed.
+\end{proof}
+
+\step{An example with all three weights active}
+Use Section~\ref{sec:coupled} and put $l=1/\sqrt2$, $X_1=\sqrt l R_{\pi/4}$, $X_2=\sqrt l R_{-\pi/4}$. Their pulled-back forms sum to $\Omega$, but both individual pencils have nonreal spectrum. Take $S_i=I$, $w_i=w>1$, $1<v_i\le w$, $t_i=w-v_i$. Choose $1<u\le 2lw$, put $W=uI$, $h_b(u)=4lw-u$, and set
+\[
+ T_3=(2lw-u)I,\qquad Y=\big(l(t_1+t_2)+2lw-u\big)I.
+\]
+These data satisfy \eq{18}. For $v_1,v_2<w$ and $u<2lw$ all weights are nonzero and $q>2$. At $v_1=v_2=w$, $u=2lw$ one gets a noiseless noncanonical symplectic convolution with $q=2$. Independent symplectic changes of frame give further examples.
+
+\begin{corollary}[Critical face without balance]
+For $p_1=p_2=4/3$, $q=2$, arbitrary invertible blocks and any admissible noise,
+\begin{equation}
+ \B=(D_1D_2)^{-1/4}\left[2^{-1/2}(4/3)^{3/4}\right]^{2m}.\tagg{20}
+\end{equation}
+\end{corollary}
+\begin{proof}
+In unweighted \eq{17} let $w\to\infty$. The Taylor expansion of $\atanh$ gives $s=4/3+O(w^{-2})$, so $w^{1-1/s-1/4}\to1$. By \eq{3} the limiting single-factor constant is the bracket in \eq{20} to power $m$. Take this limit first on finite-rank inputs. The channel multiplier is at most one in modulus, so H\"older gives the upper bound. Conversely take $V_i=tX_i\invT X_i^{-1}$, physical for sufficiently large $t$. The output covariance is $2tI+Y$. The large-$v$ equivalent of $d_r(v)$ in \eq{3} yields exactly the right side in the limit.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\section{Matrix norms and the exact Choi corner}\label{sec:cb}
+
+\subsection{The sandwich convention and analytic families}
+
+Let $R$ be a finite-dimensional auxiliary Hilbert space. We use the following matrix norms on the Schatten classes and the corresponding completely bounded norm:
+\begin{equation}
+ \begin{aligned}
+ N_r^R(A)&=\sup_{\norm a_{2r},\norm b_{2r}\le1}
+ \norm{(a\otimes I)A(b\otimes I)}_r,\\
+ C_{p,q}(\Phi)&=\sup_{R,\,A\ne0}\frac{N_q^R((\id_R\otimes\Phi)A)}{N_p^R(A)}.
+ \end{aligned}\tagg{21}
+\end{equation}
+The weights act on $R$ alone. We suppress identity factors; $N_\infty$ is operator norm. The trace-class matrix units are paired entrywise in the Choi calculation below. We do not interchange conventions by a partial transpose. In particular \eq{21} is not the supremum of unweighted $S_p\to S_q$ norms of amplifications. We may compute by finite physical compressions: for fixed $R$, blockwise Schatten convergence implies convergence in $N_r$ by the triangle inequality applied to matrix units, and output operator norm is tested by increasing compressions. Unbounded values mean suprema of finite tests.
+
+Here are the interpolation details used for both the bounds and tensor products. Work on finite physical spaces with a fixed $1\le p<\infty$. Put
+\[
+ \F_\gamma^R(A)=\sup_{\norm a_{2/\gamma},\norm b_{2/\gamma}\le1}\norm{aAb}_p,
+ \qquad 0<\gamma\le1/p.
+\]
+By polar decomposition the weights may be taken as $D_0^{\gamma/2},E_0^{\gamma/2}$ for auxiliary density matrices $D_0,E_0$. If $\F_\gamma^R(A)=1$ and full-rank maximizing weights are used, put $B=D_0^{\gamma/2}A E_0^{\gamma/2}$. Then
+\begin{equation}
+ \Tr_{\rm phys}|B^*|^p=D_0,\qquad \Tr_{\rm phys}|B|^p=E_0.\tagg{22}
+\end{equation}
+In fact left multiply the first weight by $I+tH$ for arbitrary self-adjoint $H$, dividing by its new $2/\gamma$ norm. The numerator's logarithmic derivative is $\Tr H|B^*|^p$ and the denominator's is $\Tr H D_0$. Stationarity gives the first identity; vary the right weight on the right for the second. Rank stays constant under these invertible multiplications, so trace differentiation on the positive singular spectrum suffices even if $B$ has a kernel.
+
+\step{Full-rank regularization}
+For $d=\dim R$ enlarge the physical space by $\C^d$ and on the new summand $R\otimes\C^d$ add $\epsilon$ times the swap as a direct summand of $A$. After weighting, its contribution to the $p$th power of the norm is
+\[
+ \epsilon^p\Tr D_0^{\gamma p/2}\Tr E_0^{\gamma p/2},
+\]
+since the swap moves the second weight to the other leg. If $D_0$ has a kernel, put mass $t$ in a null direction and scale its original mass by $1-t$. Projection onto the old support retains at least $(1-t)^{\gamma p/2}$ of the original $p$th power, and the swap gains a positive term of order $t^{\gamma p/2}$, dominating the linear loss. The same holds on the right. Thus the enlarged problem has full-rank maximizers. Normalize, apply the desired estimate, compress back to the original block and let $\epsilon\downarrow0$. Maps on the enlargement may first compress the physical input; this cannot increase \eq{21}.
+
+For any $\norm B_p=1$ set $B=U|B|$, define the two marginals by \eq{22}, and use inverse powers only on the supports. The strip family
+\begin{equation}
+ A(z)=D_0^{-z/2}U|B|^{pz} E_0^{-z/2},\qquad 0\le\Re z\le1,\tagg{23}
+\end{equation}
+satisfies $N_\infty(A(\ii t))\le1$ and $N_1(A(1+\ii t))\le1$. For the latter, split $|B|^p$ into two equal powers and apply HS H\"older. For example the squared left HS norm after inserting $a$ is
+\[
+ \Tr a D_0^{-(1+\ii t)/2}(\Tr_{\rm phys}|B^*|^p)D_0^{-(1-\ii t)/2}a^*\le\norm a_2^2;
+\]
+the right norm is analogous and the middle imaginary power is contractive. The supports of the marginals contain the corresponding legs of $B$, by positivity of the partial trace.
+
+If an analytic family has boundary $N_{r_0},N_{r_1}$ bounds, the $N_r$ bound at $\theta$ with $1/r=(1-\theta)/r_0+\theta/r_1$ is at most their geometric interpolation. Indeed, for fixed positive $S_{2r}$ unit weights $a,b$ use the analytic powers $a^{r((1-z)/r_0+z/r_1)}$ and similarly for $b$, then the ordinary dual-test three-lines proof of Section~\ref{sec:setup}. Thus $N_p(A(1/p))\le1$. For $\gamma=1/p$ and full-rank optimizing weights the family actually recovers the original input there. The regularization above handles missing supports. This last representation is needed to interpolate maps, not just norms of fixed matrices.
+
+\subsection{A finiteness criterion and bounds uniform in the shape}
+
+Write $\Lambda_T=2^m/\sqrt{\det T}$ for $T>0$, $c_q=\min(1,2^{(q-2)/q})$, and $s=\alpha/\delta$.
+
+\begin{theorem}\label{thm:cbfinite}
+For all strict exponents $1<p<q<\infty$,
+\begin{equation}
+ \boxed{C_{p,q}<\infty\quad\Longleftrightarrow\quad D>0\ \text{and}\ Y>0.}\tagg{24}
+\end{equation}
+In the finite case,
+\begin{equation}
+ c_q^m 2^{-m\beta}\left(\frac{s^\alpha}{(1+s)^\beta}\right)^m
+ D^{-\alpha}\Lambda_Y^\delta\ \le C_{p,q}\le D^{-\alpha}\Lambda_Y^\delta.\tagg{25}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The $N_1\to N_1$ bound is one by trace-norm contraction after sandwiching. The $N_\infty\to N_\infty$ bound is $D^{-1}$ by \eq{5}. For $Y>0$ the $N_1\to N_\infty$ bound $\Lambda_Y$ follows by Weyl inversion: the matrix $[\Tr A_{ij}W(Xz)]_{ij}$ has norm at most $N_1(A)$ by pairing with unit auxiliary vectors, i.e., using rank-one weights. Integrating gives $\int e^{-Y[z]/4}\dm(z)=\Lambda_Y$.
+
+More generally let $J$ be any bound at this last corner. Apply the channel to \eq{23} representing an $N_p$ unit input. On the left boundary the output has $N_\infty\le D^{-1}$. On the right boundary fixed-matrix interpolation between $N_1$ and $N_\infty$ gives $N_{q/p}\le J^{1-p/q}$. Interpolate at $1/p$ to get $C_{p,q}\le D^{-\alpha}J^\delta$, in particular the right side of \eq{25}. The bounds are independent of the output compression.
+
+\step{Finite Bell tests}
+Let $P_n$ project onto number levels $0,\ldots,n-1$ in every mode, $d=n^m$, $R=P_n\cH$, and $\ket{\Gamma_n}=\sum_{i\in P_n}\ket i\otimes\ket i$ in number coordinates, without normalization. For any positive definite noise matrix $V$ set
+\[
+ A_n=(\id\otimes N_V)(\op{\Gamma_n}),\qquad B_n=(\id\otimes\Phi)(A_n),\qquad M=Y+X^\tp V X.
+\]
+For positive $A$, HS factorization through $A^{1/2}$ and a rank-one weight test give $N_1(A)=\norm{\Tr_{\rm phys}A}_\infty$. Thus $N_1(A_n)=1$. In the inversion integral for $A_n$ the auxiliary matrix is $P_nW(z)^\tp P_n$; hence $\norm{A_n}_\infty\le\Lambda_V$ and $N_p(A_n)\le\Lambda_V^\alpha$. For $B_n$ the auxiliary matrix becomes $P_nW(Xz)^\tp P_n$ and the noise is $M$. We have $\Tr B_n=d$, $\norm{B_n}_\infty\le\Lambda_M$, and
+\begin{equation}
+ \frac{\Tr B_n^2}{d}=\int e^{-M[z]/2}\frac{\norm{P_n W(Xz)P_n}_2^2}{d}\dm(z)
+ \ \longrightarrow\ (\det M)^{-1/2}.\tagg{26}
+\end{equation}
+Indeed the fraction tends pointwise to one. Displacing a number state $k$ by amplitude $a$ gives photon mean $k+|a|^2$ and variance $(2k+1)|a|^2$ by translating the annihilation operator by $a$. Discard the top $\lceil n^{3/4}\rceil$ input levels, a vanishing fraction. For the others the probability of escape is $O_a(n^{-1/2})$ by Chebyshev. Use a union bound over finitely many modes and dominated convergence, since the fraction is at most one.
+
+Scalar weights give $N_q(B_n)\ge d^{-1/q}\norm{B_n}_q$. For $q\ge2$, apply Jensen to the $(q-1)$st power of an eigenvalue with probabilities equal to the eigenvalues divided by $d$. For $q<2$ use $B_n^q\succeq\Lambda_M^{q-2}B_n^2$. By \eq{26} the two cases give
+\[
+ C_{p,q}\ge c_q^m(\det M)^{-\beta/2}\Lambda_V^{-\alpha}.
+\]
+Taking $V=sX\invT YX^{-1}$ proves \eq{25}. If $Y$ is singular, use $V=sX\invT(Y+\epsilon I)X^{-1}$, so $M\preceq(1+s)(Y+\epsilon I)$ and the lower bound diverges like a positive constant times $\det(Y+\epsilon I)^{-\delta/2}$ or faster. If $D=0$ the scalar layer already diverges.
+\end{proof}
+
+\step{A finite strict separation}
+In Section~\ref{sec:coupled} take $g=1$, $\theta=1/20$, $y=1/10$, $p=3/2$, $q=3$. Since $2\sin(1/40)<1/10$, the channel is strictly CP. Its pencil is nonreal and $D=1$. The ordinary norm and the unweighted amplification norm are at most one. But \eq{25} gives $C_{p,q}\ge(10^{1/3}/2)^2>1$. These strict inequalities between the bounds persist in an open neighborhood of the exponents and data. The distinction is between norms, not between Gaussian and non-Gaussian scalar inputs.
+
+\subsection*{\textcolor{sea}{6.2a}\enspace Exact evaluation of the completely bounded corner}
+
+\begin{theorem}[Choi corner]\label{thm:corner}
+For $Y>0$ let $\sigma_j$ be the nonnegative parameters in the orthogonal skew normal form of
+\[
+ Y^{-1/2}(\Omega-X^\tp\Omega X)Y^{-1/2},
+\]
+including zero blocks. Then $0\le\sigma_j\le1$, and for the Choi operator $J_\Phi$ in the convention below,
+\begin{equation}
+ \boxed{C_{1,\infty}(\Phi)=\norm{J_\Phi}_\infty=J(X,Y):=\Lambda_Y\prod_{j=1}^m(1+\sigma_j)^{-1}},
+ \qquad C_{p,q}\le D^{-\alpha}J(X,Y)^\delta\quad(D>0).\tagg{26a}
+\end{equation}
+The corner does not require invertibility of $X$. It is infinite for singular $Y$. For invertible nonsymplectic $X$ and $Y>0$ the interior upper bound strictly improves \eq{25}.
+\end{theorem}
+\begin{proof}
+The range of the $\sigma_j$ follows by whitening \eq{1}. We first establish the identification of the corner, including the position of the transpose.
+
+\step{Choi norm at finite matrix levels}
+Compress both physical spaces and let $E_{ij}$ be the input matrix units. Write $J_\Phi=\sum E_{ij}\otimes\Phi(E_{ij})$. The unnormalized Bell projection has $N_1=1$, giving the lower bound. For the upper bound write $A=\sum A_{ij}\otimes E_{ij}$ with $A_{ij}$ auxiliary matrices. Reshape unit test vectors on $R\otimes\C^d$ as HS unit matrices $u,v:\C^d\to R$, where $d$ is the output dimension. The output pairing is
+\[
+ \sum_{i,j,k,l}(u^*A_{ij}v)_{kl}(J_\Phi)_{ik,jl}.
+\]
+This is an entrywise pairing after a swap of the two legs. The full transpose preserves operator norm, so its modulus is bounded by $\norm{J_\Phi}_\infty\norm{(u^*\otimes I)A(v\otimes I)}_1$. Rectangular weights cause no loss, even for $d>\dim R$: write $u=|u^*|W_1$ with $|u^*|\in S_2^+(R)$ and $W_1$ a partial isometry, and do the same for $v$. Removing the outside contractions leaves at most $N_1^R(A)$. This proves the equality in finite dimensions. For the full channel take the supremum over increasing physical number blocks on both legs.
+
+\step{Resolution of the symplectic defect}
+For $Y>0$ the finite Choi matrices are precisely the double compressions of the bounded weak integral
+\[
+ J_\Phi=\int e^{-Y[z]/4} W(Xz)^\tp\otimes W(-z)\dm(z).
+\]
+The transpose is in the number basis; $D(a)^\tp=D(-\bar a)$. Consequently the Weyl parameters in this integral define an injection into the doubled phase space, with pullback form $\Omega-X^\tp\Omega X$. Whiten by $Y^{-1/2}$ and take orthogonal skew normal form, yielding the volume factor $(\det Y)^{-1/2}$ and blocks $\sigma_j\Omega_1$.
+
+The images of the two basis vectors for each nonzero block, divided by $\sqrt{\sigma_j}$, form a canonical pair. All remaining image vectors are independent and isotropic in the symplectic complement of these pairs. A Darboux extension places each of them on a separate position axis: pair the first vector with a symplectic dual annihilating the other isotropic vectors, split off that plane and repeat. Complete the residual complement by arbitrary symplectic pairs. By Stone--von Neumann the resulting symplectic frame is unitarily implemented. In particular the commuting zero-block generators become independent momentum operators, with full joint spectrum, including zero. This last fact ensures that the following multiplier norm is exact.
+
+For $\sigma_j>0$ the factor of the integral is
+\[
+ \int_{\R^2}e^{-|u|^2/4}W(\sqrt{\sigma_j}u)\frac{\dd^2u}{2\pi}
+ =\sigma_j^{-1}\rho_{I_2/\sigma_j},\qquad
+ \norm{\sigma_j^{-1}\rho_{I_2/\sigma_j}}_\infty=\frac{2}{1+\sigma_j}.
+\]
+Each zero block gives a Gaussian average over two commuting real translations. Fourier transformation makes it multiplication by $2e^{-|\xi|^2}$, of norm $2$. Unused modes carry the identity. Multiplication of all factors proves \eq{26a}. If $Y$ is singular, adding $\epsilon I$ at the output can only decrease the corner, and the regularized value is at least $\det(Y+\epsilon I)^{-1/2}\to\infty$. Finally use this exact $J$ in the interpolation proof of \eq{25}. A nonzero skew defect contributes at least one strictly improving factor.
+\end{proof}
+
+For pure loss $X=\sqrt g I$, $Y=(1-g)I$, $0<g<1$, the corner is $(1-g)^{-m}$. For the two-mode example $g=1$, $\theta=\pi/3$, $y=4/3$, the two parameters are $3/4$, giving $(6/7)^2$. Neither calculation identifies the sharp matrix norm at arbitrary interior exponents.
+
+\subsection{Tensor products at matrix level}
+
+\begin{proposition}\label{prop:cbtensor}
+For the convention \eq{21} and $1<p<q<\infty$ the matrix norm is multiplicative:
+\[
+ C_{p,q}(T_1\otimes T_2)=C_{p,q}(T_1)C_{p,q}(T_2)
+\]
+for finite-dimensional maps, and hence for the channels here by compression.
+\end{proposition}
+\begin{proof}
+We include the matrix argument to specify which weights are essential. Write $C=C_{p,q}(T)$. Two consequences of \eq{22}--\eq{23} are
+\[
+ \begin{aligned}
+ \norm{(\id\otimes T)A}_q&\le C\F_\delta^R(A),\\
+ \norm A_p\le1\quad&\Longrightarrow\quad
+ (\id\otimes T)A=c Z d,\qquad \norm c_{2/\delta},\norm d_{2/\delta}\le1,\quad \norm Z_q\le C.
+ \end{aligned}
+\]
+For the first normalize $\F_\delta^R(A)=1$, use optimizing weights and write $A=D_0^{1/(2q)}A(1/p)E_0^{1/(2q)}$. Apply \eq{21}, using the swap regularization if necessary. For the second use $B=A$ of unit $p$-norm in \eq{23}. Split the two powers $1/(2p)=\delta/2+1/(2q)$ on the sides of $A(1/p)$. Taking $c=D_0^{\delta/2}$, $d=E_0^{\delta/2}$ leaves the two $1/(2q)$ weights sandwiching the image of $A(1/p)$. Scaling proves the general case.
+
+Let $I_i,O_i$ denote the input and output spaces of the two maps. Given $N_p^R(A)\le1$, insert the two final $S_{2q}(R)$ unit weights into $A$ to form $A'$. Then $\F_\delta^R(A')\le1$ by H\"older. Act first by $T_1$ and apply the first inequality to $T_2$ with auxiliary space $R\otimes O_1$. It remains to show
+\[
+ \norm{\ell\,T_1(A')r}_p\le C_{p,q}(T_1)
+\]
+for $S_{2/\delta}(R\otimes O_1)$ unit weights $\ell,r$, suppressing identity maps. By polar decomposition and approximation take the weights positive definite. Put $s_0=1/\delta$, $e=(\Tr_{O_1}\ell^{2s_0})^{1/(2s_0)}$ and similarly $f$ from $r$. Since $\norm{eA'f}_p\le1$, the second inequality gives $T_1(eA'f)=cZd$, now with $c,d$ acting on $R\otimes I_2$.
+
+The key estimate is $\norm{\ell e^{-1}c}_{2s_0}\le1$. We may take $c\ge0$ by moving its polar part into $Z$. Interpolate $\ell^{s_0 z}e^{-s_0 z}c^{s_0 z}$ on the joint space. At $\Re z=0$ it is contractive. At $\Re z=1$ its squared HS norm is $\Tr_{R I_2} c^{2s_0}\le1$: the partial trace over $O_1$ gives $e^{2s_0}$, canceling the two powers of $e$. The estimate follows at $z=1/s_0$, and the adjoint argument gives $\norm{df^{-1}r}_{2s_0}\le1$. H\"older with $1/p=1/q+1/s_0$ finishes the upper bound.
+
+For the reverse, tensor two near-extremal matrix tests. For unit input $N_p$ norms represent each by \eq{23} at $1/p$. The tensor of the $B$'s and their two marginals gives the same representation of the tensor input, of $N_p$ norm at most one. In the singular case regularize and compress back. Product weights give at least the product of output $N_q$ norms. Increasing product projections suffice in the infinite-dimensional limit, since every finite test can be approximated there. This argument uses auxiliary weights throughout and does not prove general same-side ordinary multiplicativity.
+\end{proof}
+
+\Needspace{9\baselineskip}
+\section{Endpoint limits and full-range estimates}\label{sec:bounds}
+
+\subsection{Pure inputs at the trace-class edge}\label{sec:endpoints}
+
+We recover the pure Gaussian comparison by taking the crossing theorem to the boundary. The small parameter is the reciprocal-exponent gap from trace class, not the energy of the input. To control that limit put
+\[
+ a_r=\min(1,r/2^{r-1}),\qquad A_r=\max(1,r/2^{r-1}).
+\]
+Then $a_r v^{r-1}\le d_r(v)\le A_r v^{r-1}$. Indeed the logarithmic derivative of $d_r(v)/v^{r-1}$ multiplied by $v$ is $rv/(v+h_r(v))-(r-1)$, of constant sign since $h_r(v)/v$ lies between $1$ and $1/(r-1)$. Evaluate at $1$ and at infinity. For the ratio bound use Lemma~\ref{lem:secant}: $v h_r'(v)-h_r(v)$ is positive below two and negative above two, and the endpoint ratios are $1$ and $1/(r-1)$.
+
+\begin{theorem}[Endpoint comparison]\label{thm:edge}
+For $2\le s\le\infty$ and a square channel \eq{1},
+\[
+ M_{1,s}(X,Y)=\sup_{V_0\ \mathrm{pure}}\norm{\rho_{X^\tp V_0 X+Y}}_s.
+\]
+For $D>0$ and finite $s\ge2$ this is also $\lim_{r\downarrow1} M_{r,s}(X,Y)$. No assertion of attainment is required.
+\end{theorem}
+\begin{proof}
+First suppose $D>0$ and $s<\infty$. Then $M_{1,s}\le M_{r,s}=G_{r,s}$ for $1<r<2$ by inclusion and \eq{9}. The above scalar bounds and $\det(X^\tp V X+Y)\ge D^2\det V$ imply that the Gaussian objectives tend to zero as $\det V\to\infty$, uniformly for $r$ sufficiently close to one. With bounded determinant every symplectic eigenvalue of $V$ stays bounded, since their product is $\sqrt{\det V}$ and each is at least one. Thus $L_r(V)\to1$ uniformly there, even for unbounded squeezing. Taking the limit gives the Gaussian supremum at $1\to s$, which cannot exceed $M_{1,s}$. Every Gaussian state is a displacement mixture of a pure Gaussian state: replace its Williamson eigenvalues by ones and add back the positive difference as classical noise. Output displacements preserve the norm, so convexity reduces the supremum to pure inputs.
+
+\step{Singular linear parts}
+For completeness, the edge comparison itself survives loss of rank, even though the adjacent $r>1$ norms then diverge. Fix $Y_\eta=Y+\eta I$ with $\eta>0$, and take invertible $X_n\to X$ with $(X_n,Y_\eta)$ CP, possible by strictness. Finite number-block pairings converge by Weyl inversion, so the limiting norm is at most the lower limit of these norms. Choose near-optimal pure covariances $V_n$ for the approximants. The matrices $M_n=X_n^\tp V_n X_n$ stay bounded: otherwise $Y_\eta>0$ forces the output determinant to diverge along a subsequence, contrary to the uniform positive vacuum test. Along a convergent subsequence let $M_n\to M$; then $M+\ii X^\tp\Omega X\succeq0$.
+
+For any $\epsilon>0$ there is a physical $V$ with $X^\tp V X\preceq M+\epsilon I$. To see this, split the domain into $(\ker X)^\perp\oplus\ker X$. The skew form vanishes on the second summand and across it. Take the Schur complement of the second diagonal block of $M+\epsilon I$; its real form $H$ satisfies $H+\ii X_0^\tp\Omega X_0>0$ for $X_0=X|_{(\ker X)^\perp}$. Transport $H$ to $\operatorname{ran}X$ using $X_0$, and extend it with zero cross terms and a sufficiently large multiple of the identity on the orthogonal complement. The resulting $V+\ii\Omega$ is positive by another Schur complement, and the first Schur inequality gives the desired domination. The zero-range case is immediate. Replacing $V$ by a pure Williamson minorant preserves the domination. Greater covariance is an added random displacement, so $L_s(M+\epsilon I+Y_\eta)$ is bounded by the pure-input supremum at $(X,Y_\eta)$. Send $\epsilon\downarrow0$ and use continuity. This bounds every subsequential limiting optimum and proves the comparison for $Y_\eta$. The pointwise additive-noise limit removes $\eta$.
+
+Finally, for any state $\sigma$, $\norm\sigma_\infty\le\norm\sigma_s\le\norm\sigma_\infty^{1-1/s}$. Taking suprema and letting $s\to\infty$ proves the corner assertion. Positivity reduction justifies using only states at the trace-class edge.
+\end{proof}
+
+For invertible $X$ define
+\[
+ P_*=\inf_{V_0\ \mathrm{pure}}\sqrt{\det(X^\tp V_0X+Y)},\qquad s=\alpha/\delta.
+\]
+\begin{corollary}[Quantitative comparison]
+Throughout $1<p<q<\infty$, for $D>0$,
+\begin{equation}
+ \left(a_p^{1/p}A_q^{-1/q}\frac{s^\alpha}{(1+s)^\beta}\right)^m D^{-\alpha}P_*^{-\delta}
+ \le G_{p,q}\le M_{p,q}\le 2^{m\delta}D^{-\alpha}P_*^{-\delta}.\tagg{27}
+\end{equation}
+\end{corollary}
+\begin{proof}
+The largest thermal eigenvalue is $2/(1+v)$, so Theorem~\ref{thm:edge} gives $M_{1,\infty}\le2^m/P_*$. Interpolate $1\to1$, $1\to\infty$ and $\infty\to\infty$ with weights $1/q,\delta,\alpha$, respectively. For the lower bound put $U_0=X^\tp V_0 X+Y$ and $V=V_0+sX\invT U_0 X^{-1}$. This covariance is physical, the output is $(1+s)U_0$ and $\det V\ge s^{2m}\det U_0/D^2$. Apply the scalar bounds preceding Theorem~\ref{thm:edge} to \eq{3} and take a minimizing sequence for $P_*$. The infimum need not be attained.
+\end{proof}
+
+\subsection{Exact leading order at large noise}\label{sec:large}
+
+\begin{theorem}\label{thm:large}
+Fix $D>0$, $Y_0>0$ and $1<p<q<\infty$. With $k_{p,q}=2^\delta p^{1/p}q^{-1/q}\alpha^\alpha\delta^\delta/\beta^\beta$, as $t\to\infty$ one has
+\begin{equation}
+ M_{p,q}(X,tY_0)\sim G_{p,q}(X,tY_0)\sim
+ k_{p,q}^m D^{-\alpha}\det(tY_0)^{-\delta/2}.\tagg{28}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The lower bound follows from \eq{3} with $V=(\alpha/\delta)tX\invT Y_0X^{-1}$, physical for all large $t$. For the upper bound use a measurement and preparation representation. Relative to $\mu$, the density $g_M(u)=2^m(\det M)^{-1/2}e^{-u^\tp M^{-1}u}$ has Fourier transform $e^{-M[z]/4}$. Let $P_u$ be the displaced vacuum with characteristic function $e^{\ii u^\tp z-|z|^2/4}$. The Weyl formula gives $\int P_u\dm(u)=I$ weakly and the Fourier transform of $Q_A(u)=\Tr AP_u$ is $\chi_A(z)e^{-|z|^2/4}$. For $A\ge0$ Jensen gives $\norm{Q_A}_{L^p}\le\norm A_p$. Duality gives the positive $L^q\to S_q$ contraction $f\mapsto\int f(u)P_u\dm(u)$.
+
+For $M=tY_0-X^\tp X-I>0$ the channel is exactly measurement by $Q$, pushforward under $u\mapsto X^\tp u$, convolution with $g_M$, and preparation. This follows by multiplying the Fourier factors. Pushforward of a density costs $D^{-\alpha}$ on $L^p$. We show directly that convolution by $g_M$ has $L^p\to L^q$ norm $k_{p,q}^m(\det M)^{-\delta/2}$, so replacing $M$ by $tY_0$ changes the resulting bound by a factor tending to one.
+
+\step{Classical Gaussian comparison}
+Linear substitution reduces to $M=I$ with the stated determinant factor. Put $s=\alpha/\delta$, $f_0=g_{sI}$, $h_0=g_{(1+s)I}^{q-1}$. Normalize $f_0(x)g_I(y-x)h_0(y)$ to a joint Gaussian probability. Its marginals are proportional to $f_0^p$ and $h_0^{q'}$, using $1+(1+s)/(q-1)=s/(p-1)$. After standardizing the marginals, each coordinate pair has squared correlation $(p-1)(q'-1)$: the precision matrix up to a common scalar has diagonal entries $1+1/s$, $1+(q-1)/(1+s)$ and off-diagonal $-1$. Thus the joint covariance $C$ satisfies $C\preceq\diag(pI,q'I)$.
+
+For such a Gaussian pair $(U,V)$ with standard marginals we claim $\E F(U)H(V)\le\norm F_p\norm H_{q'}$ in marginal norms. Let $P_t f(x)=\E f(e^{-t}x+\sqrt{1-e^{-2t}}Z)$ with $Z$ standard normal, and $u_i=r_i^{-1}\log P_t f_i^{r_i}$, where $(f_1,f_2)=(F,H)$ and $(r_1,r_2)=(p,q')$. Start with smooth bounded functions with bounded derivatives and positive lower bounds. Differentiation and Gaussian integration by parts give
+\[
+ \partial_t u_i=(\Delta-x\cdot\nabla)u_i+r_i|\nabla u_i|^2.
+\]
+In the expectation of $e^{u_1(U)+u_2(V)}$, integration by parts in the joint Gaussian cancels the Laplacians and gives derivative
+\[
+ \E e^{u_1+u_2}\ip{\nabla u}{(\diag(r_1 I,r_2 I)-C)\nabla u}\ge0
+\]
+with the two gradients stacked. Let $t\to\infty$ and then use $L^{r_i}$ approximation, a pointwise subsequence and Fatou for arbitrary nonnegative functions. Applying this comparison to $f/f_0,h/h_0$ in the standardized variables proves that $f_0,h_0$ attain the bilinear convolution norm. Since $g_I*f_0=g_{(1+s)I}$ and $\norm{g_{aI}}_r=2^{m/r'}r^{-m/r}a^{-m/r'}$, the ratio is exactly $k_{p,q}^m$. This completes the upper bound.
+\end{proof}
+
+\Needspace{9\baselineskip}
+\section{Entropy limits and independent inputs}\label{sec:entropy}
+
+\subsection{A relaxed tangent at trace class}
+
+Write $S_r(\rho)=\log\Tr\rho^r/(1-r)$. Positivity and homogeneity give an exact R\'enyi formulation of the product-input norm:
+\begin{equation}
+ \log\B=\sup_{\rho_j}\left\{\sum_j\alpha_j S_{p_j}(\rho_j)-\beta S_q(\Psi(\rho_1,\ldots,\rho_k))\right\},\tagg{29}
+\end{equation}
+where all inputs are states. Differentiating a single value in this formula is not the same as differentiating the supremum.
+
+For one invertible block set $\alpha=a t$, $\beta=c t$, $0<a\le c$, with associated exponents $p(t),q(t)$. In the notation of \eq{16}, let $H_X,H_Y$ denote label entropies and set
+\[
+ E_f=D_{\rm KL}(P\Vert P_X T),\qquad E_r=D_{\rm KL}(P\Vert P_Y D T),
+\]
+where $D_{\rm KL}(P\Vert Q)=\sum P\log(P/Q)$ and $D T$ is the normalized reverse kernel. Then
+\begin{equation}
+ \lim_{t\downarrow0}\frac{\log M_{p(t),q(t)}}{t}
+ =\lim_{\epsilon\downarrow0}\sup_{\text{bases},P:\ E_f\le\epsilon}\{aH_X-cH_Y\}.\tagg{30}
+\end{equation}
+Indeed \eq{16} divided by $t$ maximizes the expression in braces minus $E_f/t$. Since $H_X-H_Y=E_f-E_r-\log D$, the contribution with $E_f\ge\epsilon$ tends uniformly to minus infinity. Conversely testing $E_f\le t^2$ loses at most $t$. The constrained suprema are bounded above by $a\epsilon-a\log D$ and have a uniform finite lower bound: use one pure Gaussian input basis vector and condition its output eigenvalue law on increasing finite subsets. The forward relative entropy is minus the log retained mass and the marginal entropy converges, by the thermal spectrum. This proves \eq{30} without exchanging an infinite-dimensional supremum and a derivative.
+
+At a fixed state of finite entropy $S_r\to S$ as $r\downarrow1$, by summing $0\le(1-u^{r-1})/(r-1)\le-\log u$ against its spectrum. Thus each input with finite input and output entropies gives a lower bound $a S(\rho)-c S(\Phi\rho)$. When $a=c$, the upper bound $-a\log D$ is sharp by high-temperature Gaussian inputs. Indeed the one-mode entropy is
+\[
+ s(v)=\tfrac{v+1}2\log\tfrac{v+1}2-\tfrac{v-1}2\log\tfrac{v-1}2=\log(ev/2)+o(1),
+\]
+so the output minus input entropy for covariance $uI$ tends to $\log D$ as $u\to\infty$. The same conclusion holds if $\alpha/t,\beta/t\to a$ with $p<q$ throughout, by $M_{p,q}\le M_{p,p}$ and fixed-input lower bounds. For $a<c$ the elimination of the relaxation in \eq{30} is a different question.
+
+\subsection{A sharp Shannon inequality}
+
+\begin{theorem}\label{thm:shannon}
+For the invertible-block data of Section~\ref{sec:BL}, let $B=\Psi(\rho_1,\ldots,\rho_k)$ for independent input states of finite mean total number. For any $c_j>0$, $\sum c_j=1$,
+\begin{equation}
+ \begin{aligned}
+ S(B)&\ge\sum_j c_j\big(S(\rho_j)+\log D_j\big)-m\sum_j c_j\log c_j,\\
+ e^{S(B)/m}&\ge\sum_j D_j^{1/m} e^{S(\rho_j)/m}.
+ \end{aligned}\tagg{31}
+\end{equation}
+The first additive constant is sharp for each fixed set of weights.
+\end{theorem}
+\begin{proof}
+The two forms are equivalent by the scalar log-sum variational formula. We give a finite-increment proof of the first; it avoids entropy derivative assumptions on the inputs.
+
+\step{Information loss under a channel}
+For the displacement ensembles used below, the entropy gain of mixing, $S(\bar\sigma)-\E S(\sigma_x)$, cannot increase after the channel. We supply the argument and its limiting details. In finite dimension, for positive definite matrices,
+\[
+ D(A\Vert B)=\Tr A(\log A-\log B)
+ =\ip{\sqrt A}{-\log(L_B R_A^{-1})\sqrt A}_{\rm HS},
+\]
+where $L,R$ denote commuting left and right multiplication. If $A=\sum A_i$, $B=\sum B_i$, the map $U(Z)_i=ZA^{-1/2}A_i^{1/2}$ is isometric, sends $\sqrt A$ to $(\sqrt{A_i})_i$, and satisfies $U^*\diag(L_{B_i}R_{A_i}^{-1})U=L_B R_A^{-1}$. The compression inequality $-\log(U^*HU)\preceq U^*(-\log H)U$ follows from
+\[
+ -\log x=\int_0^\infty\big((x+t)^{-1}-(1+t)^{-1}\big)\dd t
+\]
+and the inverse Schur complement inequality. Hence $D(\sum A_i\Vert\sum B_i)\le\sum D(A_i\Vert B_i)$. Regularization handles kernels with value infinity if support inclusion fails. Partial trace tensored with the maximally mixed state is averaging conjugations by finite clock and shift unitaries on the discarded space (first dephase and then cycle). It therefore does not increase $D$. Every finite channel is an isometry followed by partial trace: decomposing its positive Choi matrix into rank-one terms and reshaping gives Kraus operators whose stacked column is isometric by trace preservation. Isometries preserve $D$, so applying the contraction to $\sum p_i D(\sigma_i\Vert\bar\sigma)$ gives the required mixing inequality.
+
+\step{Finite-energy passage}
+A $d$-mode state of mean total number at most $E$ has entropy at most $d\log(e(1+E/d))$. Dephasing in the number basis increases entropy by scalar concavity and the doubly stochastic change of basis, and comparison by classical relative entropy with the product geometric law of mean $E/d$ proves the bound. Entropy is trace-norm continuous under this common energy bound. Indeed projection at total number $n$ leaves tail mass $u\le E/(n+1)$. Pinching into head and tail increases entropy by at most the binary entropy $h(u)$. For the lower inequality use the random sign unitary representation and concavity; for the upper, split each spectral vector into its two projected branches. The entropy of a pure-state mixture is bounded by the entropy of its labels, since the Gram matrix has the same nonzero spectrum and its diagonal consists of the probabilities. The increase is thus at most $\sum p_i h(u_i)\le h(u)$. Concavity itself follows by taking the eigenbasis of the mixture and using scalar concavity and dephasing. The tail entropy contribution is bounded by $ud\log(e(1+E/(ud)))\to0$. Finite-head continuity now suffices.
+
+Compress input and output separately to number blocks, resetting escaped probability to the vacuum. This is trace preserving, does not increase energy, and costs at most $2\sqrt u+2u$ in trace norm by factoring the off-diagonal blocks through the square root of the state. A fixed Gaussian channel sends energy-bounded sets to energy-bounded sets by the linear second-moment transformation in \eq{1} (equivalently, by differentiating the characteristic functions twice at zero). Thus finite ensembles pass to the limit through finite channels. Approximate the Gaussian displacement variable by bounded finite-valued variables in mean square. Strong continuity of displacements gives convergence of averaged states in trace norm, their energies stay bounded, and each branch below has constant input and output entropy. This proves the stated information loss for these ensembles.
+
+\step{Correlated displacement increments}
+Set $U_j=c_j X_j\invT X_j^{-1}$, $A_j(t)=N_{tU_j}\rho_j$, and $B(t)=N_{tI}B=\Psi(A_1(t),\ldots,A_k(t))$. Displace the output by $W(d)$ with $-\Omega d$ a centered real Gaussian of covariance $hI/2$. The same displacement is produced by simultaneous input Weyl parameters
+\[
+ d_j=c_j\Omega^{-1}X_j\invT\Omega d,
+\]
+since $\sum d_j^\tp\Omega X_j=d^\tp\Omega$. The marginal mean labels $-\Omega d_j$ have covariance $c_j h U_j/2$. Information loss, followed by subadditivity of entropy for the averaged joint input, gives
+\begin{equation}
+ S(B(t+h))-S(B(t))\le\sum_j\big[S(A_j(t+c_j h))-S(A_j(t))\big].\tagg{32}
+\end{equation}
+Subadditivity follows by dephasing in marginal eigenbases and using classical subadditivity. Integrate \eq{32} from zero to $T$, divide by $h$ and send $h\downarrow0$. Continuity yields
+\[
+ S(B(T))-\sum_j c_j S(A_j(T))\le S(B)-\sum_j c_j S(\rho_j).
+\]
+No differentiation of the entropy of a possibly singular state has been used.
+
+\step{Asymptotic constant}
+For any fixed finite-energy input and $U>0$,
+\[
+ S(N_{tU}\rho)=m\log(et/2)+\tfrac12\log\det U+o(1).
+\]
+Reduce to $U=\bigoplus u_j I_2$ by a fixed symplectic substitution, preserving finiteness of energy. For the upper bound each mean photon number increases by $tu_j/2$; use the geometric entropy bound mode by mode. For the lower bound, when $tU>2I$, the representation in Section~\ref{sec:large} for $X=I$ mixes displacements of the Gaussian state of covariance $tU-I$ against the measurement distribution. Concavity and the expansion of $s(v)$ give the same leading terms. Continuous mixtures obey the same inequality by Jensen in the eigenbasis of the average. Insert the asymptotic in the previous display and use $\tfrac12\log\det U_j=m\log c_j-\log D_j$ to get \eq{31}. Finally take input covariances $T U_j$, with output $TI+Y$, and let $T\to\infty$ to see sharpness.
+\end{proof}
+
+The fixed-state first-order term in \eq{29} for $\alpha_j=c_j\beta$ involves exactly this Shannon functional. This observation alone does not justify an exchange of the norm supremum with the entropy limit.
+
+\Needspace{9\baselineskip}
+\section{Gaussian optimization and second-order tests}\label{sec:Hess}
+
+The preceding global certificates used a necessary condition at an \emph{unknown global maximizer} of a compact problem. This section studies a different question: how much can be proved by expanding at a \emph{specified Gaussian candidate}? Even a sign bound in every degree is only a second-order test. The distinction is particularly relevant away from the crossing region.
+
+\subsection{Logarithmic derivatives}
+
+For $A=\diag(d_i)>0$ on a finite-dimensional space and $H=H^*$ put $Z_r=\Tr A^r$ and
+\[
+ g_{r,A}(H)=\frac{\Tr A^{r-1}H}{Z_r},\qquad
+ \mathfrak d_{r,A}(H)=\frac{\D_{r,A}(H)}{Z_r},\qquad
+ Q_{r,A}(H)=\mathfrak d_{r,A}(H)-r|g_{r,A}(H)|^2.
+\]
+The first and second derivatives of $\log\norm{A+tH}_r$ at zero are $g_{r,A}(H)$ and $Q_{r,A}(H)$, by the finite spectral calculation of Section~\ref{sec:filter}. We use the complex extension of the weighted squared length $\mathfrak d$ and the linear extension of $g$. The logarithmic Hessian of the norm ratio on self-adjoint directions is the output $Q$ minus the input $Q$. The radial direction has $g(A)=1$ and $Q(A)=-1$.
+
+For $r>2$ the formula holds on self-adjoint HS paths in infinite dimension, with the absolute-value Schatten norm even for indefinite perturbations. To prove this let $f(t)=|t|^r$. On a compact interval containing all spectra along a bounded path, approximate $f''$ uniformly by polynomials, integrating twice from zero. The resulting polynomials have no constant or linear term, so their traces and first two derivatives are computed by cyclicity and the divided differences of the first derivative. An error $\epsilon$ in the second derivative of the scalar function bounds the trace second derivative error by $\epsilon\norm H_2^2$, since the divided differences are bounded by the derivative supremum. The corresponding first and zeroth errors are bounded by $\epsilon\norm{A+tH}_2\norm H_2$ and $\epsilon\norm{A+tH}_2^2/2$. These estimates apply to differences of approximants and to the limiting spectral formulas. Uniform convergence proves the assertion. For exponents below two a separate argument is needed.
+
+\subsection{All Gaussian covariances for scalar noise and orthogonal mixing}
+
+\begin{proposition}\label{prop:gauss}
+Let $X=\sqrt g\,O$, $O$ real orthogonal, $Y=yI$ satisfy \eq{1}. If $2<p<q$ and $y\ge g>0$, the unique centered Gaussian optimizer is $vI$, with
+\begin{equation}
+ w=gv+y,\qquad g h_p(v)=y+h_q(w),\qquad v>1.\tagg{33}
+\end{equation}
+For $1<p<q<2$ and $y\ge1$ the same Gaussian optimization follows by applying this result to $\widehat\Phi$ at $q'\to p'$. If its input and output variances are $v_*,w_*$, the original variances are $h_{p'}(w_*),h_{q'}(v_*)$.
+\end{proposition}
+\begin{proof}
+Write $l_i$ for the ordinary eigenvalues of $V$, $v_j$ for its symplectic eigenvalues and $w_j$ for those of the output. The vector of $\log v_j$ repeated twice is majorized by $(\log l_i)$. In fact the singular values of $V^{1/2}\Omega V^{1/2}$ are the repeated $v_j$. Taking operator norms on each exterior power and using submultiplicativity gives the ordered partial product inequalities, with equality at full degree. Convex sums respect majorization: for a decreasingly ordered vector $x$, $\sum_i(x_i-t)_+=\max_k(\sum_{i\le k}x_i-kt)$ including $k=0$; integrate against the second derivative of the convex function. Apply this to $\log(ge^z+y)$ to obtain
+\[
+ \sum_j\log w_j=\tfrac12\log\det(gO^\tp V O+yI)\ge\sum_j\log(gv_j+y).
+\]
+Put $\varphi_r(u)=\log d_r(u)/r$. For $r>2$, $h_r'(1+)=0$ and $h_r''>0$ on $u>1$. The function $x\mapsto\varphi_p((e^x-y)/g)$ is strictly concave on $x\ge\log(g+y)$: its derivative is $(u+y/g)/(u+h_p(u))$ for $u=(e^x-y)/g$. The derivative of this quotient in $u$ has sign given by $h_p(u)-y/g-(u+y/g)h_p'(u)$, strictly decreasing from $1-y/g\le0$. In contrast $x\mapsto\varphi_q(e^x)$ is increasing and strictly convex since $h_q(u)/u$ decreases. Note $g+y\ge1$ by the vacuum output condition. With $\bar x=m^{-1}\sum\log(gv_j+y)$ two applications of Jensen bound the log ratio above by
+\[
+ m\big[\varphi_p((e^{\bar x}-y)/g)-\varphi_q(e^{\bar x})\big].
+\]
+The bracket is strictly concave, has positive right derivative at the left endpoint (the first derivative contribution is at least one and the second less than one), and tends to minus infinity. Its unique stationary point gives \eq{33}, realized by $V=vI$. Equality forces all $v_j$ equal and, by strict convexity in the majorization step, all $l_i$ equal as well. The low-side statement follows from the Gaussian two-test formulation, exchanging the best responses under \eq{5}. The adjoint parameters there are $1/g,y/g$.
+\end{proof}
+
+\subsection{An all-degree quadratic criterion}
+
+For $r>2$, $u>1$, define
+\[
+ x_u=\arccoth u,\qquad \lambda_u=e^{-2x_u},\qquad s_{r,u}=\frac{2}{u+h_r(u)},
+\]
+\[
+ C_{r,u}(k)=\frac{\sinh((r-1)k x_u)}{\sinh(k x_u)}\quad(k\ne0),\qquad C_{r,u}(0)=r-1.
+\]
+At \eq{33} abbreviate $C_p=C_{p,v}$, $C_q=C_{q,w}$ and similarly $s_p,s_q$. These single-index symbols refer to the spectral weights only.
+
+\begin{theorem}[Quadratic test]\label{thm:quad}
+In the high-side setting of Proposition~\ref{prop:gauss}, a sufficient condition for nonpositive second derivative of the log ratio at $\rho_{vI}$ along every self-adjoint HS direction is
+\begin{equation}
+ \boxed{C_p(1)^2\le (p-1) A_q},\qquad A_q=\frac{1-\lambda_w^{q-1}}{1-\lambda_w}.\tagg{34}
+\end{equation}
+Here $A_q$ denotes only the indicated weight, not the scalar bound of Section~\ref{sec:endpoints}. If the normalized adjoint in the low-side case satisfies this high-side condition, the corresponding conclusion holds on all self-adjoint trace-class directions preserving positivity for small perturbations of both signs. In particular it holds for finite number-block directions.
+\end{theorem}
+\begin{proof}[Proof on the high side]
+For the thermal product $A=\rho_{uI}$ and complex amplitudes $z\in\C^m$ consider the displaced family and its factorial-normalized coefficients
+\[
+ F(z)=e^{s_{r,u}|z|^2}D(z)A D(z)^*,\qquad E_{ab}=\sqrt{a!b!}\,[z^a\bar z^b]F(z)
+\]
+with multi-indices $a,b$. Here $D(z)$ is the product displacement in complex coordinates. Formula \eq{2} with its phase factor gives $g_{r,A}(F(z))=1$, since the overlap decays by $e^{-2|z|^2/(u+h_r(u))}$. All coefficients except $E_{00}=A$ thus have zero gradient.
+
+\step{The Gram identity}
+Write $\lambda=\lambda_u$, $c=1-\lambda$, $s=s_{r,u}$. We claim
+\begin{equation}
+ \frac{\Tr A^{r-2} F(z)^*F(t)}{Z_r}
+ =\exp\left[\frac{c^2}{1-\lambda^r}(\bar z\cdot t+\lambda^{r-2}z\cdot\bar t)\right].\tagg{35}
+\end{equation}
+It suffices to compute in one mode. Normal ordering gives $F(z)=e^{(s-c)|z|^2}e^{cz a_0^*} A e^{c\bar z a_0}$ with annihilator $a_0$; this can be checked between the coherent vectors used below. Since $F(z)$ is self-adjoint, commuting the two middle exponentials in $F(z)F(t)$ gives a factor $e^{c^2\bar z t}$ and leaves, besides the original scalars,
+\[
+ e^{c(z+\lambda t)a_0^*} A^2 e^{c(\lambda\bar z+\bar t)a_0}.
+\]
+Move $A^2$ to the left, multiplying the creation parameter by $\lambda^{-2}$. The factorial moments of the geometric law give $\Tr(A^r e^{\xi a_0^*} e^{\eta a_0})/Z_r=e^{\xi\eta\lambda^r/(1-\lambda^r)}$. Substitution of $s-c=-c^2\lambda^{r-1}/(1-\lambda^r)$ gives \eq{35}. These operations are valid coefficientwise: each coefficient contains only ladder polynomials against exponential tails. The HS derivatives are also directly given by differentiating the displaced Gaussian characteristic function.
+
+Compare coefficients in \eq{35}. In the form $\Tr A^{r-2}H^*H/Z_r$ the $E_{ab}$ are orthogonal and have squared lengths $(c^2/(1-\lambda^r))^n\lambda^{(r-2)|b|}$, $n=|a|+|b|$. Their matrix entries connect number levels differing by $k=|a|-|b|$ (row minus column). The ratio of the row to column eigenvalues is $\lambda^k$, so replacing the column weight by the divided difference multiplies by $(1-\lambda^{(r-1)k})/(1-\lambda^k)$, with value $r-1$ at zero. Orthogonality is preserved and
+\begin{equation}
+ \mathfrak d_{r,A}(E_{ab})=\big(s/C_{r,u}(1)\big)^n C_{r,u}(k),\qquad
+ \frac{s}{C_{r,u}(1)}=\frac{c^2\lambda^{(r-2)/2}}{1-\lambda^r}.\tagg{36}
+\end{equation}
+Their span is dense in HS. On the Fourier side one gets a common Gaussian times polynomials. The highest-degree terms span the homogeneous monomials by the invertible linear substitution in the displacement phase; lower terms can be removed successively. If an $L^2$ function is orthogonal to all these polynomials times the Gaussian, the Fourier transform of its product with the Gaussian is entire, with all derivatives at zero vanishing, hence the function vanishes.
+
+\step{Mixing the degrees}
+By \eq{33}, $s_p=g s_q$ and $\Phi F_{\rm in}(z)=F_{\rm out}(\sqrt g\,U z)$ for a real orthogonal substitution $U$ on the amplitude coordinates. Indeed the phase labels transform by $X^\tp$ and differ from the amplitudes by a fixed scaled orthogonal map. At degree $n$ the induced coefficient matrix is $g^{n/2}$ times a unitary: on $(z,\bar z)$ the substitution is a unitary change of basis of the complexified real orthogonal matrix. Its action on factorial-normalized monomials is unitary by expanding the homogeneous inner-product kernel $\ip xy^n/n!$. There is no need for $U$ to be complex linear.
+
+In degree one \eq{36} is isometric under this action. For $r>2$, $C_{r,u}(k)$ increases with $|k|$ by monotonicity of $x\coth x$. Thus for $n\ge2$ the output-to-input squared form ratio is at most
+\begin{equation}
+ \begin{aligned}
+ \left(\frac{C_p(1)}{C_q(1)}\right)^n\frac{C_q(n)}{p-1}
+ &=\left(\frac{C_p(1)}{A_q}\right)^n
+ \frac{1-\lambda_w^{(q-1)n}}{(p-1)(1-\lambda_w^n)}\\
+ &\le\frac{C_p(1)^2}{(p-1)A_q}\le1.
+ \end{aligned}\tagg{37}
+\end{equation}
+Indeed $(1-t^{q-1})/(1-t)$ increases on $(0,1)$ and \eq{34} together with $C_p(1)\ge p-1$ gives $C_p(1)\le A_q$. The radial term has $Q=-1$ on both sides, and the remaining degrees are orthogonal with zero gradient. Density, HS continuity of the forms for exponents above two and $\norm{\Phi H}_2\le D^{-1/2}\norm H_2$ finish the proof.
+\end{proof}
+
+\subsection{Low-side duality and differentiability}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quad} on the low side]
+Write $A$ for the thermal input, $B=\Phi A$, and $A_\circ=A^{p-1}/\Tr A^{p-1}$, $B_\circ=B^{q-1}/\Tr B^{q-1}$. By \eq{7}, $\widehat\Phi(B_\circ)=A_\circ$. Reciprocal divided differences give
+\[
+ \mathfrak d_{p,A}(H)=\sup_{K\ne0}\frac{|\Tr K^*H/\Tr A A_\circ|^2}{\mathfrak d_{p',A_\circ}(K)}.
+\]
+Indeed for $T=\Tr A^{p-1}$, $Z=\Tr A^p$, the weights are $[d_i,d_j]_{p-1}/Z$ and $T^2/(Z[d_i,d_j]_{p-1})$. Weighted Cauchy--Schwarz and finite truncation prove the formula including infinite values. For $g_{p,A}(H)=0$ subtracting $g_{p',A_\circ}(K)A_\circ$ projects orthogonally in the dual form without changing the pairing, so zero-gradient tests suffice. The same holds on the output. As $\Tr B B_\circ=D^{-1}\Tr A A_\circ$, the transpose for these normalized pairings is precisely $\widehat\Phi$. Both maps preserve zero gradients. The high-side form contraction for $\widehat\Phi$ now gives the low-side contraction by the displayed supremum. Subtracting $g_{p,A}(H)A$ handles general directions, since the radial terms in the logarithmic difference cancel.
+
+We justify that the forms give derivatives despite small eigenvalues. Let $1<r<2$, $A\pm\epsilon H\succeq0$ with $H=H^*\in S_1$. Use
+\[
+ x^r=c_r\int_0^\infty\frac{x^2}{x+s}s^{r-2}\dd s,\qquad
+ c_r^{-1}=\int_0^\infty\frac{u^{r-2}}{1+u}\dd u,
+ \qquad R_t=(A+tH+sI)^{-1}.
+\]
+Use $x^2/(x+s)=x-s+s^2/(x+s)$ in differences only. Resolvent subtraction gives the exact trace remainder after the linear term $t\Tr(I-s^2R_0^2)H$ as $t^2s^2\Tr R_0 H R_t H R_0$. The absolute integral of the linear coefficient is bounded by $r\norm A_\infty^{r-1}\norm H_1$ by using $|H|$ against the positive derivative kernel. For $|t|<\epsilon/2$, $R_t\preceq2R_0$. At zero, spectral summation and symmetrization in $i,j$ give
+\[
+ c_r\int_0^\infty s^r\Tr R_0 H R_0 H R_0\dd s=\tfrac12 rZ_r\mathfrak d_{r,A}(H),
+\]
+since the symmetrized kernel is half the divided difference of $1-s^2/(x+s)^2$ after including $s^2$. The expression is finite: $H=A^{1/2}L A^{1/2}$ with $\norm L_\infty\le1/\epsilon$ by form order, and $[x,y]_{r-1}xy\le\max(x,y)^r$ gives a summable bound $2\norm L_\infty^2 Z_r$ on the unnormalized form. The resolvent derivatives $-R_t H R_t$ and $2R_t H R_t H R_t$ in the middle factor are also dominated under the integral. Indeed $\norm{R_t^{1/2}H R_t^{1/2}}_\infty\le2/\epsilon$ and the outer factors give an HS pairing of $R_t^{1/2}H R_0$ with itself up to these bounded insertions. Dominated convergence proves twice differentiability and the stated logarithmic formula. Positivity preservation applies the argument at the output too.
+\end{proof}
+
+\step{An analytic range for the quadratic test}
+At $g=1$, $y=4/3$ in Section~\ref{sec:coupled}, \eq{34} holds for $11/5\le p\le9/4$ and $q\ge3$. Indeed $h_p(v)\le v$ and \eq{33} imply $v>2$. Monotonicity in $x_v$ and $p$ gives
+\[
+ C_p(1)\le\tfrac{\sqrt3}2(3^{5/8}-3^{-5/8})<3\sqrt3/4<13/10,
+ \qquad A_q\ge1+\lambda_w>20/13
+\]
+using $3^5<2^8$ and $w>10/3$. Now $(13/10)^2<(6/5)(20/13)$. By duality this includes $(p,q)=(1.4,1.8)$, whose high-side indices are $(9/4,7/2)$. The test is unconditional as a second-order statement, but \eq{14a} and \eq{14b} are proved independently of it.
+
+\subsection{Exact compression formulas and numerical illustrations}\label{sec:checks}
+
+Finite calculations can test the transpose conventions, spectral signs and scale factors. They should not impose a false CCR at the last basis vector. Instead take unnormalized coherent vectors $|s))=\sum_n s^n\ket n/\sqrt{n!}$ (multi-index convention). Let $Az=((x_j+\ii y_j)/\sqrt2)_j$ in the real coordinates of Section~\ref{sec:setup}, and let $k=(u,v,s,t)$ be independent formal columns. For the generating matrix element $((u|\Phi(|s))((t|)|v))$ the input contributes the exponential of
+\[
+ t^\tp s+t^\tp AXz-s^\tp\bar A Xz-|Xz|^2/4
+\]
+by normal ordering. The output inversion gives the same calculation at $-z$. The resulting real Gaussian integral is
+\[
+ \frac{2^m}{\sqrt{\det H}}\exp\left(u^\tp v+t^\tp s+k^\tp C H^{-1}C^\tp k\right),
+ \qquad H=I+X^\tp X+Y,\quad C=\col(-A,\bar A,-\bar A X,AX).
+\]
+The transpose is bilinear, not Hermitian. If the quadratic exponent is $k^\tp M k/2$, the factorial-normalized coefficients satisfy
+\[
+ a_{n+e_i}=\frac{1}{\sqrt{n_i+1}}\sum_{j:n_j>0}M_{ij}\sqrt{n_j}\,a_{n-e_j}
+\]
+by differentiating the series. This generates entries of the actual double compression, without renormalizing lost output mass. The identity channel and the binomial pure-loss Kraus coefficients give independent tests of the entire finite tensor.
+
+The accompanying \texttt{verify.py} performs 142 deterministic checks in floating point. Table~\ref{tab:checks} gives selected diagnostics. For Theorem G with finite input support the identity $\norm{N_T A}_2^2=\ip A{N_{2T}A}$ needs only the input-block compression of $N_{2T}A$; there is no output-tail approximation in that identity. For a positive trace-one output $B$ compressed to $P$, the bound $\norm{B-PBP}_1\le u+2\sqrt u$ with $u=1-\Tr PBP$ follows by the same HS factorization as in Section~\ref{sec:entropy}. It is used for the smaller crossing tests. The fourth-moment calculations for $n$ levels use $4n$ Gauss--Hermite points per real coordinate: after removing the Gaussian weight the degree is at most $8(n-1)$ in each variable.
+
+\begin{table}[htb]
+\centering\small
+\caption{Selected finite diagnostics. The first four maxima are ratios to the corresponding sharp constants; the third includes the trace-tail bound.}\label{tab:checks}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Test & Sample or parameter & Value \\
+\midrule
+Additive noise, one mode & 1,008 input--exponent--noise choices & $0.999994608$\\
+Additive noise, two modes & 45 tests, $(t_1,t_2)=(0.07,1.1)$ & $0.67140429$\\
+Nonorthogonal crossing pair & 12 tests, input 2 and output 15 levels per mode & $0.96510913$\\
+Fourth moment & 50 mixed inputs, five weights & $0.79965507$\\
+General separation \eq{14b} & $p=3$, $q=4$, minimum slope gap & $0.05769003$\\
+Choi norm, two modes & Four levels per mode, lower bound & $0.7189129$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the nonorthogonal crossing example use $p=b=3/2$, $v=(1.65,2.45)$ and dual variances $(2.18,1.74)$. With diagonal covariances $V,W$ and split \eq{10}, solve \eq{11} by $X=(V+T_1)^{-1/2}R_{0.64}(W+T_2)^{1/2}$ and then form $Y$. For the general separation test take $v=(10,11)$, actual output $w=(11.6,12.8)$ and $O=R_{\pi/3}$ in Section~\ref{sec:arbitrary}. The finite calculations also check the two weighted intertwining matrices at $\varepsilon=0.003$. The Choi lower bounds at two, three and four levels per mode are approximately $0.596103,0.686951,0.718913$, below the exact $(6/7)^2$.
+
+In contrast, consider the four sets of channel and exponent data $(g,y,p,q)$ given by $(1,0.12,2.2,2.6)$, $(1.25,0.251,4,6)$, $(0.8,0.202,3,4)$ and $(0.53,0.5301,4,6)$. Choose the rotation so that the CP threshold is $0.9999y$. At the scalar thermal candidates the left-to-right ratios in \eq{34} are about $1.111,15.563,1.277,1.020$. In these tests positive power iterations on compressions do not produce a larger value than the thermal candidate within the numerical tolerance. This does not promote a failed sufficient criterion to a conclusion, even about all Gaussian states. The tests are finite diagnostics, not interval bounds or substitutes for the infinite-dimensional proofs.
+
+\Needspace{.6\textheight}
+\section{What remains open}\label{sec:open}
+
+For the ordinary norm in the crossing region, the problem reduces to the allocation \eq{13}; under strict CP and invertibility even the centered Gaussian pair is fixed. For general same-side data the allocation may require a negative matrix, and the two-ended comparison instead requires a separation of slopes. Neither limitation supplies a counterexample. Determining all same-side ordinary sharp values and proving or refuting their multiplicativity remain open beyond the established regions.
+
+There are three further distinctions. First, the Choi calculation fixes the matrix corner, not the interior matrix values or a complete family of optimal matrix witnesses. Second, the multi-input finiteness polytope \eq{15} is larger than the class with a sharp balanced H\"older split. General unbalanced sharp constants are not determined by the Shannon inequality. Third, the relaxed limit \eq{30} for $a<c$ need not follow from a statewise derivative argument; whether the relaxation can always be removed and a Gaussian extremum obtained is not settled here.
+
+Finally, neither singular nonattainment nor separation of the ordinary and matrix norms exhibits a non-Gaussian input beating the Gaussian supremum in the same problem. Whether such a strict excess occurs for an ordinary square Gaussian channel outside the regions proved here remains unresolved.
+
+\renewcommand{\refname}{References}
+\bibliographystyle{plain}
+{\def\markboth#1#2{}\bibliography{citation}}
+\end{document}
