@@ -85,7 +85,8 @@ for i,(field,label) in enumerate(areas.items()):
 <article id="{slug}"><h3><a href="../{slug}/">{e(zh[slug])}</a></h3>
 <p lang="en">{e(questions[p['url']]['question'])}</p>
 <footer><a href="../papers/{slug}.pdf">全文 PDF</a><a href="../theorems/#{slug}">主要结果</a><a href="../sources/#{slug}">文献来源</a><a href="#top">返回顶部</a></footer></article>'''
-save(Path('zh/index.html'),page+'\n</main></body></html>\n')
+from link_previews import enrich
+save(Path('zh/index.html'),enrich(page+'\n</main></body></html>\n','zh'))
 
 if args.root:
     f=args.root/'index.html'

@@ -7,6 +7,9 @@ base='https://gjf-web.github.io/Jinfu-Gu-Research/'
 def e(s):return esc(s or '')
 def write(name,s):
     f=Path(name)
+    if f.name == 'index.html':
+        from link_previews import enrich
+        s = enrich(s, f.parent.name)
     if f.exists() and f.read_text()==s:return
     if '--check' in sys.argv:raise ValueError(name)
     f.parent.mkdir(exist_ok=True)

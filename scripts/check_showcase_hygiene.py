@@ -77,7 +77,8 @@ def check_slug_sha256sums() -> tuple[int, int]:
             if not line:
                 continue
             expected, rel = line.split("  ", 1)
-            fp = ROOT / rel
+            # Bare names refer to this paper, even if the homepage has the same filename.
+            fp = (sf.parent if "/" not in rel else ROOT) / rel
             if not fp.is_file():
                 fp = sf.parent / rel
             if not fp.is_file():

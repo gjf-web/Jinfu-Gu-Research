@@ -82,7 +82,14 @@ print(len(index),'pages,',sum(bool(x['problem_labels']) for x in index),'labelle
 
 # Pin the comparison to the actual published commit even if a mutable tag moves.
 rev='7d43421b187f4221f5edbac4ebdc3d2b6f19f533'
-raw=subprocess.check_output(['git','show',rev+':evidence/manifest.json'])
+manifest = rev+':evidence/manifest.json'
+if subprocess.run(['git','cat-file','-e',manifest],stderr=subprocess.DEVNULL).returncode:
+    # A depth-one checkout lacks the historical object. Verify the same digest below.
+    from urllib.request import urlopen
+    with urlopen(f'https://raw.githubusercontent.com/gjf-web/Jinfu-Gu-Research/{rev}/evidence/manifest.json',timeout=30) as response:
+        raw=response.read()
+else:
+    raw=subprocess.check_output(['git','show',manifest])
 assert hashlib.sha256(raw).hexdigest()=='325b38f0568ade91e55b4ce3dfdb1a66261adf3e10f479a6305c9add0ea34fb9'
 old={x['slug']:x for x in json.loads(raw)}
 new={x['slug']:x for x in json.loads(P('evidence/manifest.json').read_text())}
