@@ -28,3 +28,11 @@ For pair decay faster than inverse distance squared, a deterministic constructio
 - **Scope & limits**: Phase 1 #076 Round 1 Lean 4.19.0 audit (7 modules, 16/16 standard axioms, zero sorry) checks main-paper Theorem 1 (constant 14, η > 2, bond dimension/bit-time scaling) with no BUG or GAP; Schatten-norm instantiation and MPO bit-cost accounting remain analytic.
 - **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/pi-lean-audit-20261230/076-long-range-gibbs`
 - **SHA-256 (`lean-audit.zip`)**: `d878a5b4af1c48af238debc8183b9a5fa58264b7d604a9d363a6569af469976a`
+
+<!-- external-citations -->
+## External citations & third-party checks
+
+- **Chronology:** Independent contemporaneous (Gu Dec 15–16 precedes Shmalo Dec 26)
+- [ylctql/long-range-thermal-mutual-information README.md#L33](https://github.com/ylctql/long-range-thermal-mutual-information/blob/204ac7d147de45b2923b5e73307338d12c5e1537/README.md#L33) (2026-12-26)
+- Register: https://gjf-web.github.io/Jinfu-Gu-Research/citations/#long-range-gibbs
+<!-- end external-citations -->

@@ -14,6 +14,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 PRIV_URL_RE = re.compile(r"https://(?:github\.com|gjf-web\.github\.io)/[^\"'\s<>)]*open-problems-and-solutions")
@@ -88,14 +89,53 @@ def check_slug_sha256sums() -> tuple[int, int]:
     return manifests, entries
 
 
+def check_sitemaps_and_citations() -> tuple[int, int]:
+    base = "https://gjf-web.github.io/Jinfu-Gu-Research/"
+    rj = json.loads((ROOT / "research.json").read_text(encoding="utf-8"))["records"]
+    live_slugs = {r["slug"] for r in rj}
+    live_urls = {base + s + "/" for s in live_slugs}
+
+    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    papers_locs = {
+        el.text.strip()
+        for el in ET.parse(ROOT / "papers.xml").findall(".//sm:loc", ns)
+        if el.text
+    }
+    if papers_locs != live_urls:
+        raise SystemExit(
+            f"papers.xml mismatch vs research.json: missing={len(live_urls - papers_locs)} extra={len(papers_locs - live_urls)}"
+        )
+
+    site_locs = {
+        el.text.strip()
+        for el in ET.parse(ROOT / "sitemap.xml").findall(".//sm:loc", ns)
+        if el.text
+    }
+    required_site = {base, base + "citations/", base + "featured/"} | live_urls
+    if not required_site.issubset(site_locs):
+        raise SystemExit(f"sitemap.xml missing {len(required_site - site_locs)} required URLs")
+
+    cit = json.loads((ROOT / "citations.json").read_text(encoding="utf-8"))
+    for slug in cit.get("protected_live_slugs", []):
+        if slug not in live_slugs or not (ROOT / slug / "index.html").is_file():
+            raise SystemExit(f"Protected externally cited slug missing or not live: {slug}")
+    for slug in cit.get("protected_arxiv_redirects", []):
+        p = ROOT / slug / "index.html"
+        if not p.is_file() or "https://arxiv.org/abs/" not in p.read_text(encoding="utf-8"):
+            raise SystemExit(f"Protected arXiv redirect stub missing or invalid: {slug}")
+    return len(papers_locs), len(site_locs)
+
+
 def main() -> None:
     n_json = check_root_json()
     n_bridge = check_bridge_score_free()
     n_scan, _ = check_public_leaks_and_links()
     n_man, n_ent = check_slug_sha256sums()
+    n_papers_xml, n_site_xml = check_sitemaps_and_citations()
     print(
         f"OK: showcase hygiene passed ({n_json} root JSON, {n_bridge} score-free bridge records, "
-        f"{n_scan} public files scanned with 0 leaks/0 private URLs, {n_man} SHA256SUMS / {n_ent} files verified)."
+        f"{n_scan} public files scanned with 0 leaks/0 private URLs, {n_man} SHA256SUMS / {n_ent} files verified, "
+        f"papers.xml={n_papers_xml}, sitemap.xml={n_site_xml})."
     )
 
 

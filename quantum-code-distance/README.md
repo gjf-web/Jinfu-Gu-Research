@@ -28,3 +28,11 @@ The limiting upper relative distance is below 0.316985 for exact binary codes of
 - **Scope & limits**: Phase 1 #065 Round 1 Lean 4.19.0 audit (12 modules, 80/80 standard axioms, zero sorry) closes the locked 7-page manuscript §§1–5 main theorem Shadow.Pulse.quantum_code_distance: for every sequence of binary quantum codes with K > 1 and n → ∞, limsup d/n < 0.316985, with no extra Saddle/Certificate/padding hypotheses. Does not cover §6 diagnostics, extensions, or optimality.
 - **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/pi-lean-audit-20261230/065-quantum-code-distance`
 - **SHA-256 (`lean-audit.zip`)**: `b19d23e36718aa67f753cac05bb8d049a7541ca38c8dcbbe9c6af9c8e2a85aa5`
+
+<!-- external-citations -->
+## External citations & third-party checks
+
+- **Chronology:** Gu first (cited in bibliography)
+- [MajesticMug/qubit-distance-lean main.tex#L1059](https://github.com/MajesticMug/qubit-distance-lean/blob/4489d936140fa414764d0c60c279e61b9b0425c7/papers/10-quantum-distance/source/main.tex#L1059) (2026-12-27)
+- Register: https://gjf-web.github.io/Jinfu-Gu-Research/citations/#quantum-code-distance
+<!-- end external-citations -->

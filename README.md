@@ -1,5 +1,7 @@
 # Jinfu Gu | Research papers
 
+[External citations & third-party checks](https://gjf-web.github.io/Jinfu-Gu-Research/citations/)
+
 [Five result chronologies and the A43 citation · 五项成果时间证据与外部引用](https://gjf-web.github.io/Jinfu-Gu-Research/priority/) · [JSON](https://gjf-web.github.io/Jinfu-Gu-Research/priority/records.json)
 
 [Public version evidence · 逐篇证据包](https://gjf-web.github.io/Jinfu-Gu-Research/evidence/) · [Manifest](https://gjf-web.github.io/Jinfu-Gu-Research/evidence/manifest.json) · [Releases](https://github.com/gjf-web/Jinfu-Gu-Research/releases)

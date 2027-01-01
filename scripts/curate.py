@@ -31,9 +31,15 @@ selected={
         'gaussian-block-threshold':'Exact minimum joint copy block size 2m - 1 for energy-uniform tomography of centred m-mode Gaussian states, with matching converse and adaptive attainability.',
         'block-state-recovery':'Optimal worst-case query complexity for unknown state recovery from exact block encodings via a positive spectral filter and matching hidden-set lower bound.',
         'long-range-ground-state':'Deterministic polynomial-bit-time MPS construction for unique gapped ground states of 1D power-law spin chains with decay exponent above two.'
+    },
+    'Externally cited and third-party checked':{
+        'two-copy-estimation':'Formally recognized by OpenRSI Physics Commons (PC-090531, challenge #10748) as the earliest negative resolution (13 Dec 2026).',
+        'hamiltonian-learning':'Tracked by open_quantum_problems (OQP A52); 18 Dec review found Gu predates external work with no substantive proof gap.',
+        'long-range-gibbs':'Credited in ylctql/long-range-thermal-mutual-information (15-16 Dec 2026) for independent flat-cut bounds and 3D radial transition.',
+        'shallow-scrooge':'Explicitly cited by Kuprel/oqm-a43 (Sections 2-3, 13 Dec 2026) and noted as predating OQP issue #143.'
     }}
 def page(route,title,desc,body):
-    nav=''.join(f'<a href="../{r}/">{v}</a>' for r,v in [('featured','Selected papers'),('origins','Problem sources'),('timeline','Timeline'),('evidence','Version evidence'),('cite','Cite')] if route!=r)
+    nav=''.join(f'<a href="../{r}/">{v}</a>' for r,v in [('featured','Selected papers'),('citations','External citations'),('origins','Problem sources'),('timeline','Timeline'),('evidence','Version evidence'),('cite','Cite')] if route!=r)
     write(route+'/index.html',f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} | Jinfu Gu</title>
 <link rel="canonical" href="{base}{route}/"><meta name="description" content="{e(desc)}">
@@ -83,7 +89,7 @@ for group,works in selected.items():
 <small>{by(p)}</small><p><b>{e(p['question'])}</b></p><p>{e(why)}</p>
 <details><summary>Result, scope and verification</summary><p>{e(p['result'])}</p>{limits(p)}</details>{links(p)}</article>'''
 write('featured.json',dump({'selection':'Editorial reading list. No ranking or priority claim.','records':cards}))
-page('featured','Selected papers','Twelve flagship entry points across entanglement, quantum codes, many-body physics, tomography and algorithms.',body)
+page('featured','Selected papers','Sixteen flagship and externally cited entry points across entanglement, quantum codes, many-body physics, tomography and algorithms.',body)
 body='''<p lang="zh-Hans">引用具体成果时请使用该篇的 BibTeX，保留原作者顺序。只有使用整个目录时才引用数据集。</p>
 <h2>Research catalogue</h2><p>Jinfu Gu, <i>Jinfu Gu Research: Quantum Problems and Preprint Catalogue</i>. GitHub. Include your access date or a commit permalink.</p>
 <footer><a href="../CITATION.cff">CITATION.cff</a><a href="../catalogue.bib">Catalogue BibTeX</a><a href="../archive.bib">All paper citations</a></footer>

@@ -28,3 +28,12 @@ Two square-region families violate the entropy component of the joint shallow-ci
 
 - 2-page technical note refuting only a boundary min-entropy floor clause; core relative moment question remains open. No Lean 4 formalization or `checks.zip`.
 <!-- end editorial-note -->
+
+<!-- external-citations -->
+## External citations & third-party checks
+
+- **Chronology:** Gu first (explicitly cited; predates OQP issue #143)
+- [Kuprel/oqm-a43 README.md#L143](https://github.com/Kuprel/oqm-a43/blob/3d4d70106365b8e8f740c9dfeb4917f57b81da9a/README.md#L143) (2026-12-13)
+- [jpbruneton/open_quantum_problems 2026-12-18 review#L239](https://github.com/jpbruneton/open_quantum_problems/blob/5cea5348cc38289395b6aafa0fcd42eaf1c030f4/docs/reviews/2026-12-18-literature-update.md#L239) (2026-12-18)
+- Register: https://gjf-web.github.io/Jinfu-Gu-Research/citations/#shallow-scrooge
+<!-- end external-citations -->

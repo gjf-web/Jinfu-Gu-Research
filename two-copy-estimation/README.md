@@ -20,3 +20,13 @@ A two-parameter model at the maximally mixed state in dimension eight has a stri
 A two-parameter model at the maximally mixed state in dimension eight has a strict one-copy gap and exact two-copy equality for the same cost matrix. A classical register changes the supporting Fisher objective alongside a spin-3/2 probe.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#two-copy-estimation) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#two-copy-estimation) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+<!-- external-citations -->
+## External citations & third-party checks
+
+- **Chronology:** Gu first (formally confirmed by third party)
+- [OpenRSI Physics Commons PC-090531 problem page](https://openrsi.foundation/openrsi-physics/commons/p/PC-090531/) (2026-12-23)
+- [Third-party priority challenge #10748 (hmyuuu)](https://github.com/OpenRSI-Foundation/physics-commons/issues/10748) (2026-12-27)
+- [Platform acceptance comment #8128102257](https://github.com/OpenRSI-Foundation/physics-commons/issues/10748#issuecomment-8128102257) (2026-12-27)
+- Register: https://gjf-web.github.io/Jinfu-Gu-Research/citations/#two-copy-estimation
+<!-- end external-citations -->

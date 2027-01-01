@@ -29,3 +29,12 @@ Two predetermined forward evolution times suffice for simultaneous estimation of
 - **Scope & limits**: Partial Lean 4.19.0 audit (92 module(s), 240 checked declarations) checks selected main-text lemmas while leaving remaining steps analytic. Exact scope and remaining gaps: 定理 2 逆界已在自适应测量树上独立证明。定理 3 已从局部强度推出双时长协议的误差、失败率与多项式查询时间上界。初始化在所有记录上与有理实现等价，已核行列式递推的整除、运算数及中间位长。整数调度、阈值取整及所有记录上的反馈、角度、切片数和容差已核。已核固定角度旋转综合、单及双比特门精确分解与反馈控制总门数。已核 Bell 制备、含相位的受控探针、两支概率和全记录已知门数界。从原始测量位到全部坐标的初始化、逐轮反馈估计、测量前旋转指令选择及累计布尔门数已核。Pell 表生成、带符号寻址、整树构造步数与多轮选择门数已核。经典位运算总成本待核。定理 1 已核式（1）局域截断、Bell 随机轴共享采样及联合误差界，缺引理 4、线性偏差、局域设计与多轮协议衔接。增补精确模型的时间和失败率已核。原稿引理 5 和增补有限精度实现未核。
 - **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/portfolio-lean-20261230`
 - **SHA-256 (`lean-audit.zip`)**: `6ada560c7448b061255409c0c7dcead395b8ac028a3e9b9947c7268a82529269`
+
+<!-- external-citations -->
+## External citations & third-party checks
+
+- **Chronology:** Gu predates OQP-tracked external work (12/18 review found no gap)
+- [jpbruneton/open_quantum_problems CLAUDE.md#L62](https://github.com/jpbruneton/open_quantum_problems/blob/5cea5348cc38289395b6aafa0fcd42eaf1c030f4/CLAUDE.md#L62) (2026-12-18)
+- [2026-12-18 literature review#L239](https://github.com/jpbruneton/open_quantum_problems/blob/5cea5348cc38289395b6aafa0fcd42eaf1c030f4/docs/reviews/2026-12-18-literature-update.md#L239) (2026-12-18)
+- Register: https://gjf-web.github.io/Jinfu-Gu-Research/citations/#hamiltonian-learning
+<!-- end external-citations -->
