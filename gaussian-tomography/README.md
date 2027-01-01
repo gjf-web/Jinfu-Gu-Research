@@ -20,3 +20,13 @@ Already for two modes and trace distance 1/32, any finite number of copies gives
 Already for two modes and trace distance 1/32, any finite number of copies gives worst-case success probability with infimum zero. The lower bound allows classical feedback and arbitrary single-copy measurements on full-rank centred states.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#gaussian-tomography) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#gaussian-tomography) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Lean grade**: `analytic_interface` (`8` module(s), `235` source declaration(s), Lean `4.19.0`, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`, `AUDIT_DIFF_ZERO_OK`)
+- **Bundle**: [lean/lean-audit.zip](lean/lean-audit.zip) (`SHA-256: 394a5237c797810180fc0890935ab98da96662b215c6323c0d633a04a69f8015`) · [lean/MANIFEST.json](lean/MANIFEST.json) · [lean/README.md](lean/README.md)
+- **Upstream archive**: `open-problems-and-solutions:research/logs/research-decisions/2027-01/flagship-core-lean-20270101/gaussian-tomography`
+
+Lean 4.19.0 audit (8 modules, 235 declarations, AUDIT_DIFF_ZERO_OK) verifies two-mode symplectic covariance and Williamson normal-form algebra, closed-form Gaussian overlap, post-diffusion trace-distance separation T > 1/8, measurement simulation error NR/(c sqrt(8L)), and the phase-recursion reduction showing worst-case finite-copy success infimum vanishes at accuracy 1/32. No substantive error found; continuous POVM likelihood factorization, Plancherel/Fourier transfer, and CV realization remain explicitly isolated as typed Lean structures.
+
+> 共 8 份 .lean 源码 / 235 条声明（100% 仅依赖三大标准公理，无 sorry、无 axiom、双轮复跑字节一致）：核验双模辛协方差与 Williamson 分解、高斯重叠闭式、扩散迹距离分离 T>1/8、测量模拟误差及有限副本成功率下确界为零的归约。未发现实质数学错误；连续 POVM 似然分解、傅里叶/Plancherel 恒等式与连续变量实现以显式 Lean structure 接口隔离。

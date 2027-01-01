@@ -20,3 +20,13 @@ Under fermion parity superselection the restriction can incur a strict cost per 
 Under fermion parity superselection the restriction can incur a strict cost per copy. With maximally mixed local marginals the two regularized quantities coincide exactly when the cross covariance is a partial isometry.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#fermionic-formation) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#fermionic-formation) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Lean grade**: `gap_flagged` (`36` module(s), `248` source declaration(s), Lean `4.19.0`, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`, `AUDIT_DIFF_ZERO_OK`)
+- **Bundle**: [lean/lean-audit.zip](lean/lean-audit.zip) (`SHA-256: c2cf752a8d0904ae960875fa823c1c2b5ca3f69d44b0c2701c43020def0547a6`) · [lean/MANIFEST.json](lean/MANIFEST.json) · [lean/README.md](lean/README.md)
+- **Upstream archive**: `open-problems-and-solutions:research/logs/research-decisions/2027-01/flagship-core-lean-20270101/fermionic-formation`
+
+Lean 4.19.0 audit (36 modules, 248 source declarations / 569 kernel declarations, AUDIT_DIFF_ZERO_OK) verifies Fermi.theorem_one (under explicit interfaces, regularized Gaussian and general EoF coincide iff the cross-covariance is a partial isometry, with equality value rank(T)/2), variance lower bounds, seed averages, and the strict thermal Cooper-pair gap t^2(1-t^2)/(12(1+t^2) ln 2). No mathematical error or counterexample was found; graded gap_flagged solely because four instantiation obligations remain open in Lean: raw fermionic Majorana-seed reduced spectra, graded tensor-product cost transfer, Gaussian normal form, and Bell-endpoint occupation witnesses.
+
+> 共 36 份 .lean 源码 / 248 条源码声明（含生成项 569 条内核声明，100% 仅依赖三大标准公理，无 sorry、无 axiom、双轮复跑字节一致）：核验 Fermi.theorem_one（显式接口下两类正则化形成纠缠相等当且仅当交叉协方差为部分等距，且等值 rank(T)/2）、方差下界、种子均值及热 Cooper 对严格间隙。未发现任何数学错误或反例；诚实标为 gap_flagged 仅因四项实例化义务待补（原始费米态 Majorana 种子谱、分级张量积代价传递、高斯正规形与 Bell 端点占据数见证）。

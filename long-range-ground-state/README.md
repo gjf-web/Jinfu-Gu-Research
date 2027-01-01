@@ -28,3 +28,13 @@ With fixed physical bounds, inverse-power decay exponent above two, rational com
 - **Source question & imported bound:** Kim et al., arXiv:2509.12014 (PRX 2026).
 - **Scope:** Power-law decay `eta > 2` with fixed physical bounds; `1 < eta <= 2` remains open.
 <!-- end editorial-note -->
+
+## Lean 4 Verification
+
+- **Lean grade**: `analytic_interface` (`6` module(s), `115` source declaration(s), Lean `4.19.0`, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`, `AUDIT_DIFF_ZERO_OK`)
+- **Bundle**: [lean/lean-audit.zip](lean/lean-audit.zip) (`SHA-256: f2cf14d37fb47b8e2573f3883de52ec9c35b4a5a351a567a34b0652883f947a9`) · [lean/MANIFEST.json](lean/MANIFEST.json) · [lean/README.md](lean/README.md)
+- **Upstream archive**: `open-problems-and-solutions:research/logs/research-decisions/2027-01/flagship-core-lean-20270101/long-range-ground-state`
+
+Lean 4.19.0 audit (6 modules, 115 declarations, AUDIT_DIFF_ZERO_OK) verifies the derivation of global low-bond-dimension MPS witnesses from the Schmidt-tail bound, real-time truncation and rounding error propagation, collective-trimming feasibility, uniform polynomial bond-dimension and prefix bit-cost recursion, and exact rational Rayleigh-quotient selection. No substantive error found; imported Kim et al. (arXiv:2509.12014) Theorem 5 / eq. (283) and rational QR/SVD/filter-prefix links remain explicitly isolated as typed Lean structures.
+
+> 共 6 份 .lean 源码 / 115 条声明（100% 仅依赖三大标准公理，无 sorry、无 axiom、双轮复跑字节一致）：核验由 Schmidt 尾界推出全局低键维见证、实时间截断与舍入误差传播、集体裁剪可行性、统一多项式键维与逐前缀位成本递推以及精确有理 Rayleigh 商确定性选择。未发现实质数学错误；外部输入（Kim 等人 arXiv:2509.12014 定理 5 / 式 283）及有理 QR/SVD 前缀约化连接保持显式隔离。

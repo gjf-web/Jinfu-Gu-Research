@@ -20,3 +20,13 @@ A positive spectral filter and a matching hidden-set lower bound give the worst-
 The rank is at most half the dimension. The rank, largest eigenvalue and normalization are known. Queries use the exact encoding and its inverse, with fixed trace-norm tolerance strictly between zero and one quarter.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#block-state-recovery) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#block-state-recovery) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Lean grade**: `analytic_interface` (`6` module(s), `93` source declaration(s), Lean `4.19.0`, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`, `AUDIT_DIFF_ZERO_OK`)
+- **Bundle**: [lean/lean-audit.zip](lean/lean-audit.zip) (`SHA-256: 69649bd60b6d2c008dfb42efb5b502e4b03a25ad7614dd5dbcb6259306ce3157`) · [lean/MANIFEST.json](lean/MANIFEST.json) · [lean/README.md](lean/README.md)
+- **Upstream archive**: `open-problems-and-solutions:research/logs/research-decisions/2027-01/flagship-core-lean-20270101/block-state-recovery`
+
+Lean 4.19.0 audit (6 modules, 93 declarations, AUDIT_DIFF_ZERO_OK) verifies the complex Hilbert-space odd-rotation reflection theorem, the full Mathlib Fourier series of |sin t| on AddCircle π and spectral-filter bounds, dyadic Lemma 1 randomized sweep costs, Theorem 1 upper bound, and the BBBV/hidden-set Theorem 1 lower bound with universal constant 1/1200. No substantive error found; quantum-circuit realization and purified-circuit BBBV/hitting/variation links remain explicitly isolated as typed Lean structures.
+
+> 共 6 份 .lean 源码 / 93 条声明（100% 仅依赖三大标准公理，无 sorry、无 axiom、双轮复跑字节一致）：核验复希尔伯特空间奇旋转、Mathlib 中 |sin t| 在 AddCircle π 上的傅里叶级数与谱滤波界、Lemma 1 二进随机扫频、Theorem 1 上界及含通用常数 1/1200 的隐藏集下界。未发现实质数学错误；量子电路实现及纯化电路 BBBV 桥梁以显式 Lean structure 接口隔离。

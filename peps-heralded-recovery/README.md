@@ -20,3 +20,13 @@ A product lower bound on local Gram matrices controls boundary influence by site
 The decoder may act jointly on all retained sites. The results require quantitative local hypotheses and do not give an algorithm for general injective PEPS.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#peps-heralded-recovery) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#peps-heralded-recovery) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+## Lean 4 Verification
+
+- **Lean grade**: `gap_flagged` (`21` module(s), `167` source declaration(s), Lean `4.19.0`, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`, `AUDIT_DIFF_ZERO_OK`)
+- **Bundle**: [lean/lean-audit.zip](lean/lean-audit.zip) (`SHA-256: 25294495f3ce4cae13de88aeb2a2e09021b91d89fb3454145d3fa65b3966c9bf`) · [lean/MANIFEST.json](lean/MANIFEST.json) · [lean/README.md](lean/README.md)
+- **Upstream archive**: `open-problems-and-solutions:research/logs/research-decisions/2027-01/flagship-core-lean-20270101/peps-heralded-recovery`
+
+Lean 4.19.0 audit (21 modules, 167 source declarations / 339 kernel declarations, AUDIT_DIFF_ZERO_OK) verifies the local Gram-matrix product lower bound, independent-site crossing probability, eq. (4) two-sided aggregation, eq. (5) Choi comparison, eq. (11a-c) forced-reopening induction, and both exact reference-preserving decoders ((1-c)/(1+d) and 1-beta). No mathematical error or counterexample was found; graded gap_flagged solely because two formalization obligations remain open in Lean: deriving the shared left tensor factor from raw Bell wiring, and constructing stopping-tree rank-one test certificates from the raw graph.
+
+> 共 21 份 .lean 源码 / 167 条源码声明（含生成项 339 条内核声明，100% 仅依赖三大标准公理，无 sorry、无 axiom、双轮复跑字节一致）：核验局域 Gram 乘积下界、独立站点贯通概率、式 (4) 双侧汇总、式 (5) Choi 比较、式 (11a–c) 强制开放归纳及精确保持任意有限维参考系统的恢复映射。未发现任何数学错误或反例；诚实标为 gap_flagged 仅因两项端到端 Lean 义务待补（原始 Bell 接线→共同左因子、原始图→停止树秩一证书）。
