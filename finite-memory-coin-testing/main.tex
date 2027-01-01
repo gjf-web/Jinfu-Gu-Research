@@ -1,0 +1,1169 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.05in,top=1.00in,bottom=1.02in,footskip=29pt]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\definecolor{ink}{HTML}{182F48}
+\definecolor{sea}{HTML}{006F74}
+\definecolor{rust}{HTML}{A54519}
+\definecolor{fog}{HTML}{E4F2F2}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Finite-memory quantum coin testing: readout windows and sharp error bounds},
+ pdfauthor={Jinfu Gu},pdfsubject={Binary hypothesis testing with time-homogeneous quantum channels},
+ pdfkeywords={quantum memory, coin testing, qubit, qutrit, hypothesis testing}}
+\pdfgentounicode=1
+% Keep rebuilds independent of the build time and working directory.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{6pt plus 2pt}
+\setlength{\textfloatsep}{16pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\textfraction}{.10}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\rankop}{rank}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Rea}{Re}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\absP}{P_{\mathrm{abs}}}
+\newcommand{\Abs}{\mathrm{Abs}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\tail}{\mathrm{tail}}
+\newcommand{\uni}{\mathrm{U}}
+\newcommand{\Pe}{P_e}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\op}[1]{\lvert #1\rangle\!\langle #1\rvert}
+\newcommand{\cp}{\preceq_{\mathrm{CP}}}
+\newcommand{\ms}{m_{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Finite-memory quantum coin testing:\\[4pt] readout windows and sharp error bounds\par}
+\vspace{10pt}
+{\large Jinfu Gu\par}
+\end{center}
+\begin{abstract}
+A finite-dimensional memory receives independent tosses of one of two coins. Each bit selects a fixed quantum channel. How much does it cost to be ready for a decision at any time from $n$ to $2n$, rather than just at $n$? For three levels the optimal window error is $\Theta(\log n/n)$. Two centered rotations share an intermediate level, allowing the same rule to correct false decisions indefinitely. An irreversible decision instead costs $\Theta(\log^2 n/n)$ even at a single time. We prove the exact logarithmic order for every absorbing dimension and bound the unrestricted window exponent between $D-2$ and $D-1$ for $D\ge3$. For one qubit we determine the leading constants for both readout schedules over all quantum channels. Unequal relaxation rates improve the window constant even for symmetric coins. At a single time the unital exponent is $\lfloor D/2\rfloor$; without unitality a two-boundary recurrence and a spectral truncation give a polynomial error floor. The proofs use neither a mixing-time bound nor a clock in the memory.
+\end{abstract}
+
+\section{The cost of being ready to answer}\label{sec:intro}
+A rotation can bring two nearly deterministic quantum trajectories to orthogonal states at a prescribed time. If the readout comes later, the same rotation can carry the states past their targets. Storing a positive decision irreversibly solves this timing problem on one hypothesis but accumulates false positives on the other. With three levels there is a third possibility: use the same intermediate level for both directions of correction. We show that this choice saves exactly one logarithm relative to irreversible storage.
+
+\paragraph{Model.}
+The coin has bias $p_i$ under hypothesis $i\in\{0,1\}$, with equal priors. Write
+\[
+ 0<p_0<p_1<1,\qquad d=p_1-p_0,\qquad V_i=p_i(1-p_i).
+\]
+For each design horizon $n$ choose a state $\rho$ on $\C^D$, two completely positive trace-preserving (CPTP) maps $E_0,E_1$, and a decision effect $0\preceq M\preceq I$ for answer 1. At every step bit $b$ selects $E_b$. Fresh environments are discarded; no step number, outcome record or other state persists outside $\C^D$. The independent bits give the average states and error
+\begin{equation}\label{eq:model}
+ T_i=(1-p_i)E_0+p_i E_1,\quad \rho_i(t)=T_i^t\rho,\quad
+ e(t)=\tfrac12\tr\big[M\rho_0(t)+(I-M)\rho_1(t)\big].
+\end{equation}
+The readout is made once, at an externally specified integer time. In particular the same effect must work for every possible time in a window. With the infima over complete designs, put
+\begin{equation}\label{eq:risks}
+ \Pe^{\pt}(n,D)=\inf e(n),\quad
+ \Pe(n,D)=\inf\max_{n\le t\le 2n}e(t),\quad
+ \Pe^{\tail}(n,D)=\inf\sup_{t\ge n}e(t).
+\end{equation}
+Thus $\Pe^{\pt}\le\Pe\le\Pe^{\tail}$. For $D=1$ all three equal $1/2$ because there is only one state. Write $\alpha_D=\limsup_n(-\log\Pe(n,D))/\log n$ and similarly $\alpha_D^{\pt}$. Logarithms are natural. Unless specified otherwise $D$ and $p=(p_0,p_1)$ are fixed; positive constants $c,C$ may depend on them and change between uses. We use $f\asymp g$ for $f=\Theta(g)$; subscripts on asymptotic notation indicate parameter dependence.
+
+\paragraph{Background and the order of quantifiers.}
+Finite-state learning and probability estimation are classical questions of Hellman and Cover~\cite{HellmanCover1970} and Leighton and Rivest~\cite{LeightonRivest1986}. Kindler and O'Donnell~\cite{KindlerODonnell2017} studied the limitations of quantum automata for biased coins. Here the design may change with $n$ but not with the actual readout time. We prove directly in Section~\ref{sec:context} why a single fixed quantum design cannot attain vanishing error even along a subsequence, and why randomized classical machines have a positive window floor even with redesign. DFR~\cite{DFRCoinMemory} gives a one-qubit vanishing-error construction of order $O(\sqrt{\log n/n})$ with equal rates ($r=1$ below), and a polynomial lower bound. The unequal-rate optimization, the qutrit order, the optimal cost of strict absorption and the general-dimensional pointwise bound addressed here are not settled by that result. We do not use a result from these references as a proof step.
+
+\subsection{Results and proof map}
+Call a design $\Abs(a)$ if its decision-1 effect is a nonzero projection $\absP$ whose range is invariant under both bit rules, and $\rankop(I-\absP)=a$. Invariance means that states supported there stay there, not that every such state is fixed. Superscripts on a risk restrict the design class; $\uni$ denotes unital rules, $E_b(I)=I$.
+
+\begin{theorem}[Three levels]\label{thm:three}
+For every fixed interior pair of coins,
+\[
+ \Pe(n,3)\asymp_p \Pe^{\tail}(n,3)\asymp_p \frac{\log n}{n}.
+\]
+In particular the exponent is a limit, $\alpha_3=1$. The upper bound holds for every initial state with the same rules and readout.
+\end{theorem}
+
+\begin{theorem}[Dimension and irreversibility]\label{thm:dim}
+For $2\le a\le D-1$,
+\begin{equation}\label{eq:absresult}
+ \Pe^{\pt,\Abs(a)}(n,D)\asymp_{p,D}\Pe^{\Abs(a)}(n,D)
+ \asymp_{p,D} n^{-(a-1)}(\log n)^a .
+\end{equation}
+For $a\le1$ there is a positive error floor. Without absorption, for every $D\ge3$,
+\begin{equation}\label{eq:WD}
+ c n^{-(D-1)}\le\Pe(n,D)\le C n^{-(D-2)}(\log n)^{D-1}.
+\end{equation}
+Thus $D-2\le\alpha_D\le D-1$ and $\lim_{D\to\infty}\alpha_D/D=1$.
+\end{theorem}
+
+\begin{theorem}[Single-time bounds]\label{thm:point}
+For $D\ge2$, $\Pe^{\pt,\uni}(n,D)\asymp_{p,D}n^{-\lfloor D/2\rfloor}$. For $D\ge3$ and arbitrary CPTP rules,
+\begin{equation}\label{eq:ptD}
+ \Pe^{\pt}(n,D)\ge c_{p,D} n^{-\ms},\qquad
+ \ms=D^2(D^2-1)-4(D-1)^2 .
+\end{equation}
+In particular $D-2\le\alpha_D^{\pt}\le\ms$. For $D\ge5$ the worst window error of a suitable non-unital design is $o(\Pe^{\pt,\uni}(n,D))$.
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+\node[anchor=west,font=\small\bfseries,text=ink] at (-.5,5.15) {Exponents by memory dimension};
+\begin{scope}[x=.91cm,y=.58cm]
+\foreach \y in {1,...,7}{\draw[black!12] (0,\y)--(6.5,\y);\node[left,font=\footnotesize] at (0,\y){\y};}
+\draw[->,ink] (0,0)--(6.75,0) node[right] {$D$};
+\draw[->,ink] (0,0)--(0,7.9);
+\foreach \x/\d in {.35/2,1.35/3,2.35/4,3.35/5,4.35/6,5.35/7,6.35/8}{\node[below,font=\footnotesize] at (\x,0){\d};}
+\fill[sea!17] (2.35,2)--(6.35,6)--(6.35,7)--(2.35,3)--cycle;
+\foreach \x/\y in {2.35/2,3.35/3,4.35/4,5.35/5,6.35/6}{\draw[sea,line width=.8pt] (\x,\y)--++(0,1) ++(-.08,0)--++(.16,0);}
+\draw[sea,thick] (1.35,1)--(6.35,6);
+\draw[sea,dashed,thick] (2.35,3)--(6.35,7);
+\draw[rust,densely dotted,thick] (.35,1)--(1.35,1)--(2.35,2)--(3.35,2)--(4.35,3)--(5.35,3)--(6.35,4);
+\foreach \x/\y in {.35/1,1.35/1,2.35/2,3.35/2,4.35/3,5.35/3,6.35/4}{\draw[rust,line width=1pt,fill=white] (\x,\y) circle[radius=3.2pt];}
+\foreach \x/\y in {.35/.5,1.35/1}{\fill[sea] (\x,\y) circle[radius=2.2pt];}
+\node[anchor=west,text=sea,font=\footnotesize] at (.2,6.35) {Window band};
+\node[anchor=west,text=sea,font=\footnotesize] at (.2,5.55) {$D-2\le\alpha_D\le D-1$};
+\node[anchor=east,text=rust,font=\footnotesize] at (6.48,1.05) {Unital point: $\lfloor D/2\rfloor$};
+\end{scope}
+\draw[black!20] (6.98,-.28)--(6.98,5.32);
+\begin{scope}[shift={(7.35,0)}]
+\node[anchor=west,font=\small\bfseries,text=ink] at (0,5.15) {What the powers omit};
+\node[anchor=west,text=sea] at (0,4.51) {$D=2$\quad Exact leading terms};
+\node[anchor=west] at (0,3.99) {$c_W\sqrt{\log n/n}$ versus $c_{\pt}/n$ at a point};
+\node[anchor=west,text=sea] at (0,3.26) {$D=3$\quad Same power, different logarithms};
+\node[anchor=west] at (0,2.75) {Window $\frac{\log n}{n}$\quad $\Abs(2)$ point $\frac{\log^2 n}{n}$};
+\node[anchor=west,text=rust] at (0,2.01) {$D\ge5$\quad Strict separation};
+\node[anchor=west] at (0,1.52) {Latch exponent $D-2>\lfloor D/2\rfloor$};
+\node[anchor=west,text=ink] at (0,.78) {General point ceiling, $D\ge3$};
+\node[anchor=west] at (0,.23) {$\ms=D^2(D^2-1)-4(D-1)^2$};
+\end{scope}
+\end{tikzpicture}
+\caption{The readout schedule changes both the exponent and the logarithmic factor. Filled dots are exact window exponents; vertical intervals are bounds, not estimates. Open circles are exact unital point exponents. Connecting lines guide the eye. The constants on the right are given in Theorem~\ref{thm:two}.}\label{fig:band}
+\end{figure}
+
+The two-level result also covers a closing gap. Put $N=nd^2$ and define
+\begin{equation}\label{eq:H}
+ \mathcal I=\left[\frac{1-p_1}{1-p_0},\frac{p_1}{p_0}\right],\qquad
+ H(r)=\frac{V_0 r^2+V_1/r}{\max(1,r)},\qquad H=\min_{r\in\mathcal I}H(r).
+\end{equation}
+\begin{theorem}[Sharp qubit constants]\label{thm:two}
+For $p_i\in[\kappa,1-\kappa]$ with fixed $\kappa>0$ and $N\to\infty$, both $\Pe(n,2)$ and $\Pe^{\tail}(n,2)$ equal
+\begin{equation}\label{eq:Wtwo}
+ \left(\frac{\sqrt H}{4}+o(1)\right)\sqrt{\frac{\log N}{N}},\qquad
+ \text{whereas}\qquad \Pe^{\pt}(n,2)=\frac{\pi^2(V_0+V_1)}{8N}+o(N^{-1}).
+\end{equation}
+For fixed biases the coefficients of $\sqrt{\log n/n}$ and $1/n$ are therefore $c_W=\sqrt H/(4d)$ and $c_{\pt}=\pi^2(V_0+V_1)/(8d^2)$, respectively. The corresponding exponents are $1/2$ and $1$.
+\end{theorem}
+
+Figure~\ref{fig:band} compares the exponents. Theorem~\ref{thm:three} is proved in Sections~\ref{sec:design}--\ref{sec:three}. A backward recurrence locates an early time at which the two states must already be distinguishable. Coherence estimates then show that they cannot have separated that quickly. Sections~\ref{sec:cuts}--\ref{sec:abs} use adjacent spectral cuts to prove Theorem~\ref{thm:dim}. Sections~\ref{sec:qw}--\ref{sec:local} prove Theorem~\ref{thm:two} and give critical-scale bounds. Section~\ref{sec:general} proves Theorem~\ref{thm:point}. In the slope statement we take the time exponent first, then let the dimension grow. We claim no uniform bound for growing dimension.
+
+\subsection{Operator conventions and elementary facts}\label{sec:basic}
+All spaces are finite dimensional. The inner product is linear in its second argument; $^*$ denotes the adjoint, also for maps under trace duality. A state is a positive semidefinite matrix of trace one. We write $\norm{\cdot}$ for operator norm, $\norm{\cdot}_1$ for trace norm and $\norm{\cdot}_2$ for Hilbert--Schmidt norm. The inequality $S\cp T$ means $T-S$ is completely positive (positive even with any identity extension). The only comparison between the two coins needed in many of the proofs is
+\begin{equation}\label{eq:comparison}
+ T_i\cp K T_{1-i},\qquad K=\max\{p_1/p_0,(1-p_0)/(1-p_1)\}.
+\end{equation}
+This follows coefficient by coefficient in~\eqref{eq:model}. Comparisons can be composed on either side by CP maps. They compare probabilities on the \emph{same} input and effect, not amplitudes in different dilations.
+
+For clarity, the channel representation we use follows by applying $\id\otimes S$ to $\op{\Omega}$, $\Omega=\sum_j e_j\otimes e_j$ in an orthonormal basis. The resulting positive Choi matrix $J(S)$ has blocks $S(e_j e_k^*)$. Decomposing it into outer products of vectors $\sum_j e_j\otimes A_l e_j$ and comparing blocks gives $S(X)=\sum_l A_l X A_l^*$. Trace preservation is $\sum_l A_l^*A_l=I$; then $Vx=\sum_l A_lx\otimes e_l$ is an isometry. For trace nonincrease the sum is at most $I$; one may send the missing norm to a separate output by using the square root of the deficit. We omit identity factors on environments and references. A purification of $\sigma=\sum_j\lambda_j u_j u_j^*$ is $\psi=\sum_j\sqrt{\lambda_j}u_j\otimes e_j$, so $\tr F S(\sigma)=\norm{\sqrt F V\psi}^2$ for an effect $F$ on the retained output. This also holds for subnormalized states. Splitting a purification and using the triangle inequality bounds the square root of a probability without measuring the split.
+
+A positive trace-nonincreasing map contracts trace norm on Hermitian inputs by splitting into positive and negative parts. Its powers are bounded on all matrices by taking real and imaginary Hermitian parts. For states $\sigma,\tau$, the maximum of $\tr F(\sigma-\tau)$ over effects is $\mathsf d(\sigma,\tau)=\norm{\sigma-\tau}_1/2$: take the positive spectral projection. The minimum equal-prior error is consequently $(1-\mathsf d)/2$. For pure axes $u,v$ the two nonzero candidate eigenvalues of $uu^*-vv^*$ are $\pm\sqrt{1-|\ip uv|^2}$, by trace and trace of the square. Finally, rounding $M$ to its spectral projection on $[1/2,1]$ at most doubles each error since that projection and its complement are bounded by $2M$ and $2(I-M)$, respectively.
+
+\section{Two rotations and one intermediate level}\label{sec:design}
+Fix an orthonormal basis $x,y,z$ and denote its projectors by $X,Y,Z$. The targets are $P_0=X$ and $P_1=Z$; $Q_i=I-P_i$. Let $R_{uy}(v)$ rotate the ordered real plane $(u,y)$ by $2\arctan(v/2)$, fixing its orthogonal complement. The nonlinear parametrization gives rational matrices for rational $v$ and has derivative one at zero. For $h=A\log n/n$ with $A$ a sufficiently large constant, use
+\begin{align}
+ U_b&=R_{xy}\big(h(b-p_0)/d\big)\,R_{zy}\big(h(p_1-b)/d\big),\label{eq:pump}\\
+ E_b&=((1-h)\id+h\cJ)\circ\Ad U_b,\qquad
+ \cJ(\omega)=X\omega X+Z\omega Z+\tfrac12\tr(Y\omega)(X+Z).\label{eq:mark}
+\end{align}
+Here $\Ad U(\omega)=U\omega U^*$. A \emph{mark} is an application of $\cJ$: measure in the basis, keep either endpoint, and send $y$ uniformly to the endpoints. There is no measurement on an unmarked step. Both rotations use the same bit. The readout is $M=Z$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\node[anchor=west,text=ink,font=\small\bfseries] at (0,4.93) {(a)\quad Shared intermediate level};
+\coordinate (a) at (.87,1.35);\coordinate (b) at (3.36,4.01);\coordinate (c) at (5.85,1.35);
+\fill[fog] (a)--(b)--(c)--cycle;
+\draw[black!30] (a)--(b)--(c)--cycle;
+\draw[<->,line width=1.3pt,sea,shorten <=10pt,shorten >=10pt] (a) to[bend left=13] node[above,sloped,pos=.51,font=\footnotesize] {rotates at $p_1$} (b);
+\draw[<->,line width=1.3pt,rust,shorten <=10pt,shorten >=10pt] (b) to[bend left=13] node[above,sloped,pos=.49,font=\footnotesize] {rotates at $p_0$} (c);
+\foreach \u in {a,c}{\draw[->,ink,dashed,thick,shorten >=10pt,shorten <=10pt] (b) to[bend right=0] ($(\u)!.22!(3.36,1.35)$);}
+\node[align=center,text=ink,font=\footnotesize] at (3.36,2.01) {mark at $y$\\split $1:1$};
+\foreach \u/\v/\col in {a/x/sea,b/y/ink,c/z/rust}{\node[circle,draw=\col,text=\col,fill=white,thick,minimum size=18pt,inner sep=0pt] at (\u){$\v$};}
+\node[text=sea,font=\footnotesize] at (.87,.79) {target 0};
+\node[text=rust,font=\footnotesize] at (5.85,.79) {target 1};
+\node at (3.36,.16) {$\log^2 n/n\quad\xrightarrow{\ \text{allow correction}\ }\quad\log n/n$};
+\draw[black!20] (6.95,-.18)--(6.95,5.12);
+\begin{scope}[shift={(7.25,0)}]
+\node[anchor=west,text=ink,font=\small\bfseries] at (0,4.93) {(b)\quad Qubit window coefficient $c_W^2(r)$};
+\fill[black!37] (.17,4.27) rectangle (.49,4.52);\node[anchor=west,font=\footnotesize] at (.54,4.39) {equal rates};
+\fill[sea] (3.25,4.27) rectangle (3.57,4.52);\node[anchor=west,font=\footnotesize] at (3.62,4.39) {optimized};
+\node[anchor=west,font=\footnotesize] at (.04,3.78) {$(1/5,4/5)$\qquad $r_*\simeq 1.260$};
+\node[anchor=west,font=\footnotesize] at (.04,1.98) {$(1/50,1/2)$\qquad $r_*\simeq 2.944$};
+\foreach \y/\v/\txt/\col in {3.22/.055556/0.05556/black!37,2.75/.052497/0.05250/sea,1.43/.073134/0.07313/black!37,.96/.023477/0.02348/sea}{
+\fill[\col] (.18,\y-.15) rectangle ({.18+73*\v},\y+.15);
+\node[anchor=west,font=\footnotesize] at ({.18+73*\v},\y){\txt};}
+\draw[black!60] (.18,.49)--(6.02,.49);
+\foreach \i/\t in {0/0,1/.02,2/.04,3/.06,4/.08}{\draw[black!60] ({.18+1.46*\i},.49)--++(0,-.10) node[below,font=\footnotesize]{\t};}
+\end{scope}
+\end{tikzpicture}
+\caption{Two uses of asymmetry. (a) The vertices are pure basis states on the population simplex. Curved arrows label coherent amplitude planes, not a classical transition law. At each bias only the plane opposite the correct vertex rotates to first order in the mean. (b) The squared coefficient $H(r)/(16d^2)$ from~\eqref{eq:H}, with $r=1$ and with a minimizing $r_*$; bars start at zero. For the symmetric pair the reciprocal optimizer gives the same value.}\label{fig:design}
+\end{figure}
+
+\subsection{A uniform bound after the design horizon}\label{sec:upperthree}
+Let $B_i$ be the ideal channel obtained by replacing $b$ by $p_i$ in~\eqref{eq:pump} before applying the mark rule. Its rotation $R$ acts in $Q_i$ and fixes $P_i$. Since $U_b=I+hL_b+O(h^2)$ with $L_b$ skew-symmetric and affine in $b$, the linear term of the conjugation averages to the ideal linear term. Uniformly on states $\omega$, telescoping and trace contraction give
+\begin{equation}\label{eq:ideal}
+ \norm{(T_i-B_i)\omega}_1\le Ch^2,\qquad
+ \norm{(T_i^L-B_i^L)\omega}_1\le CLh^2.
+\end{equation}
+The same comparison holds for unmarked rotations. No average of unitary channels has been identified with an exact unitary.
+
+Take $L=\lceil3/h\rceil$. In the ideal process count only transfers from $y$ to the correct endpoint on the first mark. Their effect on $Q_i$ is
+\[
+ \tfrac12\sum_{j=1}^L h(1-h)^{j-1}R^{-j}YR^j\succeq c Q_i .
+\]
+Indeed the geometric factors are bounded below, and the sum without them converges to half the integral of $R_{\rm ang}(-s)YR_{\rm ang}(s)$ over $[0,3]$, with actual angle $s$. Its quadratic form is strictly positive on every nonzero vector in the plane: the moving $y$ spans it. Compactness gives a uniform minimum. Coherence with the correct axis does not enter this effect. The ideal dynamics never loses population from that axis, and hence the ideal wrong population contracts by a factor $1-c$. By~\eqref{eq:ideal} the actual block adds at most $Ch$. Run the remainder first, then iterate full blocks:
+\begin{equation}\label{eq:uniformthree}
+ \tr Q_i T_i^t\rho\le (1-c)^{\lfloor t/L\rfloor}+C'h .
+\end{equation}
+Each readout error is at most its corresponding non-target population. Choosing $A$ large proves the tail upper bound in Theorem~\ref{thm:three}. The additive errors form a geometric sum because a false transfer can be corrected. The one-way construction in Section~\ref{sec:abs} instead pays for all opportunities for a false transfer.
+
+\subsection{A pointwise limitation of this particular family}\label{sec:pumppoint}
+\begin{proposition}\label{prop:pumppoint}
+There exist $h_0(p)>0$, $c_p>0$ and $n_0(p)$ such that the rules~\eqref{eq:pump}--\eqref{eq:mark} satisfy $e(n)\ge c_p\log n/n$ for all $n\ge n_0(p)$ and $0<h\le h_0(p)$, even optimizing the common initial state and terminal effect. This is a small-step assertion, not a claim about arbitrary fixed rotation angles.
+\end{proposition}
+\begin{proof}
+If each terminal state contains a subensemble of weight at least $w$ within trace norm $1/4$ of the same pure state after normalization, its contribution alone forces $e(n)\ge w/4$: the effect expectations differ by at most $1/2$. Subensembles can be selected separately under the two hypotheses by expanding the CP sums. Their labels are not available to the readout.
+
+Write $A_i$ for the unmarked average conjugation. Both $A_i$ and $T_i$ move a state by at most $Ch$ per step. Choose a fixed $\beta>0$ small enough that $\lfloor\beta/h\rfloor$ unmarked steps move any input by at most $1/8$, and $nh\le4\beta$ implies a constant error floor by the common start. Decrease $h_0$ so that the integer part is at least $\beta/(2h)$ and $h_0<1/2$.
+
+If $4\beta<nh\le(\log n)/4$, require exactly two marks, one in the first and one in the last $\lfloor\beta/h\rfloor$ steps. Their probability is at least $c_\beta(1-h)^n\ge c_\beta n^{-1/2}$. On the initial state at least one of $X+Y/2,Z+Y/2$ has expectation at least $1/2$. Thus at the first mark both hypotheses prepare the same chosen endpoint with probability at least $1/4$. Until the second mark the ideal rotation either fixes this endpoint or keeps it in its plane with $y$, so the conditional probability to prepare it again is at least $1/2$ in the ideal process. The actual difference is $O(nh^2)=o(1)$ by~\eqref{eq:ideal}, including the rotation at the second mark. The last short stretch gives the required common subensembles.
+
+If $nh>(\log n)/4$, put $m=\lfloor1/h\rfloor$ and consider only the last $6m$ steps, available for all large $n$. Require exactly two marks there, one in the first $3m$ steps of this segment and one in its last $\lfloor\beta/h\rfloor$ steps. The probability $3m\lfloor\beta/h\rfloor h^2(1-h)^{6m-2}$ is bounded below; conditionally the two positions are independent and uniform on their respective intervals. By the plane integral above with uniform weights, each hypothesis prepares its own target at the first mark with probability bounded below for every segment input. Here the correct component is retained and the ideal approximation costs $O(mh^2)=O(h)$.
+
+There are now $k\asymp1/h$ rotations through the second mark. Starting at $X$ under bias 0, the probability to prepare $X$ again is $1-O(h)$. Starting at $Z$ under bias 1, put $Q=I-Z$ and $D_h=A_1^*Q-Q$. The ideal conjugation preserves $Q$, so $\norm{D_h}\le Ch^2$. Directly from $U_b z$, the $zz$ entry of $D_h$ is the mean of $\sin^2(2\arctan(h(p_1-b)/(2d)))$, namely $h^2 V_1/d^2+O(h^4)$. For an input of $Q$-population $q$, positivity bounds the cross block in trace norm by $\sqrt q$. The next population satisfies
+\[
+ q'\ge q+ch^2(1-q)-Ch^2(q+\sqrt q)\ge(1-C'h^2)q+c'h^2,
+\]
+using $C\sqrt q\le c/2+C''q$. Iterating from zero for $k$ steps gives $q_k\ge c h$ uniformly for sufficiently small $h_0$. Thus the second mark prepares $X$ with probability at least $q_k/2$ on this side. All these estimates after the first mark are uniform in its allowed position. The remaining stretch is short; both sides have weight at least $ch$ close to $X$. This gives $e(n)\ge c'h\ge c''\log n/n$ in the last case.
+\end{proof}
+
+\section{Time averages and backward propagation}\label{sec:time}
+We need two consequences of finite dimension. The first preserves the scale of a time average. The second only propagates convergence to zero, but to a much earlier time.
+
+\begin{lemma}[Average control]\label{lem:avg}
+Let $S$ be a trace-nonincreasing CP map on a space of dimension at most $D$, $\xi\succeq0$, and $\Sigma=n^{-1}\sum_{j=0}^{n-1}S^j\xi$. For all sufficiently large $n$,
+\begin{equation}\label{eq:average}
+ S^t\xi\preceq C_D\Sigma\quad(n/2\le t\le n),\qquad
+ S\Sigma\preceq(1+C_D/n)\Sigma .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $m$ be the dimension of the matrix space, at most $D^2$. The spectrum of every power is in the unit disk by trace contraction. The characteristic polynomial annihilates the matrix: for instance expand $(zI-A)\operatorname{adj}(zI-A)=\det(zI-A)I$ in powers of $z$ and telescope the coefficient identities after left multiplication by the corresponding powers of $A$. For $1\le l\le\lfloor t/m\rfloor$, apply this to $S^l$ on $S^{t-ml}\xi$. It expresses $S^t\xi$ as a linear combination of $S^{t-jl}\xi$, $1\le j\le m$. The coefficients are real by Hermiticity preservation and have absolute sum at most $2^m$ by the root bound. Replace them by absolute values for an upper bound in positive order. Average over $l$; each earlier index occurs at most $m$ times and there are $\Omega_D(n)$ strides. This proves the first inequality. The second follows by $S\Sigma-\Sigma=(S^n\xi-\xi)/n$.
+\end{proof}
+
+\begin{lemma}[Filter before inversion]\label{lem:back}
+Let $u_t=\tr F S^t\xi\in[0,1]$ for all $t\ge0$, with $S$ as above. The data may depend on $n$ with the matrix-space dimension $m$ fixed. Suppose $u_t\le n^{-c_0}$ for integer $t\in[c_1 n,c_2 n]$, where $c_0>0$ and $1\le c_1<c_2\le2$ are fixed. For integer strides $l$ satisfying
+\[
+ n/l\longrightarrow\infty,\qquad n/l=o(\log n),
+\]
+we have $u_{j_0 l}=o(1)$ for each fixed integer $j_0\ge m$.
+\end{lemma}
+\begin{proof}
+From any subsequence extract one on which the $m$ roots of the characteristic polynomial of $S^l$, with multiplicities, converge. Say $r$ tend to zero and the rest have modulus bounded below. With $E$ denoting the forward shift, $v_j=u_{jl}$ is annihilated by the product of the factors $E-\lambda$. Apply the $r$ factors with vanishing roots first. The result is $w_j=v_{j+r}+o(1)$ uniformly, since $v$ is bounded and every lower coefficient tends to zero. On the sampled late interval with its last $r$ indices removed, $|w_j|\le 2^r n^{-c_0}$. If $r=m$, $w=0$. Otherwise the remaining polynomial has constant coefficient bounded away from zero and all coefficients bounded. There are eventually $m-r$ consecutive small values in the sampled interval. Solving backwards from them costs at most a fixed factor per step, so $|w_{j_0-r}|\le C^{O(n/l)}n^{-c_0}=o(1)$. The conclusion follows on every extracted subsequence, hence on the original sequence. No zero root was inverted.
+\end{proof}
+
+\section{Why a qutrit cannot converge faster on a window}\label{sec:three}
+Suppose along a sequence of designs
+\[
+ e:=\max_{n\le t\le2n}e(t)=o(\log n/n).
+\]
+Set
+\begin{equation}\label{eq:early}
+ \delta=1/n,\quad E_*=e+\delta,\quad k_n=\sqrt{nE_*\log n},\quad
+ l=\lfloor n/k_n\rfloor,\qquad t_*=9l .
+\end{equation}
+Then $k_n\to\infty$, $k_n=o(\log n)$ and $t_* E_*\to0$. We will use Lemma~\ref{lem:back} with $m=9$. The issue is to find an observable that both separates the states by $t_*$ and moves by $o(1)$ up to that time.
+
+\subsection{Coordinates from the two averages}
+Round the readout as in Section~\ref{sec:basic}. Neither resulting projection can be zero. Denote the channel whose correct projection has rank one by $T$, and the other by $S$, interchanging hypothesis labels if needed. Let $\tau,\Sigma$ be the averages of their respective trajectories on $[n,2n-1]$. Choose the top eigenvector $z$ of $\tau$. On $z^\perp$ diagonalize the compression of $\Sigma$ in descending order, with axes $x,y$. These names do not impose the construction of Section~\ref{sec:design} on the channels. In this basis,
+\begin{equation}\label{eq:qutritforms}
+ \tau=\begin{pmatrix}R_{xx}&R_{xy}&0\\ \overline{R_{xy}}&R_{yy}&0\\0&0&1-\tr R\end{pmatrix},\quad
+ \Sigma=\begin{pmatrix}u&0&s_x\\0&\lambda&s_y\\\bar s_x&\bar s_y&q\end{pmatrix},\qquad
+ \tr R,q\le Ce,\quad u\ge1/3 .
+\end{equation}
+Indeed the rounded rank-one axis has $\tau$-population $1-O(e)$, so the top eigenvalue is at least that large and its axis differs from the readout axis by sine distance $O(\sqrt e)$. This follows by bounding the contribution of all other eigenvalues by their sum. The operator norm of the difference of the two projections equals this sine distance. The amplitude triangle inequality therefore gives $O(e)$ for the $T$ population outside $Z$ and the $S$ population on $Z$ at \emph{every} time in $[n,2n]$. Positivity gives $|s_x|\le C\sqrt e$, $|s_y|\le C\sqrt{\lambda e}$. Subtracting the window endpoints, and using Lemma~\ref{lem:avg} with start $S^n\rho$ for the last inequality, gives
+\begin{equation}\label{eq:residual}
+ \norm{(I-Z)(T\tau-\tau)(I-Z)}\le C\delta e,\qquad
+ |(S\Sigma-\Sigma)_{zz}|\le C\delta e,\qquad
+ (S\Sigma)_{yy}\le(1+C\delta)\lambda .
+\end{equation}
+
+\subsection{Directional leakage and transverse feedback}\label{sec:direction}
+For $i=S,T$ let $V^i$ be its isometry, $V^i_{uv}$ the environment vector in output row $u$, input column $v$. Use the following notation for squared norms:
+\[
+\begin{array}{c|cccccc}
+ \text{transition}&x\to y&y\to x&x\to z&z\to x&y\to z&z\to y\\ \hline
+ \text{rate}&a_i&b_i&c_i&d'_i&f_i&g_i
+\end{array}
+\qquad h_i=b_i+f_i+E_* .
+\]
+The two versions of each rate, and hence of $h_i$, are comparable by~\eqref{eq:comparison}. Inner products always refer to just one channel. First we claim, for both $i$,
+\begin{equation}\label{eq:six}
+ c_i\le Ce,\qquad d'_i+g_i\le Ce(f_i+E_*),\qquad
+ a_i\le C(\lambda h_i+E_*^2).
+\end{equation}
+Split a purification of $\Sigma$ into inputs in $I-Z$ and $Z$. The squared amplitude from the former into $Z$ under $S$ is $uc_S+\lambda f_S$ since $\Sigma_{xy}=0$. Both the total amplitude and that from $Z$ are $O(\sqrt e)$, giving the first claim. Under $T$ the plane input $R$ loses at most $\tr R\,(c_T+f_T)$ to $Z$, by the trace bound on the compressed effect. There is no coherence between this input and $Z$ in $\tau$. Taking the plane trace in~\eqref{eq:residual} bounds $(1-\tr R)(d'_T+g_T)$ by this loss plus $C\delta e$. For the last claim expand the $yy$ entry under $S$:
+\[
+ u a_S\le C\lambda h_S+2\sqrt{u q a_S g_S}+2\sqrt{\lambda q g_S}.
+\]
+After absorbing $u a_S/2$, the term $qg_S\le Ce^2 h_S\le CE_*^2$ is absorbed into the $E_*^2$ bound since $h_S\le3$. Also $2\sqrt{\lambda q g_S}\le\lambda h_S+qg_S/h_S$ and $g_S\le Ce h_S$. Transfer each nonnegative rate bound by~\eqref{eq:comparison} to obtain~\eqref{eq:six}.
+
+We need the stronger directional estimate
+\begin{equation}\label{eq:direction}
+ d'_i\le Ce(E_*+\lambda),\qquad i=T,S .
+\end{equation}
+Use only $T$ in the following computation, writing $V=V^T$. Put
+\[
+ L_T=\sqrt{a_T}+\sqrt{c_T f_T},\qquad k_T=\norm{V_{xx}-V_{yy}}^2,\qquad
+ H_T=h_T+a_T+c_T+k_T .
+\]
+Orthogonality of columns $x,y$ gives $|\ip{V_{xx}}{V_{xy}}|\le L_T$. The $xx$ entry of~\eqref{eq:residual} then gives
+\begin{equation}\label{eq:xx}
+ d'_T/2+b_T R_{yy}\le Ce(a_T+c_T+\delta)+2L_T|R_{xy}| .
+\end{equation}
+It would not suffice to bound the last matrix element by $O(e)$. Its coefficient in $(T\tau)_{xy}$ is $\gamma=\ip{V_{yy}}{V_{xx}}$, where
+\[
+ 2(1-\Rea\gamma)=a_T+c_T+b_T+f_T+k_T .
+\]
+The coefficient of $\bar R_{xy}$ has modulus at most $\sqrt{a_T b_T}$. The $R_{yy}$ coefficient is at most $L_T+\sqrt{b_T k_T}$ in modulus by replacing $V_{yy}$ by $V_{xx}$ inside its inner product with $V_{xy}$. The $xx$ and $zz$ populations contribute at most $Ce\sqrt{a_T}+\sqrt{d'_T g_T}$. Move the $\gamma$ term to the left; bound the conjugate term by $Ce\sqrt{a_T}$ and add $E_*|R_{xy}|\le Ce E_*$ to regularize the left side. We obtain
+\begin{equation}\label{eq:xy}
+ H_T |R_{xy}|\le C\big[e(E_*+L_T)+\sqrt{d'_T g_T}+R_{yy}\sqrt{b_T k_T}\big].
+\end{equation}
+Substitute~\eqref{eq:xy} into~\eqref{eq:xx}. Using $g_T\le CeH_T$, the last two terms after multiplication by $C L_T/H_T$ are bounded by $d'_T/4+CeL_T^2/H_T$ and $b_T R_{yy}/2+CeL_T^2/H_T$, respectively. Also $L_T E_*/H_T\le (L_T^2/H_T+E_*)/2$. Thus
+\[
+ d'_T\le Ce(a_T+c_T+E_*+L_T^2/H_T)\le Ce(E_*+\lambda).
+\]
+Here $L_T^2\le2(a_T+c_T f_T)$, $a_T/H_T\le C(\lambda+E_*)$ by~\eqref{eq:six}, and $c_T f_T/H_T\le c_T$. Comparison now proves~\eqref{eq:direction} for $S$ as well.
+
+\subsection{An oblique compression with a positive source}\label{sec:oblique}
+A direct absolute-value bound on the $zz$ equation for $S$ would leave $\sqrt{e d'_S}=O(e\sqrt{E_*+\lambda})$. Instead remove $s_x$ before estimating. Put
+\[
+ t=s_x/u,\quad v=x+\bar t z,\quad w=z-tx,\quad q'=q-|s_x|^2/u,\qquad
+ R'=\begin{pmatrix}\lambda&s_y\\\bar s_y&q'\end{pmatrix}.
+\]
+With $[y,z]$ denoting the matrix of those two columns, direct multiplication gives
+\[
+ w^*v=0,\quad \Sigma=u vv^*+[y,z]R'[y,z]^*,\qquad [y,w]^*\Sigma[y,w]=R'\succeq0 .
+\]
+Neither $v$ nor $w$ is normalized. Use the positive slack $D_0=(1+C_0\delta)\Sigma-S\Sigma\succeq0$ of Lemma~\ref{lem:avg}. In this subsection $V=V^S$. Form the environment-valued array
+\[
+ W=\begin{pmatrix}A&B\\ C_1&D_1\end{pmatrix}
+ =\begin{pmatrix}V_{yy}&V_{yz}\\ V_{zy}-\bar t V_{xy}&V_{zz}-\bar t V_{xz}\end{pmatrix}.
+\]
+Write $\mathcal W(R')$ for $WR'W^*$ traced over the environment. Compressing the slack identity on $[y,w]$ gives the exact equation
+\begin{equation}\label{eq:source}
+ (1+C_0\delta)R'=\mathcal W(R')+\begin{pmatrix}P&U\\\bar U&Q\end{pmatrix},\qquad
+ \begin{pmatrix}P&U\\\bar U&Q\end{pmatrix}=[y,w]^*\big(uS(vv^*)+D_0\big)[y,w]\succeq0 .
+\end{equation}
+In particular $|U|\le\sqrt{PQ}$. A bound on a signed endpoint residual would not give this inequality.
+
+Let $F'=\norm{C_1}^2$ and $H'=h_S+\norm{A-D_1}^2$. We have $\norm A^2=1-b_S-f_S$, $\norm B^2=g_S$, $|t|\le C\sqrt e$, and
+\begin{align*}
+ |1-\norm{D_1}^2|&\le d'_S+g_S+2|t|\sqrt{d'_S}+|t|^2d'_S\le C E_*,\\
+ f_S&\le2F'+Ce b_S,\qquad F'\le C h_S,\\
+ |\ip{D_1}{C_1}|&\le\sqrt{b_S d'_S}+\sqrt{g_S}
+  +|t|(\sqrt{b_S}+\sqrt{d'_S f_S})+|t|^2\sqrt{b_S d'_S}\le C\sqrt{E_*h_S} .
+\end{align*}
+For the last line use orthogonality of columns $z,y$ on $\ip{V_{zz}}{V_{zy}}$, then~\eqref{eq:six}. Put $s=s_y$. The two diagonals in~\eqref{eq:source}, using $q'\le Ce$ and $|s|\le C\sqrt{\lambda E_*}$, imply
+\begin{align}
+ P&\le C\lambda h_S+2|s|\sqrt{g_S}\le C(\lambda+E_*)h_S,\nonumber\\
+ Q+\lambda F'&\le C\big(E_*^2+|s|\sqrt{E_* h_S}\big).\label{eq:diagQ}
+\end{align}
+The off-diagonal equation reads
+\[
+ (1+C_0\delta-\ip{D_1}{A})s=U+\lambda\ip{C_1}{A}+q'\ip{D_1}{B}+\bar s\ip{C_1}{B} .
+\]
+Since $2(1-\Rea\ip{D_1}{A})=b_S+f_S+1-\norm{D_1}^2+\norm{A-D_1}^2$ and $|\ip{C_1}{A}|\le C\sqrt{E_*h_S}+\sqrt{F'H'}$, we get
+\begin{equation}\label{eq:offQ}
+ H'|s|\le C\left[\sqrt{PQ}+\lambda(\sqrt{E_* h_S}+\sqrt{F'H'})
+ +E_*\sqrt{E_*h_S}+(E_*+\sqrt{g_S F'})|s|\right].
+\end{equation}
+For precision, multiply by $\sqrt{E_* h_S}/H'$. Since $E_*\le h_S\le H'$ and $g_S\le C E_* h_S$, the four contributions are bounded, up to constants, by
+\[
+ \sqrt{E_*(\lambda+E_*)Q},\quad \lambda E_*+\lambda\sqrt{E_* F'},\quad E_*^2,\quad
+ E_*\sqrt{\lambda E_*}+E_*\sqrt{\lambda E_* F'} .
+\]
+For any $\epsilon>0$, $2ab\le\epsilon a^2+b^2/\epsilon$. Apply this to the factors $\sqrt Q$ and $\sqrt{\lambda F'}$ upon substitution in~\eqref{eq:diagQ}, absorbing at most $(Q+\lambda F')/2$. This yields $Q+\lambda F'\le C E_*(\lambda+E_*)$. Use $f_S\le2F'+Ce b_S$, and only now switch back to $T$ by~\eqref{eq:comparison}. For a fixed $C_2\ge1$,
+\begin{equation}\label{eq:dichotomy}
+ \lambda f_T\le C_2 E_*(\lambda+E_*) .
+\end{equation}
+Thus either $y$ has a slow exit to $z$, or the $S$ average has little mass on $y$.
+
+\subsection{The true early trajectories}
+\paragraph{Slow exit: $f_T\le 2C_2 E_*$.}
+By~\eqref{eq:six} and comparison, $d'_i+g_i=O(E_*^2)$ and $c_i+f_i=O(E_*)$ for both channels. For any input the absolute one-step change of $Z$ population is at most
+\[
+ c_i+f_i+d'_i+g_i+2\sqrt{d'_i+g_i} .
+\]
+Indeed estimate the cross term at the complementary output $I-Z$, where the $z$ input has amplitude at most $\sqrt{d'_i+g_i}$. Both trajectories change this population by $O(t_*E_*)=o(1)$ up to $t_*$. Yet Lemma~\ref{lem:back} applied to $Z$ for $S$ and $I-Z$ for $T$ makes their $Z$ populations tend to zero and one there: the window errors are $O(e)\le n^{-1/2}$ eventually. The start was common, a contradiction.
+
+\paragraph{Fast exit: $f_T>2C_2 E_*$.}
+Equation~\eqref{eq:dichotomy} implies $\lambda\le E_*$. Consequently for $i=S,T$,
+\[
+ d'_i\le C E_*^2,\quad c_i\le C E_*,\quad a_i+g_i\le C E_* h_i,\quad b_i+f_i\asymp h_i,
+\]
+by~\eqref{eq:six}, \eqref{eq:direction} and comparison. Lemma~\ref{lem:avg} bounds the $S$ population on $Y$ by $C\lambda$ throughout $[3n/2,2n]$. Thus on this shorter window $S$ has $I-X$ population and $T$ has $I-Z$ population at most $C E_*\le n^{-1/2}$. Lemma~\ref{lem:back} puts $S^{t_*}\rho$ near $X$ and $T^{t_*}\rho$ near $Z$.
+
+For the analysis of each orbit separately introduce the effect
+\begin{equation}\label{eq:split}
+ r_i=\frac{b_i}{b_i+f_i},\qquad G_i=X+r_iY .
+\end{equation}
+These are not two physical readouts. For $i\in\{S,T\}$ write $\omega_s=S^s\rho$ or $T^s\rho$, respectively, $v_s=\tr Y\omega_s$, and use a bar for the average over $0\le s<t$. In the $Y$ row, the squared amplitude from $x,z$ is at most $a_i+g_i$ by the trace bound. The $y$ contribution has square $(1-b_i-f_i)v_s$. Expanding the squared sum, telescoping and applying Cauchy--Schwarz gives
+\begin{equation}\label{eq:mid}
+ (b_i+f_i)\bar v\le 1/t+C E_* h_i+C\sqrt{E_*h_i}\sqrt{\bar v},\qquad
+ \bar v\le C\left(\frac{1}{th_i}+\frac{E_*}{h_i}\right).
+\end{equation}
+For the second inequality absorb half the left side and use $h_i\le3$. The one-step drift operator ($S^*(G_S)-G_S$ or $T^*(G_T)-G_T$) has diagonal
+\[
+ -(1-r_i)a_i-c_i,\qquad b_i-r_i(b_i+f_i)=0,\qquad d'_i+r_i g_i .
+\]
+The $xz$ coefficient has modulus at most $\sqrt{d'_i}+\sqrt{a_i g_i}=O(E_*)$. The $xy$ and $yz$ coefficients are bounded by $2\sqrt{a_i}+\sqrt{c_i f_i}$ and $\sqrt{b_i d'_i}+\sqrt{g_i}$, respectively, both $O(\sqrt{E_* h_i})$; for $xy$ use column orthogonality in the $X$ row. Off-diagonal entries of $\omega_s$ involving $y$ have modulus at most $\sqrt{v_s}$. Therefore on the unprojected orbit,
+\begin{equation}\label{eq:drift}
+ |\tr G_i(\omega_t-\rho)|\le C t(E_*+\sqrt{E_* h_i\bar v})\le C(tE_*+\sqrt{tE_*}).
+\end{equation}
+Taking $t=t_*$ implies $\tr G_S\rho\to1$ and $\tr G_T\rho\to0$. But $r_S\le K^2 r_T$, so $G_S\preceq K^2G_T$. This is impossible even for a coherent start concentrated on the middle level.
+
+Both cases give contradictions. If the optimal window error had no positive lower constant, a subsequence of near-minimizers would satisfy our starting assumption. Hence $\Pe(n,3)\ge c\log n/n$. Together with~\eqref{eq:uniformthree} and~\eqref{eq:risks} this proves Theorem~\ref{thm:three}. The use of a block of consecutive integer readout times in~\eqref{eq:residual} and Lemma~\ref{lem:back} is precisely why this proof does not give a general pointwise lower bound of that order.
+
+\section{A dimension bound from adjacent spectral cuts}\label{sec:cuts}
+This section proves the lower bound of~\eqref{eq:WD} and develops a comparison that will also handle absorption. The difficulty is interference: a return from one level can be canceled by a return from a deeper level. The latter amplitude is visible at the next spectral cut.
+
+\subsection{A common estimate for conservative and lossy dynamics}
+Let $S,T$ be CP trace-nonincreasing maps on a space of dimension at most $D$, comparable in both directions as in~\eqref{eq:comparison}. Write $d_S(H)=\tr(H-S(H))$ and $d_T(H)=\tr(H-T(H))$. Let $\xi$ be a subnormalized state and put
+\begin{equation}\label{eq:sigmacut}
+ \delta=1/n,\qquad \Sigma=\delta\sum_{s=0}^{n-1} S^s\xi,\qquad
+ d_S(\Sigma),d_T(\Sigma)\le C\chi,\qquad \eta_s=T^s\xi .
+\end{equation}
+We use $\chi=0$ for channels and $\chi=\delta e$ in the absorbing case. Since $\xi\preceq n\Sigma$ and $S\Sigma\preceq(1+C\delta)\Sigma$ by Lemma~\ref{lem:avg}, both maps preserve the support of $\Sigma$: a positive input there is bounded by a multiple of $\Sigma$, and we can use comparison for $T$. Work on this support, of dimension $b$, with descending eigenvalues $\lambda_1,\ldots,\lambda_b>0$. Write $P_k$ for its top $k$ axes, $Q_k=I-P_k$, $r_k=\lambda_{k+1}/\lambda_k$ for $k<b$, and $r_b=0$. A zero support is irrelevant in the applications.
+
+Let $V$ be an isometry for $T$ including a separate loss output with projector $\absP$, zero in the conservative case. Thus $\norm{\absP V\psi}^2=d_T(\eta)$ for a purification $\psi$ of $\eta$. At cut $1\le k<b$ put
+\[
+ P=P_k,\quad Q=Q_k=H+R,\quad H=P_{k+1}-P_k,\quad R=Q_{k+1},\quad
+ \beta_k=\tr P T(H),\qquad u_k=\sqrt{\chi/\lambda_k} .
+\]
+The loss output is not part of $R$. We claim
+\begin{align}
+ \norm{QVP}&\le A_k:=C\sqrt{r_k}\big(\sqrt{\beta_k}+\sqrt{r_{k+1}}+\sqrt\delta\big)+C u_k,\nonumber\\
+ \norm{RVP}&\le C\sqrt{r_k r_{k+1}},\qquad \norm{\absP VP}\le C u_k .\label{eq:cutampl}
+\end{align}
+Indeed, using that $P$ commutes with $\Sigma$, subtract the $Q$ input from the $Q$ trace in~\eqref{eq:average}:
+\begin{align*}
+ \lambda_k\tr Q S(P)
+ &\le \tr P S(Q\Sigma Q)+C\delta\tr Q\Sigma+d_S(Q\Sigma Q)\\
+ &\le C\lambda_{k+1}(\beta_k+r_{k+1}+\delta)+C\chi .
+\end{align*}
+The $H$ input is rank one, and $\tr R\Sigma\le D\lambda_{k+2}$ with $\lambda_{b+1}=0$. Comparison and $\norm{QVP}^2\le\tr Q T(P)$ give the first bound. For the deeper live tail use directly
+$\lambda_k\tr R S(P)\le(1+C\delta)\tr R\Sigma$; no loss term is needed. Finally $\lambda_k d_T(P)\le d_T(\Sigma)$.
+
+Average the $T$ orbit over integers $s_0\le s<s_1$, writing an overbar for this average. Choose $\delta\le\mu\le1$ with $s_1-s_0\asymp1/\mu$. For each $s$ let $\psi_s$ be a purification of $\eta_s$. Define for all cuts
+\begin{equation}\label{eq:J}
+ q_{k,s}=1-\tr P_k\eta_s,\qquad L_k=\overline{\norm{P_k V Q_k\psi_s}^2},
+ \qquad J_k=\mu+r_k+L_k,\qquad J_b=\mu .
+\end{equation}
+Only the definition of $L_k$ restricts the input to a tail; the actual trajectory is never projected.
+
+\begin{lemma}[Adjacent returns]\label{lem:return}
+If $u_k\le1$ and $\overline{q_{k,s+1}-q_{k,s}}\ge c\mu-C r_k$, then
+\begin{equation}\label{eq:Jbound}
+ J_k\le C'\big(r_k+\sqrt{r_k J_{k+1}}+u_k\big).
+\end{equation}
+If $u_k=0$ or $u_k=o(J_k)$, this implies $r_k\ge c'\mu J_k/J_{k+1}$ for all sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+Set $x_s=\norm{H\psi_s}$, $v_s=\norm{HVR\psi_s}$. Then
+\begin{equation}\label{eq:reflux}
+ \overline{v_s^2}\le L_{k+1},\qquad
+ \beta_k(\bar x)^2\le\beta_k\overline{x_s^2}\le2(L_k+L_{k+1}).
+\end{equation}
+Indeed $H$ has rank one, so $\norm{PVH\psi_s}^2=\beta_k x_s^2$. Write $PVH=PVQ-PVR$ and bound $\norm{PVR\psi_s}$ by $\norm{P_{k+1}VQ_{k+1}\psi_s}$. This retains a possible cancellation at the first cut.
+
+For $W=Q+\absP$ on the output, the exact increment is
+\begin{align*}
+ q_{k,s+1}-q_{k,s}
+ &=\norm{WVP\psi_s}^2-\norm{PVQ\psi_s}^2
+   +2\Rea\ip{WVP\psi_s}{WVQ\psi_s} .
+\end{align*}
+This follows from $\norm{WV\psi_s}^2-\norm{Q\psi_s}^2$, since the previously lost mass cancels. The cross term on $H$ is bounded by $2A_k(x_s+v_s)$; on $R$ and $\absP$ the respective bounds are $C\sqrt{r_k r_{k+1}}$ and $Cu_k$. The first square is at most $C(r_k+u_k^2)$. Average and apply the assumed net increase to obtain
+\[
+ J_k\le C\left[r_k+u_k+\sqrt{r_k}\big(\sqrt{\beta_k}\,\bar x+\sqrt{L_{k+1}}+\sqrt{r_{k+1}}+\sqrt\delta\big)\right],
+\]
+using $x_s,v_s,\beta_k,r_k\le1$. Substitute~\eqref{eq:reflux} and absorb $C\sqrt{r_k J_k}\le J_k/2+C' r_k$. This proves~\eqref{eq:Jbound}. After absorbing a negligible $u_k$, either $r_k\ge c J_k$ or $r_k\ge c J_k^2/J_{k+1}$. Both imply the asserted ratio since every $J$ is at least $\mu$.
+\end{proof}
+
+\subsection{Two ways to reach the same switched state}
+Take channels, a normalized $\xi$, $[s_0,s_1)=[0,n)$ and $\mu=\delta$. Let $m$ be the largest cut with $q_{m,n}\ge1/64$, including $P_0=0$, so $0\le m<b$. At each $1\le k\le m$, $\delta q_{k,0}\le\tr Q_k\Sigma\le D r_k$, giving the net increase in Lemma~\ref{lem:return}. Its ratios telescope to give
+\[
+ \lambda_{m+1}\ge c_D\delta^m J_1/J_{m+1}\ge c'_D\delta^{D-1} .
+\]
+For $m=0$ use $\lambda_1\ge1/D$ directly. For $m=b-1$ the last $J$ equals $\delta$; otherwise $J_{m+1}\le3$ and $m+1\le D-1$. This distinction saves a power at the final cut.
+
+Suppose now that an effect $F$ satisfies $\tr F S^s\xi\le\eta$ for $0\le s<n$, with $\eta\le c'\delta^{D-1}$ sufficiently small. Then $\tr F\Sigma\le\eta$ and $\norm{P_{m+1} F P_{m+1}}\le\eta/\lambda_{m+1}\le1/64$. Since $q_{m+1,n}<1/64$, splitting a purification yields $\tr F T^n\xi\le(1/8+1/8)^2=1/16$.
+
+Apply this implication twice, with $\eta=2\max_{n\le t\le2n}e(t)$, to $\zeta=T_1^nT_0^n\rho$:
+\[
+\begin{array}{c c c c | l}
+ S&T&\xi&F&\text{conclusion if $\eta$ is small}\\ \hline
+ T_0&T_1&T_0^n\rho&M&\tr M\zeta\le1/16\\
+ T_1&T_0&\rho&(T_1^*)^n(I-M)&\tr(I-M)\zeta\le1/16 .
+\end{array}
+\]
+In either row the premise is exactly the corresponding set of errors at times $n$ through $2n-1$. The conclusions contradict $\tr\zeta=1$. This proves the lower bound in~\eqref{eq:WD}; the switch is a comparison of histories, not an operation available to the tester.
+
+\section{The exact price of a one-way decision}\label{sec:abs}
+\subsection{A symmetric-power latch}\label{sec:latch}
+Let $m=a-1\ge1$. Use the live space $\Sym^m(\C^2)$ and a separate absorbing space of dimension $D-a\ge1$. The symmetric tensors with exactly $j$ ones, obtained by summing the $\binom mj$ basis strings of that weight and dividing by $\sqrt{\binom mj}$, form an orthonormal basis for $j=0,\ldots,m$. These are the Dicke levels; the whole live space thus has dimension $m+1$, not $2^m$. Starting at level zero, rotate each tensor factor by the same angle $h(b-p_0)/d$, with $h=A_m\log n/n$. This tensor power preserves the symmetric space. With probability $h$ mark the step after rotation: test for level $m$, entering a fixed absorbing state on success and resetting to level zero otherwise. Without a mark keep the full live state. Dephase between the two spaces at each step and leave the absorbing space fixed. This is a bit-dependent CPTP rule; neither the tensor description nor the random marks add persistent registers. The readout is $M=\absP$.
+
+For analysis, restart after every mark even on success, using independent randomness throughout. The physical process agrees up to the first success. The complete trials are independent and identically distributed: the waiting lengths $L$ have mass $h(1-h)^{l-1}$ at $l\ge1$, and disjoint trials use fresh bits. Given a trial's bits, its success probability is
+\[
+ \sin^{2m} X,\qquad X=h\sum_{j=1}^L(b_j-p_0)/d .
+\]
+Under bias 0 the $2m$th moment given $L$ is at most $C h^{2m}L^m$, since in the expanded centered sum every surviving index occurs at least twice. Also $\E L^m\le C_m h^{-m}$ by integrating $m t^{m-1}\Pr(L>t)$ and using $\Pr(L>t)\le\ee^{h-ht}$. Thus the mean success probability $s_0\le C h^m$. A trial start depends only on the past. Counting even a trial that finishes after the horizon, the probability of a false trigger by $2n$ is at most $(1+2nh)s_0$.
+
+Under bias 1, $\Pr(1\le hL\le3/2)\to\ee^{-1}-\ee^{-3/2}$. On these lengths $\E(X\mid L)=hL$ and $\Var(X\mid L)\le(3/2)h V_1/d^2$. The probability of a deviation greater than $1/4$ is at most sixteen times this variance. On the complementary event $\sin^{2m}X$ is bounded below, so $s_1\ge c_m>0$ once $n\ge n_0(p,m)$. This threshold is not uniform as $d\to0$. For $j_*=\lfloor nh/2\rfloor$ the probability of no success by $n$ is at most
+\[
+ (1-c_m)^{j_*}+\Pr\{\operatorname{Bin}(n,h)<j_*\}
+ \le (1-c_m)^{j_*}+\ee^{-nh/8} .
+\]
+Indeed for the mark count $B$ the second term is at most $2^{j_*}\E 2^{-B}=2^{j_*}(1-h/2)^n$. This union bound does not assume conditional independence of successes given the mark count. The two errors are monotone in opposite directions. Choosing $A_m$ large proves the upper bound in~\eqref{eq:absresult}; taking $a=D-1$ proves the upper bound in~\eqref{eq:WD}.
+
+\subsection{One long average and one short transfer time}
+For any absorbing design, invariance forces the Kraus block from the absorbing to the live space to be zero: a sum of squared leakage norms vanishes on that space. Thus even with initial cross coherence the live blocks evolve autonomously by trace-nonincreasing CP maps $S,T$ for biases 0 and 1, with common initial live block $\xi$. The losses $d_S,d_T$ on positive inputs and the maps themselves are pairwise $K$-comparable by the bit weights. For $a=0$ the answer is constant. For $a=1$ the live maps are scalar survival probabilities $1-s,1-t$ with $t\le Ks$. Vanishing error would force $\tr\xi\to1$ and $ns\to0$ from $(1-s)^n\le\ee^{-ns}$, so $(1-t)^n\ge1-nt\to1$, a contradiction.
+
+For $a\ge2$ suppose on a sequence that $e=e(n)=o(n^{-(a-1)}\log^a n)$. Define
+\begin{equation}\label{eq:absearly}
+ L=\log n,\quad \delta=1/n,\quad k_n=\sqrt{\big(1+(e n^{a-1})^{1/a}\big)L},\quad
+ l=\lfloor n/k_n\rfloor,\quad t_*=D^2 l,\quad \mu=1/t_* .
+\end{equation}
+Then $k_n\to\infty$, $k_n=o(L)$, $\delta\le\mu=o(\delta L)$ eventually, and $\delta e=o(\mu^a)$ since $(e n^{a-1})^{1/a}=o(k_n)$. Absorption extends $\tr T^n\xi\le2e$ to every later time. Lemma~\ref{lem:back} gives $\tr T^{t_*}\xi=o(1)$. For $S$ keep the \emph{full} average in~\eqref{eq:sigmacut}. In particular
+\begin{equation}\label{eq:loss}
+ 1-\tr S^n\xi\le2e,\qquad d_S(\Sigma)=\delta\tr(\xi-S^n\xi)\le2\delta e,\qquad
+ d_T(\Sigma)\le2K\delta e .
+\end{equation}
+This permits $\chi=\delta e$, not merely $\mu e$. Use the spectral notation of Section~\ref{sec:cuts} on the support of $\Sigma$, of dimension $b\le a$, with $\lambda_1\ge(1-2e)/b$. We may take $b$ constant on a subsequence.
+
+\subsection{When the initial axis has small average weight}
+We claim there are $s_0=O(L)$ and $1\le j\le b$ with
+\begin{equation}\label{eq:initialcut}
+ \lambda_j\ge c\mu^{j-1},\qquad \tr P_j T^{s_0}\xi\ge c .
+\end{equation}
+One cannot infer $\xi\preceq t_*\Sigma$ from the definition of the long average. Instead let $j$ be the largest index with $\lambda_j\ge\delta/L^{10}$. Since $\xi\preceq n\Sigma$, its mass on $P_j$ is at least $1-2e-D/L^{10}$. If $j=1$ or $j\ge3$, this proves~\eqref{eq:initialcut} at time zero: in the latter case $\mu^2=o(\delta/L^{10})$. The same holds for $j=2$ with $\lambda_2\ge\mu$. If $\tr P_1\xi\ge1/4$, simply choose the first cut.
+
+In the remaining case $j=2$, $\lambda_2<\mu$ and $\tr P_1\xi<1/4$. Then $\lambda_2\ge c\delta$ because $\xi$ has constant mass on $H_2=P_2-P_1$, and $\lambda_3<\delta/L^{10}$ (use zero if $b=2$). By Lemma~\ref{lem:avg} and~\eqref{eq:loss}, $\tr P_1 S^n\xi=1-o(1)$. The $P_1$ trace of $S\Sigma-\Sigma=\delta(S^n\xi-\xi)$ is at least $c\delta$. Its first-axis contribution is nonpositive and all inputs below the second contribute at most $D\lambda_3$. By comparison,
+\begin{equation}\label{eq:earlybeta}
+ \beta=\tr P_1 T(H_2)\ge c\delta/\lambda_2\ge c'/L .
+\end{equation}
+With the isometry $V$ including the absorbing output, Lemma~\ref{lem:avg}, comparison and~\eqref{eq:loss} give
+\[
+ \norm{(Q_2+\absP)VP_2}^2\le C(\lambda_3+\delta e)/\lambda_2\le C(L^{-10}+e).
+\]
+Indeed the live output is bounded by taking the $Q_2$ trace in~\eqref{eq:average} and the loss by $d_T(\Sigma)$, then dividing by $\lambda_2$. The analogous first-axis outflow is $O(\lambda_2+\delta e)$. For any fixed $C_0$ and $0\le s\le C_0 L$,
+\begin{equation}\label{eq:tiny}
+ 1-\tr P_2 T^s\xi=O_{C_0}(L^{-8}).
+\end{equation}
+In fact the square root of the left side starts at $O(L^{-5}+\sqrt e)$ and increases by at most $C(L^{-5}+\sqrt e)$ per step. This follows by separating the $P_2$ input in a purification: old loss can be retained in an orthogonal past branch, and the remaining tail has no larger norm after an isometry. Here $e$ is smaller than every fixed inverse power of $L$.
+
+Put $p_s=\tr P_1 T^s\xi$. In the output $P_1$ the cross coefficient between the first two axes is at most $C\sqrt{\lambda_2+\delta e}$ by orthogonality of the two full columns, using the complement of $P_1$. Cross terms involving the deeper tail are $O_{C_0}(L^{-4})$ by~\eqref{eq:tiny}. Thus as long as $p_s<1/4$,
+\[
+ p_{s+1}-p_s\ge \beta\big(1-p_s-O_{C_0}(L^{-8})\big)
+       -O(\sqrt{\lambda_2+\delta e})-O_{C_0}(L^{-4})\ge c''/L .
+\]
+Indeed $\lambda_2<\mu=o(\delta L)$ gives $\sqrt{\lambda_2}=o(1/L)$. The positive constant in~\eqref{eq:earlybeta} does not depend on $C_0$. Fix $C_0$ sufficiently large and then take $n$ large; $p_s$ must reach $1/4$ within this interval. Using $j=1$ at that time proves~\eqref{eq:initialcut}.
+
+\subsection{The product at the shorter scale}
+Use~\eqref{eq:J} on $[s_0,t_*)$, of length comparable to $1/\mu$. For every $j\le k<b$,~\eqref{eq:initialcut} and $\tr T^{t_*}\xi=o(1)$ give $q_{k,t_*}-q_{k,s_0}\ge c/2$. We show inductively that $\lambda_k J_k\ge c_k\mu^k$ starting at $j$, where this follows from $J_j\ge\mu$. At each $k<b$ already reached,
+\[
+ \frac{u_k^2}{J_k^2}=\frac{\delta e}{\lambda_k J_k^2}\le C\frac{\delta e}{\mu^{k+1}}=o(1),
+\]
+since $k+1\le a$. Thus $u_k\le1$ eventually and the last conclusion of Lemma~\ref{lem:return} yields $\lambda_{k+1}J_{k+1}\ge c\mu\lambda_k J_k$. At $b$, $J_b=\mu$, so $\lambda_b\ge c\mu^{b-1}$, including the case of an empty product. Every $\eta_s$ on the common support satisfies $\eta_s\preceq\Sigma/\lambda_b$. Consequently
+\[
+ 1-\tr T^{t_*}\xi\le 2e+\sum_{s<t_*}d_T(\eta_s)
+ \le 2e+2K t_*\delta e/\lambda_b\le 2e+C\delta e/\mu^b=o(1).
+\]
+This contradicts the backward bound on the surviving mass and proves Theorem~\ref{thm:dim}. Among nonzero absorbing ranks the best order uses $a=D-1$. In dimension three the cost of even one absorbing readout at $n$ exceeds the unrestricted infinite-tail error by a factor of order $\log n$.
+
+\section{One qubit on a window: the exact leading constant}\label{sec:qw}
+Throughout the next two sections $p_i\in[\kappa,1-\kappa]$, $N=nd^2\to\infty$. All bounds are uniform along such sequences. In this section only, set
+\[
+ h=\sqrt{\log N/N},\qquad 1/n=d^2h^2/\log N .
+\]
+The window converse has two costs. The dominant axes of the two averages cannot be too close to orthogonal if population is to relax quickly. At the same time, the two possible bits impose a variance cost on each axis. We derive both costs for complex CPTP rules, before constructing a real family that attains them.
+
+\subsection{Two almost orthogonal axes}
+For the lower bound it suffices to consider sequences with $e=\max_{n\le t\le2n}e(t)\le C h$, allowing constants to depend on this fixed bound. Diagonalize the average states
+\[
+ \sigma_i=n^{-1}\sum_{t=n}^{2n-1}\rho_i(t)=(1-\epsilon_i)P_i+\epsilon_i Q_i,
+ \qquad P_i=v_i v_i^*,\quad Q_i=w_i w_i^*=I-P_i,
+\]
+where $P_i$ is the leading axis. The smaller and larger eigenvalues of $M$ are respectively at most $2e$ and at least $1-2e$. Thus each state's population on its wrong measurement axis throughout the window is at most $2e/(1-2e)$. As in~\eqref{eq:qutritforms}, the variational bound on the top eigenvalue and the amplitude triangle inequality yield
+\[
+ \epsilon_i=O(h),\quad s=|\ip{v_0}{v_1}|=O(\sqrt h),\quad
+ \tr Q_i\rho_i(t)=O(h)\quad(n\le t\le2n).
+\]
+Choose phases and transverse axes so that, with $l=\sqrt{1-s^2}$,
+\[
+ v_1=sv_0+lw_0,\qquad w_1=lv_0-sw_0 .
+\]
+This change of basis is its own inverse. On the averaged states the optimal projection gives a lower bound on the actual error. The difference is traceless, and minus its determinant gives the squared half trace distance. Hence
+\begin{align}
+ e&\ge\tfrac12\left[1-\sqrt{(1-\epsilon_0-\epsilon_1)^2-(1-2\epsilon_0)(1-2\epsilon_1)s^2}\right]\nonumber\\
+  &=\tfrac12(\epsilon_0+\epsilon_1)+s^2/4+O(h^2).\label{eq:avgcost}
+\end{align}
+
+\subsection{Locating the rates without losing the bias gap}\label{sec:rates}
+Choose one isometry for each bit rule, writing it in the same input and output basis $(v_i,w_i)$ as
+\[
+ \begin{pmatrix}A_{ib}&B_{ib}\\ F_{ib}&H_{ib}\end{pmatrix} .
+\]
+All entries are environment vectors. To represent $T_i$ in its own basis, take the direct sum of those arrays with square-root weights $\sqrt{1-p_i},\sqrt{p_i}$. Temporarily omit $i$ and denote the resulting entries by $A,B,F,H_c$ to distinguish the last column entry from~\eqref{eq:H}. Define
+\begin{align*}
+ a&=\norm F^2,\qquad b'=\norm B^2,\qquad g=\norm{A-H_c}^2,\\
+ u&=\ip AF,\qquad v=\ip B{H_c},\qquad c=\ip AB=-\ip F{H_c} .
+\end{align*}
+The prime distinguishes a return probability from a bit. The two relevant entries of $T_i\sigma_i-\sigma_i=(\rho_i(2n)-\rho_i(n))/n$ and column orthogonality give
+\begin{align}
+ |(1-\epsilon_i)a-\epsilon_i b'|&\le Ch/n,\qquad
+ |(1-\epsilon_i)u+\epsilon_i v|\le C\sqrt h/n,\nonumber\\
+ |u+v|&\le\sqrt g(\sqrt a+\sqrt{b'}).\label{eq:smallcolumns}
+\end{align}
+For the last line expand $\ip{A-H_c}F+\ip B{H_c-A}$. Set
+\[
+ B_*=\max_i b'_i,\qquad L=B_*+1/n,\qquad Y=\sqrt{hL},\qquad g_*=\max_i g_i .
+\]
+The first inequality gives $a\le ChL$, hence $\norm{F_{ib}}\le CY$ even for each bit, since all weights are at least $\kappa$. The second and third inequalities, followed by $|\ip F{H_c}|\le|u|+\norm F\sqrt g$, imply
+\begin{equation}\label{eq:uvc}
+ |u|\le C(\sqrt h/n+h\sqrt{gL}),\quad |v|\le C(\sqrt h/n+\sqrt{gL}),\quad
+ |c|\le |u|+CY\sqrt g .
+\end{equation}
+For a bit in basis 0 the leakage column in basis 1 is exactly
+\[
+ F_{1b}=sl(A_{0b}-H_{0b})+l^2 B_{0b}-s^2F_{0b} .
+\]
+The reverse formula holds as well. It follows, bitwise and for the weighted direct sums, that
+\begin{equation}\label{eq:returnrate}
+ \left|\sqrt{b'}-(s/l)\sqrt g\right|\le CY,\qquad s\sqrt{g_*}\le C\sqrt L .
+\end{equation}
+
+We next relate two \emph{different} averages of the same nonnegative function. Put
+\[
+ X_{ib}=\Rea\ip{A_{ib}}{F_{ib}},\quad G_b^\circ=\norm{A_{0b}-A_{1b}}^2,
+ \qquad \bar G_i=\E_i G_b^\circ ,
+\]
+where $\E_i$ averages over a single bit with bias $p_i$. Preservation of the inner product of the two leading inputs by the same bit isometry gives
+\begin{align*}
+ s={}&s\ip{A_{0b}}{A_{1b}}+l\ip{A_{0b}}{F_{1b}}
+      +l\ip{F_{0b}}{A_{1b}}-s\ip{F_{0b}}{F_{1b}} .
+\end{align*}
+Take real parts. In each cross term substitute the $A$ vector from the same axis as $F$, at cost $O(Y\sqrt{G_b^\circ})$. Since $\norm{A_{ib}}^2=1-\norm{F_{ib}}^2$, this yields
+\begin{equation}\label{eq:Gram}
+ X_{0b}+X_{1b}=\frac{s}{2l}G_b^\circ+O(Y\sqrt{G_b^\circ}+sY^2).
+\end{equation}
+Moreover $A_{1b}=s^2 A_{0b}+sl(B_{0b}+F_{0b})+l^2 H_{0b}$. Subtracting from $A_{0b}$ and using~\eqref{eq:returnrate}, in either basis,
+\begin{equation}\label{eq:Gcompare}
+ |\sqrt{\bar G_i}-\sqrt{g_i}|\le C(s^2\sqrt{g_i}+sY).
+\end{equation}
+The difference of bit averages of $X_{ib}$ is bounded by $CdY$, not just $CY$. Average~\eqref{eq:Gram} at the bias attaining $g_*$, using~\eqref{eq:uvc} on each own-bias mean $\E_i X_{ib}=\Rea u_i$ and paying $CdY$ to change the other bias. Equations~\eqref{eq:Gcompare} and $s^2=O(h)$ allow the $O(s^3 g_*)$ error to be absorbed, giving
+\begin{equation}\label{eq:sg}
+ s g_*\le C\big(dY+\sqrt h/n+h\sqrt{g_* L}+Y\sqrt{g_*}+sY^2\big).
+\end{equation}
+For example $\sqrt{\bar G_i}\le C(\sqrt{g_*}+sY)$ and $g_*\le C(\bar G_i+s^2Y^2)$ at this index. Multiplying by $s$, applying $s\sqrt{g_*}\le C\sqrt L$ and $B_*\le C(s^2g_*+Y^2)$ from~\eqref{eq:returnrate}, we obtain
+\begin{equation}\label{eq:rateupper}
+ B_*\le Cs dY+C\sqrt h L\le C(dh\sqrt L+\sqrt h L),\qquad
+ L\le C(d^2h^2+1/n)\le C d^2 h^2 .
+\end{equation}
+For the last inequalities use $Cdh\sqrt L\le L/4+C^2d^2h^2$ and absorb $C\sqrt h L$. We have not divided by $s$ or assumed the existence of stationary pure axes.
+
+\subsection{A population mode that must actually relax}\label{sec:slow}
+To prove a lower bound on $B_*$ we first control transverse motion without a spectral gap assumption. In each own basis put $q_t=(\rho_i(t))_{11}$ and $z_t=(\rho_i(t))_{10}$, indexing the basis from zero. Multiplication of the isometry columns gives
+\begin{align}
+ q_{t+1}&=a+r_0 q_t-2\Rea(c z_t),\qquad r_0=1-a-b',\nonumber\\
+ z_{t+1}&=u+(v-u)q_t+\cB z_t,\qquad
+ \cB z=\ip A{H_c}z+\ip BF\bar z .\label{eq:qubitrec}
+\end{align}
+On $\C$ treated as a real plane,
+\begin{equation}\label{eq:accretive}
+ \Rea\big(\bar z(I-\cB)z\big)\ge(g/2)|z|^2,
+\end{equation}
+because $2(1-\Rea\ip A{H_c})=g+a+b'$ and $|\ip BF|\le\sqrt{ab'}$. The conjugate term in~\eqref{eq:qubitrec} is why the resolvent below acts on a real plane.
+
+Write $Z=\sum_{t<n}r_0^{n-1-t}z_t$. For large $n$ the weights increase to one and lie in $[0,1]$ by~\eqref{eq:rateupper}. The weighted sum of $z_{t+1}-z_t$ is bounded in modulus by 2, by summation by parts. Apply~\eqref{eq:accretive} to $Z$ and sum~\eqref{eq:qubitrec} with those weights. Using~\eqref{eq:uvc} gives $g|Z|\le C(1+n\sqrt{gL})$. For $g\ge1/n$ divide by $\sqrt g$; otherwise use $|Z|\le n$. Thus
+\[
+ \sqrt g |Z|\le C(\sqrt n+n\sqrt L),\qquad |cZ|\le C\sqrt h(1+nL).
+\]
+For the last bound use $|c|\le C(\sqrt h/n+Y\sqrt g)$ and $\sqrt{nL}\le1+nL$. At least one hypothesis starts with $q_0\ge(1-s)/2$ since $\norm{P_0+P_1}=1+s$. On that side $q_n=O(h)$. Iterating the population equation, dropping the nonnegative source and using $a\le ChL$, we obtain
+\[
+ \exp[-C(1+n B_*)]\le C\sqrt h(1+nL)\le C\sqrt h(1+\log N).
+\]
+Taking logarithms gives $nB_*\ge c\log N$, so $B_*\asymp d^2h^2$. The first inequality in~\eqref{eq:rateupper} now forces $s^2\asymp h$ since $Y=O(d h^{3/2})$. At the index attaining $B_*$,~\eqref{eq:returnrate} implies $g_i\asymp d^2h$, and~\eqref{eq:Gcompare} implies the same for $\bar G_i$. The two $\bar G_i$ are comparable because they average the same nonnegative function. Applying~\eqref{eq:Gcompare} and~\eqref{eq:returnrate} back in the other basis gives, for both sides,
+\begin{equation}\label{eq:allrates}
+ g_i\asymp\bar G_i\asymp d^2h,\qquad b'_i=s^2\bar G_i(1+o(1))\asymp d^2h^2 .
+\end{equation}
+
+The preceding additive estimate gives the correct scale but loses a factor in the logarithm. We therefore construct a linear combination of population and coherence whose evolution is exactly scalar. Define the real row $w(z)=-2\Rea(cz)$ and column $b_z=v-u$. From~\eqref{eq:uvc} and~\eqref{eq:allrates},
+\[
+ \norm w=O(d^2h^2),\quad \norm{b_z}=O(d^2 h^{3/2}),\quad |u|=O(d^2 h^{5/2}),\quad a=O(d^2h^3).
+\]
+For real $\lambda$ in $r_0\pm C_1 d^2h^{5/2}$, the quadratic form of $\lambda I-\cB$ is bounded below by $c d^2h$ by~\eqref{eq:accretive}; thus its inverse has norm at most $C/(d^2h)$. For fixed sufficiently large $C_1$, the continuous equation
+\[
+ \lambda=r_0+w(\lambda I-\cB)^{-1} b_z
+\]
+has a root there: the correction is bounded by $C d^2h^{5/2}$ with $C$ independent of the fixed $C_1$ once $n$ is large. Set $a_z=w(\lambda I-\cB)^{-1}$. Then $\norm{a_z}=O(h)$ and direct substitution gives the exact affine recursion
+\begin{align}
+ y_t&=q_t+a_z z_t,\qquad y_{t+1}=\lambda y_t+a+a_z u,\nonumber\\
+ 1-\lambda&=b'+O(d^2h^{5/2}),\qquad a+a_z u=O(d^2h^3).\label{eq:mode}
+\end{align}
+In particular $0<\lambda<1$ and the accumulated source is $O(h)$. On the side with $q_0\ge(1-s)/2$, $y_0\ge1/4$ and $y_n=O(h)$, so $\lambda^n\le Ch$. As $\log(1/h)=(\log N-\log\log N)/2$ and $-\log\lambda=(1+o(1))b'$, we conclude
+\begin{equation}\label{eq:ratecost}
+ \max_i b'_i\ge(1/2-o(1))d^2h^2 .
+\end{equation}
+It is the maximum that is constrained. The slower side can start at its own target.
+
+\subsection{The variance cost and its minimization}
+Write $S=s^2/h$ and $G_i=\bar G_i/(d^2h)$, now bounded above and away from zero. By~\eqref{eq:Gram}, $Y\sqrt{\bar G_i}=O(d^2h^2)$, and $\E_i X_{ib}=O(d^2h^{5/2})$. Averaging at bias $1-i$ and subtracting the two own-bias means gives
+\[
+ \E_{1-i}X_{ib}-\E_i X_{ib}=s\bar G_{1-i}/2+o(d^2h^{3/2}).
+\]
+For any real two-point function $X_b$, $\Var_i X_b=V_i[(\E_1-\E_0)X_b/d]^2$ since the divided difference is $X_1-X_0$. Thus $a_i\ge\E_i X_{ib}^2\ge\Var_i X_{ib}$. Also $a_i=\epsilon_i b'_i+o(d^2h^3)$ by~\eqref{eq:smallcolumns} since $h/n=o(d^2h^3)$. With~\eqref{eq:allrates} and~\eqref{eq:ratecost} this gives
+\begin{equation}\label{eq:variancecost}
+ \epsilon_i/h\ge\frac{V_i G_{1-i}^2}{4G_i}-o(1),\qquad S\max_i G_i\ge1/2-o(1).
+\end{equation}
+The ratio $r=G_1/G_0$ belongs to $\mathcal I$ because it is a weighted average of the two bit likelihood ratios with weights proportional to the bias-0 masses times $G_b^\circ$. By~\eqref{eq:avgcost},
+\begin{align}
+ e/h&\ge S/4+\tfrac18\left(V_0G_1^2/G_0+V_1G_0^2/G_1\right)-o(1)\nonumber\\
+ &\ge S/4+H/(16S)-o(1)\ge\sqrt H/4-o(1).\label{eq:opt}
+\end{align}
+Indeed the parenthesis equals $H(r)\max_i G_i$; equality in the last optimization requires $S=\sqrt H/2$.
+
+\subsection{A matching isometry with two environment labels}\label{sec:tags}
+Take a minimizing $r$ from~\eqref{eq:H}, set $S=\sqrt H/2$, and now use $G_i$ for design parameters with $G_1/G_0=r$ and $S\max_i G_i=1/2+\eta$ for fixed $\eta>0$. These parameters stay in a compact positive interval. Choose the two real axes as before with $s=\sqrt{Sh}$. Define angles
+\begin{equation}\label{eq:angles}
+ x_b=sdh G_1(b-p_0)/2,\qquad y_b=sdh G_0(p_1-b)/2,\qquad
+ x_b+y_b=sd^2 h\,\gamma_b/2 .
+\end{equation}
+The two inequalities defining $\mathcal I$ give $\gamma_b\ge0$ for each bit. Since $\E_i\gamma_b=G_i$ and each bit has probability at least $\kappa$, the $\gamma_b$ are uniformly bounded even when $d$ shrinks.
+
+Let $R(\theta)$ denote positive rotation by actual angle $\theta$ in basis $(v_0,w_0)$. Specify a bit isometry on the two nonorthogonal inputs by
+\begin{align}
+ v_0&\longmapsto R(x_b)v_0\otimes e_{0b},\qquad v_1\longmapsto R(-y_b)v_1\otimes e_{1b},\nonumber\\
+ \ip{e_{0b}}{e_{1b}}&=\frac{s}{s\cos(x_b+y_b)+l\sin(x_b+y_b)} .\label{eq:tags}
+\end{align}
+The denominator is at least $s$ for all large $n$, including equality for $\gamma_b=0$. Two real unit vectors with this inner product exist in a plane. The two input and output Gram matrices coincide, so linear extension gives an isometry. Discarding its environment implements $E_b$, without an additional persistent bit.
+
+In its own basis the leading input column has entries $\cos\theta_{ib}\,e_{ib},\sin\theta_{ib}\,e_{ib}$ with $\theta_{0b}=x_b$, $\theta_{1b}=y_b$; the second basis reverses orientation. Since $\E_i\theta_{ib}=0$ and $\theta_{ib}=O(d h^{3/2})$,
+\[
+ a_i=d^2h^3 S V_i G_{1-i}^2/4+o(d^2h^3),\qquad u_i=O(d^3 h^{9/2}).
+\]
+The label overlap is $1-d^2h\gamma_b/2+O(d^2h^2)$ by expanding~\eqref{eq:tags} after division by $s$. Thus $\bar G_i=d^2h(G_i+o(1))$. The change-of-basis proofs of~\eqref{eq:returnrate} and~\eqref{eq:Gcompare} use only the individual leakage bound, now $O(d h^{3/2})$ in place of $CY$. They give $g_i=d^2h(G_i+o(1))$ and $b'_i=d^2h^2(SG_i+o(1))$. Column orthogonality bounds $v,c$ as in~\eqref{eq:uvc} from the explicit $u$. Thus the derivation of~\eqref{eq:mode} applies, without any premise on the error of this construction. Its equilibrium is
+\[
+ y_{*,i}=\frac{a_i+a_z u_i}{1-\lambda_i}=h\,\frac{V_iG_{1-i}^2}{4G_i}+o(h).
+\]
+Start on the axis of smaller $G_i$ (either in a tie). On that side $y_0=0$. On the other $|y_0|\le2$ and $\lambda_i^n\le N^{-1/2-\eta+o(1)}=o(h)$. The exact solution $y_t=y_{*,i}+\lambda_i^t(y_0-y_{*,i})$ implies $y_t\le y_{*,i}+o(h)$ uniformly for $t\ge n$ on both sides.
+
+To control coherences for the same infinite tail, all matrices here are real. On the real axis $\cB$ is multiplication by $1-\Theta(d^2h)$: use $2(1-\ip A{H_c})=g+a+b'$ and $|\ip BF|\le\sqrt{ab'}$. Since $|z_0|\le s$, a first geometric sum in~\eqref{eq:qubitrec} gives $\sup_t|z_t|=O(\sqrt h)$. Equation~\eqref{eq:mode} then gives $\sup_{t\ge n/2}q_t=o(1)$ since on the faster side even $\lambda_i^{\lfloor n/2\rfloor}=o(1)$. Starting the geometric sum again at $\lceil n/2\rceil$ gives $\sup_{t\ge n}|z_t|=o(\sqrt h)$: the forcing is now $o(d^2h^{3/2})$ and $nd^2 h\to\infty$. In particular $q_t\le y_{*,i}+o(h)$ there.
+
+Use the positive spectral projection of $P_1-P_0$ as $M$. Indeed $(P_1-P_0)^2=l^2 I$, so $M=(I+(P_1-P_0)/l)/2$. Each pure axis errs with probability $(1-l)/2=s^2/4+O(h^2)$ and the off-diagonal measurement entry in either basis is $O(s)$. The resulting cross term is $o(h)$ uniformly on the tail. Thus
+\[
+ \sup_{t\ge n} e(t)/h\le S/4+\tfrac18\big(V_0G_1^2/G_0+V_1G_0^2/G_1\big)+o(1)
+ =\sqrt H/4+O(\eta)+o(1).
+\]
+Take the limit bound first for fixed $\eta$, then let $\eta\downarrow0$ (or choose successive sufficiently late thresholds for $\eta=1/j$). Combined with~\eqref{eq:opt}, this proves the window and tail parts of Theorem~\ref{thm:two}.
+
+\subsection{What unequal rates buy}\label{sec:asym}
+For fixed $p$ write $c_W^2(r)=H(r)/(16d^2)$. Differentiating each branch of~\eqref{eq:H} shows that one should clamp $(V_1/(2V_0))^{1/3}$ to $\mathcal I\cap(0,1]$ and $(2V_1/V_0)^{1/3}$ to $\mathcal I\cap[1,\infty)$, then compare the two values. At $1$ the left and right derivatives are $2V_0-V_1$ and $V_0-2V_1$. At least one direction gives strict improvement since $1$ is interior. For $p_1=1-p_0$, $H(r)=H(1/r)$ and a minimizer is $r_*=\min(2^{1/3},p_1/p_0)$. In particular for $(1/5,4/5)$,
+\[
+ c_W^2=\frac{1}{12\cdot 2^{2/3}}<\frac1{18}=c_W^2(1),\qquad c_{\pt}=\frac{\pi^2}{9} .
+\]
+Symmetry of the experiment does not force symmetry of an optimal design: the choice of initial axis permits only the other side to pay the full relaxation cost. Figure~\ref{fig:design} also shows the larger improvement for the asymmetric pair $(1/50,1/2)$.
+
+\section{One qubit at one time: the cost of angular separation}\label{sec:qp}
+A pointwise design can rely on coherent passage through its target. Start on the first coordinate, rotate by $\pi(b-p_0)/(2nd)$ per bit, and decide 1 on the second coordinate. The mean total angles at time $n$ are $0,\pi/2$ and their variances are $\pi^2V_i/(4N)$. The bound $\sin^2 x\le x^2$ applied to the angle errors proves the upper bound in~\eqref{eq:Wtwo}.
+
+For the converse assume $e(n)\le C/N$. It is not enough to optimize among rotations: a general channel might first dissipate population, then recover purity. We show that a successful homogeneous rule must be close to a unitary on \emph{all} inputs. We extract three well-separated nearly pure input-output pairs from the trajectories and only then compare path lengths.
+
+\subsection{A suffix with little loss of purity}\label{sec:suffix}
+Let $P_i(t)=v_i(t)v_i(t)^*$ be a leading eigenprojection of $\rho_i(t)$, with smaller eigenvalue $w_i(t)$. Ties may be resolved arbitrarily, except choose the same initial vector on both sides even when $\rho=I/2$. For one step write $P_i=P_i(t)$, $P_i'=P_i(t+1)$ and define
+\[
+ a_{it}=\tr(I-P_i')T_i(P_i),\qquad b_{it}=\tr P_i'T_i(I-P_i).
+\]
+The identity
+\begin{equation}\label{eq:wrec}
+ w_i(t+1)=(1-w_i(t))a_{it}+w_i(t)(1-b_{it})
+\end{equation}
+holds without any relation between the moving bases. At time $n$ the two states are distinct for large $N$, so their optimal readout uses complementary rank-one projections. Hence $w_0(n)+w_1(n)\le2e(n)$. Define $D_t=\mathsf d(\rho_0(t),\rho_1(t))$, so $D_0=0$ and $D_n\ge1-2e(n)$.
+
+Take the smallest $k\in\{0,\ldots,n\}$ with $\sum_{t=k}^{n-1}\sum_i b_{it}<1/2$. For either side the product of the $1-b_{it}$ over any part of this suffix is at least $1-\sum_{t\ge k} b_{it}>1/2$, where step sums stop at $n-1$. Iterate~\eqref{eq:wrec} and use $1-w_i\ge1/2$ to get
+\begin{equation}\label{eq:suffixcost}
+ \max_{k\le t\le n}w_i(t)\le C/N,\qquad \sum_{t=k}^{n-1}a_{it}\le C/N .
+\end{equation}
+For $D_t>0$ define the fractional contraction of the current difference under a common channel,
+\[
+ \ell_{it}=1-\mathsf d(T_i\rho_0(t),T_i\rho_1(t))/D_t\in[0,1] .
+\]
+We claim
+\begin{equation}\label{eq:contractcost}
+ b_{it}\le C(a_{it}+\ell_{it}).
+\end{equation}
+Indeed the input difference divided by $D_t$ is a difference of orthogonal rank-one projections. In that input basis and the positive and negative spectral basis of the output difference, the two wrong populations sum to $\ell_{it}$: subtract the two expectations of the positive projection. If $\ell_{it}\ge1/2$ the claim is trivial. Otherwise delete the two off-diagonal environment vectors of the isometry and normalize the diagonal vectors individually. This gives an isometry within operator norm $C\sqrt{\ell_{it}}$ of the original, since the squared norms removed sum to $\ell_{it}$. Its channel is unital. For a unital channel the two opposite errors between any pair of input and output axes coincide, by taking the expectation of the image of $I$. Applying the amplitude triangle inequality to each error gives $\sqrt{b_{it}}\le\sqrt{a_{it}}+C\sqrt{\ell_{it}}$, proving~\eqref{eq:contractcost}.
+
+\subsection{A mixed-state estimate with the correct factor of the gap}
+If $D_{t+1}\ge1-\eta$, $0\le\eta\le1$, then for $j=1-i$,
+\begin{align}
+ D_{t+1}\le{}&(1-\ell_{it})D_t\nonumber\\
+ &+Cd\left[a_{jt}+w_j(t)b_{jt}+\sqrt\eta\big(\sqrt{a_{jt}}+w_j(t)\sqrt{b_{jt}}\big)\right].\label{eq:mixdist}
+\end{align}
+The contraction term is zero if $D_t=0$. To check this with signs, take a rank-one projection $F$ attaining $D_{t+1}$, with the larger expectation on side 0; put $F_0=F$, $F_1=I-F$. Its two errors sum to $1-D_{t+1}$, so $f=\tr(I-F_j)P_j'\le2\eta$ since the leading weight is at least $1/2$. In the output basis $P_j',I-P_j'$, the off-diagonal of $I-F_j$ has modulus $\sqrt{f(1-f)}\le\sqrt{2\eta}$.
+
+Use $T_i$ on both inputs first. The signed residual in the expectation difference, before taking absolute values, is
+\[
+ (-1)^j\tr F(T_j-T_i)\rho_j(t),\qquad T_j-T_i=(2j-1)d(E_1-E_0).
+\]
+For traceless $X$, $(-1)^j\tr FX=-\tr(I-F_j)X$. Write the expectations of $I-F_j$ on $E_b(P_j)$ and $E_b(I-P_j)$ as $f+u_b$ and $1-f+v_b$. Each bit's leakage is at most $a_{jt}/\kappa$ or $b_{jt}/\kappa$ respectively, by positivity of the mixture. Positivity bounds each output coherence by the square root of the corresponding leakage. Consequently
+\[
+ |u_b|\le C(a_{jt}+\sqrt{\eta a_{jt}}),\qquad
+ |v_b|\le C(b_{jt}+\sqrt{\eta b_{jt}}).
+\]
+Both reference populations cancel in the bit difference. The residual equals
+\[
+ -(2j-1)d\big[(1-w_j(t))(u_1-u_0)+w_j(t)(v_1-v_0)\big],
+\]
+which proves~\eqref{eq:mixdist}. Using pure input axes instead of the mixed states prematurely could lose the factor $d$.
+
+\paragraph{The suffix contains a nontrivial increase.}
+There is a small fixed $\eta>0$ for which some $t\in[k,n]$ has $D_t<1-\eta$. Otherwise suppose all these distances are at least $1-\eta$. Summing~\eqref{eq:mixdist} for both choices of $i$ and using~\eqref{eq:suffixcost} yields
+\[
+ (1-\eta)\sum_{t\ge k,i}\ell_{it}
+ \le 2(D_k-D_n)+C d\left[N^{-1}+\sqrt\eta\left(\sqrt{n/N}+\sqrt n/N\right)\right]
+ \le C(\sqrt\eta+o(1)).
+\]
+Here $d\sqrt{n/N}=1$, $d\sqrt n/N=1/\sqrt N$, and the weighted $b$ terms use the defining suffix budget. Equation~\eqref{eq:contractcost} bounds the suffix sum of $b$ by $C(\sqrt\eta+o(1))$. If $k=0$ the high-distance premise already contradicts $D_0=0$. If $k>0$, the projection attaining $D_k$ makes errors at most $\eta$ on both sides. By~\eqref{eq:comparison}, using $T_i$ for \emph{both} inputs at step $k-1$ makes each error at most $K\eta$. Thus $D_{k-1}\ge1-2K\eta>0$ and $\ell_{i,k-1}\le2K\eta$, since $D_{k-1}\le1$. Also $a_{i,k-1}\le2w_i(k)$ by~\eqref{eq:wrec}. Equation~\eqref{eq:contractcost} now lets us add this step while keeping the total $b$ below $1/2$ for sufficiently small fixed $\eta$ and large $N$, contrary to minimality of $k$.
+
+\paragraph{Three separated inputs.}
+On any suffix interval of length $l$, summing~\eqref{eq:mixdist} with $\eta=1$ and dropping contractions bounds the net increase by $C(\sqrt{l/n}+o(1))$ by the same calculation. Single upward jumps are $o(1)$. From the time with $D_t<1-\eta$ to $D_n=1-o(1)$, consider the bands
+\[
+ [1-3\eta/4,1-5\eta/8],\qquad [1-3\eta/8,1-\eta/4] .
+\]
+For each band take the first crossing of the upper edge and the last time below the lower edge before it. The intervening times are in the band and number $\Omega(n)$ by the increase bound and the small upward jumps. In each band choose a step with $a_{0t}+a_{1t}\le C/(nN)$ by~\eqref{eq:suffixcost}. At those steps the two input pure-state distances $s_1,s_2$ within the respective pairs differ from their $D_t$ by $O(1/N)$, since $\mathsf d(\rho_i(t),P_i(t))=w_i(t)$. Thus both distances are bounded away from zero and $s_2-s_1\ge\eta/16$ eventually. Take $\delta_0=\eta/64$. If both members of the second pair were within $\delta_0$ of the first pair, their distance would be at most $2\delta_0$ in one ball, or at most $s_1+2\delta_0=s_1+\eta/32$ in different balls. Both are impossible. We have three pairwise separated inputs, including the whole first pair; separation here and below means a uniform positive lower bound in half trace distance. By homogeneity and~\eqref{eq:comparison}, \emph{each} channel sends these three inputs to their respective next pure axes with leakage $O(1/(nN))$.
+
+The first pair's target axes are separated too. At its selected step $b_{0t}<1/2$. Test $I-P_0'$ after $T_0$. Its pullback in basis $P_0,I-P_0$ has diagonals $a_{0t},1-b_{0t}$ and off-diagonal modulus at most $\sqrt{a_{0t}}$. On the other input $P_1$ the expectation is at least $s_1^2/2-O(\sqrt{a_{0t}})$ because that input has $I-P_0$ population $s_1^2$. Its output under $T_0$ has leakage at most $K a_{1t}$ from $P_1'$. A qubit state with leakage $u$ from a pure axis has half trace distance at most $\sqrt u$ from it: square the two-by-two difference and use the bound $u(1-u)$ on squared coherence. Hence $P_1'$ is a fixed positive distance from $P_0'$.
+
+\subsection{Rigidity and the angular cost}
+\begin{lemma}[Three-ray rigidity]\label{lem:rigid}
+Suppose a qubit channel maps three pairwise separated pure axes to three specified pure axes with leakage at most $\epsilon$ on each, and the first two target axes are separated. With separations bounded below, the channel is within $C\epsilon$ in trace norm on all states of a single unitary conjugation.
+\end{lemma}
+\begin{proof}
+Let $x_j,y_j$ be unit input and target vectors. For an isometry $V$, write $Vx_j=y_j\otimes e_j+O(\sqrt\epsilon)$ using the normalized environment component on $y_j$; the claim is trivial for $\epsilon$ bounded below. In $x_3=c_1x_1+c_2x_2$ both coefficients are bounded above and away from zero: their moduli are ratios of absolute two-column determinants, equal for unit columns to pure-state distances. The dual basis to $y_1,y_2$ is bounded for the same reason. Apply its two rows to $Vx_3=c_1Vx_1+c_2Vx_2$ and project the environment perpendicular to $e_3$. Each of $e_1,e_2$ has perpendicular component $O(\sqrt\epsilon)$. The bounded input dual basis then makes the entire perpendicular part of $V$ of operator norm $O(\sqrt\epsilon)$. Its contribution after tracing out the environment has trace $O(\epsilon)$. The principal Kraus matrix $A$ along $e_3$ has $A^*A=I+O(\epsilon)$, so $U=A(A^*A)^{-1/2}$ is unitary and $\norm{A-U}=O(\epsilon)$ by diagonalizing $A^*A$. Expanding $A\sigma A^*-U\sigma U^*$ gives the required bound. Two orthogonal input rays alone would allow complete dephasing.
+\end{proof}
+
+Apply the lemma to obtain unitaries $U_i$ with $T_i=\Ad U_i+O(1/(nN))$ uniformly on states. Each smaller eigenvalue changes by at most $C/(nN)$ per step, by the minimum Rayleigh quotient. Thus $w_i(t)=O(1/N)$ on the entire trajectory, including before $k$. Also $T_i(I)-I=O(1/(nN))$ by applying the bound to $I/2$, so $|b_{it}-a_{it}|\le C/(nN)$. Sum~\eqref{eq:wrec} on the full interval:
+\[
+ w_i(n)=w_i(0)+\sum_{t<n}a_{it}-\sum_{t<n}w_i(t)(a_{it}+b_{it}).
+\]
+The last sum is at most $(C/N)(2\sum_t a_{it}+C/N)$. First absorb the small multiple to get $\sum_t a_{it}=O(1/N)$, then substitute back to obtain
+\begin{equation}\label{eq:cumpoint}
+ w_i(n)\ge\sum_{t<n}a_{it}-O(1/N^2).
+\end{equation}
+Moreover $T_i\rho_i(t)=(1-2w_i(t))T_i(P_i)+w_i(t)T_i(I)$ is diagonal in the next basis. In that basis,
+\[
+ [T_i(P_i)]_{10}=-\frac{w_i(t)}{1-2w_i(t)}[T_i(I)]_{10}=O(1/(nN^2)).
+\]
+Thus $\mathsf d(T_i(P_i),P_i')\le a_{it}+O(1/(nN))$.
+
+Define the pure-state angle $\theta_t=\arccos|\ip{v_0(t)}{v_1(t)}|$. It is the arcsine of the half trace distance and obeys the triangle inequality: choosing phases relative to a common intermediate vector, the real inner product of two endpoints is bounded below by $\cos\alpha\cos\beta-\sin\alpha\sin\beta$ by decomposing along that vector. This proves the assertion if $\alpha+\beta\le\pi/2$, and otherwise it is automatic. We have $\theta_0=0$ by the tie convention and $\theta_n=\pi/2-o(1)$ by terminal distinguishability and purity.
+
+To charge the cost to hypothesis $i$, apply the \emph{other} unitary $U_j$, $j=1-i$, to both inputs, preserving their angle. For input $P_i$ let $z_b$ be the off-diagonal of $E_b(P_i)$ in the $P_i'$ basis. By positivity $\E_i |z_b|^2\le a_{it}$, so $V_i |z_1-z_0|^2\le a_{it}$. The two diagonal entries' bitwise differences are $O(a_{it})$ by the individual leakage bound. Replacing $T_i$ by $T_j$ multiplies these differences by $\pm d$. The qubit half trace norm of a traceless Hermitian matrix with diagonal $u,-u$ and off-diagonal $z$ is $\sqrt{u^2+|z|^2}$. Hence
+\begin{align*}
+ \mathsf d(U_j P_i U_j^*,P_i')&\le d\sqrt{a_{it}/V_i}+C(a_{it}+1/(nN)),\\
+ \mathsf d(U_j P_j U_j^*,P_j')&\le C(a_{jt}+1/(nN)).
+\end{align*}
+The bounds vanish uniformly per step and have bounded total by Cauchy--Schwarz and~\eqref{eq:cumpoint}. Therefore replacing each distance by its arcsine adds $o(1)$ in total, since $\arcsin x=x+O(x^3)$ near zero. The triangle inequality for angles now gives, separately for each $i$,
+\begin{equation}\label{eq:angular}
+ \pi/2-o(1)\le\frac{d}{\sqrt{V_i}}\sum_{t<n}\sqrt{a_{it}}
+ \le\sqrt{\frac{N}{V_i}\sum_{t<n}a_{it}} .
+\end{equation}
+Finally $e(n)\ge(w_0(n)+w_1(n))/2$ and~\eqref{eq:cumpoint} give the matching $\pi^2(V_0+V_1)/(8N)+o(1/N)$ lower bound. This completes Theorem~\ref{thm:two}.
+
+\section{Local alternatives and the transition scale}\label{sec:local}
+Take $p_{0,1}=1/2\mp\eps_n$, so $N=4n\eps_n^2$. When $\eps_n\to0$ and $N\to\infty$, Section~\ref{sec:asym} gives $H=(1/4-\eps_n^2)(r_*+r_*^{-2})\to1/2$, since $r_*=p_1/p_0\to1$. Thus
+\begin{equation}\label{eq:local}
+ \Pe(n,2)\sim\Pe^{\tail}(n,2)\sim\frac{1}{4\sqrt 2}\sqrt{\frac{\log N}{N}},\qquad
+ \Pe^{\pt}(n,2)\sim\frac{\pi^2}{16N} .
+\end{equation}
+For bounded $N$ use the full bit string. For two probability masses $P,Q$, with $A=\sum\sqrt{PQ}$, Cauchy--Schwarz on $|\sqrt P-\sqrt Q|(\sqrt P+\sqrt Q)$ gives total variation at most $\sqrt{1-A^2}$. The smallest equal-prior error is half the sum of the pointwise minima, hence at least $A^2/4$. No tester beats the full data, since conditional on the string its decision probability is a number in $[0,1]$. Here $A^2=(1-4\eps_n^2)^n$ by independence, bounded away from zero for bounded $N$. If $N\to0$, the stronger bound $(1-\sqrt{1-A^2})/2$ gives convergence to $1/2$. In particular, for $\eps_n=c n^{-\gamma}$, $\gamma\ge0$ with interior biases, the window and point exponents measured against $n$ are
+\[
+ \tfrac12(1-2\gamma)_+\quad\text{and}\quad(1-2\gamma)_+,\qquad x_+=\max(x,0).
+\]
+
+\begin{proposition}[Critical-scale envelopes]\label{prop:local}
+Suppose $N\to\nu\in(0,\infty)$. For $J=\{1\}$ or $[1,2]$ let $P_J$ denote the optimal qubit point or window risk respectively. With $\Phi$ the standard normal distribution function,
+\begin{equation}\label{eq:envelope}
+ \Phi(-\sqrt\nu)\le\liminf P_J\le\limsup P_J
+ \le\frac12\left(1-\sup_{s\ge0}\inf_{v\in J}\ee^{-v s^2/2}\sin(vs\sqrt\nu)\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+At time $n$ the likelihood ratio for $k$ ones is $(p_1/p_0)^{2k-n}$, so majority with a random tie minimizes full-data risk. By symmetry its risk is the probability of a negative majority under bias 1 plus half the tie probability. For completeness, let $b_k$ denote the binomial mass at $k$ under this bias, $x_k=(2k-n)/\sqrt n$, and $k_0=\lfloor n/2\rfloor$. Uniformly for $|x_k|\le B$ with $B$ fixed,
+\[
+ \log\frac{b_{k+1}}{b_k}=\log\frac{n-k}{k+1}+\log\frac{1+2\eps_n}{1-2\eps_n}
+ =\frac{2}{\sqrt n}(\sqrt N-x_k)+O_B(1/n).
+\]
+Summing forward or backwards from $k_0$ shows that $b_k/b_{k_0}\to\exp(x_k\sqrt\nu-x_k^2/2)$ in uniform difference on each bounded interval. The random coordinate $x_k$ has mean $\sqrt N$ and variance $1-4\eps_n^2$, hence the mass outside $[-B,B]$ is $O(B^{-2})$ for large $B$ by its second moment. On $[-B,B]$, divide the Riemann sum for $x_k<0$ by the sum for the whole interval; the common factor $b_{k_0}$ cancels and the tie contributes a vanishing fraction. Let $B\to\infty$. Completing the square gives the normal left tail $\Phi(-\sqrt\nu)$, proving the first bound without an asymptotic approximation for the tester.
+
+For the upper bound start on the first real axis, rotate by $s(2b-1)/(2\sqrt n)$ per bit, and decide 1 on the $+45^\circ$ axis. The other outcome is the $-45^\circ$ axis. The expected complex exponential of twice the accumulated angle under hypothesis 1 is
+\[
+ \big[\cos(s/\sqrt n)+2\mathrm i\eps_n\sin(s/\sqrt n)\big]^t,
+\]
+and under hypothesis 0 its conjugate. The error is half of one minus its imaginary part under bias 1. For fixed $s$, expansion of the logarithm gives $\exp(-v s^2/2+\mathrm i v s\sqrt\nu)+o(1)$ uniformly in $v=t/n\in[1,2]$. The sampled minimum converges to the continuous one by uniform continuity. Optimize the resulting bound over fixed $s$; no interchange of a limit with an optimizer is required.
+\end{proof}
+The bounds apply along each convergent subsequence at $N=\Theta(1)$. They do not identify an exact risk curve there.
+
+\section{A polynomial floor at a single time in every dimension}\label{sec:general}
+At a single time the long average in Section~\ref{sec:cuts} is unavailable. We first control a short change of hypothesis when a channel creates little non-unitality. We then study the entire sequence of possible switch locations. In the general case a determinant bound forces many modes on each side to decay; a two-boundary argument lets us remove the pairs in which \emph{both} modes decay.
+
+\subsection{Ky Fan tails under a small unitality defect}\label{sec:fan}
+For a channel $S$ let $\nu_S=\norm{S(I)-I}$. Consider $S,T$ obeying~\eqref{eq:comparison}, and $L$ steps with $L\nu_S\le C_0$, $D\nu_S\le1/2$.
+\begin{lemma}[Short transfers]\label{lem:short}
+For any state $\xi$, effect $F$ and sufficiently small $\theta>0$,
+\begin{equation}\label{eq:short}
+ \tr F T^L\xi\le C\big((L+1)\theta+\theta^{-(D-1)}\tr F S^L\xi\big),
+\end{equation}
+where $C$ and the threshold for $\theta$ depend only on $C_0,D,K$.
+\end{lemma}
+\begin{proof}
+Let $\lambda_j(t)$ be the ordered decreasing eigenvalues of $S^t\xi$, and $U_j(t)=\sum_{k>j}\lambda_k(t)$. These are the minimum populations outside rank $j$: in an eigenbasis the diagonal of a rank-$j$ projection has entries in $[0,1]$ summing to $j$, so its expectation is at most the sum of the first $j$ eigenvalues. For consecutive top rank-$j$ projections $P,P'$, $1\le j<D$, let $f=\tr(I-P')S(P)$. The reverse flow obeys $\tr P'S(I-P)\le f+D\nu_S$ since $\tr P'S(P)=j-f$. Decomposing the state into its spectral head and tail gives
+\begin{align}
+ U_j(t+1)&\ge U_j(t)+\lambda_j(t)f-\lambda_{j+1}(t)(f+D\nu_S)\nonumber\\
+ &\ge (1-D\nu_S)U_j(t)+(\lambda_j(t)-\lambda_{j+1}(t))f .\label{eq:kyfan}
+\end{align}
+This is a quantitative version of monotonicity of Ky Fan tails in the unital case.
+
+Let $k_t$ be the largest index $j$ for which $\lambda_j(s)\ge\theta^{j-1}/D$ at some $0\le s\le t$. It exists because $j=1$ qualifies. Let $P_t$ be the \emph{current} top $k_t$ projection and $Q_t=I-P_t$. At the witnessing time $U_{k_t-1}\ge\theta^{k_t-1}/D$. Since $(1-D\nu_S)^L\ge\exp(-2DC_0)$,~\eqref{eq:kyfan} and $U_0=1$ imply $\lambda_{k_t}(t)\ge c\theta^{k_t-1}$ by dividing the tail by at most $D$. Also $U_{k_t}(t)\le\theta^{k_t}$ by failure of the next threshold, or by full rank.
+
+Set $f_t=\tr Q_{t+1}S(P_t)$. While $k_t=k_{t+1}=j<D$, the gap in~\eqref{eq:kyfan} is at least $c\theta^{j-1}/2$ for small $\theta$. Summing over that interval of constant rank, the total of $U_j(t+1)-U_j(t)+D\nu_S U_j(t)$ is at most $(1+DL\nu_S)\theta^j$. Thus $\sum f_t\le C\theta$ there. At a rank increase $\lambda_{k_t}(t) f_t\le U_{k_{t+1}}(t+1)$, so $f_t\le C\theta$ as well. The rank never decreases and full rank has zero flow. Hence over the entire segment $\sum_{t<L} f_t\le C\theta$.
+
+Split a purification of the actual $T$ input at $P_t$. Its $Q_{t+1}$ amplitude at the next step is at most the current $Q_t$ amplitude plus $\sqrt{K f_t}$ by~\eqref{eq:comparison}. Starting at $\xi$ and summing,
+\[
+ \sqrt{\tr Q_L T^L\xi}\le\sqrt\theta+\sqrt{KL\sum_{t<L} f_t} .
+\]
+Finally $\norm{P_L F P_L}\le\tr F S^L\xi/\lambda_{k_L}(L)$ since $S^L\xi\succeq\lambda_{k_L}(L)P_L$. A last amplitude split and $(a+b)^2\le2a^2+2b^2$ prove~\eqref{eq:short}.
+\end{proof}
+
+\subsection{The unital exponent and strict separation}\label{sec:unital}
+In fact the unital pointwise exponent holds for the larger class satisfying
+\begin{equation}\label{eq:budget}
+ n\max_i\nu_{T_i}\le C_0
+\end{equation}
+for any fixed $C_0$. Round the readout. Choose $S$ on the side with smaller correct rank $r\le\lfloor D/2\rfloor$, the other channel $T$, and let $F$ be the error projection for $S$. Rank zero makes the error bounded below. Otherwise suppose $e(n)=o(n^{-\lfloor D/2\rfloor})$, and put $\theta=c_0/n$ for small fixed $c_0$. Then $U_r(n)\le\tr F S^n\rho\le4e(n)=o(\theta^r)$. By~\eqref{eq:kyfan} no time can have $\lambda_{r+1}\ge\theta^r/D$ since that tail would retain a constant fraction of its mass.
+
+In the proof of Lemma~\ref{lem:short} now \emph{cap the witness search at $r+1$}. Hence $k_t\le r$ and the next threshold is always checked, so both the tail bound and the flow argument remain valid. An uncapped search would not justify this inference: a deeper level may meet its smaller threshold first. For example $(1-\theta^2,\theta^2/2,\theta^2/2)$ in dimension three meets the third threshold but not the second for small $\theta$. With the cap, the final compression in~\eqref{eq:short} costs at most $\theta^{-(r-1)}$. Therefore
+\[
+ 1-4e(n)\le\tr F T^n\rho\le C\big((n+1)\theta+4\theta^{-(r-1)}e(n)\big),
+\]
+which is impossible for sufficiently small $c_0$ and large $n$. This contradiction on arbitrary subsequences gives a uniform lower constant for~\eqref{eq:budget}.
+
+For attainability use the $m=D-1$ symmetric power from Section~\ref{sec:latch}, now without any marks or latch. Rotate by $\pi(b-p_0)/(2nd)$ per bit and decide 1 for Dicke index $j\ge k=\lfloor D/2\rfloor$. At time $n$, conditional on total angle $X$, the weight at $j$ is $\binom mj\sin^{2j}X\cos^{2(m-j)}X$ by the tensor expansion. The $2l$th centered angular moments are $O_l(n^{-l})$ for fixed biases by the same index count as before. Around 0 the wrong tail is at most $C|X|^{2k}$, and around $\pi/2$ it is at most $C|X-\pi/2|^{2(D-k)}$. Both rules are unitary. This proves the unital part of Theorem~\ref{thm:point}. Since $D-2>\lfloor D/2\rfloor$ for $D\ge5$, even the latch window bound in~\eqref{eq:WD} strictly improves on the best unital point risk there.
+
+\subsection{Two-boundary differences without spectral conditioning}\label{sec:boundary}
+Use $E$ for the shift on finite sequences: a factor $aE-b$ replaces adjacent entries by $a x_{j+1}-b x_j$ and shortens the sequence by one.
+\begin{lemma}[Two-boundary estimate]\label{lem:boundary}
+Let $x$ have length $n>2s+1$ and be annihilated by a product of $s\ge1$ such factors, each normalized by $\max(|a|,|b|)=1$. If the first and last $s$ entries have modulus at most $v$, then
+\begin{equation}\label{eq:twobound}
+ \norm{x}_\infty\le s2^{s-1} n^{s-1}v .
+\end{equation}
+\end{lemma}
+\begin{proof}
+After the first $j$ factors the sequence $x^{(j)}$ has $s-j$ entries at each end bounded by $2^j v$. Given the next sequence, solve $a x^{(j)}_{k+1}-b x^{(j)}_k=x^{(j+1)}_k$ from the left if $|a|=1$ and from the right otherwise. In either direction the propagated coefficient has modulus at most one, including when the other coefficient vanishes. Thus $\norm{x^{(j)}}_\infty\le2^j v+n\norm{x^{(j+1)}}_\infty$. Starting at $x^{(s)}=0$ and summing gives $\sum_{j<s}2^j n^j v\le s2^{s-1}n^{s-1}v$. Repeated roots require no change.
+\end{proof}
+
+Write $A=T_0$, $B=T_1$, $B_0$ for the restriction of $B$ to the traceless matrices, and $m=D^2(D^2-1)$. For $n>2m+1$ consider the $n+1$ switched probabilities and their $n$ differences
+\begin{align}
+ f_j&=\tr M B^{n-j} A^j\rho,\qquad 0\le j\le n,\nonumber\\
+ x_j&=f_{j+1}-f_j=\tr M B^{n-1-j}(A-B) A^j\rho,\qquad 0\le j<n.\label{eq:hybrid}
+\end{align}
+At the two ends,~\eqref{eq:comparison} yields
+\begin{equation}\label{eq:ends}
+ 1-f_j\le2K^j e(n),\qquad f_{n-j}\le2K^j e(n) .
+\end{equation}
+Indeed replace the first $j$ or last $j$ steps respectively, measuring the corresponding error. In particular the first and last $m$ differences are at most $4K^m e(n)$ in modulus.
+
+The range of $A-B$ is traceless. If $B_0$ is invertible, the map $\mathcal L:X\mapsto B_0^{-1}XA$ acts on maps from the full matrix space to the traceless space, of complex dimension $m$. Applying the functional $X\mapsto\tr M B_0^{n-1}X\rho$ to $\mathcal L^j(A-B)$ yields $x_j$. The characteristic polynomial of $\mathcal L$ supplies $m$ linear difference factors by the argument of Lemma~\ref{lem:avg}, which may be normalized separately. For singular $B_0$ approach $B$ along $B_\epsilon=(1-\epsilon)B+\epsilon\id$ with invertible traceless restriction; the determinant polynomial is nonzero at 1. Use
+\[
+ x_j^{(\epsilon)}=\tr M B_\epsilon^{n-1-j}(A-B_\epsilon) A^j\rho .
+\]
+Apply~\eqref{eq:twobound} with the perturbed sequence's \emph{own} endpoint maximum, then take the limit at fixed $n$. Only afterwards use~\eqref{eq:ends}; the perturbations need not be comparable. Thus $1-4e(n)\le|f_n-f_0|\le n\norm{x}_\infty$ already gives $e(n)\ge c n^{-m}$ with no Vandermonde matrix or eigenvalue gap.
+
+Two variants will be used. First, for any direct sum of invariant input and output blocks, a pair of dimensions $d_a,d_b$ requires at most $d_a d_b$ factors for its contribution to~\eqref{eq:hybrid}, by the same map-space argument with arbitrary middle map. For sums of pairs use the product of their annihilators, which commute as polynomials in the shift, and bound endpoints of the \emph{sum}. Singular output blocks can be perturbed by $\epsilon I$ within their own blocks and the estimate passed to the limit. Second, for a stride $l$, $n=N' l+r$ with $0\le r<l$, use $f_{jl}$ for $0\le j\le N'$. Its differences have length $N'$ and order at most $m$, replacing $A,B$ by $A^l,B^l$ and $M$ by $(B^*)^r M$. In particular the last point is $f_{n-r}$, not necessarily $f_n$. We take $N'>2m+1$ and do not treat $K^l$ as a constant.
+
+\subsection{A stride argument near the unital class}\label{sec:stride}
+For the first $m+1$ grid points, Lemma~\ref{lem:short} bounds $1-f_{jl}$ by changing the length-$jl$ prefix from $B$ to $A$ with input $\rho$ and effect $(B^*)^{n-jl}(I-M)$. For the last $m+1$ points, it bounds $f_{jl}$ by changing the length-$(n-jl)$ suffix from $A$ to $B$ with input $A^{jl}\rho$ and effect $M$. This includes the remainder $r$. Thus whenever $(m+1)l\max_i\nu_{T_i}\le C_0$ and $D\max_i\nu_{T_i}\le1/2$, all these endpoint errors are at most
+\begin{equation}\label{eq:strideerr}
+ v=C\big((l+1)\theta+\theta^{-(D-1)} e(n)\big).
+\end{equation}
+For $v=o(1)$ the endpoints differ by $1-o(1)$, but Lemma~\ref{lem:boundary} bounds the total variation of the grid by $C(N')^m v$ since its endpoint differences are at most $2v$.
+
+As a first application, under $n\max_i\nu_{T_i}\le n^{o(1)}$ the point exponent is at most $D-1$. Otherwise take a subsequence with $e(n)\le n^{-(D-1)-\eta}$ for fixed $\eta>0$. Choose $\theta=n^{-1-\eta/(2D)}$, $l=\lfloor n^{1-\gamma}\rfloor$, where $0<\gamma<\min(1/2,\eta/(4Dm))$. The short budgets tend to zero, $v=O(n^{-\eta/(2D)})$, and $(N')^m v=o(1)$, a contradiction. Neither this budget nor~\eqref{eq:budget} holds for arbitrary reset rules.
+
+\subsection{The Choi-gap dichotomy}\label{sec:choi}
+Assume now $D\ge3$ and suppose $e(n)=o(n^{-\ms})$ along a sequence, with $u=2(D-1)$ and $\ms=m-u^2$. We impose no unitality condition. For a channel $S$, $\tr J(S)=D$. Define the mass outside a leading Choi direction by
+\[
+ w(S)=D-\lambda_{\max}(J(S))=\min_{\norm v=1}\tr(I-vv^*)J(S) .
+\]
+Since~\eqref{eq:comparison} holds after extension by an identity, $w(A),w(B)$ are comparable in both directions. We will use
+\begin{equation}\label{eq:det}
+ \nu_S\le 2w(S),\qquad
+ |\det S|\le\left(\frac{\tr(J(S)^2)}{D^2}\right)^{D^2/2}
+ \le (1-w(S)/D)^{D^2/2} .
+\end{equation}
+For the first inequality use the spectral decomposition in the Kraus construction of Section~\ref{sec:basic}. The principal Kraus matrix $U$ has $I-U^*U\succeq0$ of trace $w(S)$; $I-UU^*$ has the same spectrum. The remaining terms at input $I$ are positive with total trace $w(S)$. For the determinant on the $D^2$-dimensional matrix space, the channel matrix in matrix units and $J(S)$ differ only by rearranging entries. The sum of squared singular values is therefore $\tr(J(S)^2)$. Apply the arithmetic-geometric mean inequality to these squares, then $\tr(J(S)^2)\le D\lambda_{\max}(J(S))$.
+
+Set $\sigma=1/(10m)$. If $\max(w(A),w(B))\le n^{-1+\sigma}$ on a subsequence, take $l=\lfloor n^{1-2\sigma}\rfloor$ and $\theta=n^{-3}$ in~\eqref{eq:strideerr}. The short budgets are $o(1)$ by~\eqref{eq:det}. Since $\ms>3D$ for $D\ge3$, $v=O(n^{-2})$ and $(N')^m v=O(n^{2\sigma m-2})=o(1)$, impossible. Therefore both $w(A)$ and $w(B)$ are at least $c n^{-1+\sigma}$. For $L=\lfloor n^{1-\sigma/2}\rfloor$,~\eqref{eq:det} now bounds both $|\det A^L|$ and $|\det B^L|$ by $\exp(-c' n^{\sigma/2})$. Channels form a compact set: their Choi matrices are positive with fixed trace and closed trace-preservation constraints. Pass to a subsequence on which these powers converge to two \emph{singular} channels.
+
+\subsection{How many modes must decay?}\label{sec:peripheral}
+We record the finite-dimensional spectral facts used here and below. For a matrix $C$, its characteristic polynomial splits into relatively prime powers $(z-\lambda)^{m_\lambda}$. The space is the direct sum of their kernels evaluated at $C$: for coprime $f,g$ the identity $af+bg=1$ from polynomial division splits any vector killed by $fg$ into vectors killed by $g$ and $f$, with zero intersection. Iterate and use characteristic annihilation. On each block $C=\lambda I+N$ with $N$ nilpotent, and the dimension is $m_\lambda$ by the block determinant. The binomial formula shows that powers on $|\lambda|<1$ tend to zero. For a power-bounded map all $|\lambda|\le1$ and the unit-circle blocks have $N=0$ (otherwise a vector with $N^2 v=0$, $Nv\ne0$ has linear growth). Thus Ces\`aro averages of powers converge to the projection at 1. Multiplying the $t$th power by $\bar\lambda^t$ before averaging gives the projection at a specified unit-modulus $\lambda$ by the geometric sum.
+
+\begin{lemma}[Peripheral dimension]\label{lem:periph}
+For a singular channel $C$ on $\C^D$, the total algebraic multiplicity of eigenvalues on the unit circle is at most $(D-1)^2+1=D^2-u$.
+\end{lemma}
+\begin{proof}
+Averaging gives a stationary state. If none is faithful (full rank), let $P$ be the support of one of maximal rank. The Ces\`aro limit from any state is stationary and supported in $P$, since otherwise a convex combination would have larger support. Thus the average population outside $P$ tends to zero. The cross block has trace norm at most the square root of that population, by purification or by factoring the state into its square roots and using Cauchy--Schwarz. Its average norm tends to zero as well. Unit-modulus weights cannot increase these norm bounds. Hence every peripheral projection maps states into the $P$ block. States span the matrix space by spectral decomposition, so the peripheral dimension is at most $(D-1)^2$.
+
+Otherwise let $\omega$ be a faithful stationary state. The adjoint $C^*$ is unital and has the same peripheral dimension. Write $C^*(Y)=V^*(Y\otimes I)V$. For $C^*(X)=\lambda X$, $|\lambda|=1$, we have
+\begin{align*}
+ C^*(X^*X)-X^*X
+ &=V^*(X^*\otimes I)(I-VV^*)(X\otimes I)V\succeq0 .
+\end{align*}
+The expectation in $\omega$ is zero, so the difference vanishes by faithfulness. Thus $(X\otimes I)V=V C^*(X)$, and the same holds for $X^*$. It follows that $C^*(YX)=C^*(Y)C^*(X)$ and $C^*(XY)=C^*(X)C^*(Y)$ for every $Y$. Products of peripheral eigenvectors are therefore zero or peripheral eigenvectors, and adjoints are included. Their span is a unital $*$-subalgebra. It is proper since otherwise $C^*$ would have an eigenbasis with all eigenvalues nonzero, contradicting singularity of $C$.
+
+For completeness any proper such algebra $\mathcal A$ has a nontrivial reducing subspace. Otherwise $\mathcal A v=\C^D$ for every nonzero $v$, because invariant spaces reduce a $*$-algebra. Take a nonzero projection $P\in\mathcal A$ of least rank. Then $P\mathcal A P=\C P$: a nonscalar Hermitian compression would give a smaller nonzero spectral projection by polynomial interpolation on $P\C^D$ with unit $P$. For $v\in P\C^D$ nonzero this forces $P\C^D=P\mathcal A v=\C v$, so $P$ has rank one. Products $A P B^*$ now span all rank-one matrices, contrary to properness. A reducing subspace of dimension $k$, $1\le k<D$, bounds the algebra dimension by $k^2+(D-k)^2\le(D-1)^2+1$.
+\end{proof}
+
+\subsection{A circle chosen at the limit and deletion of fast--fast pairs}\label{sec:delete}
+Use the two limits of $A^L,B^L$ above. The quotient by the traceless space of a trace-preserving map contributes just one eigenvalue 1, by a block triangular representation using the trace coordinate. Hence by Lemma~\ref{lem:periph} the limits of $A^L$ and $B_0^L$ each have at least $u$ eigenvalues strictly inside the disk, counting multiplicities. Choose a \emph{fixed} $0<r<1$ larger than the moduli of all such interior eigenvalues of both limits. We do not need spectral gaps for the single-step maps.
+
+For $S=A,B_0$ consider the Riesz projection
+\begin{equation}\label{eq:circle}
+ P_S=\frac{1}{2\pi\mathrm i}\int_{|z|=r}(zI-S^L)^{-1}\,dz
+\end{equation}
+with positive orientation. On the circle the inverse is uniformly bounded for large $n$: at the limit the determinant is nonzero on the compact circle and the adjugate formula gives uniform convergence. To see the projection and power formulas directly, on a generalized block of $S^L$ expand the resolvent as the finite sum $\sum_{j\ge0}(z-\lambda)^{-j-1} N^j$. For an integer $q\ge0$ the integral with an extra $z^q$ returns $(\lambda I+N)^q$ on inside blocks and zero on outside blocks. Indeed for $|\lambda|<r$ expand in $\lambda/z$; the coefficient of $z^{-1}$ is $\binom qj\lambda^{q-j}$ for $j\le q$ and zero otherwise. For $|\lambda|>r$ expansion in $z/\lambda$ gives none. These convergent series integrate termwise, and only $z^{-1}$ has nonzero integral. Taking $q=0$ proves~\eqref{eq:circle} is a projection. Its trace, hence rank, converges to the corresponding integer at the limit and is eventually equal to it. Denote these ranks by $u_A,u_B\ge u$, writing $P_B$ for $P_{B_0}$.
+
+The projections commute with the original single-step maps since the resolvents do. With $q=\lfloor j/L\rfloor$, the integral bound for full blocks and uniform power boundedness for the remaining steps give
+\begin{equation}\label{eq:fast}
+ \norm{S^jP_S}\le C r^{\lfloor j/L\rfloor}\quad(j\ge0),\qquad S=A,B_0 .
+\end{equation}
+All norms on these fixed-dimensional map spaces are equivalent; uniform power bounds follow from trace contraction as in Section~\ref{sec:basic}. This argument controls nonnormal matrices without choosing eigenvector bases uniformly.
+
+Split the middle map in~\eqref{eq:hybrid} using $P_A,I-P_A$ on the input and $P_B,I-P_B$ on the output. Delete only the term with middle map $P_B(A-B)P_A$. By~\eqref{eq:fast} its contribution is uniformly
+\[
+ O\!\left(r^{\lfloor j/L\rfloor+\lfloor(n-1-j)/L\rfloor}\right)
+ =O\!\left(r^{\lfloor(n-1)/L\rfloor-1}\right)=o(n^{-a})\quad\text{for every fixed }a>0 .
+\]
+Here $n/L\asymp n^{\sigma/2}$. Either mixed pair may be large at one boundary, so neither is discarded. The remaining three terms together require at most
+\[
+ s=m-u_Au_B\le m-u^2=\ms
+\]
+factors by the invariant-block argument of Section~\ref{sec:boundary}. If $s=0$, the differences are already uniformly negligible. Otherwise the first and last $s$ entries of their sum are $o(n^{-\ms})$ by~\eqref{eq:ends} and the deleted-term estimate. Apply~\eqref{eq:twobound} to this sum and add back the remainder. In either case $n\norm{x}_\infty=o(1)$, contradicting $|f_n-f_0|\ge1-4e(n)$. This proves~\eqref{eq:ptD} and completes Theorem~\ref{thm:point}. For $D=3$ the count decreases from $9\cdot8=72$ to $72-4^2=56$; this is an upper bound on the exponent, not an asserted optimal exponent.
+
+\section{Which design freedoms matter?}\label{sec:context}
+The tail bounds do not describe a single machine whose error tends to zero. Nor is retuning alone sufficient for classical or unital memories. We give the distinctions explicitly, since replacing one order of quantifiers by another would change the answer.
+
+\subsection{A fixed pair of quantum rules}
+\begin{proposition}\label{prop:fixed}
+For fixed $D,p,\rho,E_0,E_1$ the error has a strictly positive lower bound over all times, even allowing the terminal effect to be chosen afresh at each time.
+\end{proposition}
+\begin{proof}
+Put $S=T_0$, $T=T_1$. There are integers $k_j\to\infty$ for which $S^{k_j}$ tends to the peripheral projection $\Pi$: on the finite tuple of peripheral phases take a convergent subsequence of simultaneous powers with increasing gaps and take consecutive positive differences. These return every phase to 1 in the limit; the other blocks decay by Section~\ref{sec:peripheral}. Thus $\Pi$ is CPTP, $\tau_t=S^t\Pi\rho$ is recurrent in the sense $\tau_{t+k_j}\to\tau_t$, and $\norm{S^t\rho-\tau_t}_1\to0$.
+
+We show that the nonzero eigenvalues of all $\tau_t$ are bounded away from zero. Let $\omega$ be the Ces\`aro limit of $S^t(I/D)$ and $P$ its support projection. The face supported on $P$ is invariant since $S\omega=\omega$ and any state there is dominated by a multiple of $\omega$. Also $\Pi\rho\preceq D\Pi(I/D)$, and $S^t\Pi(I/D)$ has time average $\omega$. Its population outside $P$ is a nonnegative finite sum of phases with mean zero. Since it is bounded, the mean of its squared modulus is zero. After combining equal phases that mean is the sum of squared coefficient moduli, by summing geometric series. The population thus vanishes identically. This proves that $\tau_t$ is supported on $P$ for all $t$.
+
+On $P\C^D$ put
+\[
+ \mathcal U(X)=\omega^{-1/2} S(\omega^{1/2}X\omega^{1/2})\omega^{-1/2},\qquad
+ Z_t=\omega^{-1/2}\tau_t\omega^{-1/2} .
+\]
+Then $\mathcal U$ is unital CP since $S\omega=\omega$, and $Z_{t+1}=\mathcal U(Z_t)$. As $S$ preserves trace, $\tr\omega\mathcal U(X)=\tr\omega X$, so this functional is faithful and invariant. The squared-norm identity in Lemma~\ref{lem:periph}, now with $\mathcal U(X)=V^*(X\otimes I)V$, shows $\mathcal U(Z_t^2)\succeq Z_{t+1}^2$. Consequently $\tr\omega Z_t^2$ is nonincreasing. Recurrence forces equality at every step, and faithfulness gives $(Z_t\otimes I)V=V Z_{t+1}$. Any annihilating polynomial of $Z_t$ therefore annihilates $Z_{t+1}$, by multiplying this identity and using $V^*V=I$. All positive eigenvalues of the $Z_t$ lie in a fixed finite positive set. With $B=\omega^{1/2}Z_t^{1/2}$, the positive eigenvalues of $\tau_t=BB^*$ are those of $B^*B=Z_t^{1/2}\omega Z_t^{1/2}\succeq\lambda_{\min}(\omega|_P)Z_t$. Thus $\tau_t\succeq\kappa'\supp\tau_t$ for some $\kappa'>0$, writing supports as projections.
+
+Fix $r$ with $\norm{S^t\rho-\tau_t}_1\le\kappa'/4$ for $t\ge r$. By comparison, $T^t\rho\succeq K^{-r} T^{t-r}S^r\rho$. Moreover $T^{t-r}\tau_r$ is supported on $\supp\tau_t$ because it is dominated by $K^{t-r}S^{t-r}\tau_r$; this second comparison only uses support. Hence trace contraction and the two approximations at $t,r$ give
+\[
+ \tr\big[(S^t\rho)(T^t\rho)\big]\ge K^{-r}\big(\tr[\tau_t T^{t-r}\tau_r]-\kappa'/2\big)\ge K^{-r}\kappa'/2 .
+\]
+For states $A,B$, insert $M+(I-M)$ between their square roots and use $\norm{\sqrt A\sqrt B}_2=\sqrt{\tr AB}$. The two Hilbert--Schmidt norms are bounded by $\sqrt{\tr AM}$ and $\sqrt{\tr B(I-M)}$ by factoring the effects into square roots and bounding the other factor by one in operator norm. Thus $e(t)\ge\tr AB/4$. The finitely many earlier times have a positive floor as every finite string has positive probability under both hypotheses.
+\end{proof}
+
+\subsection{Unital rules on a window}
+\begin{proposition}\label{prop:unitalwin}
+For each fixed dimension and interior pair, the infimum of the unital window risk over all $n$ is positive.
+\end{proposition}
+\begin{proof}
+Otherwise take a sequence with vanishing error and necessarily $n\to\infty$ by common finite-string support. Fix an integer $m>D^2+1$, $l=\lceil n/m\rceil$. By compactness pass to limits $T_i^l\to A_i$ simultaneously with the initial states and readouts, denoting the limiting state and readout by $\rho,M$. Both limits are unital channels. For $j=m,\ldots,m+D^2-1$, $jl$ is in the window for large $n$. Thus $\tr W_i A_i^j\rho=0$ with $W_0=M$, $W_1=I-M$. Characteristic annihilation extends these zeros to all $j\ge m$. The span $H_i$ of the supports of these states lies in $\ker W_i$, and is invariant for each Kraus matrix of $A_i$: in a positive Kraus sum each range belongs to the support of the sum. For its projector $P$, unitality gives $A_i(P)\preceq P$, hence equality by trace. Then $A_i(I-P)=I-P$, so both subspaces are invariant for every Kraus matrix. Population on $P$ is conserved, and $A_i^m\rho$ supported there implies the same of $\rho$. This is impossible simultaneously for the orthogonal kernels of $M$ and $I-M$.
+\end{proof}
+
+\subsection{Randomized classical memories with redesign}
+\begin{proposition}\label{prop:classical}
+For every fixed number $D$ of classical states, even allowing randomized time-homogeneous bit transitions, randomized initialization and a randomized readout, the window risk has a positive floor uniform in $n$ and the design. For $D=2$ it is at least $1/(2K^2)$.
+\end{proposition}
+\begin{proof}
+The average transitions are column-stochastic $A_i$, entrywise comparable by $K$ in both directions. If the window errors tend to zero for a sequence, then $n\to\infty$ and the errors tend to zero uniformly on $[n,Cn]$ for each fixed $C>2$. Indeed use stride $l=\lfloor n/D\rfloor$ and the characteristic recurrence of $A_i^l$ on each residue class. The original window contains at least $D$ consecutive samples of each class; coefficients have absolute sum at most $2^D$, and only $O(CD)$ extrapolations are needed.
+
+Let $r=\delta/n$ for a small fixed $\delta>0$. Read at an independent geometric time with mass $r(1-r)^t$ at $t\ge0$. The resulting distribution $\pi_i=\sum_{t\ge0}r(1-r)^t A_i^t\rho$ is stationary for $B_i=(1-r)A_i+r\rho\mathbf 1^T$. Both reachable sets coincide and the restriction of each $B_i$ there is irreducible, since a restart followed by a path can reach any such point.
+
+Here is the needed tree calculation. For a column-stochastic $B$ on this set let $z_j$ sum the weights of directed trees with all arrows pointing toward $j$, each weight the product of edge probabilities. Each $z_j>0$ by choosing edges along shortest paths to $j$. Then $(Bz)_i$ sums graphs formed by adding to such a tree the edge $j\to i$. Each has a unique directed cycle containing $i$, possibly a loop. Deleting the outgoing edge of $i$ instead gives a tree rooted at $i$ with a marked outgoing edge to add back. The reverse operation deletes the cycle edge entering $i$. Thus $(Bz)_i=z_i\sum_k B_{ki}=z_i$. This gives the stationary law after normalization: for the restart matrix any two stationary distributions differ by a zero-sum vector contracted in $\ell^1$ by at most $1-r$. Each tree uses at most $D-1$ edges and the $B_i$ are entrywise $K$-comparable. Comparing weights and then normalizations gives
+\[
+ K^{-2(D-1)}\pi_0\le\pi_1\le K^{2(D-1)}\pi_0
+\]
+entrywise. The geometric-time error is therefore at least $K^{-2(D-1)}/2$. But the probability outside $[n,Cn]$ is at most $\delta+\ee^{-\delta C}$. First taking $\delta$ small, then $C$ large, contradicts the uniform convergence on the enlarged window.
+
+For two states take an even time $2k$ in the window. Let $x_i,y_i$ be the rates out of and into a fixed start, $s_i=x_i+y_i$. Squaring the transition matrix gives $x'_i=x_i(2-s_i)$ and $s'_i=s_i(2-s_i)\in[0,1]$. Iterating $u\mapsto x'_i+(1-s'_i)u$ from zero, the population away from the start at $2k$ is
+\[
+ u_i=x'_i\sum_{j=0}^{k-1}(1-s'_i)^j=(x_i/s_i)\big(1-(1-s'_i)^k\big)
+\]
+when $s'_i>0$. If $s'_1\ge s'_0$, the sum and two-step comparison give $u_1\le K^2u_0$. Otherwise use the last expression and $x_1/s_1\le K^2 x_0/s_0$. When a two-step sum vanishes both do by comparison. Interchanging indices proves $|u_1-u_0|\le1-K^{-2}$. Averaging over a common randomized start cannot increase this bound on total variation, proving the stated floor.
+\end{proof}
+
+\clearpage
+\section{Interpretation and remaining questions}\label{sec:end}
+In three dimensions the latch and the correcting rule have the same polynomial window exponent. They differ in how long a wrong transfer matters. A latch accumulates false triggers over order $\log n$ trials. With two rotations sharing a level, the excess population from a previous block is reduced by a fixed fraction at the next block. The converse does not presume either architecture: it derives a slow exit or a small middle population from the observed window, and uses that dichotomy to control the true early orbits. On a qubit, by contrast, the two available axes must themselves encode a compromise between relaxation and discrimination. The optimum assigns the transient cost to just one of them.
+
+At a point, the qutrit has a unitary $O(1/n)$ construction. Any sequence achieving $o(1/n)$ would have to satisfy $n\max_i\nu_{T_i}\to\infty$ by Section~\ref{sec:unital}, and could not be strictly absorbing or belong to the small-step family of Proposition~\ref{prop:pumppoint}. Whether such a sequence exists and whether the exponent exceeds one are distinct questions. The leading qutrit window constant is also undetermined.
+
+\paragraph{Scope and assistance.}
+This is an unrefereed review preprint. AI assistance was used in checking arguments, drafting the manuscript and preparing verification scripts. The accompanying \texttt{verify.py} makes finite exact-rational checks, not a Lean 4 formalization or a proof of the asymptotic statements. The exact unrestricted window exponent $\alpha_D$ for $D\ge4$ remains open within $[D-2,D-1]$. For general non-unital single-time tests it is open whether the exponent has an $O(D)$ upper bound rather than the proved $D^2(D^2-1)-4(D-1)^2$. The exact qubit risk curve for $N=\Theta(1)$ and extensions to non-i.i.d. streams and multiple hypotheses are likewise open here.
+
+\paragraph{Reproducible finite checks.}
+Run \texttt{python3 -I -B verify.py} with assertions enabled. The script uses integers and fractions. It checks, among other identities, the symmetric-power Gram metric, loss telescoping, cancellation across adjacent cuts, complex isometry columns, oblique compression, and retention of the mixed spectral pairs. For example, at $(p_0,p_1)=(1/5,4/5)$ and $h=1/128$ it verifies for both qutrit channels the strict matrix bound
+\[
+ (T_i^*)^{384}(Q_i)\prec(9/10)Q_i+2hI .
+\]
+Iteration after any initial remainder gives error below $1/6$ for every $t\ge48\cdot384=18432$, since $(9/10)^{48}+2h/(1-9/10)<1/6$. The suite also rejects 99 deliberately incorrect variants; these checks are separate from the analytic proofs.
+
+\bibliographystyle{unsrt}
+\bibliography{citation}
+\end{document}
