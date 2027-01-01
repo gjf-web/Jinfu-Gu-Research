@@ -1,0 +1,670 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,enumitem,fancyhdr}
+\usepackage{xcolor,tikz}
+\definecolor{ink}{HTML}{153550}
+\definecolor{sea}{HTML}{006A70}
+\definecolor{rust}{HTML}{984025}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={Sublogarithmic-depth adaptive preparation of D(A5) and doubled Fibonacci order in two dimensions},pdfauthor={Jinfu Gu},pdfsubject={Local quantum circuits with measurement and feedforward}}
+\author{Jinfu Gu}
+\makeatletter
+\newcommand{\printpaperauthor}{\@author}
+\makeatother
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Adaptive preparation of topological order}
+\fancyhead[R]{\small\color{ink}Quantum doubles and doubled Fibonacci}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1pt}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\clubpenalty=9000\widowpenalty=9000\displaywidowpenalty=9000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\kt}[1]{\lvert #1\rangle}
+\newcommand{\br}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\vac}{\varnothing}
+\newcommand{\vin}{V_{\mathrm{in}}}
+\newcommand{\vout}{V_{\mathrm{out}}}
+\newcommand{\bl}{\mathrm{bl}}
+\newcommand{\ind}[1]{[\,#1\,]}
+\newcommand{\subhead}[1]{\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\secname}[1]{Section~\ref{#1}}
+\newcommand{\appname}[1]{Appendix~\ref{#1}}
+\begin{document}
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{9pt plus 2pt minus 3pt}
+\thispagestyle{plain}
+\begin{center}
+{\color{sea}\small\sffamily QUANTUM CIRCUITS\quad /\quad TOPOLOGICAL ORDER}\par\vspace{7pt}
+{\color{ink}\fontsize{21}{24}\selectfont\bfseries Sublogarithmic-depth adaptive preparation of\\[2pt]
+\boldmath $D(A_5)$ and doubled Fibonacci order\\[2pt] in two dimensions\par}
+\smallskip{\large\printpaperauthor\par}
+\end{center}
+\begin{abstract}
+\noindent We give deterministic adaptive circuits preparing a specified pure ground state of each of two periodic fixed-point models: the quantum double of the non-solvable group $A_5$ and the doubled Fibonacci string-net. On an $L\times L$ nearest-neighbor array, both take $O(\log L/\log\log L)$ rounds with constant quantum storage per site and global classical feedforward. The circuits are exact for continuously specified local gates. Polynomial-bit gate descriptions suffice for inverse-polynomial trace distance. The construction compresses consecutive refinement scales while their data are still sparse. Two cuts turn an overlapping refinement circuit into four batches of small unitaries. Permutations suffice for any fixed finite group. For Fibonacci we compile an arbitrary real orthogonal block by reversible integer shears. Matching radial labels makes the radial weight in the overlap depend only on the input shell. An exact first moment then suffices; no approximation to a continuous distribution is needed. The proof gives neither a constant-round protocol nor a superconstant lower bound.
+\end{abstract}
+
+\section{Result and circuit model}\label{sec:model}
+
+Iterating constant-round lattice doubling gives logarithmic depth. To compress several steps, each piece must accept an \emph{unknown quantum input}, usually entangled with other pieces. We compile it into a unitary that clears its workspace, using the empty sites between coarse data for storage.
+
+\subhead{Model.} Start in a product state with a fixed number of output and work qubits per site. A round consists of constant-depth gates of bounded arity and range, single-site projective measurements and resets, and classical processing of the record to choose subsequent operations. Classical communication has unrestricted range and depth; polynomial total classical time suffices. In this adaptive finite-depth local unitary (AFDLU) model we count \emph{all} rounds, uniformly over records. Local gates may have continuously specified parameters; we do not charge for synthesis over a discrete alphabet.
+
+\begin{theorem}[Two-dimensional preparation]\label{thm:main}
+For integer $L\ge4$ put $H=\cl{\log_2 L}$. There are AFDLU circuits on planar nearest-neighbor hardware, using $O(1)$ ancillas per site and
+\[
+ O(H/\log H)=O(\log L/\log\log L)=o(\log L)
+\]
+rounds in the worst case, for the following periodic targets:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item the trivial-holonomy orbit state \eqref{eq:orbit} of the square-lattice quantum double $D(G)$, for any fixed finite group $G$, in particular $G=A_5$;
+\item the normalized projection of the empty labeling onto the doubled Fibonacci ground space on the trivalent dual of the uniformly diagonalized square lattice, defined in \secname{sec:fib}.
+\end{enumerate}
+In the ideal model every nonzero record gives the specified pure ground state exactly. Real orthogonal local gates suffice. For any fixed $c>0$, polynomial-bit descriptions of local rotations and exact communication primitives suffice for unconditional trace distance $O(L^{-c})$ with the same resource bounds.
+\end{theorem}
+\newpage
+\subhead{Scope: PARTIAL / OPEN.} The target cellulation is periodic, not the interaction graph of the device. The statement concerns one state in each ground space, not an encoder for unknown logical information. It is for the fixed-point Hamiltonians, not perturbations. The exact gate parameters needed here have finite algebraic descriptions.
+
+The question is motivated by adaptive circuits for non-abelian anyons~\cite{BKKK} and the measurement-and-feedforward hierarchy of topological orders~\cite{TVV}. We study a growing number of rounds. In particular, an improvement over logarithmic depth does not decide membership in a constant-depth class.
+
+\subhead{Organization of the proof.} We first realize coherent communication and arithmetic (\secname{sec:primitives}). The main algebraic step, \secname{sec:compiler}, compiles a $k$-qubit orthogonal matrix at constant depth with $2^{O(k)}$ wires in an intermediate fanout model. The group construction can skip that section entirely. Section~\ref{sec:refine} supplies both refinement circuits. Section~\ref{sec:geometry} compresses $g$ steps at a time, cuts the circuit without dropping interactions, routes the blocks at constant density, and proves the error bound. The resource balance is
+\[
+ g=\left\lfloor\tfrac18\log_2 H\right\rfloor,
+ \qquad k=O(4^g)=O(H^{1/4}),\qquad
+ \log_2 W=O(H^{1/4}+\log H),
+\]
+where $W$ pays for the compiler as well as its ports. Leaving the last $\cl{\sqrt H}$ steps uncompressed gives a minimum spacing of $2^{\sqrt H-O(1)}$ throughout compression. This separation is asymptotic; the constants in the compiler make the crossover very large.
+
+\section{Coherent primitives}\label{sec:primitives}
+
+Work temporarily with arbitrary pairings of bounded-arity gates and a multi-target CNOT (fanout) as one layer. A wire participates in at most one gate per layer. The width counts all copies, probes, work bits and ports. Constant alphabets have fixed binary encodings. The intermediate circuit is unitary; only its physical implementation uses measurements.
+
+\subsection{Communication and fanout, record by record}\label{sec:communication}
+
+On a path prepare one Bell pair per edge using separate half-edges at a site. Write $\kt{\Phi}=(\kt{00}+\kt{11})/\sqrt2$ and $\kt{\Phi_{ab}}=(I\otimes X^a Z^b)\kt{\Phi}$. Contracting an input $\kt{z}$ and the first half of a pair with $\br{\Phi_{ab}}$ leaves $2^{-1}(-1)^{bz}\kt{z\oplus a}$ at the other end. The internal Bell measurements act on disjoint halves and can all be made at once. For $r$ contractions the branch map is thus
+\[
+ 2^{-r}(-1)^{\lambda} X^{\oplus a} Z^{\oplus b},
+\]
+with $\lambda$ depending only on the record. Correct the Pauli before the next gate. Bell measurements decompose into local gates and single-qubit measurements. The corrected map is a scalar times the identity, including on entangled inputs. This is constant-round transport, not a sequence of nearest-neighbor swaps.
+
+For fanout from a control in $\sum_z\kt{z}\kt{R_z}$, attach $q$ qubits in $\kt{+}$ along an abstract chain starting at that control. Measure adjacent $ZZ$ parities by XOR into fresh ancillas, using two edge colors. For parities $p_i$ the unique string on the added qubits is $w_i=z\oplus\bigoplus_{j\le i}p_j$ with amplitude $2^{-q/2}$. Remove the known prefixes by $X$ gates. Each copy now controls its own target. Measuring the copies in the $X$ basis adds just $2^{-q/2}(-1)^{z\sum_i k_i}$ for outcomes $k_i$. Apply $Z^{\oplus_i k_i}$ to the original control. Every branch is $2^{-q}$ times fanout, even when the targets are in $R_z$. Conjugating all participating wires by Hadamards reverses the CNOTs and gives many-source XOR. To implement an adjoint we reverse the \emph{logical} gate list, use adjoint gates, and run fresh communication protocols. We never invert a measurement record.
+
+\subhead{A compact switching region.} Put $W$ ports in distinct columns on one baseline. Give each pair of a matching a distinct row on one side. Use a vertical, a horizontal and a vertical segment. Paths share no edges; a crossing may carry two paths, using separate half-edges. Teleport one operand to the other, apply the gate and return it. Constant arity costs only a constant number of such batches. This realizes the intermediate layers, including the chain matchings above, in an $O(W)\times O(W)$ core. Long access paths to that core are accounted for separately in \secname{sec:routing}.
+
+\subhead{Simulating a periodic layer.} First describe the hardware protocol on a toroidal nearest-neighbor array. In any one such physical gate layer, each row has only a constant number of ports crossing the horizontal periodic join, and likewise for columns. Simulate crossing gates by transporting one operand along the row and back; do columns in a separate batch and interior gates separately. Use independent communication slots. This adds only constant overhead to each physical layer. It does not try to squeeze every abstract long-range gate through a single boundary port.
+
+\subsection{Exact arithmetic of bounded depth}\label{sec:arithmetic}
+
+A computational-basis control needed in several places is fanned out to clean bits, used without modification and unfanned. This parallelizes commuting diagonal gates as well. No step copies an arbitrary quantum state.
+
+\subhead{Short addresses.} Expanding $\prod_i(1-(-1)^{x_i})$ and writing $(-1)^z=1-2z$ for a bit gives
+\[
+ 2^{t-1}\prod_{i=1}^t x_i=
+ \sum_{\emptyset\ne S\subseteq[t]}(-1)^{|S|-1}\bigoplus_{i\in S}x_i .
+\]
+Compute all parities in parallel, apply phases with angles $(-1)^{|S|-1}\pi/2^{t-1}$ and uncompute. This phases the AND by $-1$. For a reversible write include the target as an extra bit in the phase predicate and conjugate it by Hadamards. Testing each possible input and XORing the prescribed outputs implements a truth table on $k$ bits in width $2^{O(k)}$ for $O(k)$ output bits. For a permutation $f$, write $f(x)$, then XOR $f^{-1}(f(x))$ into the old register and swap. This suffices for our group blocks.
+
+\subhead{Long predicates.} For an integer linear form $s$ with $|s|\le M$ and $M\ge1$, prepare in parallel the probes
+\[
+ (\kt{0}+e^{i\pi s/2^j}\kt{1})/\sqrt2,\qquad 0\le j\le\fl{\log_2 M}.
+\]
+Split the phase into terms using copies of the controls and of the probe in the computational basis. After a Hadamard on each probe, $s=0$ gives all zeros. Otherwise $j=\nu_2(|s|)$ gives a definite one, including for negative $s$. The other bits need not be classical: the whole support has the same zero-test value. Write this value by the short-address construction and reverse the probe preparation. Testing $s-v$ with range $2M$ for all possible $v$ recovers $s$ at polynomial cost in $M$ and the input length. In particular, long AND, OR and counting use polynomial width, with no recursive call to long AND. We do not enumerate the range of a long binary word.
+
+\subhead{Column sums and lookahead.} Add $n$ nonnegative $\ell$-bit words in radix $B=2^{\cl{\log_2(n+1)}}$. Each column sum $U_i=Bq_i+r_i<nB$ is small enough for the probes. Now $q_i\le n-1\le B-2$. Put $w_i=r_i+q_{i-1}\le 2B-3$, $q_{-1}=0$, and include a highest empty column to receive the final quotient. It cannot overflow even with a carry. Starting at $c_0=0$, the carry into column $i$ is
+\[
+ c_i=\bigvee_{j<i}\left(\ind{w_j\ge B}\ \wedge\!\!\bigwedge_{j<h<i}\ind{w_h=B-1}\right).
+\]
+Indeed a column generates, propagates or kills a carry according as $w_j\ge B$, $w_j=B-1$ or $w_j<B-1$. All these formulas are parallel, and the result digits are $(w_i+c_i)\bmod B$. Use sufficiently wide two's complement for signed sums. Multiplication uses shifted bit products and one such sum; comparison, flooring dyadic numbers and reduction modulo powers of two are immediate by subtraction and bit selection. Compute, XOR out, and uncompute at each of a constant number of stages. In-place translation by a function of an unchanged source can clear the old target by the inverse subtraction. All these operations have constant intermediate depth and $\poly(n,\ell)$ width.
+
+\subhead{Real gates alone.} Both the permutation circuits above and the compiler below use complex phases internally. For any block with a real clean-input map, give the phase gates separate flags with a common $Y$ eigenvalue in coherent superposition. Starting from zeros, measure $Y_iY_{i+1}$ along a chain in two colors and correct relative signs by a prefix of $Z$ flips. These measurements are real: use a Hadamard ancilla, controlled $Y\otimes Y$, then a Hadamard and measurement. In the $Y$ basis each string initially has the same coefficient, so the corrected flags are the equal superposition of the two uniform strings. On $\kt{-i}=(\kt{0}-i\kt{1})/\sqrt2$, a real plane rotation through $\alpha$ has eigenvalue $e^{i\alpha}$; on $\kt{+i}$ it has the conjugate eigenvalue. Replace each phase by the corresponding controlled real rotation on its flag. The two sectors implement the logical circuit and its entrywise conjugate, which coincide on clean inputs for a real target matrix, even on complex data by linearity. The flags factor out and can be reset. For approximate gates each sector obeys the same norm bound. The flags and chain ports only multiply the width by a constant for a constant-depth gate list. This construction is applied to the whole block, not separately to complex subroutines whose outputs need not be real.
+
+\section{A clean compiler for orthogonal blocks}\label{sec:compiler}
+
+\begin{lemma}[Finite-grid synthesis]\label{lem:compiler}
+Let $D=2^k$ and $A\in O(D)$. Given the real parameters of $A$, a constant-depth intermediate circuit of width $\poly(D)$ implements
+$\kt{v,0}\mapsto\kt{Av,0}$ for every complex input vector, also with an external reference. For the algebraic blocks used below its parameters have polynomial-size descriptions in $D$ and the input description. The width is polynomial in $D$, not in $k$.
+\end{lemma}
+
+We prove the lemma in stages. The rotation of coordinates in a linear function times a Gaussian suggests an encoding. A rounded rotation on a finite grid does \emph{not} preserve the Gaussian. Instead we build two different encoders and arrange for their overlap to test only a first moment. The result is a clean-to-clean matrix block $\gamma A$ with known constant lower bound on $\gamma$, not yet a deterministic gate.
+
+\subsection{Half-grid and a reversible loader}\label{sec:loader}
+
+Set $m=2D$ and take the deliberately loose powers of two
+\[
+ R=64m,\qquad h=2^{32}m^8,\qquad K=32mRh=2^{43}m^{10}.
+\]
+A coordinate is $x=(n+1/2)/h$ for $-K\le n<K$. Negation is the bitwise complement $n\mapsto-n-1$ on $b_*=\log_2(2K)=44+10\log_2 m$ bits. There is no unmatched endpoint or grid zero. Define
+\[
+ Z_j=\sum_x x^j 2^{-x^2}\quad(j=0,2),\qquad
+ g_b(x)=x^b2^{-x^2/2}/\sqrt{Z_{2b}}\quad(b=0,1).
+\]
+The two functions are orthonormal by parity. Put $g_1$ at coordinate $i\le D$, and $g_0$ at all other coordinates, including the last $D$. With $r_x=\norm{x}_2^2$ for a vector of grid points the resulting isometry is
+\begin{equation}\label{eq:encoding}
+ (Ev)(x)=\frac{2^{-r_x/2}}{\sqrt Z}\sum_{i=1}^D v_i x_i,
+ \qquad Z=Z_2Z_0^{m-1}.
+\end{equation}
+Write the binary index as a one-hot word, then clear each original index bit by XOR from its subset of positions. Pad with zeros and load all coordinates simultaneously. We need a unitary extension of this map and its inverse, not a way to supply one of its columns.
+
+\subhead{Amplitude filters.} For a selector of $O(\log D)$ bits and values $f(z)\in[0,1]$, compute all address indicators. Use each as control for a rotation $U_z$ on its own flag, chosen so that $\br{0}U_z\kt{0}=f(z)$. Uncompute the indicators. On input $z$ only one flag rotates, so the component with all flags zero has precisely the requested multiplier. Flags are never postselected.
+
+\subhead{Positive magnitudes.} Keep $b$ as a control and take $u=(i+1/2)/h$, $0\le i<K$. Prepare amplitudes proportional to $2^{-u}$ by independent bit states of amplitude ratio $2^{-2^j/h}$. Write $Z_e=\sum_x 2^{-2|x|}$. Use the following filters on the positive half-grid:
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c@{\qquad}c}
+\toprule
+ b & f_b(u) & 2^{-u}f_b(u) & \text{success norm }s_b\\
+\midrule
+ 0&2^{-(u-1)^2/2}&2^{-1/2}2^{-u^2/2}&2^{-1/2}\sqrt{Z_0/Z_e}\\
+ 1&u2^{-u}2^{-(u-2)^2/2}&2^{-2}u2^{-u^2/2}&2^{-2}\sqrt{Z_2/Z_e}\\
+\bottomrule
+\end{array}
+\]
+For $u\ge1$ take the largest power of two $t\le u$; $u<2t\le2^t$ proves $u2^{-u}\le1$, also clear for $u<1$. The exponents follow by completing the square. Both normalization sums halve on restriction to the positive axis. The $h$ points in $[1,2)$ give $Z_0,Z_2\ge h/16$; unit intervals give $Z_e\le2h\sum_{j\ge0}4^{-j}<4h$. Thus both \emph{norms} are at least $1/32$.
+
+\subhead{Exact amplification.} Take $q=32$ and $\theta=\pi/(4q+2)$. An additional controlled rotation with zero component $\sin\theta/s_b$ reduces both success norms to $\sin\theta$. Let $U$ denote the preparation so far, $P$ the all-flags-zero projection (magnitude unrestricted), and $P_0=I_b\otimes\kt{0}\br{0}$ on initially blank registers. Neither tests $b$. In each control sector the good and bad unit vectors have coefficients $(\sin\theta,\cos\theta)^t$. The iterate, with the good-component phase flip first, is
+\[
+ (2UP_0U^\dagger-I)(I-2P)\quad\longleftrightarrow\quad
+ \begin{pmatrix}\cos 2\theta&\sin 2\theta\\-\sin 2\theta&\cos 2\theta\end{pmatrix}.
+\]
+After $q$ iterations the angle is $(2q+1)\theta=\pi/2$, with positive sign in both sectors. Reflections use the clean zero predicates of \secname{sec:arithmetic}. Finally apply a Hadamard to $b$ itself and interpret it as the sign bit. With $a_b(i)=\sqrt{2/Z_{2b}}\,u^b2^{-u^2/2}$ the last step is
+\[
+ \kt{b}\sum_i a_b(i)\kt{i}\quad\longmapsto\quad
+ \sum_i\frac{a_b(i)}{\sqrt2}\big(\kt{i}+(-1)^b\kt{-i-1}\big).
+\]
+A conditional complement of the low bits gives the indicated signed word. No copy of $b$ remains. Reversing the circuit decodes the span of $g_0,g_1$.
+
+\subsection{Each coin string is a permutation}\label{sec:shear}
+
+For halves $v,w$ of length $D$ write $S_A(v,w)=(v+Aw,w)$, $T_B(v,w)=(v,w+Bv)$ and $J^{-1}(v,w)=(-w,v)$. Orthogonality gives
+\begin{equation}\label{eq:shear}
+ S_A T_{-A^t} S_A J^{-1}=\diag(A,A^t)=:Q .
+\end{equation}
+Indeed the first shear gives $(Av-w,v)$, the next $(Av-w,A^tw)$, and the last $(Av,A^tw)$. The signed interchange is already exact. For the three shears use $M=A,-A^t,A$ respectively. If the unchanged half is indexed by $n$, the desired addition in grid steps is $M(n+\mathbf1/2)$. It need not be integral.
+
+For each row $i$ choose dyadics $C_{ij}$ with $0\le M_{ij}-C_{ij}\le1/(2K)$. An approximation on the $1/(8K)$ mesh to absolute error $1/(8K)$, shifted down by $1/(8K)$, suffices without a test for equality on a grid line. Thus $16K$ equally spaced threshold values suffice below. Let $z_i=\sum_j C_{ij}(n_j+1/2)$ and take an independent uniform dyadic threshold $r_i\in[0,1)$ with enough bits to represent the fractional part of $z_i$. Write
+\[
+ n_j+1/2=\sum_\ell w_\ell b_{j\ell},\qquad
+ w_\ell\in\{1/2,1,2,4,\ldots,K/2,-K\},
+\]
+where the half-bit is always one. For every row, column and bit prepare a fresh Bernoulli qubit with amplitudes $\sqrt{1-p_{ij\ell}},\sqrt{p_{ij\ell}}$, where $p_{ij\ell}=(M_{ij}-C_{ij})|w_\ell|\le1/2$. On a computational-basis coin string $\xi=(r,\epsilon)$ add the following integer to the target word modulo $2K$:
+\[
+ d_i=\fl{z_i}+\ind{r_i<z_i-\fl{z_i}}
+       +\sum_{j,\ell}\sgn(w_\ell)b_{j\ell}\epsilon_{ij\ell} .
+\]
+Use the floor also for negative arguments. For fixed coins this is a translation depending only on the untouched source. Reverse the steps and subtract to invert it, even for words that wrap at the boundary. Arithmetic scratch is cleared, but the coins are kept coherently in $\kt{\chi}=\sum_\xi\sqrt{p_\xi}\kt{\xi}$. Denote the controlled permutation by $U_\pi$, with $y=\pi_\xi x$. All rows of a shear run in parallel by \secname{sec:arithmetic}.
+
+\subhead{First moment on the input ball.} Before modular reduction, conditional on the source,
+\[
+ \E[d_i\mid n]=z_i+\sum_{j,\ell}(M_{ij}-C_{ij})w_\ell b_{j\ell}
+ =\sum_j M_{ij}(n_j+1/2).
+\]
+The threshold contributes less than one step of error and each signed coin at most one, even on rare strings. The worst deviation is at most $B=1+D(b_*+1)\le64m^2$ steps per coordinate. The ideal shears have norm at most two. Inductively bounding the candidate outputs \emph{before} reduction gives total error at most
+\[
+ \delta=(1+2+4)\sqrt m B/h\le448\cdot2^{-32}m^{-5}<2^{-23}m^{-5}.
+\]
+For $r_x\le R^2$ every intermediate norm is at most $8R+\delta<K/h-1/h$, so no history wraps. Also $\delta(2R+\delta)<1$. Consequently
+\begin{equation}\label{eq:moment}
+ \norm{y-Qx}_2\le\delta,\qquad |r_y-r_x|<1,\qquad \E_\xi y=Qx\quad(r_x\le R^2).
+\end{equation}
+For the last equality, condition on the earlier coins before each shear. The fresh tensor factor gives the ideal linear shear on the current value in conditional expectation. Taking expectations iteratively proves the claim. The realized errors need not be independent. This expectation is an identity about amplitudes in an inner product, not a prescription to measure the coins.
+
+Freshness matters. For example, take $A=\left(\begin{smallmatrix}5&-12\\12&5\end{smallmatrix}\right)/13$ and odd numerators $u=2hx=(1,3,-5,7)$. In direct stochastic rounding of the ideal shifts, a single threshold uniform on $\{0,1,\ldots,25\}/26$ suffices for any one fixed row. Reusing it for all rows of all three shears gives a sum of output numerators $(-56,56,124,188)$ over the 26 choices, instead of $26Qu=(-62,54,118,190)$.
+
+\subsection{One-sided radial matching}\label{sec:shell}
+
+Define two unitaries $\vin,\vout$ on aligned registers. Both start with \eqref{eq:encoding} and the \emph{same} pure coin preparation. Use distinct work bits as necessary, padding by zeros. The signed shell register covers $-1$ through $\fl{m(2K-1)^2/(4h^2)}+1$ without wrap.
+\begin{itemize}
+\item On input $x$, write $\ell=\fl{r_x}$. Set the good amplitude to zero outside $r_x\le R^2$; inside, apply the filter $2^{-(\ell+1-r_x)/2}$.
+\item On output $y$, prepare three equal amplitudes for $d=-1,0,1$ and write $\ell=\fl{r_y}+d$. \emph{Erase the offset register}: compute its code from $(y,\ell)$, XOR it back and clear the scratch. For each $y$ the three labels are distinct. Apply $2^{-(\ell+2-r_y)/2}$. Do not cut off the output ball.
+\end{itemize}
+Both exponents in the negative powers are nonnegative. The selectors have $O(\log D)$ bits because $4h^2 r_x=\sum_i(2n_i+1)^2\le m(2K-1)^2$. On success only the grid, coins and shell remain. Reversibly mark success by $00$, input failure by $01$ and output failure by $10$, using the flags without overwriting them. Failure garbage can be arbitrary. The intervening permutation never touches these marks, so all terms involving a failure have zero overlap.
+
+Fix a history from inside the ball. By \eqref{eq:moment} exactly one output offset matches, namely $d=\fl{r_x}-\fl{r_y}$. The successful amplitudes belonging to columns $i,j$ on that label are respectively
+\[
+ \frac{\sqrt{p_\xi}\,x_i}{\sqrt Z}\,2^{-r_x/2}2^{-(\ell+1-r_x)/2},\qquad
+ \frac{\sqrt{p_\xi}\,y_j}{\sqrt{3Z}}\,2^{-r_y/2}2^{-(\ell+2-r_y)/2}.
+\]
+Their product has weight $p_\xi 2^{-\ell-3/2}/(\sqrt3 Z)$ multiplying $x_i y_j$. In particular, \emph{the radial weight has no dependence on the rounded output}. Put $U=\vout^\dagger U_\pi\vin$ and $T=\sum_{r_x\le R^2}2^{-\fl{r_x}}xx^t$. For $i,j\le D$,
+\begin{equation*}\tag{3a}\label{eq:gram}
+\begin{aligned}
+ \br{j,0}U\kt{i,0}
+ &=\frac{1}{\sqrt3 Z}\sum_{r_x\le R^2}2^{-\fl{r_x}-3/2}x_i\,\E_\xi y_j\\
+ &=\frac{(QT)_{ji}}{\sqrt{24}\,Z}=\gamma A_{ji},
+ &\gamma&=\frac{T_{11}}{\sqrt{24}\,Z} .
+\end{aligned}
+\end{equation*}
+The last equality uses independent coordinate reflections to kill the off-diagonal terms of $T$ and coordinate permutations to identify the diagonals. No individual grid permutation has to preserve a Gaussian or even a shell. Keeping the offset would distinguish crossing histories; a second ball cutoff could discard them. Either change can destroy \eqref{eq:gram}.
+
+\subsection{A known constant amplitude and clean output}\label{sec:amp}
+
+The compression of a unitary has norm at most one. For the other direction, $(n+1)^2\le4\cdot2^n$ for integers $n\ge0$ (check $0,1,2$ and induct). Taking $n=\fl{x^2}$ gives $|x|^j2^{-x^2}\le2\cdot2^{-x^2/2}$ for $j=0,2$. Unit~intervals and $2^{-1/4}<7/8$ give $\sum_x2^{-x^2/4}\le16h$. Thus a coordinate distributed as $|g_b|^2$ exceeds $R/\sqrt m$ in magnitude with probability at most $512\cdot2^{-R^2/(4m)}$. The union bound for $E\kt{1}$ is $512m\,2^{-1024m}<1/2$. Since the shell weight dominates $2^{-r_x}$,
+\[
+ 1\ge\gamma>\frac{1}{2\sqrt{24}}>\frac{1}{10}.
+\]
+This tail estimate sets the number of reflections. It leaves no truncation error.
+
+Include a further rotation multiplying the zero block by $s/\gamma$, where $s=\sin(\pi/66)$, and call the resulting unitary $U'$. Let $P=I_{\rm data}\otimes\kt{0}\br{0}$ test \emph{all} auxiliary registers of $U'$, including the added bit. For unit $v$ put $w=U'\kt{v,0}$ and $z=\kt{Av,0}$. Equation~\eqref{eq:gram} and its adjoint give
+\[
+ Pw=sz,\qquad PU'^\dagger z=s\kt{v,0},\qquad U'PU'^\dagger z=sw .
+\]
+The span of $w,z$ is invariant under both projections, whose restrictions project onto $z,w$ respectively. The two-reflection calculation in \secname{sec:loader} now gives
+\[
+ \big[(2U'PU'^\dagger-I)(I-2P)\big]^{16}U'\kt{v,0}=\kt{Av,0},
+\]
+since $33\pi/66=\pi/2$. The phase is positive for all $v$. The scratch used to implement a reflection is external to its test and immediately cleared. The same circuit works on every column and hence with arbitrary references. Both amplification counts are fixed constants.
+
+\subsection{Generating parameters without a high-dimensional sum}\label{sec:parameters}
+
+The normalization in \eqref{eq:gram} need not be given by an oracle. Write $u=2n+1$ for a one-dimensional odd numerator. Initialize $H_0(0)=1$, all other cells zero. For $j=1,\ldots,m$ count squared-radius numerators, weighting the first coordinate by $u^2$:
+\[
+ H_j(v)=\sum_u H_{j-1}(v-u^2)\,(u^2)^{[j=1]},
+ \qquad
+ T_{11}=\frac{1}{4h^2}\sum_{v\le4h^2R^2} H_m(v)2^{-\fl{v/(4h^2)}}.
+\]
+Each table has at most $1+m(2K-1)^2$ cells bounded by $(2K)^m(2K-1)^2$, hence $O(m\log K)$ bits per cell. The dyadic weights also have polynomial bit length in $D$. The remaining sums $Z_0,Z_2,Z_e$ are one-dimensional. This is polynomial work in $D$, as are all address tables, counts of coins, arithmetic workspaces and gate lists.
+
+For the application the original entries are products and sums from a fixed algebraic extension. The compiler can retain shared expressions: integer powers of $2^{-1/(8h^2)}$, fixed trigonometric constants, dyadic roots of unity, arithmetic and positive square roots. No expansion into one common minimal field is required. The residual coins refer to the ideal $M$, not to a numerically rounded, slightly nonorthogonal replacement. For an arbitrary undescribed real $A$ the existence statement is parameterized, not a uniform real-number oracle algorithm.
+
+For operator error $\eta$ on a block, approximate each logical gate within $\eta/G_0$, with $G_0=\poly(D)$ bounding the gate count including adjoint calls. Telescoping the product gives error at most $\eta$. Positive normalization sums have the lower bounds above; powers, sums and their inverse scales have logarithms bounded by polynomials in $D$. For example the large dyadic root can be bisected on $[0,1]$ by comparing integer powers of rational endpoints, with polynomial bit cost. Use interval bounds with extra guard bits through the polynomially many arithmetic operations, clipping probabilities to $[0,1]$ when needed. At an endpoint, $|\sqrt u-\sqrt v|\le\sqrt{|u-v|}$, so each of the constantly many nested square-root stages costs at most a doubling of precision. Dyadic phases may likewise be evaluated by bisection or the sine and cosine series. The original local gate products can be evaluated by columns with polynomial guard precision by the same norm telescoping. Thus $\poly(D,\log(1/\eta))$ bits, plus the cost of generating the input matrix, suffice. Approximate rotations on the unit circle, for example by the rational parametrization $((1-t^2)/(1+t^2),2t/(1+t^2))$ with a quadrant change so $|t|\le1$. Rounding matrix entries independently would not guarantee unitarity. This proves Lemma~\ref{lem:compiler}.
+
+\section{Two local refinement circuits}\label{sec:refine}
+
+On each axis use the cyclically ordered sites $\fl{iL/s}$, $0\le i<s$, starting at $s=4$ and replacing $s$ by $\min(2s,L)$. For $2s\le L$ the even indices reproduce the old sites. Otherwise the old gaps are one or two and the next grid contains every integer. Each step is nested and splits each interval into one or two. There are $H-2$ steps. In this section distance is in units of the \emph{current} grid spacing. We construct a constant number of bounded-range layers per step, including the last partial subdivision.
+
+\subsection{The group double: writing edges and erasing vertices}\label{sec:group}
+
+Orient the horizontal and vertical edges, using inverse labels for the reverse traversal. Fix a root $o$ in a connected grid with $V$ vertices. The state is
+\begin{equation}\label{eq:orbit}
+ \kt{\Omega_G}=|G|^{-(V-1)/2}
+ \sum_{g_o=1,\ g_{v\ne o}\in G}\kt{(g_u^{-1}g_v)_{u\to v}} .
+\end{equation}
+Products along paths from $o$ recover the $g_v$, so the terms are distinct. All face products and noncontractible holonomies are trivial. The vertex gauge action changes a vertex variable by right multiplication, with a common left multiplication to restore the root if needed. It permutes the summands. Hence the flatness and vertex-average projectors of the quantum double all have eigenvalue one.
+
+For a fine vertex $u$, let $p(u)$ be its lower-left coarse corner, using half-open intervals in each direction. Old vertices are their own parents. Prepare an independent uniform group register $h_u$ at each new vertex, and put $h_u=1$ at old ones. With $e_{pp}=1$, write each fine edge into a fresh slot as
+\[
+ e'_{uv}=h_u^{-1} e_{p(u)p(v)} h_v .
+\]
+Parents of adjacent vertices coincide or are adjacent. The fine variables are $g_{p(u)}h_u$; restriction to old vertices followed by left division recovers the inputs, giving each fine assignment once. On the subdivided path of an old edge the internal $h$ factors cancel in order and the two endpoints have $h=1$. Recompute that edge by the path product to erase it. A path from $p(u)$ to $u$ within their common half-open cell has at most two steps and product $h_u$; use it to erase $h_u$. Neither erasure requires commuting factors or even coarse flatness.
+
+The bounded incidence of these writes and erasures permits constant coloring. All operations after uniform preparation extend to permutations on the entire binary space: use reversible controlled multiplications or XOR writes, with fixed behavior on invalid codes. For example $60$ symbols fit in six bits; a group permutation can fix the four spare codes. Allocate distinct new slots and move \emph{all} uniform preparations of a segment to its beginning, before any slot is read. The remaining segment, and every gate-list restriction used below, is then a permutation. This proof does not use Lemma~\ref{lem:compiler}. The character and orbit data for $A_5$ are derived in \appname{app:group}.
+
+\subsection{Doubled Fibonacci: fixing the local normalization}\label{sec:fib}
+
+Triangulate each square by its lower-left to upper-right diagonal and use the dual trivalent graph. Edge labels $0,1$ denote the unit and $\tau$, both self-dual, with $\tau\otimes\tau=\mathbf1\oplus\tau$. A vertex is legal if the three bits do not sum to one. Let
+\[
+ d_0=1,\quad d_1=\phi=(1+\sqrt5)/2,\quad a=\phi^{-1},\quad b=\phi^{-1/2},\quad \DD^2=1+\phi^2.
+\]
+Write $F^{ijk}_t[x,y]$ for recoupling $((ij)_x k)_t$ to $(i(jk)_y)_t$. Set illegal entries to zero and legal one-dimensional entries to one. The sole two-dimensional matrix, in order $0,1$, is
+\[
+ F^{111}_1=\begin{pmatrix}a&b\\b&-a\end{pmatrix}.
+\]
+It is real orthogonal since $b^2=a$ and $a^2+a=1$. The component pentagon is
+\begin{equation}\label{eq:pentagon}
+ F^{pkl}_t[q,v]F^{ijv}_t[p,u]=
+ \sum_w F^{ijk}_q[p,w]F^{iwl}_t[q,u]F^{jkl}_u[w,v].
+\end{equation}
+Appendix~\ref{app:local} gives finite checks and the local identities used below. We work directly with simple-face matrices, so no assumption about a choice of basis on a self-glued face is needed.
+
+On the legal labeling space define the face operator $B_p^s$ by fixing the external legs $e_i$ and changing the cyclic edges $x_i$ to $u_i$. Its matrix element is
+\begin{equation}\label{eq:face}
+ (B_p^s)_{u,x}=\prod_i L_s(x_i,e_i,x_{i+1};u_i,u_{i+1}),
+ \qquad L_s(x,e,y;u,v)=F^{s x e}_v[u,y].
+\end{equation}
+This is the Levin--Wen loop insertion in the stated vertex normalization. The zipper and shared-edge identities in \appname{app:local} give $B_p^0=I$, $(B_p^1)^2=I+B_p^1$, real symmetry and commutation between faces. Thus
+\[
+ B_p=\frac{I+\phi B_p^1}{\DD^2},\qquad P=\prod_p B_p,\qquad
+ \kt{\Omega_{\rm Fib}}=\frac{P\kt{\vac}}{\norm{P\kt{\vac}}}
+\]
+use orthogonal projections. Here $\kt{\vac}$ is the all-unit labeling. The result satisfies every legal-vertex and vacuum-face condition.
+
+\subhead{Nonzero normalization.} Expand $\br{\vac}P\kt{\vac}$. At each edge the first incident loop changes the unit to its own label; returning to the unit requires the other loop to have the same label. Connectivity therefore forces one global $s$. In a closed face one may multiply each $L_s$ by $(d_xd_v/(d_ud_y))^{1/4}$, since these factors telescope. At a vertex consider its three incident faces in insertion order. The first and last factors are one. In the middle, one edge goes $s\to0$, the other $0\to s$, with side leg $s$. The bare values in the two directions are $1/d_s$ and $1$; after the rescaling both are $d_s^{-1/2}$. For $V,E,F_0$ vertices, edges and faces, $2E=3V$. Including face weights gives
+\begin{equation}\label{eq:empty}
+ \norm{P\kt{\vac}}^2=(\DD^2)^{-F_0}\sum_{s=0,1}d_s^{V-E+F_0}.
+\end{equation}
+The torus numerator is two. The initial constant-size real state can therefore be computed by finite matrix multiplication and prepared by reversing a sequence of real plane rotations that eliminates its components. The group seed is equally of constant size.
+
+\subsection{Inserting a point and synchronizing the moves}\label{sec:refmoves}
+
+A diagonal flip in the triangulation applies $F$ on the dual interior edge controlled by the four exterior labels. It fixes the empty labeling and intertwines the old and new face operators. For the $1\to3$ move replace a dual vertex of legs $i,j,k$ by a triangle whose internal edges $u,v,w$ join $(i,j),(j,k),(k,i)$ respectively. In this exterior block write
+\[
+ T_{uvw}=d_w F^{k k w}_w[0,v]F^{i j v}_w[k,u],\qquad J_\triangle=T/\DD .
+\]
+By \appname{app:local}, $J_\triangle$ is an isometry on legal old labels, its range projector is the new face projector, and it intertwines every inherited face. Moreover $J_\triangle^\dagger\kt{\vac'}=\kt{\vac}/\DD$. Apply the new face projection first and then the inherited ones to obtain
+\[
+ P'\kt{\vac'}=J_\triangle P\kt{\vac}/\DD .
+\]
+Normalization therefore gives exactly the desired refinement, without a phase or a probabilistic step. The column $T/\DD$ can be effected by appending the loop state $(\kt{0}+\phi\kt{1})/\DD$ and two recouplings as in the appendix, or by a fixed real orthogonal completion on fresh lines. For algebraic entries, complete each of the finitely many columns by Gram--Schmidt against standard vectors, skipping zero residuals. Complete one-dimensional flip blocks by permutations and empty ones by identity. Thus every refinement gate, including its action outside the promised subspace, is real orthogonal.
+
+\subhead{Arbitrary side lengths.} To insert a vertex on an old edge, perform $1\to3$ in one incident triangle and flip the old edge. This splits both incident triangles. Do this once on each horizontal or vertical edge requiring subdivision. A cell split in both directions also receives a center by the same move on its old diagonal. Each old cell is now a disk with at most eight boundary vertices and at most one interior vertex. Use the center as root if present, otherwise a prescribed boundary vertex. If the root star is not the whole disk, flip a chord separating a root triangle from a triangle outside the star. The vertex across that chord cannot already be joined to the root: the chord separates it from the star and there is no other interior vertex. Each flip increases the star. Both the current and target triangulations reach the same fan, giving a bounded sequence between them. These are combinatorial disks; no nondegenerate straight-line embedding of intermediate triangles is needed.
+
+Color conflicting old-edge operations, then color the cells and finish the whole sequence in each cell of a color before proceeding. Adjacent cells are then either just subdivided or finished; neither has a temporary shortcut across the same subdivided side. Each conflict degree, the range in current grid units, and the number of simultaneous slots per cell are bounded constants. In particular all endpoint triangulations and the simple-face moves used in the proof are local, also for the final partially doubled grid.
+
+\section{Compression at constant density}\label{sec:geometry}
+
+We now prove Theorem~\ref{thm:main} by compiling consecutive scales, rather than implementing the gates of each scale separately. The spatial cuts are made on the uncompiled, unrouted logical circuit.
+
+\subsection{Two cuts and exact band equalities}\label{sec:cuts}
+
+Take a segment of at most $g$ steps. Let $B_0$ be the largest coarse gap and $B_f$ the smallest final gap in physical units. Anchor each constant-size set of registers to a grid vertex of its scale. Keep separate intermediate slots, including cleared history, and count explicit swaps to change storage anchors. An edge register can be assigned to a corner of its cell. In the sup metric on periodic anchors, take an integer diameter bound $d_j$ for layer $j$. There are constantly many layers per scale and the gaps decrease geometrically up to rounding, so we can choose
+\[
+ \sum_j d_j\le\Delta,\qquad \Delta=C B_0,\qquad B_0/B_f=O(2^g)
+\]
+with a fixed integer $C$. Swaps and any unused initialization slots are included. Neither communication ancillas nor temporary compiler lines enter these diameter bounds.
+
+\begin{lemma}[Two strip cuts]\label{lem:cuts}
+The segment unitary is a chronological product of at most four batches. Within a batch the gates are unitaries on disjoint rectangles of side lengths $O(B_0)$. Each rectangle uses only whole original gates and their adjoints, and acts on $O(4^g)$ binary registers.
+\end{lemma}
+
+\begin{proof}
+Partition the first axis into strips of integral width in $[10\Delta,20\Delta]$, distributing any remainder evenly. If fewer than two fit, take the whole period, already of length $O(\Delta)$. A gate crossing a seam crosses only one. Write the circuit in time order, earliest on the right, as $U=V_n X_n\cdots V_1 X_1$, with $V_j$ the retained gates and $X_j$ the crossing gates of layer $j$. These two lists are disjoint in their layer. Put $V=V_n\cdots V_1$, $V_{>j}=V_n\cdots V_{j+1}$. Inserting suffixes and their inverses gives
+\begin{equation}\label{eq:cut}
+ UV^\dagger=Y_n\cdots Y_1,\qquad Y_j=V_{>j} X_j V_{>j}^\dagger .
+\end{equation}
+The order matters: different times on one seam need not commute.
+
+Fix seam $e$ and let $X_{j,e}$ be its part of $X_j$. Follow the support of $X_{j,e}$ forward through the retained layers $j+1,\ldots,n$. In each layer add every whole gate touching the current support. The farthest distance to $e$ is at most $d_j+\sum_{i>j}d_i\le\Delta$. Gates not touching the support cancel against their inverses at that conjugation step. Now restrict both gate lists $U,V$ to the band extending $3\Delta$ on either side of $e$, keeping only gates entirely inside; call the resulting circuits $U_e,V_e$. There are no crossings of a different seam in this band, and no crossing of $e$ is lost. Induction through the later layers gives exactly the same touching gates at each step, not merely the same support bound. Thus, extending by identity,
+\[
+ (V_e)_{>j}X_{j,e}(V_e)_{>j}^\dagger=V_{>j}X_{j,e}V_{>j}^\dagger=:Y_{j,e},
+ \qquad U_e V_e^\dagger=Y_{n,e}\cdots Y_{1,e} .
+\]
+The second equality is \eqref{eq:cut} applied inside the band. These are gate-list restrictions, not principal submatrices of unitaries. Bands for distinct seams are disjoint, so the corrections regroup by seam.
+
+Execute $V$ first and then the parallel band circuits $U_e V_e^\dagger$. Do \emph{not} execute the conjugates of \eqref{eq:cut} successively. The band circuits have diameter-sum budget at most $2\Delta$, with no sum over repeated suffixes. Apply the same construction in the second direction separately to the strip batch and the band batch, now using budget $2\Delta$ for both. This gives at most four rectangular batches in chronological order.
+
+An interval of length $O(B_0)$ contains $O(1+2^j)$ coordinates of relative scale $j$ on either axis. Counting all slots even at repeated anchors gives
+\[
+ k_{\bl}\le C'\sum_{j=0}^g(1+2^j)^2=O(4^g).
+\]
+This counts the intermediate registers once at their respective scales, not $g$ copies of the finest layer. The group blocks are permutations after the advance preparations; the Fibonacci blocks are real orthogonal on the full space.
+\end{proof}
+
+\subsection{Space left by the fine-scale tail}\label{sec:space}
+
+For sufficiently large $H$ take
+\[
+ g=\fl{(\log_2 H)/8},\qquad t=\cl{\sqrt H} .
+\]
+Reserve the final $t$ steps for direct execution. Group the preceding steps into segments of at most $g$. A block matrix can be generated by applying its list to all basis columns in time $2^{O(k_{\bl})}\poly(L)$. For a group block just tabulate both permutations. For Fibonacci use Lemma~\ref{lem:compiler}. Use a common upper bound $W$ within the segment for the data and all compiler, testing and communication ports of a block, increasing it by fixed factors as needed. Since $4^g\le H^{1/4}$, while the number of intervals at the last compressed grid is at most $2^{H-t}$,
+\[
+ \log_2 W=O(H^{1/4}+\log H),\qquad
+ B_f\ge\fl{L/2^{H-t}}\ge 2^{t-O(1)},\qquad
+ \frac{C'(W+g+1)}{B_f}\longrightarrow0
+\]
+for every fixed $C'$. Classical precision bits do not occupy quantum program registers. If $g=0$, the reserved tail does not fit, or the geometric separation below is inadequate, run the whole circuit one scale at a time. This changes the asymptotic constant only.
+
+\subsection{Pad the routing box first, then assign columns}\label{sec:routing}
+
+The distinction between the \emph{logical rectangle} and the \emph{routing box} is essential. A rectangle with columns $0,\ldots,N-1$ can have two inputs both anchored at $N-1$. Only one column inside the rectangle lies weakly to their right, even if $N\gg W$. A greedy argument counting used columns inside the original rectangle would therefore be false.
+
+\subhead{Ownership and storage.} The cuts and block membership use anchors alone. Do not move a seam to accommodate a port. Before assigning any columns, enlarge the logical rectangle on every side by
+\[
+ C_1(W+g+1)
+\]
+for a sufficiently large fixed $C_1$. This is the routing box. It can be enlarged further to side lengths $O(B_0)$; cap a dimension at a full period if necessary. Distinct rows and columns always mean distinct modulo $L$. A short window of $W$ columns has no repeats. All anchors of a segment belong to its finest grid. At any one anchor there are at most $C_2(g+1)$ slots, including all scales. Put them in the anchor column on distinct little rows in a vertical neighborhood of height $O(g+1)$. Neighborhoods of different anchor rows are disjoint by the $B_f$ bound. At the beginning only constantly many coarse input registers per anchor must be transferred from standard positions. Initialize the other slots directly where they will live. At the end only constantly many output registers return to standard positions. We never first accumulate $g$ wires at one site.
+
+\subhead{Distinct exits.} For data port $i$ with anchor column $x_i$, take the $W$ columns $x_i,\ldots,x_i+W-1$ in the \emph{already padded box}. At most $W-1$ are used, so choose an unused $e_i$. Move along the assigned little row from $x_i$ to $e_i$. Horizontal access segments at the same anchor use different rows. Distinct anchors on a common grid row have disjoint windows because their spacing is at least $B_f$; distinct grid rows have disjoint storage neighborhoods. Even ports on the same anchor column now have globally distinct exit columns within the block.
+
+\subhead{Dedicated core access.} The $e_i$ need not be contiguous. Reserve a compact $O(W)\times O(W)$ core with a baseline, a distinct entry row $r_i$ and a distinct core column $c_i$ for each data port, and further columns for blank work ports. Use three successive parallel transports: vertically on $e_i$ to $r_i$, horizontally on $r_i$ to $c_i$, then vertically on $c_i$ to the baseline. In each batch the moving paths have distinct columns or distinct rows. An equality $e_i=c_j$ is harmless because the two stages are separate. Choose simple segments inside the box, using nonrepeating arcs in a full-period direction. Run the matching construction of \secname{sec:communication} on the other side of the baseline, then return the data by the reversed access paths. Long lines can occupy more than $O(W^2)$ sites in total. Only the core has that area bound.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[sea!4] (0,0) rectangle (12,3.65);
+\draw[sea,thick] (0,0) rectangle (12,3.65);
+\draw[ink,dashed] (0.55,0.36) rectangle (9.1,3.26);
+\node[anchor=west,ink] at (0.65,2.98) {logical rectangle};
+\node[anchor=east,sea] at (11.9,3.4) {padding};
+\fill[ink!7] (1,0.54) rectangle (4.6,2.58);
+\draw[ink] (1,0.54) rectangle (4.6,2.58);
+\node[ink] at (2.8,0.83) {matching core};
+\draw[ink,thick] (1,1.2)--(4.6,1.2);
+\node[anchor=west] at (4.72,1.2) {baseline};
+\draw[rust,very thick] (9.1,0.82)--(11,0.82)--(11,2.28)--(1.85,2.28)--(1.85,1.2);
+\draw[sea,very thick] (9.1,0.53)--(10,0.53)--(10,1.78)--(3.55,1.78)--(3.55,1.2);
+\foreach \x/\y/\col in {9.1/0.82/rust,9.1/0.53/sea,1.85/1.2/rust,3.55/1.2/sea}{\fill[\col] (\x,\y) circle (2pt);}
+\node[anchor=east] at (8.95,0.68) {two slots};
+\node[sea] at (10,1.03) [right] {$e_2$};
+\node[rust] at (11,1.53) [right] {$e_1$};
+\node[above,rust] at (6.65,2.28) {dedicated row $r_1$};
+\node[above,sea] at (6.65,1.78) {dedicated row $r_2$};
+\end{tikzpicture}\par
+\smallskip\small\emph{Access at a right edge.} The two anchor slots share a column, not a site. The colors show two routes, each traversed in stages. The dashed ownership boundary is unchanged.
+\end{center}
+
+\subhead{Conflicts, retention and reuse.} In a given batch the intervals on either axis come from strips or bands of widths and spacings on the scale of $B_0$. An expanded interval of length $O(B_0)$ meets only constantly many such intervals, including across a periodic join. A direction short enough to be taken whole already has only constantly many intervals. Hence the intersection graph of the routing boxes has bounded degree and can be greedily colored with constantly many colors. Colors schedule logically disjoint blocks. A wire retained across batches stays in its assigned little row, not in a new copy for each color. Passing through occupied sites uses separate communication slots. In each simultaneous transport a site needs a constant number of half-edges, storage slots and gate slots. This is a pointwise bound, not an average-density argument. At segment end ideal redundant slots are clean; in the approximate protocol they may be discarded and reset. The next segment reuses the same hardware.
+
+\subhead{Uncompressed steps.} At one scale every gate has a constant number of operands within a constant multiple of the current spacing. Use boxes of that order, bounded-degree coloring, and a constant number of transports to and from a common neighborhood. Adjacent scales alternate storage slots. The seed likewise uses constantly many ports. The planar simulation of \secname{sec:communication} acts only on the resulting nearest-neighbor layers. None of these operations adds a factor depending on the path length.
+
+\subsection{Round count, generation and precision}\label{sec:hybrid}
+
+Each segment has at most four batches, a constant number of colors and constant intermediate depth per block. Preparations moved to the start, access, matching, measurement, feedforward corrections and return all cost constantly many rounds. Therefore for sufficiently large $H$ the worst-case total is at most
+\[
+ C\big(1+\cl{H/g}+t\big)=O(H/\log H).
+\]
+All branch corrections are deterministic. The block dimension and width are $2^{O(H^{1/4}+\log H)}=L^{o(1)}$. Lists of gates, paths, classical parameters, record corrections and colors take polynomial total classical time, even when paths are specified site by site. The bounds do not require finite-speed classical propagation.
+
+For the approximate version keep fixed communication primitives exact. Increase $c$ to an integer if needed, set $p=\cl{(c+6)H}$ and use block error $\eta=2^{-p}$ as in \secname{sec:parameters}. The per-gate tolerance $\eta/G_0$ requires only $O(p+\log G_0)=O_c(\log L)$ final bits per rational rotation parameter; the classical guard precision can be larger. Count the seed, advance uniform preparations and direct tail gates as constant-size blocks if rounded. There are at most $C_0 L^2(H+1)$ blocks. Compare neighboring hybrids with a common \emph{ideal prefix} and a common actual suffix. After the prefix the block's dedicated workspace is blank. Other data and records may be a reference. Tensoring a norm bound with an identity does not change it; pure-state trace distance is at most the vector norm difference, and mixed inputs can be purified. Thus replacing that block costs at most $\eta$. The suffix, including resets, feedforward and disposal of records, is the same trace-preserving quantum channel and contracts trace distance. Summing gives
+\[
+ \frac12\norm{\rho-\kt{\Omega}\br{\Omega}}_1
+ \le C_0L^2(H+1)2^{-\cl{(c+6)H}}=O(L^{-c}).
+\]
+This is unconditional, not a guarantee after conditioning on an arbitrarily rare approximate record. If communication gates are also rounded, a channel error budget must instead include those physical gates. This completes the proof of Theorem~\ref{thm:main}.\hfill$\square$
+
+\section{What the bound does not decide}\label{sec:limits}
+
+A favorable branch is not a protocol. From unit edges, projecting onto all vertex averages succeeds with probability $|G|^{1-V}$ since the stabilizer is the diagonal group. From the empty labeling, projecting all Fibonacci faces succeeds with probability $2/(\DD^2)^{F_0}$ by \eqref{eq:empty}. For nontrivial $G$ both shallow experiments have exact but exponentially unlikely favorable branches. Conversely, the fusion game of \appname{app:game} takes logarithmically many rounds even with free global grouping. Retaining only observed charges rules out the coherent inverse used in \eqref{eq:gram}.
+
+A block with $\Theta(4^g)$ bits already requires $2^{\Theta(4^g)}$ one-hot modes in the explicit full-space compiler. Increasing $g$ arbitrarily is not a route to constant depth by this argument. This is a cost of the construction, not a lower bound for other circuits. We establish neither optimality nor a superconstant lower bound, nor the same depth for finite-speed classical control or a fixed discrete gate set. In particular the constant-round preparation conjecture remains open.
+
+\subhead{Review status and disclosures.} This review preprint has not been externally peer reviewed. AI assistance was used in developing and checking arguments, drafting text, and writing verification code. Not formalized in Lean 4.
+
+\appendix
+\section{Local Fibonacci identities}\label{app:local}
+
+For the moves in \secname{sec:refine} all labels are binary. Put $N(i,j,k)=\ind{i+j+k\ne1}$. For $F^{ijk}_t[x,y]$, test
+\[
+ N(i,j,x)N(x,k,t)N(j,k,y)N(i,y,t)=1.
+\]
+Return zero on failure, and otherwise one unless $i=j=k=t=1$, when the table in \secname{sec:fib} applies.
+
+\subsection{Tree bases, vertex factors and the pentagon}
+
+In \eqref{eq:pentagon} a unit leaf reduces both sides to the same recoupling. For four nonunit leaves use lexicographic order on legal $(p,q)$ and $(v,u)$. At total label zero both products are $I_2$; at total label one both are
+\[
+ \begin{pmatrix}0&a&b\\a&a&-ab\\b&-ab&a^2\end{pmatrix}.
+\]
+These follow by multiplication using $a=b^2$, $a^2=1-a$. Rewriting $((AB)C)$ to $(A(BC))$ strictly decreases the sum of left-subtree leaf counts. Disjoint rewrites or rewrites internal to one of the three subtrees commute with the exterior change of basis. The four-subtree overlap is the pentagon, so induction on the decreasing count gives a unique change to the right-associated basis.
+
+Take $v_{ij}^k$ to be the isometric inclusion of the simple summand $k$ in $i\otimes j$, a direct sum with multiplicities $N(i,j,k)$. A cup is $\sqrt{d_i}v_{ii}^0$, a cap its adjoint. The snake for label one is $\phi F^{111}_1[0,0]=1$, and a circle evaluates to $d_i$. The trivalent vertex with no preferred outgoing leg is represented, with leg $k$ outgoing, by $(d_i d_j/d_k)^{1/4}v_{ij}^k$. Bending a leg reduces to the snake with a unit present and to $\sqrt\phi\, b=1$ otherwise. Two neighboring vertex factors multiply to $(d_i d_j d_k/d_t)^{1/4}$ independently of their internal label. Hence a flip has exactly matrix $F$.
+
+To insert an $s$ loop along a face, resolve each pair $s,x$ into its orthogonal summands $u$. At a side leg $e$, recouple $s(xe)$ into $(sx)e$ with total $v$. The coefficient is $L_s(x,e,y;u,v)$ in \eqref{eq:face}; the old and new vertex factors have ratio $(d_xd_v/(d_yd_u))^{1/4}$. These ratios cancel cyclically. This derives the loop convention from the tree convention, with no extra dimension factors on a closed face.
+
+\subsection{Loop zipper, adjacent faces and flips}\label{app:arcs}
+
+Direct substitution gives $L_0(x,e,y;u,v)=N(x,e,y)\ind{x=u}\ind{y=v}$ and
+\begin{align*}
+ \sqrt{d_xd_v}\,L_s(x,e,y;u,v)
+ &=\sqrt{d_ud_y}\,L_s(u,e,v;x,y)\\
+ &=\sqrt{d_ud_y}\,L_s(y,e,x;v,u).
+\end{align*}
+Telescoping proves face symmetry and orientation independence. The open zipper is one pentagon:
+\[
+ \sum_k F^{s t x}_u[w,k]L_t(x,e,y;k,z)L_s(k,e,z;u,v)
+ =L_w(x,e,y;u,v) F^{s t y}_v[w,z].
+\]
+Fuse the two incoming loops first and propagate this equality around the face. At closure the two tree bases contract by orthogonality, leaving one term for each allowed $w$. Thus $B^s B^t=\sum_w N(s,t,w)B^w$. In particular the eigenvalues of $B^1$ belong to $\{\phi,-a\}$, which gives the stated vacuum projection.
+
+\subhead{Shared edge.} At the two ends of edge $x$ let the other legs be $(i,j)$ and $(k,l)$. One face traverses $i,x,l$ and the other $j,x,k$. For final edge $y$ and primed final legs put
+\[
+ C(i,j,k,l;i',j',k',l')=
+ \sum_z L_1(i,j,x;i',z)L_1(x,k,l;z,l')
+       L_1(j,i',z;j',y)L_1(z,l',k;y,k').
+\]
+Then $C(i,j,k,l;i',j',k',l')=C(j,i,l,k;j',i',l',k')$. The last two factors must read the \emph{changed} side legs. The finite evaluation rule below proves the identity componentwise. All other factors agree, so neighboring face insertions commute. Disjoint faces commute directly.
+
+\subhead{Flip arcs.} Number the four cyclic exterior positions $0,1,2,3$, with old pairing $(01)(23)$ and new pairing $(12)(30)$. For fixed exterior tuple $A=(a_0,a_1,a_2,a_3)$ put $F_A[x,y]=F^{a_0a_1a_2}_{a_3}[x,y]$. Starting at position $p$, read the exterior legs cyclically as $i,j,k,l$. Only $i,j$ change, to $i',j'$, giving $A'$ in the original order. For incoming and outgoing internal labels $x,y$ define
+\begin{align*}
+ S(x,y)&=\ind{x=y}N(k,l,x)L_s(i,x,j;i',j'),\\
+ D(x,y)&=L_s(i,l,x;i',y)L_s(x,k,j;y,j').
+\end{align*}
+Take $(M,M')=(S,D)$ for even $p$ and $(D,S)$ for odd $p$. The exact relation is
+\[
+ \sum_z M(x,z)F_{A'}[z,y]=\sum_z F_A[x,z]M'(z,y).
+\]
+It compares a one-vertex arc with a two-vertex arc without altering the rest of the face. This proves flip intertwining for all four faces. The all-unit entry is one.
+
+\subsection{Tadpole and a direct triangle certificate}\label{app:triangle}
+
+For a loop with a stem $e$, the add-one matrix has entries $L_1(x,e,x;u,u)$. With unit stem it is $\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$; with nonunit stem only $x=u=1$ is legal and the entry is $-a$. Filling the loop has row $C=(1,\phi)$ on the former block and zero on the latter. Consequently $CC^*=\DD^2 I$ on the unfilled data and $C^*/\DD$ is the normalized insertion. The vacuum projector on the loop is $C^* C/\DD^2$. The unnormalized row itself is not an isometry.
+
+Duplicate the old edge label $k$ in the computational basis, append a unit stem and put the loop in $\sum_w d_w\kt{w}/\DD$. Recoupling the stem and then the edge leading to the original vertex gives the unnormalized column
+\[
+ T(i,j,k;u,v,w)=d_w F^{k k w}_w[0,v]F^{i j v}_w[k,u].
+\]
+Here $u,v,w$ join the pairs $(i,j),(j,k),(k,i)$. Equivalently, use this complete table up to permutation of the legs and the induced permutation of pairs. Omitted entries are zero.
+\[
+\begin{array}{ccl}
+\toprule
+ ijk&uvw& T_{uvw}\\\midrule
+ 000&000,\ 111&1,\ \phi\\
+ 011&010,\ 101,\ 111&1,\ 1,\ \sqrt\phi\\
+ 111&011,\ 101,\ 110,\ 111&1,\ 1,\ 1,\ -b\\
+\bottomrule
+\end{array}
+\]
+We give a direct check independent of any rule for moving a loop past a self-glued face. With exterior labels fixed and $I_{\rm leg}$ the identity on internally legal triangles (zero elsewhere), the three relations are
+\begin{align*}
+ T^* T&=\DD^2 N(i,j,k),\qquad TT^*= I_{\rm leg}+\phi B^1_\triangle,\\
+ \sum_z T(i,j,k;z,v,w)L_s(i,w,z;i',u)L_s(z,v,j;u,j')
+ &= L_s(i,k,j;i',j')T(i',j',k;u,v,w).
+\end{align*}
+The first follows by summing squared table entries. For the second, the $(U,V,W;u,v,w)$ entry of $B^1_\triangle$ is
+\[
+ L_1(u,j,v;U,V)L_1(v,k,w;V,W)L_1(w,i,u;W,U).
+\]
+The diagonal legality test is $N(w,i,u)N(u,j,v)N(v,k,w)$. In particular the right side vanishes as a matrix if the exterior triple is illegal, even if some internal triples are legal. The third identity describes an inherited face passing through the triangle. Permuting exterior labels gives all other orientations. These formulas imply the isometry, range and intertwining statements used in \secname{sec:refmoves}.
+
+\subsection{Finite evaluation rule}\label{app:finite}
+
+For clarity, here is a reproducible finite proof by exhaustion of the local coefficient equalities. Work with four integer coefficients in order $1,b,b^2,b^3$; $\phi=1+b^2$, $\sqrt\phi=b+b^3$. Multiply by ordinary convolution, then for degrees $j=6,5,4$ in descending order add coefficient $c_j$ to $c_{j-4}$ and subtract it from $c_{j-2}$, discarding $c_j$. This uses $b^4=1-b^2$. For each row below iterate all binary assignments to the listed free indices. Expand the left minus right by the displayed formulas, summing a bound index by adding its two evaluations. With the initial four legality tests for each $F$, the counts of nonzero reduced tuples are as follows. Capital letters denote the corresponding primed or output labels.
+\begin{center}\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Identity & Free indices & Tests & Nonzero\\\midrule
+Pentagon \eqref{eq:pentagon} & $i,j,k,l,t,p,q,v,u$ &512&0\\
+Arc symmetry and reversal, each & $s,x,e,y,u,v$ &64&0\\
+Loop zipper & $s,t,x,e,y,u,v,w,z$ &512&0\\
+Shared edge & $i,j,k,l,I,J,K,L,x,y$ &1024&0\\
+Flip, four choices of $p$ & $s,i,j,k,l,I,J,x,y$ &2048&0\\
+Triangle $TT^*$ & $i,j,k,u,v,w,U,V,W$ &512&0\\
+Inherited triangle arc & $s,i,j,k,I,J,u,v,w$ &512&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+These loops exhaust the local tensors, irrespective of face length. The accompanying \texttt{verify\_paper.py} implements this certificate with integer arithmetic. As a separate check, the periodic $2\times2$ triangulation has twelve indexed edges (parallel edges remain distinct), eight triangles and $175$ legal labelings. Multiplying $I+\phi B_p^1$ for its four dual faces on the empty labeling in all $24$ orders gives the same vector, of empty coefficient $2$ and squared norm $2(\DD^2)^4$. Each unnormalized projector acts on it by $\DD^2$. This small torus check is not used to extrapolate \eqref{eq:empty}.
+
+\section{The group, its characters and the orbit law}\label{app:group}
+
+Write $A_5$ as the $60$ even permutations of five symbols, with $xy$ applying $y$ first. Conjugacy classes in order $E,D,T,P,Q$ have representatives $1,(12)(34),(123),(12345),(12345)^2$. Enumerating $hxh^{-1}$ gives the sizes below; each class is inverse closed. The two five-cycle columns can be interchanged together with the two three-dimensional rows. Here $a=\phi^{-1}$ as before.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Class &$E$&$D$&$T$&$P$&$Q$\\
+Order &1&2&3&5&5\\
+Size &1&15&20&12&12\\\midrule
+$\chi_{1}$ &1&1&1&1&1\\
+$\chi_{3}$ &3&$-1$&0&$\phi$&$-a$\\
+$\chi_{3'}$ &3&$-1$&0&$-a$&$\phi$\\
+$\chi_{4}$ &4&0&1&$-1$&$-1$\\
+$\chi_{5}$ &5&1&$-1$&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+For a finite certificate let $K_i$ be the sum of the elements of class $C_i$. The coefficients of $K_i K_j$ are $c_{ij}^k=\#\{(x,y)\in C_i\times C_j:xy=g_k\}$ for any representative $g_k$. They can be counted with one loop over $x$, testing $x^{-1}g_k\in C_j$. Omitting the identity and reversals, the complete products in the same order of coordinates are
+\[
+\begin{array}{c@{\ }l@{\qquad\qquad}c@{\ }l}
+ DD&(15,2,3,5,5)&TT&(20,8,7,5,5)\\
+ DT&(0,4,6,5,5)&TP&(0,4,3,5,5)\\
+ DP&(0,4,3,0,5)&TQ&(0,4,3,5,5)\\
+ DQ&(0,4,3,5,0)&PP&(12,0,3,5,1)\\
+ PQ&(0,4,3,1,1)&QQ&(12,0,3,1,5).
+\end{array}
+\]
+For each displayed row $f$ one verifies $|C_i||C_j|f_i f_j=f_E\sum_k c_{ij}^k|C_k|f_k$ and the weighted row Gram matrix is $60I$. Thus $K_i\mapsto |C_i|f_i/f_E$ gives five distinct scalar characters of the center.
+
+Here is why these checks identify irreducible group characters, not just orthogonal class functions. Averaging an inner product makes any finite-group representation unitary; invariant orthogonal complements give complete reducibility. Each irreducible occurs in the regular representation by mapping a group-algebra basis to the orbit of a nonzero vector. Averaging $\rho(g)X\sigma(g)^*$ over $g$ gives an intertwiner. Between inequivalent irreducibles it vanishes by the kernel and image test, and on one irreducible it is $\tr(X)I/d$ by subtracting an eigenvalue and taking traces. Applying this to matrix units gives matrix-element orthogonality. In particular $d\sum_g\overline{\chi(g)}g/|G|$ projects centrally onto that type. The center therefore has one scalar component per type. Our five distinct homomorphisms exhaust the five-dimensional center; normalization and the positive identity column fix each scale. Products of rows paired with a third row give the tensor multiplicities, for example $3\otimes3=1\oplus3\oplus5$.
+
+The sizes also prove simplicity: no proper nontrivial sum of whole class sizes including the identity divides $60$. A normal subgroup must be such a union. The commutator subgroup is nontrivial, hence all of $A_5$, so the group is not solvable. For comparison the successive derived orders for $A_5,S_3$ and the order-eight dihedral group are $60,60$; $6,3,1$; and $8,2,1$. The latter two admit nontrivial one-dimensional charges.
+
+\subsection{A charge experiment on the orbit}\label{app:orbit}
+
+On unit edges measure the central irreducible projectors of the vertex gauge actions. These actions commute at adjacent vertices by left and right multiplication. The orbit representation is $\CC[G^V/\Delta G]$: use inverse vertex variables if necessary so that the gauge action is on the left and the common stabilizer on the right. Let $x_i$ be the measured types, $d_{x_i}$ their dimensions, and $M(\vec x)$ the multiplicity of the unit in $\bigotimes_i x_i$. The rank count is
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Space or block & Dimension\\\midrule
+Full vertex regular space & $|G|^V$\\
+Diagonal-right invariant space (orbit) & $|G|^{V-1}$\\
+Row factors at fixed $\vec x$ & $\prod_i d_{x_i}$\\
+Invariant column multiplicity & $M(\vec x)$\\
+Orbit block at fixed $\vec x$ & $M(\vec x)\prod_i d_{x_i}$\\\bottomrule
+\end{tabular}
+\end{center}
+Indeed the matrix coefficients above form the single-site regular basis (for $A_5$, $1+9+9+16+25=60$). The left action acts on rows, the right one on dual columns, and averaging the diagonal right action retains precisely the invariant columns. Central block projectors have constant diagonal on the transitive orbit basis. We use this count below to compare with a classical fusion process. Twirling the initial orbit basis vector by the left action gives the maximally mixed orbit state without changing the reduced column state. This reduction discards potentially accessible quantum information.
+
+\section{A logarithmic contrast: observed fusion trees}\label{app:game}
+
+Consider simple charges with dimensions $d_x$ and fusion multiplicities $N_{xy}^z$. In the unconditioned game the pair law is
+\begin{equation}\label{eq:game}
+ p(z\mid x,y)=\frac{N_{xy}^z d_z}{d_xd_y} .
+\end{equation}
+For a group of charges, fuse along any tree, retain only the simple total charge and delete the vacuum. Intermediate dimensions cancel, so the law depends just on tensor multiplicities. Each round a classical controller can use the past to partition the active list arbitrarily into groups of size at most $B\ge2$. Distinct groups are independent conditional on the past in this unconditioned game. Singletons persist. There is no extra quantum memory, coherent recoupling and uncomputation, or intergroup quantum operation. The vacuum game conditions the entire history on eventual total vacuum. Extend a strategy by any finishing tree: the residual vacuum probability is the vacuum multiplicity divided by the product of residual dimensions, which is preserved in conditional expectation by \eqref{eq:game}. Thus the conditioning denominator is independent of the adaptive grouping strategy.
+
+For $A_5$ start with $n=V$ independent draws of weights $d_x^2/60$. The rank calculation in \appname{app:orbit} gives the actual initial charge law of the orbit experiment:
+\begin{equation}\label{eq:law}
+ \Pr(\vec x)=\frac{M(\vec x)\prod_i d_{x_i}}{60^{V-1}}.
+\end{equation}
+This is precisely the independent law multiplied by $M(\vec x)/\prod_i d_{x_i}$ and divided by the vacuum probability $1/60$, as also follows by summing the ranks. For Fibonacci instead start from $n\ge2$ copies of $\tau$; this is a chosen game input, not a necessary physical initialization. The vacuum multiplicities at $n=1,2$ are $0,1$ and obey the Fibonacci recurrence. Dividing by $\phi^n$ gives vacuum probability
+\[
+ w_n=\frac{1+\phi^2(-\phi^{-2})^n}{1+\phi^2}\ge\phi^{-3},
+\]
+with the smallest odd case at $n=3$.
+
+\begin{proposition}
+For fixed $B$ the vacuum game in either example takes $\Theta(\log n)$ rounds for high-probability completion, even with unrestricted classical grouping.
+\end{proposition}
+\begin{proof}
+First work without conditioning on total vacuum. In any nonempty active group reserve a last nonvacuum charge $x$. Only its dual can fuse with it to the unit, and that last transition has probability $1/d_x^2$. The smallest nonvacuum dimensions are $3$ and $\phi$, so each group survives with probability at least $1-d_{\min}^{-2}>1/2$. Given the past, for $M$ groups and $Y$ survivors,
+\[
+ \Pr(Y<M/4\mid\mathrm{past})\le2^{M/4}\E[2^{-Y}\mid\mathrm{past}]
+ \le(2^{1/4}3/4)^M=\alpha^M,\qquad \alpha^4=162/256<1.
+\]
+With $s$ active charges, $M\ge s/B$ and a good step leaves at least $s/(4B)$. Start at $s_0=n/4$; the probability of fewer initial active charges is at most $\alpha^n$ by the same estimate for the independent group draws, and zero for Fibonacci. If $r\le\tfrac12\log_{4B}s_0$, before a first bad step there are at least $s_0/(B(4B)^{r-1})\ge4\sqrt{s_0}$ groups. Thus early completion has probability at most $\alpha^n+r\alpha^{4\sqrt{s_0}}$. Only now condition on vacuum, multiplying the bound by at most $60$ or $\phi^3$. Conversely, full groups of size $B$ with a possible remainder reduce to at most one charge in $\cl{\log_B n}$ rounds, and the conditioned total is vacuum.
+\end{proof}
+
+\noindent This bound depends on retaining only observed total charges. Equation~\eqref{eq:law} does not license replacing a pure many-body state by its reduced multiplicity space in an arbitrary adaptive circuit. Theorem~\ref{thm:main} makes no such replacement.
+
+\bibliographystyle{plain}
+\bibliography{citation}
+\end{document}
