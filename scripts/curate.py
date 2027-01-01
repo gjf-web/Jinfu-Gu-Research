@@ -31,7 +31,7 @@ selected={
     },
     'Learning, tomography, magic and algorithms':{
         'weak-magic-conversion':'Optimal asymptotic conversion rate from weak magic states to fixed pure qubit targets.',
-        'gaussian-block-threshold':'Exact minimum joint copy block size 2m - 1 for energy-uniform tomography of centred m-mode Gaussian states, with matching converse and adaptive attainability.',
+        'gaussian-block-threshold':'Exact copy-block threshold k* = 2m - 1 + e and optimal finite-block sample complexity Theta((m^2/eps^2)(1 + m/sqrt(k))) for energy-uniform Gaussian state tomography (no cubic term at k*), plus Theta_{m,k,eps}(log log E) subcritical scaling.',
         'block-state-recovery':'Optimal worst-case query complexity for unknown state recovery from exact block encodings via a positive spectral filter and matching hidden-set lower bound.',
         'long-range-ground-state':'Deterministic polynomial-bit-time MPS construction for unique gapped ground states of 1D power-law spin chains with decay exponent above two.'
     },
