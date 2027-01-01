@@ -25,5 +25,5 @@ At unit detection efficiency the forward generator couples projective harmonic o
 
 - **Audit level**: Partial Lean 4.19.0 audit (main-text lemmas)（`原文局部` · `1` module(s)）
 - **Scope & limits**: Partial Lean 4.19.0 audit (1 module(s), 18 checked declarations) checks selected main-text lemmas while leaving remaining steps analytic. Exact scope and remaining gaps: 需核对连续监测过程和论文极限。
-- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/portfolio-lean-20261230`
 - **SHA-256 (`lean-audit.zip`)**: `69a16d4aa5ff3f348c12df3e48d66287afab0391b2e172d6841bc1f62c970b44`

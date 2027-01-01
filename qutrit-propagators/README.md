@@ -27,5 +27,5 @@ A Heisenberg evolution on three levels stays at rank three on a compact interval
 
 - **Audit level**: Core theorems checked in Lean 4.19.0（`主稿核心已核` · `1` module(s)）
 - **Scope & limits**: Lean 4.19.0 core-theorem audit (1 module(s), 20 checked declarations) verifies the main core statements listed in MANIFEST.json. Exact scope and remaining boundaries (original audit note): 定理 1 的原始三段演化从恒等出发，局部 Lipschitz，任意两时刻有全空间 UCP 传播子，t≥2 复秩恒三。任意 2≤s<3 到时刻 3 的 UCP 传播子满足算子范数距离、完全有界范数距离和迹对偶钻石范数距离均为 2，无连续选择。未另证文末光滑重参数化及特定不连续选择的复合律。
-- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/portfolio-lean-20261230`
 - **SHA-256 (`lean-audit.zip`)**: `0663cd62b4be7e1be59b5febd1818b36e788e441bf3f76b58d880f0272f260f5`

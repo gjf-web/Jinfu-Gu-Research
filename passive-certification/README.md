@@ -25,5 +25,5 @@ For a single announced observable on k copies, a passive source with m labels re
 
 - **Audit level**: Partial Lean 4.19.0 audit (main-text lemmas)（`原文局部` · `1` module(s)）
 - **Scope & limits**: Partial Lean 4.19.0 audit (1 module(s), 24 checked declarations) checks selected main-text lemmas while leaving remaining steps analytic. Exact scope and remaining gaps: 还需多项式外推、条件方差和独立标记过程的连接。
-- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/portfolio-lean-20261230`
 - **SHA-256 (`lean-audit.zip`)**: `95d1099c7f392343c136bdc43e86424f6ffcfea8f9f2421aa9055dcf247c9c5e`

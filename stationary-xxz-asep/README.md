@@ -30,5 +30,5 @@ The state is grand canonical. The limit concerns tested two-point functions, wit
 - **Audit level**: Lean 4.19.0 audit (Rounds 28–63; explicit KPZ interfaces)（`Round 28–63 核心桥接（余外部 KPZ 接口）` · `55` module(s) · `442` theorem/lemma declaration(s)）
 - **Lean grade**: `analytic_interface`
 - **Scope & limits**: Lean 4.19.0 audit (55 modules: Rounds 28–63) verifies pulse-schedule variance bounds, finite-ring ASEP current-variance symmetry, labeled-drive coupling to nextTerm, conditional Eq. (16) summability, even-order derivative transfer, and height-increment scaling. External KPZ increment law (slopeInput μ) and long-time sector comparison (finiteInput) remain explicit interfaces.
-- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/portfolio-lean-20261230`
 - **SHA-256 (`lean-audit.zip`)**: `4165f971a9184b890c2055c7cdcf79e3e55afdf3956210c238c8d752c15b12c1`

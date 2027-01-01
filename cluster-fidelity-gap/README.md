@@ -27,5 +27,5 @@ For open rectangles with the last column retained, the gap is between one quarte
 
 - **Audit level**: Core theorems checked in Lean 4.19.0（`主稿核心已核` · `1` module(s)）
 - **Scope & limits**: Lean 4.19.0 core-theorem audit (1 module(s), 21 checked declarations) verifies the main core statements listed in MANIFEST.json. Exact scope and remaining boundaries (original audit note): 以第 2 节引用的稳定子和为 Ω 的定义。已证权重、图基酉对角化、完整复谱、唯一顶态与单点 X 误差取等。定理 1 覆盖所有开边界 n≥1、M≥2 的 1/4≤ν≤1/2 及 L 阶方形 0≤1/2−ν≤2^(−⌊L/4⌋−3)。未重推外文献从测量协议到 Ω 的公式。
-- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/portfolio-lean-20261230`
 - **SHA-256 (`lean-audit.zip`)**: `4b614b8f981967a206a4b9f237429e8c873b61013a6182417e66e7ff1aaa1086`

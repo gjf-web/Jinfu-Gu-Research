@@ -28,6 +28,18 @@ def require(cond: bool, msg: str) -> None:
         raise ValueError(msg)
 
 
+def public_projection(data: dict) -> dict:
+    """Return the score-free public projection used for cross-repo parity checks."""
+    return {
+        "schema_version": data.get("schema_version"),
+        "summary": data.get("summary"),
+        "records": [
+            {k: v for k, v in r.items() if k not in ("v2_score", "v2_grade")}
+            for r in data.get("records", [])
+        ],
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--counterpart', type=pathlib.Path, help='Other repository bridge JSON from a pinned/equally current checkout')
@@ -73,7 +85,8 @@ def main() -> None:
     require(summary["live_mapped_to_research_id"] == sum(r["research_id"] is not None for r in live), "summary.live_mapped_to_research_id mismatch")
     require(summary["lean_grade_breakdown_live"] == dict(Counter(r["lean_grade"] for r in live)), "summary.lean_grade_breakdown_live mismatch")
     if args.counterpart is not None:
-        require(bridge_path.read_bytes() == args.counterpart.read_bytes(), "Cross-repository bridge bytes differ")
+        other = json.loads(args.counterpart.read_text(encoding="utf-8"))
+        require(public_projection(data) == public_projection(other), "Cross-repository bridge public projection differs")
     if args.expected_grades is not None:
         indexed = {r["showcase_slug"]: r["lean_grade"] for r in recs}
         expected = json.loads(args.expected_grades.read_text())
@@ -82,6 +95,8 @@ def main() -> None:
             require(grade in VALID_LEAN_GRADES and indexed.get(slug) == grade, f"Audit grade drift for {slug}: {indexed.get(slug)} vs {grade}")
 
     if mode == "showcase":
+        for r in recs:
+            require("v2_score" not in r and "v2_grade" not in r, f"Public showcase bridge must be score-free: {r.get('showcase_slug')}")
         rj = json.loads((root / "research.json").read_text())["records"]
         live_in_rj = {r["slug"] for r in rj}
         live_in_bridge = {r["showcase_slug"] for r in recs if r["status"] == "live"}
@@ -91,7 +106,7 @@ def main() -> None:
         for r in recs:
             if r["status"] == "consolidated_predecessor":
                 require(r["consolidated_into"] in live_in_rj, f"Consolidated parent not live: {r['consolidated_into']}")
-        print(f"OK (showcase): {len(recs)} bridge records ({len(live_in_rj)} live, {summary['consolidated_predecessor']} consolidated, {summary['withdrawn_to_arxiv']} withdrawn_to_arxiv)")
+        print(f"OK (showcase, score-free): {len(recs)} bridge records ({len(live_in_rj)} live, {summary['consolidated_predecessor']} consolidated, {summary['withdrawn_to_arxiv']} withdrawn_to_arxiv)")
     else:
         with (root / "research/academic-value/ranking.csv").open() as f:
             valid_ids = {row["主号"].strip(): float(row["学术价值 V2"]) for row in csv.DictReader(f)}

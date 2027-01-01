@@ -5,7 +5,7 @@
 - **Lean toolchain**: `leanprover/lean4:v4.19.0` (`-DwarningAsError=true`, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`)
 - **Synced modules**: `55` `.lean` source file(s) · `442` theorem/lemma declaration(s)
 - **Synced date**: `2026-12-31`
-- **Upstream full archive**: [https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **Upstream full archive**: `open-problems-and-solutions:research/logs/research-decisions/portfolio-lean-20261230`
 
 ## Checked Scope and Limits
 

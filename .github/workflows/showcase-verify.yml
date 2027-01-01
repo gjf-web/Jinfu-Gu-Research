@@ -1,0 +1,36 @@
+name: Verify public showcase
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: "${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify-showcase:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run fast showcase & hygiene checks
+        run: |
+          python3 scripts/curate.py --check
+          python3 scripts/discoverability.py --check
+          node scripts/build-search.mjs --check
+          node tests/search.mjs
+          python3 scripts/verify_catalogue_bridge.py
+          python3 scripts/check_showcase_hygiene.py

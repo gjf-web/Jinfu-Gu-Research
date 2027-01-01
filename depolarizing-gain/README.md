@@ -26,5 +26,5 @@ The dimension grows after regularization. The result controls absolute error. Ex
 - **Audit level**: Lean 4.19.0 verified with explicit analytic interfaces (preserves Slots.lean)（`逻辑无误、余标准分析接口（保留原 Slots.lean）` · `6` module(s) · `18` theorem/lemma declaration(s)）
 - **Lean grade**: `analytic_interface`
 - **Scope & limits**: Phase 1 #087 Round 1 Lean 4.19.0 audit (6 new modules, zero sorry, standard axioms only) is added alongside the existing Slots.lean and checks.zip artifacts (both preserved untouched). Eqs. (32)–(35), reflection bounds, and uniform limit steps verify cleanly with no mathematical gap requiring revision or withdrawal; remaining continuum/channel-instance interfaces stay analytic.
-- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/087-depolarizing-gain)
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/pi-lean-audit-20261230/087-depolarizing-gain`
 - **SHA-256 (`lean-audit.zip`)**: `91a42540dc545ce7e9490fbe22b9c24bcbb553f99469183081eac717521a0489`

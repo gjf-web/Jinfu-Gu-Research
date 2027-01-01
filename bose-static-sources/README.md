@@ -26,5 +26,5 @@ Finite Dirichlet boxes. Exponential bounds in the order hold for hard cores and 
 - **Audit level**: Lean 4.19.0 verified with explicit analytic interfaces（`逻辑无误、仅剩标准分析接口` · `8` module(s) · `32` theorem/lemma declaration(s)）
 - **Lean grade**: `analytic_interface`
 - **Scope & limits**: Phase 1 bose-static-sources Round 1 Lean 4.19.0 audit (8 modules, 32/32 standard axioms, zero sorry) checks phasewise particle-number conservation on complementary cuts, matching 1/q! normalizations on both sides, and the soft-core prescription with the u₀N/2 term; remaining continuum analytic interfaces stay explicitly isolated.
-- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/bose-static-sources)
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/pi-lean-audit-20261230/bose-static-sources`
 - **SHA-256 (`lean-audit.zip`)**: `f2f425ced88ab496c515c718002ca6501bcd025212581e11bafb96e7119ae193`

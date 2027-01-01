@@ -26,5 +26,5 @@ For every finite order above one half, a two-qubit product interaction attains t
 - **Audit level**: End-to-end closed Theorem 1 (Lean 4.19.0)（`Theorem 1 端到端无条件闭合` · `9` module(s) · `55` theorem/lemma declaration(s)）
 - **Lean grade**: `end_to_end_closed`
 - **Scope & limits**: Phase 1 #043 Round 1 Lean 4.19.0 audit (9 modules, 118/118 standard axioms, zero sorry) closes the locked 4-page manuscript Theorem 1 (SIE.theorem_one) for α > 1/2, arbitrary finite ancilla dimension, zero/degenerate spectra, local terms, and two-qubit ancilla-free equality with no extra analytic interfaces. Does not cover α = 1/2 or later unaudited addenda.
-- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/043-spectral-entangling-rates)
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/pi-lean-audit-20261230/043-spectral-entangling-rates`
 - **SHA-256 (`lean-audit.zip`)**: `6f58b16141016cf273c9d48c8af5b1dd2f89516b6b16d0d00cb46d5d03cd31ae`

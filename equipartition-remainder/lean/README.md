@@ -5,7 +5,7 @@
 - **Lean toolchain**: `leanprover/lean4:v4.19.0` (`-DwarningAsError=true`, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`)
 - **Synced modules**: `10` `.lean` source file(s) · `53` theorem/lemma declaration(s)
 - **Synced date**: `2026-12-31`
-- **Upstream full archive**: [https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/027-equipartition-remainder](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/027-equipartition-remainder)
+- **Upstream full archive**: `open-problems-and-solutions:research/logs/research-decisions/pi-lean-audit-20261230/027-equipartition-remainder`
 
 ## Checked Scope and Limits
 

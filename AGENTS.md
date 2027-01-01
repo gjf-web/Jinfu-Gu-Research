@@ -15,7 +15,8 @@ This repository (`gjf-web/Jinfu-Gu-Research`) is the public non-arXiv working-pr
   4. Register every consolidated predecessor in `scripts/evidence.py` and `scripts/timeline.py`'s `archived` set, and verify `scripts/build-search.mjs` indexes `role === "predecessor"` entries so predecessor titles/slugs remain searchable.
 
 ## 3. Cross-Repo Governance (`catalogue-bridge.json`) & Honest Verification Disclosure
-- **Single source of truth**: Keep root `catalogue-bridge.json` synchronized with `open-problems-and-solutions/research/academic-value/catalogue-bridge.json`. Every live paper, consolidated predecessor, and withdrawn-to-arXiv record MUST appear with its exact `research_id` (or `null` if genuinely unmapped—never guess an ID), V2 score, `lean_grade`, `checks_zip`, `latex_source`, and `arxiv_id`.
+- **Single source of truth (score-free public projection)**: Root `catalogue-bridge.json` (`projection: "public_score_free"`) is the **score-free public projection** of `open-problems-and-solutions/research/academic-value/catalogue-bridge.json`. Every live paper, consolidated predecessor, and withdrawn-to-arXiv record MUST appear with its exact `research_id` (or `null` if genuinely unmapped—never guess an ID), `lean_grade`, `checks_zip`, `latex_source`, and `arxiv_id`. **Hard rule: NEVER commit `v2_score`, `v2_grade`, or internal ranking tables to this public repository**; internal V2 scores reside strictly in the private companion research repo.
+- **No clickable private-repo links**: Because `open-problems-and-solutions` is private, NEVER emit clickable `https://` links to it in public HTML, Markdown, JSON, or search files (external readers get 404). Preserve private provenance as plain text via `upstream_archive_ref: "open-problems-and-solutions:<path>"`.
 - **Honest Lean 4 grading (no overclaiming)**: Always distinguish:
   - `end_to_end_closed`: Zero-assumption, zero-`sorry`, 3-axiom Lean 4.19.0 closure of core theorems.
   - `analytic_interface`: Logic verified in Lean 4 with explicitly isolated standard analytic/PDE/external interfaces.
@@ -31,6 +32,7 @@ This repository (`gjf-web/Jinfu-Gu-Research`) is the public non-arXiv working-pr
   1. `python3 scripts/curate.py --check` (preserves `lean_url` & `verification_url` on featured entries).
   2. `node scripts/build-search.mjs --check`.
   3. `node tests/search.mjs` (100% pass across all live papers in `index.html` and `questions/index.html`).
-  4. `python3 scripts/verify_catalogue_bridge.py` (verifies 100% parity between `catalogue-bridge.json`, `research.json`, `arxiv.json`, and `lean-audits.json`).
-  5. `shasum -a 256 -c <slug>/SHA256SUMS` for every added or edited paper, plus internal `SHA256SUMS` check on any new/updated `evidence/<slug>.zip`.
-  6. Never force-push `main`; always verify `git ls-remote origin refs/heads/main` matches local `HEAD`.
+  4. `python3 scripts/verify_catalogue_bridge.py` (verifies 100% parity between score-free `catalogue-bridge.json`, `research.json`, `arxiv.json`, and `lean-audits.json`).
+  5. `python3 scripts/check_showcase_hygiene.py` (verifies zero V2 score leaks, zero clickable private-repo links, valid root JSON, and every `<slug>/SHA256SUMS` file on disk).
+  6. `python3 scripts/ai_showcase_query.py` provides zero-dependency AI querying over `catalogue-bridge.json`, `research.json`, and `lean-audits.json` (see [AI_START_HERE.md](AI_START_HERE.md)).
+  7. Never force-push `main`; always verify `git ls-remote origin refs/heads/main` matches local `HEAD`.

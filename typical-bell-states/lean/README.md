@@ -5,7 +5,7 @@
 - **Lean toolchain**: `leanprover/lean4:v4.19.0` (`-DwarningAsError=true`, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`)
 - **Synced modules**: `22` `.lean` source file(s) · `190` theorem/lemma declaration(s)
 - **Synced date**: `2027-01-01`
-- **Upstream full archive**: [https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/077-typical-bell-states](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/077-typical-bell-states)
+- **Upstream full archive**: `open-problems-and-solutions:research/logs/research-decisions/pi-lean-audit-20261230/077-typical-bell-states`
 
 ## Checked Scope and Limits
 

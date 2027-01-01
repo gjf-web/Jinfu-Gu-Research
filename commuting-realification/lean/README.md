@@ -5,7 +5,7 @@
 - **Lean toolchain**: `leanprover/lean4:v4.19.0` (`-DwarningAsError=true`, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`)
 - **Synced modules**: `34` `.lean` source file(s) · `195` theorem/lemma declaration(s)
 - **Synced date**: `2026-12-31`
-- **Upstream full archive**: [https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/126-commuting-realification](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/126-commuting-realification)
+- **Upstream full archive**: `open-problems-and-solutions:research/logs/research-decisions/pi-lean-audit-20261230/126-commuting-realification`
 
 ## Checked Scope and Limits
 

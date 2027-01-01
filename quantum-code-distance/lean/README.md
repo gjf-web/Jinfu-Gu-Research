@@ -5,7 +5,7 @@
 - **Lean toolchain**: `leanprover/lean4:v4.19.0` (`-DwarningAsError=true`, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`)
 - **Synced modules**: `12` `.lean` source file(s) · `72` theorem/lemma declaration(s)
 - **Synced date**: `2026-12-31`
-- **Upstream full archive**: [https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/065-quantum-code-distance](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/065-quantum-code-distance)
+- **Upstream full archive**: `open-problems-and-solutions:research/logs/research-decisions/pi-lean-audit-20261230/065-quantum-code-distance`
 
 ## Checked Scope and Limits
 

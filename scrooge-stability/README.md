@@ -25,5 +25,5 @@ In fixed complex dimension d, the distance to the Scrooge ensemble is controlled
 
 - **Audit level**: Partial Lean 4.19.0 audit (main-text lemmas)（`原文局部` · `1` module(s)）
 - **Scope & limits**: Partial Lean 4.19.0 audit (1 module(s), 30 checked declarations) checks selected main-text lemmas while leaving remaining steps analytic. Exact scope and remaining gaps: 谐波积分、输运估计与最优阶构造仍需证明。
-- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/portfolio-lean-20261230`
 - **SHA-256 (`lean-audit.zip`)**: `233a86389be1df39cbd6e5611d577953ada2e410b5311d9e04274c981cc8fa4f`

@@ -5,7 +5,7 @@
 - **Lean toolchain**: `leanprover/lean4:v4.19.0` (`-DwarningAsError=true`, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`)
 - **Synced modules**: `60` `.lean` source file(s) · `348` theorem/lemma declaration(s)
 - **Synced date**: `2027-01-01`
-- **Upstream full archive**: [https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/014-laughlin-torus-gap](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/014-laughlin-torus-gap)
+- **Upstream full archive**: `open-problems-and-solutions:research/logs/research-decisions/pi-lean-audit-20261230/014-laughlin-torus-gap`
 
 ## Checked Scope and Limits
 

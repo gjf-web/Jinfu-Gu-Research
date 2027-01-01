@@ -8,7 +8,7 @@ Use the individual preprint citation for a result. The catalogue citation covers
 
 [Find a paper by its research question](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [Question and source index (JSON)](https://gjf-web.github.io/Jinfu-Gu-Research/questions/problems.json)
 
-[Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 131 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
+[Main results](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/) · [Problems and sources](https://gjf-web.github.io/Jinfu-Gu-Research/sources/) · [Search abstracts](https://gjf-web.github.io/Jinfu-Gu-Research/questions/) · [BibTeX for all 132 preprints](https://gjf-web.github.io/Jinfu-Gu-Research/archive.bib)
 
 Search this page for a problem number, an arXiv identifier or a topic in English or Chinese. The links distinguish original questions from related papers. Each summary describes the authors’ claim. See the linked preprint for assumptions and proof details.
 
@@ -356,7 +356,7 @@ Does every fixed positive density of Haar gates suffice for a local projected se
 
 In a one-dimensional Poisson circuit of Clifford and Haar gates, the expected trace-norm error of the Born-weighted second moment tends to zero for every fixed positive Haar probability p. One central qubit remains after computational-basis measurements. The sufficient scale is uniform in the pure input and carries no optimality claim.
 
-[Local projected second designs at every positive Haar injection density](https://gjf-web.github.io/Jinfu-Gu-Research/positive-haar-density/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/positive-haar-density.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/positive-haar-density/citation.bib) · [fixed-density-injections](https://gjf-web.github.io/open-problems-and-solutions/papers/measurement-visible-transport/#fixed-density-injections) · QSP-b0345f397c1a923d1968a006
+[Local projected second designs at every positive Haar injection density](https://gjf-web.github.io/Jinfu-Gu-Research/positive-haar-density/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/positive-haar-density.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/positive-haar-density/citation.bib) · [fixed-density-injections](https://gjf-web.github.io/Jinfu-Gu-Research/measurement-visible-transport/) · QSP-b0345f397c1a923d1968a006
 
 ## Q50 #38 · Product formulas · 真实基态能窗的乘积公式最坏误差
 

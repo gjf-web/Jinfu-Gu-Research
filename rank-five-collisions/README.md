@@ -27,5 +27,5 @@ There are two exceptional pairs up to permutation. Every spectrum with repetitio
 
 - **Audit level**: Core theorems checked in Lean 4.19.0（`主稿核心已核` · `7` module(s)）
 - **Scope & limits**: Lean 4.19.0 core-theorem audit (7 module(s), 66 checked declarations) verifies the main core statements listed in MANIFEST.json. Exact scope and remaining boundaries (original audit note): 定理 3.1、3.2、5.1 已在 Born 加权矩阵律上核验。秩五按排列取商恰有两个不相交的非平凡谱对，允许重谱。任意正秩已证有限计数、翻转充要条件、共同有限生成频率群与归一化倒数刚性。第 4 节具体公分母界未单独核验。
-- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/portfolio-lean-20261230`
 - **SHA-256 (`lean-audit.zip`)**: `d9ce598bc04f44941016b085c11e90d62fec8d553aa630b4696d273c62f20c49`

@@ -27,5 +27,5 @@ In an ideal slotted model, changing the allocation at just one inventory count i
 
 - **Audit level**: Core theorems checked in Lean 4.19.0（`主稿核心已核` · `2` module(s)）
 - **Scope & limits**: Lean 4.19.0 core-theorem audit (2 module(s), 19 checked declarations) verifies the main core statements listed in MANIFEST.json. Exact scope and remaining boundaries (original audit note): 定理 1 的四芯片长期收益差 106/5145。定理 2 的有限截距充要判据，覆盖任意正偶数芯片及依赖动作和成功计数历史的随机策略。未单独形式化半代数区域推论。
-- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/portfolio-lean-20261230`
 - **SHA-256 (`lean-audit.zip`)**: `9f530a757942c5d7383dc88f5611b7019e77d99fbc35854fbbbaffbb5f254319`

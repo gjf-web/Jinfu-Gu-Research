@@ -30,5 +30,5 @@ In fixed dimension at least two, a periodic critical model needs exponential bon
 - **Audit level**: End-to-end closed Lean 4.19.0 audit (Round 1–61)（`端到端闭合（Round 1–61）` · `185` module(s) · `949` theorem/lemma declaration(s)）
 - **Lean grade**: `end_to_end_closed`
 - **Scope & limits**: Lean 4.19.0 audit (185 modules: StripRouting plus Rounds 28–61) closes §4.1 StripCost.Round61.critical_peps_section_4_1 with zero extra hypotheses, zero sorry, and standard axioms only, alongside unconditional torus rate, sharp √L lower bounds, and §4.2 moment compression.
-- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/portfolio-lean-20261230`
 - **SHA-256 (`lean-audit.zip`)**: `922ec814cb5d18c89d4ae7b56a076f0eb728c2abe6998a4ce05ebf85b29920fd`

@@ -26,5 +26,5 @@ Independent channel uses and arbitrary inputs. The exact transition constant and
 - **Audit level**: Lean 4.19.0 verified with explicit analytic interfaces（`逻辑无误、仅剩标准分析接口` · `7` module(s) · `41` theorem/lemma declaration(s)）
 - **Lean grade**: `analytic_interface`
 - **Scope & limits**: Phase 1 #131 Round 1 Lean 4.19.0 audit (7 modules, 58/58 standard axioms, zero sorry) closes multi-copy two-sided weighted collision-trace polarization, seven-term positive test iteration, Kraus tensor formulas, and arbitrary-PSD full-block collision upper bounds; remaining analytic steps stay explicitly isolated.
-- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/131-pauli-corner)
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/pi-lean-audit-20261230/131-pauli-corner`
 - **SHA-256 (`lean-audit.zip`)**: `b55faf7332ac743567e6f2285ee6d9a6eda92b0954a71eef89cc35cdef72f528`

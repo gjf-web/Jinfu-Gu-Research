@@ -28,5 +28,5 @@ At fixed local dimension and testing error, convex permutation-invariant hypothe
 - **Audit level**: Lean 4.19.0 verified (explicit analytic interfaces)（`逻辑无误、仅剩集合公理至实直线接口` · `10` module(s) · `53` theorem/lemma declaration(s)）
 - **Lean grade**: `analytic_interface`
 - **Scope & limits**: Lean 4.19.0 audit (10 modules: base Association.lean plus Phase 1 #027 Round 1) verifies full-scale normalization, minimax swap, both filter estimates, and the common-test construction with no substantive error found in Theorem 1. Remaining steps from raw set axioms to continuum real-line analysis stay explicitly isolated.
-- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/027-equipartition-remainder)
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/pi-lean-audit-20261230/027-equipartition-remainder`
 - **SHA-256 (`lean-audit.zip`)**: `bea8d2411065b413b480c2ff05026a68ba0062e9ad3cd922db6fdf539666c59e`

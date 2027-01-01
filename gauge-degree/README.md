@@ -26,5 +26,5 @@ The degree counts a specified Pauli generating list. The construction works for 
 - **Audit level**: Degree ≤ 3 closed unconditionally; degree 4 uses external seed family（`度三无条件闭合；度四依外引种子族存在性` · `12` module(s) · `24` theorem/lemma declaration(s)）
 - **Lean grade**: `analytic_interface`
 - **Scope & limits**: Phase 1 #100 Round 1 Lean 4.19.0 audit (12 modules, 24/24 standard axioms, zero sorry) unconditionally closes the degree-≤-3 converse bound raw_degree_three (kd ≤ 2c + 2k ≤ 2n + 2k) directly from raw Pauli rows, and verifies degree-4 local gadget and asymptotic transfer steps relative to an explicit external bounded-degree weight-3 good subsystem seed family (PK 2111.03654, Wire Codes 2410.10194). Existing checks.zip is preserved untouched.
-- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/100-gauge-degree)
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/pi-lean-audit-20261230/100-gauge-degree`
 - **SHA-256 (`lean-audit.zip`)**: `1310abe8daa2f4cb61cecb1dd10606823bb6d4434c8c0d72d0a6f3d96ac81db9`

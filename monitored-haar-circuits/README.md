@@ -25,5 +25,5 @@ For local dimension 512 and monitoring probability at most 1/64, the mean half-c
 
 - **Audit level**: Core theorems checked in Lean 4.19.0（`主稿核心已核` · `22` module(s)）
 - **Scope & limits**: Lean 4.19.0 core-theorem audit (22 module(s), 62 checked declarations) verifies the main core statements listed in MANIFEST.json. Exact scope and remaining boundaries (original audit note): 主稿定理 1、2 的空间均值、两种 Rényi 界和所有许可 α、β 的首次越阈概率。增补式 (2) 实际 Haar 链首超概率，式 (3) 有限 Kraus 信道下的共同编码、最优保真度双边界和单匹配连续点极限已核。上界误差可收紧为 exp(−u/2)+exp(−u)。使用有限维逻辑边缘态、二元效应的迹距离定义和尾概率形式的分布收敛。
-- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/portfolio-lean-20261230`
 - **SHA-256 (`lean-audit.zip`)**: `c8734eb6bd56c7ee10916f92bc4757dd9b4f6c38cc14ead82da8ffd139188b1e`

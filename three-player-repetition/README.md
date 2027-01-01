@@ -25,5 +25,5 @@ The rate depends on the support gap and answer sizes. The hypothesis can fail fo
 
 - **Audit level**: Partial Lean 4.19.0 audit (Round 28–59 bridges)（`Round 28–59 核心桥接` · `36` module(s)）
 - **Scope & limits**: Lean 4.19.0 audit (36 modules from Rounds 28–59) checks three-player local decoded POVM perturbation, Uhlmann game-value stability, and explicit n-round exponential parallel-repetition bridge inequalities tightened to ε². Remaining derivation steps for the full connected-support theorem remain analytic.
-- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/portfolio-lean-20261230)
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/portfolio-lean-20261230`
 - **SHA-256 (`lean-audit.zip`)**: `4a4d666d6ad145aec8af38fa0d109c2bc21e010a0d08b7da5cdec9fff3f0f0e7`

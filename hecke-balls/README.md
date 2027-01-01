@@ -26,5 +26,5 @@ Real Hecke bases on fixed torsion-free compact maximal-order surfaces. Eigenspac
 - **Audit level**: Lean 4.19.0 verified with explicit analytic interfaces（`逻辑无误、仅剩标准分析接口` · `8` module(s) · `46` theorem/lemma declaration(s)）
 - **Lean grade**: `analytic_interface`
 - **Scope & limits**: Phase 1 #127 Round 1 Lean 4.19.0 audit (8 modules, 46/46 standard axioms, zero sorry) verifies the large-sieve, spectral-band, fourth-moment, ball-mass identification, and density-one extraction steps for uniform β < 1/3 and integrated β < 1 without substantive errors; standard automorphic/analytic inputs remain explicitly isolated.
-- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/127-hecke-balls)
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/pi-lean-audit-20261230/127-hecke-balls`
 - **SHA-256 (`lean-audit.zip`)**: `3a489c270250cdfd2f723126effece5130dd0495b9d60ec1b4255d107e209817`

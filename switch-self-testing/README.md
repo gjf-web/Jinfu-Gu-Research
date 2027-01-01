@@ -26,5 +26,5 @@ In a two-setting experiment with four independent sources and common reference m
 - **Audit level**: Lean 4.19.0 verified with explicit analytic interfaces（`逻辑无误、仅剩标准分析接口` · `4` module(s) · `24` theorem/lemma declaration(s)）
 - **Lean grade**: `analytic_interface`
 - **Scope & limits**: Phase 1 #066 Round 1 Lean 4.19.0 audit (4 modules, 24/24 standard axioms, zero sorry) closes degenerate-endpoint isometries, exact three-moment continuum compression, two-slot replacement metrics, erasure-branch independence, and constants 103, 1499, and √(3ε/4); remaining analytic steps stay explicitly isolated.
-- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/066-switch-self-testing)
+- **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/pi-lean-audit-20261230/066-switch-self-testing`
 - **SHA-256 (`lean-audit.zip`)**: `20bce027682133f8c39e262a3a303c011c62e84a4b7d6432d0135fc42195e8a2`
