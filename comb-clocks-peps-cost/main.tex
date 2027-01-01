@@ -1,0 +1,605 @@
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=27mm,headheight=15pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{newtxtext}
+\usepackage{mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,booktabs,enumitem,fancyhdr,titlesec}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{163550}
+\definecolor{sea}{HTML}{006963}
+\definecolor{rust}{HTML}{AB4929}
+\definecolor{gridline}{HTML}{97A9B5}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered=true,
+  pdftitle={Comb clocks, cut ranks, and the global cost of PEPS approximation},pdfauthor={Jinfu Gu}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Comb clocks and the global cost of PEPS approximation}
+\fancyhead[R]{\small\sffamily\color{ink}Jinfu Gu}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{sea}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.3ex plus .5ex minus .2ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .4ex minus .2ex}{.8ex}
+\setlist{nosep,leftmargin=1.6em,topsep=3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\intextsep}{8pt plus 2pt minus 1pt}
+\captionsetup{skip=6pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheoremstyle{result}{9pt}{7pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont\sffamily\bfseries\color{sea}(#3)}}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{comparison}{Comparison bound}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\app}{D_{\mathrm{app}}}
+\newcommand{\fixd}{D_{\mathrm{fix}}}
+\newcommand{\real}{D_{\mathrm{real}}}
+\newcommand{\osr}{\operatorname{OSR}}
+\newcommand{\sr}{\operatorname{SR}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\word}[1]{\mathsf{#1}}
+\newcommand{\blank}{\mathord{\cdot}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\title{Comb clocks, cut ranks, and the global cost of PEPS approximation}
+\author{Jinfu Gu}
+\date{}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{plain}\noindent
+  {\color{sea}\sffamily\small\bfseries REVIEW PREPRINT}\par\vspace{10pt}
+  {\raggedright\color{ink}\sffamily\bfseries\fontsize{23}{26}\selectfont\@title\par}
+  \vspace{9pt}{\noindent\large\@author\par}\vspace{11pt}
+  {\color{sea}\hrule height .8pt}\vspace{12pt}}
+\makeatother
+\begin{document}
+\maketitle
+\begingroup\small\noindent\textbf{Abstract.}
+We construct a frustration-free clock on an induced square-lattice graph. It writes $B=2h^2$ Bell pairs into two combs through a single bridge, spending only $O(h)$ moves per pair. The unbiased clock has gap $\Theta(B^{-3})$ and a Schmidt information distribution of width $\Theta(B)$. Stacking clocks yields a lower bound on the logarithm of the operator Schmidt rank of an approximate ground-space projector, with a factor $\delta^{-1/3}$ for promised gap $\delta$ instead of the straight belt's $\delta^{-1/4}$. Biasing the clock keeps the bound growing at high accuracy. A fixed bias toward the empty clock gives a constant lower bound on the gap. With $2^{300h^3}$ independent copies joined along one side, every cut separately admits a low-rank approximation, even with exact ground-space fixation. Yet at fixed global vector error $0<\eps<1/2$ the optimal real-edge PEPS bond dimension satisfies
+\[
+ \log \real=(B+1)\log 2+O(1)=\Theta\big((\log N)^{2/3}\big).
+\]
+Almost every central bridge needs the full single-leaf rank, even for correlated candidates. This construction uses intrinsic locality and one-edge bottlenecks. It respects an entropy area law and does not rule out polynomial or quasipolynomial PEPS bounds. The general 2D AGSP/PEPS dichotomy remains \textbf{PARTIAL / OPEN}.\par\endgroup
+
+\section{Which ranks can a cut detect?}\label{sec:intro}
+If a bridge carries a virtual bond of dimension $D$, cutting it expresses the state as a sum of at most $D$ product vectors. This gives a necessary test for approximation: across each bridge, most of the target's weight must fit in $D$ Schmidt directions. More generally, a cut of $a$ edges allows $D^a$ directions. What if the target passes this test on every bipartition? A small discarded weight on one leaf may be harmless. The same loss repeated on sufficiently many leaves can destroy the global overlap. We exhibit this effect in a gapped local ground state and determine its cost up to a constant factor in $D$.
+
+The same clock also tests operator rank. A flat Schmidt spectrum can have large entropy, but all its nonzero coefficients carry the same information. Our clock instead puts appreciable mass at widely separated information levels. A good approximate projector must map part of a low-rank input into the high-information sector. The number of local moves needed to separate these levels sets the gap dependence.
+
+\lead{Why two dimensions help.}
+A straight belt with $B$ slots takes $\Theta(B^2)$ moves to fill: each new bit travels out from the center. In a comb the head first selects one of $h$ teeth, then one of $2h$ positions along it. This shortens the full history to $\Theta(B^{3/2})$ moves. The unbiased gap scales as the inverse square of this length, while the information width still scales as $B$. With a fixed bias toward the empty memory, the same high-rank stages become rare rather than disappearing. Their small but nonzero weight is what the many-copy construction amplifies.
+
+\lead{Context.}
+These questions differ from an entropy bound for frustration-free systems \cite{aag}, from PEPS approximation of Gibbs states \cite{msvc}, and from the computational complexity of PEPS contraction \cite{swvc}. We prove rank statements, not efficient algorithms for finding ground states or contracting general networks. The three references provide context; none is an input to the proofs.
+
+\vfill
+{\color{gridline}\hrule}\vspace{5pt}
+\noindent\footnotesize This review preprint has not been externally peer reviewed. AI assistance was used to draft the text, check arguments, and write the finite verification code. Not formalized in Lean 4.\par\normalsize
+\newpage
+
+\subsection{Model and notation}
+Let $G$ be an induced square-lattice graph on $N$ sites. The cut size $A$ counts its nearest-neighbor (\emph{real}) edges joining opposite sides. Hamiltonian terms are Hermitian, of norm at most one and bounded support diameter in \emph{graph distance}. Local dimension and terms per site are bounded. Thus $m$, the number of crossing terms, is $O(A)$: charge each to a cut edge on a bounded-length path in $G$, not necessarily in its support.
+
+Write $P$ for the full ground-space projection and $\Delta$ for the spectral gap above it. We use a promised gap $0<\delta\le\min(1,\Delta)$, error $0<\eps<1/2$, and $L=\log(100/\eps)$, with natural logarithms. The operator Schmidt rank $\osr K$ is the least number of products $K_l\otimes K_r$ summing to $K$. Our two approximate ground-space projector (AGSP) costs are
+\begin{align*}
+ \app&=\min\{\osr K:\norm{K-P}\le\eps\},\\
+ \fixd&=\min\{\osr K:\norm{K-P}\le\eps,\ K=K^*,\ KP=PK=P\}.
+\end{align*}
+Here the error is in operator norm, not its square. For a vector, $\sr$ is Schmidt rank. A real-edge projected entangled pair state (PEPS) contracts one tensor per site, with a physical index and one shared virtual index per incident real edge. Extra edges may have dimension one. For a unit target $\psi$, $\real$ minimizes the \emph{maximum} edge dimension over unit PEPS $\varphi$ with $\norm{\psi-\varphi}_2\le\eps$.
+
+\subsection{Main results}
+\begin{theorem}[A4: comb clock]\label{thm:clock}
+For each integer $h\ge2$, put $B=2h^2$. On $O(B)$ sites with a single central bridge there are positive, frustration-free Hamiltonians $H_h(\alpha)$, $0<\alpha\le1$, of local dimension at most $18$ and intrinsic range at most $8$, with unique ground state and
+\[
+ \Delta_h(\alpha)\ge\tfrac16\max\{(64h^3)^{-2},(1-\alpha)^2\},\qquad
+ \Delta_h(1)=\Theta(B^{-3}).
+\]
+At $\alpha=1$ let $\lambda_i$ be the squared Schmidt coefficients across the bridge. Draw $i$ with probability $\lambda_i$. Then $I=-\log\lambda_i=O(B)$ and $I/B\Rightarrow (\log 2)X$, where $X$ has density $2(1+x)/3$ on $[0,1]$. In particular, the standard deviation is $\Theta(B)$.
+\end{theorem}
+
+\begin{theorem}[A5: small-gap rank]\label{thm:rank}
+For integer $A\ge1$ let $D^*(A,\delta,\eps)$ be the supremum of $\fixd$ over frustration-free instances of arbitrary size with fixed local bounds (sufficiently large), unique ground state, gap at least $\delta$ and a cut of size $A$. For constants $c,\delta_*>0$ independent of $A$, whenever $0<\delta\le\delta_*$ and $0<\eps<1/2$,
+\begin{equation}\label{eq:worst}
+ \log D^*\ \ge\ c\,\delta^{-1/3}
+ \begin{cases}
+ \sqrt{AL}, & L\le A,\\
+ A^{1/3}L^{2/3}, & L\ge A.
+ \end{cases}
+\end{equation}
+For the analogous supremum of $\app$ this holds uniformly on $0<\eps\le\eps_0$ for each fixed $0<\eps_0<1/2$, with constants allowed to depend on $\eps_0$.
+\end{theorem}
+
+\begin{theorem}[A6: all cuts versus one PEPS]\label{thm:peps}
+For every integer $h\ge2$ join $M=2^{300h^3}$ independent modules of Theorem~\ref{thm:clock} at $\alpha=1/4$ as in Figure~\ref{fig:graph}. This connected sequence has gap at least $3/32$. For every bipartition cutting $a$ real edges and every $0<\eta<1/2$, there exists a unit vector within $\eta$ of the ground state with log Schmidt rank $O(a+\log(1/\eta))$. At this error $\log\app$ obeys the same bound and $\log\fixd=O(a\log(1/\eta))$. Yet for any fixed $0<\eps<1/2$,
+\begin{equation}\label{eq:optimal}
+ 3\cdot 2^{B+1}-2\le\real\le 288\cdot 2^{B+1},\qquad
+ \log\real=(B+1)\log 2+O(1)=\Theta\big((\log N)^{2/3}\big).
+\end{equation}
+Any unit real-edge PEPS within $\eps$ of the target, even if correlated, needs dimension at least the full leaf rank $R=3\cdot 2^{B+1}-2$ on all but $o(M)$ central bridges.
+\end{theorem}
+\noindent\small The constant-gap bridge family obeys an entropy area law. These results do not exclude polynomial or quasipolynomial PEPS. The general 2D AGSP/PEPS dichotomy remains \textbf{PARTIAL / OPEN}.\par\normalsize
+
+\newpage
+\section{A clock with two combs}\label{sec:clock}
+Each half has $B$ storage slots and a moving head. A pair is born at the center, then the halves take turns storing it. One last pair can be born after all slots are full; it stays on the heads.
+
+\subsection{The induced graph and the address tree}
+On the right put spine sites $p_i=(1,2i-2)$ for $1\le i\le h$. Tooth $i$ runs from $(2,2i-2)$ to $(h+1,2i-2)$, takes one step to $(h+1,2i-1)$ and returns to $(2,2i-1)$. In this order its $r=2h$ slots are $c_{i,1},\ldots,c_{i,r}$, with first and last slots $f_i,g_i$. Concatenate the teeth in increasing $i$ to order the addresses $1,\ldots,B$. Reflect by $x\mapsto-1-x$ for the left half. Add two fixed-state sites $(-1,0),(0,0)$, so the roots are distance three apart, with just one edge through $x=-1/2$.
+
+The address tree rooted at $p_1$ links consecutive spine sites, $p_i$ to $f_i$, and consecutive slots within teeth. The physical graph keeps all nearest-neighbor edges. Its route for a spine link is
+\begin{equation}\label{eq:route}
+ p_i,\ f_i,\ g_i,\ f_{i+1},\ p_{i+1}.
+\end{equation}
+Thus $g_i$ is adjacent both to the entrance $f_i$ and, when present, to its global successor $f_{i+1}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.47cm,y=-.47cm,thick,font=\small]
+ \foreach \sgn/\shift in {1/0,-1/-1}{
+ \begin{scope}[shift={(\shift,0)},xscale=\sgn]
+  \foreach \x in {2,...,5}{\draw[gridline,line width=.44pt] (\x,0)--(\x,7);}
+  \foreach \y in {0,2,4,6}{
+   \draw[sea,line width=1.1pt] (1,\y)--(5,\y)--(5,\y+1)--(2,\y+1);
+   \fill[ink] (1,\y) circle (2.2pt);
+  }
+  \foreach \x in {2,...,5}{\foreach \y in {0,...,7}{\fill[sea] (\x,\y) circle (1.65pt);}}
+  \draw[ink] (0,0)--(1,0);
+  \fill[ink] (-.12,-.12) rectangle (.12,.12);
+ \end{scope}}
+ \draw[rust,very thick] (-1,0)--(0,0);
+ \draw[rust,densely dashed,thin] (-.5,-.7)--(-.5,7.25);
+ \draw[rust,line width=1.45pt,-{Stealth[length=4pt]}] (1,2)--(2,2)--(2,4)--(1.12,4);
+ \node[above,ink] at (-2,0) {$p_1$};\node[above,ink] at (1,0) {$p_1$};
+ \node[left,rust] at (1,2) {$\scriptstyle p_i$};
+ \foreach \y in {2,3,4}{\fill[rust] (2,\y) circle (1.75pt);}
+ \node[left,rust,inner sep=1.5pt] at (2,3) {$\scriptstyle g_i$};
+ \node[below,ink] at (-.5,7.45) {(a) A module, $h=4$};
+ \begin{scope}[shift={(10,0)}]
+  \draw[ink,line width=1.2pt] (8,-.45)--(8,7.1);
+  \foreach \y in {0,2.7,5.4}{
+   \draw[sea,fill=sea!6] (0,\y) rectangle (3,\y+1.6);
+   \draw[sea,fill=sea!6] (5,\y) rectangle (8,\y+1.6);
+   \draw[rust,very thick] (3,\y+.45)--(5,\y+.45);
+   \fill[ink] (8,\y+.45) circle (2pt);
+   \node[sea] at (1.5,\y+.8) {leaf};
+  }
+  \draw[rust,densely dashed,thin] (4,-.7)--(4,7.25);
+  \node[above,ink] at (7.2,-.35) {fixed column};
+  \node[below,ink] at (4,7.45) {(b) Stacking, schematic};
+ \end{scope}
+\end{tikzpicture}
+\caption{Teeth follow the folded paths. Thin grid edges are real too; the highlighted spine step uses four real edges. The squares are fixed sites. The dashed cut crosses one bridge per module.}\label{fig:graph}
+\end{figure}
+
+For $M$ copies translate vertically with stride $2h+1$, leaving one empty row between consecutive modules. Add a fixed column at $x=h+2$, from $y=0$ to $M(2h+1)-2$. This makes the induced graph connected, with
+\begin{equation}\label{eq:size}
+ N=M(4h^2+4h+3)-1.
+\end{equation}
+A \emph{leaf region} is a left half with its left fixed site, attached only by the central bridge. Modules do not interact. An on-site penalty pins each fixed site.
+
+\subsection{Syntax}
+A slot has a storage symbol $\word E,\word F_0,\word F_1$ (empty or full with a bit), and a mark $\blank,\word T,\word I,\word O_0,\word O_1,\word Z$ (blank, trail, inward head, outward head with a bit, or start). The product alphabet has size $18$. Spine sites have no storage. Unused states, including any padding, are forbidden. Suppress bit subscripts in the rules. Penalize each violation of the following local constraints by a diagonal unit projector.
+\begin{enumerate}
+ \item Forbid $\word{EF}$ on consecutive addresses. Thus filled slots form a prefix.
+ \item The root is marked. Only a $\word T$ may have marked children, and it has exactly one. Consequently all marks form one root path, with trail at every nonterminal site.
+ \item A marked $p_i$ with $i>1$ requires $g_{i-1}$ full. An inward head there also requires $f_i$ full. A marked $f_i$ requires $f_{i+1}$ empty if it exists. On slots, $\word T$ and $\word I$ require full storage.
+ \item Only a root may carry $\word Z$, and then $f_1$ is empty. Write $\word H$ for $\word I$ at the root (\emph{ready}) and $\word X$ for $\word O$ at the root. The two \emph{stationary} marks are $\word X,\word Z$.
+\end{enumerate}
+A diagonal unit penalty enforces the synchronization constraint
+\begin{equation}\label{eq:sync}
+ \text{right stationary}\quad\text{or}\quad\text{left ready}.
+\end{equation}
+\subsection{Local moves in both directions}
+Table~\ref{tab:rules} specifies oriented edges; the Hamiltonian acts in both directions. On a parent and child in that order, an outward step replaces $\word O\blank$ by $\word{TO}$ and an inward step replaces $\word{TI}$ by $\word I\blank$. The outward bit travels with the head. All other data are spectators except at deposit or birth. Controls are part of the local operator, \emph{not} tests applied to a globally generated output.
+
+\begin{table}[ht]
+\centering\small
+\caption{Half-clock moves. Controls apply in both directions. A missing lower tooth or successor passes an emptiness test. A move to a site requires that site to exist.}\label{tab:rules}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Oriented move & Common control & Failure without control \\
+\midrule
+$\word Z\to\word H$ & $f_1$ empty & Nonempty start \\
+Outward $p_i\to p_{i+1}$ & $g_i$ full & Skipped unfilled tooth \\
+Outward $p_i\to f_i$ & $f_{i+1}$ empty & Entry above nonempty tooth \\
+Outward $c_{i,a}\to c_{i,a+1}$ & $c_{i,a}$ full & Trail on an empty slot \\
+Deposit $(\word O_b,\word E)\to(\word I,\word F_b)$ & Next global address empty & Hole in the filled prefix \\
+Inward $p_{i+1}\to p_i$ & $f_{i+1}$ full & Return over an empty tooth \\
+Inward $f_i\to p_i$ & $f_i$ full and $f_{i+1}$ empty & Empty slot or wrong tooth \\
+Inward $c_{i,a+1}\to c_{i,a}$ & $c_{i,a+1}$ full & Inward head on empty slot \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Every move changing left readiness requires right stationarity; every move changing right stationarity requires left readiness. No other half moves change the truth of \eqref{eq:sync}. Add the central birth
+\[
+  \word{HH}\ \longrightarrow\ \word{XX},\qquad
+  \text{new head bits in }\Phi=(\ket{00}+\ket{11})/\sqrt2.
+\]
+Neither prefix changes. Give $\word{XZ}$ and $\word{ZX}$ unit energy but \emph{keep them as vertices}. The checks involve a parent and its children, adjacent addresses, nearby tooth ends or the opposite root. By \eqref{eq:route} a root step reaches at most four edges on its side, plus three to the other root. All supports have diameter at most eight and bounded overlap.
+
+\lead{Why the rules close.}
+An outward step leaves a legal trail; its inverse just shortens the path. At deposit, upper teeth and preceding trail slots are full, so the head is on the first empty slot. The reverse test selects the last full slot: without it, an inward head at the first slot of $\word{FF}$ could create $\word{EF}$. The fill change is at the path end; no marked lower spine or earlier tooth entrance depends on it. At a tooth end the marked entrance rule already forces an empty successor. This is the comb analogue of the guarded turn $\word{VE}\leftrightarrow\word{HE}$ on a straight belt (Appendix~\ref{app:belt}).
+
+An inward step from the next spine site implies the parent tooth is full; from the tooth entrance it implies that tooth is nonempty. An inward move within a tooth lands on a filled trail slot. Conversely, when reversing an inward step, the tests ensure the new head is legal: nonemptiness of a lower tooth implies the previous one is full, and entry at $f_i$ needs \emph{both} tests in the table. The start test prevents a nonempty $\word H$ from becoming $\word Z$. Finally the central controls preserve \eqref{eq:sync} in reverse as well, and $\word{XX}$ can return to $\word{HH}$ even with both memories full. This proves closure without looking up the total occupation.
+
+\lead{Quantum implementation.}
+For orthogonal source and target patterns let $U$ be the data isometry, including the appended $\Phi$ at birth. On their direct sum use the orthogonal projection onto the complement of $\{(v,\alpha Uv)\}$, and zero off this sum. Its quadratic form is
+\begin{equation}\label{eq:energy}
+ \frac{\norm{U^*w-\alpha v}^2}{1+\alpha^2}+\norm{(1-UU^*)w}^2
+ \ \ge\ \tfrac12\norm{w-\alpha Uv}^2 .
+\end{equation}
+Spectator bits are not measured. Define $H_h(\alpha)$ as the sum of these unit projectors and the penalties, counting each local rule instance once. The second term penalizes the isometry's cokernel. Without it, one could set a birth parent to zero, put data orthogonal to the new Bell pair at its child and propagate through that child's descendants. This would give an extra zero mode. Closure in both directions makes the legal space invariant, as well as its orthogonal complement, which costs at least one from diagonal penalties.
+
+\subsection{Every legal sector}
+With $k$ filled slots write $j=k+\ind{\text{outward head}}$ for the number of data bits on one side. Ordinary moves preserve $j$. At $j=0$ the half graph is $\word Z\to\word H$. For $1\le j\le B$ write $j=(i-1)r+a$, $1\le a\le r$. With $k=j-1$ the outward head can visit $p_1,\ldots,p_i$ and the first $a$ slots of tooth $i$. If $a=1$ and $i>1$, it can also enter the just-filled tooth $i-1$ and visit all $r$ slots. Earlier teeth have a nonempty lower neighbor. With $k=j$ the inward head has the same spine and first $a$ slots but no extra tooth: the nonempty-tooth test forbids passing beyond the last occupied tooth. No trail can cross an empty slot.
+
+The table joins these positions into a directed stationary-to-ready path, plus, in the exceptional case, a dead branch of length $r$ from $p_{i-1}$. Forbidding entry into \emph{every} full tooth would incorrectly drop this branch. At $j=B+1$ there is only an outward head with full storage, visiting the whole spine and the last tooth; there is no ready word. The vertex counts are therefore
+\begin{equation}\label{eq:half}
+ u_0=2,\qquad u_j=2(i+a)+r\ind{a=1,\ i>1}\quad(1\le j\le B),\qquad u_{B+1}=3h.
+\end{equation}
+
+At counts $(j_l,j_r)$ take the left tree with the right stationary. If the left has a ready point, glue the right tree there. The common point is counted once. Only the double-ready word leads to a birth, entering the next double-stationary word with both counts incremented. Thus if the left finishes first there is no right motion in that last stage; if the right finishes first it can move but never becomes ready. Every noninitial vertex has a unique parent: a double-stationary word has a birth parent exactly when both counts are positive. Within a stage all paths point away from its entry. There is consequently one rooted tree for each difference $j_l-j_r\in[-B-1,B+1]$. Only the nonzero-difference roots carry the $\word{XZ},\word{ZX}$ penalty. Splits are binary, so the undirected degree is at most three.
+
+Each tree has at most $B+2$ stages of at most $16h$ vertices, hence at most $64h^3$ vertices. On the zero-difference tree, stage sizes $s_j$, total size $V$ and main path length in vertices $n$ are
+\begin{align}
+ s_j&=2u_j-1\ (0\le j\le B),\qquad s_{B+1}=3h,\notag\\
+ V&=\sum_j s_j=12h^3+10h^2-h+3,\qquad n=V-4h(h-1).\label{eq:volume}
+\end{align}
+Indeed the two halves contribute $2(h-1)$ dead branches of $2h$ vertices each. The main path includes the last stage.
+
+\subsection{Gap, including all data channels}\label{sec:gap}
+Equation~\eqref{eq:energy} forces a zero-energy vector to propagate from its root by $w=\alpha Uv$. A penalized root must vanish. The zero-difference root has no data and hence dimension one. This proves uniqueness and frustration freeness: at vertex $v$ the unit ground state has the correct unit data vector times $\alpha^{d(v)}/\sqrt{Z_\alpha}$, with depth $d(v)$ and $Z_\alpha=\sum_v\alpha^{2d(v)}$ on this tree.
+
+\lead{Width at an exact distance.}
+At depth $d$ there is at most one main-path point. A branch contributing at this depth must split at a depth in $[d-r,d-1]$. Successive splittings on the same side have counts differing by at least $r$ and thus are separated by at least $r$ birth edges. The window contains at most one such splitting per side. Each layer therefore has at most \emph{three} vertices, also bounding the number of descendants at any fixed distance from any vertex.
+
+Let $S$ send each parent fiber isometrically along every outgoing edge, with zero output at roots. Different starting vertices have disjoint sets of descendants at a fixed distance, by uniqueness of parents. Hence $\norm{S^l}\le\sqrt3$, irrespective of fiber dimensions. From a legal vector $v$ subtract the ground vector scaled to agree at its zero-difference root; call the result $z$. The edge forms and root penalties give
+\begin{align*}
+ \norm{(1-\alpha S)z}^2 &\le 2\langle v,H_h(\alpha)v\rangle,\\
+ \norm{(1-\alpha S)^{-1}} &\le \sqrt3\sum_{l<64h^3}\alpha^l
+ \le\sqrt3\min\{64h^3,(1-\alpha)^{-1}\}.
+\end{align*}
+The sum is finite by nilpotence; at $\alpha=1$ use its length. Distance to the kernel is at most $\norm z$. Together with the illegal sector this proves the claimed lower bound.
+
+At $\alpha=1$ multiply the correct data by the main-path coordinate $0,\ldots,n-1$, extending constantly along each dead branch from its split. Subtract the mean over all $V$ vertices. The trial vector is orthogonal to the ground state, has energy $(n-1)/2$, and squared norm at least $n(n^2-1)/12$ from the path alone. Thus
+\begin{equation}\label{eq:uppergap}
+ \Delta_h(1)\le \frac{6}{n(n+1)}=O(h^{-6})=O(B^{-3}).
+\end{equation}
+
+\lead{Scalar channels.}
+For a second way to inspect the spectrum, recursively extend the image of a parent basis to an orthonormal child basis. Each root basis vector and each new cokernel basis vector generates a scalar channel on its descendant tree. Distinct channels are orthogonal. Each edge within a channel contributes
+$\bigl(\begin{smallmatrix}\alpha^2&-\alpha\\-\alpha&1\end{smallmatrix}\bigr)/(1+\alpha^2)$.
+A new cokernel channel starts with a unit penalty \emph{instead of} the incoming edge. This decomposition underlies the independent finite checks in Section~\ref{sec:scope}.
+
+\subsection{The information distribution}\label{sec:information}
+Reorder the bits on each half according to the clock word, putting a bit still on the outward head last. This is a local change of basis relative to the cut. In the ground state every history at count $j$ has the same data $\Phi^{\otimes j}$, and different $j$ are orthogonal on \emph{both} sides. The remaining coefficient matrix $G_j$ has rows and columns indexed by the half words. For $j\le B$ its support is one column (right stationary) and one row (left ready). The terminal stage has only one column. The entries on the support are $\alpha^{d(v)}$. Thus the full coefficient matrix of the normalized ground state across the bridge, up to zero rows and columns, is
+\[
+ C_\psi=\frac1{\sqrt{Z_\alpha}}\bigoplus_{j=0}^{B+1}\left(G_j\otimes 2^{-j/2}\,\mathrm{Id}_{2^j}\right).
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+ \begin{scope}[x=.62cm,y=.48cm]
+  \draw[sea,line width=1.25pt] (0,0)--(5,0);
+  \draw[ink,line width=1.25pt] (5,0)--(10,0);
+  \draw[sea,line width=1.25pt] (0,0)--(0,2);
+  \draw[ink,line width=1.25pt] (5,0)--(5,2);
+  \foreach \x in {0,...,10}{\fill[ink] (\x,0) circle (1.8pt);}
+  \foreach \x in {0,5}{\foreach \y in {.5,1,1.5,2}{\fill[ink] (\x,\y) circle (1.8pt);}}
+  \node[above] at (0,2) {dead end};\node[above] at (5,2) {dead end};
+  \node[below] at (0,0) {$\word{XX}$};\node[below] at (5,0) {$\word{HX}$};\node[below] at (10,0) {$\word{HH}$};
+  \draw[rust,->] (10.2,0)--(11.6,0) node[midway,above] {birth};
+  \node[sea] at (2.5,-1.24) {left moves};\node[ink] at (7.5,-1.24) {right moves};
+ \end{scope}
+ \begin{scope}[shift={(8.55,-.46)},x=.194cm,y=.194cm]
+  \fill[sea!14] (0,0) rectangle (1,10);\fill[ink!12] (1,0) rectangle (10,1);
+  \foreach \i in {0,...,10}{\draw[gridline,very thin] (0,\i)--(10,\i) (\i,0)--(\i,10);}
+  \foreach \i in {0,...,9}{\fill[sea] (.5,\i+.5) circle (1.2pt);}
+  \foreach \i in {1,...,9}{\fill[ink] (\i+.5,.5) circle (1.2pt);}
+  \node[right,ink] at (10.1,.5) {ready row};
+  \node[right,sea] at (10.1,7.5) {stationary};
+  \node[right,sea] at (10.1,5.5) {column};
+  \draw[sea,->] (10,7.5)--(.95,7.5);
+ \end{scope}
+\end{tikzpicture}
+\caption{Stage $j=5$ at $h=2$. Each half can enter the just-filled first tooth. The $19$ vertices form an L in a $10\times10$ matrix. Assign the common corner to the first column to get two disjoint sets.}\label{fig:stage}
+\end{figure}
+
+Put the corner first. Rotate the other rows and the other columns separately to concentrate each open arm onto one coordinate. This reduces the L to $\bigl(\begin{smallmatrix}c&b\\a&0\end{smallmatrix}\bigr)$, where $c$ is the corner weight and $a,b$ are the norms of the two open arms. The product of its squared singular values is $a^2b^2$, the sum of squares of all two-by-two minors. At equal weight $a^2=b^2=u_j-1$ and the squared singular values sum to $s_j$. Hence each lies in $[s_j/9,s_j]$, since $3(u_j-1)\ge 2u_j-1$. The single terminal value is $s_{B+1}$. Each squared singular value $\sigma^2$ contributes $2^j$ probabilities $\sigma^2/(V2^j)$. In particular
+\[
+ \Pr(j)=s_j/V,\qquad I=j\log2+O(\log(h+1))\quad\text{uniformly}.
+\]
+The branches and the two end stages account for $O(h^2)$ vertices. Within tooth $i$, $|j/B-i/h|\le 1/h$, and the mean of $4(i+a)-1$ over its slots is $4i+4h+1$. The normalized Riemann sum thus gives the density $2(1+x)/3$. Boundedness of $I/B$ gives convergence of its first three moments; $\E X=5/9$ and $\var X=13/162$. This finishes Theorem~\ref{thm:clock}. For every positive bias parameter, the same L has rank two and the data remain flat in each block. We will not need uniform conditioning of the biased matrices.
+
+\newpage
+\section{Operator rank from information width}\label{sec:agsp}
+Stack $A$ independent modules as in Figure~\ref{fig:graph}. There are exactly $A$ real cut edges. We first prove the matching estimate on the unbiased family, for sufficiently large $h$:
+\begin{equation}\label{eq:equal}
+ \log\fixd=\Theta\!\left(B\min\{A,\sqrt{AL}\}\right).
+\end{equation}
+The same estimate holds for $\app$ on the restricted error range of Theorem~\ref{thm:rank}. Schmidt probabilities multiply across modules, so information adds. Its standard deviation is $\Theta(B\sqrt A)$; larger widths at high accuracy come from smaller tail events.
+
+\subsection{A matrix element that detects rank}
+\begin{lemma}\label{lem:tails}
+For a unit state $\psi$, take its Schmidt components with $I\le u$ and $I\ge v>u$, of masses $p,q>0$, and normalize them to $g,t$. Let $P=\ket\psi\bra\psi$. If $\osr K=D$ and $\norm{K-P}\le\eps$, then
+\begin{equation}\label{eq:headtail}
+ (1+\eps)\sqrt{D e^{u-v}/q}\ \ge\ |\langle t,Kg\rangle|\ \ge\ \sqrt{pq}-\eps.
+\end{equation}
+For exact two-sided fixation the subtracted error may be replaced by $\eps\sqrt{(1-p)(1-q)}$.
+\end{lemma}
+\begin{proof}
+The head has rank at most $e^u$. Applying $K$ multiplies Schmidt rank by at most $D$. The left Schmidt support of $Kg$ therefore captures at most $De^u e^{-v}/q$ of $t$, by the largest eigenvalue of its left marginal. Project onto this support and use $\norm{Kg}\le1+\eps$. The other inequality follows from $Pg=\sqrt p\,\psi$; in the fixed case $K-P=(1-P)(K-P)(1-P)$.
+\end{proof}
+
+\lead{Tails uniform in the number of modules.}
+Fix $0<\rho<1/2$. For $s$ independent modules the sum of the information variables has two half-line tails of mass at least $\rho$ separated by $c_\rho B\sqrt s$, uniformly for all $s\ge1$ once $h$ is large. Here is a proof that also covers small $s$. The standardized single variable has uniformly bounded third absolute moment by Section~\ref{sec:information}. Choose $a>0$ with standard normal upper tail at $2a$ strictly larger than $\rho$. Test the standardized sum against a smooth function between zero and one, zero below $a$ and one above $2a$, with bounded third derivative (integrate a normalized bump on $(a,2a)$). Replace its independent summands, one at a time, by standard normals with the same scaling $1/\sqrt s$. Conditional Taylor expansion through order two cancels the constant, mean and variance terms. The total remainder is $O_a(s^{-1/2})$. Reflection gives the other tail. Thus all large $s$ work. For the finitely many remaining $s$, convergence of the independent products gives continuous nondegenerate limiting convolutions after division by $B$. Choose separated quantiles with strict mass slack in each, then enlarge $h$ once.
+
+Split the $A$ modules as evenly as possible into
+\[
+ k=\min\{A,\max\{1,\lfloor c\log(1/\eps)\rfloor\}\}
+\]
+groups. The events that all groups are low, or all high, lie in the corresponding half-lines for the total. Thus $p,q\ge\rho^k$ and $v-u\ge c'_\rho B\sqrt{Ak}$, since each group has size at least $A/(2k)$. For $\fixd$ choose $\rho=2/5$; at $k=1$ the fixed-case margin is at least $2/5-(1/2)(3/5)=1/10$. For $\app$ choose $\eps_0<\rho<1/2$. At $k\ge2$, taking $c\le1/(4\log(1/\rho))$ gives $\eps\le\rho^k/2$ in either case. Lemma~\ref{lem:tails} yields
+\begin{equation}\label{eq:blocks}
+ \log D\ge c'_\rho B\sqrt{Ak}-3k\log(1/\rho)-O_\rho(1).
+\end{equation}
+Since $k\le A$ and $k\asymp\min(A,L)$, large $h$ absorbs the losses uniformly.
+
+\subsection{Matching upper bound without a subset-counting loss}\label{sec:filter}
+Let $P_i$ be the module ground projections, each of operator Schmidt rank $e^{O(B)}$ by site count. Set $Y=A^{-1}\sum_i(1-P_i)$. The projections commute, so the possible eigenvalues are $j/A$. Write $T_n$ for the polynomial given by $T_n(\cos\theta)=\cos(n\theta)$; the recurrence $T_{n+1}=2xT_n-T_{n-1}$ also gives $T_n(\cosh t)=\cosh(nt)$.
+
+Put $l=\lceil\log(4/\eps)\rceil$. If $l>A/2$ take the exact product of projections. Otherwise, for $a=l,2l,4l,\ldots\le A/2$ set $m_a=\lceil4l\sqrt{A/a}\rceil$ and use
+\begin{equation}\label{eq:filter}
+ f(x)=\prod_{i=1}^l(1-Ax/i)\prod_a
+ \frac{T_{m_a}((A+a-2Ax)/(A-a))}{T_{m_a}((A+a)/(A-a))} .
+\end{equation}
+The degree $r_0=\Theta(\sqrt{Al})$ follows by a geometric sum. We have $f(0)=1$ and zeros at the first $l$ nonzero grid points. At $j>l$ the first product has modulus $\binom{j-1}{l}\le(ej/l)^l$. Each layer $a\le j$ costs at most $2e^{-8l}$ since $\arcosh((A+a)/(A-a))=2\artanh\sqrt{a/A}\ge2\sqrt{a/A}$; others have modulus at most one. For $d'\ge1$ active layers, $j/l\le2^{d'+1}$. Thus $|f(j/A)|\le e^{-l}$. The sum $W_f$ of absolute coefficients is $e^{O(r_0)}$: the first product costs at most $(2eA/l)^l$ using $l!\ge(l/e)^l$, and the remaining affine arguments have bounded coefficients, so the recurrence suffices.
+
+Keep the constant one exactly. Draw a nonconstant power with probability proportional to its absolute coefficient. For degree $j$, multiply $j$ independent uniform choices of $1-P_i$ and scale by the coefficient sign and the total nonconstant absolute weight. This sample has mean $f(Y)-1$, vanishes on the ground space and is self-adjoint. On each of at most $2^A$ common eigenvalue strings its magnitude is at most $W_f$. For a centered variable from an interval of length $2W_f$ the log moment generating function is at most $t^2W_f^2/2$: its second derivative is a tilted variance at most $W_f^2$, and its value and slope vanish at zero. Exponential Markov bounds in both signs and a union bound now give a choice of $O(W_f^2(A+1)/\eps^2)$ samples whose average has uniform error at most $\eps/2$. The logarithm of this count is $O(r_0)$. Each product has rank $e^{O(Br_0)}$ by submultiplicativity. Add back the identity and multiply by the rank-one product of fixed-site projections outside the modules. This proves the upper bound of \eqref{eq:equal}, with exact fixation.
+
+\subsection{Bias and a relative tail estimate}\label{sec:bias}
+Write $\Delta_h(\alpha)\ge c_g\max\{h^{-6},(1-\alpha)^2\}$ as in Theorem~\ref{thm:clock}. First suppose $L\le C_0 A$ for a fixed large constant $C_0$. Use $\alpha=1$ and $h=\lfloor c_1\delta^{-1/6}\rfloor$, with $c_1^6\le c_g$. It is the gap \emph{lower} bound that makes this choice admissible. Reduce $\delta_*$ so the previous estimates apply. Then $B\asymp\delta^{-1/3}$, and \eqref{eq:equal} proves \eqref{eq:worst} through the overlap $A\le L\le C_0A$, where the second branch differs from $A\delta^{-1/3}$ by at most a constant factor.
+
+For $L\ge C_0A$ choose instead
+\begin{equation}\label{eq:bias}
+ \alpha=1-c_2\sqrt\delta\ge1/2,\qquad c_g c_2^2\ge1,\qquad
+ h=\left\lfloor\kappa\left(\frac{L}{A\sqrt\delta}\right)^{1/3}\right\rfloor .
+\end{equation}
+Under equal weights the low stages $j\le B/4$ and high stages $j\ge3B/4$ have limiting masses $3/16$ and $5/16$. For large $h$ both are at least $1/10$. Bias multiplies each \emph{history probability} by at least $\alpha^{128h^3}$, since $d(v)\le64h^3$ and $Z_\alpha\le V$. Stage masses sum these probabilities by orthogonality; we do not compare individual singular values. The all-low and all-high events have masses $p,q$ satisfying
+\[
+ p,q\ \ge\ 10^{-A}\exp(-256c_2 A\sqrt\delta\,h^3),
+\]
+using $-\log\alpha\le2c_2\sqrt\delta$. Take $256c_2\kappa^3\le1/4$, then $C_0$ large enough that $A\log10\le L/4$ and $e^{-L/2}\ge200e^{-L}$. Finally shrink $\delta_*$ so the rounded $h$ is large and \eqref{eq:bias} is valid. Thus $\sqrt{pq}\ge2\eps$.
+
+Applying an absolute matrix-element bound here could lose $O(L)$ in log rank, even when $L\gg AB$. Normalize the all-low and all-high parts to $g,t$. Since each stage clock has rank at most two,
+$\sr(g)\le (4\cdot2^{B/4})^A$ by summing the geometric series. Project \emph{only the left side} onto high counts in all modules, by $Q$. The counts agree on the two sides of the target, so
+\begin{equation}\label{eq:relative}
+ QPg=\sqrt{pq}\,t,\qquad
+ \left\|\frac{QKg}{\sqrt{pq}}-t\right\|\le\frac{\eps}{\sqrt{pq}}\le\tfrac12 .
+\end{equation}
+The left support of this approximating vector must capture at least $3/4$ of $t$, since orthogonal projection gives the least squared error in that support. Even after normalization, the largest Schmidt probability of $t$ is at most $2^{-3AB/4}$: the count blocks are orthogonal on both sides and each has at least $3AB/4$ flat Bell pairs. A one-sided projection does not increase Schmidt rank. Hence
+\[
+ D(4\cdot2^{B/4})^A\ \ge\ \tfrac34\,2^{3AB/4}.
+\]
+This gives $\log D=\Omega(AB)=\Omega(\delta^{-1/3} A^{1/3}L^{2/3})$, finishing Theorem~\ref{thm:rank}. The growth beyond $L=A$ comes from choosing \emph{larger biased modules}, not from unbounded rank on a fixed finite system.
+
+\lead{Comparison.}
+Appendix~\ref{app:belt} proves the straight-belt baseline $\Omega(\delta^{-1/4}\min\{A,\sqrt{AL}\})$. The general comparison in Appendix~\ref{app:upper} gives $\log\app=O(\delta^{-1/2}\sqrt A\,L)$ when $L\le A$ and $\log(1/\delta)=O(A)$. The new lower bound does not match that upper bound in general. Counting the entire geometric height, or filling the holes with fixed spins, would give $\Theta(Ah)$ rather than $A$ cut edges. The exponent improvement is not asserted for that convention or for hole-free rectangles.
+
+\section{A constant gap and a global cost invisible to individual cuts}\label{sec:peps}
+For Theorem~\ref{thm:peps} take the same stack with
+\begin{equation}\label{eq:copies}
+ \alpha=1/4,\qquad M=2^{300h^3}.
+\end{equation}
+The Hamiltonian is a tensor sum, so its gap is the minimum of the factor gaps, at least $3/32$. The graph is connected but the target $\psi$ is a product of modules and fixed sites. This proof uses Theorem~\ref{thm:clock} directly; it does not depend on the small-gap rank bound.
+
+\subsection{Every bipartition passes}
+A bipartition cutting $a$ edges splits $k\le a$ modules: they are connected with disjoint internal edges. Keep unsplit modules intact. On one split module the history tree has at most $2^d$ vertices at depth $d$, since the outdegree is at most two. Each vertex has probability $16^{-d}/Z$, where $Z=Z_{1/4}$. Thus
+\begin{equation}\label{eq:moment}
+ 1\le Z\le 8/7,\qquad \E\,2^d\le\sum_{d\ge0}4^{-d}=4/3.
+\end{equation}
+Delete joint histories with $\sum_{i=1}^k d_i>T$, where $T=\lceil k\log_2(4/3)+\log_2(4/\eta^2)\rceil$. By independence and \eqref{eq:moment} the deleted mass $w$ is at most $(4/3)^k2^{-T}\le\eta^2/4$. The histories are orthogonal; after normalization the squared error is $2-2\sqrt{1-w}\le2w$.
+
+A single history is a fixed word and at most $d$ Bell pairs. Its rank across \emph{any} cut is at most $2^d$. For total depth $s$, the number of weak compositions into $k\ge1$ parts is at most $2^{s+k}$, the number of joint vertex choices per composition at most $2^s$, and their individual ranks at most $2^s$. Summation to $T$ gives log rank $O(k+\log(1/\eta))$; for $k=0$ the target already has rank one. The projection onto the approximant has operator Schmidt rank at most the square of its vector rank and differs from $P$ in norm by at most the vector error (diagonalize in the span of the two unit vectors). This proves the claim for $\app$, but does not give fixation.
+
+\lead{Exact fixation.}
+For positive frustration-free terms of norm at most one, replacement by their range projections $Q_i$ preserves the common kernel and cannot reduce the gap. Let each term overlap at most $g\ge1$ others. In any order put $v_i=(1-Q_i)v_{i-1}$ and $Fv_0=v_s$ after the last step. For $v_0\perp\operatorname{im}P$ every step preserves orthogonality. Starting with $Q_i v_i=0$, a later disjoint step cannot increase $\norm{Q_i v_j}$, while an overlapping one increases it by at most $\norm{Q_jv_{j-1}}$. Cauchy--Schwarz over the at most $g$ later overlaps, then counting how often each step occurs, gives
+\[
+ \delta\norm{Fv_0}^2\le\sum_i\norm{Q_iFv_0}^2
+ \le g^2\sum_j\norm{Q_jv_{j-1}}^2
+ =g^2(\norm{v_0}^2-\norm{Fv_0}^2).
+\]
+Thus $(F^*F)^t$ fixes $P$ on both sides and has error at most $(1+\delta/g^2)^{-t}$. Here $t=O(\log(1/\eta))$ suffices. Only $O(a)$ factors per pass cross the cut, each of bounded rank by intrinsic locality. This proves $\log\fixd=O(a\log(1/\eta))$. In fact the same operator works for every cut. It does not supply a single approximating vector with those cut ranks.
+
+\subsection{A lower bound on every positive leaf eigenvalue}
+Across one leaf boundary use the matrices $G_j$ of Section~\ref{sec:information}, now with entries $4^{-d(v)}$ on their support. The terminal stage has rank one in its clock and contributes $2^{B+1}$ data directions. Every earlier stage has rank two in its clock. The full single-leaf Schmidt rank is exactly
+\begin{equation}\label{eq:leafrank}
+ R=2\sum_{j=0}^B2^j+2^{B+1}=3\cdot2^{B+1}-2.
+\end{equation}
+It is important to include the earlier stages to force this \emph{full} rank rather than just its exponential order.
+
+Every nonzero clock entry is at least $2^{-2V}$. For $j\le B$ take the ready row, a nonready row, the stationary column and a nonstationary column. The determinant of this minor is up to sign the product of two nonzero entries. Hence the product of the two squared singular values is at least $2^{-8V}$; the larger is at most $Z$. Divide the smaller by $Z2^j$ to obtain the individual Schmidt probabilities. The final single column has squared norm at least $2^{-4V}$ and satisfies the same coarse lower bound. Thus every positive eigenvalue of the leaf marginal is at least
+\begin{equation}\label{eq:lambda}
+ \lambda_*=(7/8)^2\,2^{-8V-B-1},\qquad M\lambda_*\ge(7/8)^2\,2^{154h^3},
+\end{equation}
+using $V\le18h^3$ and $B+1\le2h^3$. No conditioning assumption is made about a boundary transfer operator.
+
+\subsection{Why correlated errors cannot evade the bridges}
+Let $D_i$ be the dimension of bridge $i$ in an arbitrary unit candidate $\varphi$. Let $R_i$ project onto the support of its reduced state on leaf $i$, extended by identity elsewhere. Cutting the unique edge expresses $\varphi$ as at most $D_i$ products, so the projection on the leaf has rank at most $D_i$ and $R_i\varphi=\varphi$. For the target marginal $\rho_i$ with support projection $S_i$, we have $\rho_i\ge\lambda_* S_i$. Even a projection mixing all stages loses mass at least
+\[
+ \tr((1-R_i)\rho_i)\ge\lambda_*\tr((1-R_i)S_i)\ge\lambda_*(R-D_i)_+,
+\]
+where traces refer to the leaf and $x_+=\max(x,0)$. The leaf projections commute because their regions are disjoint. Their joint expectation factors in the \emph{target}, with no independence required of the candidate. Normalized error $\norm{\psi-\varphi}_2\le\eps$ therefore implies
+\begin{align}
+ (1-\eps^2/2)^2&\le |\langle\psi,\varphi\rangle|^2
+ \le \langle\psi,\textstyle\prod_i R_i\,\psi\rangle
+ =\prod_i\tr(R_i\rho_i)\notag\\
+ &\le\exp\!\left[-\lambda_*\sum_i(R-D_i)_+\right].\label{eq:product}
+\end{align}
+Consequently $\sum_i(R-D_i)_+\le -2\log(1-\eps^2/2)/\lambda_*=o(M)$. Even a deficit of one occurs on only $o(M)$ bridges. By \eqref{eq:lambda} the bound is strictly below $M$ already for $h\ge2$, giving the lower bound in \eqref{eq:optimal}.
+
+\subsection{An exact PEPS on the same edges}\label{sec:wires}
+Simply copying a full history index would introduce a factor $V$ in the dimension. We avoid it by generating the path to each head locally.
+
+\lead{Separate the two halves.}
+At fixed $j$, divide the clock support into two disjoint sets: right stationary with left arbitrary, and left ready with right nonstationary. At $j=B+1$ only the first occurs. Further specify each terminal mark type from $\word O,\word I,\word Z$. Each resulting nonempty class is a Cartesian product of allowed endpoint sets, because a half word is determined by its count, type and endpoint. If $d_0(j)$ is the depth at double-stationary entry and $d_l,d_r$ the distances from the stationary words in the half trees, then
+\[
+ d=d_0(j)+d_l+d_r.
+\]
+Indeed right motion starts at the left ready point, and a dead branch contributes its actual distance from the half entry.
+
+\lead{Broadcast data, not histories.}
+On any real spanning tree of each module copy a single label: $j$, a string $\sigma\in\{0,1\}^j$, the choice of set, and the two terminal types. Copying means that each local tensor enforces equality of all its incident label indices. At one selected site include the factor $\alpha^{d_0(j)}2^{-j/2}/\sqrt Z$. There are at most $18\sum_{j=0}^{B+1}2^j<36\cdot2^{B+1}$ labels. On either side output the first $j-\ind{\word O}$ bits in the occupied prefix and, for type $\word O$, put the last bit on the head. Here the indicator refers to that half's specified type.
+
+\lead{Choose endpoints coherently.}
+Give each logical tree edge one additional binary index. The root receives activation one. An inactive site has blank mark and all child bits zero. An active site either writes $\word T$ and activates exactly one child, or stops at an allowed endpoint, writes the prescribed head or start mark, and multiplies by $\alpha^{d_l}$ or $\alpha^{d_r}$ for that endpoint. The half-tree distances can be tabulated by the local rules. Every allowed word occurs once. Multiplying the factors gives exactly the history amplitude and the Bell expansion, not a mixture over endpoints.
+
+Route each logical spine bit along \eqref{eq:route} with identity tensors on intermediate legs. All other logical links are real edges. A real edge lies on at most two consecutive spine routes and at most one direct logical link. Combine these at most three bits with the broadcast index by tensor product. Unused edges and connections between modules need dimension one. The resulting maximum dimension is at most $8\cdot36\cdot2^{B+1}$, with no extra physical sites or virtual shortcuts. Equations~\eqref{eq:size}, \eqref{eq:copies} and \eqref{eq:leafrank} give
+\[
+ \boxed{\displaystyle\log\real=(B+1)\log2+O(1)=\Theta\!\big((\log N)^{2/3}\big).}
+\]
+This completes Theorem~\ref{thm:peps}. The equality concerns the optimal maximum dimension; an arbitrary representation may of course waste dimensions.
+
+\section{Scope and verification}\label{sec:scope}
+\lead{Entropy and accuracy.}
+The example even obeys an entropy area bound. For $a\ge1$ the vector approximation proved above with $\eta=2^{-s}$, $s\ge2$, puts all but $4^{-s}$ of the Schmidt mass in the first $\lceil e^{C(a+s)}\rceil$ directions: project onto the approximant's support and use that the largest eigenvalues maximize captured mass. Group the ordered probabilities by these successive cutoffs. The group index has bounded mean by the geometric tail, hence bounded entropy (by concavity of $\log$, entropy is at most the cross entropy against a geometric distribution). Conditional entropy within group $s$ is at most $C(a+s)+O(1)$. The sum is $O(a)$. The loss in \eqref{eq:product} is thus compatible with an area law.
+
+The construction uses $2^{300h^3}$ independent modules with one-edge bottlenecks, not a filled square. The lower bound is superconstant but subpolynomial in $N$; it does not exclude polynomial or quasipolynomial PEPS bounds or a construction that first allocates error of order $\eps/N$ per edge. The broader general-2D AGSP/PEPS dichotomy (LIFT27-002) remains \textbf{PARTIAL / OPEN}: neither the sharp worst-case tradeoff nor a general construction and contraction dichotomy follows. Companion constructive results C3/C4 are separate.
+
+\lead{Finite checks.}
+For $h=2,\ldots,6$, \texttt{verify\_paper.py} checks intrinsic routes, syntax, both orientations, guard deletions, biased masses, relative support thresholds, weighted minors and leaf products. For $\alpha=1,1/4,15/16$ it subtracts the gap bound of Theorem~\ref{thm:clock} from each scalar channel of Section~\ref{sec:gap}, including cokernel starts. Eliminating a leaf pivot $p$ subtracts the squared off-diagonal entry divided by $p$ from the parent diagonal, a congruence preserving inertia. Only the free root has a negative pivot, accounting for the known zero eigenvalue. These exact arithmetic checks are finite diagnostics, not asymptotic proofs.
+
+\clearpage
+\appendix
+\section{Straight belts and independent bonds (A2--A3)}\label{app:belt}
+Here we derive the comparison used in Section~\ref{sec:bias}. A belt consists of two half rows of $b$ sites read from the center outward. Letters $\word F,\word P,\word U$ each carry a bit; $\word E,\word V,\word H$ carry none. This is a nine-dimensional alphabet, separate from the comb notation. The permitted successors are
+\[
+\begin{array}{c|ccccc}
+ \text{letter} & \word F & \word E & \word P & \word U,\word H & \word V\\ \hline
+ \text{successor} & \word F,\word E & \word E & \word P,\word U,\word V,\word H & \word F,\word E & \word E
+\end{array}
+\]
+and the last site cannot be $\word P$. A stationary word is $\word F^j\word E^{b-j}$, and a ready word starts in $\word H$. At the first position use $\word F\leftrightarrow\word U$ or $\word E\leftrightarrow\word V$. Elsewhere the pair rules, including pairs beginning at position one, are
+\[
+ \word{UF}\leftrightarrow\word{PU},\qquad
+ \word{UE}\leftrightarrow\word{PV},\qquad
+ \word{VE}\leftrightarrow\word{HE},\qquad
+ \word{PH}\leftrightarrow\word{HF}.
+\]
+The single-site turn $\word V\leftrightarrow\word H$ is allowed \emph{only at the last site}. Otherwise its inverse would send $\word{HF}$ to forbidden $\word{VF}$. In each guarded pair the allowed external neighbors coincide: for example $\word{PH}$ and $\word{HF}$ both follow the start or $\word P$ and precede $\word F,\word E$ or the end. The first-site replacements also preserve allowed successors. Transport bits in their relative order. Use \eqref{eq:sync} and its two controls with these new ready and stationary predicates. At the center replace $\word{HH}$ by $\word{FF}$ with a new Bell pair. Thus both sides prepend one bit in the same order. Use \eqref{eq:energy} at $\alpha=1$ throughout, including the birth cokernel penalty. Penalize syntax violations, and add unit energies on the first-letter pairs $\word{EF},\word{FE}$ without removing these vertices.
+
+For $j<b$ the initial $\word P$ run gives precisely one stationary word, $j$ outward $\word U$ positions, one $\word V$ position and $j+1$ returning $\word H$ positions, in this order. At $j=b$ only the stationary word and $b$ outward $\word U$ positions occur. Thus the half paths have $u_j=2j+3$ or $u_b=b+1$ vertices. The same left-then-right gluing produces one path per difference, starting with at least one empty half. Exactly the nonzero-difference paths have a root penalty. All paths have $O(b^2)$ vertices and the equal-count path has
+\[
+ V_b=\sum_{j<b}(4j+5)+b+1=2b^2+4b+1.
+\]
+The propagation argument of Section~\ref{sec:gap}, now with layer width one, gives a unique frustration-free ground state and gap $\Omega(b^{-4})$. The centered coordinate on the equal-count path gives the converse $O(b^{-4})$. The L matrices of Section~\ref{sec:information} with these $u_j$ give $I_b=j\log2+O(\log(b+1))$ and weights $(4j+5)/V_b$ for $j<b$, $(b+1)/V_b$ at $b$. Hence $I_b/b$ converges to $\log2$ times a variable of density $2x$ on $[0,1]$, with bounded normalized third moments and positive limiting variance.
+
+Stack $A$ rows on a filled $A\times 2b$ rectangle without vertical couplings. The tail argument through \eqref{eq:blocks} and the filter \eqref{eq:filter} apply verbatim with $b$ in place of $B$: their only inputs were these moment and continuity properties, independence, and single-row projection rank $e^{O(b)}$. Thus for sufficiently large $b$ both log ranks are $\Theta(b\min\{A,\sqrt{AL}\})$ in their respective error ranges. Choosing $b=\lfloor c\delta^{-1/4}\rfloor$ with $c$ sufficiently small gives the stated small-gap comparison.
+
+For a unit-gap baseline take an $A\times2$ rectangle and put the complement of the projection onto $(\sqrt3\ket{00}+\ket{11})/2$ on each horizontal edge, with no vertical terms. The information has two values with probabilities $3/4,1/4$, positive variance and bounded third moment. The normal replacement proof works for groups of size at least $s_0(\rho)$. Cap $k$ at $\lfloor A/s_0\rfloor$ rather than $A$, and enlarge $s_0$ so $\sqrt{Ak}\ge\sqrt{s_0}\,k$ absorbs the loss in \eqref{eq:blocks}. For large $A$ this still gives $k\asymp\min(A,L)$. The same filter gives the matching upper bound, so both log ranks are $\Theta(\min\{A,\sqrt{AL}\})$ with the same error conventions.
+
+\newpage
+\section{A general finite-volume comparison (A1)}\label{app:upper}
+This appendix supplies the upper benchmark without any frustration-free assumption. It is independent of the clock proofs. We include the exact-fixation correction because dropping it would change the comparison at large volume.
+
+\begin{comparison}
+With the local bounds of Section~\ref{sec:intro}, let $m$ be the number of crossing terms and choose
+\[
+ b_0=C(m+L+\log(1/\delta)),\quad k=\lceil C' L\sqrt{b_0/\delta}\rceil,\quad
+ \ell=\lceil C''(L+\log(2+m)+\log(1/\delta))\rceil .
+\]
+For suitable constants, uniformly in ground-space dimension,
+\begin{equation}\label{eq:aone}
+ \log\app=O(k),\qquad
+ \log\fixd=O\!\left(k+\ell\log(2+m+\log(2+N))\right).
+\end{equation}
+\end{comparison}
+If $P=1$ or $m=0$ the ground projector factors. Otherwise shift the two side Hamiltonians to have ground energy zero, writing $H=H_0+V$, $H_0=H_l+H_r\ge0$, $V=\sum_{i=1}^m v_i$. Use $E$ for the new ground energy, $|E|\le m$. In this appendix $V$ denotes the interaction, not a vertex count.
+
+\subsection{Capping the sides without spurious low states}
+Put $g(x)=\min(x,b_0)$ for $x\ge0$, $\bar H_0=g(H_l)+g(H_r)$, $\bar H=\bar H_0+V$, $F=H_0-\bar H_0$. Thus $0\le F\le H_0\one_{H_0\ge b_0}$ and $\bar H_0\ge\min(H_0,b_0)$. For some fixed $t>0$,
+\begin{equation}\label{eq:imag}
+ \norm{e^{tH_0}Ve^{-tH_0}}\le 2m.
+\end{equation}
+Indeed each iterated commutator of order $a$ with a single $v_i$ has norm at most $C_1^a a!$: for each summand at step $j$, only $O(j)$ terms meet its accumulated support and commutation costs at most two. Scalar shifts drop out. Sum the exponential series for $t\le1/(2C_1)$.
+
+Let $U$ embed the spectral space of $\bar H$ below or at $m+1$, and $J=U^*\bar H U$. For $Z=e^{tH_0}U$, the high block $X_h=\one_{H_0\ge b_0/2}Z$ solves $\bar H_0 X_h-X_h J=Y$ with $\norm Y\le 2m\norm Z$. On that block the solution $\int_0^\infty e^{-s\bar H_0}Ye^{sJ}\,ds$ follows by differentiation. Hence $\norm{X_h}\le 2m\norm Z/(b_0/2-m-1)\le\norm Z/2$. The low block has norm at most $e^{tb_0/2}$, giving
+\[
+ \norm Z\le2e^{tb_0/2},\qquad \norm{FU}\le 2b_0 e^{-tb_0/2}=:\xi,
+\]
+using $\sup_{x\ge b_0}xe^{-tx}=b_0 e^{-tb_0}$. This bounds the whole low subspace, not just each eigenvector.
+
+For $g_0=\rank P$, the first $g_0$ eigenvalues of $\bar H$ lie in $[E-\xi,E]$ by $\bar H\le H$ and the reverse estimate on the low subspace. The next is at least $E+\delta-\xi$, or the first $g_0+1$ vectors would give a subspace where $H$ has maximum Rayleigh quotient below $E+\delta$. The first $g_0$ projection $\bar P$ satisfies $\norm{(H-E)\bar P}\le2\xi$, so $\norm{\bar P-P}\le2\xi/\delta$: for equal ranks the projection distance equals $\norm{(1-P)\bar P}$, by taking the singular value decomposition of the overlap between orthonormal bases.
+
+\subsection{Filtering and compressing the crossing terms}
+Set $W=4b_0$, $a=\delta/2$, $X=\bar H-E$, and
+\[
+ p(x)=\frac{T_k((W+a-2x)/(W-a))}{T_k((W+a)/(W-a))},\qquad q(x)=\frac{1-p(x)}x
+\]
+with polynomial continuation at zero. Then $p(0)=1$, $|p|\le1$ on $[0,W]$ and $|p|\le 2e^{-2k\sqrt{a/W}}$ on $[a,W]$. On $[-1,1]$ the derivative of $T_k$ has modulus at most $k^2$ by $|\sin k\theta|\le k|\sin\theta|$; at $y=\cosh s\ge1$, $T'_k(y)/T_k(y)=k\tanh(ks)/\sinh s\le k^2$. Thus on $[-\xi,0]$ the deviation of $p$ from one is at most $e^{2k^2\xi/(W-a)}-1$, and the derivative bound gives $\norm{q(X)}\le C_2 k^2/W$. Since $k^2/W=O(L^2/\delta)$, taking $C'$ large and then $C$ large gives $\norm{p(X)-P}\le\eps/32$.
+
+We show that $p(X)$ and $Wq(X)$ each admit operator-norm error $\eps/1000$ at rank $e^{O(k)}$. In powers of $x/W$ the absolute coefficient sums are $e^{O(k)}$ by the recurrence used for \eqref{eq:filter}; division by $x/W$ just shifts coefficients. Expand $X/W$ into the identity, the two contractions $g(H_i)/b_0$ and $V/m$. There are $e^{O(k)}$ words of length at most $k$ and total absolute weight $e^{O(k)}$. It suffices to approximate each word to $\gamma=e^{-C_3k}$ for sufficiently large $C_3$. Replace each occurrence of $V/m$ independently by a uniform $v_i$. The word is the expectation, and each sample has rank $e^{O(k)}$. We must bound the required sample count independently of $N$.
+
+\lead{Locality estimate.}
+For evolution $\tau_s$ by a local sum of the stated bounds, a norm-one observable $A_0$ on a constant-size set $S$ can be approximated on its radius-$R$ neighborhood by a contraction to error $C_4 e^{-c(R-v|s|)}$. To see this, take a norm-one $B_0$ outside the neighborhood. Differentiate $[\tau_s(A_0),B_0]$ using only terms $h_Z$ meeting $S$ in the initial commutator. The commutator with $\tau_s(\sum_{Z\cap S\ne\varnothing} h_Z)$ acting on the entire expression generates norm-preserving conjugation. The remaining source has norm bounded by $2\sum_{Z\cap S\ne\varnothing}\norm{[\tau_s(h_Z),B_0]}$. Integrate and iterate. Initial commutators vanish until the chain of overlapping supports reaches $B_0$, requiring at least $R/r$ steps for range $r\ge1$. The number of chains grows at most exponentially, and ordered time integrals give $|s|^n/n!$. The remainder tends to zero, so the bound follows from $2\sum_{n\ge R/r}(C_5|s|)^n/n!\le 2e^{-R/r+eC_5|s|}$. Average conjugation by sitewise sign and permutation matrices on the complement to erase all outside indices (normalized partial trace times identity). The commutator estimate gives the same error for this approximation.
+
+\lead{A common unitary.}
+For $x\ge0$, $g(x)/b_0=1-(1-|x|/b_0)_+$. The triangular function at $y$ is $\int e^{i\omega y}\,d\nu(\omega)$ with probability density $(1-\cos\omega)/(\pi\omega^2)$. This follows by convolving two indicators of $[-1/2,1/2]$ and Fourier inversion; the squared transform is integrable. The tail beyond $T$ is $O(1/T)$. Expanding only for the error analysis, the integrals in a word have total variation at most $2^k$, and discarding any $|\omega|>T=e^{C_6 k}$ costs $O(2^k k/T)\ll\gamma$ for the sample and its mean.
+
+Fix the remaining frequencies. Move the side unitaries to the right, leaving the same final unitary for all sampled indices. What remains is a product of at most $k$ crossing terms evolved for side times bounded by $kT/b_0$. The locality estimate applies to the two commuting sides together by rescaling their times by the larger absolute time. Take $R=O(kT+k+\log(1/\gamma))$ large enough that the product error is $\ll2^{-k}\gamma$. After removing the common unitary all localized samples act on the union of the neighborhoods of all crossing terms. This has at most $O(m(1+R)^2)$ sites, so its Hilbert dimension $D_0$ satisfies $\log(2D_0)\le e^{O(k)}$, since $m=O(k^2)$.
+
+\lead{Sampling in operator norm.}
+For $J_0$ independent localized samples the expected norm error of their mean is $O(p_0/\sqrt{J_0})$, $p_0=\lceil\log(2D_0)\rceil$. Indeed center each sample and replace it by the self-adjoint block matrix with that difference and its adjoint off diagonal and zeros on diagonal. Its norm is at most two. Expand the trace of the $2p_0$-th power of the sum. A singleton sample index has expectation zero, leaving at most $p_0 J_0^{p_0}(2p_0)^{2p_0}$ strings, each of trace modulus at most $2D_0\,2^{2p_0}$. Taking the $2p_0$-th root and dividing by $J_0$ gives the estimate. Choose $J_0=e^{O(k)}$ to make it $\ll2^{-k}\gamma$. Integrate the expected error by the triangle inequality; no uniform success over continuous frequencies is required. Some sample average of the \emph{original} words therefore attains error $\gamma$. Rank is counted on those words with exact side functions, not on the enlarged neighborhoods. This proves the compression claim and the first bound in \eqref{eq:aone}.
+
+\subsection{A short correction for exact fixation}
+The cap need not preserve the ground space. We construct a replacement for $X$ with an exact right zero. Choose $U_0\ge\norm{H_0}+1$ of order $O(N+1)$. On the joint side energies $x,y$ set $D=0$ for $\max(x,y)<b_0/4$. In each dyadic layer $s\le\max(x,y)<2s$, $s=2^j b_0/4$, $j\ge0$, use
+\[
+ D(x,y)=\frac{1}{4s}\sum_{i=0}^{n_0-1}\left(1-\frac{x+y}{4s}\right)^i,
+ \qquad (3/4)^{n_0}\le 1/(32U_0),
+\]
+with the least such $n_0$.
+
+Each layer indicator is a difference of rectangles. There are $O(1+\log(2+N))$ layers, and grouping each polynomial by powers of $x$ gives $\osr D=O((1+\log(2+N))^2)$. The geometric sum gives $0\le DH_0\le1$, $\norm D\le4/b_0$, and $\norm{(1-DH_0)Q_h}\le1/(32U_0)$ on $Q_h=\one_{H_0\ge b_0/2}$. Indeed there $\max(x,y)\ge b_0/4$.
+
+Put $Z=1-D(H-E)$ and use the ordered identity
+\begin{equation}\label{eq:correction}
+ Y=\left(1-F\sum_{j=0}^{\ell-1}Z^j D\right)(H-E)=X+FZ^\ell.
+\end{equation}
+It follows by telescoping, and $YP=0$ exactly. Since $\norm{V-E}\le2m$ and its conjugate by $e^{tH_0}$ has norm at most $3m$ by \eqref{eq:imag},
+\[
+ \norm{Q_h Z}\le1/4,\qquad \norm Z\le2,\qquad \norm{FZ}\le1+3m.
+\]
+The last two bounds hold also after the conjugation: use $FD\le1$ and $\norm{F(1-DH_0)}\le1/32$. For $Q_l=1-Q_h$ and $j\ge1$, conjugating back between the support of $F$ at energies at least $b_0$ and $Q_l$ gives
+\[
+ \norm{FZ^j Q_l}\le e^{-tb_0/2}(1+3m)2^{j-1}.
+\]
+Insert $Q_h+Q_l$ before the last $Z$ in $FZ^{j+1}$ and iterate. Then
+\[
+ \norm{FZ^\ell}\le(1+3m)(4^{1-\ell}+C_7\,2^\ell e^{-tb_0/2})
+ \le \min\{1,\eps W/(1000 C_2 k^2)\}.
+\]
+Choose the constant of $\ell$ first, then enlarge that of $b_0$; $k^2/W=O(L^2/\delta)$ as above.
+
+Compress $q(X)$ to $\widehat q$ at error $\eps/(1000W)$. Then $J=1-\widehat qY$ has $JP=P$. Using $p(X)=1-q(X)X$, \eqref{eq:correction}, and $\norm Y\le W+1$ gives $\norm{J-P}\le\eps/8$. Finally $K=1-(1-J)^*(1-J)$ is self-adjoint, fixes $P$ on both sides and has error at most $2\norm{J-P}+\norm{J-P}^2<\eps$. Here $F$ has rank at most two and $H-E$ rank $O(2+m)$ in the operator Schmidt sense. Subadditivity and submultiplicativity through the $O(\ell)$ factors give the second bound in \eqref{eq:aone}.
+
+At fixed gap and error, $m=O(A)$ and the nonflat bonds in Appendix~\ref{app:belt} thus give worst-case $\log\app=\Theta(\sqrt A)$. The same comparison holds for $\fixd$ if $N$ is polynomially bounded in $A$; the displayed general fixed bound retains its size term. Both are existence statements, using the true ground energy and side spectral functions.
+
+\bibliographystyle{plain}
+\bibliography{citation}
+\end{document}
