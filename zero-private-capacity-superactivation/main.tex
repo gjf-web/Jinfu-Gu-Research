@@ -26,7 +26,7 @@
 \usepackage{microtype,booktabs,xcolor}
 \definecolor{ink}{HTML}{164A59}
 \definecolor{quiet}{HTML}{435863}
-\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
   pdftitle={Superactivation of quantum capacity by two channels with zero private capacity},
   pdfauthor={Jinfu Gu}]{hyperref}
 \author{Jinfu Gu}
@@ -79,15 +79,19 @@
 \newcommand{\bigone}{\mathbf 1}
 \newcommand{\absq}[1]{\lVert #1\rVert^2}
 \newcommand{\abstracttext}{%
-Two channels can transmit quantum information together even when neither can send private classical information at positive rate. We construct a fixed $6\to5$ channel that works with every qubit amplitude-damping channel and every flagged qubit erasure channel of survival probability $0<r\le 1/2$. Alone, the first channel lets the environment reproduce the transpose of the receiver's entire output. Together, the channels let the receiver detect a rare message through an outcome forbidden for the common one. At half survival we certify positive coherent information with separate 84-use inputs for damping and erasure. Both arguments extend to a second construction with rational Choi entries. Even a public random choice between two channels of zero private capacity can yield positive quantum capacity.}
+Two channels can transmit quantum information together even when neither can send private classical information at positive rate. We construct a fixed $6\to5$ channel that works with either qubit amplitude damping or flagged qubit erasure at every survival probability $0<r\le 1/2$. Alone, the first channel lets the environment reproduce the transpose of the receiver's entire output. Together, the channels let the receiver detect a rare message through an outcome forbidden for the common one. At half survival, separate 84-use inputs for damping and erasure certify $Q>260\cdot 2^{-10^7}$ qubits per product use. This lower bound is existential, not a practically observable rate. Both proofs extend to a second channel with rational Choi entries. Even a public random choice between two channels of zero private capacity can yield positive quantum capacity. The general classification of channels with $Q=0$ and OQP~C16 both remain open.}
 
 \begin{document}
 \maketitle
-\noindent Smith and Yard~\cite{smithyard} showed that two channels of zero quantum capacity can transmit quantum information together. One partner could already send private classical information. What if \emph{both} lack this resource? Zhu and Wang~\cite{zhuwang} obtained positive \emph{private} capacity from two such channels, pairing a four-level channel with a qubit helper at half survival. El Ayachi and Rezki~\cite{elayachi} achieved private superactivation with fully separable discordant inputs. Parentin \emph{et al.}~\cite{parentin} studied the finite-blocklength onset of quantum superactivation for pairs of zero quantum capacity.
+\head{Private versus quantum transmission}
+Smith and Yard~\cite{smithyard} showed that two channels of zero quantum capacity can transmit quantum information together. One partner could already send private classical information. What if \emph{both} lack this resource? Zhu and Wang~\cite{zhuwang} proved in Lean~4 that a four-dimensional channel $N_0$ and a qubit helper $H_0$ at half survival exhibit \emph{private} superactivation:
+\[
+ P(N_0)=P(H_0)=0,\qquad P(N_0\ot H_0)>0.
+\]
+We seek \emph{quantum} superactivation under the same constraint, using a different channel. Positive private capacity alone does not imply positive quantum capacity~\cite{smithyard}. We first generate privacy inside the product, then use additional copies of the helper to send a purification. At half survival, Eq.~\eqref{eq:lift} gives $\ic=(\chi_B-\chi_E)/2$: a private information advantage suffices. At lower survival, we turn that advantage into a private code before sending the purification. We count every use of the helper in both steps.
 
-We obtain \emph{quantum} transmission. Privacy alone does not imply this, as Ref.~\cite{smithyard} illustrates. We generate privacy inside the product, then spend further uses on a purification. This conversion also applies to other private witnesses with the requisite helper. The challenge is to generate privacy with a fixed partner even as survival tends to zero.
-
-\lead{Conventions}For a channel and its complement with outputs $B,E$, put $\ic=S(B)-S(E)$ and $\chi=S(\bar\rho)-\sum_x p_x S(\rho_x)$ for an ensemble of mean $\bar\rho$. Entropies are in bits. By the standard coding theorems, unassisted quantum and private classical capacities $Q,P$ are the suprema over finite blocks of optimized coherent information $\ic$ and Holevo difference $\chi_B-\chi_E$, respectively, divided by block length; $Q\le P$.
+\head{Conventions}
+For a channel and its complement with outputs $B,E$, put $\ic=S(B)-S(E)$ and $\chi=S(\bar\rho)-\sum_x p_x S(\rho_x)$ for an ensemble of mean $\bar\rho$. Entropies are in bits. By the standard coding theorems, unassisted quantum and private classical capacities $Q,P$ are the suprema over finite blocks of optimized coherent information $\ic$ and Holevo difference $\chi_B-\chi_E$, respectively, divided by block length; $Q\le P$.
 
 For qubit \emph{amplitude damping} $A_r$, with Bob first, use
 \[
@@ -96,6 +100,8 @@ For qubit \emph{amplitude damping} $A_r$, with Bob first, use
 \]
 The erasure channel $\EE_r^{(d)}$ delivers a $d$-level input intact to Bob with probability $r$, otherwise to Eve, with orthogonal loss flags. Thus in loss notation $E_p=\EE_{1-p}^{(2)}$. Both helpers are antidegradable for $0\le r\le1/2$: Eve has survival $1-r$ and can simulate Bob by further damping or erasure with survival $r/(1-r)$, retaining any loss flag. Blockwise data processing gives $P=Q=0$.
 
+\newpage
+\head{Main results}
 \result{1}{Superactivation}The two explicit $6\to5$ channels $N\in\{T,T_*\}$ of Appendix A are PPT. Both fail complete observable simulation (COS, Appendix B), so neither is antidegradable. For either helper $H_r\in\{A_r,\EE_r^{(2)}\}$ and every $0<r\le1/2$,
 \[
  \begin{gathered}
@@ -103,9 +109,25 @@ The erasure channel $\EE_r^{(d)}$ delivers a $d$-level input intact to Bob with 
  P(N\ot H_r)\ge Q(N\ot H_r)>0.
  \end{gathered}
 \]
-At $r=1/2$, 84 product uses certify $Q(N\ot H_{1/2})>260\eopt$, where $\eopt=2^{-10^7}$. Only $T_*$ has an entrywise rational Choi matrix. We claim no uniform rate in $r$.
+Only $T_*$ has an entrywise rational Choi matrix. At $r=1/2$, separate 84-use witnesses for the two helpers certify
+\[
+ Q(N\ot H_{1/2})>260\cdot 2^{-10^7}
+\]
+qubits per product use. This bound is existential, not a practically observable rate. We claim no uniform rate in $r$.
 
-\newpage
+Theorem~2 shows that a public random choice between two channels with $P=0$ can also yield $Q>0$. The general classification of channels with $Q=0$ and OQP~C16 remain open.
+
+\head{Related work}
+El Ayachi and Rezki~\cite{elayachi} achieved private superactivation with fully separable discordant inputs. Parentin \emph{et al.}~\cite{parentin} studied the finite-blocklength onset of quantum superactivation for pairs with $Q=0$.
+
+Zhu and Wang~\cite{ZhuWang2026NonAD} used complete observable shadowing to construct non-antidegradable qutrit channels with $Q=0$. Hirche~\cite{Hirche2026Shadow} derived bounds on observable-shadow simulation. Here Eve can reproduce the transpose of Bob's entire block, proving $P=0$, even though complete observable simulation fails.
+
+Goel~\cite{Goel2026Hexagon} gave a universal quadratic criterion and a single-use $2\times64$ example pairing a PPT channel with erasure. The PPT condition guarantees $Q=0$ for that partner but does not imply $P=0$.
+
+Huff~\cite{Huff2026Hexagon} established universal superactivation of Gaussian channels with the Smith--Smolin--Yard (SSY) construction, formalized in Lean~4 (\texttt{lucashuff/dscdl-quantum}). Cao~\cite{Cao2026Hexagon} proved an undecidability result for PPT superactivation and identified an algorithmic obstruction for symmetric side channels.
+
+\clearpage
+\renewcommand{\running}{Quantum superactivation}
 \head{Two tests on a single support}
 Let $U:A\to B$ be a channel with real Choi matrix
 $J=\sum_{a,c}\ket a\bra c\ot U(\ket a\bra c)$, with $\Tr_B J=I_A$. Put $b=\dim B$, $\tau=I_B/b$ and $S=\ran J$. With a copy $B'$ and tensors ordered $ABB'$, require
@@ -137,8 +159,7 @@ On any block, even for entangled inputs, $D^{\ot n}$ produces the \emph{full} tr
 
 With a different partner, transposing only one output is a \emph{partial} transpose. It need not preserve spectra. We exploit this distinction via~\eqref{eq:int}. At $r=0$ the helper is constant and just discards a sender-side system; it cannot increase $Q$.
 
-\clearpage
-\renewcommand{\running}{Quantum superactivation}
+\newpage
 \head{A rare message opens a new subspace}
 Use $n$ copies of $T_f$ on $A^n=A^{\ot n}$ and send $R$ through $\EE_r^{(1+d^2)}$, where $d=b^n$. Label a basis of $R$ by $0$ and the $d^2$ pairs $(i,j)$, $1\le i,j\le d$. For $h>0$ define
 \begin{equation*}
@@ -174,7 +195,7 @@ Use minimal product columns $L'$ of $U_{J'}$ (trace at erased sites). For a null
 \end{equation*}
 Fix $i$ and one successful position. Freeze $a,j,c$ at all other positions. On the remaining triple the left side lies in $S$ on the input and $c$ legs, the right in $S$ on the input and $j$ legs. Both vanish by~\eqref{eq:int}. Vary all frozen indices. Column independence of $L$ at fixed $c,i$ forces $\alpha=0$; that of $L'$ at fixed $i,j$ kills all extra components of $\zeta$. The row at $t=0$ then gives $\zeta_{0k}=0$. Total erasure has no such slice.
 
-\newpage
+\clearpage
 \head{From a support gap to quantum capacity}
 Flags are independent of the message, so both Holevo quantities average over patterns. Write $L_\eps=\log_2(1/\eps)$ and $h_2$ for binary entropy. Bob's test supplies at least
 \[
@@ -210,7 +231,7 @@ For the private code this is at least $(r-\eta)H>0$. Pairing each extra $A_r$ wi
 
 \lead{Flagged qubit erasure}The two-rail case above simulates erasure \emph{from damping}, not the reverse. Appendix D proves the reverse approximation on a fixed positive block and gives a separate 84-use erasure witness requiring no approximation.
 
-\clearpage
+\newpage
 \head{Half survival: 84 damping uses}
 From here on use $f=24/25$. For $r=1/2$ the $H$ terms in~\eqref{eq:lift} cancel. We can use the original two messages directly, without extracting a private code. Choose $n=1$, $b=4$, $h=1/16$. The row count in~\eqref{eq:rows} gives
 \[
@@ -234,7 +255,7 @@ The first also bounds $\rho_{0,A}$ from below. In every nonexceptional Eve branc
  &\ge\eps\left[\frac s2(mL_\eps-1)-\frac q2(L_\eps+2)-18000\right]\\
  &\ge\eps\left[\frac{4}{637}L_\eps-18003\right].
 \end{align*}
-At $\eps=\eopt$ this exceeds $44000\eopt$. Fix this choice from now on and write
+At $\eps=\eopt=2^{-10^7}$ this exceeds $44000\eopt$. Fix this choice from now on and write
 \[
  S_{1/2}=\EE_{1/2}^{(17)}\ot\EE_{1/2}^{(67)} .
 \]
@@ -247,12 +268,12 @@ Equation~\eqref{eq:lift} now gives
 \end{equation*}
 Appendix D gives the same rate guarantee for 84 independent qubit erasures, with a different encoding. Neither bound is a practical rate estimate or a claim of minimal block length.
 
+\clearpage
 \head{A public coin instead of a chosen pair}
 Suppose neither sender nor receiver can choose which channel acts, and Eve learns every choice. The same witness still gives a gain.
 
 \result{2}{Random mixture}There exist $M_1,M_2$ with $P(M_1)=P(M_2)=0$ for which the mixture $\FF=pM_1\oplus(1-p)M_2$, $p=1/1000$, has two-use coherent information greater than $11\eopt$. The channel draws the branch independently on every use and reveals it to both Bob and Eve. In particular $Q(\FF)>11\eopt/2$.
 
-\newpage
 \lead{Construction}Use the common input $A\oplus(R\ot F)$ of dimension $6+17\cdot67=1145$. Both channels first measure this sector and copy its label to Bob and Eve. With $\Delta$ complete dephasing in a fixed basis, their actions are
 \[
 \begin{array}{c|cc}
@@ -278,7 +299,18 @@ Put $A$ of $\omega$ in use one and $RF$ in use two. Its entropy is $h_2(\eopt)$ 
 \end{align*}
 The favorable order has probability $p(1-p)$, whereas the only possible loss has probability $p^2$. On a single use each branch has nonpositive coherent information for every input, so the same flag average cannot give a gain.\done
 
-\lead{Scope}Mix either $N$ with a small positive weight of the replacer $I_5/5$. Mix $s$ times~\eqref{eq:eve} with $I_A\ot(I_5/5)^{\ot2}$ in the same proportions. The marginals remain related by transposition, so the simulation persists by Stinespring uniqueness. At each fixed $r>0$ of Theorem~1 the finite witness persists by continuity. This gives partners of full Choi rank but proves no uniform noise radius as $r\downarrow0$. The classification of zero-quantum-capacity channels remains open.
+\newpage
+\head{Robustness at fixed survival}
+Mix either $N$ with a small positive weight of the replacer $I_5/5$. Mix $s$ times~\eqref{eq:eve} with $I_A\ot(I_5/5)^{\ot2}$ in the same proportions. The marginals remain related by transposition, so the simulation persists by Stinespring uniqueness. At each fixed $r>0$ of Theorem~1 the finite witness persists by continuity. This gives partners of full Choi rank but proves no uniform noise radius as $r\downarrow0$.
+
+\head{Conclusion}
+Two channels with $P=0$ can have a product with $Q>0$. The key distinction is between transposing an entire output, which preserves its spectrum, and transposing just one part of a joint output, which need not.
+
+At half survival, dividing the coherent information of each 84-use witness by the block length gives
+\[
+ Q(N\ot H_{1/2})>260\cdot 2^{-10^7}
+\]
+qubits per product use. This is an existential lower bound, not a practically observable rate: the rare message itself has probability $2^{-10^7}$. The witnesses establish positive asymptotic capacity without guaranteeing reliable transmission of a qubit in 84 uses. The general classification of channels with $Q=0$ and OQP~C16 remain open.
 
 \par\vspace{7pt}\noindent{\footnotesize\color{quiet}\textbf{Disclosure.} This review preprint has not been externally peer reviewed. AI assistance was used in mathematical development, drafting, and writing the verification code. Not formalized in Lean 4.\par}
 \bibliographystyle{unsrt}
