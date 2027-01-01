@@ -1,0 +1,566 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype}
+\usepackage[a4paper,hmargin=27mm,top=25mm,bottom=26mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{RGB}{23,60,91}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Sharp rejection bounds for stationary sequences of quantum measurements},
+  pdfauthor={Jinfu Gu},pdfsubject={Correlated sequential measurements and singular gaps}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% Supply missing text-extraction mappings for the newtx extension font.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{bracketleftbig}{005B}\pdfglyphtounicode{bracketrightbig}{005D}
+  \pdfglyphtounicode{bracketleftbigg}{005B}\pdfglyphtounicode{bracketrightbigg}{005D}
+  \pdfglyphtounicode{parenleftBig}{0028}\pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenleftbigg}{0028}\pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{parenleftBigg}{0028}\pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{summationtext}{2211}\pdfglyphtounicode{circleplusdisplay}{2A01}
+  \pdfglyphtounicode{tildewide}{0303}
+\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Jinfu Gu}
+\fancyhead[R]{\small\color{ink}Stationary sequences of quantum measurements}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\tail}{\mathrm{tail}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\cstar}{c_{\ast}}
+\newcommand{\Dlt}{\mathcal D}
+\newcommand{\Fil}{\mathcal F}
+\newcommand{\Act}{\mathcal J}
+\newcommand{\col}{\mathcal C}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\title{\vspace{-2.2em}\bfseries\color{ink}Sharp rejection bounds for stationary\\sequences of quantum measurements}
+\author{Jinfu Gu}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+\begin{abstract}
+A stationary Markov chain selects successive tests on a single quantum register. How much rejection is guaranteed by the mean rejection effect $H$? For positive square-root pass operators and centered transition norm at most $\rho=1-g<1$, we prove that the largest universal coefficient of $\min(tH,I)$ in the rejection operator is $g(1-\e^{-2g})/2$. The infimum is the same for effects, projections and rank-one projections. An extremal family places one eigenvalue of $H$ exactly at the truncation point $1/t$. We also construct a simple directed walk of in- and out-degree $32$ supporting two rank-one families with the same mean $I/d$. With $g$ now the actual singular gap, the minimum rejection divided by $t/d$ is of order $g^2$ for one family and of order $g$ for the commuting family, uniformly from $t=k^2$ to $t=d$, where $g\asymp 1/k$. The construction controls short returns of a single changed component and uses mixing only for older contributions.
+\end{abstract}
+
+\section{The comparison problem}\label{sec:results}
+A failed test ends an experiment. Passing a test can change the state on which the next test acts. This distinction matters even when the distribution of the label is the same at every time. For commuting projections the experiment reduces, on each joint eigenspace, to hitting a set of labels. For a sequence of rank-one rejection projections, the state after a pass is orthogonal to the last rejection direction. If the next direction is close to the last one, it is the \emph{difference of amplitudes} that determines the next loss.
+
+Sequential decoding motivates upper bounds on failure for an ordered list of tests~\cite{Sen2011}. For projective tests, Gao's quantum union bound~\cite{Gao2015} limits this probability to four times the sum of the individual failure probabilities on the original state; see also~\cite{OV2022}. Unions and intersections of tests also arise in one-shot typicality~\cite{Sen2018}. Here we fix the instrument and the sampling rule. Our main question goes in the other direction: how small can the probability of at least one rejection be, compared with the truncated sum of the mean effects? The comparison must hold on every input, including superpositions of different energy levels.
+
+\paragraph{Model.}
+Let $(x_i)_{i\ge1}$ be a stationary Markov chain with marginal $\pi$. On $L^2(\pi)$ write $P f(x)=\E[f(x_{i+1})\mid x_i=x]$, and let $\Pi$ project onto constants. Set
+\[
+  \norm P_0:=\norm{P-\Pi}_{2\to2}\le\rho<1,\qquad g=1-\rho.
+\]
+This is a singular norm on the mean-zero subspace, not a spectral radius. We call $1-\norm P_0$ the \emph{actual singular gap}. The chain need not be reversible or normal. We work on the stationary support; conditional expectations can equivalently be taken in $L^2$ for measurable labels.
+
+Let $0\preceq H_x\preceq I$ be measurable rejection effects on a finite-dimensional complex Hilbert space (positive semidefinite order). For the positive pass operator $Q_x=(I-H_x)^{1/2}$ and integer $t\ge1$ set
+\[
+ H=\E_\pi H_x,\quad F_t(H)=\min(tH,I),\quad K=Q_{x_t}\cdots Q_{x_1},\quad R_t=I-\E[K^*K] .
+\]
+The minimum is taken by spectral calculus. The labels may be drawn in advance; outcomes do not influence the sampler. On a unit input $v$, $\ip v{R_tv}$ is the probability of at least one rejection in $t$ tests. We propagate the unnormalized pass branch; there is no postselection. An untouched finite reference register is allowed.
+
+\begin{theorem}[Optimal universal rejection coefficient]\label{thm:sharp}
+Fix $0\le\rho<1$. Take the infimum of $\ip v{R_tv}/\ip v{F_t(H)v}$ over all unit vectors $v$ with positive denominator, all integers $t\ge1$, finite dimensions, stationary chains with $\norm P_0\le\rho$, and effects as above. This infimum is
+\[
+  \boxed{\displaystyle \cstar(\rho)=\frac g2(1-\e^{-2g}).}
+\]
+It is unchanged if the effects must be projections, or even rank-one projections. Write $c_1(g)=1$ and $c_t(g)=\frac g2[1-(1-2g/t)^t]$ for $t\ge2$. With $F=F_t(H)$,
+\begin{equation*}\tag{D1}\label{eq:D1}
+\begin{aligned}
+ \cstar(\rho)F &\preceq c_t(g)F\preceq R_t\preceq R_t+\E[(I-K)^*(I-K)]\\
+ &\preceq 4tH(I+tH)^{-1}\preceq 4F .
+\end{aligned}
+\end{equation*}
+The upper bounds require only equal marginals. The constant $4$ is sharp over all gaps, even for $R_t$ alone and rank-one projections.
+\end{theorem}
+
+Since $c_t(g)>\cstar(\rho)$, the infimum is never attained at finite time. We do not claim optimality of $c_t(g)$ at fixed $t\ge2$. Even for independent sampling, $\cstar(0)=(1-\e^{-2})/2$. Since $\e^{2g}>1+2g$ and $1-\e^{-2g}<2g$,
+\[
+ \frac{g^2}{1+2g}<\cstar(\rho)<g^2,\qquad
+ \cstar(\rho)=g^2-g^3+\tfrac23g^4+O(g^5)\quad(g\downarrow0).
+\]
+The sharp example tests one direction of a nonflat mean. A different construction gives a separation of \emph{minimum eigenvalues} for flat means.
+
+\begin{theorem}[Same graph and same mean at constant degree]\label{thm:graph}
+For each perfect square $k\ge2^{32}$ there are infinitely many dimensions $d$ with an explicit simple directed graph on at most $d^{26}$ vertices, of in- and out-degree $32$. Its uniform stationary walk has actual singular gap $2^{-18}/k\le g\le1/(12k)$. There are two assignments of rank-one rejection projections on $\C^d$ to these same vertices, both of mean $I/d$. For the noncommuting assignment, a fixed unit vector $e_0$ satisfies, with $X=t/d$,
+\[
+ \frac{g^2}{3}\le\cstar(1-g)\le \frac{\lambda_{\min}(R_t)}{X}
+ \le\frac{\ip{e_0}{R_t e_0}}{X}\le\frac{1000}{k^2}.
+\]
+For the commuting assignment,
+\[
+ \frac g2 I\preceq R_t^{\cl}/X\preceq (2/k)I .
+\]
+Both comparisons hold simultaneously for all integers $k^2\le t\le d$. The dimensions are $d=1+kp^4 2^{hk^2}$ for the parameters in \eqref{eq:D6}.
+\end{theorem}
+
+Thus as $k$ grows the two orders are $\Theta(g^2)$ and $\Theta(g)$, with absolute constants uniform in the stated time interval. Even the displayed bounds separate strictly: $1000/k^2<2^{-19}/k\le g/2$. We do not bound every quantum eigenvalue above by $O(g^2 X)$. For fixed $k$ the dimensions grow with a uniform positive lower bound on the gap. Five independent fair bits select each transition; this does not count initialization, construction of the graph or implementation of a measurement.
+
+\paragraph{Proof strategy.}
+Sections~\ref{sec:universal} and~\ref{sec:sharp} prove Theorem~\ref{thm:sharp}. A time-dependent potential leaves a small excess in a weighted convolution. The first observation pays for that excess. A signed rank-one family then separates the low-energy limit from the truncation limit. For Theorem~\ref{thm:graph}, Section~\ref{sec:tools} builds a collection of orthogonal blocks, called slots, from random flags. Section~\ref{sec:walk} constructs a walk changing at most one slot and proves its singular gap. Section~\ref{sec:loss} bounds the loss from that change by separating recent and older amplitudes. The appendices discuss polynomial label counts, an unordered alternative to sequential testing and a related graph with an exact Laplacian gap.
+
+\section{A lower bound from conditional amplitudes}\label{sec:universal}
+\subsection{Three scalar constraints}
+Fix $t$, write $F=F_t(H)$ and take a deterministic vector $v$. Let $u_1=v$, $u_{i+1}=Q_{x_i}u_i$ and define
+\[
+ D_x=I-Q_x,\quad r_i=D_{x_i}u_i,\quad m_i=\E u_i,\quad b_i=\E r_i,\quad
+ e_i^2=\E\ip{u_i}{H_{x_i}u_i},\quad e_i\ge0 .
+\]
+Telescoping the squared norms gives $r:=\ip v{R_tv}=\sum_{i=1}^t e_i^2$. Pointwise spectral calculus gives $D_x^2\preceq D_x\preceq H_x$, so $\E\norm{r_i}^2\le e_i^2$. For any deterministic $z$, split $D_{x_i}$ into two square roots and apply Cauchy--Schwarz on the joint probability space:
+\begin{equation*}\tag{C2}\label{eq:C2}
+ |\ip z{b_i}|\le (\E\ip z{D_{x_i}z})^{1/2}(\E\ip{u_i}{D_{x_i}u_i})^{1/2}
+ \le \norm{H^{1/2}z} e_i .
+\end{equation*}
+This uses neither independence of $u_i$ and $x_i$ nor an ordering of off-diagonal matrix elements.
+
+Let $f_i(x)=\E[u_i\mid x_i=x]$ and $d_i=\norm{f_i-m_i}_{L^2(\pi)}$. Given the current label, the past and future are conditionally independent. Stationarity therefore gives $f_{i+1}=P^*(Q f_i)$, where $Q$ multiplies by $Q_x$ pointwise. The adjoint is essential for a directed walk. The centered norm bound extends coordinatewise to vector-valued functions. Since $D f_i=\E[r_i\mid x_i]$, conditional Jensen and centering give
+\[
+ d_1=0,\qquad d_{i+1}\le\rho(d_i+e_i),\qquad
+ \norm{H_x^{1/2} f_i(x)}_{L^2(\pi)}\le e_i .
+\]
+Set $X_i=\norm{H^{1/2}m_i}$ and $Y_i=\ip{m_i}{F m_i}$. Since $X_i^2=\E_\pi\norm{H_x^{1/2}m_i}^2$, writing $m_i=f_i(x)+(m_i-f_i(x))$ gives $X_i\le e_i+d_i$. Also $m_{i+1}=m_i-b_i$, so
+\[
+ Y_i-Y_{i+1}=2\operatorname{Re}\ip{Fm_i}{b_i}-\ip{b_i}{Fb_i}\le 2X_i e_i
+\]
+by \eqref{eq:C2}, since $F$ commutes with $H$ and $0\preceq F\preceq I$. We have obtained
+\begin{equation*}\tag{D2}\label{eq:D2}
+ X_i\le\sum_{j\le i}\rho^{i-j}e_j,\qquad Y_i\le tX_i^2,\qquad Y_i-Y_{i+1}\le 2X_i e_i .
+\end{equation*}
+At the first step there is the stronger relation $e_1^2=X_1^2\ge Y_1/t$. No inverse of $H$ is needed. If $v\in\ker H$, then $H_xv=0$ almost surely and the rejection is zero.
+
+\subsection{Time weights and the first column}
+For $t=1$, $R_1=H=F$. For $t\ge2$ let $q=1-2g/t\in[0,1)$ and put
+\[
+ p_i=\frac g2(1-q^{t+1-i})\quad(1\le i\le t+1),\qquad
+ \eta_i=1-p_{i+1}/g=\tfrac12(1+q^{t-i})\quad(1\le i\le t).
+\]
+All zeroth powers equal one, including when $t=2$ and $g=1$. These weights solve $p_{t+1}=0$ and $t(p_i-p_{i+1})=g^2-2gp_{i+1}\ge0$. From \eqref{eq:D2},
+\begin{align*}
+ p_iY_i-p_{i+1}Y_{i+1}
+ &\le (g^2-2gp_{i+1})X_i^2+p_{i+1}(gX_i^2+e_i^2/g)\\
+ &=\eta_i g^2X_i^2+(1-\eta_i)e_i^2 .
+\end{align*}
+The row sum of $g\rho^{i-j}$ for $1\le j\le i$ is $1-\rho^i$. Thus
+\[
+ g^2X_i^2\le (1-\rho^i)\sum_{j\le i}g\rho^{i-j}e_j^2,\qquad
+ p_1Y_1\le\sum_{j=1}^t W_j e_j^2,\quad
+ W_j=1-\eta_j+g\sum_{i=j}^t\rho^{i-j}(1-\rho^i)\eta_i .
+\]
+The $\eta_i$ are nondecreasing. In fact $W_2=101361/100000>1$ at $t=3$, $\rho=1/10$, so a columnwise contraction would be false. For $n=t+1-j$, expand the column exactly:
+\[
+ W_j=1-\eta_j\rho^n-g\sum_{a=0}^{n-1}\rho^{j+2a}\eta_{j+a}
+       +g\sum_{a=0}^{n-1}\rho^a(\eta_{j+a}-\eta_j).
+\]
+Since $0\le\eta_{i+1}-\eta_i\le g/t$ for $i<t$, the last term is at most $(g^2/t)\sum_{a\ge0}a\rho^a=\rho/t$. In column one retain both negative terms. Their combined magnitude is
+\[
+ \eta_1\rho^t+g\sum_{i=1}^t\rho^{2i-1}\eta_i
+ \ge\tfrac12\left(\rho^t+\frac{\rho}{1+\rho}(1-\rho^{2t})\right)
+ \ge\frac{\rho}{2(1+\rho)}.
+\]
+Now use $e_1^2\ge Y_1/t$ on the subtracted term. Since $p_1\le g/2\le1/[2(1+\rho)]$,
+\[
+ (1+\rho/t)r\ge\left(p_1+\frac{\rho}{2(1+\rho)t}\right)Y_1\ge (1+\rho/t)p_1Y_1.
+\]
+This proves the lower comparison in \eqref{eq:D1}: $p_1=c_t(g)$ and $q^t<\e^{-2g}$.
+
+\subsection{An upper bound including displacement}
+Let $u=\E\norm{v-Kv}^2$. Use $v-\E Kv=\sum_i b_i$ and split the first argument of the inner product as $z+(v-z)$ for any fixed $z$. By \eqref{eq:C2}, Cauchy--Schwarz in time and Jensen's inequality,
+\begin{align*}
+ r+u&=2\operatorname{Re}\ip v{v-\E Kv}\\
+ &\le 2\sqrt{t\ip z{Hz}r}+2\norm{v-z}\sqrt u
+ \le 2\sqrt{(t\ip z{Hz}+\norm{v-z}^2)(r+u)} .
+\end{align*}
+If $r+u=0$ we are done. Otherwise square and cancel once. Completing the square gives the minimizer $z=(I+tH)^{-1}v$ and the minimum $\ip v{tH(I+tH)^{-1}v}$. The last inequality of \eqref{eq:D1} follows by scalar comparison on the spectrum of $H$. This argument did not use the Markov property.
+
+\paragraph{Two necessary distinctions.}
+An arbitrary pass operator of the same effect is not allowed. For a constant label with $H_x=e_1e_1^*$, the pass operator $e_1e_0^*$ would send $e_0$ to certain rejection at the second test, although $He_0=0$.
+
+Nor can the centered spectral radius replace the singular norm. Take a stationary window of $n=16$ independent Bernoulli bits of parameter $a=1/256$. With probability $1-a$ shift left and append a fresh bit; otherwise refresh the whole window. After $n$ steps no initial bit remains, so $P^n=\Pi$. Yet $\norm P_0=1-a$ by testing a retained centered bit and using contractivity of the shift kernel. Reject when the window contains a one. At $t=n$, $F=n[1-(1-a)^n]\in(9/10,1)$, whereas the expected number of ones among all bits drawn bounds rejection by
+\[
+ a\{n+(n-1)[1+(n-1)a]\}=8161/65536<1/8 .
+\]
+Using radius zero would predict at least $\cstar(0)F>F/3$.
+
+\section{Sharpness and the commuting benchmark}\label{sec:sharp}
+\subsection{A rank-one family with a distinguished energy}
+Start with $N\ge1$ independent uniform signs. At each transition multiply each by an independent fresh sign of mean $p\in(-1,1)$, preserving the uniform product law. For a subset $A$ the product of its signs has eigenvalue $p^{|A|}$; these characters form an orthonormal basis. Thus $\norm P_0=|p|$. Let
+\[
+ w_x=(\sqrt\lambda,\sqrt b\,x_1,\ldots,\sqrt b\,x_N)^{\mathsf T},\quad
+ b=(1-\lambda)/N,\quad 0<\lambda<1,\quad H_x=w_xw_x^* .
+\]
+Here $Q_x=I-w_xw_x^*$ and $H=\operatorname{diag}(\lambda,b,\ldots,b)$. Start from $e_0$, put $w_i=w_{x_i}$ and write
+\[
+ S_i=\E\norm{u_i}^2,\qquad A_i=\E|(u_i)_0|^2,\qquad
+ \epsilon_i=\E|w_i^*u_i|^2,\qquad \delta=1-p .
+\]
+The first test gives $\epsilon_1=\lambda$, $S_2=1-\lambda$ and $A_2=(1-\lambda)^2$. For $i\ge2$ rotate the tail coordinates of $u_i$ by the preceding signs, calling the result $z$. Orthogonality to $w_{i-1}$ says $\sqrt\lambda z_0+\sqrt b\sum_{j>0}z_j=0$. Conditional on the past, the new overlap is $C=\sqrt\lambda z_0+\sqrt b\sum_{j>0}\xi_j z_j$, where the fresh multipliers $\xi_j$ have mean $p$. Its conditional mean is $\delta\sqrt\lambda z_0$ and its variance is $(1-p^2)b\sum_{j>0}|z_j|^2$. The new first coordinate is $z_0-\sqrt\lambda C$. Consequently,
+\begin{equation*}\tag{D3}\label{eq:D3}
+\begin{aligned}
+ \epsilon_i&=\delta^2\lambda A_i+V_i, & V_i&=(1-p^2)b(S_i-A_i),\\
+ S_{i+1}&=S_i-\epsilon_i, & A_{i+1}&=(1-\delta\lambda)^2 A_i+\lambda V_i .
+\end{aligned}
+\end{equation*}
+In particular $A_{i+1}=(1-2\delta\lambda)A_i+\lambda\epsilon_i$. Write $R_{00}=\ip{e_0}{R_te_0}=\sum_i\epsilon_i$ and $F_{00}=\ip{e_0}{F_t(H)e_0}$.
+
+\paragraph{The truncation point.}
+Fix $t\ge2$, take $p=\rho$ and $\lambda=1/t$, and denote the recurrence with $V_i$ set to zero by a superscript $0$. Here $F_{00}=1$. Since $0\le V_i\le1/N$ and $(1-g/t)^2\le1$, we have $0\le A_i-A_i^0\le(i-2)/(tN)$ for $2\le i\le t$. Summing the errors yields
+\[
+ 0\le R_{00}-R_{00}^0\le (t-1+g^2)/N\le t/N,\qquad
+ R_{00}^0=\frac1t+\frac{g^2}{t}(1-1/t)^2
+ \frac{1-(1-g/t)^{2(t-1)}}{1-(1-g/t)^2} .
+\]
+First let $N\to\infty$, then $t\to\infty$. Since $t[1-(1-g/t)^2]\to2g$ and $(1-g/t)^{2(t-1)}\to\e^{-2g}$, the limit is $\cstar(\rho)$. Alternatively, any sequence $N=N(t)\ge t^2$ works: the error is at most $1/t$. The rank-one examples and \eqref{eq:D1} give the same infimum for all three nested classes.
+
+\paragraph{The flat limit and the upper constant.}
+Instead take $\lambda=b=1/d$, $d=N+1$. For fixed $t,p$, $S_i,A_i\to1$ as $d\to\infty$, so $d\epsilon_1=1$ and $d\epsilon_i\to(1-p)^2$ for $i\ge2$. Therefore
+\begin{equation*}\tag{C4}\label{eq:C4}
+ \lim_{d\to\infty}\frac{R_{00}}{F_{00}}=\frac{1+(t-1)(1-p)^2}{t} .
+\end{equation*}
+In this limit $t/d\to0$, so the same ratio results with denominator $\ip{e_0}{tH(I+tH)^{-1}e_0}$. Now let $t\to\infty$ and then $p\downarrow-1$. The ratio tends to $4$, proving sharpness over all gaps and completing Theorem~\ref{thm:sharp}. It is the signed parameter $p$, not $\rho=|p|$, that approaches $-1$.
+
+The limit in \eqref{eq:C4} is not uniform up to $t=d$: at $p=0$, independent tests give $R_{00}=1-(1-1/d)^d\to1-\e^{-1}$ there, whereas the right side of \eqref{eq:C4} is one. For $p\ge0$, \eqref{eq:D3} gives $1-A_i\le[2+2\delta(i-2)]/d$ for $i\ge2$. Using $S_i-A_i\le1-A_i$ and $1-p^2\le2\delta$, at $t=d$ we obtain
+\[
+ R_{00}\le\frac1d+\frac{d-1}{d}\delta^2+
+ \frac{4\delta}{d^2}\left[d-1+\delta\frac{(d-1)(d-2)}2\right]
+ \le 3\delta^2+\frac{1+4\delta}{d} .
+\]
+The sign family has exponentially many labels. Appendix~\ref{app:power} recovers both sharp limits on polynomially many labels at growing degree. A different argument will control the entire interval in Theorem~\ref{thm:graph} at fixed degree.
+
+\subsection{Hitting a set of labels}\label{sec:classical}
+\begin{lemma}\label{lem:hitting}
+For commuting rejection projections one has $R_t\succeq(g/2)F_t(H)$.
+\end{lemma}
+\begin{proof}
+On each simultaneous eigenvector let $N_b$ count the visits to the rejecting set, of stationary mass $a$, and put $m=ta$. The lag-$j$ covariance of its indicator is at most $\rho^j a(1-a)$ by the norm bound on $P^j-\Pi$. Thus $\E N_b^2\le m^2+(1+\rho)m/g$. For $m>0$, Cauchy--Schwarz gives
+\[
+ \Pr(N_b>0)\ge\frac{m^2}{\E N_b^2}\ge\frac{gm}{gm+1+\rho}\ge\frac g2\min(m,1),
+\]
+using $g+1+\rho=2$ and monotonicity in $m$. The zero-mass case is immediate.
+\end{proof}
+
+A simple refresh walk illustrates why long holding times alone do not explain the separation. Keep the label with probability $\rho$, otherwise draw independently from $\pi$. For \emph{any} family of projections of mean $I/d$, a repeat has no further effect and each independent draw multiplies the expected surviving squared norm by $1-1/d$. Hence
+\[
+ R_t=\left[1-(1-1/d)(1-g/d)^{t-1}\right]I .
+\]
+Our construction instead changes part of the rejection direction without fully refreshing it.
+
+\section{Two ingredients for the sparse walk}\label{sec:tools}
+The register will consist of one distinguished coordinate and $k$ slots of nearly equal weight. A full refresh of a slot requires many possible values. We first encode those values by related subspaces so that their joint label space stays small. We then construct an eight-move walk to randomize the choice of update.
+
+\subsection{Single-rank updates on flags}
+For integers $k,h\ge1$ and a prime power $q$, put $n=3k+1$. Take $h$ independent uniform complete flags in $\F_q^n$, each of the form $0=V_0<V_1<\cdots<V_n=\F_q^n$ with $\dim V_i=i$. We also use $V_i$ for the tuple of rank-$i$ subspaces across copies. Given all other ranks, in each copy the rank-$i$ choice is uniform on the $q+1$ lines in $V_{i+1}/V_{i-1}$. Denote the conditional expectation refreshing rank $i$ in all copies by $E_i$.
+
+\begin{lemma}[Flag update]\label{lem:flag}
+With $s_q=\sqrt q/(q+1)$, the average heat bath satisfies
+\begin{equation*}\tag{D4}\label{eq:D4}
+ \gap\left(\frac{1}{3k}\sum_{i=1}^{3k}E_i\right)\ge\frac{1-2s_q}{3k},
+\end{equation*}
+where $\gap$ denotes the actual singular gap.
+\end{lemma}
+\begin{proof}
+Fix all ranks except $i,i+1$. In each copy the two remaining choices form a uniform incident line and plane in a three-dimensional quotient. There are $q^2+q+1$ of each, with incidence degree $q+1$. Two distinct lines span a unique plane, so the incidence matrix $T$ satisfies $TT^*=qI+J$, with $J$ all ones. The cross Gram matrix of the two isometric inclusions of one-side functions into the incidence space is $T/(q+1)$. Its largest singular value is $1$, simple, and all others equal $s_q$. In the $h$-fold tensor power the largest nonconstant singular value is still $s_q$.
+
+Remove the constants on this fiber. The map formed by placing the two inclusions side by side has Gram matrix with identity diagonal blocks and off-diagonal norm $s_q$. Its squared norm is at most $1+s_q$, hence $E_i+E_{i+1}\preceq(1+s_q)I$ on the complement. Write $D_i=I-E_i$. The sum $D_i+D_{i+1}$ vanishes on fiber constants and otherwise has spectrum at least $1-s_q$. Squaring and expanding yields
+\[
+ D_iD_{i+1}+D_{i+1}D_i\succeq-s_q(D_i+D_{i+1}) .
+\]
+For nonadjacent ranks the conditional choices factor, even at distance two since the shared boundary rank is fixed. These projections commute and their anticommutators are nonnegative. Summing the fiber inequalities, each rank has at most two neighbors, so $(\sum D_i)^2\succeq(1-2s_q)\sum D_i$.
+
+Only constants lie in the common kernel. Indeed each flag is obtained from the prefix spans of an ordered basis. Swapping adjacent vectors or adding a multiple of one to its neighbor changes at most one rank; rescaling changes none. These operations generate all changes of basis, and any other copies may be kept fixed during an update. This proves connectivity. The average of the $E_i$ is positive semidefinite, which gives \eqref{eq:D4} also for singular values.
+\end{proof}
+
+\subsection{A rank-one measurement from a flag}
+The active ranks are $\Act=\{k+1,\ldots,2k\}$. Each $V_j$ is uniform by transitivity. Enumerate its possible tuples by $z=0,\ldots,m_j-1$. Graphs of linear maps from a fixed $j$-plane to its complement give
+\[
+ m_j\ge q^{hj(n-j)}>N:=q^{hk^2}\quad(j\in\Act).
+\]
+For definiteness one can order subspaces by their reduced row echelon bases. Define $b_j(z)=N^{-1/2}(\exp(2\pi\ii a z/m_j))_{a=1}^N$. The frequencies are distinct modulo $m_j$, hence $\E b_jb_j^*=I_N/N$. Add uniform signs $\sigma_j\in\{\pm1\}$ and uniform colors $c_j$ from a set of size $L\ge1$, all mutually independent and independent of the flags. For $0<\lambda<1$ and $d=1+kLN$ take
+\begin{equation*}\tag{D5}\label{eq:D5}
+ w=\sqrt\lambda\,e_0\ \oplus\!\bigoplus_{j\in\Act}
+ \sqrt\alpha\,\sigma_j e_{c_j}\otimes b_j(V_j),\qquad
+ \alpha=\frac{1-\lambda}{k},\qquad H_x=ww^* .
+\end{equation*}
+Here $b_j(V_j)$ uses the tuple's index and $e_{c_j}$ is the color basis vector. The signs, not independence of ranks, eliminate cross terms. Each slot has covariance $\alpha I_{LN}/(LN)$, so
+\[
+ H=\operatorname{diag}\left(\lambda,\frac{1-\lambda}{d-1}I_{d-1}\right) .
+\]
+For $\lambda=1/d$ this is $I/d$ and $\alpha=LN/d<1/k$. Flipping one sign gives two vectors of inner product $1-2\alpha\in(0,1)$ for $k\ge2$, so the projections do not commute. A complete flag needs at most $q^{n^2}$ labels per copy, by counting ordered bases. We never sample the $k$ rank tuples independently.
+
+\subsection{Translations and shears}
+\begin{lemma}[Eight permutations]\label{lem:shear}
+For each integer $m\ge1$, let $A_8$ on $\Z_m^2$ sum the pullbacks by
+\[
+ (x+1,y),\qquad(x,y+1),\qquad(x+3y,y),\qquad(x,y+3x)
+\]
+and their inverses, counting multiplicity. On centered functions, $A_8\preceq (8-1/16)I$. Therefore $A^{(m)}=(I+A_8/8)/2$ is positive semidefinite with centered norm at most $255/256$.
+\end{lemma}
+\begin{proof}
+For $m=1$ the centered space is $\{0\}$. Assume $m\ge2$. Each forward permutation $T$ contributes $(I-T)^*(I-T)=2I-T-T^*$; the four squared differences sum to the energy of $8I-A_8$. Write $z_{uv}$ for the Fourier coefficients of a centered unit vector in the orthonormal character basis, using centered residues. If the mass where $\max(|u|,|v|)\ge m/8$ is at least $1/8$, the two translations alone contribute at least $(2-\sqrt2)/8>1/16$.
+
+Otherwise the nonzero low frequencies have mass $L_0>7/8$. Pullback by the shears acts by transpose on the frequencies, so their energy is
+\[
+ \sum_{u,v}\left(|z_{u,v+3u}-z_{u,v}|^2+|z_{u+3v,v}-z_{u,v}|^2\right).
+\]
+For each parent with $0<\max(|u|,|v|)<m/8$ select two children: $(u,v\pm3u)$ if $|u|\ge|v|$, and $(u\pm3v,v)$ otherwise. The old maximum magnitude $a>0$ grows to a value in $[2a,4a]$, strictly below $m/2$. The larger coordinate identifies the changed coordinate. The smaller one is nonzero, and agreement of the two signs distinguishes addition from subtraction. Thus the parent and choice are recovered uniquely, with no wraparound.
+
+The selected energy terms are distinct as well. For a positive step the tail in the displayed sum is the parent; for a negative step it is the child. Reuse in opposite directions would contradict strict growth of the maximum magnitude. In the selected differences the vector of parent values has norm $\sqrt{2L_0}$ and that of child values has norm at most one. Their squared distance is at least $(\sqrt{2L_0}-1)^2>1/16$. Finally $A_8\succeq-8I$, so laziness gives the asserted singular bound.
+\end{proof}
+
+\section{A directed sampler with uniform short-return control}\label{sec:walk}
+\subsection{Parameters and transitions}
+Choose a perfect square $k\ge2^{32}$, an odd integer $h\ge1$ and a prime $p$ satisfying
+\begin{equation*}\tag{D6}\label{eq:D6}
+ 3^h(kh)^{10}\le p\le2^{hk},\qquad M=(kh)^4,\qquad \varepsilon=(kh)^{-10} .
+\end{equation*}
+In Sections~\ref{sec:walk} and~\ref{sec:loss}, $p$ denotes a prime. In particular $M<p$. For fixed $k$, take any prime $p\ge3k^{10}$ and let $h$ be the largest positive odd integer satisfying the lower bound. Then $p<3^{h+2}[k(h+2)]^{10}$, whose binary logarithm is less than $12(h+2)+10\log_2 k\le hk$, using $\log_2 k\le k/64$. As the primes grow, $h$ is unbounded, giving infinitely many dimensions.
+
+Use \eqref{eq:D5} with $q=2$, $N=2^{hk^2}$, colors in $\col=\F_p^4$, $L=p^4$, $d=1+kLN$ and $\lambda=1/d$. The base state contains the flags, signs and colors and an independent comparison coordinate $y_{\cl}\in\Z_d^2$. Add one independent port from the table
+\[
+ [3k]\times\{0,1,2\}^{h}\times\F_p^2\times\{0,1\}^2\times[16],\qquad [b]=\{1,\ldots,b\} .
+\]
+All initial choices are uniform. The port count is $D=192k3^hp^2=(24\sqrt k\,3^{(h-1)/2}p)^2$. Identify the table lexicographically with $\Z_m^2$, $m=\sqrt D$. Neither the port nor $y_{\cl}$ enters the quantum vector. The number $S$ of states before the final lift satisfies
+\[
+ S\le 2^{hn^2}(2p^4)^k d^2D\le 2^{25hk^2}\le d^{25} .
+\]
+Indeed with $E=hk^2$, the four binary logarithms are bounded respectively by $h(3k+1)^2$, $k(1+4hk)$, $2(1+\log_2 k+4hk+E)$ and $8+\log_2 k+2h+2hk$. These are at most $10E,5E,4E,E$.
+
+\paragraph{Base permutation $U$.}
+Keep the port fixed. Its first entry selects a rank $j$. In each flag cyclically shift among the three possible rank-$j$ choices by the corresponding trit. Order these choices by a fixed rule depending only on the unchanged neighboring ranks. This updates the flags even when $j$ is not active. If $j\in\Act$, use one port bit to decide whether to flip $\sigma_j$, leave the other bit unused, and increment that slot's color by
+\[
+  \phi(x,y)+s=(x,x^2,y,y^2)+s\quad\text{in }\col ,
+\]
+where $(x,y)$ is the port's field pair and $s\in\col$ will be fixed in Section~\ref{sec:shift}. If $1\le j\le16$, the last port entry selects one of the sixteen moves of $A^{(d)}$ on $y_{\cl}$ (eight identities and the eight affine moves). Otherwise $y_{\cl}$ stays put. These sixteen ranks are disjoint from $\Act$. Every fixed port thus acts by a permutation of the base, changing at most one active slot. The unused bit belongs to the moving port, not to a fixed part of the base.
+
+\paragraph{Port step and full step.}
+Let $A=A^{(m)}$ act on the port alone. With the same notation for maps and their pullbacks, set
+\[
+ P=\tfrac14 I+\tfrac12 A+\tfrac14 U=\tfrac1{32}(16I+A_8+8U) .
+\]
+This is an average of $32$ permutations, so the uniform law is stationary. Each transition chooses a fresh arc, distinguishing repeated copies. The port schedule depends on the initial port and these choices only. We measure at every observation, including after a holding step.
+
+\subsection{From the port compression to the full singular gap}\label{sec:compression}
+Let $\Pi_a$ average over the port and let $B=\Pi_a U\Pi_a$ on functions constant in the port. We first show that $\norm B_0\le1-1/(60k)$, uniformly in $s$.
+
+Split off the functions constant in $y_{\cl}$. On their orthogonal complement the terms of $B$ for $j=1,\ldots,16$ are tensor products of a rank heat bath with $A^{(d)}$ and identities: the trits and the last entry are independent. The other terms have norm at most one. The resulting norm is at most $1-16/(3k\cdot256)=1-1/(48k)$.
+
+On functions constant in $y_{\cl}$, decompose further into color characters and products of signs. The trivial mode on both leaves the average flag update, for which \eqref{eq:D4} and $1-2\sqrt2/3>1/20$ suffice after centering. In any remaining mode choose a slot with a nontrivial sign or color character. If its sign occurs, averaging the flip kills that rank term. Otherwise the multiplier is a phase from $s$ times two normalized quadratic sums. For $\zeta=\exp(2\pi\ii/p)$ and $(a,b)\ne(0,0)$ the sum $p^{-1}\sum_x\zeta^{ax+bx^2}$ is zero if $b=0$; if $b\ne0$, its squared modulus is
+\[
+ p^{-2}\sum_v\zeta^{av+bv^2}\sum_y\zeta^{2bvy}=1/p .
+\]
+Only $v=0$ contributes because $p$ is odd. At least one factor is nontrivial, hence this rank costs a fraction at least $(1-p^{-1/2})/(3k)\ge1/(60k)$ in the average. This proves the compression estimate without self-adjointness of $B$.
+
+For centered $f=f_0+f_\perp$ with $f_0=\Pi_a f$, put $z=\norm{f_\perp}$, $a_1=\norm{(I-U)f}$. Since $U$ is an isometry,
+\[
+ \norm{(I-U)f_0}^2=2\operatorname{Re}\ip{f_0}{(I-B)f_0}\ge \norm{f_0}^2/(30k) .
+\]
+The compression alone would not suffice. Expanding the variance of the three summands of $P$ gives
+\begin{align*}
+ \Dlt:=\norm f^2-\norm{Pf}^2
+ &=\tfrac12(\norm f^2-\norm{Af}^2)+\tfrac18\norm{(I-A)f}^2
+   +\tfrac1{16}a_1^2+\tfrac18\norm{(A-U)f}^2\\
+ &\ge a_1^2/16+\tfrac12[1-(255/256)^2]z^2\ge a_1^2/16+z^2/512 .
+\end{align*}
+As $\norm{(I-U)f_0}\le a_1+2z$, we get
+\[
+ \norm f^2\le60k a_1^2+(240k+1)z^2\le 2^{17} k\Dlt .
+\]
+Thus $1-\norm P_0^2\ge2^{-17}/k$. Conversely a single active sign has Rayleigh quotient $1-1/(12k)$: only $U$ at its rank removes the correlation on average. Dividing the squared-norm deficit by $1+\norm P_0\le2$ gives
+\begin{equation*}\tag{D7}\label{eq:D7}
+ \boxed{\displaystyle 2^{-18}/k\le g:=1-\norm P_0\le1/(12k).}
+\end{equation*}
+
+We need pointwise mixing from every initial state. In the normalized point basis on the uniform $S$-point space, matrix entries of $P^b-\Pi$ are transition probability differences. By \eqref{eq:D6}, $M-1\ge2^{18}k\cdot25hk^2$, since $M/(hk^3)=kh^3\ge2^{32}$. Hence
+\begin{equation}\label{eq:mix}
+ |P^{M-1}(x,y)-1/S|\le(1-g)^{M-1}\le 2^{-g(M-1)}\le 1/S .
+\end{equation}
+This is a domination by twice the uniform law on the walk \emph{before} the simple-graph lift.
+
+\subsection{One fixed shift for all short windows}\label{sec:shift}
+Start from port $a$ and run $\ell$ transitions, $1\le\ell\le M$. A bad return means that the last arc is an active $U$ and the slot it updates ends with its color from the start of this window. Denote the probability by $B_{a,\ell}(s)$. It is independent of the initial base, including all initial colors.
+
+Fix the future arc choices. If the final arc qualifies, it selects a unique slot $j$, updated some $r'$ times in the window, including that arc. The return condition is exactly
+\[
+ r's+\sum_{\text{updates of }j}\phi(x,y)=0\quad\text{in }\F_p^4 .
+\]
+Because $1\le r'\le M<p$, exactly one shift solves this equation. The schedule does not depend on $s$. Averaging over shifts and summing over starting ports and lengths gives
+\[
+ \E_s\sum_{a,\ell}B_{a,\ell}(s)\le\frac{DM}{p^4}
+ =\frac{192k3^h(kh)^4}{p^2}\le\frac{192k}{3^h(kh)^{16}}<\varepsilon .
+\]
+Fix a shift with sum at most $DM/p^4$. Every summand is then at most $\varepsilon$. Write $\Fil_b$ for the history through observation $b$, including past arcs and all amplitudes so far but not the next arc. Let $\mathcal B_{b,i}$ denote the bad return from observation $b$ to observation $i$. On this one fixed graph, fresh arc choices give
+\begin{equation}\label{eq:returns}
+ \Pr(\mathcal B_{b,i}\mid\Fil_b)=B_{a_b,i-b}(s)\le\varepsilon\qquad(1\le i-b\le M),
+\end{equation}
+where $a_b$ is the port at $b$. No averaging over $s$ remains. A bound only for a stationary initial port would not control a return weighted by an earlier amplitude.
+
+The construction is deterministic: enumerate shifts in lexicographic order and take the first meeting the sum bound. For each starting port and target slot, count paths by current port and accumulated color increment of that slot. At each length count final arcs updating the target and returning its increment to zero. All $32$ arcs have equal weight, so the sums can be compared using denominator $32^M$. Each count for a fixed start, slot and length needs at most $5M+1$ bits; summing over starts and lengths adds at most $\lceil\log_2(DM)\rceil$ bits. All of $D,p^4,k,M$ are polynomially bounded in $d$; this search is $\poly(d)$, not a claim of $\poly(\log d)$ complexity.
+
+\section{Rejection up to the truncation time}\label{sec:loss}
+\subsection{An identity for a one-slot change}
+Use the flat frame \eqref{eq:D5} on the unlifted walk. All path averages use the original sampler, not a law conditioned on passing. From $u_1=e_0$ put $c_i=w_i^*u_i$ and $u_{i+1}=u_i-c_iw_i$; in this section $c_i$ denotes an amplitude, not a color. Write $w_{i,j}$ for the component in slot $j$, extended by zero elsewhere. Define the post-test quantities
+\[
+ b_i=(u_{i+1})_0/\sqrt d,\qquad G_{i,j}=w_{i,j}^*u_{i+1},\qquad E_i=\sum_{j\in\Act}|G_{i,j}|^2 .
+\]
+Orthogonality gives $\sum_jG_{i,j}=-b_i$, with $|b_i|\le1/\sqrt d$. Initially $c_1=1/\sqrt d$, $G_{1,j}=-\alpha/\sqrt d$ and $E_1=k\alpha^2/d\le1/d$.
+
+If the transition to observation $i\ge2$ updates active slot $j$, let $z_i=w_{i,j}^*u_i$. The vector $u_i$ is orthogonal to $w_{i-1}$, whence $c_i=z_i-G_{i-1,j}$. Replace just the old slot value by $z_i$ to get $\widetilde G$. This changes the sum to $-b_{i-1}+c_i$ and the energy by $|z_i|^2-|z_i-c_i|^2$. The projection then subtracts $\alpha c_i$ from \emph{every} slot. Its contribution to the energy change is
+\[
+ -2\alpha\operatorname{Re}\big[\overline{c_i}(-b_{i-1}+c_i)\big]+k\alpha^2|c_i|^2 .
+\]
+Adding the two changes proves the pathwise identity
+\begin{equation*}\tag{D8}\label{eq:D8}
+ E_i-E_{i-1}=-(1+2\alpha-k\alpha^2)|c_i|^2
+ +2\operatorname{Re}\big[\overline{c_i}(z_i+\alpha b_{i-1})\big] .
+\end{equation*}
+If the last arc is not an active update, $w_i=w_{i-1}$ and $c_i=0$; set $z_i=0$ and the same identity holds. An active update that leaves the slot unchanged is already covered by the replacement calculation.
+
+The coefficient in parentheses in \eqref{eq:D8} is at least one because $k\alpha=1-1/d$. The cross term is at most $|c_i|^2/2+4|z_i|^2+4\alpha^2/d$. Sum over $i\ge2$, use $E_t\ge0$, include $|c_1|^2$ and take expectations. With $X=t/d$ and $Z=\sum_{i=2}^t\E|z_i|^2$ this gives
+\begin{equation*}\tag{D9}\label{eq:D9}
+ r:=R_{00}=\E\sum_{i=1}^t|c_i|^2
+ \le 1/d+2E_1+8Z+8(t-1)\alpha^2/d\le 3/d+8Z+8X/k^2 .
+\end{equation*}
+
+\subsection{Old amplitudes: mixing followed by a permutation}
+Let $a=\max(1,i-M)$. Split $z_i=O_i+N_i$ using
+\[
+ u_i=u_a-\sum_{b=a}^{i-1}c_bw_b .
+\]
+For an active last arc, $O_i=w_{i,j}^*u_a$ and $N_i$ is the contribution of the negative sum; otherwise both are zero. If $i\le M+1$ the old part vanishes since $u_a=e_0$. Otherwise condition on $\Fil_a$. There are $M-1$ transitions to $x_{i-1}$, so \eqref{eq:mix} applies. We treat the last arc separately.
+
+Under the uniform law for $x_{i-1}$ the chance to update a specified active $j$ is $1/(12k)$. Given such a port, the base is uniform and its update is a permutation. Thus the new slot's second moment is $I_{LN}/d$ within its block. Summing over slots adds their squared norms, not $k$ copies of the entire tail norm. By the factor-two domination (then deliberately loosening the constant),
+\[
+ \E(|O_i|^2\mid\Fil_a)\le\frac{2}{12kd}\norm{(u_a)_{\tail}}^2
+ \le\frac{2}{3kd}\norm{(u_a)_{\tail}}^2 .
+\]
+Bounding the tail norm by one would lose a power of the gap. On each path, for $1\le l\le t+1$,
+\[
+ \norm{(u_l)_{\tail}}^2\le1-|(u_l)_0|^2\le2|1-(u_l)_0|
+ \le2d^{-1/2}\sum_{b<l}|c_b| .
+\]
+By Cauchy--Schwarz in time and probability, the expected squared tail norm is at most $2\sqrt{Xr}$. Summing over $i$ gives $\sum_i\E|O_i|^2\le4X^{3/2}\sqrt r/(3k)$.
+
+\subsection{Recent amplitudes: orthogonal colors}
+The slot overlap $|w_{i,j}^*w_b|$ is at most $\alpha$ and vanishes for different colors in this slot. Keeping the last-arc condition, Cauchy--Schwarz gives
+\[
+ |N_i|^2\le M\alpha^2\sum_{b=a}^{i-1}|c_b|^2\id_{\mathcal B_{b,i}} .
+\]
+Here $c_b$ is $\Fil_b$-measurable and $1\le i-b\le M$. Use \eqref{eq:returns} before summing over $i$. Each $b$ occurs in at most $M$ windows, giving a second factor $M$. Thus
+\[
+ \sum_i\E|N_i|^2\le M^2\varepsilon r/k^2,\qquad
+ Z\le\frac{8}{3k}X^{3/2}\sqrt r+\frac{2M^2\varepsilon}{k^2}r .
+\]
+The latter bound uses $|O_i+N_i|^2\le2|O_i|^2+2|N_i|^2$, without an independence assumption. On substitution in \eqref{eq:D9}, use
+\[
+ \frac{16M^2\varepsilon}{k^2}=\frac{16}{k^2(kh)^2}\le\frac14,\qquad
+ \frac{64}{3k}X^{3/2}\sqrt r\le\frac r4+\left(\frac{64}{3}\right)^2\frac{X^3}{k^2} .
+\]
+Now $k^2\le t\le d$ implies $1/d\le X/k^2$ and $X^3\le X$. Absorbing both quarters of $r$ yields
+\begin{equation*}\tag{D10}\label{eq:D10}
+ \boxed{\displaystyle R_{00}\le 2\left[3+8+(64/3)^2\right]\frac{X}{k^2}
+ =\frac{8390}{9}\frac{X}{k^2}<1000\frac{X}{k^2}.}
+\end{equation*}
+
+\subsection{Removing parallel arcs and comparing on the same graph}
+Index the $32$ permutation copies by $T_j$, $1\le j\le32$, giving the first two indices to identity copies. Add a uniform $\Z_{33}$ coordinate and use the transitions
+\[
+ (x,z)\longmapsto(T_j x,z+j\bmod 33).
+\]
+The last coordinates of the outgoing neighbors are distinct and different from $z$; the same holds for incoming neighbors by inversion. This gives a loopless simple directed graph with $33S\le d^{26}$ vertices. Ignoring the extra coordinate preserves the full observed path law.
+
+The zero Fourier block is $P$. In each mode $1\le a\le32$, the block is $P_a=32^{-1}\sum_j\exp(2\pi\ii aj/33)T_j$. The first two terms in the sum combine to a scalar multiple of $I$ of modulus $2|\cos(\pi a/33)|$. Bounding the other thirty separately gives
+\[
+ \norm{P_a}\le\frac{30+2\cos(\pi/33)}{32}=1-\frac{\sin^2(\pi/66)}8
+ \le 1-\frac1{8\cdot33^2}<1-\frac1{12k}\le\norm P_0 .
+\]
+Here $\sin x\ge2x/\pi$ on $[0,\pi/2]$; the estimate includes modes not coprime to $33$. The Fourier blocks form an orthogonal direct sum, so the actual singular gap is unchanged. Since $F_t(H)=XI$, \eqref{eq:D1}, \eqref{eq:D7} and \eqref{eq:D10} now give the quantum assertion of Theorem~\ref{thm:graph}.
+
+Keep the graph, stationary law, dimension and observation times fixed. Assign instead the projector onto the basis vector indexed by the first coordinate of $y_{\cl}$. Its mean is again $I/d$. A first hit of a basis index can occur only initially or after a comparison update, whose stationary trigger probability is $16/(12k)$ per transition. Given the port and arc schedule, the independent initial comparison coordinate is uniform and every subsequent action on it is a fixed permutation. Thus after any scheduled update the specified index has probability $1/d$, without conditioning on previous misses. A union bound and Lemma~\ref{lem:hitting} give
+\[
+ \frac g2 I\preceq R_t^{\cl}/X\preceq
+ \left[\frac1t+\frac{t-1}{t}\frac{16}{12k}\right]I\preceq\frac2k I .
+\]
+This proves Theorem~\ref{thm:graph}. In particular $1000/k^2\le1000\cdot2^{36}g^2$ and $2/k\le2^{19}g$ by the lower side of \eqref{eq:D7}.
+
+\section{Scope and open questions}\label{sec:scope}
+The sharp coefficient concerns a specified pass instrument and a stationary label process. The constant-degree example is a statement about the label graph, not the locality or gate cost of its rank-one tests. Its parameter range is an existence regime, not a proposed experimental scale. Two questions remain even in this model. Can a reversible simple undirected walk of fixed degree realize the same separation through $t=d$? What is the sharp leading constant under a fixed-degree constraint?
+
+\paragraph{LIFT27-003 (PARTIAL / OPEN).}
+The full iterative Dinur-style quantum gap amplification problem remains open. A bound for one sequence on a fixed register does not provide a reduction whose output can serve as the next input. In particular it does not establish a common decoding map, control completeness losses under repeated composition, or reset locality, degree and alphabet size while retaining a net gain.
+
+\appendix
+\section{Sharp limits with polynomially many labels}\label{app:power}
+Here we trade bounded degree for sharp constants. In \eqref{eq:D5} set $h=L=1$ and take $k\ge2$. The number of labels is at most $2^k q^{(3k+1)^2}\le d^{17}$. A microstep $B$ chooses one of the $3k$ ranks uniformly, refreshes it and, if active, independently resamples its sign. The constant sign mode obeys \eqref{eq:D4}; in any nonempty sign mode at least one rank term vanishes. Thus $\norm B_0\le b$, where
+\[
+ a=1-1/(3k),\qquad b=1-(1-2s_q)/(3k) .
+\]
+For $0<\rho<1$, take the least $m\ge1$ with $b^m\le\rho$. Between observations apply $B^m$ and multiply every active sign by a fixed $\tau\in\{1,-1\}$. This flip commutes with $B$ and preserves the law. A specified slot, or a specified pair, is untouched with respective probabilities $p_0=a^m$ and $p_2=(1-2/(3k))^m\le p_0^2$. A single sign has eigenvalue $\tau p_0$, so the centered norm lies between $p_0$ and $b^m$. By minimality and $m b^{m-1}\le\sum_{i=0}^{m-1}b^i$,
+\[
+ 0\le\rho-p_0\le 1-b+m(b-a)b^{m-1}\le1-b+\frac{2s_q}{1-2s_q} .
+\]
+Thus $p_0\to\rho$ as both $k,q\to\infty$. For $\rho=0$ take independent whole labels, with $p_0=p_2=0$.
+
+Given the past and the preceding pass vector $u$, let $a_0=\sqrt\lambda u_0$ and $G_j=w_j^*u$ for the preceding slot vectors. Then $\sum_jG_j=-a_0$. Untouched slots retain their values up to $\tau$. Conditional on the microstep schedule and new flags, touched slots have independent unbiased final signs. The new overlap therefore has conditional mean $(1-\tau p_0)a_0$ given the past. Expanding the covariance of the untouched indicators, their contribution to the variance is
+\[
+ (p_0-p_2)\sum_j|G_j|^2+(p_2-p_0^2)|a_0|^2 .
+\]
+The touched contribution is at most $(1-p_0)\alpha\norm{u_{\tail}}^2$ and the cross term is zero. Since $\sum_j|G_j|^2\le\alpha\norm{u_{\tail}}^2$, the total variance is at most $\alpha\norm{u_{\tail}}^2$. The same estimate holds for independent labels. For input $e_0$, \eqref{eq:D1} at time $i-1$ bounds the expected conditional variance:
+\[
+ V_i\le\alpha\E\norm{u_i-e_0}^2\le\frac{4(i-1)\lambda}{k[1+(i-1)\lambda]} .
+\]
+The recurrence \eqref{eq:D3} holds with this $V_i$ in place of the sign noise and $\delta=1-\tau p_0$. At fixed $t\ge2$, $\max_{2\le i\le t}V_i/\lambda\to0$ as $k,q\to\infty$. With $\lambda=1/d$ this gives \eqref{eq:C4} for $p=\tau\rho$; with $\lambda=1/t$ and $\tau=1$ it gives the truncation limit. Only afterwards do we let $t$ grow. Thus the sharp constants survive on polynomial label spaces, but this variance estimate does not prove a fixed-degree result at $t=d$.
+
+\section{An unordered soft OR}\label{app:soft}
+Let $Y=\sum_i H_{x_i}$, $T=tH$ and $f(s)=s/(1+s)$. Suppose the marginals agree and $\E|\sum_i z(x_i)|^2\le\beta t\E|z|^2$ for every centered scalar $z$, with $0\le\beta\le t$. Applying this to each coordinate of $(H_x-H)v$ and using $H_x^2\preceq H_x$ yields $\E Y^2\preceq T^2+\beta(T-T^2/t)$. No products at different times have been commuted. Spectral calculus gives the positive semidefinite blocks
+\[
+ \begin{pmatrix} f(Y)&Y\\Y&Y+Y^2\end{pmatrix},\qquad
+ \begin{pmatrix}(I+Y)^{-1}&I\\I&I+Y\end{pmatrix} .
+\]
+Average, enlarge the first lower-right block by the second-moment bound, and take Schur complements on the support of $T$. On the kernel all effects vanish almost surely. We obtain
+\[
+ T[(1+\beta)I+(1-\beta/t)T]^{-1}\preceq\E f(Y)\preceq f(T) .
+\]
+For $t>1$ and a positive divisor $n$ of $t$, select $t/n$ distinct labels uniformly from $t$ labels, repeat each $n$ times and shuffle. The count covariance has diagonal $n-1$ and off-diagonal $-(n-1)/(t-1)$, hence $\beta=t(n-1)/(t-1)$. With one rejecting label, $T=1$, $Y\in\{0,n\}$ and $\E f(Y)=1/(n+1)$ attains the lower bound. This unordered statistic is not the ordered rejection $R_t$.
+
+\newpage
+\section{An exact Laplacian gap from the eight moves}\label{app:graph}
+For each integer $m\ge1$, attach a $\Z_{32}$ coordinate to $\Z_m^2$ and use all $32$ offsets once, counting the zero-offset loop once in the adjacency matrix. Pair offsets $1,\ldots,4$ with the four forward moves and their negatives with the inverses; all other offsets leave the base unchanged. The zero color mode has adjacency $24I+A_8$. In each other mode the sum of all scalar phases vanishes, and the eight replacements have norm at most $2$ each after subtraction of the identity. Thus these modes have norm at most $16$, while Lemma~\ref{lem:shear} bounds the centered zero mode by $32-1/16$ from above.
+
+Take the Cartesian product with the cycle $C_{64}$, adding adjacencies. The degree is $34$ and the spectrum is bounded below by $-18$. Put $\delta_{64}=2-2\cos(\pi/32)$. For the map $x\mapsto x^2-2$, the first three iterates of $127/64$ and $255/128$ are positive, and the fourth iterates are respectively negative and positive. On this increasing branch the fourth iterate vanishes at $2\cos(\pi/32)$ by angle doubling. Thus $1/128<\delta_{64}<1/64<1/16$, so the second adjacency eigenvalue is exactly $34-\delta_{64}$.
+
+Finally take the bipartite double cover, joining each move from the left copy to its image on the right. Each offset and each cycle step gives a matching with distinct images, including the zero offset. This is a simple bipartite graph $F_m$ on $4096m^2$ vertices. The cover adds the negatives of the old eigenvalues, which cannot displace the second one by the lower spectral bound. For the normalized Laplacian $\mathcal L$ and all integers $\ell,m\ge1$,
+\[
+ \lambda_2(\mathcal L(F_m))=\delta_{64}/34,\qquad
+ \lambda_2(\mathcal L(F_\ell\mathbin{\square} F_m))=\delta_{64}/68 .
+\]
+Indeed the unnormalized Laplacians add in the Cartesian product. The double cover itself has a transition eigenvalue $-1$ and hence zero singular gap. Only the lazy eight-move walk is used in Theorem~\ref{thm:graph}.
+
+\section*{Verification and disclosure}
+The accompanying \texttt{verify\_paper.py} checks finite instances and algebraic identities using exact arithmetic. It does not enumerate the large graphs or replace the proofs of the uniform bounds and limits. AI assistance was used in developing and checking arguments, drafting the text, and writing the verification code. Not formalized in Lean 4.
+
+\noindent This review preprint has not been externally peer reviewed.
+
+\bibliographystyle{plain}
+\bibliography{citation}
+\end{document}
