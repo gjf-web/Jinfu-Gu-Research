@@ -1,0 +1,609 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[hmargin=27mm,top=27mm,bottom=28mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,hypertexnames=false,pdfauthor={Jinfu Gu},pdftitle={Ground-state overlap and low-energy bands in three-dimensional Coulomb systems}]{hyperref}
+\author{Jinfu Gu}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Ground-state overlap and low-energy bands in Coulomb systems}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt plus 0.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\hc}{\mathrm{hc}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dg}{\mathrm d\Gamma}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\bad}{\mathcal J}
+\newcommand{\at}{\mathrm{at}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries Ground-state overlap and low-energy bands\\[3pt]
+   in three-dimensional Coulomb systems\par}
+  \makeatletter
+  \vspace{0.5em}{\large\@author\par}
+  \makeatother
+  \vspace{0.5em}
+  {\small This review preprint has not been externally peer reviewed. Not formalized in Lean 4.\par
+  AI assisted in developing and checking arguments, drafting text, and writing verification code.\par}
+\end{center}
+\begin{abstract}
+How much weight can a fermionic trial state have at the spectral bottom if its mean energy exceeds the ground energy by a fixed amount per electron? For regular Slater determinants and products of correlated states on bounded sets of modes, we give a ground-state weight bound with exponent proportional to $N^{1/3}$ times a squared relative energy error capped at one. In particular, inverse-polynomial weight forces a mean energy error of order at most $N^{5/6}\sqrt{\log N}$ when the ground energy has a linear upper bound. The proof controls Coulomb fluctuations by lifting pairs of odd local transitions to a hard-core subspace of a free Fock space. For neutral helium arrays with sufficiently large fixed minimum separation we obtain a different conclusion: every Slater determinant has exponentially small projection onto an entire spectral band of extensive width. Here finite-mode observables detect atomic correlation, and cancellation on each spatial box controls the long-range interaction. Neither result assumes a spectral gap for the molecular Hamiltonian.
+\end{abstract}
+
+\section{Two overlap estimates}
+
+Ground-state weight enters algorithms that use a guiding state, whereas the variational principle tests the first moment of its spectral measure. The two quantities need not track one another. This distinction matters both for the complexity of guided energy estimation \cite{GLG} and for the choice and preparation of trial states in quantum chemistry \cite{Lee,Fomichev}. We study it for the Coulomb operator itself. Our first estimate starts with a specified guide and bounds its weight in terms of its energy error. Our second identifies systems in which an entire class of guides misses the low-energy spectrum, irrespective of the regularity of their orbitals.
+
+In atomic units let $\HH=L^2(\R^3;\C^2)$ and take the fixed-nuclei Hamiltonian on $\bigwedge^N\HH$,
+\[
+ H=\sum_{a=1}^N\left(-\tfrac12\Delta_a-\sum_I\frac{Z_I}{|x_a-R_I|}\right)
+    +\sum_{a<b}\frac{1}{|x_a-x_b|}+\sum_{I<J}\frac{Z_I Z_J}{|R_I-R_J|}.
+\]
+We use its lower bounded $H^1$ form. There are at most $C_{\rm nuc}N$ nuclei, $1\le Z_I\le Z_{\max}$, and $|R_I-R_J|\ge d_0>0$ for $I\ne J$. Theorem~\ref{thm:weight} also allows restriction of the form to the full $N$th exterior power of a finite-dimensional orbital space in $H^1$. In either setting put
+\[
+ E_0=\inf\sigma(H),\qquad P_0=\one_{\{E_0\}}(H),\qquad
+ E_G=\av{H}_G,\quad d_G=E_G-E_0,\quad p_G=\|P_0G\|^2
+\]
+for a normalized form vector $G$. Thus $p_G$ counts all ground states and is zero if the bottom is not an eigenvalue. Exterior products on orthogonal factors are normalized so that products of unit vectors have norm one.
+
+\subsection{Regular determinants and cell products}
+Let $P$ be a one-particle projection of rank at most $C_{\rm ref}N$. Require an orthonormal basis $u_a\in H^2$ of its range satisfying
+\begin{equation}
+ \rho_P(x)=\sum_{a,\sigma}|u_a(x,\sigma)|^2,\qquad
+ \|\rho_P\|_\infty\le C_{\rm ref},\qquad
+ \sum_a\|(-\Delta/2)u_a\|_2^2\le C_{\rm ref}N .
+ \tag{1}\label{eq:reg}
+\end{equation}
+Both bounds are basis independent. For a determinant, $P$ is the projection onto its occupied orbitals. We identify a projection with its range when specifying a space.
+
+More generally, decompose $P=\bigoplus_{i=1}^m P_i$ orthogonally, with $1\le\dim P_i\le d$ for fixed $d$, and take
+\[
+ \phi_i\in\bigwedge^{n_i^0}P_i,\qquad \|\phi_i\|=1,\qquad
+ \sum_i n_i^0=N,\qquad G=\bigwedge_{i=1}^m\phi_i .
+\]
+A cell is a set of modes, not a region of space. Fillings can be odd and the $\phi_i$ need not be decomposable. In this extension \eqref{eq:reg} concerns \emph{all} reference modes, not just the density of $G$.
+
+\begin{theorem}[Ground-state weight, B1+]\label{thm:weight}
+For every single Slater determinant satisfying \eqref{eq:reg}, and for every cell product as above, there are uniform $C_0,c>0$ such that $E_G+C_0N\ge N$ and
+\begin{equation}
+ p_G\le 2\exp\!\left[-cN^{1/3}\min\!\left\{1,
+                 \frac{d_G^2}{(E_G+C_0N)^2}\right\}\right].
+ \tag{2}\label{eq:weight}
+\end{equation}
+This holds in the continuum and in every finite orbital space as above containing $P$. The constants depend only on the nuclear bounds, $C_{\rm ref}$ and $d$. If also $E_0\le C_1N$ and $\log(2/p_G)=o(N^{1/3})$, then, for all sufficiently large $N$,
+\begin{equation}
+ d_G\le C_2 N^{5/6}\sqrt{\log(2/p_G)} .
+ \tag{3}\label{eq:inverse}
+\end{equation}
+Here $C_2$ may also depend on $C_1$. Under the same linear upper bound, $d_G\ge aN$ for fixed $a>0$ implies $p_G\le 2\exp(-c_aN^{1/3})$.
+\end{theorem}
+
+The determinant case has $d=1$, $n_i^0=1$. For neutral systems with integer nuclear charges the linear upper bound holds in the continuum: put $Z_I$ orthonormal smooth radial orbitals with spin in a ball of radius $d_0/4$ about each nucleus. Within-ball costs are uniformly bounded. Between balls the direct interaction vanishes by spherical neutrality and the exchange terms vanish by disjointness. A restricted orbital space need not contain such a trial state.
+
+\subsection{An entire spectral band}
+\begin{theorem}[Helium arrays]\label{thm:band}
+There exist absolute constants $D_*,\tau,c,C>0$ with the following property. Place $n$ nuclei of charge two anywhere in $\R^3$ at pairwise distances at least $D_*$ and take $N=2n$. For the full continuum Hamiltonian and every normalized Slater determinant $F_0\in\bigwedge^{2n}\HH$,
+\begin{equation}
+ \|\calP F_0\|\le C\e^{-cn},\qquad
+ \calP=\one_{[E_0,E_0+\tau n]}(H).
+ \tag{H1}\label{eq:H1}
+\end{equation}
+Consequently any normalized configuration-interaction expansion $\Psi=\sum_j c_j F_j$ in normalized determinants, with $\sum_j|c_j|$ polynomially bounded in $n$, has variational error at least $\tau n(1-o(1))$ whenever $\Psi$ is in the form domain.
+\end{theorem}
+
+The separation threshold is fixed independently of $n$; we do not give a practical numerical value. The estimate is for a projection \emph{norm}, so the weight is at most $C^2\e^{-2cn}$. No uniform molecular gap, or even a ground eigenvector, is required. There is no assumption \eqref{eq:reg} in this theorem.
+
+The proofs use different counts. For Theorem~\ref{thm:weight}, zero defects specify the guide uniquely. A weak eigenvalue equation propagates a bound through successive defect sectors. For Theorem~\ref{thm:band}, local tests look only at a few modes in each atom. A low count then leaves many modes unrestricted. We prove opposite exponential tails for this count on determinants and on the range of $\calP$.
+
+\section{The energy scale and short-range transitions}
+\label{sec:short}
+We use $[A,B]=AB-BA$ and inner products linear in the second argument. Write $a(u)=\int\overline{u(x)}a_x\dd x$ for annihilation; a field coordinate includes the spin sum unless spin is displayed. The canonical anticommutation relations (CAR) are $\{a(u),a^\dagger(v)\}=\langle u,v\rangle$ and $\{a(u),a(v)\}=0$. We write $\dg(f)$ for the sum of a one-particle operator over particles. Constants denoted by $C$ may increase between estimates.
+
+\subsection{A count preserved by the unbounded part}
+Write $\FF(V)=\bigoplus_{j\ge0}\bigwedge^j V$. We order Fock factors by cell, with $Q$ last; interchanging two factors of particle numbers $r,t$ gives the sign $(-1)^{rt}$. On $\FF(P_i)$ let $L_i=\proj{\phi_i}$, extended by the identity elsewhere, and put
+\[
+ J_i=1-L_i,\qquad Q=1-P,\qquad J=\sum_i J_i+\dg(Q),\qquad
+ \Pi_k=\one_{\{J\le k\}}.
+\]
+The local projections are even. In particular $L_i$ tests the filling as well as the state within that filling. In the $N$-particle sector $\Pi_0=\proj{G}$. Each field changes at most one cell or changes the number of particles in $Q$ by one. Thus $H$ has bandwidth at most four in $J$: its form between sectors with counts differing by more than four vanishes. This follows by splitting the fields into cells and $Q$ in the one- and two-body forms.
+
+All counting projections preserve the form domain. Indeed finite-mode matrix units are polynomials in creation and annihilation, using the local empty projection $\prod_a(1-a_a^\dagger a_a)$. Insertion of an $H^1$ mode and integration against it preserve $H^1$ on fixed particle components, by differentiating in the remaining coordinates. Also $\dg(Q)=N-\dg(P)$ there, and the spectral projections of the count are polynomials in it. These arguments apply on an active space containing $P$. Field identities below can first be tested on smooth form cores and then extended by continuity; $Q$ fields in a restricted form may be taken in the active complement. We will explicitly use the full complement for a square of a multiplier.
+
+\subsection{Splitting the interaction}
+For $R\ge1$ write the Coulomb kernel as $S+F$, where
+\[
+ S(r)=\frac{\e^{-r/R}}r,\qquad F(r)=\frac{1-\e^{-r/R}}r,\qquad F(0)=R^{-1}.
+\]
+Use both kernels for all charge pairs, writing $H=H_S+H_F$ with the kinetic energy in $H_S$. Their convolution multipliers are $4\pi/(|\xi|^2+R^{-2})$ and $4\pi/|\xi|^2$ minus this multiplier, respectively, by radial integration. Both are positive. For a signed measure $m$ write $\|m\|_F^2=\iint F(|x-y|)\dd m(x)\dd m(y)$. With $\rho_G$ the spin-summed particle density, set
+\[
+ m_G=\rho_G\dd x-\sum_I Z_I\delta_{R_I},\qquad B=\tfrac12\|m_G\|_F^2 .
+\]
+We claim, uniformly in $R$, that
+\begin{equation}
+ N+B\le E_G+C_0N .\tag{4}\label{eq:scale}
+\end{equation}
+For each configuration, $H_F$ is half the squared $F$-norm of the point charges with signs, less $(N+\sum_I Z_I^2)/(2R)$. Taking the mean gives at least $B-CN$ by positivity.
+
+For the short-range part replace every charge by its surface average on a sphere of fixed radius $0<a<d_0/4$. For the probability measure $\sigma_a$ on that sphere and $f_a=\sinh(a/R)/(a/R)$, angular integration gives
+\[
+ (\sigma_a*S)(s)=
+ \begin{cases}
+ f_a S(s),&s\ge a,\\[2pt]
+ \e^{-a/R}\sinh(s/R)/(as/R),&0<s<a.
+ \end{cases}
+\]
+Inside, the difference from the exterior formula, in the order exterior minus interior and multiplied by $as/R$, is
+\[
+ \e^{-s/R}\sinh(a/R)-\e^{-a/R}\sinh(s/R)=\sinh((a-s)/R)\ge0 .
+\]
+A second averaging gives $\sigma_a*\sigma_a*S\le f_a^2 S$ with equality for $s\ge2a$. Thus the original repulsions dominate the smeared ones \emph{divided by} $f_a^2$. For attractions the same comparison costs at most the original absolute attraction inside $2a$. The smeared total quadratic form is nonnegative and its self-energies cost $O(N)$ since $S\le1/r$. Define $\gamma_\psi$ by $\langle u,\gamma_\psi v\rangle=\av{a^\dagger(v)a(u)}_\psi$. By the CAR, $0\le\gamma_G\le P$, so $\rho_G\le\rho_P$. The remaining loss at each nucleus is bounded by $C\int_{|x|<2a}|x|^{-1}\dd x$. Adding the nonnegative kinetic energy and increasing $C_0$ proves \eqref{eq:scale} without assuming $E_G=O(N)$.
+
+\subsection{Virtual particles and one-body rows}
+Put $U(x)=\sum_I Z_I S(|x-R_I|)$ and $h=-\Delta/2-U$. Outside disjoint small nuclear balls, or after removing the local singularity in each ball, $U\le CR^2$. Indeed a shell of fixed thickness and index $j$ contains at most $C(j+1)^2$ nuclei by packing; summing the Yukawa bound gives the assertion. For the singularities use cutoffs equal to one on the balls and supported in slightly larger disjoint balls. Hardy's inequality $\|v/r\|_2\le2\|\nabla v\|_2$, obtained by integrating $\operatorname{div}(x/r^2)=1/r^2$, and Cauchy--Schwarz bound their summed attraction by $\eps\|\nabla v\|_2^2+C_\eps\|v\|_2^2$. The same estimate in relative coordinates gives the usual form continuity for pairs. By \eqref{eq:reg} and local integrability of $r^{-2}$,
+\[
+ h\ge-CR^2,\qquad \|hP\|_{\HS}\le C\sqrt N R^2 .
+\]
+In the second inequality the squared local singularities contribute only $O(N)$ after integration against $\rho_P$.
+
+Let $c_x,b_x$ be annihilation fields on $P,Q$, respectively. Separate the form
+\[
+ A_R=\dg(QhQ)+\tfrac12\iint S(|x-y|)b_x^\dagger b_y^\dagger b_y b_x\dd x\dd y .
+\]
+It preserves $J$, vanishes on $G$, and is bounded below by $-CkR^2$ on $\ran\Pi_k$. We use positivity, not an operator norm, for its pair term. Below a norm of a compressed form denotes the norm of its bounded extension on that subspace.
+
+For a unit $\psi\in\ran\Pi_k$ write $\delta_i=\|J_i\psi\|$; then $\sum_i\delta_i^2\le k$. For a basis mode $u_a\in P_i$ and any unit $v$, the compression of $a_a^\dagger a(v)$ by $L_i$ is its guide mean times $L_i$: the outside part changes the filling and the inside part compresses to a scalar. After subtraction of the mean the operator has norm at most two and zero good-to-good block. Splitting first the input, then the output, gives an expectation bound $4\delta_i$. Taking the supremum over $v$ and summing the squared row norms yields
+\[
+ \|P(\gamma_\psi-\gamma_G)\|_{\HS}\le C\sqrt k .
+\]
+Hence the one-body deviation with the $QQ$ block removed costs at most $C\sqrt k\|hP\|_{\HS}$ by Hilbert--Schmidt duality. Including that block for a bounded real multiplier $v$ gives
+\begin{equation}
+ \big|\av{\dg(v)}_\psi-\av{\dg(v)}_G\big|
+ \le C\sqrt{k}\,\|vP\|_{\HS}+k\|v\|_\infty .\tag{5}\label{eq:row}
+\end{equation}
+
+\subsection{Three projected fields}
+\begin{lemma}[Short-range compression]\label{lem:short}
+For fixed spins on the fields at $x$ and $x+t$, put $C_x=c_{x+t}^\dagger c_{x+t}c_x$. Uniformly in $t\in\R^3$,
+\[
+ \left\|\int\overline{u(x)}C_x\dd x\right\|\le C\|u\|_2 .
+\]
+For $0\le k\le N$ this implies the following short-range bound:
+\begin{equation}
+ \|\Pi_k(H_S-\av{H_S}_G-A_R)\Pi_k\|
+ \le C\left[R^2\sqrt{N(k+1)}+(k+1)\sqrt{NR}\right].\tag{6}\label{eq:short}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $Z=\int\bar u C$. Here $\|c_x\|\le\sqrt{\rho_P(x)}$; no such assertion is made for the unprojected field. Expand $\{C_x,C_y^\dagger\}$ by moving only letters of one group past the other. The term without contractions cancels after nine transpositions. Every remaining term has the form $K(x,y)B_x D_y$, with two uniformly bounded strings in their original internal order. The kernel is a product of one, two or three cross contractions, each a spin component of $P(x+s,y+s')$ or its transposed or conjugated version, $s,s'\in\{0,t\}$.
+
+With just one contraction the integral operator has norm at most one: translations and spin embeddings or restrictions flank a projection. We do not take the absolute value of this kernel. With two or more contractions, use Cauchy--Schwarz on two factors in each row and column, since $\int|P_{\sigma\tau}(x,y)|^2\dd y\le\rho_P(x)$ and likewise for columns. Extra factors are bounded pointwise, so the absolute Schur test applies. In a unit vector $w$ the strings give $B_x^*w$ and $D_yw$ on the two sides of the inner product. The same kernel bounds hold on vector-valued $L^2$. Thus $\|Z\|^2\le\|\{Z,Z^*\}\|\le C\|u\|_2^2$, first with compact support and then by extension. This works also at coincident positions.
+
+For the pure reference interaction $V=\frac12\iint S(|x-y|)c_x^\dagger c_y^\dagger c_y c_x\dd x\dd y$, the CAR give $[a(u),V]$ for $u\in P$ by integrating these triples with $y=x+t$ against $S(|t|)$. Since $\int S=4\pi R^2$, the commutator and its adjoint have norm at most $CR^2\|u\|_2$.
+
+To use this bound without a determinant assumption, move cell $i$ first by the fermionic permutation, take its $\phi_i$ matrix element, and restore the identity there. Denote this contraction on even operators by $\mathcal E_i$. The maps commute: in a product of locally parity-homogeneous factors a local odd factor has zero mean, while an even factor crosses the others without a sign. This does not require even filling. In the first factor every local matrix unit is a fixed-length CAR polynomial, with bounds depending only on $d$. The product rule therefore gives $\sup_{U_i}\|[V,U_i]\|\le C_d R^2$ for local unitaries. Averaging their conjugations replaces that factor by its normalized trace times the identity. The map $1-\mathcal E_i$ kills the average and has norm at most two, so $\|(1-\mathcal E_i)V\|\le C_d R^2$. Now
+\[
+ V-\av{V}_G=\sum_i \mathcal E_1\cdots\mathcal E_{i-1}(1-\mathcal E_i)V .
+\]
+Each summand compresses to zero between two $L_i$'s. Its expectation costs at most $CR^2\delta_i$; summation gives $CR^2\sqrt{Nk}$.
+
+Finally expand the $S$-weighted square of $(c_y+b_y)(c_x+b_x)\psi$. The squared norms of the $cc$ and $cb+bc$ parts are at most $CNR^2$ and $CkR^2$, respectively, by $\|S*\rho_P\|_\infty\le CR^2$ and $\int\|b_x\psi\|^2\dd x\le k$. Use Cauchy--Schwarz between these parts. The $bb$ square is in $A_R$. For a cross term with $c_y d_x$, $d=c$ or $b$ (interchanging $x,y$ if needed), move $b_y$ to the opposite side. For $v_y=S(|x-y|)c_y d_x\psi$,
+\[
+ \left\|\int b_y^\dagger v_y\dd y\right\|^2\le(k+1)\int\|v_y\|^2\dd y.
+\]
+Indeed the output has at most $k+1$ virtual particles; test against that sector and use the integrated annihilation norm. Since $\|S^2*\rho_P\|_\infty\le CR$, pairing with $b_x\psi$ and integrating in $x$ costs at most $C\sqrt{k(k+1)Rn_d}$, where $n_d=\int\|d_x\psi\|^2\dd x\le N$. Combining the bounds with the one-body rows proves \eqref{eq:short} by the quadratic form characterization of the norm.
+\end{proof}
+
+\section{Coulomb fluctuations and the hard-core lift}
+\label{sec:long}
+For $f_\lambda$ take $\cos(\xi\cdot x)$ and $\sin(\xi\cdot x)$ with measure the convolution multiplier of $F$ times $\dd\xi/(2\pi)^3$. Sums over these real features include integration; operator identities are understood in matrix elements. Thus
+\[
+ F(|x-y|)=\sum_\lambda f_\lambda(x)f_\lambda(y),\qquad
+ \sum_\lambda f_\lambda(x)^2=1/R,\qquad \sum_\lambda\|f_\lambda\|_\infty^2\le 2/R .
+\]
+Define $D_\lambda=\dg(f_\lambda)-\sum_I Z_I f_\lambda(R_I)$, $m_\lambda=\av{D_\lambda}_G$. Then $\sum m_\lambda^2=2B$ and $H_F=\frac12\sum D_\lambda^2-(N+\sum_I Z_I^2)/(2R)$. In a Galerkin calculation the square is formed \emph{before} compression, since a multiplier can leave the active space.
+
+Set $\rho=\rho_P$ and $M=\|F*\rho\|_\infty\le CN^{2/3}$, by using $\|\rho\|_\infty$ within radius $N^{1/3}$ and $\|\rho\|_1=O(N)$ outside. For any Hilbert-space-valued $z$,
+\begin{equation}
+ \sum_\lambda\left\|\int f_\lambda(x)\sqrt{\rho(x)}z(x)\dd x\right\|^2
+ \le M\int\|z(x)\|^2\dd x .\tag{7}\label{eq:schur}
+\end{equation}
+Indeed, in the double integral bound $2\sqrt{\rho(x)\rho(y)}\|z(x)\|\|z(y)\|$ by $\rho(y)\|z(x)\|^2+\rho(x)\|z(y)\|^2$. In particular, duality and pointwise Cauchy--Schwarz for $v=\sum_\lambda m_\lambda f_\lambda$ give
+\[
+ \|vP\|_{\HS}^2=\int |v|^2\rho\le 2BM,\qquad \|v\|_\infty\le\sqrt{2B/R} .
+\]
+
+\subsection{Odd transitions in a fixed spectator sector}
+Temporarily adjoin finitely many orthonormal modes of $Q$ as one-mode cells with reference the physical vacuum. Write $g_i=\phi_i$ on the original cells and $g_i$ for this vacuum on the new ones. Then $J$ is just the number of cells off reference. For a field $b=a_{i\mu}$ or $a_{i\mu}^\dagger$ in cell $i$ write
+\[
+ b^-=L_i bJ_i,\qquad b^+=J_i bL_i,\qquad b^0=J_i bJ_i .
+\]
+These three odd blocks sum to $b$ since $L_i bL_i=0$; blocks in distinct cells anticommute. For bounded real $f$ let $M_{ij}=(\langle u_{i\mu},f u_{j\nu}\rangle)_{\mu\nu}$. The part of $\dg(f)$ lowering twice is
+\[
+ A(f)=\sum_{i\ne j}\sum_{\mu,\nu}(M_{ij})_{\mu\nu}
+ (a_{i\mu}^\dagger)^-(a_{j\nu})^- .
+\]
+The double raise is $A(f)^\dagger$. The local matrix units in this expression are not free fermion operators.
+
+\begin{lemma}[Hard-core double raising]\label{lem:lift}
+For every vector $\psi$ in the finite-mode space,
+\[
+ \|A(f)^\dagger\psi\|^2\le\|A(f)\psi\|^2+2\|fP\|_{\HS}^2\|\psi\|^2 .
+\]
+The constant does not depend on the number of spectator sectors or on the cell dimensions.
+\end{lemma}
+\begin{proof}
+Choose local number bases consisting of $g_i$, its same-parity orthogonal complement, and opposite-parity labels $s$. Fix the cells in the second class and their labels, calling this specification $S_0$. Both raising and lowering blocks vanish there; other cells read only their parity. Thus the two operators respect this orthogonal direct sum. In each remaining cell use one auxiliary mode $(i,s)$ per opposite-parity label. Map the ordered cell basis isometrically by $U_{S_0}$ to the hard-core space with at most one occupied auxiliary mode per cell, in cell-major order. Denote its projection by $P_{\hc}$. A reference cell maps to no occupation. If $m_j$ is the auxiliary occupation, zero also at spectators, the physical sign before cell $i$ is
+\[
+ (-1)^{\sum_{j<i} n_j^{\rm actual}}=\sigma_i(-1)^{\sum_{j<i}m_j},
+ \qquad \sigma_i=(-1)^{\sum_{j<i}n_j^0} .
+\]
+Spectators retain their reference parity in $\sigma_i$. At a nonzero removal of label $s$, earlier modes within its cell are empty. The graded matrix unit $\ket{g_i}\!\bra{s}$ is therefore $\sigma_i d_{is}$ on this space, with $d$ the free auxiliary annihilators.
+
+Use the local (ungraded between cells) matrices
+\[
+ R_i^+(s,\mu)=\bra{g_i}a_{i\mu}^\dagger\ket{s},\qquad
+ R_i^-(s,\mu)=\bra{g_i}a_{i\mu}\ket{s},\qquad
+ C_{ij}=R_i^+ M_{ij}(R_j^-)^t .
+\]
+Both $R_i^\pm$ are contractions: the squared norm on a coefficient column is a sum of squared matrix elements of one linear field, bounded by the squared norm of its adjoint on $g_i$ and hence by the squared column norm. Also $R_i^+=0$ on virtual cells. For $A_*=\sum_{a<b}\beta_{ab}d_b d_a$ the block of coefficients for $i<j$ is
+\[
+ \boxed{\beta_{ij}=\sigma_i\sigma_j(C_{ji}^{t}-C_{ij})} .
+\]
+The transpose is not an adjoint; the minus sign comes from reversing $d_i d_j$. Set same-cell blocks to zero and omit spectators. In every sector,
+\[
+ \sum_{a<b}|\beta_{ab}|^2
+ \le 2\sum_{i\,\mathrm{reference}}\sum_{j\ne i}\|M_{ij}\|_{\HS}^2
+ \le 2\|fP\|_{\HS}^2 .
+\]
+Here the last step uses Bessel's inequality and $f=f^*$. Extend $\beta$ by antisymmetry. On the \emph{free} Fock space the CAR yield
+\[
+ [A_*,A_*^\dagger]=\sum_{a<b}|\beta_{ab}|^2 I-\sum_a B_a^\dagger B_a,
+ \qquad B_a=\sum_b\beta_{ab}d_b .
+\]
+Indeed in $[d_b d_a,d_c^\dagger d_d^\dagger]$ the quartic terms cancel, the scalar is $\delta_{ac}\delta_{bd}-\delta_{ad}\delta_{bc}$, and the single contractions are
+\[
+ -\delta_{ac}d_d^\dagger d_b+\delta_{ad}d_c^\dagger d_b
+ +\delta_{bc}d_d^\dagger d_a-\delta_{bd}d_c^\dagger d_a .
+\]
+The hard-core space is invariant under $A_*$, not generally under $A_*^\dagger$. In fact $U_{S_0}A(f)\psi_{S_0}=A_*U_{S_0}\psi_{S_0}$, so taking adjoints gives a compression. With $w=U_{S_0}\psi_{S_0}$,
+\[
+ \|A(f)^\dagger\psi_{S_0}\|^2=\|P_{\hc}A_*^\dagger w\|^2
+ \le\|A_*w\|^2+\sum_{a<b}|\beta_{ab}|^2\|w\|^2-\sum_a\|B_aw\|^2 .
+\]
+Sum over $S_0$ using $\sum_{S_0}\|U_{S_0}\psi_{S_0}\|^2=\|\psi\|^2$, not a count of sectors. Each nonzero pair preserves physical total number, so the argument restricts to fixed $N$.
+\end{proof}
+
+\subsection{The fluctuation estimate}
+\begin{lemma}\label{lem:variance}
+For every unit vector $\psi\in\ran\Pi_k$,
+\begin{equation}
+ \sum_\lambda\|(D_\lambda-m_\lambda)\psi\|^2
+ \le C\left(\frac NR+Mk+\frac{k^2}{R}\right).
+ \tag{8}\label{eq:variance}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Work first with the finite extension just used. The nuclear constants cancel on centering. We bound a fixed number of types of terms in the centered $\dg(f)$ and then sum their squared norms over the features.
+
+\emph{Off-diagonal cell blocks other than double transitions.}
+Reordering two odd factors in distinct cells, each type has the form $\sum_{ab}T_{ab}U_a V_b$ with $U_a^\dagger$ and $V_b$ killing the local reference on the right. Indeed a lowering block can stand on the right, a raising block on the left, and a bad-to-bad block on either side. The coefficient matrix is the one-body matrix without its block diagonal, or a signed transpose, of norm at most $2\|f\|_\infty$. For a unit test vector $w$ we may restrict to $J\le k+2$. Then
+\[
+ \sum_b\|V_b\psi\|^2\le Ck,\qquad
+ \sum_a\|U_a^\dagger w\|^2\le C(k+2)
+\]
+since each cell contributes at most $d$ times its defect probability. Apply the matrix norm on vector-valued columns. The centered same-cell bad-to-bad parts, sandwiched by $J_i$ on each side, cost at most $Ck\|f\|_\infty$ since they preserve the count. Together these give $C(k^2+k)/R$ after squaring and summing.
+
+\emph{Same-cell transitions.} Write $Y(f)=\sum_i L_i\dg(P_i fP_i)J_i=\int f(x)y(x)\dd x$. Virtual cells contribute zero. With $\rho_i=\rho_{P_i}$, the norm of the local density is bounded by $C\rho_i(x)$, and
+\[
+ \|y(x)\psi\|\le C\sum_i\rho_i(x)\delta_i
+ \le C\sqrt{\rho(x)}\left(\sum_i\rho_i(x)\delta_i^2\right)^{1/2} .
+\]
+Since $\int\rho_i\le d$, \eqref{eq:schur} gives $\sum_\lambda\|Y(f_\lambda)\psi\|^2\le CMk$ (take the quotient by $\sqrt\rho$ to be zero where $\rho=0$). For the adjoint add the expectation of $[Y,Y^\dagger]$. Different cells commute here by evenness. The local commutator norms sum to at most $C\sum_i\|P_i fP_i\|_{\HS}^2$, costing $CN/R$ after summation because $\sum_\lambda\|f_\lambda P\|_{\HS}^2=\rank(P)/R$.
+
+\emph{Double lowering.} In the finite expansion of the fields,
+\[
+ A(f)=\int f(x)\sum_\sigma(a_{x\sigma}^\dagger)^-(a_{x\sigma})^-\dd x,
+\]
+where the superscript is applied mode by mode. Two lowerings in the same cell give zero. The left field contains no virtual modes. Its squared norm is bounded by the norm of its anticommutator with its adjoint, at most $C\rho(x)$: cross-cell anticommutators vanish and each cell has bounded dimension. For the right field, orthonormality gives
+\[
+ \int\sum_\sigma\|(a_{x\sigma})^-\psi\|^2\dd x
+ =\sum_{i,\mu}\|L_i a_{i\mu}J_i\psi\|^2\le Ck .
+\]
+Thus \eqref{eq:schur} bounds the double-lowering sum of squares by $CMk$.
+
+\emph{Double raising.} Lemma~\ref{lem:lift} adds at most $2\rank(P)/R$ to the preceding bound. Combining the four estimates by Cauchy--Schwarz proves \eqref{eq:variance}, since $k\le k^2$ for integer $k\ge1$.
+
+Take increasing finite virtual spaces dense in $Q$. For an input on finitely many modes the compressed one-body multipliers converge strongly and the feature integrals are dominated by $CN^2\|f_\lambda\|_\infty^2$. Finite-mode inputs in each count cutoff are dense there, so the estimate extends to the continuum. This also proves it for active-space inputs with the square taken in the full space.
+\end{proof}
+
+\section{Proof of Theorem 1}
+\label{sec:iterate}
+Write $W=H-E_G-A_R$. In the long-range square the term linear in $D_\lambda-m_\lambda$ is $\dg(v)-\av{\dg(v)}_G$, with $v$ from Section~\ref{sec:long}. Apply \eqref{eq:row} to this term and \eqref{eq:variance} to the quadratic remainder on both $\psi$ and $G$. Using \eqref{eq:short} gives, with $C_A$ from the lower bound on $A_R$,
+\begin{equation}
+\begin{aligned}
+ \|\Pi_k W\Pi_k\|+C_A kR^2\le C\big[&R^2\sqrt{N(k+1)}+(k+1)\sqrt{NR}+kR^2\\
+ &+N^{1/3}\sqrt{Bk}+k\sqrt{B/R}+N/R+N^{2/3}k+k^2/R\big].
+\end{aligned}\tag{9}\label{eq:budget}
+\end{equation}
+The linear term must be estimated separately: multiplying the square root of the entire fluctuation bound by $\sqrt{2B}$ would lose the desired scale.
+
+Balancing $R^2\sqrt N$ with $N/R$ gives $R=N^{1/6}$. For $k\le N^{1/3}$ each term on the right of \eqref{eq:budget} is at most $C(N+B)N^{-1/6}\sqrt{k+1}$. Indeed after division by this scale, use $B^b/(N+B)\le N^{b-1}$ for $b=0,1/2$ and $k+1\le2N^{1/3}$. The eight residual powers of $N$, in order, are
+\[
+ 0,\quad -1/12,\quad -1/3,\quad 0,\quad -1/4,\quad 0,\quad 0,\quad -1/2 .
+\]
+In particular $N^{2/3}k$ uses the endpoint of the window.
+
+Suppose $p_Gd_G>0$ and put $\Psi=P_0G/\sqrt{p_G}$. Test the weak eigenvalue equation against $\Pi_j\Psi$. As $A_R$ preserves $J$ and $W$ has bandwidth four,
+\[
+ d_G\|\Pi_j\Psi\|^2\le C_A jR^2\|\Pi_j\Psi\|^2+
+ |W(\Pi_j\Psi,\Pi_{j+4}\Psi)| .
+\]
+Cancel a norm when nonzero. Equations \eqref{eq:scale} and \eqref{eq:budget} give, for $j+4\le N^{1/3}$,
+\[
+ d_G\|\Pi_j\Psi\|\le C(E_G+C_0N)N^{-1/6}\sqrt{j+5}\,\|\Pi_{j+4}\Psi\| .
+\]
+Let $u=\min\{1,d_G/(E_G+C_0N)\}$, $t=c_*N^{1/3}u^2$ and $m_*=\lfloor t\rfloor$. Choose $4c_*\le1$ and $C\sqrt{5c_*}\le1/2$. Starting at $j=0$, the $m_*$ steps have $j+5\le4m_*+1\le5m_*$ when there is a step. Each ratio is at most $1/2$. Consequently
+\[
+ p_G=\|\Pi_0\Psi\|^2\le 4^{-m_*}\le 2^{1-t},
+\]
+including the empty iteration. This proves \eqref{eq:weight}; if $p_Gd_G=0$ it is immediate. Under the logarithmic hypothesis $u=o(1)$, and the linear ground-energy upper bound gives $d_G\le u[(C_0+C_1)N+d_G]$. Absorbing $ud_G$ proves \eqref{eq:inverse}. Conversely $d_G\ge aN$ bounds $u$ away from zero under the same energy upper bound. This completes the proof.\hfill$\square$
+
+\section{Atomic correlation and the determinant test}
+\label{sec:atom}
+We now turn to Theorem~\ref{thm:band}. We need a local energetic preference for two electrons that survives arbitrary charge transfer, and a test for the resulting two-electron state that cannot be passed in many cells by a single determinant.
+
+\subsection{A bound uniform in the ionic charge}
+Let $h^{\at}=-\Delta/2-2/r$ and $H_m^{\at}=\sum_{a=1}^m h_a^{\at}+\sum_{a<b}|x_a-x_b|^{-1}$. Write $u_z=(z^3/\pi)^{1/2}\e^{-zr}$, and $P_s$ for the projection onto $u_2$ with both spins. First,
+\[
+ h^{\at}\ge-\tfrac12-\tfrac32P_s .
+\]
+For completeness, after spherical harmonic decomposition and multiplication of the radial function by $r$, the radial Dirichlet operator is $h_l=-\partial_r^2/2+l(l+1)/(2r^2)-2/r$. With $A_l=\partial_r-(l+1)/r+2/(l+1)$ one has $A_l^*A_l/2=h_l+2/(l+1)^2$ as forms by closure from compactly supported smooth functions on the half-line. This suffices for $l\ge1$. The kernel of $A_0$ is spanned by $r\e^{-2r}$, and $A_0 A_0^*/2=h_1+2\ge3/2$. For the latter form bound there is no additional boundary term: if $v'+v/r=w\in L^2(0,1)$ on the adjoint domain, then $v(r)=r^{-1}\int_0^r t w(t)\dd t$ since $1/r$ is not square integrable. Thus $|v(r)|\le\sqrt{r/3}\|w\|_{L^2(0,r)}$ and cutting off near zero costs $o(1)$ in graph norm. At infinity ordinary cutoffs suffice. The lower bound transfers to $A_0^*A_0/2$ off the kernel by polar decomposition.
+
+For two independent spatial densities $|u_z|^2$ let $I_t(z)$ be the moment of $|x-y|^t$. At radii $r,s$ the angular average is $[(r+s)^{t+2}-|r-s|^{t+2}]/[2rs(t+2)]$. Substituting $a=r+s$, $b=|r-s|$ and integrating $0\le b\le a$ gives, for $t=-1,0,1$,
+\[
+ I_t(z)=\frac{2z^6(t+5)!}{(t+2)(2z)^{t+6}}
+ \left(\frac23-\frac1{t+3}+\frac1{t+5}\right),\qquad
+ I_{-1}(z)=\frac{5z}{8},\quad I_1(z)=\frac{35}{16z} .
+\]
+Weighted Cauchy--Schwarz gives $|\langle u_2\otimes u_2,v\rangle|^2\le I_1(2)\langle v,|x-y|^{-1}v\rangle$. Applying it at fixed spin and spectator coordinates gives a positive cost for double occupation. With $K_s=\sum_a P_{s,a}\le2$ by antisymmetry,
+\begin{equation}
+ H_m^{\at}\ge -m/2-3K_s/2+(32/35)\binom{K_s}{2} .
+ \tag{10}\label{eq:double}
+\end{equation}
+
+Denote the two-electron bottom by $e$. The closed shell $u_z$ has energy $z^2-4z+5z/8$, so $e\le-729/256$ at $z=27/16$. On the orthogonal complement of the $u_2$ closed shell the bare one-body bound gives energy at least $-5/2$. The spectral projection below $-5/2$ is therefore nonzero of rank at most one. This proves existence and uniqueness up to phase of a ground vector $\phi$ and a gap of at least $89/256>1/3$ for this atom. The nonzero overlap with the closed shell and uniqueness give invariance under simultaneous spatial rotations and under spin rotations, in particular the singlet property.
+
+Set $\nu=-4/5$, $\kappa=1/25$. On atomic Fock space, interpreting $\proj{\phi}$ as zero outside the two-electron sector, we have
+\begin{equation}
+ H_m^{\at}-\nu(m-2)\ge e+\kappa(1-\proj{\phi}) .
+ \tag{11}\label{eq:ionic}
+\end{equation}
+For $m=0,1$ the lower bounds are $-8/5,-14/5$. For $m\ge3$ the minimum in \eqref{eq:double} is at $K_s=2$ and the shifted bound is $-4+32/35+3(m-2)/10$. Even replacing $32/35$ by $9/10$ leaves at least $-14/5$, with slack $-14/5+729/256-1/25=49/6400$.
+
+We will also use \eqref{eq:ionic} for the atomic Hamiltonian with $S$ replacing the Coulomb kernel, at cost $-1/R$ on the right, for $R\ge256$. Nuclear attraction weakens and at $m=2$ the single pair loses at most $1/R$. For $m\ge3$ repeat weighted Cauchy--Schwarz with inverse weight $r_{12}\e^{r_{12}/R}$, $r_{12}=|x-y|$. Bounding the exponent by $(|x|+|y|)/R$ and scaling both coordinates bounds its $u_2$ pair mean by
+\[
+ \frac{35}{32}\left(\frac4{4-1/R}\right)^7
+ \le\frac{35}{32}\left(\frac{1024}{1023}\right)^7<\frac{10}{9} .
+\]
+The power is six from volume and one from distance. Thus the cost $9/10$ suffices for all these sectors, with no error proportional to $m^2/R$.
+
+\subsection{A strictly correlated atom}
+The singlet $\phi$ is not a determinant. Otherwise its occupied two-plane would be invariant under all spin rotations. Since these rotations linearly generate the spin matrix algebra, the plane would be a spatial line tensored with $\C^2$. The spatial factor of $\phi$ would then be $u(x)u(y)$. Hardy's inequality and the weak atomic equation give $\Delta_{x,y}\phi\in L^2$, hence $\phi\in H^2$ by Fourier transformation. Partial contraction would give $u\in H^2(\R^3)$, so $u$ has a continuous representative. Choose disjoint balls away from the nucleus with $|u|$ bounded below. Dividing the equation almost everywhere on their product would express $1/|x-y|$ as a sum of two one-variable functions. This contradicts its nonzero mixed distributional Hessian there.
+
+In an orthonormal basis identify a two-form $\omega=\sum_{a<b}W_{ab}u_a\wedge u_b$ with the antisymmetric matrix $W$ obtained by skew extension. The supremum of $|\langle v\wedge w,\omega\rangle|$ over orthonormal pairs equals $\|W\|$: after contracting a first unit column the resulting vector is orthogonal to it, so one can optimize the second column exactly. The matrix is Hilbert--Schmidt, hence the supremum is attained by compactness. In particular
+\[
+ q_*:=\max_{v,w\ \mathrm{orthonormal}}|\langle v\wedge w,\phi\rangle|^2<1 .
+\]
+
+\subsection{A finite probe with an unrestricted environment}
+\begin{lemma}[Determinant capacity]\label{lem:capacity}
+On $l$ mutually orthogonal finite mode spaces let $\zeta_i$ be unit two-forms whose antisymmetric matrices have norm at most $\sqrt q$. In any normalized determinant on these spaces and an arbitrary orthogonal complement, the probability that all $l$ factors are in their specified states is at most $q^l$.
+\end{lemma}
+\begin{proof}
+First take a $2l$-electron determinant on the specified spaces with column isometry $V$. For $|z_i|=1$ form $\omega(z)=\sum_i z_i\zeta_i$; its matrix $W(z)$ is block diagonal of norm at most $\sqrt q$. The overlap of the determinant with $\omega(z)^{\wedge l}/l!$ is $\Pf(V^*W(z)\overline V)$, by the alternating expansion. Both column maps are isometries. The squared modulus of the Pfaffian is the absolute determinant, at most $q^l$. Extracting the coefficient of $\prod_i z_i$ by torus averaging does not increase the modulus. It gives precisely the overlap with $\bigwedge_i\zeta_i$, since the even forms commute and the $l!$ cancels.
+
+For a general determinant, diagonalize on the occupied space the Gram matrix of projection to the specified modes. The rotated columns are $\sqrt{\lambda_a}v_a+\sqrt{1-\lambda_a}w_a$, with the nonzero directions orthonormal on each side. In the exterior expansion, distinct choices have orthogonal complement strings. The reduced state is therefore a convex mixture of determinants. Only its $2l$-electron terms contribute, and the bound just proved applies to each. In particular no dimension of the complement enters.
+\end{proof}
+
+Choose $q_*<q_1<1$, then $0<y<1-q_1$ and $0<\alpha<1$ so small that $y^{-\alpha}(q_1+y)<1$. Put $\beta=\alpha/2$. Choose a normalized two-form $\zeta$ in finitely many smooth compactly supported orthonormal spin orbitals with
+\[
+ \eps=\|\zeta-\phi\|,\qquad (\sqrt{q_*}+\eps)^2\le q_1,\qquad 2\eps\le\beta/16 .
+\]
+Indeed one can approximate by finite sums of wedges of smooth compactly supported orbitals and orthonormalize their span. Enclose these modes in a cube $B$ of side $\ell$ centered at zero. For disjoint translates $B_i$ at the nuclei, let $L_i$ now test precisely $\zeta_i$ in the translated \emph{finite mode factor}, acting as the identity on every other mode. Define the new count
+\[
+ \bad_i=1-L_i,\qquad \bad=\sum_{i=1}^n\bad_i .
+\]
+Unlike $J$, this count ignores particles outside the tested modes. Each probe has determinant amplitude at most $\sqrt{q_*}+\eps\le\sqrt{q_1}$. Lemma~\ref{lem:capacity} and a union bound over possible failed cells give
+\[
+ \|\one_{\{\bad\le\alpha n\}}F_0\|^2
+ \le\sum_{k\le\alpha n}\binom nk q_1^{n-k}
+ \le [y^{-\alpha}(q_1+y)]^n .
+\]
+Taking square roots, for some fixed $c_1>0$,
+\begin{equation}
+ \|\one_{\{\bad\le\alpha n\}}F_0\|\le\e^{-c_1 n} .
+ \tag{H2}\label{eq:H2}
+\end{equation}
+
+\section{Localization and the exponential weight}
+\label{sec:weight}
+Take $R\ge256$ large enough to contain $B$ in the ball of radius $R$ and assume separations at least $8R$. The splitting $S+F$ is as before, but $R$ will now be a fixed constant. We first prove
+\begin{equation}
+ H_S\ge ne+\kappa\bad-(2\kappa\eps+C/R)n,\qquad
+ E_0\le ne+Cn/R^2 .\tag{H3}\label{eq:H3}
+\end{equation}
+
+\subsection{Keeping every charge sector}
+Take a smooth quadratic partition $\sum_i\eta_i^2+\eta_\infty^2=1$, with $\eta_i=1$ within $R$ of nucleus $i$ and zero outside $2R$. A fixed smooth angle scaled to the transition annulus gives the cosine and sine pair there, with $\sum|\nabla\eta|^2\le C/R^2$. Apply the exterior power $\mathcal U$ of the one-particle isometry $u\mapsto((\eta_i u)_i,\eta_\infty u)$, translating the nuclear components back to the origin. The target is the total-number sector of the product of full atomic Fock spaces and an exterior factor. Expanding the gradients cancels the cross terms by $\sum\eta\nabla\eta=0$; localization costs at most $Cn/R^2$.
+
+In each assignment of electrons to components drop the positive intercomponent pair repulsions and the nuclear repulsions. For interior electrons every other nucleus is at least $R$ away; for exterior electrons this holds for every nucleus. Shells of thickness $R$ about any point contain at most $C(j+1)^2$ nuclei in shell $j$ by packing. Summing $\e^{-j}/(jR)$ for $j\ge1$ with these multiplicities costs $C/R$ per electron. Apply the short-range version of \eqref{eq:ionic} to each atomic component. For exterior number $m_\infty$ the chemical terms sum to $\nu\sum_i(m_i-2)=-\nu m_\infty\ge0$, so electrons at infinity need no reassignment.
+
+The full atomic rank-one projection satisfies $\proj{\phi}\le\proj{\zeta}+2\eps I\le L_i+2\eps I$ in that factor: the finite test permits additional electrons in other modes. Each tested orbital is carried exactly to its atomic copy, since $\eta_i=1$ on its support, and the one-particle orthogonal complement is sent into the corresponding complement. Thus the tests intertwine with $\mathcal U$. Pulling back proves the first part of \eqref{eq:H3}.
+
+For the upper bound use a product of copies of $\phi$ cut off radially in both coordinates at radius $R$, equal to the uncut state inside $R/2$, then normalized. For the real cutoff $g$ the weak eigenvalue equation gives the exact excess
+\[
+ \frac{\av{g\phi,H_2^{\at}g\phi}}{\|g\phi\|^2}-e
+ =\frac{\sum_{a=1}^2\|(\nabla_a g)\phi\|^2}{2\|g\phi\|^2}=O(R^{-2}) .
+\]
+The denominator tends to one. Each mean charge is radial, neutral and supported in its ball. Its full Coulomb potential vanishes outside by the spherical average of $1/r$. Disjoint support eliminates exchange between factors, and the remaining direct interactions therefore vanish exactly. This proves \eqref{eq:H3} with no quadratic loss in $n$.
+
+\subsection{An unprojected three-field commutator}
+Let $X=\e^{s\bad}$, $0<s\le1$. For fixed $n$ the count has finite spectrum and $X^{\pm1}$ preserve the form domain by the insertion and contraction argument in Section~\ref{sec:short}. Conjugation of a form $H$ means the form $(v,w)\mapsto H(Xv,X^{-1}w)$. We keep track of the box dependence explicitly. Write each $\bad_i$ as a translate of a fixed self-adjoint linear combination $\sum_\omega c_\omega A_\omega$ of normally ordered, number-preserving monomials in the $p$ tested modes. Such an expansion follows from the local vacuum projection. Let $l_0$ bound their lengths and put
+\[
+ A=\sum_\omega |c_\omega|\,|\omega|,\qquad
+ U_*=\max_a\|u_a\|_{L^\infty(\R^3;\C^2)},\qquad
+ \Lambda=\sup_{i,a}\|h u_{ia}\|_2 ,
+\]
+where $|\omega|$ denotes length, $u_{ia}$ are the translated probe modes and $h$ uses the short-range nuclear attraction. Define also
+\[
+ b_i(z)=\sum_a\|S(|\cdot-z|)u_{ia}\|_2,\qquad b_*=\sup_z\sum_i b_i(z) .
+\]
+Take both suprema also over all allowed arrays. Put $G_1=\max_a\|\nabla u_a\|_2$, $G_2=\max_a\|\Delta u_a\|_2$ and $L=\sum_{j\ge2}(j+2)^3\e^{-(j-1)}/(j-1)$. Then
+\[
+ b_*\le p(2G_1+L/R),\qquad \Lambda\le G_2/2+4G_1+2L/R .
+\]
+At most one center lies within $2R$ of a point; there use translated Hardy. In the remaining shells the support radius is at most $\sqrt3\ell/2\le R$, and disjoint radius-$R$ balls give the displayed crude cubic count. The same argument applies to other nuclei seen from one mode.
+
+For the full short-range electron repulsion $V_S$, contract $a(u)$ against the two creation fields in $a_x^\dagger a_z^\dagger a_z a_x$. Interchanging the variables in the second contraction cancels the factor $1/2$, and moving the remaining annihilators past one another gives
+\[
+ \boxed{[a(u),V_S]=\int a_z^\dagger a_z\,a(S(|\cdot-z|)u)\dd z
+ =-\int a_z^\dagger a(S(|\cdot-z|)u)a_z\dd z .}
+\]
+These are weak identities, initially on smooth finite-particle vectors. The sign can already be checked with $V=n_0n_1$, $n_j=a_j^\dagger a_j$ and $\ket{11}=a_0^\dagger a_1^\dagger\ket{\emptyset}$: $[a_0,V]\ket{11}=\ket{01}$ whereas $a_1^\dagger a_0 a_1\ket{11}=-\ket{01}$.
+
+In each product-rule term the strings flanking the commutator have norm at most one. For any such string $C_i$ or its adjoint, move $a_z$ to the right and bound the contractions. With $z$ including spin and $\rho_i(z)=\sum_a|u_{ia}(z)|^2$, this gives
+\[
+ \|a_z C_i v\|\le\|a_z v\|+l_0\sqrt{\rho_i(z)}\|v\|,
+ \qquad
+ \sum_i\int b_i(z)\|a_z C_i v\|^2\dd z
+ \le 2b_*(N+l_0^2 np)\|v\|^2 .
+\]
+The second bound uses $\int\rho_i=p$ and $\int\|a_zv\|^2\dd z=N\|v\|^2$. Weighted Cauchy--Schwarz on the two sides estimates every interaction term. The one-body commutator replaces a mode by $hu_{ia}$. Hence on the $N=2n$ sector
+\[
+ \|[\bad,H_S]\|\le C_{\rm com}n,\qquad
+ C_{\rm com}=A\big[\Lambda+2b_*(2+l_0^2p)\big] .
+\]
+This is a bounded form estimate; the field $a_z$ itself was never treated as pointwise bounded.
+
+There are only shifts $|j|\le4$ in $\bad$ for $H_S$. For $j\ne0$ the sum of its blocks of shift $j$ is the $j$th Fourier coefficient of $\e^{\ii t\bad}[\bad,H_S]\e^{-\ii t\bad}$ divided by $j$. Since $|\e^{sj}-1|\le s|j|\e^4$,
+\begin{equation}
+ \|XH_S X^{-1}-H_S\|\le C_4sn,\qquad C_4=8\e^4 C_{\rm com} .
+ \tag{H4}\label{eq:H4}
+\end{equation}
+Thus $C_4$ can depend on the fixed probe and $R$, not on the array. For the long-range part the additional geometric constant is a single-box Poincar\'e constant, not a diameter of the array.
+
+\subsection{Cancellation separately on each box}
+\begin{lemma}[Boxwise $\dot H^{-1}$ bound]\label{lem:box}
+Let $Z$ be a Hilbert-space-valued $L^2$ function supported on finitely many disjoint cubes $B_i$ of side $\ell$, with $\int_{B_i}Z=0$ for each $i$. With the unitary Fourier transform,
+\[
+ \sum_\lambda\left\|\int f_\lambda Z\right\|^2
+ \le 4\pi\|Z\|_{\dot H^{-1}}^2
+ :=4\pi\int_{\R^3}\frac{\|\widehat Z(\xi)\|^2}{|\xi|^2}\dd\xi
+ \le 4\pi C_B^2\|Z\|_2^2,\qquad C_B=\ell .
+\]
+\end{lemma}
+\begin{proof}
+The first inequality is the multiplier comparison $F\le 1/r$ in quadratic form order. In one dimension subtracting the interval average costs at most $\ell$ times the $L^2$ derivative norm by the fundamental theorem of calculus and Cauchy--Schwarz. The three coordinate averages on a cube are commuting orthogonal projections. Telescoping their product gives orthogonal differences, so summing squares gives $\|w-\bar w_i\|_{2,B_i}\le\ell\|\nabla w\|_{2,B_i}$. Thus
+\[
+ \left|\int\langle w,Z\rangle\right|
+ =\left|\sum_i\int_{B_i}\langle w-\bar w_i,Z\rangle\right|
+ \le\ell\|\nabla w\|_2\|Z\|_2 .
+\]
+Here a single Cauchy--Schwarz inequality sums the disjoint boxes. Test with $\widehat w=\one_{\{a<|\xi|<b\}}\widehat Z/|\xi|^2$, divide by the truncated gradient norm when nonzero and remove the cutoffs. This proves the last inequality.
+\end{proof}
+
+We next prove the commutator square estimate
+\begin{equation}
+ \sum_\lambda\|[\bad,D_\lambda]v\|^2\le C_5 n\|v\|^2,
+ \qquad C_5=32 A^2\big(\pi\ell^2 U_*^2+1/R\big) .
+ \tag{H5}\label{eq:H5}
+\end{equation}
+For a real multiplier $f$, commuting each monomial with $\dg(f)$ replaces one of its modes $u$ by $fu$, with opposite signs on creation and annihilation. Since every monomial preserves number, one may instead use $(f-\bar f_i)u$ where $\bar f_i$ is the Lebesgue average on $B_i$. Move each replaced creation to the far left among the creations and each replaced annihilation to the far right among the annihilations. There are no mixed swaps. Pairing adjoint monomials gives
+\[
+ [\bad,\dg(f)]=T(f)-T(f)^*,\qquad
+ T(f)=\sum_i T_i(f),\qquad T_i(f)=\sum_a a^\dagger((f-\bar f_i)u_{ia})C_{ia} .
+\]
+Here $C_{ia}$ are local odd strings or their linear combinations including the signs and coefficients, with $\sum_a\|C_{ia}\|\le A$. The even $T_i$ commute across boxes also with one another's adjoints, since even the replaced modes stay in the boxes. Therefore
+\[
+ \|T(f)v\|^2\le\|T(f)^*v\|^2+2\sum_i\|T_i(f)\|^2\|v\|^2,
+ \qquad \sum_{\lambda,i}\|T_i(f_\lambda)\|^2\le 8A^2n/R .
+\]
+The second bound uses $\|T_i(f)\|\le2A\|f\|_\infty$. It remains to integrate only annihilation fields, not a bare creation field.
+
+On $B_i$ define the vector-valued functions (now $z$ is spatial)
+\[
+ Y_i(z)=\sum_{a,\sigma}\overline{u_{ia}(z,\sigma)}C_{ia}^*a_{z\sigma}v,
+ \qquad Z(z)=Y_i(z)-|B_i|^{-1}\int_{B_i}Y_i .
+\]
+Set $Z=0$ elsewhere. Then $T(f)^*v=\int f Z$, precisely because we used $\bar f_i$ above. Mean subtraction is an orthogonal projection. The boxes are disjoint, so
+\[
+ \|Z\|_2^2\le A^2 U_*^2\int\sum_\sigma\|a_{z\sigma}v\|^2\dd z
+ =A^2 U_*^2 N\|v\|^2 .
+\]
+Lemma~\ref{lem:box} bounds the summed adjoint squares. Using $\|(T-T^*)v\|^2\le2\|Tv\|^2+2\|T^*v\|^2$ and $N=2n$ gives \eqref{eq:H5}. Taking absolute values of the interactions between boxes instead would discard the separate cancellations.
+
+\subsection{Conjugating the full electrostatic square}
+Multiplication preserves each physical box and its exterior, though it need not preserve the probe modes. Its second quantization is a sum of operators acting on just one box or the exterior. Thus each $D_\lambda$ has only shifts $0,\pm1$ in $\bad$. In $XD_\lambda X^{-1}$ the skew-adjoint part is exactly $\sinh(s)[\bad,D_\lambda]$, by comparing the two opposite shifts. For $D'=D'^*$ and $K'=-K'^*$,
+\[
+ \Real\langle v,(D'+K')^2v\rangle=\|D'v\|^2-\|K'v\|^2 .
+\]
+Use this in each conjugated square of $H_F$. The self-energy is $(2n+4n)/(2R)=3n/R$, so \eqref{eq:H5} gives the form lower bound
+\begin{equation}
+ \Real(XH_F X^{-1})\ge-3n/R-\tfrac12 C_5\sinh^2(s)n .
+ \tag{H6}\label{eq:H6}
+\end{equation}
+For fixed $n$, $\|D_\lambda\|^2\le(4n)^2\|f_\lambda\|_\infty^2$ has an integrable majorant and $X^{\pm1}$ are bounded, justifying the conjugation under the weak integral.
+
+\section{Proof of Theorem 2 and scope}
+The order of choices is important. With the probe already fixed, choose $R$ large enough that the $C/R$, $C/R^2$ and $3/R$ losses per site in \eqref{eq:H3} and \eqref{eq:H6} total at most $\kappa\beta/8$. Set $D_*=8R$. Next fix $s\in(0,1]$ so small that $C_4s+C_5\sinh^2(s)/2\le\kappa\beta/16$. Since $2\eps\le\beta/16$, equations \eqref{eq:H3}--\eqref{eq:H6} imply
+\[
+ \Real\big(X(H-E_0)X^{-1}\big)\ge\kappa\bad-\tau n,\qquad \tau=\kappa\beta/4 .
+\]
+Let $K=\|X\calP\|$. For any unit $\psi\in\ran\calP$ put $v=X\psi$. The left side evaluated at $v$ is at most $\tau n K\|v\|$: indeed $\psi$ belongs to the operator domain and $(H-E_0)\psi$ is still in the band, of norm at most $\tau n$. No individual eigenvector was used. On the other hand,
+\[
+ \langle v,\bad v\rangle\ge\beta n\big(\|v\|^2-\e^{2s\beta n}\big),
+\]
+since the part with count at most $\beta n$ has norm at most $\e^{s\beta n}$. Taking a sequence with $\|v\|\to K$ gives
+\[
+ (\kappa\beta-2\tau)K^2\le\kappa\beta\e^{2s\beta n},\qquad
+ \|\one_{\{\bad>\alpha n\}}\calP\|\le\sqrt2\,\e^{-s(\alpha-\beta)n} .
+\]
+Split $\langle\psi,F_0\rangle$ at $\bad=\alpha n$ and use \eqref{eq:H2} on the lower part. The supremum over the band proves \eqref{eq:H1}. Finally $\|\calP\Psi\|\le C\e^{-cn}\sum_j|c_j|$ and the spectral theorem gives $\av H_\Psi-E_0\ge\tau n(1-\|\calP\Psi\|^2)$. This proves the configuration-interaction statement.\hfill$\square$
+
+\paragraph{Scope: PARTIAL / OPEN.}
+Theorem~\ref{thm:weight} controls a mean energy per electron at high weight, not a fixed absolute error in total energy. Theorem~\ref{thm:band} excludes determinants from a low-energy band in a particular family; it does not assert high weight for a correlated product at fixed separation. The finite probes were observables only, never a truncation of the Hamiltonian. Neither estimate supplies an algorithmic input model or a hardness reduction. The general fixed-density molecular Goldilocks complexity dichotomy remains open.
+
+\bibliographystyle{unsrt}
+\bibliography{citation}
+\end{document}
