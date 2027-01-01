@@ -86,7 +86,7 @@ for (const [id,slug] of Object.entries({
   'P01':'scrooge-stability',
   P05:'continuous-monitoring',P06:'measurement-visible-transport','QT-P07':'reflection-symmetry',
   'qt–p8':'pxp-backflow',P10:'passive-certification',P16:'query-transport',
-  'A45 2107.00677':'cubic-octagon','Q50 #49 arXiv:2611.06369v1':'stationary-xxz-asep',
+  'A45 2107.00677':'qaoa-fixed-angle-critical-depth','Q50 #49 arXiv:2611.06369v1':'stationary-xxz-asep',
   'quantum 50 #31':'cubic-grid-minors','arXiv:2411.04300v3':'ising-gibbs-sampling',
   'https://openquantumproblems.com/p/N7':'exact-bell-self-testing',
   'https://arxiv.org/abs/quant-ph/9604034':'fragment-information'
@@ -178,9 +178,9 @@ for (const path of ['questions/index.html','index.html']) {
     assert.deepEqual(page.visible(),catalog.filter(r=>r.field===field).map(r=>r.slug));
   }
   assert.deepEqual(page.search('A45','Quantum many-body physics'),[]);
-  assert.deepEqual(page.search('A45','Quantum computing'),['cubic-octagon']);
+  assert.deepEqual(page.search('A45','Quantum computing'),['qaoa-fixed-angle-critical-depth']);
   page.form.fire('submit');
-  assert.deepEqual(page.visible(),['cubic-octagon']);
+  assert.deepEqual(page.visible(),['qaoa-fixed-angle-critical-depth']);
   assert.deepEqual(page.search('   '),slugs);
   assert.deepEqual(openPage(path,ref,'Q50 #49').visible(),['stationary-xxz-asep']);
 }

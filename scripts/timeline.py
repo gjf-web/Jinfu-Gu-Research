@@ -23,7 +23,7 @@ assert 'gjf-web/Jinfu-Gu-Research' in git('remote','get-url','origin').decode()
 catalog=json.loads(P('research.json').read_text())
 papers={p['slug']:p for p in catalog['records']}
 # Retain historical records after removal from the live catalogue.
-archived={k:json.loads(P(k,'record.json').read_text()) for k in ['cluster-fidelity-gap', 'dephased-bell-squashing', 'hidden-spectrum-stability', 'partial-search', 'purification-order', 'qutrit-propagators', 'rank-five-collisions', 'repeater-multiplexing']}
+archived={k:json.loads(P(k,'record.json').read_text()) for k in ['cluster-fidelity-gap', 'dephased-bell-squashing', 'hidden-spectrum-stability', 'cubic-octagon', 'partial-search', 'purification-order', 'qutrit-propagators', 'rank-five-collisions', 'repeater-multiplexing']}
 assert not papers.keys() & archived.keys()
 papers.update(archived)
 notes={str(f.parent):BeautifulSoup(f.read_text(),'html.parser').h1.get_text(strip=True) for f in P('notes').glob('*/index.html')}

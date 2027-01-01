@@ -618,10 +618,10 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
 
 ## Quantum computing
 
-- [A single octagon defeats two tree benchmarks for cubic MaxCut QAOA](https://gjf-web.github.io/Jinfu-Gu-Research/cubic-octagon/) · [Paper guide](cubic-octagon/)<br>
+- [Exact Critical Depth and General Cover-Dilution Obstructions for Regular MaxCut QAOA](https://gjf-web.github.io/Jinfu-Gu-Research/qaoa-fixed-angle-critical-depth/) · [Paper guide](qaoa-fixed-angle-critical-depth/)<br>
   Do optimal tree angles or fresh graph angles guarantee the tree benchmark on cubic graphs?<br>
   A45 · MaxCut QAOA · 三正则图上的四层 QAOA 与八环反例<br>
-  Jinfu Gu · Review preprint · 15 December 2026 · [PDF](papers/cubic-octagon.pdf) · [15 Dec 2026 Reoptimization gap](papers/cubic-octagon-extension-20261215-13.pdf) · [Lean audit](https://gjf-web.github.io/Jinfu-Gu-Research/cubic-octagon/#verification)
+  Jinfu Gu · Review preprint · 15 December 2026 · [PDF](papers/qaoa-fixed-angle-critical-depth.pdf) · [15 Dec 2026 Reoptimization gap](papers/cubic-octagon-extension-20261215-13.pdf) · [Lean audit](https://gjf-web.github.io/Jinfu-Gu-Research/qaoa-fixed-angle-critical-depth/#verification)
 
 - [Learning Extensive Local Hamiltonians with Two Long Evolution Times](https://gjf-web.github.io/Jinfu-Gu-Research/hamiltonian-learning/) · [Paper guide](hamiltonian-learning/)<br>
   Is efficient local Hamiltonian learning possible with a fixed minimum evolution time?<br>

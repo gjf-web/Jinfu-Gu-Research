@@ -398,7 +398,7 @@ Can an octagon lower the depth-four MaxCut ratio below the cubic tree optimum?
 
 Under the stated arithmetic model, a 288-vertex graph defeats every tree-optimal schedule. A second graph with 73,400,328 vertices falls below the same benchmark even after optimizing its own angles.
 
-[A single octagon defeats two tree benchmarks for cubic MaxCut QAOA](https://gjf-web.github.io/Jinfu-Gu-Research/cubic-octagon/) · Jinfu Gu · Review preprint · 15 December 2026 · [PDF](papers/cubic-octagon.pdf) · [Audit](https://gjf-web.github.io/Jinfu-Gu-Research/cubic-octagon/#verification)
+[Exact Critical Depth and General Cover-Dilution Obstructions for Regular MaxCut QAOA](https://gjf-web.github.io/Jinfu-Gu-Research/qaoa-fixed-angle-critical-depth/) · Jinfu Gu · Review preprint · 15 December 2026 · [PDF](papers/qaoa-fixed-angle-critical-depth.pdf) · [Audit](https://gjf-web.github.io/Jinfu-Gu-Research/qaoa-fixed-angle-critical-depth/#verification)
 
 [OQP A45](https://openquantumproblems.com/p/A45) · [arXiv:2010.11209](https://arxiv.org/abs/2010.11209) · [arXiv:2107.00677](https://arxiv.org/abs/2107.00677) · [arXiv:2609.27703](https://arxiv.org/abs/2609.27703)
 

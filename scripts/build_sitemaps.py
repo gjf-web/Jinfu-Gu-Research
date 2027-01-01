@@ -26,6 +26,7 @@ ARCHIVED_CONSOLIDATED = (
     "cluster-fidelity-gap",
     "dephased-bell-squashing",
     "hidden-spectrum-stability",
+    "cubic-octagon",
     "partial-search",
     "purification-order",
     "qutrit-propagators",

@@ -59,7 +59,7 @@ def mirror(k, url, data, local):
     return dest
 
 papers = json.loads(P('research.json').read_text())['records']
-archived={'cluster-fidelity-gap', 'dephased-bell-squashing', 'hidden-spectrum-stability', 'partial-search', 'purification-order', 'qutrit-propagators', 'rank-five-collisions', 'repeater-multiplexing'}
+archived={'cluster-fidelity-gap', 'dephased-bell-squashing', 'hidden-spectrum-stability', 'cubic-octagon', 'partial-search', 'purification-order', 'qutrit-propagators', 'rank-five-collisions', 'repeater-multiplexing'}
 papers += [json.loads(P(k,'record.json').read_text()) for k in sorted(archived)]
 records = []
 for p in sorted(papers,key=lambda r:r['slug']):

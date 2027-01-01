@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\MaxCut}{\operatorname{MaxCut}}
+\newcommand{\girth}{\operatorname{girth}}
+\newcommand{\FixBall}{\mathsf{FixBall}}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+
+\title{\textbf{Exact Critical Depth and General Cover-Dilution Obstructions\\ for Regular MaxCut QAOA}}
+\author{Jinfu Gu}
+\date{2 January 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The fixed-angle and large-girth conjectures for the Quantum Approximate Optimization Algorithm (QAOA) on $d$-regular MaxCut graphs ask whether schedules optimized on the infinite $d$-regular tree achieve the tree approximation ratio on every finite simple $d$-regular graph, either at fixed tree-optimal angles or after unrestricted per-graph angle reoptimization. While Binkowski (\href{https://arxiv.org/abs/2609.27703}{arXiv:2609.27703}) refuted the general fixed-angle conjecture at depth $p=2$ and degree $d=9$ via $K_{9,9}$, the sharp critical depth for cubic ($d=3$) graphs—and the general mechanism converting a fixed-angle failure into a uniform free-angle reoptimization failure—remained unresolved without floating-point assumptions.
+
+We establish two main results. First (\textbf{Theorem~\ref{thm:general-dilution}}), for arbitrary degree $d\ge 3$ and arbitrary depth $p\ge 1$, we prove on any compact parameter domain $\Theta$ that strict negativity of a local cycle defect $\Delta_g(\theta)$ on the entire tree maximizer set $\arg\max a_{d,p}$ is \emph{necessary and sufficient} for the existence of a dilution threshold $M_0$ such that $a_{d,p}(\theta)+\Delta_g(\theta)/M$ falls strictly below $a_{d,p}^*$ uniformly over all $\theta\in\Theta$ for every $M\ge M_0$. We construct an explicit $d$-regular bipartite cover-dilution family (combining edge-deleted $t$-sheeted cyclic covers of a girth $\ge 2p+2$ base graph with $h$-sheeted cyclic lifts) that attains arbitrary dilution $M=\Theta(t)$ and yields an infinite connected sequence with a \emph{nonvanishing} reoptimization gap.
+
+Second (\textbf{Theorem~\ref{thm:critical-depth}}), we determine the exact critical depth $p_c=4$ for simple cubic ($d=3$) graphs by unifying two regimes:
+\begin{enumerate}
+\item For $p\le 3$, every finite nonempty simple cubic graph satisfies $F_G(\theta^*)/\MaxCut(G)\ge a_p^*$ at every global tree optimizer $\theta^*$; at $p=3$, an exact-integer discharging-budget proof (inherited archive SHA-256 \texttt{c27dedab\dots}) yields $F_G(\theta^*)-a_3^*\MaxCut(G)\ge (a_3^*-0.792132)D+0.0005T\ge 0$, with equality if and only if $G$ is bipartite of girth at least $8$.
+\item For $p=4$, eliminating \emph{all} non-interval \texttt{binary64} floating-point assumptions via exact fixed-point integer ball arithmetic ($S=2^{55}$ with outward-rounded \texttt{\_\_int128\_t} multiplication, certified rational trigonometric tables, exact integer forward spline synthesis over all $36{,}581{,}688$ coarse lattice sites, exact integer binary-sextic de Casteljau positivity, and exact $2^{-92}$ degree-$6$ polynomial enclosures), we prove that the explicit $288$-vertex bipartite cubic graph $G_1$ violates the fixed-angle benchmark by more than $23/300{,}000{,}000$ at every tree optimizer, and the connected $9{,}528$-vertex graph $G_{34}$ together with all its $h$-sheeted cyclic covers $G_{34}^{(h)}$ ($9{,}528h$ vertices, $14{,}292h$ edges, $h\ge 1$) violates the tree benchmark by more than $2.31\times 10^{-9}$ \emph{even after unrestricted reoptimization of all eight angles}.
+\end{enumerate}
+Six Lean 4.19.0 modules (64 kernel declarations, dual clean-room replay \texttt{AUDIT\_DIFF\_ZERO\_OK}) formally verify the general dilution equivalence, cover-density invariance, $p=3$ discharging closure and equality characterization, fixed-point ball arithmetic soundness, four-level $p=4$ reoptimization theorem, and unified critical-depth synthesis under explicit analytic interfaces.
+\end{abstract}
+
+\section{Introduction}
+
+For a finite nonempty simple $d$-regular graph $G=(V,E)$, the depth-$p$ Quantum Approximate Optimization Algorithm (QAOA) for MaxCut starts in $\ket{+}^{\otimes |V|}$ and alternates cost and mixer unitaries
+\begin{equation}
+\ket{\theta} = \prod_{j=p}^{1} e^{-i\beta_j B}\,e^{-i\gamma_j C}\ket{+}^{\otimes |V|},
+\qquad C = \sum_{uv\in E}\frac{I-Z_uZ_v}{2}, \quad B = \sum_{v\in V} X_v,
+\end{equation}
+with shared angles $\theta=(\gamma_1,\beta_1,\dots,\gamma_p,\beta_p)\in\R^{2p}$. Let $F_G(\theta)=\bra{\theta}C\ket{\theta}$ denote the expected cut size and $C_G(\theta)=F_G(\theta)/\MaxCut(G)$ its approximation ratio relative to the true maximum cut $\MaxCut(G)$. By light-cone locality, every edge whose depth-$p$ causal cone is acyclic has cut probability identically equal to the infinite $d$-regular tree value $a_{d,p}(\theta)$~\cite{wl,wly,basso}. Write $a_{d,p}^*=\max_{\theta} a_{d,p}(\theta)$.
+
+Two central conjectures govern worst-case regular MaxCut performance:
+\begin{itemize}
+\item \textbf{Fixed-angle conjecture}~\cite{wly}: at every tree-global optimizer $\theta^*\in\arg\max a_{d,p}$, every finite simple $d$-regular graph satisfies $C_G(\theta^*)\ge a_{d,p}^*$.
+\item \textbf{Large-girth (free-angle) conjecture}~\cite{wl}: every finite simple $d$-regular graph satisfies $\max_{\theta} C_G(\theta)\ge a_{d,p}^*$.
+\end{itemize}
+Prior positive results established both conjectures for all $d\ge 3$ at $p=1$ and for cubic graphs ($d=3$) at $p\le 2$~\cite{wl,wly}, with $p=3$ for cubic graphs settled positively under an exact-integer computation chain in our prior research archive (Section~\ref{sec:p3}). On the negative side, Binkowski~\cite{bink} refuted the general fixed-angle conjecture at $p=2,d=9$ using $K_{9,9}$, and Senge~\cite{laif} analyzed complete bipartite families at depth two. However, these constructions left open (i) whether \emph{cubic} ($d=3$) graphs violate either conjecture, (ii) the exact critical depth $p_c(3)$, (iii) a general equivalence linking fixed-angle cycle defects to uniform free-angle reoptimization failures across arbitrary $(d,p)$, and (iv) whether the depth-$4$ cubic octagon counterexample~\cite{prev-co,prev-co-ext} survives complete elimination of non-interval \texttt{binary64} floating-point assumptions.
+
+\paragraph{Relation to earlier archive editions.}
+This consolidated preprint supersedes and incorporates our earlier working preprint \emph{A single octagon defeats two tree benchmarks for cubic MaxCut QAOA} (15 December 2026, \texttt{cubic-octagon}) and its companion extension note on the $9{,}528$-vertex graph $G_{34}$ (15 December 2026). Both earlier editions relied on non-interval \texttt{binary64} floating-point arithmetic in their global and local screening stages and left regeneration scripts private. Here we replace every floating-point kernel and acceptance test by exact fixed-point integer ball arithmetic ($S=2^{55}$), integrate the $p\le 3$ positive closure into an exact critical-depth theorem $p_c=4$, prove the general $(d,p)$ single-cycle equivalence and cover-dilution theorem, formalize the structural and interval-soundness layers in Lean 4.19.0, and release the complete verification suite.
+
+\section{General $d$-Regular Single-Cycle Equivalence and Cover Dilution}
+\label{sec:general}
+
+Consider any compact parameter space $\Theta$ (in particular the symmetry-reduced torus $\T^{2p}$), continuous tree objective $a:\Theta\to\R$ with global maximum $a^*=\max_{\theta\in\Theta} a(\theta)$ attained on the nonempty compact set $K=\{\theta\in\Theta : a(\theta)=a^*\}$, and continuous local defect function $\Delta:\Theta\to\R$. For a single isolated cycle $C_g$ of even length $g\le 2p$ embedded in a bipartite $d$-regular graph $G$ whose remaining edges have tree depth-$p$ cones, the normalized cut ratio takes the exact form
+\begin{equation}
+C_G(\theta) = a(\theta) + \frac{\Delta(\theta)}{M},
+\end{equation}
+where $M=|E(G)|$ (or $M=|E(G)|/k$ when $k$ disjoint copies of $C_g$ occur with pairwise disjoint depth-$p$ cones), and $\Delta(\theta)$ is the sum of $(f_e(\theta)-a(\theta))$ over the finite set of edges $e$ whose depth-$p$ cone intersects $C_g$.
+
+\begin{theorem}[Single-Motif Dilution Equivalence and Multi-Level Bound]
+\label{thm:general-dilution}
+Let $\Theta$ be compact, $a,\Delta:\Theta\to\R$ continuous, $a^*=\max_{\Theta} a$, and $K=\{\theta\in\Theta:a(\theta)=a^*\}\neq\emptyset$.
+\begin{enumerate}
+\item[(A)] \textbf{(Exact topological equivalence.)} There exists $M_0>0$ such that for every $M\ge M_0$ there is $c=c(M)>0$ satisfying
+\begin{equation}
+\sup_{\theta\in\Theta}\Bigl(a(\theta)+\frac{\Delta(\theta)}{M}\Bigr) \le a^* - c
+\end{equation}
+if and only if $\Delta(\theta)<0$ for every $\theta\in K$.
+\item[(B)] \textbf{(Quantitative two-level dilution bound.)} Suppose $b_{\mathrm{cut}}<a^*$, $B_{\mathrm{mid}}\ge 0$, $\lambda>0$, $\varepsilon>0$, and $M>0$ satisfy $M\ge 1/\lambda$, $B_{\mathrm{mid}}<M(a^*-b_{\mathrm{cut}})$, $\Delta(\theta)\le B_{\mathrm{mid}}$ whenever $a(\theta)\le b_{\mathrm{cut}}$, and $a(\theta)+\lambda\Delta(\theta)\le a^*-\varepsilon$ whenever $a(\theta)>b_{\mathrm{cut}}$. Then for every $\theta\in\Theta$,
+\begin{equation}
+a(\theta)+\frac{\Delta(\theta)}{M}
+\le a^* - \min\!\Bigl(a^*-b_{\mathrm{cut}}-\frac{B_{\mathrm{mid}}}{M},\;\frac{\varepsilon}{\lambda M}\Bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (A), ($\Leftarrow$): By compactness and continuity, $\Delta$ attains a global maximum bounded above by $B=\max(\max_\Theta \Delta,1)>0$, and $\Delta$ attains a maximum $\max_K \Delta < 0$ on the closed nonempty set $K$. Set $\delta=-\tfrac{1}{2}\max_K \Delta > 0$. The open set $U=\{\theta\in\Theta:\Delta(\theta)<-\delta\}$ contains $K$, so its complement $U^c$ is compact. If $U^c\neq\emptyset$, $a$ attains a maximum on $U^c$ strictly below $a^*$; put $g=a^*-\max_{U^c} a > 0$ (or $g=1$ if $U^c=\emptyset$). Choose $M_0=2B/g>0$. For any $M\ge M_0$ and $\theta\in\Theta$: if $\theta\in U$, then $a(\theta)+\Delta(\theta)/M \le a^*-\delta/M$; if $\theta\notin U$, then $B/M\le g/2$ and hence $a(\theta)+\Delta(\theta)/M \le a^*-g+B/M \le a^*-g/2$. Thus $c=\min(g/2,\delta/M)>0$ suffices.
+
+($\Rightarrow$): Apply the hypothesis at $M=M_0$ to any $\theta\in K$: since $a(\theta)=a^*$, we obtain $\Delta(\theta)/M_0\le -c < 0$, so $\Delta(\theta)<0$.
+
+Part (B): If $a(\theta)\le b_{\mathrm{cut}}$, then $a(\theta)+\Delta(\theta)/M \le b_{\mathrm{cut}}+B_{\mathrm{mid}}/M = a^*-(a^*-b_{\mathrm{cut}}-B_{\mathrm{mid}}/M)$. If $a(\theta)>b_{\mathrm{cut}}$, note that $\lambda M\ge 1$, so multiplying $a(\theta)+\lambda\Delta(\theta)\le a^*-\varepsilon$ and adding $(\lambda M-1)a(\theta)\le (\lambda M-1)a^*$ yields $(\lambda M)(a(\theta)+\Delta(\theta)/M)\le \lambda M a^* - \varepsilon$, i.e.\ $a(\theta)+\Delta(\theta)/M\le a^*-\varepsilon/(\lambda M)$. Both parts are formally verified in Lean~4.19.0 (\texttt{GeneralDilution.lean}).
+\end{proof}
+
+\begin{theorem}[General $d$-Regular Bipartite Cover-Dilution Family]
+\label{thm:cover-family}
+Let $d\ge 3$, $p\ge 1$, and let $g\ge 4$ be an even integer with $g\le 2p$. Let $H$ be any finite connected simple $d$-regular bipartite graph of girth at least $2p+2$ with $|V(H)|=v_0$ and $|E(H)|=e_0=dv_0/2$. Fix an edge $e_*=x_0y_0\in E(H)$ and a cycle edge $e_s\in E(H)\setminus\{e_*\}$ on a cycle of $H$. For integers $t\ge 1$ and $h\ge 1$:
+\begin{enumerate}
+\item Form a connected $t$-sheeted cyclic cover $H_t$ of $H$ with monodromy $+1\pmod t$ along $e_s$ and trivial elsewhere, and delete the copy of $e_*$ on sheet $0$.
+\item When $d=3$, take $g/2$ disjoint copies of $H_t\setminus\{e_*\}$ and attach the two degree-$2$ vertices of copy $i$ to consecutive vertices $2i,2i+1$ of an isolated $g$-cycle $C_g$ (preserving bipartiteness by swapping the copy's bipartition classes if needed). Denote the resulting graph by $G_t$; it is connected, simple, cubic, and bipartite with
+\begin{equation}
+|V(G_t)| = g + \frac{g}{2}v_0 t, \qquad |E(G_t)| = g + \frac{g}{2}e_0 t, \qquad \MaxCut(G_t)=|E(G_t)|,
+\end{equation}
+and $C_g$ is the unique cycle of length at most $2p+1$. For every $t$ large enough that $\girth(H_t\setminus\{e_*\})\ge 2p+2$, the depth-$p$ edge cones consist exclusively of tree cones and the $g$-cycle cone types (on-ring and leaving edges).
+\item Form an $h$-sheeted cyclic cover $G_t^{(h)}$ of $G_t$ with monodromy $+1\pmod h$ along a single edge belonging to a cycle strictly inside one attached copy $H_t\setminus\{e_*\}$. Then $G_t^{(h)}$ is connected, simple, $d$-regular, and bipartite with $|V(G_t^{(h)})|=h|V(G_t)|$, $|E(G_t^{(h)})|=h|E(G_t)|$, and exactly $h$ disjoint copies of $C_g$ with identical depth-$p$ cones. Consequently the defect density $k/m=1/|E(G_t)|$ and the normalized ratio $C_{G_t^{(h)}}(\theta)=C_{G_t}(\theta)$ are \emph{strictly invariant} for all $h\ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $H$ is bipartite, every lift preserves the 2-coloring pulled back along the covering projection. Any cycle in $H_t$ projects to a closed nonbacktracking walk in $H$, which contains a cycle of length at most that of the lifted cycle; hence $\girth(H_t)\ge\girth(H)\ge 2p+2$. Deleting $e_*$ on sheet $0$ leaves a spanning path (since $e_s$ connects adjacent sheets around a cycle), so $H_t\setminus\{e_*\}$ stays connected and any path between the deleted endpoints has length at least $\girth(H_t)-1\ge 2p+1$. Attaching $g/2$ copies to disjoint consecutive pairs $(2i,2i+1)$ of $C_g$ adds no cycle of length $\le 2p+1$ because any new cycle traverses an internal path of length $\ge 2p+1$ plus both attachment edges, giving length $\ge 2p+3$. Finally, in the $h$-sheeted cover $G_t^{(h)}$, the seam edge lies inside a cycle of one copy disjoint from $C_g$, so the monodromy around $C_g$ and every depth-$p$ ball around $C_g$ is trivial; hence all $h$ preimages of each exceptional cone are isomorphic and disjoint. Density invariance $hk_0/(hm_0)=k_0/m_0$ is formalized in \texttt{CoverLifting.lean}.
+\end{proof}
+
+\begin{remark}
+For arbitrary $d\ge 4$, replacing $g/2$ copies of $H_t\setminus\{e_*\}$ by $(d-2)g/2$ copies attached symmetrically so that each vertex of $C_g$ receives $d-2$ attachment edges yields the same girth separation and constant-density $h$-sheeted lift family; existence of finite connected bipartite $d$-regular base graphs of girth $\ge 2p+2$ follows from the classical Erd\H{o}s--Sachs construction (and explicit Ramanujan/Cayley families).
+\end{remark}
+
+\section{Positive Regime for Cubic Graphs ($p\le 3$) and Equality Characterization}
+\label{sec:p3}
+
+For simple cubic graphs, the fixed-angle and large-girth conjectures both hold for $p\in\{1,2,3\}$. The cases $p=1,2$ were established by Wurtz and Love~\cite{wl} and Wurtz and Lykov~\cite{wly}. At depth $p=3$, our earlier exact-integer closure replay (archive \texttt{A45\_R37b\_integer\_replay.zip}, 219 members, $5{,}266{,}440$ bytes, SHA-256 \texttt{c27dedab6b70e5f8f7ff38475280acd1\allowbreak 72d64dc9b19f0ca050e204e157d5557e}) replaced all floating-point sign checks in the global-entry and local graph-cone stages by arbitrary-size integer/rational arithmetic.
+
+\begin{theorem}[Cubic Depth $p=3$ Exact Closure and Equality Characterization]
+\label{thm:p3}
+Let $a_3^*=\max_{\theta\in\R^6} a_3(\theta)$ be the infinite cubic tree optimum at depth $p=3$. Under the certified exact-integer replay~\texttt{R37b}:
+\begin{equation}
+0.79239842876351038 < a_3^* < 0.79239842876353130.
+\end{equation}
+For every finite nonempty simple cubic graph $G=(V,E)$ and every global tree optimizer $\theta^*$, setting $D=|E|-\MaxCut(G)$ and letting $T$ be the number of edges whose depth-$3$ causal cone contains a cycle,
+\begin{equation}
+F_G(\theta^*) - a_3^*\MaxCut(G) \ge (a_3^* - 0.792132)\,D + 0.0005\,T \ge 0,
+\end{equation}
+where $0.792132 = 198033/250000$. In particular, $C_G(\theta^*)\ge a_3^*$, with equality if and only if $G$ is bipartite and has girth at least $8$.
+\end{theorem}
+
+\noindent\textit{Proof architecture and scope.}
+The global entry stage uses modular Fourier reconstruction of the exact $10$ coefficient functions (denominator $2^{70}$, CRT over three primes, verified against independent Gaussian-integer multiplication across all $971{,}221$ terms), Sturm-bounded degree-$4$ interpolation errors, and exact de Casteljau binary-sextic positivity over all $6{,}098$ partition leaves, confining every global tree maximizer modulo graph symmetries to an $\ell_\infty$ ball of radius $10^{-6}$ around the rational center $\theta_0^{(3)}$. On the graph side, exact orbit enumeration classifies all $6{,}288$ cores and $9{,}438{,}709$ boundary multisets into $930{,}449$ rooted types (checked independently via Burnside's lemma on every core). A zero-sum conserved edge charge $Q_e$ (built from cycle-incidence differences $\mathrm{on}_4-\mathrm{off}_4$, $2\mathrm{on}_4-\mathrm{two}_4$, $\mathrm{on}_6-\mathrm{off}_6$, $\mathrm{on}_3-\mathrm{off}_3$, $2\mathrm{on}_3-\mathrm{two}_3$) and nonnegative penalty budget $h_e$ with $\sum_e h_e \le (198033/250000)D$ (verified across all $130$ incidence patterns) are combined with an integer time-split tensor evaluation ($2^{50}$ scale) verifying all $930{,}447$ non-tree, non-$K_4$ cones (smallest center slack $1.92807\times 10^{-4}$, zero skipped/failed rows) plus an exact $80$-bit $K_4$ statevector check (gap $>0.5554029 > 0.418736$). The summation inequality and exact equality characterization ($D=0$ and $T=0$) are formally proved in \texttt{DepthThreeClosure.lean}, with the exact rational slack $a_3^* - 198033/250000 > 0.0002664$ checked by \texttt{iv\_p3\_check.py} and \texttt{norm\_num}.
+
+\section{Zero-Floating-Point Certification for Cubic Depth Four ($p=4$)}
+\label{sec:p4}
+
+At depth $p=4$, fix the rational center in chronological order $(\gamma_1,\beta_1,\gamma_2,\beta_2,\gamma_3,\beta_3,\gamma_4,\beta_4)$:
+\begin{align*}
+\theta_0 = (&0.4087516346815,\; 0.5995603251884,\; 0.7805692449555,\; 0.4343423852822,\\
+            &0.9880353506451,\; 0.2967582931931,\; 1.1569072842492,\; 0.1590354870193),
+\end{align*}
+and define the base $6$-dimensional box $U$ in the first six coordinates centered at $\theta_0^{(1:6)}$ with half-widths
+\begin{equation}
+\rho = (1850,\,1600,\,2450,\,1950,\,4100,\,2850)\times 10^{-6}.
+\end{equation}
+For any $r>0$, let $rU$ denote the concentric box of half-widths $r\rho$, leaving $(\gamma_4,\beta_4)$ completely unrestricted. Write $a=a_{3,4}$, $f_{\mathrm{on}}$ and $f_{\mathrm{off}}$ for the cut probabilities on an octagon edge and an edge leaving an isolated octagon with binary-tree branches, $\Delta_8 = 8(f_{\mathrm{on}}+f_{\mathrm{off}}-2a)$, and $J = a+\Delta_8/2$.
+
+\subsection{Exact fixed-point integer ball arithmetic ($S=2^{55}$)}
+To remove every non-interval \texttt{binary64} floating-point assumption from the earlier editions~\cite{prev-co,prev-co-ext}, we re-implement the entire depth-$4$ screening pipeline in C++20 and pure-stdlib Python using fixed-point integer ball arithmetic:
+\begin{itemize}
+\item Every real value $x$ is enclosed by a pair $\FixBall(v,e)$ with $v,e\in\Z$, $e\ge 0$, $|v|<2^{61}$, representing $|x - v/S| \le e/S$ at scale $S=2^{55}$.
+\item Addition, subtraction, and negation are exact. Multiplication computes $v_1v_2$ in \texttt{\_\_int128\_t}, rounds to nearest integer $q$, and sets $e_{\mathrm{out}} = \lceil(|v_1|e_2+|v_2|e_1+e_1e_2)/S\rceil + \mathbf{1}_{r\neq 0}$. Soundness of all four operations is formally verified in \texttt{IntervalCert.lean} (\texttt{mem\_add}, \texttt{mem\_sub}, \texttt{mem\_neg}, \texttt{mem\_mul\_sound}).
+\item All trigonometric inputs ($\pi p/q$ on the spectral and coarse lattices, rational $p/q$ on local boxes) are precomputed in pure Python stdlib (\texttt{iv\_trig.py}) using Machin's formula for $\pi$ ($160$-bit enclosure) and degree-$52$ alternating Taylor series with certified Lagrange remainders (maximum error $\le 2$ units at $S=2^{55}$, i.e.\ $\le 5.6\times 10^{-17}$).
+\item Every cut-ratio upper bound $\tfrac{1}{2}(1-Ac^2-B_3(u,v)cs-D_4(u,v)s^2) < t$ over a ball of $10$-component vectors is certified by exact \texttt{\_\_int128\_t} interval arithmetic (\texttt{iv\_pass\_ball}): clearing denominators by $\mathrm{lcm}(1,6,15,20)=60$ checks $A+q_0>0$ and strict positivity of the homogenized binary sextic $4(A+q_0)((u^2+v^2)D_4+q_0(u^2+v^2)^3)-B_3^2$ on both projective charts $(1-s,\pm s)$, $s\in[0,1]$, using floor-rounded integer midpoint de Casteljau subdivision (\texttt{floor\_midpoint\_sound}, \texttt{bernstein\_pos\_sound}).
+\end{itemize}
+Cross-checked against \texttt{double} on $1{,}000$ random angles plus $\theta_0$ (\texttt{test\_iv\_tree.cpp}), every reference value lay strictly inside the ball enclosure with maximum radius $7.510\times 10^{-12}$ ($3.363\times 10^{-12}$ at $\theta_0$) and maximum center deviation $4.441\times 10^{-15}$.
+
+\subsection{Certified global and local localization results}
+Every stage uses the exact certified integers at $S=2^{55}$ (zero \texttt{double} acceptance tests). Table~\ref{tab:cert-stages} summarizes the complete verification chain. (In the coarse-control generator \texttt{iv\_cover\_check.cpp}, the periodic inverse filter is treated strictly as an untrusted heuristic to propose candidate \texttt{int64\_t} controls; only the \emph{forward} $6$-axis synthesis with exact integer mask $(1,120,1191,2416,1191,120,1)/5040$ enters the proof.)
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.49\textwidth}@{}}
+\toprule
+Stage & Scope / Grid & Certified Output (Zero \texttt{binary64}) \\
+\midrule
+\texttt{iv\_cover\_check} & $36{,}581{,}688$ coarse sites & $|c|\le 3.276057$, tree err $\le 8.777\times 10^{-12}$, resynth $\le 8.787\times 10^{-12}$ \\
+\texttt{iv\_spectral/moments} & $134{,}217{,}728$ Nyquist sites & $\max|v|\le 2.492444$, tree err $\le 8.442\times 10^{-12}$, mass $=38.144530312$ (6/6 rows), unused $\le 1.511\times 10^{-8}$, Parseval $\le 1.474\times 10^{-6}$ \\
+\texttt{iv\_grid/focus/tails} & Full reduced $\T^6$ torus & $\max\text{upper}=0.8177100290$; $1{,}514$ active ($757$ per cluster), $755$ nonempty prefixes, $155{,}154$ hot boxes $\subset \texttt{box1}$; ext $\le 0.81518846 < 0.816666$ \\
+\texttt{iv\_local1} (\texttt{box1}) & $12{,}568{,}500$ controls & $|c|\le 2.082024$, tree err $\le 9.276\times 10^{-12}$, pert $\le 3.086\times 10^{-10}$ \\
+\texttt{iv\_zoom1} ($0.816630$) & Factor $8$ ($\to 19U$) & $223{,}059$ survivors, $[50,32,37,28,40,23]..[67,44,47,41,54,35] \subset 19U$ \\
+\texttt{iv\_zoom1} ($0.816841$) & Factor $8$ ($\to 13U$) & $5{,}262$ survivors, $[54,35,39,31,44,26]..[63,41,45,37,51,31] \subset \text{box2} \subset 13U$ \\
+\texttt{iv\_local2} (\texttt{box2}) & $990{,}000$ controls & $|c|\le 1.165444$, tree err $\le 5.287\times 10^{-12}$, pert $\le 1.760\times 10^{-10}$ \\
+\texttt{iv\_zoom2} ($0.816874$) & Factor $16$ ($\to 2.3U$) & $32{,}396$ survivors, $[42,36,37,36,36,27]..[54,45,45,45,45,35] \subset 2.3U$ \\
+\texttt{iv\_zoom2} ($0.8168763$) & Factor $32$ ($\to 1U$) & $7{,}812$ survivors, $[91,77,79,78,78,59]..[100,84,84,84,85,65] \subset 1U$ \\
+\midrule
+\texttt{iv\_jet/joint} ($0U$) & Center $\theta_0$ ($2^{-92}$) & $a_4(\theta_0) \in [0.81687656485214,\,0.81687656485214]$, $\Delta_8 < -0.00031939$ \\
+\texttt{iv\_jet/joint} ($19U$) & Deg-$6$ \texttt{\_\_int128\_t} ($2^{-92}$) & $|\Delta_8(\theta)| \le 0.05400690 < 0.055$ \\
+\texttt{iv\_jet/joint} ($13U$) & Deg-$6$ \texttt{\_\_int128\_t} ($2^{-92}$) & $|\Delta_8(\theta)| \le 0.02799517 < 0.0281$ \\
+\texttt{iv\_jet/joint} ($2.3U$) & $4^6=4{,}096$ Bern.\ ctrls & $J(\theta) < 0.81686$ ($\epsilon=5.290\times 10^{-8}$, tail $=2.377\times 10^{-7}$, $27{,}600$ leaves) \\
+\bottomrule
+\end{tabular}
+\caption{Summary of zero-\texttt{binary64} exact-integer verification stages for cubic depth $p=4$.}
+\label{tab:cert-stages}
+\end{table}
+
+\subsection{Explicit cubic witnesses and the exact critical-depth theorem}
+Let $H$ be the $70$-vertex, $105$-edge connected bipartite cubic graph obtained from the $70$-cycle by adding the reciprocal matching $i\mapsto i+s_{i\bmod 14}\pmod{70}$ with
+\[
+s = (9,-13,13,-33,29,-29,21,-13,13,-9,43,-43,33,-21).
+\]
+Pure-stdlib verification (\texttt{iv\_witness.py}) confirms $H$ is simple, connected, bipartite, $3$-regular, and has girth exactly $10$. Applying Theorem~\ref{thm:cover-family} with $g=8$ yields the explicit graphs $G_t$ ($280t+8$ vertices, $420t+12$ edges). For $t\in\{1,2,3,34\}$, \texttt{iv\_witness.py} explicitly verifies every depth-$4$ edge causal cone, obtaining exactly $8$ on-ring edges, $8$ leaving edges, and $420t-4$ tree edges (all $14{,}292$ edges checked on $G_{34}$), and verifies the $h$-sheeted cyclic lifts $G_{34}^{(h)}$ for $h=1,2,3$.
+
+Combining all four superlevel tiers at $M=14{,}292$ with $b=0.8168765648 < a_4^*$ and $h_{\mathrm{joint}}=0.81686$ gives:
+\begin{center}
+\small
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Tree range & Box used & Cycle / Joint bound & $M(b-a_{\mathrm{hi}})-\Delta_{\max}$ (or $2(b-h)$) \\
+\midrule
+$a < 0.816666$ & Global & $\Delta_8 \le 16(1-a)$ & $0.07604812 > 0.00003312$ \\
+$0.816666 \le a < 0.8168721$ & $19U$ & $|\Delta_8| < 0.055$ & $0.00881092 > 0.00003312$ \\
+$0.8168721 \le a < 0.81687424$ & $13U$ & $|\Delta_8| < 0.0281$ & $0.00512604 > 0.00003312$ \\
+$0.81687424 \le a$ & $2.3U$ & $J < 0.81686$ & $0.00003313 > 0.00003312$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Notice that the final gap $0.00003312/14{,}292 > 2.317\times 10^{-9}$ is obtained by \emph{exact rational division} of the certified local margin, never by subtracting two floating-point ratios.
+
+\begin{theorem}[Exact Critical Depth $p_c=4$ for Simple Cubic MaxCut QAOA]
+\label{thm:critical-depth}
+For finite nonempty simple cubic graphs under standard shared-angle MaxCut QAOA:
+\begin{enumerate}
+\item For all $p\in\{1,2,3\}$ and every global tree optimizer $\theta^*$, $C_G(\theta^*)\ge a_p^*$ (and hence $\max_\theta C_G(\theta)\ge a_p^*$); at $p=3$, equality in $C_G(\theta^*)=a_3^*$ holds if and only if $G$ is bipartite of girth at least $8$.
+\item At $p=4$, on the connected simple cubic bipartite graph $G_1$ ($288$ vertices, $432$ edges), every global tree optimizer $\theta^*$ violates the fixed-angle benchmark:
+\begin{equation}
+C_{G_1}(\theta^*) < a_4^* - \frac{23}{300{,}000{,}000}.
+\end{equation}
+\item At $p=4$, on the connected simple cubic bipartite graph $G_{34}$ ($9{,}528$ vertices, $14{,}292$ edges) and every $h$-sheeted cyclic cover $G_{34}^{(h)}$ ($9{,}528h$ vertices, $14{,}292h$ edges, $h\ge 1$), unrestricted reoptimization over all eight angles fails uniformly:
+\begin{equation}
+\sup_{h\ge 1}\max_{\theta\in\R^8} C_{G_{34}^{(h)}}(\theta) < a_4^* - \frac{231}{10^{11}} = a_4^* - 2.31\times 10^{-9}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\section{Formal Verification Boundary, Reproducibility, and Open Problems}
+\label{sec:scope}
+
+\paragraph{Lean 4.19.0 audit (\texttt{analytic\_interface}, \texttt{AUDIT\_DIFF\_ZERO\_OK}).}
+Six self-contained Lean 4.19.0 modules (compiled with \texttt{-j1 -DwarningAsError=true}, zero forbidden tokens, only axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}, byte-identical across two clean parallel builds) formally verify:
+\begin{itemize}
+\item \texttt{GeneralDilution.lean}: Theorem~\ref{thm:general-dilution}(A) and (B);
+\item \texttt{CoverLifting.lean}: edge-class partition reduction, $d$-regular cover edge identity, $h$-sheeted cyclic cover density and score invariance, exact sizes $G_1=(288,432)$ and $G_{34}=(9528,14292)$;
+\item \texttt{DepthThreeClosure.lean}: $p=3$ discharging-budget inequality and exact equality characterization;
+\item \texttt{IntervalCert.lean}: soundness of $S=2^{55}$ fixed-point ball arithmetic, Bernstein convexity preservation, and floor-rounded integer midpoint averaging;
+\item \texttt{OctagonP4.lean}: two-stage local enclosure, $G_1$ fixed-angle violation, and four-level $G_{34}^{(h)}$ uniform gap;
+\item \texttt{CriticalDepth.lean}: unified synthesis \texttt{exact\_critical\_depth\_cubic\_four} (64 total kernel declarations).
+\end{itemize}
+As recorded in \texttt{lean/audit\_report.md}, the C++ compiler, OS kernel, and identification of compiled tensor evaluators with arbitrary real functions remain outside Lean and are verified separately by exact-integer execution (\texttt{checks.zip}). The $p=3$ base inequalities inherit the exact-integer archive \texttt{R37b} (\texttt{c27dedab\dots}).
+
+\paragraph{Open problems.}
+(i) Determine the smallest simple cubic graph violating the depth-$4$ free-angle benchmark (current best upper bound: $9{,}528$ vertices). (ii) Determine the exact critical depth $p_c(d)$ for $d$-regular graphs with $d\ge 4$ (Binkowski~\cite{bink} yields $p_c(9)\le 2$). (iii) Characterize whether non-bipartite odd-cycle defects also achieve uniform negativity on $\arg\max a_{3,p}$ for $p\ge 4$.
+
+\paragraph{AI-use disclosure and peer-review status.}
+AI assistants (OpenAI Codex and Antigravity/Gemini) assisted with mathematical organization, C++/Python exact-integer porting, Lean 4.19.0 formalization, verification scripts, and manuscript drafting under the author's direction. This review preprint has not been externally peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{wl} J.~Wurtz and P.~J.~Love, \emph{MAXCUT QAOA performance guarantees for $p>1$}, \href{https://arxiv.org/abs/2010.11209}{arXiv:2010.11209} (2020).
+\bibitem{wly} J.~Wurtz and D.~Lykov, \emph{The fixed angle conjecture for QAOA on regular MaxCut graphs}, \href{https://arxiv.org/abs/2107.00677}{arXiv:2107.00677} (2021).
+\bibitem{basso} J.~Basso, E.~Farhi, K.~Marwaha, B.~Villalonga, and L.~Zhou, \emph{The quantum approximate optimization algorithm at high depth for MaxCut on large-girth regular graphs and the Sherrington--Kirkpatrick model}, \href{https://arxiv.org/abs/2110.14206}{arXiv:2110.14206} (2021).
+\bibitem{bink} L.~Binkowski, \emph{Refuting the QAOA fixed-angle conjecture}, \href{https://arxiv.org/abs/2609.27703}{arXiv:2609.27703} (2026).
+\bibitem{laif} S.~Senge, \emph{LAIF: Autoresearch for the Rest of Us}, \href{https://arxiv.org/abs/2612.01141}{arXiv:2612.01141} (2026).
+\bibitem{prev-co} J.~Gu, \emph{A single octagon defeats two tree benchmarks for cubic MaxCut QAOA}, public archive preprint \texttt{cubic-octagon} (15 Dec 2026).
+\bibitem{prev-co-ext} J.~Gu, \emph{A nonvanishing reoptimization gap for cubic MaxCut QAOA at depth four}, companion note to \texttt{cubic-octagon} (15 Dec 2026).
+\end{thebibliography}
+
+\end{document}
