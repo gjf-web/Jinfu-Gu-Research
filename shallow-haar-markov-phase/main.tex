@@ -25,6 +25,7 @@
 \definecolor{inkblue}{RGB}{25,72,107}
 \definecolor{warm}{RGB}{163,61,26}
 \newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}{Proposition}
 \theoremstyle{remark}
@@ -64,16 +65,23 @@
 \maketitle
 \vspace{-2.2em}
 \begin{abstract}
-Measuring the bulk of a shallow circuit can correlate outputs whose past light cones are disjoint. We study this effect on a square lattice of $n$ qubits. Without noise, above an absolute constant depth, independent Haar gates generate mean entanglement linear in the boundary length between fixed-width opposite strips. Two distant boundary qubits retain a positive constant mean entanglement. Both averages use the actual Born probabilities. A signed expansion of one density operator confines the second-moment estimate to neighborhoods of interfaces. With depolarization at any fixed rate $0<p\le 4/3$, a depth of order $p^{-1}\ln(2/p)$ suffices for exponential decay of conditional trace-norm correlations and mutual information, up to a boundary-size prefactor, for arbitrary gates. A positive mixture over sparse sets of blocks yields this bound and a classical sampler with controlled total variation error. At weak noise a depth-12 parity circuit rules out extending this uniform bound to all depths. For Haar circuits, strip correlations survive whenever the fault record has entropy sublinear in the strip area. At fixed sufficiently large depth this includes $p=n^{-3/4}$, well above $(\ln n)/n$.
+Measuring the bulk of a shallow circuit can correlate outputs with disjoint past light cones. We obtain two main results on a square lattice of qubits ($q=2$). In noiseless Haar circuits, the mean entanglement after measurement grows linearly with boundary length for opposite strips of fixed width and stays bounded below by a positive constant for two distant boundary qubits. We use the Haar law for gates and the actual Born probabilities for outcomes. The sufficient depth $d_0=24\cdot 2^{210}$ establishes existence, not a practical threshold.
+With depolarization at fixed $0<p\le4/3$, a depth of order $p^{-1}\ln(2/p)$ suffices for arbitrary gates: conditional trace-norm correlations and mutual information decay exponentially with distance up to a boundary prefactor, uniformly over the measured subset $B$. We prove this by exchanging components in the graph induced by the OR of two posterior flag samples. A depth-12 parity circuit shows why a depth condition is needed at weak noise. At fixed $d\ge d_0$, a fault-entropy bound shows that Haar strip correlations survive, for example, at $p=n^{-3/4}$ for $n$ qubits.
+Sampling is an application of the decay bound. Nelson et al.\ (arXiv:2610.00548) already prove polynomial-time classical sampling for noisy local unital circuits at $d\ge\Theta(p^{-1}\log p^{-1})$.
 \end{abstract}
 
 \section{Conditioning outside the light cone}
 
 Two sufficiently distant outputs of a local circuit on a product input have a product marginal. The same statement after measuring the qubits between them is much stronger. For example, the measured bits may specify a parity connecting the two ends, while saying nothing about either end separately. This distinction matters both for localizing entanglement by measurement and for predicting the next bit of a classical sample from only a short prefix neighborhood.
 
-Work on shallow random circuits connects classical simulation \cite{napp}, measurement-induced entanglement (MIE) and quantum advantage \cite{watts,mcginley}, and conditional ensembles \cite{liu}. Our noiseless question is whether a fixed local dimension of two suffices if one allows a large but constant depth. We ask for the entropy seen in actual measurements, not in an ensemble reweighted by squared outcome probabilities.
+Our first question is whether a constant-depth circuit of Haar gates can produce long-range measurement-induced entanglement (MIE) already at local dimension two. Theorem~\ref{thm:born} answers yes at sufficiently large constant depth, without reweighting outcomes by squared probabilities. Our second question is whether spatial decay under depolarization survives measurement of an arbitrary subset. Theorem~\ref{thm:markov} gives a single bound for every measured subset $B$, even when some outputs are discarded. Its proof controls the dependence that observing $B$ creates between otherwise independent block flags.
 
-For noisy circuits, sampling algorithms \cite{aharonov,schuster}, the link between approximate Markovianity and sampling \cite{zhang}, and studies of noisy MIE \cite{wei} motivate a different question: when does conditioning preserve spatial decay? We require a bound for arbitrary measured subsets, since the sampler discards future outputs. In contrast to non-unital noise \cite{pu}, depolarization fixes the identity; we exploit this at every layer. We derive the needed qubit hypercontractivity and depolarizing evolution estimates directly; see also \cite{king,muller}. No result assumes anticoncentration or classical hardness.
+\paragraph{Related work.}
+Studies of shallow random circuits connect classical simulation \cite{Napp2022}, MIE and quantum advantage \cite{Watts2025,McGinley2025}, and conditional ensembles \cite{Liu2026}. OpenRSI Physics Commons discussion \mbox{PC-90565}~\cite{OpenRSIPC90565} concerns the related question of boundary-extensive min-entropy in shallow two-dimensional Haar qubit circuits. Our strip result concerns the Born average of the von Neumann entropy after bulk measurement.
+
+Noisy-circuit sampling algorithms \cite{Aharonov2023,Schuster2025}, the link between approximate Markovianity and sampling \cite{Zhang2025}, and noisy MIE \cite{Wei2026} provide complementary perspectives. Nelson, Rajakumar, Yin, Zhang and Gullans \cite{Nelson2026} (arXiv:2610.00548) prove polynomial-time classical sampling for noisy local unital circuits above a depth threshold of order $p^{-1}\log p^{-1}$ as $p\downarrow0$. Their result supersedes any standalone sampling-complexity claim here. We claim no priority for classical simulation of noisy shallow circuits. Our question concerns the conditional quantum state, not just its computational-basis output law.
+
+In contrast to non-unital noise \cite{Pu2026}, depolarization fixes the identity; we exploit this at every layer. We derive the needed qubit hypercontractivity and depolarizing evolution estimates directly; see also \cite{King2014,MullerHermes2016}. No result assumes anticoncentration or classical hardness.
 
 \subsection{Circuit and observables}\label{sec:model}
 The lattice is $\Lambda=\{0,\ldots,L-1\}^2$ with open boundaries, $n=L^2$, local dimension $q=2$ and input $\ket{0}^{\otimes n}$. Four matchings repeat: horizontal bonds with left coordinate even, then odd, then vertical bonds with upper coordinate even, then odd. The depth $d$ counts individual matchings, not periods. Gates are two-qubit unitaries; in the random model they are independent Haar draws from $U(4)$. After \emph{each} layer, including the last, every site, even if idle, undergoes
@@ -90,7 +98,7 @@ Keep disjoint nonempty regions $A,C$ quantum. Measure $B\subseteq\Lambda\setminu
 Here $S(\rho)=-\Tr\rho\ln\rho$, $I(A:C)=S(A)+S(C)-S(AC)$, and $S(A|z)=S(\rho_{A|z})$. We use nats except where bits are indicated. Norms are ordinary Schatten norms unless marked by a normalized trace; $T$ has no factor $1/2$, whereas classical total variation (TV) is half the $\ell_1$ distance. Write $r=\dist(A,C)$ for lattice distance (Manhattan metric), and $\partial A$ for the vertices of $A$ adjacent to its complement in $\Lambda$. Averages over gates are always explicit. In $\E_{U,z}$ the outcome law is conditional on the actual circuit. Elementary norm and entropy facts used below are proved in Section~\ref{sec:tools}.
 
 \subsection{Three results}
-\begin{theorem}[Born-weight entanglement]\label{thm:born}
+\begin{theorem}[Born-weighted entanglement in noiseless Haar qubit circuits]\label{thm:born}
 Let
 \[
  b=2^{210},\qquad d_0=24b,\qquad \kappa=2^{-23},\qquad M=\lfloor L/b\rfloor .
@@ -105,24 +113,34 @@ For $p=0$, independent Haar gates and every $d\ge d_0$, measure all sites outsid
 \item Retain just two boundary qubits $a,c$ separated by $\Omega(L)$. For all sufficiently large $L$, $\E_{U,z}S(a|z)\ge c_0>0$, with an absolute constant uniform in $d$ and the sites. In fact $M\ge3$ and $\dist(a,c)>4b-4$ suffice.
 \end{enumerate}
 \end{theorem}
-The conditional states in this theorem are pure on $AC$, so the entropy measures entanglement. The depth is an existence bound, not a prediction of a small critical depth. The proof uses no replica trick, analytic continuation in a moment order, or large local dimension.
+The conditional states are pure on $AC$, so $\E_U J=2\E_{U,z}S(A|z)$. In particular, even for a distant pair the Haar mean cannot satisfy an exponentially decaying Markov bound. The proof uses no replica trick, analytic continuation in a moment order, or large local dimension.
 
-\begin{theorem}[Depolarization, arbitrary gates and TV-$\varepsilon$ sampling]\label{thm:markov}
+\paragraph{Depth and constants.}
+The constant-depth conclusion is existential: $d_0=24\cdot 2^{210}$ is an explicit sufficient bound, not a practical estimate of the transition depth. The actual threshold is unknown. The positive pair constant $c_0$ is non-explicit: Section~\ref{sec:extract} obtains it by compactness.
+
+\begin{theorem}[Uniform conditional decay by OR-graph posterior exchange]\label{thm:markov}
 Fix $0<p\le4/3$, put $u_p=\max(1,1/p)$, and set
 \begin{equation}\label{eq:D}
  D(p)=\left\lceil 2048u_p\log_2(2u_p)\right\rceil=O\big(p^{-1}\ln(2/p)\big)\quad(p\downarrow0).
 \end{equation}
-For every $d\ge D(p)$, every choice of the two-qubit gates, and all $A,B,C$ as above,
+For every $d\ge D(p)$, every choice of two-qubit gates, and disjoint nonempty $A,C$, the following bound holds uniformly over all measured subsets $B\subseteq\Lambda\setminus(A\cup C)$:
 \begin{equation}\label{eq:markov}
  \max(T,J)\le C(p)\,|\partial A|\,e^{-c(p)r} .
 \end{equation}
-The positive constants depend only on $p$. This covers the tail of every diverging depth sequence $d=o(\log n)$. For $0<\varepsilon<1$, given polynomial-time bit access to the gates and $p$ as in Section~\ref{sec:sample}, a classical algorithm samples the full computational-basis output to TV distance at most $\varepsilon$ in time
-\begin{equation}\label{eq:runtime}
- n\,2^{O(d(R_0+d))}\,\poly(n,d,\log(1/\varepsilon)),\qquad R_0=O_p(\ln(n/\varepsilon)).
-\end{equation}
+The positive constants depend only on $p$. The averages in $T,J$ are over measurement outcomes, not over gates; the bound is not pointwise in the outcome.
+
+More precisely, the output admits a mixture indexed by independently opened blocks on a graph $\mathcal G$ (Section~\ref{sec:blocks}; at $p=1$ take all blocks closed). Given the outcome $z$ on $B$, draw two independent sets $f,g$ of open blocks from the posterior. Then
+\[
+ T\le 2\Prob_{z,f,g}\big(A\leftrightarrow C\text{ in }\mathcal G[f\cup g]\big)
+ \le C(p)|\partial A|e^{-c(p)r} .
+\]
+Here $A\leftrightarrow C$ means that one component meets both regions. We induce the graph after taking the OR, so adjacent blocks opened by different copies are connected. For $J$, the same exchange applies to successive flag queries in the component exploration of Section~\ref{sec:flags}.
 \end{theorem}
 
-\newpage
+\begin{remark}[Scope of the sampling consequence]
+Nelson et al.\ \cite{Nelson2026} (arXiv:2610.00548) establish polynomial-time classical sampling for noisy local unital circuits at $d\ge\Theta(p^{-1}\log p^{-1})$. Theorem~\ref{thm:markov} concerns uniform-$B$ conditional decay. The prefix sampler in Section~\ref{sec:sample} illustrates this bound and carries no separate priority claim.
+\end{remark}
+
 \begin{theorem}[Exceptional circuits and survival of strip correlations]\label{thm:faults}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
@@ -146,7 +164,7 @@ In particular, $nd H_4(p)=o(bL)$ implies $\E_U J=\Omega(bL)$ and $\E_U T\to2$. A
 \toprule
 \textbf{Regime}&\textbf{Quantifiers}&\textbf{Conclusion}\\\midrule
 Theorem~\ref{thm:born} & Haar, $p=0$, $d\ge d_0$ & True Born mean: linear strip entropy and positive distant-pair entropy.\\
-Theorem~\ref{thm:markov} & Any gates, fixed $0<p\le4/3$, \mbox{$d\ge D(p)$} & Exponential area bound for $T,J$; TV-$\varepsilon$ sampling of the full output.\\
+Theorem~\ref{thm:markov} & Any gates, fixed $0<p\le4/3$, \mbox{$d\ge D(p)$} & OR-graph exchange gives exponential decay of $T,J$ with a boundary prefactor for every $B$.\\
 Theorem~\ref{thm:faults}(a) & Depth 12, $0<p\le p_*$ & A parity grid rules out uniformity in the gate sample, not decay in Haar mean.\\
 Theorem~\ref{thm:faults}(b) & Haar strips, $d\ge d_0$, \mbox{$ndH_4(p)=o(bL)$} & Mean $T\to2$ and mean $J=\Omega(bL)$, e.g., at $p=n^{-3/4}$ for fixed $d$.\\
 \textbf{Open window} & Small fixed $p$, \mbox{$d_0\le d<D(p)$} when nonempty & No general Haar-average decay theorem here for prescribed distant regions at these finite constant depths.\\
@@ -156,7 +174,7 @@ Theorem~\ref{thm:faults}(b) & Haar strips, $d\ge d_0$, \mbox{$ndH_4(p)=o(bL)$} &
 \end{table}
 
 \paragraph{Proof strategy.}
-Table~\ref{tab:regimes} separates the regimes. Section~\ref{sec:born} decomposes an operator before squaring any norm. The resulting terms are local to interfaces; their cost is proportional to interface length, not lattice area. Sections~\ref{sec:flags}--\ref{sec:sample} reverse the logic for noise. We first identify a probabilistic structure sufficient for conditional decay, then construct it from a norm bound for arbitrary gates, and finally quantify prefix truncation. Section~\ref{sec:grid} uses redundant classical checks to construct a counterexample. Section~\ref{sec:entropy} bounds the loss of Haar strip correlations by the entropy of the full fault history.
+Table~\ref{tab:regimes} separates the regimes. Section~\ref{sec:born} decomposes an operator before squaring any norm. The resulting terms are local to interfaces; their cost is proportional to interface length, not lattice area. For noise, Section~\ref{sec:flags} proves the posterior-exchange bound and explains why the union of two separately induced graphs would fail. Section~\ref{sec:blocks} constructs the required block mixture for arbitrary gates. Section~\ref{sec:sample} applies the decay bound to prefix truncation. Section~\ref{sec:grid} uses redundant classical checks to construct a counterexample. Section~\ref{sec:entropy} bounds the loss of Haar strip correlations by the entropy of the full fault history.
 
 \section{Local second moments at the true Born weight}\label{sec:born}
 
@@ -606,7 +624,16 @@ Subtracting $\ln2$ and the volume term in \eqref{eq:G} leaves at least $16\ln2$;
 
 For comparison, both margins in \eqref{eq:criteria} increase strictly in $s$, and equality is admissible. The smallest $s$ certified by these conditions is of order $(\ln d)/d$: for $s\le(\ln d)/d$ one has $Q\le1+d$, so the negative volume term grows at least linearly while the positive term is at most logarithmic. For $0<p<1$ the corresponding sufficient rate $p=1-e^{-s}$ has the same order, since $se^{-s}\le1-e^{-s}\le s$. This describes a sufficient test, not a lower bound on the physical noise required for decay.
 
-\section{Classical sampling with a TV error budget}\label{sec:sample}
+\section{Application: prefix sampling with a TV error budget}\label{sec:sample}
+
+The uniformity in $B$ matters here: a prefix neighborhood need not separate the current site from the distant past, and future sites are discarded. We spell out the approximation and its cost to illustrate Theorem~\ref{thm:markov}. For polynomial-time sampling in noisy local unital circuits above the $\Theta(p^{-1}\log p^{-1})$ depth scale, see Nelson et al.\ \cite{Nelson2026}.
+
+\begin{corollary}[Truncated prefixes]\label{cor:prefix}
+Under the hypotheses of Theorem~\ref{thm:markov}, assume polynomial-time bit access to the gates and $p$ as specified below. For $0<\varepsilon<1$, a classical algorithm samples the full computational-basis output to TV distance at most $\varepsilon$ in time
+\begin{equation}\label{eq:runtime}
+ n\,2^{O(d(R_0+d))}\,\poly(n,d,\log(1/\varepsilon)),\qquad R_0=O_p(\ln(n/\varepsilon)).
+\end{equation}
+\end{corollary}
 
 Fix any order of the sites and write $P$ for the target classical law. At step $i$, take $A$ to be the current site, $B$ the earlier sites within distance $R_0$, and $C$ the other earlier sites. Discard future sites. Measure $A,C$ as well after forming \eqref{eq:T}. Trace-norm contraction under that measurement gives
 \begin{equation}\label{eq:step}
@@ -628,7 +655,9 @@ Clip negative values to zero, giving $b'$; let $s_a,s_{b'}$ denote the two sums.
 For positive sums insert $b'$ between $a$ and $s_ab'/s_{b'}$ and use $|s_a-s_{b'}|\le\nm{a-b'}_1$. At zero estimated sum take any kernel; zero true mass costs nothing. Summing over possible near prefixes in the analysis costs at most $\varepsilon/(4n)$ per step. It is not necessary to enumerate them in the algorithm. Round the resulting binary probability down to a multiple of $2^{-k'}$, $k'=\lceil\log_2(4n/\varepsilon)\rceil$, and compare with a uniform $k'$-bit integer on the same scale. This costs at most $\varepsilon/(4n)$ in TV. Applying the same backward comparison to the combined approximation, with a triangle inequality at each step, gives total TV error at most $\varepsilon$.
 
 \paragraph{Contraction cost.}
-Only the past cone of $A\cup B$, within a box of radius $R_0+d$, enters a joint mass. In the density-operator tensor network, site wires have constant dimension and each local gate or noise tensor has bounded degree. Sweep columns, within each column one row at a time, including the $d$ time slices. A cut holds the horizontal legs through the column boundary, $O(d(R_0+d))$ in number, and $O(d)$ additional legs along the current row boundary. Contracting a tensor into that table costs at most an exponential in this cut size. The number of tensors $N_t$ is polynomial in $n,d$ after clipping to the lattice. Each tensor entry is a fixed-degree polynomial with dyadic coefficients in a constant number of bounded real inputs (use \eqref{eq:noise} directly). For some absolute $K\ge2$, there are at most $K^{N_t}$ contracted index assignments, every exact or approximate entry has modulus at most $K$, and $k$-bit input errors change an entry by at most $K2^{-k}$. Telescoping products bounds the total error by $N_t K^{2N_t}2^{-k}$. Hence $k=O(N_t+|B|+\log(n/\varepsilon))$ suffices. Round input approximants to a common dyadic grid, requesting extra guard bits. Partial contractions of disjoint tensor sets have denominators dividing $2^{O(kN_t)}$ and need only $O(N_t)$ additional magnitude bits. Division and rounding of the final binary kernel use integer arithmetic. This proves \eqref{eq:runtime}, completing Theorem~\ref{thm:markov}. At fixed certified depth the bound is polynomial in $n,1/\varepsilon$; for certified $d=o(\log n)$ it is quasi-polynomial in $n/\varepsilon$, not a polynomial guarantee for unbounded depth.
+Only the past cone of $A\cup B$, within a box of radius $R_0+d$, enters a joint mass. In the density-operator tensor network, site wires have constant dimension and each local gate or noise tensor has bounded degree. Sweep columns, within each column one row at a time, including the $d$ time slices. A cut holds the horizontal legs through the column boundary, $O(d(R_0+d))$ in number, and $O(d)$ additional legs along the current row boundary. Contracting a tensor into that table costs at most an exponential in this cut size. The number of tensors $N_t$ is polynomial in $n,d$ after clipping to the lattice. Each tensor entry is a fixed-degree polynomial with dyadic coefficients in a constant number of bounded real inputs (use \eqref{eq:noise} directly). For some absolute $K\ge2$, there are at most $K^{N_t}$ contracted index assignments, every exact or approximate entry has modulus at most $K$, and $k$-bit input errors change an entry by at most $K2^{-k}$. Telescoping products bounds the total error by $N_t K^{2N_t}2^{-k}$. Hence $k=O(N_t+|B|+\log(n/\varepsilon))$ suffices. Round input approximants to a common dyadic grid, requesting extra guard bits. Partial contractions of disjoint tensor sets have denominators dividing $2^{O(kN_t)}$ and need only $O(N_t)$ additional magnitude bits. Division and rounding of the final binary kernel use integer arithmetic. This proves \eqref{eq:runtime} for Corollary~\ref{cor:prefix}.
+
+At fixed $p$ and fixed certified depth, this contraction cost is polynomial in $n,1/\varepsilon$. For growing certified $d=o(\log n)$ it gives only a quasi-polynomial guarantee in $n/\varepsilon$. This limitation of prefix contraction does not apply to the polynomial-time result of Nelson et al.\ \cite{Nelson2026}.
 
 \begin{remark}[Why a finite prefix radius need not give the true kernel]\label{rem:row}
 Use a row of $2m+1$ sites ($m\ge1$), with data on even sites and checks on odd sites. In the first four layers apply a Hadamard once to every data qubit. In the next four, CNOT from both neighbors into each check, in the two horizontal matchings. In the third period apply a Hadamard to each internal data qubit only. Use identities elsewhere and pad to depth $d\ge12$ with identities, always applying \eqref{eq:noise}. Without noise the checks give consecutive differences of independent fair bits, the ends give the two endpoint bits, and internal readouts are fair independent bits: checks and one end already determine the data word before the last Hadamards. The only nontrivial output constraint is even parity of the ends and all $m$ checks.
@@ -639,7 +668,7 @@ Pauli faults through these gates only flip readouts or add phases. The unique no
 \]
 At $p=1/2$ a row string $y$ has mass $2^{-(2m+1)}(1+(-1)^{\chi(y)}2^{-w})$, where $\chi$ is the indicated parity. The last relevant bit in any order has full-prefix bias of magnitude $2^{-w-1}$, whereas summing out any earlier relevant bit cancels the parity term. For $m>R_0$ at least one other relevant site is outside the ball: the two ends are $2m$ apart. Outputs off the row are independent of it.
 
-For example, $4096\ln2>432+48\cdot12$, so depth 4096 satisfies \eqref{eq:criteria} even though it lies below the conservative cutoff. For $m=3$ this gives $w=20473$ and bias $2^{-20474}$. At $d=D(1/2)=8192$ the bias for the same row is still $2^{-40954}$. Thus even within Theorem~\ref{thm:markov}, fixed-radius truncation need not have zero error. This does not rule out other algorithms.
+For example, $4096\ln2>432+48\cdot12$, so depth 4096 satisfies \eqref{eq:criteria} even though it lies below the conservative cutoff. For $m=3$ this gives $w=20473$ and bias $2^{-20474}$. At $d=D(1/2)=8192$ the bias for the same row is still $2^{-40954}$. Thus even under the hypotheses of Corollary~\ref{cor:prefix}, fixed-radius truncation need not have zero error. This does not rule out other algorithms.
 \end{remark}
 
 \section{A depth-12 obstruction to sample-uniform decay}\label{sec:grid}
@@ -802,10 +831,14 @@ For the other direction let $x=\nm{\rho-\sigma}_1/2>0$ and write $\rho-\sigma=x(
 \end{proof}
 
 \clearpage
-\section{Verification and limits of the conclusions}\label{sec:limits}
+\section{Conclusion and open problems}\label{sec:limits}
+
+At $q=2$, bulk measurement in a noiseless two-dimensional Haar circuit sustains long-range entanglement in the Born mean at sufficiently large constant depth (Theorem~\ref{thm:born}). With fixed depolarization, exchanging components in the OR graph of two posterior samples gives exponential decay for every measured subset $B$ above a noise-dependent depth (Theorem~\ref{thm:markov}).
+
+The prefix sampler is a corollary, not a claim of priority. Nelson et al.\ \cite{Nelson2026} (arXiv:2610.00548) prove polynomial-time classical sampling for noisy local unital circuits at $d\ge\Theta(p^{-1}\log p^{-1})$.
 
 \subsection{Reproducible certificates}
-The accompanying \texttt{verify\_paper.py} uses integers, rational intervals and Gaussian-integer matrix entries. For example, to certify logarithmic decimals, first reduce the argument to $1\le r\le2$ by inversion and powers of two. With $z=(r-1)/(r+1)$ the sum $2\sum_{j=0}^{27}z^{2j+1}/(2j+1)$ is a lower bound for $\ln r$ and the omitted tail is at most $2z^{57}/[57(1-z^2)]$, by integrating the geometric series. This verifies \eqref{eq:high}, \eqref{eq:low}, \eqref{eq:paid}, \eqref{eq:wallrate} and the log-Sobolev constant without floating-point rounding. The infinite sum in \eqref{eq:infinite} is checked as a rational function, not by truncating to a few arcs.
+The finite checks in \texttt{verify\_paper.py} use integers, rational intervals and Gaussian-integer matrix entries. For example, to certify logarithmic decimals, first reduce the argument to $1\le r\le2$ by inversion and powers of two. With $z=(r-1)/(r+1)$ the sum $2\sum_{j=0}^{27}z^{2j+1}/(2j+1)$ is a lower bound for $\ln r$ and the omitted tail is at most $2z^{57}/[57(1-z^2)]$, by integrating the geometric series. This verifies \eqref{eq:high}, \eqref{eq:low}, \eqref{eq:paid}, \eqref{eq:wallrate} and the log-Sobolev constant without floating-point rounding. The infinite sum in \eqref{eq:infinite} is checked as a rational function, not by truncating to a few arcs.
 
 The finite tests include complex Pauli projections and partial traces, directed perimeter arcs with and without virtual columns, all nonzero binary four-qubit amplitude tensors for the product-projection test, and dynamic cone and positive-matrix recursions. A separate six-qubit test compares forward Pauli and backward swap contractions for two three-site blocks, both at the threshold in \eqref{eq:mask} (one occupied site) and at a toy threshold of two occupied sites.
 
@@ -813,26 +846,15 @@ For latent flags the script checks the exchange involution entry by entry, enume
 
 \subsection{Open regimes}
 \begin{itemize}
-\item \textbf{Weak fixed noise and finite depth.} For sufficiently small fixed $p$ the interval $d_0\le d<D(p)$ is nonempty. We do not establish a general Haar-average approximate-Markov bound there for prescribed macroscopic regions, or for all the prefix geometries used by the sampler. Some depths below the conservative cutoff can already satisfy \eqref{eq:criteria}. The depth-12 example answers a different, sample-uniform question.
+\item \textbf{Practical noiseless depth.} Can the existence bound $d_0=24\cdot 2^{210}$ be reduced to a practical constant for both the strips and the distant pair in Theorem~\ref{thm:born}?
+\item \textbf{Weak fixed noise and finite depth.} For small enough fixed $p$, $d_0\le d<D(p)$ is nonempty. Some such depths satisfy \eqref{eq:criteria}, but we have no general Haar-mean Markov bound throughout this interval for prescribed macroscopic regions or all prefix geometries. The depth-12 example concerns uniformity over gates.
 \item \textbf{Noise scaling and choice of regions.} No matching transition is located between strip survival at $p=o(1/(dL\ln L))$ for fixed depth and decay at fixed positive $p$ above the depth cutoff. In particular the strip witness does not resolve the noise scale of single-qubit-pair entanglement above $n^{-1}\log^{-1}n$. Conditional correlation, entanglement of a mixed state, and difficulty of classical sampling are distinct properties.
-\item \textbf{Other channels and complexity.} The construction requires full-layer unital depolarization. It does not give the same conclusions for non-unital noise or a worst-case versus average-case complexity separation at small noise. A locally decodable parity constraint can itself arise in a classically tractable circuit.
+\item \textbf{Other channels and complexity.} The proof requires full-layer depolarization. It neither covers non-unital noise nor separates worst-case from average-case complexity at weak noise. Even a classically tractable circuit can impose a locally decodable parity constraint.
 \end{itemize}
 
-\paragraph{Scope and assistance.}
-This paper proves a noiseless Haar-average entanglement bound, a sufficient arbitrary-gate depth condition for conditional decay and TV-$\varepsilon$ sampling, a sample-uniform obstruction, and a fault-entropy survival bound for strips. The finite weak-noise Haar window and matching thresholds remain open. AI assistance was used in drafting and checking the arguments, preparing the typeset manuscript and developing the verification code. The computations check finite examples and explicit inequalities; they are not a formal verification of the general proofs.\newline
-This review preprint has not been externally peer reviewed.
+\paragraph{Assistance and review status.}
+AI assisted with drafting and checking the arguments, typesetting and developing the verification code. Finite checks do not formally verify the general proofs. This preprint has not been externally peer reviewed.
 
-\begin{thebibliography}{11}
-\bibitem{napp} J. C. Napp, R. L. La Placa, A. M. Dalzell, F. G. S. L. Brand\~ao, and A. W. Harrow, \emph{Efficient Classical Simulation of Random Shallow 2D Quantum Circuits}, Phys. Rev. X \textbf{12}, 021021 (2022), arXiv:2001.00021.
-\bibitem{aharonov} D. Aharonov, X. Gao, Z. Landau, Y. Liu, and U. Vazirani, \emph{A Polynomial-Time Classical Algorithm for Noisy Random Circuit Sampling}, Proc. 55th Annual ACM Symposium on Theory of Computing (STOC 2023), pp. 945--957, arXiv:2211.03999.
-\bibitem{schuster} T. Schuster, C. Yin, X. Gao, and N. Y. Yao, \emph{A Polynomial-Time Classical Algorithm for Noisy Quantum Circuits}, Phys. Rev. X (2025), arXiv:2407.12768.
-\bibitem{watts} A. Bene Watts, D. Gosset, Y. Liu, and M. Soleimanifar, \emph{Quantum Advantage from Measurement-Induced Entanglement in Random Shallow Circuits}, PRX Quantum \textbf{6}, 010356 (2025), arXiv:2407.21203.
-\bibitem{mcginley} M. McGinley, W. W. Ho, and D. Malz, \emph{Measurement-Induced Entanglement and Complexity in Random Constant-Depth 2D Quantum Circuits}, Phys. Rev. X \textbf{15}, 021059 (2025), arXiv:2410.23248.
-\bibitem{zhang} Y. F. Zhang, S.-u. Lee, L. Jiang, and S. Gopalakrishnan, \emph{Classically Sampling Noisy Quantum Circuits in Quasi-Polynomial Time under Approximate Markovianity}, arXiv:2510.06324 (2025).
-\bibitem{wei} Z.-Y. Wei, J. Nelson, J. Rajakumar, E. Cruz, A. V. Gorshkov, M. J. Gullans, and D. Malz, \emph{Measurement-Induced Entanglement in Noisy 2D Random Circuits}, PRX Quantum \textbf{7}, 033023 (2026), arXiv:2510.12743.
-\bibitem{liu} Y. Liu, M. McGinley, T. Schuster, and D. Gosset, \emph{Conditional Dependence and Scrooge Ensembles in Shallow Random Quantum Circuits}, arXiv:2608.12255 (2026).
-\bibitem{pu} L.-Y. Pu, C. Wang, X.-Y. Dong, Y. Wu, and D. Lv, \emph{Efficient Classical Algorithm for Non-Unital Noisy Quantum Circuit Sampling}, arXiv:2612.01582 (2026).
-\bibitem{king} C. King, \emph{Hypercontractivity for Semigroups of Unital Qubit Channels}, Commun. Math. Phys. \textbf{328}, 285--301 (2014), arXiv:1210.8412.
-\bibitem{muller} A. M\"uller-Hermes, D. Stilck Fran\c{c}a, and M. M. Wolf, \emph{Relative Entropy Convergence for Depolarizing Channels}, J. Math. Phys. \textbf{57}, 022202 (2016), arXiv:1508.07021.
-\end{thebibliography}
+\bibliographystyle{unsrturl}
+\bibliography{citation}
 \end{document}

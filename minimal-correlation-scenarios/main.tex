@@ -35,7 +35,7 @@
 \widowpenalty=6000 \clubpenalty=6000
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}[section]
-\newtheorem*{encoding}{Encoding lemma}
+\newtheorem*{encoding}{Two-list Encoding Lemma}
 \newtheorem*{balance}{Lemma C1}
 \newtheorem*{resultCtwo}{Proposition C2}
 \newtheorem*{resultCthree}{Theorem C3}
@@ -76,12 +76,13 @@
 \begin{document}
 \maketitle
 \begin{quotation}\small\noindent\textbf{Abstract.}
-How few questions and answers distinguish models of bipartite quantum correlations? If one party has at most two questions, each with at most two answers, even commuting measurements give finite mixtures of two-qubit tables. Beyond this threshold we give four rational spatial tables with no finite-dimensional realization. Let $S$ count all local question--answer pairs, $N$ all cells including padding and $H$ the sum of alphabet sizes. For finite-dimensional ($\Cq$) versus spatial ($\Cs$) and for $\Cq$ versus approximately finite ($\Ca$) correlations, the exact minima of $(S,N,H)$ are $(12,36,10)$. Both three binary questions per party and two ternary questions per party attain them.
-For $\mathcal{C}_{qs}$ versus $\mathcal{C}_{qa}$ with $m_A=m_B=2$, passing from $(2,2;4,4)$ to $(2,2;3,4)$ lowers the upper bounds from $(16,64,12)$ to $(14,48,11)$. With unrestricted inputs, $(3,3;3,2)$ already gave $(15,54,11)$. The global proved upper bounds therefore improve from $(15,54,11)$ to $(14,48,11)$, not yet proved minimal. Balancing three flags gives both $(2,2;3,4)$ and $(2,3;5,2)$. Every cluster point of either sequence of finite tables is nonspatial. We assume neither traciality nor uniqueness of the limit. Finally, a reversible two-list encoding gives a conditional minimum of two questions per party for commuting versus approximately finite correlations, with unrestricted answers.
+With two questions per party, three answers each suffice for a rational spatial correlation with no finite-dimensional realization. We give such a table in $TT=(2,2;3,3)$ without imposing synchrony. With a fourth answer on one side, we construct a sequence of finite-dimensional tables in $(2,2;3,4)$ for which every cluster point is nonspatial. In $(3,3;3,2)$ a single quartic root specifies an algebraic nonspatial limit. If one side has only two binary questions, a common projective dilation followed by Jordan's lemma reduces every commuting table to a finite mixture of two-qubit tables. Our two-list Encoding Lemma preserves and reflects membership in all four correlation sets.
+
+For finite-dimensional ($\Cq$) versus spatial ($\Cs$) correlations, the minima $(S,N,H)=(12,36,10)$ for local question--answer pairs, table cells and total alphabet size already follow from the $\bbell$ literature and Jordan's lemma. We claim no priority for these minima. The ternary table attains them with fewer questions than the binary experiment. For $\Cs$ versus the closure of $\Cq$, the $(2,2;3,4)$ construction gives upper bounds $(14,48,11)$, not proved minima.
 \end{quotation}
 
-\section{Which resource is scarce?}
-A Bell experiment records a finite list of numbers $p(a,b\mid x,y)$. A single list may require infinite Schmidt rank, or it may resist even that description while being approximable to arbitrary accuracy in finite dimension. The difference matters when counting the resources needed to demonstrate nonclosure. An infinite-dimensional strategy proves neither that finite dimension is impossible nor that a limit fails to be spatial.
+\section{Introduction: two questions per party}
+A Bell experiment records probabilities $p(a,b\mid x,y)$. Can two questions on each side certify that no finite-dimensional state reproduces these numbers? Can they even rule out every spatial state while allowing arbitrarily good finite-dimensional approximations? The first question concerns a rank obstruction, the second a limit of tables. Exhibiting an infinite-dimensional strategy alone answers neither.
 
 For finite question and answer sets, write $\Cq$ for tables obtained from a state and local measurements on a finite-dimensional tensor product, and $\Cs$ for the spatial model, with arbitrary Hilbert spaces and a vector or normal state. Let $\Ca=\overline{\Cq}$ in the Euclidean topology, and let $\Cc$ allow measurements on a common Hilbert space that commute across the two parties. In all four models the local measurements may be positive operator-valued measures (POVMs). We have
 \[
@@ -89,24 +90,50 @@ For finite question and answer sets, write $\Cq$ for tables obtained from a stat
 \]
 We refer to the first two inclusions as Line~1 and the last as Line~2. A point of $\Cs\setminus\Cq$ proves that $\Cq$ is not closed, but tells us nothing about whether $\Cs$ is closed. In contrast, a point of $\Ca\setminus\Cs$ witnesses nonclosure of both sets, since $\overline{\Cs}=\Ca$. We do not count singular states on a spatial tensor product as spatial strategies, or assume that a commuting strategy is tracial.
 
-Slofstra established nonclosure phenomena for quantum correlations~\cite{Slofstra2019}; Coladangelo and Stark gave an inherently infinite-dimensional correlation~\cite{ColadangeloStark2020}. For the three-question binary scenario, the work of Pauwels~\cite{Pauwels2026} (\arxiv{2608.29734}) and Douglas~\cite{Douglas2026} (\arxiv{2609.05555}) establishes $\Cq(3,3;2,2)\ne\Cs(3,3;2,2)$ via $\bbell$. Both rule out finite-dimensional attainment of the quantum supremum; Douglas also proves spatial attainment. We do not claim this separation as new. Our proof there uses a rational table rather than an optimum. It extends to two ternary questions and two asymmetric scenarios, none of which contains the three-by-three binary experiment. The obstruction to spatiality below is different again: it rules out every normal tensor-product state.
+The $\bbell$ results of Pauwels and Douglas~\cite{Pauwels2026,Douglas2026}, combined with Jordan's lemma, already settle the three numerical minima for $\Cq$ versus $\Cs$. They do not settle the two-question problem: one cannot recover three distinct inputs by padding two. In $TT$ we instead split coarse binary outcomes and read two incompatible rank conditions from the refinements. For $(2,2;3,4)$ and the algebraic example $(3,3;3,2)$, the key obstruction is a finite-dimensional eigenspace that every proposed spatial realization would have to preserve.
 
 \clearpage
-\section{The boundary of finite dimension}\label{sec:small}
-The notation $(m_A,m_B;o_A,o_B)$ gives question counts first, then answer counts. We reserve $(m,o)$ for the symmetric scenario $(m,m;o,o)$. We order scenarios coordinatewise, up to exchange of the parties. Thus minimality need not mean a unique least scenario. In a concatenation, $B$ denotes three binary questions for one party and $T$ denotes two ternary questions. The variants $B_4$ and $T_4$ denote four binary questions and two four-answer questions, respectively.
+\subsection{Related work and the scope of minimality}\label{sec:related}
+A scenario $(m_A,m_B;o_A,o_B)$ lists question counts first and answer counts second; $(m,o)$ abbreviates $(m,m;o,o)$. We compare the full Bell sets. In particular, we do not require \emph{synchrony}, the condition $p(a,b\mid x,x)=0$ for $a\ne b$ on common alphabets. Agreement on selected coarse events in a proof is a weaker requirement. In our $TT$ table, for example, the first questions have an off-diagonal cell of probability $1225/5625$.
 
-\begin{theorem}[Collapse below threshold]\label{th:collapse}
-If one party has at most two questions in total, each with at most two answers, and the other party has any finite scenario, then $\Cq=\Cs=\Ca=\Cc$. Every table in these sets is a finite convex combination of two-qubit tables with POVMs.
-\end{theorem}
-The key is that the two binary observables have a central angle. A vector, not a trace, weights the spectral fibers. In each fiber the other party can compress all measurements to a common support of dimension at most two. Compactness makes the resulting convex combination finite (\secref{app:models}).
+\paragraph{Nonclosure and spatial attainment.}
+Slofstra~\cite{Slofstra2019} established nonclosure of quantum correlations. The graph construction of Dykema, Paulsen and Prakash~\cite{DykemaPaulsenPrakash2017} separates $\Cq$ from $\Ca$. Coladangelo and Stark~\cite{ColadangeloStark2020} exhibited an inherently infinite-dimensional correlation, and Beigi~\cite{Beigi2020} studied the distinctions among $\Cq$, $\Cs$ and $\Ca$. To use a nonattainment result for the first inclusion alone, one also needs a spatial realization.
 
-\begin{theorem}[Rational spatial separations]\label{th:ray}
-Each of the following scenarios admits an explicit rational table in $\Cs\setminus\Cq$:
+\paragraph{What the binary Bell inequality implies.}
+Pauwels~\cite{Pauwels2026} (\arxiv{2608.29734}) and Douglas~\cite{Douglas2026} (\arxiv{2609.05555}) rule out finite-dimensional attainment of the $\bbell$ supremum. Douglas also proves spatial attainment. Thus a maximizing table in $BB=(3,3;2,2)$ belongs to $\Cs\setminus\Cq$. Related work includes Coladangelo's finite-dimensional gap~\cite{Coladangelo2026}, Krohn-Grimberghe's certified identification of the exact quantum value~\cite{KrohnGrimberghe2026}, and the value $1/4$ for the maximum with local dimensions at most four~\cite{I3322DimFour2026}. A bound through dimension four alone would not exclude all finite realizations.
+
+The $BB$ witness supplies the upper bounds. For the lower bounds, Jordan's lemma after dilation rules out a separation if one party has only two binary questions. A single question or answer on either side makes the table local. Each party therefore needs at least six question--answer pairs and a sum of alphabet sizes of at least five. This already gives the exact minima $(6+6,6\cdot6,5+5)=(12,36,10)$, also for $\Cq$ versus $\Ca$. Our rational $BB$ construction is a self-contained alternative to optimizing $\bbell$, not a priority claim for the separation or the minima.
+
+\paragraph{Other binary scenarios.}
+In their study of Schmidt rank and attainment of maximal Bell violations, Yang and Qian~\cite{YangQian2026} give a table in $\Cs\setminus\Cq$ for $(3,4;2,2)$. Gao, Yu and Zhi give an explicit linear-system game separating $\Ca$ from $\Cc$~\cite{GaoYuZhi2026LinSys}. Their work on binary measurements~\cite{GaoYuZhi2026Sync} gives a four-set chain in $(4,4;2,2)$ and a synchronous Tsirelson separation in $(5,2)$. To compare these results, let $S$ count local question--answer pairs, $N$ count cells and $H$ sum alphabet sizes:
 \[
- BB=(3,3;2,2),\qquad TT=(2,2;3,3),\qquad TB_4=(2,4;3,2),\qquad T_4B=(2,3;4,2).
+\renewcommand{\arraystretch}{1.15}
+\begin{array}{l|rrr|l}
+\text{Scenario}& S & N & H & \text{Comparison} \\ \hline
+(3,4;2,2)&14&48&11&\Cs\setminus\Cq\ne\varnothing\\
+(4,4;2,2)&16&64&12&\Cq\subsetneq\Cs\subsetneq\Ca\subsetneq\Cc\\
+(5,2)\ \text{synchronous}&20&100&14&\text{Tsirelson separation: }\Ca\text{ vs. }\Cc
+\end{array}
 \]
-For both $\Cq$ versus $\Cs$ and $\Cq$ versus $\Ca$, the first two are minimal in the four-coordinate order and give all symmetric minima. The only scenario left undecided here for either comparison, up to exchange, is $TB=(2,3;3,2)$.
+The first row has the same $S=14$ and $N=48$ as $(2,2;3,4)$ but witnesses a different inclusion: every cluster point of our sequence lies in $\Ca\setminus\Cs$. The last two rows address a commuting-model gap, not the minimum size needed to separate finite-dimensional from spatial correlations.
+
+\clearpage
+\section{Jordan dilation and the ternary separation}\label{sec:small}
+We order scenarios coordinatewise, up to exchange of the parties. Write $T$ for two ternary questions on one side and $B$ for three binary questions. The variants $T_4$ and $B_4$ denote two four-answer questions and four binary questions, respectively.
+
+\begin{theorem}[Two binary questions on one side]\label{th:collapse}
+If one party has at most two questions, each with at most two answers, and the other has any finite scenario, then $\Cq=\Cs=\Ca=\Cc$. Every such table with $N$ cells is a convex combination of at most $N+1$ two-qubit tables with POVMs.
 \end{theorem}
+A common projective dilation preserves cross-party commutation. In the spectral form of Jordan's lemma the two reflections have a central angle. The state vector weights its spectral fibers, with no trace assumption. In each fiber all opposite measurements compress to a single support of dimension at most two (\secref{app:models}).
+
+\begin{theorem}[Ternary and related rational tables]\label{th:ray}
+There are explicit rational tables in $\Cs\setminus\Cq$ in
+\[
+ TT=(2,2;3,3),\qquad BB=(3,3;2,2),\qquad TB_4=(2,4;3,2),\qquad T_4B=(2,3;4,2).
+\]
+For both $\Cq$ versus $\Cs$ and $\Cq$ versus $\Ca$, $TT$ and $BB$ are coordinatewise minimal and exhaust the symmetric minima. Only $TB=(2,3;3,2)$ is undecided here, up to exchange.
+\end{theorem}
+The $\bbell$ results~\cite{Pauwels2026,Douglas2026} and Jordan's lemma already give the metric minima $(12,36,10)$ via $BB$. The point of $TT$ is that it attains them in a coordinatewise incomparable scenario. Its table and rank certificate are in \secref{app:nested}.
 
 \paragraph{One defect in two rank counts.}
 After purification and dilation, suppose binary reflections $Z_A,Z_B$ agree perfectly. Let $m,n$ be their $+,-$ masses. For reflections $U,V$ on Alice and Bob, put $u_\pm=\av{U[Z_B\pm]}$ and $v_\pm=\av{[Z_A\pm]V}$, where brackets denote events. No division by the mass is made. Two choices of coefficients in \secref{app:test} give nonnegative functionals on this agreement face:
@@ -115,7 +142,7 @@ After purification and dilation, suppose binary reflections $Z_A,Z_B$ agree perf
 \end{equation}
 In finite dimension, equality for $h=0$ equates the Schmidt ranks of the two parity sectors. Equality for $h=1$ forces the positive sector to have strictly greater rank if $m>n/4$. A half-infinite sequence of basis vectors can meet both tests: the first pairs equal indices, the second offsets the pairing by one, leaving a single unpaired vector.
 
-Here is the resulting table, in question order $Z$, test~0, test~1 on each side. Throughout, a row is $(x,a)$, a column is $(y,b)$, and binary answers are ordered $+,-$ unless specified otherwise. Each question block sums to one.
+The binary version displays the obstruction directly. Questions are $Z$, test~0, test~1 on each side. Rows are $(x,a)$, columns $(y,b)$, and binary answers are ordered $+,-$ unless specified otherwise.
 \begin{equation}\label{eq:BB}
 % data BB
 p_{BB}=\frac{1}{500}\left[\begin{array}{rr|rr|rr}
@@ -131,21 +158,17 @@ p_{BB}=\frac{1}{500}\left[\begin{array}{rr|rr|rr}
 \end{equation}
 The first block gives $m=4/5,n=1/5$. Test~0 pairs the whole positive sector with the negative one. Test~1 pairs only part of it, leaving a surplus of squared mass $m-n/4=3/4$. The contradiction in finite dimension concerns the \emph{ranks}, not the masses: rescaling a sector changes its mass but preserves its rank.
 
-For the other tables, one or both parties cannot ask three binary questions. We recover the two tests on multiplicity spaces from refinements of coarser measurements. In the most constrained readout only a positive weighted sum of the two losses is observable (Appendices~\ref{app:nested} and~\ref{app:steer}).
+In $TT$ each party splits one outcome of each of two binary measurements. The two tests now act on the same multiplicity spaces recovered from the coarse table. For $T_4B$ only a positive weighted sum of the losses is observable (\secref{app:steer}).
 
 \clearpage
 \section{Beyond spatial strategies}\label{sec:spatial}
-A rank defect does not rule out an infinite state. To exclude them we purify the normal state and use a feature of the reduced density operator: it has a nonzero finite-dimensional eigenspace at some positive eigenvalue. If the table forces enough observables to preserve that same eigenspace, an ordinary matrix trace becomes available there.
+A rank defect need not rule out an infinite-dimensional spatial realization. To exclude even this possibility, we purify the normal state and use a feature of the reduced density operator: it has a nonzero finite-dimensional eigenspace at some positive eigenvalue. If the table forces enough observables to preserve that same eigenspace, an ordinary matrix trace becomes available there.
 
-\begin{theorem}[Nonspatial limits]\label{th:limit}
-Each of the following scenarios admits a table in $\Ca\setminus\Cs$:
-\[
- (2,2;3,4),\qquad (2,3;5,2),\qquad (3,3;3,2),\qquad (2,3;7,2),\qquad (2,2;4,4).
-\]
-In all five, and in symmetric $(3,3)$, we have $\Cq\subsetneq\Cs\subsetneq\Ca$, with different witnesses for the two strict inclusions.
+\begin{theorem}[Nonspatial cluster points and algebraic limits]\label{th:limit}
+Each of $(2,2;3,4)$ and $(2,3;5,2)$ admits a sequence of finite-dimensional tables with all cluster points in $\Ca\setminus\Cs$. In $(3,3;3,2)$, $(2,3;7,2)$ and $(2,2;4,4)$ there are explicit algebraic tables in $\Ca\setminus\Cs$. In all five scenarios, and in symmetric $(3,3)$, we have $\Cq\subsetneq\Cs\subsetneq\Ca$, with different witnesses for the two strict inclusions.
 \end{theorem}
 
-For the first two scenarios we prove that every cluster point of a family of finite tables is nonspatial. We neither assume a unique limit nor specify its cells algebraically. For the last three we give explicit convergent sequences: two by a projection recursion and one by encoding the first recursive example. All five results are unconditional. For the first strict inclusion, pad $TT$ when both sides have at least three answers, $BB$ when both have at least three questions, and $T_4B$ in the remaining cases.
+The first two sequences come from balancing three flags (\secref{app:flags}). Compactness ensures a cluster point; we neither assume uniqueness nor give its cells algebraically. For the last three we give convergent sequences: two by a projection recursion and one by encoding the first recursive example. For the first strict inclusion, pad $TT$ when both sides have at least three answers, $BB$ when both have at least three questions, and $T_4B$ in the remaining cases.
 
 \subsection{A table specified by one quartic root}
 In $(3,3;3,2)$, Alice asks a ternary question $D$ and binary questions $P_1,P_2$, padded with a null third answer. Bob asks binary $Q_1,Q_2,Q_3$. In this construction binary answers are $0,1$; an observable named by a projection denotes its event $1$. Take the unique real root $\gamma>1$ of $z^4-z^3-z^2-z+1=0$. With $S_j(z)=\sum_{h=0}^{j-1}z^h$, including $S_0=0$, put
@@ -194,10 +217,10 @@ T_4B=(2,3;4,2)&14&48&11&\Cs\setminus\Cq\\ \hline
 % end data
 \]
 \paragraph{Exact minima against finite dimension.}
-A party with one question or one answer makes the table local (\secref{app:models}). Excluding these cases and Theorem~\ref{th:collapse}, each party has $m,o\ge2$ and $(m,o)\ne(2,2)$, hence $mo\ge6$ and $m+o\ge5$. Both $BB$ and $TT$ attain all three lower bounds. Thus for $\Cq$ versus $\Cs$ and for $\Cq$ versus $\Ca$ the exact minima of $(S,N,H)$ are $(12,36,10)$, independently of $TB$.
+A single question or answer on either side makes the table local (\secref{app:models}). Jordan's lemma, in the form of Theorem~\ref{th:collapse}, excludes $(m,o)=(2,2)$ on either side. Thus $mo\ge6$ and $m+o\ge5$ per party. The $\bbell$ witness~\cite{Pauwels2026,Douglas2026} attains all three bounds in $BB$, giving $(12,36,10)$ for $\Cq$ versus $\Cs$ and hence also for $\Cq$ versus $\Ca$. Theorem~\ref{th:ray} verifies this independently and gives the same minima in $TT$, regardless of $TB$.
 
 \paragraph{Two questions versus unrestricted inputs.}
-For $\Cs$ versus $\Ca$ with $m_A=m_B=2$, passing from $(2,2;4,4)$ to $(2,2;3,4)$ lowers the upper bounds from $(16,64,12)$ to $(14,48,11)$. Up to exchange, only $TT$ remains undecided in this slice: one binary side collapses, and with both answer counts at least three, raising either to four suffices. With unrestricted inputs, $(3,3;3,2)$ already gave $(15,54,11)$. The global proved upper bounds therefore improve from $(15,54,11)$ to $(14,48,11)$; the bound on $H$ is unchanged. These bounds are not proved minimal.
+For $\Cs$ versus $\Ca$ with $m_A=m_B=2$, the $(2,2;3,4)$ construction lowers the upper bounds from $(16,64,12)$ in $(2,2;4,4)$ to $(14,48,11)$. Up to exchange, only $TT$ remains undecided in this slice: one binary side collapses, and with both answer counts at least three, raising either to four suffices. Without the input restriction, the algebraic $(3,3;3,2)$ example gives $(15,54,11)$, so the reduction is in $S$ and $N$ only. These are upper bounds, not proved minima.
 
 \paragraph{An exact dichotomy, still \textsc{OPEN}.}
 Among the surviving types ($m,o\ge2$, $(m,o)\ne(2,2)$), any type other than $T,B$ has $mo\ge8$ (seven is prime) and $m+o\ge6$. Thus for any separation, $S<14$ or $N<48$ or $H<11$ forces both parties to be in $\{T,B\}$. If any of $BB,TT,TB$ admits a table in $\Ca\setminus\Cs$, the minima are $(12,36,10)$; if none does, they are $(14,48,11)$ by Theorem~\ref{th:limit}. The upper bounds alone do not decide this alternative.
@@ -230,16 +253,18 @@ Unused answers have probability zero. Every label weight is positive. A maximall
 
 By~\eqref{eq:squares}, the sum of the two squared errors for $U+2V=B$ and $2U-V=C$ is observable on the state, even though the individual squares need not be. Moments through order four in four spectral directions, together with a derivative at each order, certify the hidden projection $V-U$ on a cyclic subspace. This supplies a common initial state and explicit rotations. A limit argument for coarse measurement words controls the decoded probabilities without assuming that fine measurements preserve this subspace (\secref{app:encoding}).
 
-\begin{theorem}[Minimum input count, CONDITIONAL]\label{th:conditional}
-Assume the finite separation supplied by $\MIP$~\cite{JNVWY2020}: there is a table $p\in\Cc\setminus\Ca$ in some finite scenario. Then $\Ca(2,k)\subsetneq\Cc(2,k)$ for some finite $k$. With no bound on answers, the minimum question count is exactly two per party.
+\begin{theorem}[Minimum input count given a separation]\label{th:conditional}
+Assume there is a table $p\in\Cc\setminus\Ca$ in some finite scenario. Then $\Ca(2,k)\subsetneq\Cc(2,k)$ for some finite $k$. With no bound on answers, the minimum question count is exactly two per party.
 \end{theorem}
-This is a conditional existence conclusion, not a concrete value of the least $k$. For context on the commuting complexity class see also Lin~\cite{Lin2025}; no result about that class is required in the encoding proof.
+The encoding is unconditional. Theorem~\ref{th:conditional} assumes only a finite separation, as supplied by $\MIP$~\cite{JNVWY2020} or by the game of Gao, Yu and Zhi~\cite{GaoYuZhi2026LinSys}. Applying the lemma to their $(4,4;2,2)$ separation~\cite{GaoYuZhi2026Sync} gives $d=2$ and $k=4$, not necessarily the least $k$. For background on commuting complexity see Lin~\cite{Lin2025}.
 
 \paragraph{Two uses of the same decoder.}
 For Theorem~\ref{th:limit} it is enough that an exact spatial strategy for the encoded table would give a spatial strategy for its source. For Theorem~\ref{th:conditional} the decoder has to do more. Given finite strategies whose tables approach $\widehat p$, it must produce finite strategies approaching $p$, even if their dimensions diverge. An operator norm approximation to a representation of the label algebra would be unnecessarily strong. The proof instead compares two unit vectors in each approximating strategy and therefore controls every fine outcome at once.
 
 \clearpage
-\section{What remains undecided}\label{sec:open}
+\section{Conclusion and open questions}\label{sec:open}
+With two questions each, the Jordan dilation reduces every commuting table to a finite mixture of two-qubit tables if either side is binary. With three answers each, our rational $TT$ table separates $\Cq$ from $\Cs$. It attains the metric minima $(12,36,10)$ already implied by the $\bbell$ literature~\cite{Pauwels2026,Douglas2026} and Jordan's lemma. We claim no priority for those minima. For $\Ca\setminus\Cs$, $(2,2;3,4)$ gives upper bounds $(14,48,11)$, whereas $(3,3;3,2)$ gives an explicit algebraic limit. The two-list Encoding Lemma transfers separations to two questions while allowing more answers.
+
 \paragraph{One asymmetric corner.}
 In the order of Section~\ref{sec:small}, if $TB$ separates $\Cq$ from $\Cs$, the minimal scenarios for that comparison, up to exchange, are $BB,TT,TB$. Otherwise they are $BB,TT,TB_4,T_4B$. The same alternative holds separately for $\Cq$ versus $\Ca$, with its own hypothesis about $TB$. The two alternatives need not be decided by the same argument. Deleting either $W_X$ or $W_Y$ from our $TB_4$ construction, or merging the two signs in one outer sector of the first $T_4B$ measurement, destroys the unbounded dimension requirement. We prove these restricted statements in \secref{app:steer}. They do not decide $TB$.
 
@@ -253,16 +278,11 @@ Either of two specified zero cells on a coarse equality face of $TB$ can already
 Appendices~\ref{app:models}--\ref{app:steer} give the common reductions and the four rational tables. Appendices~\ref{app:frames}--\ref{app:encoding} give the recursion, the algebraic limits and the decoder. The flag construction in \secref{app:flags} uses the spatial mirror lemma but neither the recursion nor the decoder. Section~\ref{sec:metrics} distinguishes metric minima from coordinatewise minimality.
 
 \paragraph{Scope and assistance.}
-Theorems~\ref{th:collapse}--\ref{th:limit}, the encoding lemma, the flag and dimension bounds (C1, C2), the mirror-face collapse (C3), the two merger obstructions (A1, A2) and Example B are unconditional. Theorem~\ref{th:conditional} is \textsc{CONDITIONAL} on the stated consequence of $\MIP$. Still \textsc{OPEN} here are $TB=(2,3;3,2)$ on Line~1, the $\Cs$ versus $\Ca$ dichotomy of Section~\ref{sec:metrics}, and small-output Line~2, including symmetric $(2,3),(3,2),(3,3)$. The companion \texttt{verify\_paper.py} reads the arrays and checks by exact arithmetic the 168 probabilities, algebraic recipes, recursion prefix, size counts, flag identities, finite mirror and spectral-cut tests, triangle identities, weighted rays and dimension-24 certificate. It does not compute the new cluster points or replace the proofs about arbitrary realizations. Priority remains unassessed. AI assistance was used in drafting, checking arguments and preparing the verification code. There is no Lean 4 formalization. This review preprint has not been externally peer reviewed.
+Theorems~\ref{th:collapse}--\ref{th:limit}, the Encoding Lemma and the results in Appendices~\ref{app:flags}--\ref{app:merge} are unconditional. Theorem~\ref{th:conditional} takes a finite Line~2 separation as input. The $\Cs$ versus $\Ca$ dichotomy of Section~\ref{sec:metrics} and Line~2 for symmetric $(2,3),(3,2),(3,3)$ remain open here. Exact arithmetic checks of the 168 rational probabilities, algebraic recipes, recursion prefix and finite certificates do not compute the cluster points or replace the proofs for arbitrary strategies. AI assistance was used in drafting, checking arguments and preparing verification code. There is no Lean 4 formalization. This review preprint has not been externally peer reviewed.
 
-\begin{thebibliography}{9}\small
-\bibitem{Slofstra2019} W. Slofstra, \emph{The set of quantum correlations is not closed}, Forum Math. Pi \textbf{7} (2019), e1, \arxiv{1703.08618}.
-\bibitem{ColadangeloStark2020} A. Coladangelo and J. Stark, \emph{An inherently infinite-dimensional quantum correlation}, Nat. Commun. \textbf{11} (2020), 3335, \arxiv{1804.05116}.
-\bibitem{JNVWY2020} Z. Ji, A. Natarajan, T. Vidick, J. Wright, and H. Yuen, \emph{$\MIP$}, \arxiv{2001.04383} (2020).
-\bibitem{Lin2025} J. Lin, \emph{MIPco = coRE}, \arxiv{2510.07162} (2025).
-\bibitem{Pauwels2026} J. Pauwels, \emph{The quantum supremum of the $I_{3322}$ Bell inequality is not attained in finite dimension}, \arxiv{2608.29734} (August 2026).
-\bibitem{Douglas2026} S. Douglas, \emph{The $I_{3322}$ quantum value is attained spatially but not in finite dimension}, \arxiv{2609.05555} (September 2026).
-\end{thebibliography}
+\clearpage
+\bibliographystyle{unsrt}
+\bibliography{citation}
 
 \clearpage
 \appendix
