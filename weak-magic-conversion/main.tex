@@ -1,524 +1,1079 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+% Direct, uncompressed page and object streams for inspection.
+\pdfcompresslevel=0
+\pdfobjcompresslevel=0
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsthm,amsmath,amssymb,microtype}
-\usepackage[margin=24mm]{geometry}
-\usepackage{xcolor}
-\definecolor{ink}{HTML}{164F83}
-\usepackage[colorlinks=true,allcolors=ink]{hyperref}
-\hypersetup{pdftitle={Optimal asymptotic conversion of weak magic into pure qubit states},pdfauthor={Jinfu Gu},pdfkeywords={weak-magic-conversion, stabilizer operations, magic states}}
+\usepackage[margin=25mm,headheight=14pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,enumitem,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{ink}{HTML}{193651}
+\definecolor{ocean}{HTML}{006D77}
+\definecolor{clay}{HTML}{A43D19}
+\definecolor{cloud}{HTML}{EEF4F6}
+\usepackage[font=small,labelfont={bf,color=ink},labelsep=period]{caption}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ocean,urlcolor=ocean,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Weak magic conversion: regularized measurement entropy and an integer staircase},pdfsubject={Asymptotic pure-state conversion under adaptive stabilizer operations},pdfkeywords={magic states, stabilizer protocols, measurement entropy, binary rank}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Adaptive stabilizer operations}}
+\fancyhead[R]{\small\color{ink}\nouppercase{\rightmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{\textbf{\S}\,\thesection\quad #1}}
+\renewcommand{\subsectionmark}[1]{}
+\setlist{topsep=4pt,itemsep=3pt,parsep=1pt,leftmargin=*}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.25em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.13}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheoremstyle{result}{8pt}{7pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{result}
 \newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\newcommand{\Tr}{\operatorname{Tr}}
-\newcommand{\D}{D_{\rm tr}}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}
 \newcommand{\ket}[1]{\lvert #1\rangle}
 \newcommand{\bra}[1]{\langle #1\rvert}
 \newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\D}{D_{\rm tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\id}{\mathbf 1}
 \newcommand{\eps}{\varepsilon}
-\newcommand{\ind}{\mathbf 1}
-\newcommand{\typ}{\mathcal T}
-\newcommand{\W}{W_{2^k}}
+\newcommand{\CS}{\mathrm{CS}}
 \newcommand{\CCZ}{\mathrm{CCZ}}
-\newcommand{\ph}[1]{\operatorname{diag}(1,e^{i#1})}
-\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
-\setlength{\emergencystretch}{1.4em}
-\allowdisplaybreaks[1]
-\raggedbottom
-\title{Optimal asymptotic conversion of weak magic into pure qubit states}
-\author{Jinfu Gu}
-\date{\small Preprint \quad 27 December 2026}
+\newcommand{\CZ}{\mathrm{CZ}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\hyp}{\operatorname{arcosh}}
+\newcommand{\ath}{\operatorname{artanh}}
+\newcommand{\smin}[1]{S_{#1}^{\min}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\phase}[1]{\operatorname{diag}(1,e^{i#1})}
+\newcommand{\Th}[1]{Theorem~\ref{#1}}
+\newcommand{\Lm}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
 \begin{document}
-\maketitle
+\thispagestyle{plain}
+\markboth{Introduction}{Introduction}
+\begin{center}
+{\color{ink}\LARGE\bfseries Weak magic conversion:\par}
+\vspace{3pt}
+{\color{ink}\LARGE\bfseries regularized measurement entropy\par}
+\vspace{3pt}
+{\color{ink}\LARGE\bfseries and an integer staircase\par}
+\vspace{10pt}
+{\small\scshape Quantum information theory \enspace$\cdot$\enspace Research monograph\par}
+\end{center}
 \begin{abstract}
-How many copies of a fixed pure nonstabilizer qubit can one obtain from a source close to a Pauli eigenstate? For known pure qubits and adaptive stabilizer operations, we determine the leading term of the optimal rate. It is the ratio of two binary entropies, each evaluated at the infidelity to the nearest pure stabilizer. The copy number tends to infinity at each fixed state pair before the source approaches a stabilizer. The estimate is uniform in the source phase and the error is measured on the entire output, including failures. The converse bounds the entropy of commuting Pauli measurements on product states. For achievability we extract exact single-excitation states and use them to prepare the target. A reversible allocation of rare words preserves coherence across arbitrarily many output blocks. No catalyst is required.
+A qubit near a stabilizer has a rare Pauli outcome of probability $p$. How much of the information in its position can be converted into pure-state magic? Under adaptive stabilizer operations without catalysts, we prove that the optimal number of copies of any fixed pure nonstabilizer block per input is asymptotic to $h(p)/s_1$. Here $s_1$ is the regularized minimum Shannon entropy in a common Pauli basis. We prove right-continuity in the R\'enyi order by approximating a product projector and bounding the growth of Pauli neighborhoods. We compute the denominator for arbitrary products of pure qubits, controlled-$S$ states and controlled-controlled-$Z$ states. When the target also has a rare outcome, of probability $q$, the entropy ratio can overestimate the rate even when that ratio vanishes. If $\log p/\log q$ tends to a noninteger $\rho>1$, the optimal yield in rare outcomes tends to $\lfloor\rho\rfloor$, not $\rho$. A binary rank bound explains the loss. A coherent construction attains the integer yield, including the contribution of arbitrarily dense words. We also give a matching window with the probabilities and the copy number varying together.
 \end{abstract}
 
-\section{Conversion rates near a stabilizer}
+\section*{Introduction}
+Consider $p=q^{3/2}$. A typical input excitation has about $\tfrac32\log(1/q)$ bits of position information. The entropy budget would allow three output excitations for every two input excitations. We will show that the attainable ratio is instead one for one. The extra half address per excitation cannot be pooled at that efficiency. This example does not approach the one-output-qubit-per-input bound: even the entropy prediction for the copy rate tends to zero.
 
-A qubit close to a Pauli eigenstate has a rare outcome in the corresponding Pauli measurement. For many independent copies, the positions of these outcomes contain more information than their number alone. The challenge is to make use of the superposition of positions with only stabilizer operations. We show that in the weak-source limit the whole leading term of the measurement entropy can be used.
+There are two distinct questions here. A fixed entangled target can be measured across many copies in a single entangled stabilizer basis. Its optimal entropy need not be assumed to occur at one copy. For a moving qubit target we know the optimal basis at every length, but counting the number of available coordinates no longer describes which coordinates a stabilizer protocol can reach. We resolve the first problem by proving concentration uniformly over common Pauli measurements, and the second by retaining the affine geometry of a protocol branch.
 
-A protocol may append stabilizer ancillas, apply Clifford gates, measure Hermitian Pauli operators, use classical randomness and feedforward, and discard systems. Stabilizer mixtures are allowed. The protocol receives no other resource states, even on loan. For each input length the circuit is finite. Its design may depend on the states and the length, with no complexity bound on classical design, stabilizer workspace, or free gates. This last convention matters for the large tables used below.
+\paragraph{Operations and error.}
+States and the block length are known to the designer. A protocol is a finite adaptive circuit with pure stabilizer ancillas, Clifford gates, Hermitian Pauli measurements, classical randomness and feedforward, and discarding. This includes mixtures of stabilizer ancillas. There is no borrowed resource or free non-Clifford gate. We impose no complexity bound on classical design, stabilizer space or free gates. A coherent table operation on quantum data is not a classical design step; we will pay for it. State symbols also denote density matrices. For fixed states define
+\[
+ R(\omega\to\Phi)=\sup\left\{\liminf_{n\to\infty}\frac{s_n}{n}:\quad
+ \D\big(\Lambda_n(\omega^{\otimes n}),\Phi^{\otimes s_n}\big)\longrightarrow0\right\},
+ \qquad \D(\rho,\sigma)=\tfrac12\norm{\rho-\sigma}_1 .
+\]
+The output length is deterministic; a failure contributes to the channel, for example by supplying zeroes. A copy of an $m$-qubit target means the entire block. For a pure target $\xi$, $F=\Tr(\xi\Lambda(\rho))$ is squared fidelity. If $\Lambda$ selects an event, $F$ includes its probability. For normalized outputs, $1-F\le\D(\Lambda(\rho),\xi)$.
 
-We use state symbols also for their density operators and write $\D(\rho,\sigma)=\norm{\rho-\sigma}_1/2$. For a fixed input state $\omega$ and a fixed target $\phi$, define
+We use base-two logarithms except for $\ln$. For a pure qubit with Bloch vector $u=(\langle X\rangle,\langle Y\rangle,\langle Z\rangle)$, the infidelity to the nearest of the six Pauli eigenstates is $(1-\max_i|u_i|)/2$. Indeed the six probabilities are $(1\pm u_i)/2$. By a Clifford change of coordinates write the input and, when applicable, the output as
 \[
- R(\omega\to\phi)=
- \sup\left\{\liminf_{N\to\infty}\frac{s_N}{N}\ :\
-  \D\bigl(\Lambda_N(\omega^{\otimes N}),\phi^{\otimes s_N}\bigr)\longrightarrow0\right\}.
+ \ket{\psi_p}=\sqrt{1-p}\ket0+e^{i\vartheta}\sqrt p\ket1,\qquad
+ \ket{\phi_q}=\sqrt{1-q}\ket0+e^{i\theta}\sqrt q\ket1 .
 \]
-The supremum runs over protocols with deterministic output lengths $s_N$. The channels $\Lambda_N$ include all outcomes. On failure we can supply a fixed stabilizer output of the required size.
+Unless indicated otherwise $p,q>0$ and these are nearest coordinates; $p,q\le(1-1/\sqrt3)/2$. Phases in the notation are suppressed, not averaged. Write
+\[
+ K=\log(1/p),\qquad L=\log(1/q),\qquad
+ \ket{W[k]}=2^{-k/2}\sum_{i=0}^{2^k-1}\ket{e_i},\qquad r_k(\Phi)=R(W[k]\to\Phi),
+\]
+where $e_i$ has a single one at $i$. Thus $k$ is the address length, not the number of qubits in the excitation.
 
-For a pure qubit $\xi$ with Bloch vector $u$ put
+\paragraph{One basis for the entire measurement.}
+For a finite law $P$ put $H_1(P)=-\sum P_y\log P_y$ with zero terms omitted, $H_\infty(P)=-\log\max P_y$, and $H_\alpha(P)=\log(\sum P_y^\alpha)/(1-\alpha)$ for $1<\alpha<\infty$. Write $h_\alpha(t)=H_\alpha(1-t,t)$ and $h=h_1$. These entropies decrease weakly with order: $\log\sum_{P_y>0} P_y^{1+z}$ is convex in $z$ (its second derivative is a nonnegative multiple of a variance), so its secant slopes from zero increase. For a pure vector $v$ let
 \[
- p(\xi)=1-\max_{\sigma}\Tr(\sigma\xi)=\frac{1-\max_a |u_a|}{2},
+ \smin{\alpha}(v)=\min_{C\ {\rm Clifford}} H_\alpha\big((|\bra y C\ket v|^2)_y\big),\qquad
+ s_\alpha=S_\alpha^{\min,\infty}(\Phi)=\inf_{j\ge1}\frac{\smin{\alpha}(\Phi^{\otimes j})}{j} .
 \]
-where $\sigma$ runs through the six pure single-qubit stabilizers. Put $p=p(\psi)$ and $q=p(\phi)$. A single-qubit Clifford can take a nearest stabilizer to $\ket0$. In these coordinates a pure nonstabilizer qubit has the form
-\[
- \ket{\xi}=\sqrt{1-p(\xi)}\ket0+e^{i\vartheta}\sqrt{p(\xi)}\ket1,
- \qquad 0<p(\xi)\le (1-1/\sqrt3)/2.
-\]
-All logarithms are base two unless denoted by $\ln$. Write $h$ for binary Shannon entropy. Let $e_i$ be the binary word with a single one at position $i$, and define
-\[
- \ket{W_d}=d^{-1/2}\sum_{i=0}^{d-1}\ket{e_i},
- \qquad r_k(\phi)=R(\W\to\phi).
-\]
-One copy of $\W$ comprises $2^k$ qubits.
+One Clifford on all sites specifies a simultaneous Pauli eigenbasis. This is not an adaptive decision tree. There are only finitely many Pauli bases up to irrelevant phases and permutations. Product bases give subadditivity. Writing $N=aj+r$, $0\le r<j$, bounds the limsup per copy by $\smin{\alpha}(\Phi^{\otimes j})/j$ for every $j$, so the infimum is a limit.
 
-\begin{theorem}\label{main}
-For every fixed pure nonstabilizer qubit $\phi$,
-\begin{align}
- \lim_{p\downarrow0}\ \sup_{\psi\ {\rm pure}:\,p(\psi)=p}
- \left|\frac{R(\psi\to\phi)}{h(p)}-\frac1{h(q)}\right|&=0, \label{weak}\\
- \lim_{k\to\infty}\frac{r_k(\phi)}k&=\frac1{h(q)}. \label{single}
-\end{align}
-For fixed pure nonstabilizer qubits $\psi,\phi$ we have
+\begin{theorem}[Fixed pure blocks]\label{fixed}
+Let $\Phi$ be pure and nonstabilizer on $m$ qubits. If $a$ is the number of independent Pauli stabilizers, put $b=m-a$. Then
 \[
- R(\psi\to\phi)\le \min\{1,h(p)/h(q)\},\qquad
- r_k(\phi)\le k/h(q).
+ 0<s_1\le b,\qquad \lim_{\alpha\downarrow1}s_\alpha=s_1,\qquad
+ \lim_{k\to\infty}\frac{r_k(\Phi)}k=\frac1{s_1},\qquad
+ \lim_{p\downarrow0}\sup_{\psi_p}\left|\frac{R(\psi_p\to\Phi)}{h(p)}-\frac1{s_1}\right|=0 .
 \]
-At a rate strictly above the respective bound, the squared fidelity of the entire output decays exponentially in the number of input copies.
+At fixed parameters, with $a_W$ the stabilizer dimension of $W[k]$,
+\[
+ R(\psi_p\to\Phi)\le\min\{1/b,h(p)/s_1\},\qquad
+ r_k(\Phi)\le\min\{(2^k-a_W)/b,k/s_1\} .
+\]
+Any fixed positive excess over the corresponding bound implies $F\le e^{-\Omega(n)}$ for $n$ source copies.
 \end{theorem}
 
-Both limits concern rates already defined at fixed sources. In particular, \eqref{single} allows arbitrarily many copies at each fixed $k$. Since $h(p)\sim p\log(1/p)$, the logarithmic factor contributes to the leading yield. For example, for the target $(\ket0+e^{i\pi/4}\ket1)/\sqrt2$ the denominator is $h((1-1/\sqrt2)/2)$. The theorem leaves the optimal rate for general fixed pairs open.
-
-\paragraph{Relation to prior work.}
-Niroula et al.\ \cite[Supplement A]{N} introduced the basis-minimized measurement entropy. Tarabunga et al.\ \cite[Eq.~(38), Secs.~V.C and V.E]{T} related it to basis-minimized stabilizerness asymmetry, proved strong monotonicity at Shannon order and studied product states. Their Eq.~(75) gives the logarithmic asymptotics for $W_d$ at orders up to two. We need a finite-length lower bound for every common Pauli measurement basis, including incomplete measurements. At infinite order for complete bases, the result already follows from multiplicativity of stabilizer fidelity \cite{Br,RTT}.
-
-Rizzo and Leone \cite[Corollary 2 and Propositions 2--3]{RL} give universal protocols for exact CCZ concentration and bounds for collective and independent protocols. Their tighter scaling for independent universal blocks concerns blocks that produce at most one exact target. Here the state pair is known, a block can contribute many outputs, and we allow vanishing global error. Kwan \cite[Results 2--3 and Appendix D.2]{K} studies Dicke-state yields at fixed filling and gives the Clifford equivalence of $W_4$ to a CCZ state with a stabilizer ancilla. We use single excitations at growing width and analyze the many-copy conversion rate at each width.
-
-\paragraph{Proof strategy.}
-The converse controls how much target probability any small set in a common Pauli basis can hold. For achievability a parity test and an adaptive walk first extract a uniform excitation. Its position then supplies a table of amplitudes for typical target words and a single flag for all other words. At fixed block size even a tiny discarded probability would accumulate over many blocks. We keep the flags coherent, test a single bound on their total number, and allocate space for every accepted pattern using a tower of graph lifts. After filling the rare positions we erase the allocation. Finally we pay for every auxiliary gate with extra copies of the same input.
-
-\section{A converse for adaptive protocols}\label{sec:converse}
-
-For a probability vector $P$, write $H_\alpha(P)=(1-\alpha)^{-1}\log\sum_y P_y^\alpha$ for $1<\alpha<\infty$, with $H_1$ the Shannon entropy and $H_\infty=-\log\max_y P_y$. Set $h_\alpha(t)=H_\alpha((1-t,t))$. Pauli independence refers to the binary Pauli vector space modulo phase. A common Pauli basis is a simultaneous eigenbasis of a full independent commuting family, equivalently the image of the computational basis under one Clifford. Indeed local Cliffords and CNOTs can reduce any nonidentity generator to $Z$ on one site. Commutativity then allows that site to be cleared in the other generators, and one iterates.
-
-\begin{lemma}\label{entropy}
-Measure $r$ independent commuting Hermitian Paulis on a product of $b$ pure qubits $\xi_i$. For $1\le\alpha\le\infty$, let $a_{(1)}\le\cdots\le a_{(b)}$ be the ordered values of $h_\alpha(p(\xi_i))$. The joint outcome law $P$ satisfies
+\begin{theorem}[Additive block costs]\label{additive}
+For arbitrary products of pure qubits and the blocks $\ket{\CS}=\CS\ket+^{\otimes2}$ and $\ket{\CCZ}=\CCZ\ket+^{\otimes3}$, the minimum entropies at orders $1,2,\infty$ add, even for a joint basis across all blocks. Their single-block values are
 \[
- H_\alpha(P)\ge \sum_{i=1}^r a_{(i)} .
+\begin{array}{lccc}
+\toprule
+ \text{block}&\smin1&\max I_2=2^{-\smin2}&\max\text{ peak}=2^{-\smin\infty}\\
+\midrule
+ \phi_q & h(q)&(1-q)^2+q^2&1-q\\
+ \CS&3/2&7/16&5/8\\
+ \CCZ&2&11/32&9/16\\
+\bottomrule
+\end{array}
 \]
-The bound is attained by measuring the corresponding sites along their nearest axes.
+Here $I_2(P)=\sum_y P_y^2$. On products of pure qubits alone additivity holds for every order $1\le\alpha\le\infty$. A global Clifford image has the same costs.
+\end{theorem}
+
+\begin{theorem}[Integer-staircase law]\label{moving}
+For each fixed pair take the copy limit defining $R$ first. As $p,q\downarrow0$, put
+\[
+ V=\frac qp R(\psi_p\to\phi_q),\qquad \mathcal R=\frac{R(\psi_p\to\phi_q)}{h(p)/h(q)} .
+\]
+Uniformly over both phases, the following limits hold:
+\[
+\begin{array}{lcc}
+\toprule
+ \text{regime}&V&\mathcal R\\
+\midrule
+ K/L\to\rho\in(1,\infty)\setminus\mathbb Z &\to\lfloor\rho\rfloor&\to\lfloor\rho\rfloor/\rho<1\\
+ K/L\to\infty &\sim K/L&\to1\\
+ L-K\to+\infty &\to0&\to0\\
+\bottomrule
+\end{array}
+\]
+More generally $V\to d$ for any fixed integer $d\ge1$ under the conditions
+\begin{equation*}
+ (d+1)L-K\longrightarrow+\infty,\qquad
+ \begin{cases}
+ K-dL\longrightarrow+\infty & (d\ge2),\\
+ K\ge L+100\log L\quad\text{eventually} & (d=1).
+ \end{cases}\tag{C}\label{window}
+\end{equation*}
+In a separate, simultaneous copy limit, if $K/L\to\rho\in(d,d+1)$ with $d\ge1$ and $1\ll np\le L^{1/16}$, deterministic lengths $s$ with $sq/(np)\to d$ are achievable with vanishing global error. A fixed positive excess gives $F\le e^{-\Omega(np)}$.
+\end{theorem}
+
+For example, $K=dL\pm\sqrt L$ with $d\ge2$ gives different answers at the same limiting ratio: $\mathcal R\to1$ from above the line and $\mathcal R\to(d-1)/d$ from below. The third row does not claim $R\to0$. Figure~\ref{fig:stairs} separates these issues.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.22cm,y=3.15cm,>=Stealth,font=\small]
+ \fill[cloud] (0,0) rectangle (1,1);
+ \draw[ink!40,densely dashed] (0,1)--(5.45,1);
+ \foreach \d in {1,2,3,4,5}{
+   \draw[ink!25,densely dotted] (\d,0)--(\d,1);
+   \draw[ink] (\d,0)--++(0,-.025) node[below] {$\d$};}
+ \draw[ink,->] (0,-.02)--(0,1.18) node[above] {$\mathcal R$};
+ \draw[ink,->] (0,0)--(5.58,0) node[right] {$\rho=K/L$};
+ \node[left] at (0,1) {$1$}; \node[left] at (0,.5) {$\tfrac12$};
+ \node[left] at (0,0) {$0$};
+ \draw[clay,very thick] (0.01,0)--(1,0);
+ \draw[clay,thick,fill=white] (1,0) circle (1.9pt);
+ \foreach \d in {1,...,4}{
+   \draw[ocean,very thick,domain=\d:\d+1,samples=42,variable=\x] plot (\x,{\d/\x});
+   \draw[ocean,thick,fill=white] (\d,1) circle (1.9pt);
+   \draw[ocean,thick,fill=white] ({\d+1},{\d/(\d+1)}) circle (1.9pt);}
+ \draw[ocean,very thick,domain=5:5.43,samples=16,variable=\x] plot (\x,{5/\x});
+ \draw[ocean,thick,fill=white] (5,1) circle (1.9pt);
+ \node[clay,align=center,font=\footnotesize] at (.50,.37) {$L-K$\\$\to+\infty$};
+ \draw[clay,->] (.5,.21)--(.5,.04);
+ \node[ocean] at (1.58,1.12) {$\lfloor\rho\rfloor/\rho$};
+ \draw[ocean,->] (1.57,1.045)--(1.43,.73);
+ \draw[ink!60,rounded corners=3pt,fill=white] (2.26,.10) rectangle (5.29,.60);
+ \node[ink,font=\footnotesize] at (3.775,.505) {Window (C) at large $L$};
+ \draw[ink!55] (2.49,.30)--(5.06,.30);
+ \draw[ocean,very thick,{Stealth}-{Stealth}] (2.69,.30)--(4.86,.30);
+ \foreach \x in {2.49,5.06}{\draw[ink] (\x,.265)--(\x,.337);}
+ \node[below,font=\footnotesize] at (2.6,.27) {$dL$};
+ \node[below,font=\footnotesize] at (4.92,.27) {$(d+1)L$};
+ \node[ocean,fill=white,inner sep=2pt] at (3.775,.30) {$V\to d$};
+\end{tikzpicture}
+\caption{Copy rate relative to the entropy ratio. Open circles indicate that a limiting integer ratio alone makes no prediction. The inset uses the $K$ coordinate: both endpoint gaps must diverge, with the stated stronger left gap for $d=1$. The shaded region illustrates the nullity obstruction, not an assertion at $p=q$.}
+\label{fig:stairs}
+\end{figure}
+
+\paragraph{Relation to earlier work.}
+The qubit case at fixed target, the excitation extraction and several circuit primitives appear in a preliminary note~\cite{Gu}. We give the arguments here, including their resource accounting. The basis minimization is related to the measurement entropy of Niroula et al.~\cite{Niroula} and the stabilizerness asymmetry of Tarabunga et al.~\cite{Tarabunga}; the latter also studied $W$ states. At infinite order the best basis probability is stabilizer fidelity, whose product properties have been studied in~\cite{Bravyi,Rubboli}. R\'enyi entropies of Pauli expectation moments~\cite{Hoshino} are different quantities. Our support bounds refer to one orthogonal basis per branch, not to the minimum length of an arbitrary stabilizer decomposition~\cite{Liu}.
+
+Universal exact concentration~\cite{Rizzo,Grenfell} must accommodate unknown inputs. Kwan~\cite{Kwan} analyzes Dicke-state resources and gives the four-site excitation equivalence used in gate synthesis. Our excitation result instead first takes many copies at fixed width. Distillation with noisy inputs and fault suppression~\cite{Ehara,Limits}, random-state manipulation under enlarged operation classes~\cite{Li}, and bound magic or correlated catalysis~\cite{Kitzinger,Luo} impose different resource or error conditions. We do not infer a physical stabilizer protocol from reversibility under a larger class of maps.
+
+\paragraph{Scope and proof guide.}
+Sections~1--3 prove \Th{fixed}, using the allocation result of Section~6 in the direct part only. Section~4 proves \Th{additive}. Section~5 proves the moving converse; Sections~6--8 build the matching source-to-target protocol. Lemma~5 is a non-constructive existence result for graphs, not a polynomial-time graph generator. The general critical strip $K=dL+O(1)$ and the fixed-pair rate $R(\ket T\to\ket H)$ for the body-diagonal $T$ state remain open here. AI assistance was used in developing the arguments, drafting and checking this manuscript; the finite computations are not substitutes for proofs.
+
+\section{Concentration in common Pauli bases}\label{sec:measure}
+
+\subsection{Incomplete measurements and the nullity obstruction}\label{sec:nullity}
+\paragraph{Conventions.}
+On a bit $j$ we use $X\ket j=\ket{1-j}$, $Z\ket j=(-1)^j\ket j$, $Y=iXZ$, $S=\operatorname{diag}(1,i)$ and the Hadamard $\ket j\mapsto(\ket0+(-1)^j\ket1)/\sqrt2$, with $\ket+$ its output at zero. The single-qubit density matrix is $(I+u_1X+u_2Y+u_3Z)/2$, by trace orthogonality; its purity is $(1+\norm u_2^2)/2$. A control applies its gate on a one; CNOT and Toffoli XOR respectively a bit and a product of two bits into the target. A Pauli measurement with sign $s$ acts before normalization by $(I+sP)/2$. For a pure vector, coordinates and probabilities always refer to amplitudes and their absolute squares, respectively.
+
+\paragraph{Simultaneous reduction.}
+A Pauli modulo phase on $n$ qubits has coordinates $(x,z)\in\F^{2n}$, representing $X^x Z^z$. Commutation is equivalent to $x\cdot z'+z\cdot x'=0$ in $\F$. A Hermitian representative has eigenvalues $\pm1$. A Clifford is a unitary normalizing the Pauli group. For example, Hadamard exchanges $X,Z$, the phase gate sends $X$ to $Y$ and fixes $Z$, and a CNOT propagates $X$ forward from control to target and $Z$ backwards, as is seen on basis vectors. These generators therefore normalize the group. Local Hadamard and phase gates make a nonidentity Pauli a string of $Z$'s; CNOTs reduce it to one $Z$ since the target $Z$ picks up the control $Z$. In a commuting family all remaining generators can then be cleared on that site by row operations. Iteration proves that $r$ independent commuting generators extend to a basis family and have joint eigenspaces of dimension $2^{n-r}$. A change of independent generators or signs only permutes the outcomes.
+
+The Pauli operators fixing a pure state commute, since anticommuting operators have no common eigenvector. We count independent generators modulo phase, choosing their signs to fix the vector. A stabilizer state on $n$ sites has $n$ such generators. For $\Phi$, the reduction just described gives
+\[
+ C\ket\Phi=\ket0^{\otimes a}\otimes\ket\varphi,\qquad
+ c=\max_{P\ne I}|\bra\varphi P\ket\varphi|<1,\qquad
+ \gamma=\frac{1+c^{1/(2b)}}2<1,
+\]
+where $P$ ranges over Hermitian Pauli representatives on the last $b=m-a$ sites. Equality in the expectation bound would give one more stabilizer. The first $a$ sites are the \emph{stabilizer qubits}. The last $b$ are the \emph{magic qubits} in these coordinates; they need not be separately pure. Their count, not $a$, is the nullity.
+
+For any $r$ independent commuting measurements on $N$ blocks with joint law $P$, we claim
+\begin{equation}\label{peak}
+ \max_y P_y\le\gamma^{(r-aN)_+},\qquad x_+=\max(x,0).
+\end{equation}
+Indeed a joint projector is a product of $(I\pm P_i)/2$, so the probability is a signed average over the binary generator space. Terms with any $X$ component on the stabilizer qubits vanish. If the kernel of that component has codimension $u$, its fraction is $2^{-u}$. Projection of the kernel to the magic coordinates has rank $v\ge r-u-aN$, since only stabilizer-site $Z$'s can be lost. The image is uniform and has $v$ independent fair pivot coordinates. A realization with $j$ nonzero pivots acts on at least $j/(2b)$ distinct magic blocks, so its absolute expectation is at most $c^{j/(2b)}$, with $0^0=1$. Averaging gives $2^{-u}\gamma^v$, proving \eqref{peak} since $\gamma\ge1/2$. Taking $r=mN$ proves $s_1\ge-b\log\gamma>0$; separating the stabilizer qubits gives $s_1\le b$.
+
+Nullity cannot increase on a pure branch. Clifford gates preserve it; adding stabilizer ancillas raises both the site count and stabilizer dimension equally. On measuring a Pauli, keep the commuting kernel of the stabilizers and, if it lost a dimension, add the measured generator with its observed sign. For discarding, first refine by measuring $Z$ on the deleted wire, a hidden record whose average implements the trace. Clear the other stabilizers there before deleting that wire and its $Z$. These steps also show that a nonzero pure branch from a stabilizer is a stabilizer. Stabilizers on a tensor product factor up to signs: unit absolute expectation of a product requires unit absolute expectation of every factor. Thus from input nullity $h_0$ every $mN$-site branch has at least $(mN-h_0)_+$ stabilizers. Its overlap squared is at most the target mass of their eigenspace. By \eqref{peak}, averaging gives $F\le\gamma^{(bN-h_0)_+}$, including selected events. This proves the nullity parts of \Th{fixed}.
+
+\subsection{A polynomial approximate ground-space projector}
+Let $\Phi_i$ act as the rank-one target projector on block $i$ and as identity elsewhere. Put $G=\sum_{i=1}^N(I-\Phi_i)$ and $\Pi=\Phi^{\otimes N}$. We need an approximate ground-space projector (AGSP) of low degree so that it cannot connect widely separated measurement labels.
+
+\begin{lemma}[Product projector]\label{agsp}
+For $0<\tau<1/2$ and all sufficiently large $N$ there is a polynomial $Q$ of degree at most $\lfloor\tau N\rfloor$ with $\norm{Q(G)-\Pi}_{\op}\le e^{-c_\tau N}$, where $c_\tau>0$ is independent of the target.
 \end{lemma}
-
 \begin{proof}
-Fix $\alpha$ and induct on $r$, starting at zero. Removing sites untouched by all generators can only raise the proposed lower bound, and at least $r$ sites remain. Choose a remaining site $j$ with largest single-site entropy. Projection of the generator span onto the two binary Pauli coordinates at $j$ has rank $e=1$ or $2$. A change of generators merely relabels the outcomes. Measure a basis for the kernel first, then $e$ complementary generators. The kernel acts on the other sites, so induction applies to its marginal law on the original product input. Conditional on any kernel record of positive probability, site $j$ is still independent of the rest, which may now be entangled.
-
-Let $u$ be the Bloch vector at $j$, $s=\max_a|u_a|$ and $t=(1-s)/2$. We claim that each conditional law $Q$ of the last $e$ results has entropy at least $e h_\alpha(t)$. For $e=1$ the remaining expectation has absolute value at most $s$ by independence, which proves the claim.
-
-For $e=2$, the two local factors anticommute, as do the two factors on the rest. By a change of axes the pair is $X\otimes A,Z\otimes B$. An orthonormal basis of the positive eigenspace of $B$ and its image under $A$ identify $A,B$ with $X,Z$ on a logical qubit tensored with an identity. Let $v$ be this qubit's conditional Bloch vector. The two measurements are a Bell measurement with three nonconstant Fourier coefficients $u_1v_1,u_3v_3,-u_2v_2$, the sign coming from $(X\otimes X)(Z\otimes Z)=-Y\otimes Y$. Inverting the two-bit transform and using Parseval gives
+Take $t=\lfloor\sigma N\rfloor$, $u=\lceil2\sqrt{tN}\ln(eN/t)\rceil$. Choose fixed $\sigma>0$ so small that $\sigma+2\sqrt\sigma\ln(e/\sigma)<\tau$; then $1\le t$ and $t+u\le\lfloor\tau N\rfloor$ eventually. The recurrence $T_0=1,T_1=x,T_{j+1}=2xT_j-T_{j-1}$ gives $T_j(\cos v)=\cos(jv)$ and $T_j(\cosh v)=\cosh(jv)$ by the addition formulas. Use
 \[
- \max_y Q_y\le\frac{1+\norm u_2\norm v_2}{4}\le\frac12,\qquad
- \sum_y Q_y^2=\frac{1+\sum_a u_a^2v_a^2}{4}\le\frac{1+s^2}{4}.
+ Q(x)=\prod_{j=1}^t(1-x/j)\,
+ \frac{T_u((N+t-2x)/(N-t))}{T_u((N+t)/(N-t))} .
 \]
-Put $c=\log(1+s^2)$. For $1\le\alpha\le2$,
+It equals one at zero and vanishes at the first $t$ positive integers. For $t<x\le N$ integral, the product has absolute value $\binom{x-1}t\le(eN/t)^t$ (use $t!\ge(t/e)^t$ by integrating $\ln x$). The numerator polynomial has modulus at most one. For $0\le z<1$ the hyperbolic double-angle identity and integration of $1/(1-v^2)$ give exactly
 \[
- H_\alpha(Q)\ge 2-c\ge 2h(t)\ge 2h_\alpha(t).
+ \hyp\frac{1+z}{1-z}=2\ath\sqrt z\ \ge\ 2\sqrt z .
 \]
-Indeed $\ln(1+s^2)\le s^2$ and $2\ln(2)(1-h(t))\ge s^2$ by integration of $\operatorname{artanh}s\ge s$ and continuity at $s=1$. For $2\le\alpha\le3$ use $\sum Q_y^\alpha\le2^{2-\alpha}\sum Q_y^2$ to obtain
-\[
- H_\alpha(Q)\ge 1+\frac{1-c}{\alpha-1}
- \ge 1+\frac{1-c}{2}\ge 2(1-c)=2h_2(t)\ge 2h_\alpha(t).
-\]
-Here purity implies $s^2\ge1/3$, so $c\ge\log(4/3)>1/3$. For $\alpha\ge3$ we have $H_\alpha(Q)\ge1$ and $t^3+(1-t)^3=(1+3s^2)/4\ge1/2$, giving $2h_\alpha(t)\le1$.
-
-To combine the estimates, write $b_x$ for the kernel probabilities and $Q_x$ for the conditional laws. At finite $\alpha>1$,
-\[
- \sum_{x,y}(b_x Q_x(y))^\alpha
- \le 2^{-(\alpha-1)e h_\alpha(t)}\sum_x b_x^\alpha .
-\]
-At orders one and infinity use the Shannon chain rule and the maximum probability, respectively. The kernel contributes at least the smallest $r-e$ single-site entropies away from $j$. The remaining $e$ terms needed in the bound are each at most $h_\alpha(t)$ by the choice of $j$.
+Thus the denominator is at least $\tfrac12\exp(2u\sqrt{t/N})$. The error at these integers is at most $2\exp[-3t\ln(eN/t)]$. The projectors commute on disjoint blocks, so $G$ has integer spectrum in $[0,N]$ and zero projector $\Pi$. Only these spectral points matter.
 \end{proof}
 
-\paragraph{Support along each branch.}
-Suppose a pure input has at most $L$ nonzero coefficients in one common Pauli basis. Refine a protocol by resolving stabilizer mixtures, classical coins and all measurement records. Every pure output branch has support of size at most $L$ in some common Pauli basis, which may depend on the record. Clifford gates and appending pure stabilizers preserve the bound. A Pauli commuting with the whole basis family cuts down the support. Otherwise retain the codimension-one commuting kernel of the family and complete it with the measured Pauli. A projected old basis vector has fixed eigenvalues for the kernel and for the measurement, so it lies in a single new basis line or vanishes. To discard a site, first measure its $Z$ and retain the result as a hidden record. Include that $Z$ among the new generators, clear it from the others by multiplication, then delete the site. Averaging recovers the partial trace. This argument concerns a single common basis per branch and uses no bound on general stabilizer decompositions.
-
-Separately, for a pure branch on $b$ sites with $a$ independent Pauli stabilizers, $b-a$ cannot increase. Appending a stabilizer increases both counts equally, and a measurement can retain the commuting stabilizers and replace one anticommuting generator if necessary. A discarded site first acquires a $Z$ stabilizer and then loses one generator on deletion. Thus a branch from $n$ input qubits to $s$ outputs has at least $(s-n)_+=\max(0,s-n)$ stabilizers.
-
-\begin{proposition}\label{finite}
-Let $F=\Tr[\phi^{\otimes s}\Lambda(\omega^{\otimes n})]$, allowing $\Lambda$ to select a success event, in which case $F$ includes its probability. For $1<\alpha<\infty$,
-\begin{align}
- \omega=\W:\quad F &\le 2^{-(1-1/\alpha)(s h_\alpha(q)-kn)},\label{FW}\\
- \omega=\psi:\quad F &\le
- \min\left\{(1-q)^{(s-n)_+},
- e^{-n\eta^2/\lambda^2}+
- 2^{-(1-1/\alpha)(s h_\alpha(q)-n(h(p)+\eta))}\right\}
- \label{FP}
-\end{align}
-for every $\eta>0$, with $\lambda=\log((1-p)/p)$.
-\end{proposition}
+\subsection{Pauli neighborhoods and double projection}
+\begin{lemma}[Small-set estimate]\label{small}
+For any common Pauli family on $N$ copies of a pure $m$-qubit block, let $P$ be its outcome law and $H=H_1(P)$. For every $\eps>0$ there are $c_*=c_*(m,\eps)>0$ and $N_0=N_0(m,\eps)$ such that, for $N\ge N_0$,
+\begin{equation}\label{sets}
+ \log|A|\le H-\eps N\quad\Longrightarrow\quad P(A)\le e^{-c_*N} .
+\end{equation}
+The constants are uniform in the pure state and the family, including incomplete families.
+\end{lemma}
 \begin{proof}
-On a branch with support size at most $L$, the squared overlap is at most the target probability of that support. For the target law $P$ in the branch basis, H\"older's inequality and Lemma~\ref{entropy} bound this probability by
+Dependent outcomes can be dropped by identifying consistent labels with the independent ones; inconsistent labels have zero mass. Assume $A\ne\varnothing$. A Pauli translates a label by the vector of symplectic pairings with the generators. Let $A^+$ consist of all translates using at most $\lfloor\tau N\rfloor$ blocks. Then
 \[
- L^{1-1/\alpha}\left(\sum_y P_y^\alpha\right)^{1/\alpha}
- \le 2^{-(1-1/\alpha)(s h_\alpha(q)-\log L)} .
+ |A^+|\le |A|\sum_{j\le\tau N}\binom Nj(4^m-1)^j
+ \le |A|\,2^{N(h(\tau)+2m\tau)} .
 \]
-The branch probabilities sum to at most one. For $\W$ take $L=2^{kn}$. For $\psi$ retain the input coordinates in the nearest product basis whose probability is at least $2^{-n(h(p)+\eta)}$ and normalize. There are at most $2^{n(h(p)+\eta)}$ such coordinates. Their complement has mass at most $e^{-2n\eta^2/\lambda^2}$ by Hoeffding's inequality applied to the independent negative log probabilities, of mean $h(p)$ and range length $\lambda$. The half trace distance to the truncated vector is the square root of the lost mass. This bounds the change in $F$ since $0\le\Lambda^\dagger(\phi^{\otimes s})\le I$. Finally each branch is supported in the joint eigenspace of its stabilizers. Lemma~\ref{entropy} at infinite order bounds the target mass of this space by $(1-q)^{(s-n)_+}$.
+For the last estimate weight the binomial sum by $\tau^j(1-\tau)^{N-j}\ge2^{-Nh(\tau)}$ for $j\le\tau N$ and $\tau<1/2$. Choose $\tau$ with $h(\tau)+2m\tau<\eps/2$. Write $B=(A^+)^c$. Recording membership in $B$ first gives $H\le1+\log|A^+|+mNP(B)$, since entropy on $D$ points is at most $\log D$ by concavity of $\log$. Consequently $P(B)\ge\eps/(3m)$ for large $N$.
+
+Let $\Pi_A,\Pi_B$ be the sums of the corresponding joint spectral projectors. Each term of $Q(G)$ acts on at most $\lfloor\tau N\rfloor$ blocks and is a linear combination of Paulis there (the Pauli matrices form an orthogonal matrix basis under the trace). Hence $\Pi_B Q(G)\Pi_A=0$. By rank one and \Lm{agsp},
+\[
+ \sqrt{P(A)P(B)}=\norm{\Pi_B\Pi\Pi_A}_{\op}
+ =\norm{\Pi_B(\Pi-Q(G))\Pi_A}_{\op}\le e^{-c_\tau N} .
+\]
+Absorbing the fixed prefactor proves \eqref{sets}. The entropy in the hypothesis is that of the very same measurement, not an average over bases.
 \end{proof}
 
-For a strict excess over the entropy ratio, choose a small fixed $\eta>0$ when needed, then a fixed $\alpha>1$ sufficiently close to one. The exponents are then strictly negative and linear in $n$. The first bound in \eqref{FP} handles any strict excess over one. This proves the converse in Theorem~\ref{main}.
+\subsection{Right-continuity after regularization}\label{sec:renyi}
+Take $A=\{y:P_y>2^{-H+\eps N}\}$. This set has size at most $2^{H-\eps N}$, and may be empty. Separating the sum on $A$ and its complement yields, for $z>0$,
+\begin{equation}\label{renyi}
+ \sum_y P_y^{1+z}\le e^{-c_*N}+2^{-z(H-\eps N)} .
+\end{equation}
+For $zm\ln2<c_*$ the first term does not exceed the second, since $H\le mN$. Therefore $H_{1+z}(P)\ge H-\eps N-1/z$. An incomplete family of rank $r$ also satisfies $H\ge Ns_1-(mN-r)$, by completing it and bounding the remaining conditional entropy by the number of added bits.
 
-\section{Extracting an exact uniform excitation}\label{extract}
+For complete bases minimize both sides of the order bound, divide by $N$ and take $N\to\infty$ at fixed $\eps,z$. This gives $s_1-\eps\le s_{1+z}\le s_1$ throughout a right neighborhood depending on $m,\eps$. Now let $z\downarrow0$ and then $\eps\downarrow0$. Continuity at each finite length alone would not justify moving a limit through the infimum.
 
-Write the source in its nearest basis as $\ket{\psi}=(\ket0+t\ket1)/\sqrt{1+|t|^2}$, with $|t|^2=p/(1-p)<1$. We will use a block in which a single excitation is unlikely but carries almost $\log(1/p)$ bits of position information. We must avoid learning the position or leaving a relative phase that depends on it.
+\section{Adaptive branches and the strong converse}\label{sec:branch}
+\subsection{A common basis on each branch}
+Resolve classical coins, stabilizer mixtures, measurements and hidden discard records. On any fixed branch the entire initial common basis maps to multiples of members of a single output common basis, or to zero. This statement about all columns at once will also be used in Section~5. Appending a pure stabilizer and applying a Clifford have this property. A measured Pauli commuting with the full family is diagonal on its lines. Otherwise the commuting kernel of the family has codimension one. Adjoin the measured Pauli to that kernel: the projected old line has definite eigenvalues of all the new generators, and hence is in one new line. The discard refinement of \Sec{sec:nullity} deletes a fixed coordinate of the new basis. This proves the assertion by composition, even though the chosen bases can differ between branches.
 
-\begin{lemma}\label{walk}
-For all sufficiently small $p$ there is an integer $k=k(p)\sim\log(1/p)$ and a protocol producing exact copies of $\W$ on success at asymptotic yield $Y(\psi)$ per source copy with
+Suppose an input vector has support on at most $B_0$ lines of such a basis. In any normalized branch the overlap squared with $\Phi^{\otimes N}$ is at most the probability of the branch support in the target law $P$, by orthogonal projection. For $1<\alpha<\infty$, H\"older's inequality bounds this probability by $B_0^{1-1/\alpha}(\sum P_y^\alpha)^{1/\alpha}$. Since $H_\alpha(P)\ge Ns_\alpha$, summing with branch probabilities of total weight at most one gives
+\begin{equation}\label{branch}
+ F\le 2^{-(1-1/\alpha)(Ns_\alpha-\log B_0)} .
+\end{equation}
+This concerns orthogonal coordinates, not a general sum of stabilizer vectors. In particular $\log B_0=kn$ suffices for $n$ copies of $W[k]$.
+
+\subsection{Truncation and probability estimates}\label{sec:tails}
+We record the elementary estimates used throughout. For independent bounded real variables of range lengths $d_i$, the centered sum $Z$ satisfies $\Pr(Z\ge t)\le\exp(-2t^2/\sum d_i^2)$, and likewise for $-Z$. Indeed the second derivative of each log moment generating function is the variance under exponential tilting, at most $d_i^2/4$ by taking the midpoint as trial mean. Integrate twice and apply Markov's inequality at $4t/\sum d_i^2$. For a Bernoulli sum of mean $\lambda$, $\E e^{sX}\le\exp(\lambda(e^s-1))$ by independence. Taking $s=\ln(1\pm\eta)$ on the respective tails gives probabilities at most $e^{-\lambda\eta^2/3}$ for relative deviations $0<\eta<1$ (integrate $\ln(1+v)\ge v-v^2/2$ or $-\ln(1-v)\ge v$). For $j\ge\lambda$, $s=\ln(j/\lambda)$ gives $\Pr(X\ge j)\le(e\lambda/j)^j$.
+
+The trace distance of normalized pure states is $\sqrt{1-|\langle v|w\rangle|^2}$ by diagonalizing their difference on their span. More generally the maximum of $\Tr E(\rho-\sigma)$ over $0\le E\le I$ equals $\D(\rho,\sigma)$ by positive and negative parts. Pulling effects back through a channel proves contractivity and also bounds the change of a success-weighted $F$. Projecting a pure input and normalizing thus costs the square root of its omitted mass.
+
+Keep nearest-basis input strings with probability at least $2^{-n(h(p)+\eta)}$. There are at most $2^{n(h(p)+\eta)}$ of them. The sum of independent self-informations has mean $nh(p)$ and individual range length $\lambda_p=\log((1-p)/p)$. Applying the preceding bounds and \eqref{branch} gives
 \[
- kY(\psi)\ge (1-o(1))h(p)
+ F\le e^{-n\eta^2/\lambda_p^2}
+   +2^{-(1-1/\alpha)(Ns_\alpha-n(h(p)+\eta))} .
 \]
-uniformly in the phase of $t$. At any strictly smaller yield the probability of insufficient output tends to zero for fixed $\psi$.
-\end{lemma}
+For a fixed strict excess above $h(p)/s_1$, first fix a sufficiently small $\eta>0$ and then $\alpha>1$ close enough to one by \Sec{sec:renyi}. Both terms are exponentially small in $n$. For $W[k]$ apply the same argument to \eqref{branch} without truncation. Together with \eqref{peak} this proves the strong converses of \Th{fixed}.
 
-\begin{proof}
-Group $2L$ copies into $L$ pairs. On each pair store the XOR of the two bits in the first wire $x_i$ and retain the second $y_i$. Up to the denominator $1+|t|^2$ the pair state becomes
+\section{From weak qubits to arbitrary fixed blocks}\label{sec:fixedproof}
+The conversion has two separately budgeted stages. First we extract an exact coherent address. Then we use its uniformity to prepare a generally nonuniform pure state. For clarity we give the circuit primitives before the finite-alphabet coding argument. All intermediate ideal rotations in the proof are subject to the compilation bound below.
+
+\subsection{Exact extraction by a common correction walk}\label{sec:walk}
+Let $u$ be any integer scale with $u\to\infty$ and $\log u=o(K)$. Set
+\[
+ L_0=\left\lfloor\frac1{pu^4}\right\rfloor,\qquad B_0=L_0u^3,\qquad
+ k=\lfloor\log(L_0/u)\rfloor=K-5\log u+O(1).
+\]
+Here $B_0$ is a number of auxiliary pairs. Write $\ket{\psi_p}\propto\ket0+t\ket1$ with $|t|^2=p/(1-p)$. In each of $L_0$ pairs compute the XOR into the first bit $x_i$ and keep the second bit $y_i$. The pair numerator is
 \[
  \ket0_x(\ket0+t^2\ket1)_y+t\ket1_x(\ket0+\ket1)_y .
 \]
-Use controlled $Z$ gates to apply $(-1)^{\sum_i y_i u_i}$ with $u_i=\sum_{j<i}x_j\bmod 2$. Measure each $y_i$ in the $X$ basis, recording $m_i=0$ for plus and $1$ for minus. For fixed $x$ the amplitude acquires the factors
+Apply the Clifford phase $(-1)^{\sum_i y_i u_i}$ where $u_i=\bigoplus_{j<i}x_j$. Measure each $y_i$ in $X$, recording $m_i=0$ for plus. For fixed $x$ the amplitude is a product of factors
 \[
  \frac1{\sqrt2(1+|t|^2)}
  \begin{cases}
-  1+(-1)^{m_i+u_i}t^2,&x_i=0,\\
-  2t\,\ind_{\{m_i=u_i\}},&x_i=1.
+ 1+(-1)^{m_i+u_i}t^2,&x_i=0,\\
+ 2t\,\id_{m_i=u_i},&x_i=1.
  \end{cases}
 \]
-At all positions with $m_i=1$ measure $x_i$ in the computational basis and require zero. Also require odd parity of all $x_i$ by a single Pauli test. A second excitation would have prefix parity one and hence $m_i=1$, so it is forbidden. The odd test excludes the vacuum. Every one-excitation word passes with certainty, since its sole one forces a plus outcome. The pass probability is therefore
+Test $x_i=0$ at all minus records and test odd total parity with a single Pauli. A second one would force a minus at its location, and the vacuum fails parity. Every weight-one string passes with certainty. The tests on $x$ are diagonal, so the total first-pass probability follows from the orthogonal $x$ strings:
 \[
- z=2p(1-p),\qquad P_1=Lz(1-z)^{L-1}.
+ z=2p(1-p),\qquad P_{\rm init}=L_0z(1-z)^{L_0-1} .
 \]
-Indeed all tests on $x$ are diagonal, so probabilities can be summed over orthogonal $x$ without reading the position.
-
-Put $I=\{i:m_i=0\}$, $\rho=(1-t^2)/(1+t^2)$ and $d_i=\sum_{j>i}(-1)^{m_j}$. On passing, the state is proportional to
-\begin{equation}\label{distorted}
- \sum_{i\in I}\rho^{d_i}\ket{e_i}.
-\end{equation}
-For $x=e_i$ every zero position after $i$ has its sign reversed relative to the all-zero prefix, giving the factor $\rho^{(-1)^{m_j}}$. At $i$ the ratio is the common $2t/(1+t^2)$. Both $1+t^2$ and $1-t^2$ are nonzero.
-
-\paragraph{A common correction walk.}
-Only after passing, use $B$ new pairs transformed as above and require $x=0$ on all of them. This succeeds with probability $(1-z)^B$ and provides $B$ normalized copies proportional to $\ket0+t^2\ket1$. Start counters at $d_i$. For each auxiliary qubit apply controlled $Z$ between it and every $x_i$ whose counter is nonzero, then measure the auxiliary in $X$ with sign $\epsilon=\pm1$. The multiplier on an active position relative to an inactive one is
+No test identifies the location. Put $I=\{i:m_i=0\}$ and $\xi=(1-t^2)/(1+t^2)$. Relative to an all-zero prefix, each zero after the one at $i$ changes its factor by $\xi^{(-1)^{m_j}}$, and the factor at $i$ changes by the common $2t/(1+t^2)$. Thus the vector on passing is proportional to
 \[
- \frac{1-\epsilon t^2}{1+\epsilon t^2}=\rho^\epsilon .
+ \sum_{i\in I}\xi^{d_i}\ket{e_i},\qquad d_i=\sum_{j>i}(-1)^{m_j} .
 \]
-Add $\epsilon$ to each active counter and freeze it upon reaching zero. These are classical functions of the measurement record. If the common partial sums visit every $-d_i$ by time $B$, all counters are zero, so the state is exactly uniform on $I$, including its phases. Require all counters to vanish.
+Neither $1+t^2$ nor $1-t^2$ vanishes.
 
-\paragraph{Probability of correction.}
-Conditional on the first pass, the law of $m$ is an equal mixture over possible positions $i$. In component $i$, $m_i=0$ and the other signs are independent, each within $|t|^2/(1+|t|^4)$ of fair in total variation. This mixture describes record probabilities only. During the walk, conditional on the past, the probability of a plus sign is a convex combination of
+\paragraph{Correcting magnitudes and phases together.}
+Only after this first pass, transform $B_0$ fresh pairs by the same XOR and require all their $x$ bits to be zero. This has probability $(1-z)^{B_0}$ and produces auxiliary qubits proportional to $\ket0+t^2\ket1$. Start integer counters at $d_i$. For each auxiliary, apply a controlled $Z$ from every location with nonzero counter to the auxiliary and measure the latter in $X$. With sign $\epsilon\in\{1,-1\}$, each active amplitude relative to an inactive one picks up $(1-\epsilon t^2)/(1+\epsilon t^2)=\xi^\epsilon$. Increment all active counters by $\epsilon$, freezing each on hitting zero. All decisions use classical records. If the common walk hits all levels $-d_i$ by time $B_0$, the counters vanish and the vector is exactly uniform on $I$. Require that event.
+
+\paragraph{Uniform success estimates.}
+Conditioned on the first pass, the record law is the equal mixture of the laws for the possible single positions. This is a statement about probabilities only, by orthogonality. In component $i$ there is a forced plus at $i$; all other signs are independent, with biases in absolute value at most $|t|^2/(1+|t|^4)$ from a fair coin. At each auxiliary step the conditional plus probability is a convex combination of
 \[
- \frac{|1+t^2|^2}{2(1+|t|^4)},\qquad
- \frac{|1-t^2|^2}{2(1+|t|^4)}
+ \frac{|1+t^2|^2}{2(1+|t|^4)},\qquad \frac{|1-t^2|^2}{2(1+|t|^4)}
 \]
-by orthogonality of the excitation positions. Thus conditional on the two preliminary passes, successive maximal couplings bound the total variation distance to a model with one uniformly placed forced plus and all other signs independent and fair by $(L+B)|t|^2$.
+by the same orthogonality. Use the same independent uniform number for each conditional coin and its fair counterpart. The probability of a discrepancy after both preliminary passes is at most $(L_0+B_0)|t|^2=O(1/u)$.
 
-Take
+In the fair model, $|I|\ge L_0/3$ except with probability $e^{-\Omega(L_0)}$. The maximum absolute suffix sum is at most $1+u\sqrt{L_0}$ except with probability at most $u^{-2}$. Indeed remove the forced sign and reverse the sequence; conditional on first reaching absolute value $u\sqrt{L_0}$ or larger, the terminal mean square is at least $u^2 L_0$ by independent mean-zero increments, while its unconditional value is at most $L_0$. For the auxiliary fair walk $S$, let $a'=\lceil1+u\sqrt{L_0}\rceil$. Reflecting the tail of a path after first hitting $a'$ pairs paths ending below $a'$ after a hit with those ending above it. Hence
 \[
- u=\lceil\log(1/p)\rceil,\quad
- L=\left\lfloor\frac{1}{pu^4}\right\rfloor,\quad
- B=Lu^3,\quad k=\lfloor\log(L/u)\rfloor .
+ \Pr(\max_{j\le B_0} S_j<a')=\Pr(S_{B_0}<a')-\Pr(S_{B_0}>a')
+ =\Pr(-a'\le S_{B_0}<a') .
 \]
-For small $p$ these are positive and the coupling loss is $O(1/u)$. In the fair model $|I|\ge L/3$ with probability tending to one by Chebyshev's inequality. The maximum absolute suffix sum is at most $1+u\sqrt L$ except with probability at most $u^{-2}$, by the maximal inequality for the reversed fair walk after removing the forced plus. Set $a=\lceil1+u\sqrt L\rceil$. For an independent fair walk $S$ starting from zero, reflection of paths after first hitting $a$ gives
+The largest atom is $O(B_0^{-1/2})$: at time $2r$ it is $\prod_{i=1}^r(1-1/(2i))\le(r+1)^{-1/2}$, and one more step cannot increase it. Missing either endpoint $\pm a'$ has probability $O(a'/\sqrt{B_0})=O(u^{-1/2})$. Visiting both visits every intervening integer. The preliminary auxiliary test costs at most $B_0 z=O(1/u)$ in failure probability.
+
+Partition $I$ into groups of size $2^k$ and one remainder. Pauli parity tests reveal the occupied group, not the position inside it. On $|I|\ge L_0/3$ the remainder costs at most $3/u$. After a permutation this produces $W[k]$ exactly with overall probability
 \[
- \Pr\{\max_{j\le B}S_j<a\}
- =\Pr\{S_B<a\}-\Pr\{S_B>a\}
- =\Pr\{-a\le S_B<a\}.
+ P=P_{\rm init}(1-O(u^{-1/2})) .
 \]
-Each atom is $O(B^{-1/2})$ by the central binomial bound. By symmetry, the probability of missing either endpoint $\pm a$ is $O(a/\sqrt B)=O(u^{-1/2})$. Visiting both covers all intermediate integers. The extra-pair test also passes with probability tending to one since $Bz=O(1/u)$.
+All constants here are independent of the input phase.
 
-Partition $I$ into groups of $2^k$ and a remainder. Read the group containing the excitation by Pauli parity tests and discard the remainder event. On $|I|\ge L/3$ this loses at most $2^k/|I|\le3/u$. A permutation of wires gives $\W$. Altogether the success probability is $P=P_1(1-o(1))$, uniformly in the phase.
-
-\paragraph{Paying for the auxiliary pairs.}
-For $A$ independent trials reserve $2LA$ initial copies and $2B\lceil A(P_1+\gamma)\rceil$ additional copies, where $0<\gamma<P$. Fail if the reserve is exceeded or if fewer than $\lfloor A(P-\gamma)\rfloor$ successes occur. Coupling to trials with unlimited reserves and applying the law of large numbers to both counts proves that the failure probability tends to zero at fixed $p,\gamma$. Discard unused copies and then let $\gamma$ decrease to zero. This gives
+\paragraph{Yield including the reserve.}
+For $A$ trials at fixed parameters, use $2L_0 A$ initial copies and reserve $2B_0\lceil A(P_{\rm init}+\delta')\rceil$ further copies. Request $\lfloor A(P-\delta')\rfloor$ successes with $0<\delta'<P$. Couple to independent trials with unlimited supply. Both reserve overflow and output shortage tend to zero by \Sec{sec:tails}, since the initial passes and final successes separately have binomial counts. Letting the margins decrease after the batch limit gives the yield
 \[
- Y(\psi)=\frac{P}{2L+2BP_1}.
+ Y=\frac{P}{2L_0+2B_0P_{\rm init}},\qquad
+ \frac Yp\longrightarrow1,\qquad \frac{kY}{h(p)}\longrightarrow1 .
 \]
-Now $Lz=o(1)$, so $P_1/(2L)\sim p$, and $BP_1/L=O(Bp)=o(1)$. Together with $k\sim\log(1/p)$ these prove the lemma.
-\end{proof}
+Indeed $L_0z=O(u^{-4})$, $B_0P_{\rm init}/L_0=O(1/u)$ and $h(p)=p(K+\log e+O(p))$. Converting a deterministic fraction strictly below $Y$ uses exact states on success, independently of the successful records.
 
-\section{Using the excitation as a table}\label{table}
+\subsection{Coherent tables, erasure and gates}\label{sec:tables}
+We will count Toffolis and rotations, not Clifford gates. An ordinary Boolean computation using XOR, NOT and AND can write all intermediate values on fresh bits, copy its specified answer by XOR, then run backwards. Each AND costs a Toffoli in each direction. A ripple adder or comparator on $b$ bits costs $O(b)$ by computing the carry or borrow with a constant number of Boolean gates per bit. A binary tree counts $M$ bits with $O(M)$ gates since level $j$ has $O(M/2^j)$ additions on $O(j)$ bits, after padding to a power of two.
 
-We next fix $\phi=\sqrt{1-q}\ket0+e^{i\theta}\sqrt q\ket1$ and work with copies of $\W$. For the moment we charge separately for Toffoli gates and one-qubit rotations, including the $T$ gate. Section~\ref{compile} supplies them from additional copies of $\W$ with vanishing total error.
+\paragraph{Reading an excitation.}
+On $\ket{e_i}$ any prescribed string $F(i)$ can be appended by CNOTs from wire $i$ to the appropriate new bits, for all $i$. For binary labels $z$ put $M_P(z)=\prod_{j\in P}z_j$. All Boolean functions are XORs of square-free monomials and constants: expand the indicator of each input as a product of its bits or their complements over $\F$. If $z(i)$ is injective on the support, append $z$ and all its higher monomials from the excitation. The indicators of inverse labels erase the excitation by XOR. Any unwanted higher monomial can now be measured in $X$: a minus sign $(-1)^{M_P}$ is cancelled by $\CZ$ on $z_j$ and $M_{P\setminus\{j\}}$, $j\in P$. Descending degree leaves both factors available. A retained family may be any family closed under nonempty subsets. We can also retain separately copied functions of the label. Each corrected outcome acts with the same scalar $1/\sqrt2$ on every remaining word. More generally a bit equal to an XOR of products of two available bits is erased by the corresponding list of $\CZ$ corrections, with linear terms corrected by $Z$.
 
-\subsection{Writing and erasing Boolean functions}
+\paragraph{Paying for an arbitrary table.}
+A single $W[k]$ implements $\ket z\ket0\mapsto\ket z\ket{F(z)}$ for any fixed Boolean string-valued function on at most $k$ bits. Pad $z$ with zeros. Write the uniform index $y$ from the excitation, XOR $z$ into the index and measure the sum $a$. On an arbitrary input entangled with a reference the residual vector is
+\[
+ 2^{-k/2}\sum_z\ket z\ket{\chi_z}\ket{e_{z\oplus a}} .
+\]
+The outcome is uniform. From the excitation append $F(y\oplus a)$ and the higher monomials of $y\oplus a=z$. These erase the excitation by the inverse indicators; then erase the higher monomials. This proves the isometry including the reference. A table can have exponentially many output bits. We never charge just for the number of entries actually used in a superposition.
 
-On a one-excitation register $\ket{e_i}$ any prescribed string $F(i)$ can be appended by CNOTs, one per nonzero entry of the table. For binary variables $z$, write $M_P(z)=\prod_{j\in P}z_j$ for a square-free monomial. Every Boolean function is an XOR of such monomials including the constant, since the indicator of a word is a product of bits and their complements over the binary field.
+\paragraph{Splitting and exact Toffoli supply.}
+Write the index bits and higher monomials, and also write a one-hot register (the individual location indicators) for each disjoint segment of the index. Erase the original excitation and higher monomials, then clear the segment bits by linear combinations of their one-hot registers. Independent uniform segments give the product $\bigotimes_j W[k_j]$ whenever $\sum k_j\le k$, discarding unused independent bits. Alternatively for disjoint pairs $a,b$ of index bits keep copies of $ab$. After erasure each triple is $\tfrac12\sum_{a,b}\ket{a,b,ab}$. Hadamard on the third wire gives $\ket{\CCZ}$. This is the four-site equivalence of~\cite{Kwan} applied in parallel. XOR three data bits $x$ into such a state and measure the latter with result $c$. The phase is $(-1)^{g(x\oplus c)}$, $g(x)=x_1x_2x_3$. Since $g(x\oplus c)+g(x)$ over $\F$ has degree at most two, Clifford phases correct it up to a constant. Each outcome is equally likely. Hadamards on the target convert $\CCZ$ to Toffoli. One extra excitation therefore pays for $\lfloor k/2\rfloor$ exact Toffolis.
 
-If the appended label $z=z(i)$ is injective on the allowed positions, append also all its higher monomials from the one-excitation register. XORs of these, the linear bits and constants erase the original one-excitation register using the indicators of the inverse labels. To remove a monomial of degree at least two, measure its wire in $X$. A minus result contributes $(-1)^{M_P(z)}$, cancelled by a controlled $Z$ on the wires for $z_j$ and $M_{P\setminus\{j\}}(z)$, $j\in P$. Erase in descending degree so the two factors are available. Each corrected outcome multiplies the remaining vector by $1/\sqrt2$. We may retain a family closed under taking nonempty subsets.
+\subsection{A uniform accuracy budget for rotations}\label{sec:compile}
+All required ideal rotations are real plane rotations about $Y$ or one-bit phases $P(\beta)=\phase{\beta}$, possibly controlled. Compute multiple controls by Boolean gates. A singly controlled real rotation uses two opposite half rotations interleaved with two CNOTs, since $X$ reverses the rotation axis. Apply a controlled phase on an AND and uncompute. A Clifford change of axis reduces the remaining real rotations to $P(\beta)$ up to a global phase, after controls have been decomposed.
 
-\begin{lemma}\label{lookup}
-For a register $z$ of at most $k$ bits, one copy of $\W$ and free operations implement the coherent map $\ket z\ket0\mapsto\ket z\ket{F(z)}$ for any fixed finite Boolean table $F$. The register may be entangled with a reference.
+Consider a batch of length $A$ at fixed state and design parameters. If there are a fixed number of parallel rotation positions, with $O(A)$ gates per position, group identical phases on disjoint wires. For $M$ parallel copies of $P(\beta)$, count the Hamming weight, apply $P(2^j\beta)$ on binary digit $j$ and uncompute~\cite{HWP}. This uses $O(M)$ Toffolis with a universal constant and $O(\log(M+1))$ individual phases. Below, different record-dependent controls can be written as bits, and failed preparations can be padded. Only the list of rotation positions and angles, not the number of classical records or the graph size, determines the number of groups. If there are $G$ individual phases after grouping, $G=O_{\rm fixed}(\log(A+2))$ in this application.
+
+\paragraph{Individual synthesis with an explicit cutoff.}
+For a precision parameter $B\ge2$ set $d'=\lceil6\log(B+2)\rceil$ and $H'=\lceil32\log(B+2)\rceil$. Use one plus qubit with label $b$ and $d'$ more plus bits. For each $b$, split the $2^{d'}$ auxiliary words in numerical order into four intervals with phases $1,-1,i,-i$. Choose proportions with average $e^{ib\beta}/2$, possible because the disk of radius $1/2$ lies in their convex hull. Round three lengths down and assign the remainder to the last. This perturbs the average by $O(2^{-d'})$ uniformly in $\beta$. Comparisons, Clifford phases on their flags and reversal cost $O(d')$ Toffolis. Project the auxiliary bits back on plus. The unnormalized first qubit is $(a_0\ket0+a_1\ket1)/\sqrt2$ where $a_b$ is the rounded average. Its squared norm is $1/4+O(2^{-d'})\ge1/8$ for large $B$. After normalization its distance to $(\ket0+e^{i\beta}\ket1)/\sqrt2$ is $O(2^{-d'})$, since the unnormalized norm stays bounded below. Retry offline if necessary.
+
+To inject the ideal state, CNOT from the data into it and measure it in $Z$. The two Kraus operators are $P(\beta)/\sqrt2$ and $e^{i\beta}P(-\beta)/\sqrt2$. On the latter branch use twice the angle, continuing to double after each wrong sign. This acts also on entangled data. Limit preparation attempts per state and injections per phase each to $H'$, and abort to a prescribed output if exhausted. The worst-case Toffoli count after grouping, in addition to the linear work, and the added global error are bounded respectively by
+\[
+ O(G(H')^2d'),\qquad
+ O\big(G[H'(7/8)^{H'}+2^{-H'}+H'2^{-d'}]\big) .
+\]
+Indeed replace the normalized successful angle states one at a time by ideal ones, retaining actual offline probabilities. By contractivity of the circuit including its classical records the replacement costs at most the sum of their distances. In the replaced circuit all injection signs are conditionally fair; a union bound pays for both cutoffs. No division by a selected branch probability occurs. With $B=A$ this is $O_{\rm fixed}(\log^4(A+2))=o_{\rm fixed}(A)$ extra Toffolis and $o_{\rm fixed}(1)$ error. The explicit $G,B$ bound also works without grouping, a distinction used in Section~8.
+
+\subsection{Coding a finite alphabet}\label{sec:alphabet}
+\begin{lemma}[Finite-alphabet achievability]\label{alphabet}
+Let $\ket v=\sum_{a\in\cA}e^{i\theta_a}\sqrt{P_a}\ket a$ on a fixed $g$-bit encoding, listing just the positive probabilities. If $H=H_1(P)>0$, then
+\[
+ \liminf_{k\to\infty}\frac{R(W[k]\to v)}k\ge\frac1H .
+\]
 \end{lemma}
 \begin{proof}
-Pad $z$ with zeros. From the excitation write its index $y$ in binary, XOR $z$ into this copy and measure the sum $a$. On input $\sum_z\ket z\ket{\chi_z}$ the remaining vector for outcome $a$ is
+The following construction uses \Lm{allocate} of Section~6. That lemma is purely combinatorial and its proof uses no conversion result. We use its smaller admissible density even in the present fixed-alphabet case, avoiding a separate spectral existence theorem.
+
+\paragraph{Typical labels and a coherent exception.}
+For large $k$ let
 \[
- 2^{-k/2}\sum_z\ket z\ket{\chi_z}\ket{e_{z\oplus a}}.
+ M=\left\lfloor\frac{k-k^{3/4}}H\right\rfloor,\qquad
+ \cT=\{x\in\cA^M:\ |N_a(x)-MP_a|\le M^{2/3}\ \text{for all }a\},
 \]
-From the excitation append $F(y\oplus a)$ and the higher monomials of $y\oplus a=z$. Erase the excitation using the indicators $[z\oplus a=y]$ for each position $y$, then erase the auxiliary monomials as above. Every $a$ has the same input-independent weight and gives the desired isometry.
-\end{proof}
-
-\subsection{A typical set and one exceptional label}
-
-For sufficiently large $k$ take
-\begin{align}
- m&=\left\lfloor\frac{k-k^{3/4}}{h(q)}\right\rfloor,\qquad
- \typ=\{x\in\{0,1\}^m:\ \big||x|-mq\big|\le m^{2/3}\}, \nonumber\\
- P_x&=q^{|x|}(1-q)^{m-|x|},\quad
- \delta=\sum_{x\notin\typ}P_x,\quad
- \ell=\lceil12\log k\rceil,\quad D=2^\ell. \label{parameters}
-\end{align}
-Here $|x|$ denotes Hamming weight. Hoeffding's inequality and a lower bound on each typical probability give
+where $N_a(x)$ counts occurrences of $a$. Put $P_x=\prod_a P_a^{N_a(x)}$, $\theta(x)=\sum_aN_a(x)\theta_a$ and $\delta=\sum_{x\notin\cT}P_x$ on this alphabet. The tail bound in \Sec{sec:tails} and the self-information of each typical word give
 \[
- 0<\delta\le 2e^{-2m^{1/3}},\qquad
- \log|\typ|\le m h(q)+m^{2/3}\log((1-q)/q).
+ 0<\delta\le2|\cA|e^{-2M^{1/3}},\qquad
+ \log|\cT|\le MH+M^{2/3}\sum_a|\log P_a| .
 \]
-For large $k$ the all-zero word is exceptional, $\delta<1/(2D)$ and
-$k-\log(1+|\typ|)\ge k^{3/4}/2$, since $q$ is fixed.
-
-\begin{lemma}\label{primary}
-From one $\W$, using $O_q(k^{1/2}\log k)$ Toffoli gates and one-qubit rotations, an ideal heralded circuit prepares
-\begin{equation}\label{primaryvector}
- \ket{\Omega}=\sum_{x\in\typ} e^{i\theta|x|}\sqrt{P_x}\ket{0,x}
-   +\sqrt\delta\,\ket{1,0^m}
-\end{equation}
-with probability $P_k\to1$. We may keep in the computational encoding all nonempty monomials within each segment of the data, for any predetermined segmentation. The first bit $f$ is a separate flag. When monomials are kept, every $\ket{f,x}$ in \eqref{primaryvector} is understood to include these extra basis labels.
-\end{lemma}
-
-\begin{proof}
-The legal labels $z=(f,x)$ in \eqref{primaryvector} have probabilities $P_z$ equal to $P_x$ or $\delta$. Write $\log P_z=\sum_j v_j g_j(z)$ using the binary digits of the counts of ones and zeros on typical words, both counts set to zero on the exceptional label, and $f$ itself. The coefficients are powers of two times $\log q$ or $\log(1-q)$, and $\log\delta$ for the flag. There are $O(\log m)$ terms, $g_j$ are Boolean, and all $v_j$ are nonpositive with magnitude $O_q(m)$, since $\delta$ is at least the probability of one exceptional word.
-
-Set
+Constant words are exceptional eventually since there are at least two letters, so $-\log\delta=O_v(M)$. With $H_0=\lceil\log(1+|\cT|)\rceil$ we have $k-H_0\ge k^{3/4}/2$ eventually. We first prepare
 \[
- H=\lceil\log(1+|\typ|)\rceil,\quad t=\lceil(\log k)/4\rceil,\quad
- Q=2^t,\quad C=2^{H+2t},\quad w_j=\lceil Qv_j\rceil/Q.
+ \ket\Omega=\sum_{x\in\cT}e^{i\theta(x)}\sqrt{P_x}\ket{0,x}
+             +\sqrt\delta\ket{1,0^{gM}} .
 \]
-For $U_z=C\,2^{\sum_j w_j g_j(z)}$ we have $CP_z\le U_z\le 2^\gamma CP_z$ with $\gamma=O(\log m/Q)$. Write $\log U_z=s+b$ with $s$ integral and $b\in\{0,1/Q,\ldots,(Q-1)/Q\}$. Choose the multiplicity
+The flag $f$ is a separate bit, even if the placeholder happens to encode a legal word. Auxiliary basis functions will temporarily be kept as part of this encoding. No invalid bit pattern is given a new probability.
+
+\paragraph{Integer multiplicities.}
+Let $z=(f,x)$ run through these labels and denote their masses by $P_z$. Store the binary counts $N_a$ on typical labels and set every count to zero on the exception. The bits $g_j$ of $(f,(N_a)_{a\in\cA})$ give
+\[
+ \log P_z=\sum_j v_j g_j(z),\qquad v_j\le0,
+\]
+with $O_v(\log k)$ coefficients, each of magnitude $O_v(k)$: take place values times $\log P_a$, and $\log\delta$ for the flag. Put
+\[
+ t_0=\lceil(\log k)/4\rceil,\quad Q=2^{t_0},\quad C=2^{H_0}Q^2,\quad
+ w_j=\lceil Qv_j\rceil/Q,\quad U_z=C2^{\sum_j w_jg_j(z)} .
+\]
+Then $CP_z\le U_z\le2^{O_v(\log k/Q)}CP_z$. Write $\log U_z=s+b'$ with $s$ integral and $b'\in\{0,1/Q,\ldots,(Q-1)/Q\}$. Use the following sizes:
 \[
  R_z=\begin{cases}
- 1 & s<0,\\
- \lceil U_z\rceil & 0\le s<t,\\
- 2^{s-t}\lceil Q2^b\rceil & s\ge t .
+ 1 &s<0,\\
+ \lceil U_z\rceil &0\le s<t_0,\\
+ 2^{s-t_0}\lceil Q2^{b'}\rceil &s\ge t_0 .
  \end{cases}
 \]
-Thus $U_z\le R_z\le(1+1/Q)U_z+1$ and
+In the last range the rounding error is at most $U_z/Q$, so everywhere $U_z\le R_z\le(1+1/Q)U_z+1$. Hence
 \[
- C\le C'=\sum_z R_z\le (1+1/Q)2^\gamma C+2^H .
+ C\le C'=\sum_z R_z\le(1+1/Q)2^{O_v(\log k/Q)}C+2^{H_0},\qquad
+ C'/C\to1,\qquad C'=o(2^k).
 \]
-In particular $C'/C\to1$ and $C'/2^k\to0$. Partition the excitation positions into full groups of size $C'$ and one possible remainder. Find the occupied group by parity measurements, failing on the remainder with probability less than $C'/2^k$. On a full group assign the uniform labels $(z,j)$ with $0\le j<R_z$.
+Use the excitation in full groups of size $C'$, measuring group parities and rejecting a remainder of probability less than $C'/2^k$. A full group encodes all pairs $(z,j)$, $0\le j<R_z$, uniformly.
 
-\paragraph{Removing the multiplicity register.}
-Let $d=(s-t)_+$ and $r=R_z/2^d\le2Q$. Encode $j$ from the outset as its low $d$ bits and the quotient $\lfloor j/2^d\rfloor$ in separate fixed registers padded with zeros. Widths $k$ and $t+1$ suffice. Use the injective labeling procedure above and erase first all higher monomials involving a bit of $j$. Retain all monomials of $z$, so every Boolean control depending on $z$ alone can be written and unwritten by XORs.
-
-For each $z$ the low register consists of $d$ plus states and zeros elsewhere. Measure it throughout in $Y$. For $\ket{y_\epsilon}=(\ket0+i\epsilon\ket1)/\sqrt2$,
+\paragraph{Eliminating the multiplicity coherently.}
+With $d_z=(s-t_0)_+$ and $r_z=R_z/2^{d_z}\le2Q$, encode $j$ from the start by its $d_z$ low bits and its quotient in separate registers of fixed widths $k$ and $t_0+1$ padded by zeros. Write this injective label, the counts, and all higher monomials from the excitation. Erase the excitation as in \Sec{sec:tables}, then erase in descending degree all higher monomials involving either register of $j$. For fixed $z$, the low part is $d_z$ plus states followed by zeros. With $\ket{y_\epsilon}=(\ket0+i\epsilon\ket1)/\sqrt2$,
 \[
  \langle y_\epsilon|0\rangle=2^{-1/2},\qquad
- \langle y_\epsilon|+\rangle=2^{-1/2}e^{-i\epsilon\pi/4}.
+ \langle y_\epsilon|+\rangle=2^{-1/2}e^{-i\epsilon\pi/4} .
 \]
-The outcomes reveal no length. Compute the three bits of $\sum_{j=1}^{d(z)}\epsilon_j\bmod 8$ by the retained table, apply $T,S,Z$ respectively, then clear the bits. This corrects the phase with at most one $T$ gate per block.
+Measure all low wires in $Y$. The signs reveal no length. From the retained monomials compute the three bits of $\sum_{j\le d_z}\epsilon_j\bmod8$ by XOR, apply the phase gates $\operatorname{diag}(1,e^{i\pi/4}),S,Z$ on those bits, and clear them. The correction uses at most one paid phase.
 
-The quotient is uniform on $0,\ldots,r-1$. For each possible $r$, conditioned on its indicator, invert a binary tree preparation of this state. At a prefix, a real rotation splits amplitude in the square-root ratio of the two children's numbers of valid completions. A zero-count node needs no action. Each of $O(Q)$ nodes per $r$ uses $O(t+1)$ Toffolis to compute and uncompute the prefix control and a controlled rotation. Summing over $r$ costs $O(Q^2(t+1))$ gates. The label amplitude is now $\sqrt{R_z/C'}$.
+The quotient is uniform on $0,\ldots,r_z-1$. For each possible $r_z$ undo a controlled binary-tree preparation: at a prefix rotate in the square-root ratio of valid completions of the two children, doing nothing at zero count. This prepares the uniform distribution by telescoping, so its inverse clears the quotient. Each of $O(Q)$ nodes for each of $O(Q)$ values uses $O(t_0+1)$ gates including control reversal. The amplitude is now $\sqrt{R_z/C'}$.
 
-\paragraph{Filtering without residual rounding error.}
-Rotate fresh zero ancillas with combined all-zero amplitude
-\begin{equation}\label{filter}
- \sqrt{CP_z/R_z}
- =\sqrt{U_z/R_z}\prod_j 2^{(v_j-w_j)g_j(z)/2}.
-\end{equation}
-Every factor is in $[0,1]$. For $s\ge t$ the first factor depends only on $b$, and for $0\le s<t$ there are at most $tQ$ pairs $(s,b)$. For $s<0$ it is $2^{-(-s-1)/2}2^{(b-1)/2}$. Use the binary digits of $-s-1$ on that event and the $Q$ possible values of $b$. Since $|s|=O_q(m)$ this takes $O(tQ+\log m)$ controlled rotations in total, including the product in \eqref{filter}. The normal word's phase is added from the digits of its one count using $O(\log m)$ phase gates. Require all filter ancillas to read zero. The conditional pass probability is $C/C'$ and the resulting normalized amplitudes are exactly those of \eqref{primaryvector}. Every temporary table bit can be cleared before removing the unused monomials. Keep just the flag and the within-segment monomials, including the data bits themselves. Since $Q=\Theta(k^{1/4})$, the claimed cost follows.
+\paragraph{Exact filtering and the count registers.}
+Rotate independent fresh flags so their joint all-zero amplitude on label $z$ is
+\[
+ \sqrt{CP_z/R_z}=\sqrt{U_z/R_z}\prod_j2^{(v_j-w_j)g_j(z)/2} .
+\]
+All factors are at most one. When $s\ge t_0$ the first factor depends only on $b'$, and when $0\le s<t_0$ at most $t_0Q$ pairs occur. When $s<0$ it equals $2^{-(-s-1)/2}2^{(b'-1)/2}$, handled by the binary digits of $-s-1$ and the possible $b'$'s on that event. Since $|s|=O_v(k)$, this takes $O_v(t_0Q+\log k)$ controlled rotations. Add the phases $\theta(x)$ by the count digits and require all filter flags zero. The conditional probability is $C/C'$, with exactly the desired amplitudes. The full success probability $P_k\to1$. This step is necessary: a fixed per-word rounding error cannot be accumulated over the later batch.
+
+Here are the precise live registers. Set $B_*=4|\cA|+20$, $\ell=\lceil B_*\log k\rceil$, $D=2^\ell$. Split the data at letter boundaries into segments of at most $k-\ell-1$ bits, using $O_v(1)$ segments. Throughout the filter and phase operations keep \emph{all} monomials of $(f,(N_a)_{a\in\cA})$ as well as the needed data monomials. Thus any control above, including a record-dependent function of the counts, is computed and cleared linearly. After clearing temporary controls, erase all unwanted mixed monomials and then the higher monomials of $(f,(N_a)_a)$ in descending degree, \emph{before} uncomputing the $N_a$. Keep all within-segment monomials. Segment counts are fixed Boolean functions of the segment and therefore available by XOR, including their constant terms. Add their binary digits across the bounded number of segments, mask each total by $1-f$, XOR it out of the stored count and reverse the arithmetic. This handles a legal all-zero placeholder too. The count removal uses $O_v(\log k)$ Toffolis. We are left with $f$ and the within-segment monomials, including the data. Total paid work so far per trial is $O_v(\sqrt k\log k)$ gates.
+
+\paragraph{No discarded tail per block.}
+For $A\ge D^2$ successful trials compute and measure only $\sum_i f_i\le A D^{-5}$, clearing counting scratch. Our choice of $D$ gives $\delta<D^{-5}/2$ eventually. The rejection probability is
+\[
+ \zeta\le\exp[-2A(D^{-5}-\delta)^2] .
+\]
+Use \Lm{allocate} coherently on acceptance: $O(A\ell^4/D)$ slots with $D$ fixed candidates apiece suffice, with occupancy and local address and no dirty work bits. In an occupied slot prepare the pure state
+\[
+ \delta^{-1/2}\sum_{x\in\cA^M\setminus\cT}e^{i\theta(x)}\sqrt{P_x}\ket x .
+\]
+For prefix count vector $u$ define $Z(u)$ to be the probability of an exceptional completion, equal to the exception indicator at length $M$ and to $\sum_aP_a Z(u+e_a)$ otherwise. At each step split with probabilities $P_a Z(u+e_a)/Z(u)$, adding $\theta_a$ on that letter; use the identity on zero denominators. Binary trees on the fixed encodings suffice, with zero probability for absent codes. The factors telescope starting at $Z(0)=\delta$. Counts may be recomputed and reversed from prior letters, with at most $(M+1)^{|\cA|}$ count cases per step. Even $O_v(k^{|\cA|+2}\log k)$ gates per slot suffices, counting empty slots as well. No new postselection on a rare word occurs.
+
+\paragraph{Transport and recovery.}
+For every slot $j$ use one table per segment on its occupancy, $\ell$ address bits and the segment of its data $y_j$. The width is at most $k$. Write indicators $e_{ji}$ of an occupied slot pointing to $i$ and, for each nonempty segment subset $P$, write $t_{jiP}=e_{ji}M_P(y_j)$. Only one copy of each indicator is needed. XOR the singleton sends back into the corresponding data bits of each slot. This clears the slot since an occupied slot has one destination and an empty slot holds zero. Inverting state preparation after copying would not clear a superposition.
+
+For old primary monomial $u_{iP}$ write $v_{iP}=u_{iP}\oplus\bigoplus_j t_{jiP}$ on a new wire. An unflagged primary supplies the word itself; a flagged primary has zero monomials and exactly one sender. Thus $v_{iP}$ is the final word's monomial, even for zero data, and
+\[
+ u_{iP}=(1-f_i)v_{iP},\qquad t_{jiP}=e_{ji}v_{iP} .
+\]
+Erase old wires in $X$ with the indicated $\CZ$ corrections. One additional table per slot writes higher monomials of occupancy and address; clear the indicators by XOR, then erase those monomials in descending degree. Reverse the allocation with the flags still present. Obtain per-segment letter counts from the final monomials, sum across segments, compare to the typical intervals, erase $f_i$ by the exception test and reverse the counts and comparisons. This costs $O_v(\log k)$ Toffolis per block. Finally erase the higher segment monomials in descending degree.
+
+Each accepted tuple determines its exceptional flags, unique assignment and slot contents. Its factors $\sqrt\delta$ cancel the conditional normalizations. All corrected measurement outcomes act by word-independent scalars. The ideal accepted output is therefore the normalized projection of $\ket v^{\otimes MA}$ onto the accepted words, of distance $\sqrt\zeta$ from the desired vector.
+
+\paragraph{Closing the budget.}
+Run $N$ main trials, request $A=\lfloor N(P_k-\tau)\rfloor$ successes and abort on shortage, $0<\tau<P_k$. At fixed $k$ their ideal shortage probability is at most $e^{-2N\tau^2}$. Conditional on enough successes the retained blocks have identical pure encodings. Allocation and reversal cost $O(A\ell^3)$ Toffolis, and the worst-case slot work divided by $A$ is $O_v(\ell^4 k^{|\cA|+2}\log k/D)=o_v(1)$. All rotation lists are finite at fixed $k,v$: the primary and slot templates have no batch-dependent angles; use record-controlled phase bits and pad unused trials. By \Sec{sec:compile}, the overhead in extra excitations per trial, including all lookups and Toffolis, is bounded by
+\[
+ b_k+o_{k,v}(1),\qquad b_k=O_v\big(k^{-1/2}\log k+k^{-1}\log^3 k+\ell^4/D\big) .
+\]
+The little-oh is in $N$; $\ell^4/D=O(D^{-1/2})$. Choosing $N=\lfloor N_{\rm in}/(1+b_k+\eta)\rfloor$ for fixed $\eta>0$ covers whole-copy roundings eventually. The global error is at most $e^{-2N\tau^2}+\zeta+\sqrt\zeta+o_{k,v}(1)$. First take the input length to infinity and then $\eta,\tau\downarrow0$. We obtain $R(W[k]\to v)\ge MP_k/(1+b_k)$, proving the claim as $k\to\infty$.
 \end{proof}
 
-\section{Allocating rare words without reading their positions}\label{allocation}
+\subsection{Removing the fixed block size}
+For any \emph{fixed} $j$, choose a minimizing Clifford on $\Phi^{\otimes j}$. Apply \Lm{alphabet} to its output vector and undo the Clifford on every prepared letter. Each letter yields $j$ blocks, so
+\[
+ \liminf_{k\to\infty}\frac{r_k(\Phi)}k\ge\frac{j}{\smin1(\Phi^{\otimes j})} .
+\]
+Take the supremum over $j$ only now; no uniformity of the alphabet constants in $j$ is required. The converse gives equality with $1/s_1$. At each small fixed $p$, concatenate extraction at a rate strictly below $Y$ with synthesis at a rate strictly below $r_k(\Phi)$. The error is at most shortage probability plus synthesis error. Letting both margins vanish gives
+\[
+ \frac{R(\psi_p\to\Phi)}{h(p)}\ge\frac{kY}{h(p)}\frac{r_k(\Phi)}k .
+\]
+The two factors tend respectively to $1$ uniformly in the input phase and to $1/s_1$. This and the converse complete \Th{fixed}.
 
-For fixed $k$, discarding the exceptional term from each of $n$ independent blocks would leave squared overlap $(1-\delta)^n$, which tends to zero. We instead retain every string of flags with at most $n/D$ exceptions. To fill them, we need both a capacity guarantee for \emph{all} such strings and a circuit whose cost per block stays bounded as $n$ grows.
+\section{Exact costs for products of small blocks}\label{sec:costs}
+The regularization in \Th{fixed} is essential to the formulation. Here we remove it for a class of blocks by charging for the number of independent Pauli coordinates a measurement uses locally. The conditional state on all the other blocks need not remain a product.
 
-\begin{lemma}\label{route}
-Let $D=2^\ell\ge 2^{10}$, $c=16\lceil\sqrt D\rceil$, $n\ge D^2$. One can fix at most $4cn/D$ slots, each with a predetermined list of $D$ positions, allowing dummy positions. Given $f\in\{0,1\}^n$ of weight at most $n/D$, a reversible circuit assigns to each slot an occupancy bit and an $\ell$-bit local address. Occupied slots point bijectively to the marked positions. Empty slots have zero address. The circuit retains $f$, clears its work bits, and costs $O(n(1+\ell)^3)$ Toffolis. It is defined on every input, with arbitrary assignments allowed above threshold.
+\subsection{Center and Bell pairs}
+Fix a product of blocks and an independent commuting family of rank $r'$. Project the binary generator space onto one block of $m_0$ qubits. Its image has a basis of $c$ central commuting elements and $t$ anticommuting pairs, mutually orthogonal except within the pairs. To see this, choose any nonorthogonal pair, subtract its two pairings from every other vector using the opposite partners, and repeat on the orthogonal complement. The residual space is the center. The local rank is $e=c+2t$ with $c+t\le m_0$. Indeed a pair can be made $Z,X$ on one qubit: reduce the first operator to $Z$, rotate the second locally to have $X$ there, and clear its other factors by controlled Paulis from that site. These are Clifford gates preserving the first operator. The other pairs and center now act off that qubit. Iterate and reduce the center as in \Sec{sec:nullity}.
+
+Measure a basis for the projection kernel first. This leaves the chosen block independent of the conditional rest for every positive-probability record. Lift the local basis to complementary global generators. By global commutation their remote factors have the same pairings. In particular the remote center factors commute with one another and all remote pair factors. Refine by measuring these remote center factors alone, even if some are dependent. They commute also with the already measured kernel. Given this hidden refinement the center outcomes are just translates of local $Z$ outcomes with law $p=(p_z)$. The remote pairs identify $t$ logical qubits by the same reduction. Their reduced state $v$ may be mixed, but is independent of the subsequent local result $z$. Hidden refinement is legitimate for lower bounds: removing it mixes laws, increasing Shannon entropy relative to their average and decreasing power sums or the peak relative to their averages, by concavity or convexity.
+
+For $p_z>0$ let $u_z$ be the conditional local reduction on the $t$ qubits of the pairs. Up to label permutations, the $2t$ outputs left are Bell measurements of $u_z\otimes v$, with law $Q_z$. For a Hermitian Pauli basis $A$ on $t$ qubits put $\langle A\rangle_u=\Tr(Au)$. Products of the Bell generators $X\otimes X,Z\otimes Z$ give $A\otimes A^{\mathsf T}$, including the minus for $Y$. Their expectations are the binary Fourier coefficients of the outcome distribution. The characters $(-1)^{a\cdot y}$ have squared norm $4^t$ and are orthogonal by pairing terms in any differing coordinate. Inversion and the trace orthogonality of Paulis give
+\[
+ \sum_y Q_z(y)^2=4^{-t}\left(1+\sum_{A\ne I}\langle A\rangle_{u_z}^2
+                                    \langle A^{\mathsf T}\rangle_v^2\right),\qquad
+ \sum_{A\ne I}\langle A^{\mathsf T}\rangle_v^2=2^t\Tr v^2-1\le2^t-1 .
+\]
+Set $\beta_r=\max_{A\ne I}\sum_z p_z^r\langle A\rangle_{u_z}^2/\sum_zp_z^r$ for $r=1,2$ and $t>0$. At Shannon order use $H_1(Q_z)\ge H_2(Q_z)$, Jensen's inequality for $-\log$ and the \emph{same} $v$ for every $z$. At collision order sum $p_z^2\sum_y Q_z(y)^2$ directly. Either way the conditional cost of the complementary generators is at least
+\begin{equation}\label{pair}
+ H_r(p)+2t-\log\big(1+(2^t-1)\beta_r\big),\qquad r=1,2.
+\end{equation}
+For $t=0$ take just $H_r(p)$. For order infinity the cost is at least $H_\infty(p)+t$: a normalized maximally entangled vector $2^{-t/2}\sum_x\ket{x,x}$ has squared overlap at most $2^{-t}$ with a pure product by Cauchy--Schwarz, hence also with a mixed product by convexity. All Bell vectors are local Pauli translates.
+
+\subsection{Complete finite certificate for the two phase blocks}\label{sec:cert}
+Both blocks have computational amplitudes $i^{f(x)}/\sqrt D$ with $D=2^{m_0}$, $f(D-1)=1$ for $\CS$ and $2$ for $\CCZ$, and zero elsewhere. We give the finite elimination explicitly. In Table~\ref{tab:laws} a type $n$ denotes the sorted law $n/\sum n_i$, with repeated entries in superscript. The two multiplicity columns count unsigned commuting spaces, not choices of signs or generating lists. Dashes indicate inapplicability. The last columns are the exact maxima in a pairing relaxation, not claims of simultaneous realizability.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Commuting measurement laws and the extension bounds for~\eqref{pair}.}\label{tab:laws}
+\begin{tabular}{clrrrr}
+\toprule
+Rank & Type & $\CS$ & $\CCZ$ & $\overline\beta_1$ & $\overline\beta_2$\\
+\midrule
+0 & $(1)$ &1&1&$1/4$&$1/4$\\
+1 & $(1,1)$ &3&35&$1/2$&$1/2$\\
+  & $(3,1)$ &12&28&$1/3$&$2/5$\\
+2 & $(1^4)$ &1&49&1&1\\
+  & $(2,1,1,0)$ &6&42&$1/2$&$2/3$\\
+  & $(5,1^3)$ &8&56&$3/5$&$4/7$\\
+  & $(3,3,1,1)$ &---&168&$1/3$&$2/5$\\
+3 & $(1^8)$ &---&8&---&---\\
+  & $(1^4,0^4)$ &---&7&---&---\\
+  & $(9,1^7)$ &---&8&---&---\\
+  & $(4,1^4,0^3)$ &---&14&---&---\\
+  & $(2,2,1^4,0,0)$ &---&42&---&---\\
+  & $(5,5,1^6)$ &---&56&---&---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Derivation by finite sums.}
+Use $|x|$ for bit weight, $x\wedge z$ for bitwise AND, and $+$ for XOR on binary vectors. Start with a dictionary containing only the zero space and its empty basis. To produce each next rank use the following recurrence, with a fresh dictionary each time:
+\begin{enumerate}
+\item For each stored $(S,g)$ and each $(x',z')\in\F^{2m_0}\setminus S$ orthogonal to the list $g$ in the symplectic form, insert $S\cup(S+(x',z'))$ with list $(g,(x',z'))$ if that space is not already present. Every isotropic space occurs, since any basis has a chain of initial spans. Equivalently the count at rank $j+1$ is the count at $j$ times $(2^{2m_0-j}-2^j)/(2^j(2^{j+1}-1))$: each extension has $2^j$ representatives and $2^{j+1}-1$ hyperplanes. The totals are $15,15$ and $63,315,135$.
+\item For each list of length $j$, for each $a\in\F^j$, start $x=z=0$, $r=0$ and process in order the generators $(x',z')$ selected by $a$. Replace
+\[
+ (r,x,z)\longleftarrow(r+|x'\wedge z'|+2|z\wedge x'|,\ x+x',\ z+z') .
+\]
+This multiplies $i^r X^x Z^z$ on the right by the Hermitian generator, including its commutation sign. Accumulate the integer
+\[
+ M_a=\sum_{b=0}^{D-1} i^{f(b)-f(b+x)+r+2|b\wedge z|} ,
+\]
+where $b+x$ is bitwise XOR. The exponent counts modulo four; subtract the number of residues 2 from the number of residues 0, since the imaginary terms cancel by Hermiticity.
+\item Tally the sorted vector $(\sum_a(-1)^{a\cdot y} M_a:y\in\F^j)$ divided by its greatest common divisor. This is the displayed type: before reduction its sum is $2^jD$ by the projector formula. Other signs and lists merely relabel it. These three loops with $m_0=2,3$ give the first four columns of Table~\ref{tab:laws}.
+\end{enumerate}
+In particular the Shannon minimizer for $\CS$ has law $(2,1,1,0)/4$. For $\CCZ$ both $(1^4,0^4)/4$ and $(4,1^4,0^3)/8$ attain entropy two. The peak and collision maxima instead come from $(5,1^3)/8$ and $(9,1^7)/16$, giving respectively $(5/8,7/16)$ and $(9/16,11/32)$. To compare Shannon values without rounded logs, for $N_0=\sum n_i$ use
+\[
+ 2^{N_0 H_1(n/N_0)}=\frac{N_0^{N_0}}{\prod_{n_i>0}n_i^{n_i}} .
+\]
+All full-law denominators divide $16$, so raising to a common power suffices.
+
+\paragraph{Exact pairing relaxation.}
+An extra local logical Pauli $A$ is an independent commuting extension of the center. Thus the high-rank law is a refinement into pairs $(a_z,b_z)$ of weights with sums proportional to the center probabilities, and $\langle A\rangle_{u_z}=\pm(a_z-b_z)/(a_z+b_z)$ on nonempty pairs. Allow every such pairing of every type one rank higher on this block. The exact maximum in this relaxation is
+\[
+ \overline\beta_r=\max\frac{\displaystyle\sum_{a_z+b_z>0}(a_z+b_z)^{r-2}(a_z-b_z)^2}
+                              {\displaystyle\sum_z(a_z+b_z)^r} .
+\]
+For completeness the last columns can be obtained by the recursion $\mathcal P(\varnothing)=\{()\}$: take the first weight $a$ of a sorted list, and for each distinct remaining value $b$ prepend $(a,b)$ to all pairings of the list with these two occurrences removed. Discard pairings whose sorted pair sums, divided by their gcd, are not the given type. Evaluate the fraction above and take the maximum. This enumerates at most $7\cdot5\cdot3=105$ pairings per fine type, with no optimization over Clifford circuits left. Rank-two extension columns apply only to $\CCZ$.
+
+In particular the biased center $(3,1)$ can refine to $(5,1,1,1)$ by pairing $(5,1),(1,1)$, with conditional biases $2/3,0$. It can also refine to $(2,1,1,0)$ via $(2,1),(1,0)$, with biases $1/3,1$. Uniform fine weights cannot sum to this center, and the additional $(3,3,1,1)$ type permits $(3,3),(1,1)$ with zero biases. At order two the first two answers are respectively
+\[
+ \frac{9(2/3)^2+0}{10}=\frac25,\qquad
+ \frac{9(1/3)^2+1}{10}=\frac15 .
+\]
+Thus $\beta_2\le2/5$, not the square of an unconditional expectation. At order one both nonzero cases give $1/3$.
+
+\paragraph{Local inequalities.}
+Let $D_r$ denote the local lower bound in \eqref{pair} with the relaxed maximum, or $H_\infty(p)+t$ at infinity. Write $s^{\rm loc}_r$ for the corresponding complete single-block minimum. We need
+\[
+ D_r\ge(c+2t)s^{\rm loc}_r/m_0 .
+\]
+For $t=0$, the minima at rank one are $h(1/4),-\log(5/8),-\log(3/4)$, and at rank two those of the $\CS$ row of \Th{additive} for either block. These give the inequality directly; full rank is equality at an optimizer. For $t>0$ the following are the minima over the center types, in a form displaying every comparison:
+\[
+\begin{array}{ccccc}
+\toprule
+ c&t&2^{8D_1}&2^{D_2}&2^{D_\infty}\\
+\midrule
+ 0&1&(16/5)^8&16/5&2\\
+ 0&2&(64/7)^8&64/7&4\\
+ 0&3&(256/11)^8&256/11&8\\
+ 1&1&589824&32/7&8/3\\
+ 1&2&(64/5)^8&128/11&16/3\\
+ 2&1&8192000&64/11&16/5\\
+\bottomrule
+\end{array}
+\]
+For example, for the last row all three minima come from $(5,1^3)$; the Shannon entry is $(8^8/5^5)(5/2)^8$. Each entry follows by multiplying the center's exponentiated entropy by $4^t/(1+(2^t-1)\overline\beta_r)$ before taking the displayed power, or by $2^t$ at infinity. For the rows with $c+t\le2$, the three entries raised to power two dominate $2^{12e},(16/7)^e,(8/5)^e$, respectively, with $e=c+2t$. For all rows their cubes dominate $2^{16e},(32/11)^e,(16/9)^e$. This proves the inequalities by integer comparisons. The finite recursions and tables here suffice without an external numerical assertion.
+
+\subsection{A single qubit at all orders}
+For a pure qubit let $s$ be its largest absolute Bloch coordinate and $q=(1-s)/2$. For $e=1$ a single complementary Pauli has bias at most $s$ by independence, giving cost at least $h_\alpha(q)$ for all orders (binary entropy decreases with absolute bias). For $e=2$ there is one Bell pair and no center. With local and remote Bloch vectors $u,v$ the preceding formulas give
+\[
+ \max Q\le\tfrac12,\qquad \sum Q_y^2=\tfrac14(1+\sum_i u_i^2v_i^2)\le(1+s^2)/4 .
+\]
+Set $c'=\log(1+s^2)$. Purity gives $s^2\ge1/3$ and $c'\ge\log(4/3)>1/3$. For $1\le\alpha\le2$,
+\[
+ H_\alpha(Q)\ge2-c'\ge2h(q)\ge2h_\alpha(q),
+\]
+since $\ln(1+s^2)\le s^2\le2(\ln 2)(1-h(q))$, the latter by integrating $\ath s\ge s$ from zero and taking the endpoint by continuity. For $2\le\alpha\le3$, $\sum Q_y^\alpha\le2^{2-\alpha}\sum Q_y^2$ yields
+\[
+ H_\alpha(Q)\ge1+\frac{1-c'}{\alpha-1}\ge1+\frac{1-c'}2\ge2(1-c')=2h_2(q)\ge2h_\alpha(q).
+\]
+For $\alpha\ge3$, $q^3+(1-q)^3=(1+3s^2)/4\ge1/2$, so $2h_\alpha(q)\le1\le H_\alpha(Q)$. Thus the local bound holds throughout, including stabilizer qubits.
+
+\subsection{Charging the kernel and evaluating the products}
+Make a list containing $m_0$ copies of $s^{\rm loc}_r/m_0$ for each block, using $h_r(q)$ for a qubit. We prove by induction on the measured rank $r'$ that entropy is at least the sum of the cheapest $r'$ entries. Rank zero is immediate. Removing untouched blocks cannot lower this proposed bound, and enough sites remain by commutativity. Choose a touched block with largest unit cost. The projection kernel has rank $r'-e$ and acts on the original product of the other blocks, so apply induction to its marginal, not to any postmeasurement product assumption. For each kernel record $x$ with probability $b_x$, the conditional law $Q_x$ of the complement has cost at least $D=e s^{\rm loc}_r/m_0$. For $1<r<\infty$ use
+\[
+ \sum_{x,y}(b_xQ_x(y))^r\le 2^{-(r-1)D}\sum_x b_x^r .
+\]
+Use the chain rule at order one and the maximum at infinity. The $r'-e$ cheapest remaining entries can be supplemented by $e$ entries each no more expensive than the chosen unit cost. This proves the induction. Full rank uses the entire list, and separate optimal bases attain the sum. For pure qubits the incomplete bound is attained too, by measuring the cheapest sites on their nearest axes. Clifford invariance follows by composing the optimizing Clifford with the inverse. This proves \Th{additive}; incomplete-rank saturation is not asserted for general blocks.
+
+To specify the two conventions for $T$, let $\ket T,\ket H$ have Bloch vectors $(1,1,1)/\sqrt3,(1,0,1)/\sqrt2$ respectively, and let $T_{\rm ph}=\operatorname{diag}(1,e^{i\pi/4})$. Put $q_T=(1-1/\sqrt3)/2$, $q_H=(1-1/\sqrt2)/2$, $h_j=h(q_j)$ and $a_j=1-q_j$ for $j=T,H$ in this table only. The gate state $T_{\rm ph}\ket+$, often denoted $T\ket+$, is Clifford equivalent to $\ket H$ by an axis rotation. The resulting costs are
+\[
+\begin{array}{lccc}
+\toprule
+ \text{target}&s_1&\max I_2&\max\text{ peak}\\
+\midrule
+ \ket T\otimes\ket H&h_T+h_H&1/2&a_Ta_H\\
+ \ket H\otimes\ket H&2h_H&9/16&a_H^2\\
+ \ket T\otimes\ket T&2h_T&4/9&a_T^2\\
+ T_{\rm ph}\ket+\otimes\ket H&2h_H&9/16&a_H^2\\
+\bottomrule
+\end{array}
+\]
+In particular the coefficients multiplying $h(p)$ for a fixed $\CS$ or $\CCZ$ are $2/3$ and $1/2$. Computing a cost does not give the conversion rate between two fixed, nonweak resources.
+
+\section{The geometry of a moving target}\label{sec:rank}
+We now keep the computational axes of both nearest stabilizers fixed. Truncating the input to weight $t$ does more than bound the number of surviving basis lines. All those lines arise from the same affine map and the same space of free directions. Low-weight outputs see a rank restriction on this map over $\F$.
+
+\subsection{Choi fibers and truncated binary rank}
+Write $n,s$ for input and output qubit counts and $B(v,j)=\sum_{i=0}^{\min(v,j)}\binom vi$, zero when $j<0$. Fully refine the protocol as in \Sec{sec:branch}. The Kraus map $A_\omega$ on a fixed record has Choi vector proportional to $\sum_x\ket x A_\omega\ket x$. It is zero or an unnormalized stabilizer vector: apply that branch to halves of Bell pairs, which are fixed by the corresponding $XX$ and $ZZ$. The branch stabilizer argument of \Sec{sec:nullity} applies with the other halves untouched.
+
+A pure stabilizer on $b'$ qubits has affine computational support with constant modulus. Indeed its $r$ independent pure $Z$ stabilizers give $r$ affine constraints. The $X$ projection of the stabilizer space has rank $b'-r$, lies in the homogeneous kernel of all these equations and therefore equals it. These translations preserve modulus and act transitively on the solution set. Applied to the Choi vector this proves that all nonzero columns have supports $a+Bx+U$, with a common linear space $U\le\F^s$ of dimension $f$. To see the affine form explicitly, choose a base point over the admissible input domain and lift a basis of its direction space to directions of the Choi support. Extend the resulting linear output map to a full input basis. The remaining vertical directions give $U$.
+
+After truncation to $|x|\le t$, branch support lies in
+\[
+ \cY=\{a+Bx+u:\ |x|\le t,\ u\in U\} .
+\]
+Extending to inadmissible $x$ only enlarges this set. The actual columns need not have distinct labels. By \Sec{sec:branch}, nonzero normalized columns lie on lines of one orthonormal common basis. Write each as a scalar times its basis representative $v_z$. For each $z$ \emph{first add the amplitudes of all columns on that line}, with their complex scalars. Drop zero sums and normalize the resulting vector. On a surviving branch this gives
+\[
+ \ket{\chi_\omega}=\sum_{z\in J}\alpha_z\ket{v_z},\qquad
+ \sum_{z\in J}|\alpha_z|^2=1,\qquad |J|\le B(n,t).
+\]
+Since each $v_z$ has modulus $2^{-f/2}$ on its fiber and zero elsewhere, Cauchy--Schwarz now gives
+\[
+ |\langle y|\chi_\omega\rangle|^2\le
+ \Big(\sum_z|\alpha_z|^2\Big)\sum_z|\langle y|v_z\rangle|^2\le B(n,t)2^{-f} .
+\]
+Normalizing the unmerged column coefficients as if they were orthogonal would not justify this inequality.
+
+\begin{lemma}[Truncated binary rank]\label{rank}
+For $t,w,d\ge0$ integers, $t\le n$, the affine image above satisfies
+\begin{equation}\label{binary}
+ |\cY\cap\{y:|y|\le w\}|\le\cB_w(f):=
+ \sum_{i=0}^t\sum_{j=0}^f\binom ni\binom fj
+ B\big(s,\min\{d(t-i),\,w-(d+1)i-j\}\big) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the ring $R_w=\F[z_1,\ldots,z_s]/(z_k^2,\ \deg>w)$, quotient by all squares of variables and all monomials of degree greater than $w$. The element $E(y)=\prod_{k:y_k=1}(1+z_k)$ satisfies $E(y+y')=E(y)E(y')$ since $(1+z_k)^2=1$. The $E(y)$ with $|y|\le w$ are independent: in order of degree their highest monomials are distinct, each with coefficient one and other terms of strictly lower degree. Thus it suffices to bound the span of all $E(y)$ in the image. Translation by $E(a)$ is invertible.
+
+Write $E(Bx)$ as a product of at most $t$ column factors, splitting each into degrees $\le d$ and $\ge d+1$. Fix the subset of $i$ columns supplying the high parts. Also write each used basis factor of $U$ as $1+(E(u_j)-1)$ and fix the $j$ indices supplying nonconstant parts. The resulting fixed multiplier has minimum degree at least $(d+1)i+j$ or vanishes. The product of the remaining low parts has degree at most $d(t-i)$, and terms above $w-(d+1)i-j$ cannot contribute. Indeed overlapping variables give zero, not a term of smaller degree. The remaining allowable monomials thus span a space of dimension at most the ball size in \eqref{binary}; multiplication cannot increase dimension. Sum over the fixed subsets. Only binary support is analyzed in this ring; quantum amplitudes remain complex.
+\end{proof}
+
+\subsection{Finite length and an exponential exclusion region}\label{sec:exclude}
+Let $X\sim\Bin(n,p)$, $Y\sim\Bin(s,q)$, $I=[w_-,w_+]\cap\mathbb Z\subseteq[0,s]$, and $f_0\ge0$ integral. For the original input, including event probabilities if appropriate,
+\begin{equation}\label{finite}
+\begin{split}
+ F\le{}&\sqrt{\Pr(X>t)}+2\Pr(Y\notin I)\\
+ &+2\max\left\{ B(n,t)B(s,w_+)2^{-f_0},\quad
+                  \sum_{w\in I}q^w\cB_w(f_0)\right\} .
+\end{split}
+\end{equation}
+Indeed truncate the input using \Sec{sec:tails}. Split the target into shells in $I$ and outside it, using $|a+b|^2\le2|a|^2+2|b|^2$. On $I$, for $f>f_0$ bound branch mass by its maximum point probability times $B(s,w_+)$. For $f\le f_0$ bound target mass on the branch support by \eqref{binary}, dropping $(1-q)^{s-w}$ and using monotonicity in $f$. These projection bounds hold on every branch, so their maximum suffices after averaging.
+
+Fix $d\ge1$, $\eps>0$. Suppose $p,q\downarrow0$, $K=O(L)$, $q^{d+1}/p\to0$, $\lambda=np\to\infty$, and $sq\ge(d+\eps)\lambda$. Then $F\le e^{-\Omega_{d,\eps}(\lambda)}$. We may reduce $s$ to $\lceil(d+\eps)\lambda/q\rceil$ by tracing out excess outputs: the target projector on the retained part tensored with identity dominates the full projector. Choose small fixed $\eta>0$, $t=\lceil(1+\eta)\lambda\rceil$ and the interval with endpoints $sq(1\pm\eta)$ rounded outwards. Then $\Delta=w-dt\ge c\lambda$ throughout $I$ for some $c>0$. The probability tails in \eqref{finite} cost $e^{-\Omega(\lambda)}$. Set
+\[
+ f_0=\left\lceil\log\big(B(n,t)B(s,w_+)\big)+\lambda\right\rceil=O(\lambda L).
+\]
+Here $\log B(n,t)\le nh(t/n)\le t\log(en/t)$ for $t\le n/2$ by the binomial argument of \Lm{small} and $-(1-x)\ln(1-x)\le x$; likewise for $s,w_+$. Thus the large-fiber term is at most $2^{-\lambda}$.
+
+For a nonzero term of \eqref{binary} let $v=\min\{d(t-i),w-(d+1)i-j\}$. Then
+\[
+ w-v=(d+1)i+\max\{j,\Delta-i\}
+ \ge(d+1)i+\tfrac12\big(j+(\Delta-i)_+\big) .
+\]
+Use $q^v B(s,v)\le(1+q)^s$, sum the $j$ factors by $(1+\sqrt q)^{f_0}$ and split $i$ at $\Delta/2$. We obtain
+\begin{equation}\label{tailrank}
+ q^w\cB_w(f_0)\le e^{sq+f_0\sqrt q}
+ \left[q^{\Delta/4}e^{nq^{d+1}}+
+       \sum_{i\ge\Delta/2}\binom ni(q^{d+1})^i\right] .
+\end{equation}
+Now $nq^{d+1}=o(\lambda)$ and $f_0\sqrt q=o(\lambda)$. In the sum the terms are at most $(enq^{d+1}/i)^i$ with base uniformly $o(1)$. A geometric series therefore gives $e^{-\omega(\lambda)}$, as does the first term in brackets. This absorbs both $e^{O(\lambda)}$ and the $O(\lambda)$ possible shells. This proves the exclusion claim, requiring only a diverging additive gap $(d+1)L-K$.
+
+To apply it to the nested rate limit, if along a sequence $V\ge d+2\eps$, choose at each fixed pair an achievable rate strictly above $(d+\eps)p/q$. Then choose a length far enough along its protocol sequence that $np$ tends to infinity, $sq\ge(d+\eps)np$ and $F\to1$. Equation~\eqref{finite} contradicts this diagonal choice. This is an upper bound, not a diagonal achievability argument.
+
+\subsection{The entropy-ratio converse with varying orders}
+The qubit result of Section~4 gives $s_\alpha=h_\alpha(q)$ for all $\alpha\ge1$, and for $r$ incomplete measurements the peak is at most $(1-q)^r$. Consequently $F\le(1-q)^{(s-n)_+}$. Also if $sh(q)\ge(1+\eps)nh(p)$ and $np\to\infty$, truncate at $t=\lceil(1+\eta)np\rceil$ as above. Then $\log B(n,t)\le(1+2\eta)nh(p)$ eventually. Set $\alpha=1+c/L$ with small fixed $c>0$. Since $q^{1+c/L}=q2^{-c}$ and $(1-q)^{1+c/L}=1-(1+c/L)q+O(q^2)$,
+\[
+ \frac{h_{1+c/L}(q)}{h(q)}\longrightarrow\frac{1-2^{-c}}{c\ln2} .
+\]
+The right side tends to one as $c\downarrow0$. Fix $c,\eta$ small enough to retain a fixed fractional gap. Equation~\eqref{branch} and the input tail give
+\[
+ F\le e^{-\Omega(np)}+2^{-\Omega(nh(p)/L)} .
+\]
+This is $e^{-\Omega(np)}$ when $K/L$ is bounded below by a positive constant. The fixed-pair entropy and nullity bounds already give $\mathcal R\le1$ and $R\le1$. For $L-K\to\infty$, $V\le2^{K-L}\to0$ and $h(p)/h(q)\sim2^{L-K}K/L\to\infty$, since $L/K=1+(L-K)/K$. This proves the last row of \Th{moving}.
+
+\section{Sparse allocation without a tower-height loss}\label{sec:alloc}
+We need room for every pattern admitted by a single global weight test. Failing on an extremely unlikely pattern in each fixed group separately would still lose the global state as the batch grows. Our allocation uses graph lifts, but instead of an eigenvalue bound for a Ramanujan tower~\cite{MSS}, we prove a density estimate directly. Its small capacity is needed for two successive allocations in Section~7.
+
+\begin{lemma}[Sparse allocation; non-constructive existence]\label{allocate}
+For all sufficiently large $D=2^\ell$ and $A\ge D^2$, there are $O(A\ell^4/D)$ slots, each with a fixed list of $D$ candidate positions, possibly including dummies. Any at most $A D^{-5}$ marked positions can be assigned bijectively to the occupied slots, one position per such slot. A reversible circuit outputs occupancy and an $\ell$-bit local address for each slot, retaining the marks and clearing scratch, with $O(A\ell^3)$ Toffolis. Empty addresses are zero. This asserts existence of the graph data, not an efficient algorithm for finding them.
 \end{lemma}
 
-\begin{proof}
-Let $J$ be the smallest positive integer with $M=D^2 2^J\ge n$, so $M\le2n$. Start at $G_0=K_{D,D}$ and choose successive two-lifts $G_1,\ldots,G_J$ that are bipartite $D$-regular Ramanujan graphs, as in the proof of Marcus, Spielman and Srivastava \cite[Theorem 5.5]{MSS}. In a two-lift every vertex has two children, and each edge lifts to a matching between the two corresponding pairs of children. Thus at a given child vertex its incident edges map bijectively to the incident edges of its parent. The two sides of the bipartition are preserved. The graphs depend only on the sizes. Existence suffices, or one may enumerate the finite choices of lifts and check the spectral bounds by algebraic comparisons.
-
-The finest graph has $M$ edges. Place the $n$ positions on distinct edges and pad the rest by unmarked dummies. Give each vertex a fixed ordering of its $D$ edges and $c$ slots sharing that list. The slot count is $2cM/D\le4cn/D$.
-
-\paragraph{Controlling congestion.}
-For a graph in the tower write $V$ for its number of vertices and $A$ for its adjacency matrix. If $|S|/V\le1/\sqrt D$, the number of ordered adjacent pairs inside $S$ obeys
-\begin{equation}\label{mix}
- \ind_S^\top A\ind_S\le D|S|^2/V+2\sqrt{D-1}|S|
- \le 3\sqrt D\,|S|.
+\subsection{A signing from the local lemma}\label{sec:sign}
+Consider any finite simple bipartite graph of maximum degree $D$. For $0<\eta<1$ we claim there are edge signs $\sigma_{ij}$ such that for every vertex set $S$ and all $s_i\in\{1,-1\}$,
+\begin{equation}\label{signing}
+ \left|\sum_{ij\in E(S)}\sigma_{ij}s_i s_j\right|
+ \le\eta|E(S)|+C_0|S|,\qquad C_0=32\ln(2D)/\eta .
 \end{equation}
-Decompose $\ind_S$ into its constant and orthogonal parts. The upper spectral bound on the latter suffices, so the eigenvalue $-D$ of the bipartite graph causes no problem. The lifts can be taken connected since the new eigenvalues have absolute value less than $D$. Consequently at most $3|S|/16$ vertices of $S$ have more than $c$ neighbors in $S$. Projecting those vertices to the parent graph at most doubles the density relative to their density in the current graph.
-
-Let $E_J$ be the marked edges. Moving toward coarser graphs, at level $i$ mark as heavy the set $B_i$ of vertices incident to more than $c$ edges of $E_i$. For $i>0$, project $B_i$ to the parent vertices $S_{i-1}$ and take $E_{i-1}$ to be \emph{all} edges induced by $S_{i-1}$. In particular it contains the parent of every active edge with two heavy ends. The first projected density satisfies
+Edges are counted once. It suffices to treat connected induced sets, then sum over components. Start with independent uniform signs. For a fixed connected $v$-vertex set with $e'>0$ edges and fixed vertex signs, the probability of violation is at most
 \[
- \frac{|S_{J-1}|}{|V(G_{J-1})|}
- \le \frac{2|E_J|/c}{M/D}\le\frac2c\le\frac1{8\sqrt D},
+ 2\exp\big[-(\eta e'+C_0 v)^2/(2e')\big]\le2(2D)^{-64v}
 \]
-where $V(G)$ denotes the vertex set. Each further projection multiplies this bound by at most $3/8$, by \eqref{mix}. Thus $|S_0|\le2\sqrt D<c$ and $B_0$ is empty.
+by the bounded-sum estimate of \Sec{sec:tails} and $(a+b)^2\ge4ab$. Connect two bad events if their sets intersect; an event is independent of the whole family of nonneighbors. Through any one vertex there are at most $D^{2(u-1)}2^u$ signed connected sets of size $u$: traverse a spanning tree out and back, starting at that vertex, and specify the vertex signs. Give a size-$v$ event weight $x_v=(2D)^{-6v}$. The sum of neighboring weights is at most
+\[
+ v\sum_{u\ge1}D^{2(u-1)}2^u x_u<v/4 .
+\]
+Since $1-x\ge e^{-2x}$ for $0\le x\le1/2$, each bad probability is at most its weight times the product of $1-x$ over its neighbors.
 
-\paragraph{Orienting the edges.}
-Now move from level zero to level $J$. Orient each active edge toward a nonheavy endpoint if possible, breaking ties to the left. When both endpoints are heavy, inherit the left or right direction of the parent edge. On inputs outside the guarantee use a default direction for any unresolved conflict at level zero.
+Here is the needed finite local lemma argument. Induct on the number of other events conditioned to be absent. For an event $E$ split the conditioning set into nonneighbors $I$ and neighbors $J$. With $\overline I$ denoting avoidance, $\Pr(E\mid\overline I)=\Pr(E)$. Dividing this upper bound for the joint numerator by $\Pr(\overline J\mid\overline I)$ costs at most $\prod_{j\in J}(1-x_j)^{-1}$: expose the neighbors successively and apply the induction hypothesis to smaller conditioning sets. When $J$ is empty use independence alone. This proves the conditional bound $x_E$, with conditioning probabilities positive by the same successive product argument starting from the empty set. The probability of avoiding all bad events is positive, proving \eqref{signing}.
 
-Every vertex receives at most $c$ active edges. This is immediate at level zero and for a nonheavy vertex. For a heavy vertex, each incoming edge has two heavy endpoints and inherits its direction. Its parent edge therefore points toward the parent vertex. The local bijection sends distinct such incoming edges to distinct incoming parent edges. The result follows by induction. In particular the finest orientation assigns each marked edge to exactly one vertex.
+\paragraph{Weighted form.}
+For $0\le f_i\le1$, $|y_i|\le1$, we will use
+\begin{equation}\label{weighted}
+ \left|\sum_{ij}\sigma_{ij} f_i f_j y_i y_j\right|
+ \le 2\eta\sum_{ij} f_i f_j(y_i^2+y_j^2)
+       +O(C_0/\eta)\sum_i f_i y_i^2 .
+\end{equation}
+On each side separately bin the nonzero $|y_i|$ into $(r/2,r]$ for dyadic $r\le1$. If a pair of bins has $\min(r/s,s/r)<\eta/2$, the smaller magnitude is less than $\eta$ times the larger, so the edge product is bounded by $\eta(y_i^2+y_j^2)$. For each remaining pair select vertices independently with probabilities $f_i|y_i|/r$ on the left and $f_j|y_j|/s$ on the right. Use signs $\operatorname{sgn} y_i$ in \eqref{signing}, take expectations and multiply by $rs$. Bipartiteness leaves just the desired cross edges. The edge cost is $\eta\sum f_i f_j|y_i y_j|$ and a left vertex costs $C_0 f_i|y_i|s$. The possible dyadic $s$ have sum at most $4r/\eta$, and $r<2|y_i|$. The same bound holds on the right. Summation proves \eqref{weighted} with an absolute constant.
 
-\paragraph{Reversible implementation.}
-Binary-tree addition of $D$ bits costs $O(D)$ Boolean gates, since level $j$ uses $D/2^j$ additions on $O(j)$ bits. This gives all degree thresholds. Projection is a two-bit OR, induced-edge testing is an AND, and directional inheritance costs a constant per edge. There are fewer than $2M$ edges over the whole tower. Both passes therefore cost $O(n)$ gates. The same binary addition method tests the global threshold in $O(n)$ gates.
+\subsection{A concave potential on a tower of two-lifts}\label{sec:potential}
+Start at $K_{D,D}$. In a two-lift each vertex gets two children; each signed edge gives the parallel matching of the two child pairs for sign $+1$ or the crossed matching for sign $-1$. Choose a signing satisfying \eqref{signing} at each step. These graphs stay simple, bipartite and $D$-regular. Set
+\[
+ b_0=1/\ell,\qquad a_0=1-b_0,\qquad \eta=b_0/1024 .
+\]
+Fix any final level and any subset $S$ there. At each coarser vertex let $u_i$ be the fraction of its final descendants in $S$, and use the potential $f_i=u_i^{a_0}$. Child densities are $u_i(1\pm z_i)$ with $|z_i|\le1$, taking $z_i=0$ when $u_i=0$. Child potentials are $f_i(m_i\pm y_i)$ where $m_i,y_i$ are respectively the half-sum and half-difference of $(1\pm z_i)^{a_0}$. They obey
+\[
+ 0\le m_i\le1-b_0z_i^2/8,\qquad |y_i|\le|z_i|\le1 .
+\]
+For the first estimate the binomial series on $|z_i|<1$ has nonpositive even coefficients after the constant and quadratic coefficient $-a_0b_0/2$; use continuity at the endpoints. Equivalently the second derivative of the half-sum is at most $-a_0 b_0$ by convexity of $x^{a_0-2}$. The second estimate follows from $x^{a_0}\ge x$ below one and $x^{a_0}\le x$ above one.
 
-At each finest vertex sort the $D$ records by a single bit indicating an active incoming edge, carrying the original $\ell$-bit address. A bitonic sorting network takes $O(D\ell^2)$ comparisons. To see the binary case, in a circular bitonic word the ones form an interval. Compare opposite positions, placing larger bits in the first half. When at most half the bits are ones, the second half is zero and the ones in the first half remain a circular interval. Otherwise apply the same reasoning to zeros. Recursion merges in $\ell$ layers. Sorting two halves in opposite directions followed by this merge takes at most $\ell(\ell+1)/2$ layers. Each compare-exchange carries only $1+\ell$ bits. Use the first $c$ records, copying zero addresses for unoccupied slots. The total Boolean cost is $O(n(1+\ell)^3)$.
+On a level of vertex set $V_0$ define
+\[
+ P=\frac1{|V_0|}\sum_{ij\in E} f_i f_j,\qquad U=\frac1{|V_0|}\sum_i f_i .
+\]
+Use primes on the next level. For each parent edge, the mean product on its two lifts is exactly $f_i f_j(m_i m_j+\sigma_{ij}y_i y_j)$. Also $m_i m_j\le(m_i+m_j)/2\le1-b_0(z_i^2+z_j^2)/16$. Equation~\eqref{weighted} absorbs the signed edge term since $2\eta<b_0/16$, and $C_0/\eta=O(\ell^3)$. Thus
+\[
+ P'-P\le O(\ell^3)\frac{\sum_i f_i z_i^2}{|V_0|},\qquad
+ U-U'\ge\frac{b_0}8\frac{\sum_i f_i z_i^2}{|V_0|} .
+\]
+In particular $P'-P\le C\ell^4(U-U')$ for an absolute $C$. Summing telescopes: the total increase is at most $C\ell^4 U_{\rm root}$, with no factor depending on tower height.
 
-Compute each gate on fresh bits using NOT, XOR and AND, copy the answers by XOR, and reverse the computation. Each AND and its inverse require one Toffoli apiece. This gives the reversible bound and permits subsequent uncomputation from $f$ without observing any address.
+Write $V$ for the final vertex set and $\delta=|S|/|V|$. Concavity gives $U_{\rm root}\le\delta^{a_0}$. On the complete bipartite root, $P_{\rm root}$ is $D/2$ times the product of the two side means of $f$, at most $(D/2)U_{\rm root}^2$. At the last level $f=\id_S$. Consequently at every height
+\begin{equation}\label{potential}
+ \frac{|E(S)|}{|V|}\le\frac D2\delta^{2a_0}+C\ell^4\delta^{a_0} .
+\end{equation}
+Use this at $\delta_0=D^{-4}$: $\delta_0^{a_0-1}=16$ and $D\delta_0\le1$. For every $|S|\le\delta_0|V|$ it follows that $|E(S)|\le C_1\ell^4\delta_0|V|$ for an absolute $C_1$. One may enlarge $S$ to that density when nonempty, since $|V|$ is a power of two and a nonintegral $\delta_0|V|$ is less than one. We do not substitute $|S|$ for $\delta_0|V|$ in this last bound for arbitrarily small sets.
+
+\subsection{From edge density to reversible assignments}
+\begin{proof}[Proof of \Lm{allocate}]
+Take the first positive height $J$ with $M'=D^2 2^J\ge A$, so $M'\le2A$. Place positions on distinct finest edges and pad by unmarked dummies. Fix a port order of the $D$ incident edges at each vertex. Give every finest vertex
+\[
+ c=\lceil 8(C_1+1)\ell^4\rceil<D
+\]
+slots sharing its port list. The inequality holds for sufficiently large $D$. The total slot count is $2cM'/D$.
+
+At the finest level activate just the marked edges. Going up, call a vertex heavy when its active degree is greater than $c$. At each parent level take the set of parents of heavy vertices and activate \emph{all} edges it induces. Thus an active edge with two heavy ends always has an active parent edge. The density of the first parent set is bounded by
+\[
+ \frac{2AD^{-5}}{c(M'/D)}\le\delta_0 .
+\]
+At a later level with projected set of density at most $\delta_0$, the active edge count is at most $C_1\ell^4\delta_0$ times the vertex count by \eqref{potential}. Dividing twice this count by $c$ bounds the number of heavy vertices. Projection at most doubles relative density, so the next density is at most $4C_1\ell^4\delta_0/c\le\delta_0$. At the root $2D\delta_0<1$, hence the projected set is empty.
+
+Now go down. Orient each active edge toward a light endpoint if possible, breaking ties to the left. Otherwise inherit the side chosen by the parent edge. Outside the admitted input set take an arbitrary default for an unresolved choice. A light vertex receives at most $c$ edges. Every incoming edge of a heavy vertex is inherited, and these incoming edges map to distinct incoming edges at its parent: a covering matching maps the ports at each child bijectively onto the parent ports. Induction from the root proves the capacity guarantee. Each active finest edge is now assigned to one vertex.
+
+The two passes use linear Boolean work in the number of tower edges, less than $2M'$: count by binary trees, compare, project by OR, test induced edges by AND and select directions with constant work per edge. At a finest vertex sort the $D$ one-bit active-incoming indicators carrying their $\ell$-bit port numbers. A binary bitonic merge takes $\ell$ layers: in a cyclic word whose ones are an interval, compare opposite positions and put larger bits in the first half. If at most half are ones the second half is zero and the first again has a cyclic interval of ones; otherwise apply the same argument to zeros. Recurse on both halves. Sorting halves in opposite orders before merging therefore takes $\ell(\ell+1)/2$ layers by induction. A comparator carries its labels in $O(\ell)$ Boolean gates. Copy the first $c$ records with unused addresses set to zero, and reverse the computation. Total Toffoli work is $O(A\ell^3)$ by \Sec{sec:tables}. Once the graph is fixed this gives a deterministic assignment on every admitted bit string and thus a coherent reversible circuit. The proof of the signing is existential only.
 \end{proof}
 
-\section{Restoring the exceptional amplitudes}\label{restore}
+\section{Coherent synthesis at a moving target}\label{sec:slots}
+We now construct the direct part of the staircase. The expensive operation is writing a rare location at an address that is itself in superposition. A sparse list of positions suffices most of the time. It must be supplemented by a way to handle arbitrarily large local weights without using a table wider than the supplied excitation.
 
-Take $n\ge D^2$ successful primary blocks. In Lemma~\ref{primary} split the $m$ data bits into successive segments of length at most $k-\ell-1$. For large $k$, this requires $O_q(1)$ segments. Each retained nonempty monomial vanishes on the flagged placeholder.
-
-Compute the event $\sum_i f_i\le n/D$ reversibly, clear the counting ancillas and measure only this event. Before the test, the squared amplitudes give independent Bernoulli flags of mean $\delta$. The rejection probability $\zeta_n$ satisfies
-\begin{equation}\label{tail}
- \zeta_n\le \xi_n:=\exp\{-2n(1/D-\delta)^2\}.
+\begin{lemma}[Ordered-position synthesis]\label{positions}
+Fix an integer $d\ge1$. If $q\downarrow0$ and the available excitation width $k$ satisfies
+\begin{equation}\label{width}
+ k-dL\longrightarrow+\infty,\qquad k\ge L+64\log L ,
 \end{equation}
-On acceptance use Lemma~\ref{route} coherently on the flags. Every accepted pattern now has a unique set of occupancies and addresses.
+then $\liminf q\,r_k(\phi_q)\ge d$ uniformly in the phase. For $d\ge2$ the second condition is automatic eventually.
+\end{lemma}
 
-\subsection{Conditional preparation inside a slot}
+\subsection{The data format and its inverse}\label{sec:format}
+By splitting as in \Sec{sec:tables}, we may cap $k$ at $\lceil(d+1)L\rceil$ without affecting \eqref{width}. Fix $0<\mu<1/4$ sufficiently small, independent of $L$, and put
+\[
+ l=\lfloor\log(\mu/q)\rfloor,\qquad M=2^l,\qquad \nu=Mq\in(\mu/2,\mu],\qquad
+ J=\lceil(\log L)^2\rceil,\qquad T=\lceil L\rceil .
+\]
+For large $L$, $128<J<T<M$. We prepare $A$ cells, each of $M$ output bits. In the desired product law the weight $W$ of a cell is $\Bin(M,q)$; write $p_w=\Pr(W=w)$. At fixed weight every subset has the same amplitude and phase $e^{i\theta w}$. The subsets below are encoded in strictly increasing order, not as independent draws. Throughout the proof the batch limit $A\to\infty$ is taken at fixed $q,k,\mu$ before $L\to\infty$ and finally $\mu\downarrow0$.
 
-Initialize the $m$ data bits $y_j$ of each slot $j$ to zero. Conditioned on occupancy prepare
-\begin{equation}\label{bad}
- \ket{\mathcal B}=\delta^{-1/2}\sum_{x\notin\typ}
-  e^{i\theta |x|}\sqrt{P_x}\ket x .
+For one cell of final word $x$, use bits $Z_{ij}$ indicating that $i$ is the position of the $j$th one, $1\le j\le T$, and a residual vector $R$ for all later ones. The notation $R$ for this register is local to the circuit. Write $x_i=R_i\oplus\bigoplus_{j\le T}Z_{ij}$ by CNOTs. This identity also clears $R$ once $x$ has been written. Column parities $b_j=\bigoplus_i Z_{ij}$ are $[W\ge j]$, the unary bits of the clipped weight. Put $P_j(i)=\bigoplus_{u<i}Z_{uj}$ for $j\ge1$ and $P_0(i)=1$. Then
+\begin{equation}\label{ordered}
+ Z_{ij}=x_i\,[P_{j-1}(i)\oplus P_j(i)] .
 \end{equation}
-This can be done with $O(m^2(1+\log m))$ Toffolis and one-qubit rotations per slot, including the cost on empty slots. For a prefix of length $u$ and weight $s$ let $Z(u,s)$ be the probability that independent Bernoulli-$q$ completion gives an exceptional word. The boundary value at $u=m$ is the exception indicator and
+Indeed the bracket asserts exactly $j-1$ preceding ones, even when there are more than $T$ ones in the whole word. Once weight and routing registers are gone, erase $Z_{ij}$ in \emph{decreasing} order of $i$. Every prefix needed by \eqref{ordered} still exists. A minus outcome in $X$ is corrected by a $\CZ$ between $x_i$ and a linear parity computed into a fresh bit (plus $Z$ for a constant term), then reverse the parity. No paid scan of the $M$-bit word is needed.
+
+\paragraph{Slot convention.}
+A slot has a fixed list, a local address and an enable bit. A table on these input bits and an $l$-bit position simultaneously writes the masked one-hot vectors to \emph{all} candidates, zero if disabled. The binary position is erased by XORing the binary labels weighted by these indicators when active; the inactive case is specified below. A field $v$ at a destination is the XOR of all possible contributions $t$. If a selector $e$ says that this sender is responsible for this field, the invariant is $t=e v$. One sender is responsible for every supplied field; where no one sends, all contributions and the field are zero. Thus erasing $t$ in $X$ needs only a $\CZ(e,v)$ correction, including when a responsible slot sends all zeroes. The selectors must outlive these corrections. Empty slots count in every budget.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,>=Stealth,
+ box/.style={draw=ink!65,fill=cloud,rounded corners=2pt,align=center,inner sep=3pt,minimum height=0.86cm},
+ hot/.style={box,draw=ocean,fill=ocean!6},
+ inv/.style={box,draw=clay,fill=clay!4},
+ pathf/.style={->,semithick,ink},pathb/.style={->,semithick,clay}]
+ \node[box,text width=2.35cm] (fmt) at (1.46,0) {Format (13)\\$\min(W,J)$};
+ \node[hot,text width=3.25cm] (one) at (5.37,1.28) {$w=1$: one lookup\\idle bits measured in $Y$};
+ \node[hot,text width=3.25cm] (few) at (5.37,0) {$2\le w<128$\\ordered positions};
+ \node[hot,text width=3.25cm] (mid) at (5.37,-1.28) {$128\le w<J$\\weight-specific slots};
+ \node[box,text width=2.7cm] (first) at (5.37,-2.67) {Layer 1: $W\ge J$\\$\min(W,T)$, $e_1$};
+ \node[box,text width=2.55cm] (second) at (9.25,-2.67) {Layer 2: $W\ge T$\\sliced data, $e_2e_1$};
+ \node[hot,text width=2.45cm,minimum height=1.2cm] (data) at (13.08,0) {Combine sends\\$v=(Z,R)$\\keep selectors};
+ \draw[ink,semithick] (fmt.east)--(3.17,0);
+ \foreach \n in {one,few,mid,first}{\draw[pathf] (3.17,0)|-(\n.west);}
+ \draw[ink,semithick] (one.east)-|(7.7,0);
+ \draw[ink,semithick] (mid.east)-|(7.7,0);
+ \draw[pathf] (few.east)--(data.west);
+ \fill[ink] (7.7,0) circle (1.4pt);
+ \draw[pathf] (first.east)--(second.west);
+ \draw[pathf] (first.east)--++(.57,0)--++(0,.85)-|(11.15,-.35)--([yshift=-.35cm]data.west);
+ \node[above,ink,inner sep=3pt] at (9.22,-1.82) {$J\le W<T$};
+ \draw[pathf] (second.east)-|(data.south);
+ \node[inv,text width=2.60cm] (erase) at (13.08,-4.12) {Erase $t$, then $e$\\two $\CZ$ steps};
+ \node[inv,text width=2.65cm] (revb) at (9.25,-4.12) {Undo layer 2\\clear slot weights};
+ \node[inv,text width=3.15cm] (reva) at (5.37,-4.12) {Undo layer 1 and lists\\clear cell weights};
+ \node[inv,text width=2.35cm] (out) at (1.46,-4.12) {Write $x$; clear $R$\\erase $Z$ by (13)};
+ \draw[pathb] (data.east)--++(.49,0)|-(erase.east);
+ \draw[pathb] (erase)--(revb); \draw[pathb] (revb)--(reva); \draw[pathb] (reva)--(out);
+\end{tikzpicture}
+\caption{Coherent dataflow and the order of inverse computation. The format at left specifies the eventual rank fields; no output is read to select a forward branch. A dense cell uses both layers. In the reverse pass the composite selector is consumed only after its sends, and the two individual selectors are still live at that point.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Light cells and the one-lookup branch}\label{sec:light}
+Prepare $\min(W,J)$ coherently per cell by a binary tree of known binomial masses, combining the entire upper tail in one endpoint. A prefix rotation splits in the square-root ratio of child masses; on a zero-mass prefix take the identity. All prefix controls can be computed and reversed within $O(J^2)$ gates per cell. Convert to unary thresholds by computing them, clearing the binary label by XORs of the exact-value indicators (differences of successive thresholds), and clearing scratch. This also fits the bound. Apply $e^{i\theta W}$ here precisely when $W<J$. The endpoint receives no phase until the actual weight is resolved. Compute marks from these registers without reading the addresses. The only nontrivial acceptance tests below are on total counts, never on the individual marks.
+
+\paragraph{A near-lossless allocation at each fixed light weight.}
+Use a separate slot family for each $1\le w<128$. For fixed $\mu$, it will have at most
 \[
- Z(u,s)=(1-q)Z(u+1,s)+qZ(u+1,s+1).
+ A(p_w+O(\mu^3))+o(A)
 \]
-At each step, conditioned on occupancy and prefix weight $s$, rotate the next bit to have probability $qZ(u+1,s+1)/Z(u,s)$ of one and positive real amplitudes. When the denominator vanishes the ideal prefix is absent, so use the identity. The probabilities telescope, with $Z(0,0)=\delta$. Add the phase $e^{i\theta}$ on each one. A prefix counter can be computed and uncomputed from the preceding data. Testing the $u+1$ possible counts and applying the controlled rotations costs $O(m(1+\log m))$ per step. In particular \eqref{bad} uses no additional postselection of probability $\delta$.
+slots, constant list size depending only on $\mu$ and $O_\mu(A)$ Boolean work. Choose a fixed power of two $D$ so large that the slot fraction in \Lm{allocate}, including its absolute constant, is below $\mu^3$. Choose a fixed group size $G$ with $1/G<\mu^3$ and $e^{-2G\mu^6}<D^{-5}/2$. Partition cells into groups of $G$ with dummy cells at the end. Give each group $\lceil G(p_w+\mu^3)\rceil$ ordinary slots. Compute marked ranks by prefix counts, assigning in order. If a group overflows, disable all its ordinary slots and send its \emph{entire} set of marks by backup, not just the excess. The overflow probability in a group is less than $D^{-5}/2$ by \Sec{sec:tails}. The independent group flags thus pass a test of at most $D^{-5}$ times the number of groups except with probability tending to zero. Use \Lm{allocate} on these flags, expanding each backup group slot to $G$ local slots. This gives the displayed count, including the rounding of ordinary capacity and at most a $\mu^3$ fraction for backup up to end effects. The group computations and their inverses have constant size per group at fixed $\mu$.
 
-\subsection{Delivering data and erasing all addresses}
+For precision, the local backup slot indexed by $r\in\{1,\ldots,G\}$ serves just position $r$ of the addressed group, enabled only if that position is marked. Its $D$ destinations are the $r$th cells of the $D$ candidate groups. Compute its enable by Boolean selection from those marks and the group occupancy. The index $r$ is hardwired. Ordinary slots use a list of length $G$ padded to a binary width. These statements concern lists, not a measurement of the overflow pattern.
 
-For each slot $j$ and each segment use Lemma~\ref{lookup} on its occupancy bit, local address and that segment of $y_j$. Their combined width is at most $k$. For each position $i$ on its fixed list write
+\paragraph{Weight one.}
+For every slot start $l$ location wires in plus states and make one table call on location, local address and enable. For backup slot $r$ its width is exactly
 \[
- e_{ji}=\ind_{\{j\text{ occupied and pointing to }i\}},\qquad
- t_{jiP}=e_{ji} M_P(y_j)
+ l+\log D+1,
 \]
-for all nonempty subsets $P$ of the segment. Keep one copy of the indicators. A dummy or absent position contributes zero. No data have to be swapped through the sorting network.
+not $l+\log D+\lceil\log G\rceil+1$. For an ordinary slot it is $l+\lceil\log G\rceil+1$. The table writes the masked location one-hots for the first rank. Clear the binary location by their linear combinations as above. It becomes $\ket0^{\otimes l}$ when enabled and remains $\ket+^{\otimes l}$ when disabled. Measuring all location wires in $Y$ gives equal record probabilities in the two cases. The relative phase of the idle case is $\exp(-i\pi\sum_j\epsilon_j/4)$ by \Sec{sec:alphabet}. Apply its inverse controlled on the idle bit, using the residue modulo eight, at most one fixed $\pi/4$ phase plus Cliffords. No linearly many controlled Hadamards are used. Ordinary reversible Boolean gates compute and undo the finite destination selectors, without a second excitation. By \eqref{width} one $W[k]$ splits into $d$ addresses of these widths for all sufficiently large $L$ at fixed $\mu,d$.
 
-Write $u_{iP}$ for the old monomial in primary block $i$. The following operations are performed in order on the accepted subspace.
+\paragraph{Ordered sampling for $w\ge2$.}
+When enabled, prepare $w$ sorted $l$-bit positions with equal positive amplitudes over the subsets of size $w$, keeping zeros when disabled. Here is a circuit bound also valid for growing $w$. Split addresses successively by their bits. Ranks with one prefix form a contiguous interval. If it contains $r$ ranks and has $H$ possible remaining addresses, then the number $a$ going to its left half has law
+\[
+ \frac{\binom{H/2}a\binom{H/2}{r-a}}{\binom Hr} .
+\]
+Use zero for impossible choices, and skip unreachable intervals with $r>H$. For each depth enumerate at most $w^2$ rank intervals. Using the flags of adjacent equal prefixes and the boundary flags, test which intervals are maximal for the previous depth. Under this test and enable, prepare $a$ by a binary tree and write $a$ zeroes followed by $r-a$ ones in the new address bits. Recover $a$ from the new bits and clear its temporary register under the same test. Intervals active on a given input are disjoint. To advance, compute adjacent equality by AND of the old equality and the new bit equality, retaining the old flags. After the last depth run just this flag computation backwards from the position bits; it does not require reversing the random splits. The interval controls and split scratch are gone before this reversal. At most $O(w^3)$ gates per candidate interval suffice for the controls, tree, writing and counting; the loose bound $O(w^6 l)$ per slot covers all depths. Multiplication of the conditional probabilities cancels the internal binomial coefficients, giving $1/\binom Mw$ for each sorted subset.
 
+Use one location table per rank, clearing the enabled binary positions from the sends. Disabled positions are already zero. For $2\le w<128$ the total additional address cost is $O(\mu^2 A)+o(A)$ full excitations, and the gate work is $O(\mu^2 A L)+O_\mu(A)+o(A L)$, since $p_w\le\nu^w/w!$ and the number of weights is fixed. We allow a whole $W[k]$ per rank here. Weight zero needs no location at all.
+
+\subsection{Intermediate weights and first compression}\label{sec:firstlayer}
+For $128\le w<J$ use \Lm{allocate} on each exact weight with $D_w$ the smallest power of two at least $(w/\mu)^{16}$. The marks have probability
+\[
+ p_w\le(e\mu/w)^w<D_w^{-5}/2 .
+\]
+Indeed $D_w<2(w/\mu)^{16}$, so it suffices that $(w-80)\log(w/\mu)>w\log e+6$, which holds throughout this range for small $\mu$. Test the total threshold in each family. Each slot uses $w$ tables and $O(w^6 L)$ position gates. The series
+\[
+ \sum_{w\ge128}\frac{w^6(\log D_w)^4}{D_w}=O(\mu^2)
+\]
+has an absolute constant: bound it by a constant times $\mu^{16}\sum_{w\ge128}w^{-10}(1+\log w+|\log\mu|)^4$. The address width including location is $l+O_\mu(\log\log L)$, within \eqref{width}. Even allowing $O(D_w\log D_w)$ Boolean gates per slot for address comparisons, plus $O(A\log^3 D_w)$ for each allocator, the total per cell is at most a fixed polynomial in $\log L$ at fixed $\mu$. Such work is $o_\mu(L)$, where the subscript indicates $\mu$ held fixed as $L$ grows.
+
+\paragraph{Layer 1.}
+Apply \Lm{allocate} to the cell flags $[W\ge J]$ with
+\[
+ D_0=2^{\lceil32\log L\rceil},\qquad
+ A_0=\Theta\big(A(\log D_0)^4/D_0\big)
+\]
+slots, padding to a fixed upper bound with inactive slots and ensuring $A_0\ge A/D_0$. Ceilings of batch sizes here and below are immaterial in the batch limit. Since $J\log(J/(e\mu))>5\log D_0+1$ eventually, $\Pr(W\ge J)<D_0^{-5}/2$. On occupancy prepare $\min(W,T)$ conditioned on $W\ge J$, in unary form, setting the empty case to zero. Apply the weight phase exactly for $J\le W<T$. For each possible such $w$, run the ordered construction controlled on the label, sharing $T$ binary position registers. This uses at most $O(T^8L)$ gates per layer-1 slot including its label work. Use $T$ tables per slot. Table $j$ has enable equal to occupancy AND $[j\le W<T]$, computed from the thresholds. It writes zero, not the one-hot of position zero, when disabled. Its width is $l+\log D_0+1\le k$ eventually. Clear the shared position registers from the resulting sends. The upper endpoint $W\ge T$ goes to the next layer instead.
+
+Let $e_{1i}$ in a first-layer slot indicate occupancy and address $i$, and let $e_i=e_{1i}[W<T]$ for the direct, nondense sends. These selectors are shared across \emph{all} $T$ ranks. Even for $j>W$ one has $t=e_i v$ since the corresponding final rank is zero on that path. Compute all $e_{1i}$ by a binary decoder rooted at occupancy: at each internal node with bit $b$ and next address bit $a$, write $ba$ by one Toffoli and $b\oplus ba$ by XOR. This takes $D_0-1$ Toffolis. One AND per leaf gives $e_i$. Construction and reversal together cost at most $2(2D_0-1)$ Toffolis per slot, thus
+\[
+ O(A_0D_0)=O(A(\log L)^4)
+\]
+for these selectors, without a factor of $T$ or a comparison length. Allocating and undoing the layer itself takes $O(A\log^3D_0)$. Since $D_0\ge L^{32}$, the layer costs $o_\mu(A)$ excitations and $o_\mu(AL)$ gates in the successive limits.
+
+\subsection{The dense tail and sliced transmission}\label{sec:dense}
+Apply \Lm{allocate} a second time to the $A_0$ layer-1 slots marked by $W\ge T$. Use
+\[
+ D_1=M^8,\qquad A_1=O(A_0 L^4/D_1) .
+\]
+For each fixed $L$ the batch may be taken large enough for both minimum-size requirements. The threshold is a total of at most $A_0D_1^{-5}$ such slots. In the original product distribution
+\[
+ \Pr(W\ge T)\le(e\mu/T)^T=o(D_0^{-1}D_1^{-5}) .
+\]
+In detail the leading exponent comparison requires $\log L>40+\log(e\mu)$. For the full estimate take $L$ sufficiently large that also $L(\log L-40-\log(e\mu))>32\log L+2$ with diverging surplus. Then $T\log(T/(e\mu))$ exceeds $5\log D_1+\log D_0$ by a diverging amount since $l\le L$. The original number of dense cells counts the marked occupied slots exactly whenever the first allocation succeeds. Thus $A_0\ge A/D_0$ provides strict slack without any independence assumption on the selected slots. The second allocator and its inverse cost $O(A_0 L^3)$ gates.
+
+In an occupied layer-2 slot generate an entire $M$-bit word conditional on $W\ge T$, with phase $e^{i\theta W}$. Use the prefix recursion of \Sec{sec:alphabet} with a binary alphabet and terminal indicator $[W\ge T]$. Empty slots hold zeroes. Reversibly compute the first $T$ ordered rank fields and the residual $R$, by testing prefix counts against $0,\ldots,T-1$ and the cutoff. Copy these fields and reverse the scratch before clearing the original word by their XOR. Even counting each prefix anew and enumerating all weight cases costs at most $O(M^3\operatorname{poly}(L))$ per slot; multiplication by $A_1$ makes this $o_\mu(AL)$. The problem is delivery: the composite candidate address has $\log(D_0D_1)$ bits, which can exceed $k$.
+
+\paragraph{Address slicing.}
+Each second-layer slot has $D_1$ candidate first-layer slots and each of those has $D_0$ candidate cells. Its selector $e_{2h}$ indicates occupancy and address $h$. With these selectors copy out the addressed $\log D_0$ first-layer address bits by XORs of ANDs, using zero on disabled slots. Together with the local address this gives the candidate-pair number. Decoder and extraction cost $O(D_1(\log D_1+\log D_0))$ per second-layer slot, or $O(A_0L^5)=o_\mu(AL)$ in total. Keep the two individual decoder families for reversal.
+
+Put $k'=\min\{k,\log(D_0D_1)+2\}$. For every fixed high prefix form the bit asserting occupancy and agreement of the high prefix. A table with the low $k'-2$ address bits, this enable and \emph{one payload bit} writes all masked copies of that bit under the prefix. It can also write the pair selectors on its first use, independently of the payload. No table has more than $k'$ inputs. The high-prefix test can be reversed immediately from the live address. Across the $(T+1)M$ payload bits the total number of tables, counting even idle candidates, is bounded by
+\begin{equation}\label{slices}
+\begin{split}
+ &O\left(A_1(T+1)M\left(1+\frac{D_0D_1}{2^{k'}}\right)\right)\\
+ &\hspace{8mm}\le O\left(A_1(T+1)M+
+ A(\log D_0)^4 L^4(T+1)M\,2^{-k'}\right)=o_\mu(A) .
+\end{split}
+\end{equation}
+Indeed $M/D_1=M^{-7}$, and if $k'=k$ then $M2^{-k'}\le\mu L^{-64}$ by \eqref{width}; otherwise it is $M/(4D_0D_1)$. Even $O(L)$ gates per table to form and reverse a prefix test cost $o_\mu(AL)$. Keeping the full candidate-pair factor in \eqref{slices} is important. A square-root saving in slots at each level would not give this estimate.
+
+Slots can list the same cell by different paths, but on an accepted input only one path is responsible. Clear the slot payload by XOR of its sent copies. For a given path through $h$ to cell $i$, the composite selector $e$ written by the table equals $e_{2h}e_{1i}^{(h)}$ on the accepted subspace: an occupied layer-2 slot can only select an occupied dense layer-1 slot. Inactive and dummy paths have selector zero. For every transmitted bit $t$ the relation $t=e v$ uses the final cell field $v$. No per-pair Toffoli is needed to remove either wire.
+
+\subsection{Reverse order, acceptance and cost}\label{sec:undo}
+\begin{proof}[Completion of the proof of \Lm{positions}]
+The following order of inverse computation is part of the circuit. In particular no mark is reconstructed from a register that has already been erased. Figure~\ref{fig:architecture} summarizes the dependencies.
 \begin{enumerate}
-\item For each bit of $y_j$, XOR into it all $t_{jiP}$ for the corresponding singleton $P$ over positions $i$. An occupied slot has exactly one destination and an empty slot already holds zero. This resets $y_j$ even when its data are entangled with the new registers. Inverting the state preparation on $y_j$ after copying its data would generally fail to do so.
-\item On fresh wires write
-\begin{equation}\label{xor}
- v_{iP}=u_{iP}\oplus\bigoplus_j t_{jiP}.
-\end{equation}
-For each position, either the unflagged primary word supplies the data or exactly one slot does. Thus $v_{iP}=M_P(x_i)$ on the final word $x_i$, and
-\begin{equation}\label{identities}
- u_{iP}=(1-f_i)v_{iP},\qquad t_{jiP}=e_{ji}v_{iP}.
-\end{equation}
-These identities include the case of an occupied slot whose entire word is zero.
-\item Measure each old $u,t$ wire in $X$. Correct a minus on $u_{iP}$ by a controlled $Z$ between the complemented flag and $v_{iP}$, using $X$ conjugation for the complement. Correct a minus on $t_{jiP}$ with a controlled $Z$ between $e_{ji}$ and $v_{iP}$. By \eqref{identities} the sign cancels term by term. Each corrected record acts by the same scalar on every allowed basis string. These operations are free even for a very large table.
-\item Use one further lookup per slot on occupancy and address to append all higher monomials of those bits. XOR away the indicators using the monomials, linear bits and constants. Then erase the monomials in descending degree. Reverse the allocation circuit using the still present flags.
-\item For each segment its binary weight digits are Boolean functions that can be XORed from the available $v_{iP}$ and constants. Add the $O_q(1)$ segment weights and compare the sum with the two ends of the typical interval, at cost $O_q(\log k)$ Toffolis per position. The final word is exceptional exactly when $f_i=1$. XOR that test into $f_i$, then reverse the comparison and additions and erase the segment weights. Finally erase higher monomials of $v$ in descending degree, leaving just the output words.
+\item Assemble all final $Z,R$ fields by XOR of sends, with the sending binary data or slot payloads already reset. Measure each send $t$ in $X$ and correct a minus by $\CZ(e,v)$ using its live selector and final field. \emph{Only then} erase each dense composite $e$ in $X$, correcting by $\CZ(e_{2h},e_{1i}^{(h)})$. These are two sequential erasures, not a simultaneous substitution of a cubic phase.
+\item Reverse extraction of the first-layer address, the second decoder and the second allocator using the dense threshold bits of the first-layer weights. Undo all direct first-layer enables and nondense selectors depending on those weights while retaining the occupied address indicators $e_{1i}$. Ordinary and intermediate selectors can likewise be undone from their addresses before reversing the corresponding allocation.
+\item For a layer-1 slot the unary weight bit $[W\ge j]$ (zero if empty) equals $\bigoplus_i e_{1i}b_{ij}$, where $b_{ij}$ is the parity of rank column $j$ of cell $i$. Compute these parities linearly. Erase each slot bit in $X$, using the pairwise $\CZ$ list for its XOR of products. There is no $TD_0$ paid comparison cost. Undo the first decoder, then reverse the first-layer allocation and the light and intermediate group and allocation circuits. They depend only on the original clipped cell weights, still present.
+\item Clear the original unary $\min(W,J)$ from $b_{ij}$ for $j\le J$, then undo parity scratch. Write $x$ from $Z,R$, clear $R$, and use \eqref{ordered} in descending position order. Only the output words remain.
 \end{enumerate}
+All these identities apply on the accepted subspace of the ideal circuit. In particular there is no inverse state preparation after data have been copied. Corrected $X,Y$ measurements act by input-independent scalars.
 
-For any accepted tuple of final words, the tuple itself determines the flags, and the assignment is a function of these flags. There is a unique contributing choice of typical labels and occupied-slot words. Every $\sqrt\delta$ in \eqref{primaryvector} cancels the $\delta^{-1/2}$ in \eqref{bad}. Consequently, with $\Pi$ the computational-basis projector onto tuples with at most $n/D$ exceptional words, the ideal accepted output is
-\begin{equation}\label{projection}
- \frac{\Pi\ket\phi^{\otimes mn}}{\sqrt{1-\zeta_n}}.
+\paragraph{Why the error is global.}
+Each final word specifies its clipped weights, sorted lists and, through the fixed routing functions, all its slot addresses. $W<J$ receives its phase on the initial register, $J\le W<T$ on the first-layer exact label and $W\ge T$ on the dense word, precisely once. The successive mass splits multiply to the binomial weight probability times $1/\binom Mw$ for an individual word, or directly to the conditional word probability times its tail mass in the dense case. Since each admissible tuple has a unique history of these labels, the accepted vector is exactly the normalized projection of the desired product onto the passing words. This also follows by multiplying the early threshold projectors into the final amplitude: the tests are functions of prefixes of this unique history. Intermediate normalizations cancel in the conditional state and their probabilities multiply to its unnormalized squared norm.
+
+At fixed $q,\mu,k$ there are finitely many tests. For a light weight use independent original groups, for the other counts use independent original cells. Every threshold has strict slack, including the dense comparison of \Sec{sec:dense}. A union bound with \Sec{sec:tails} gives a rejected mass $\zeta_A=o(1)$ in this original product law, without treating postselected slots as independent. Padding the last group with dummies cannot increase any load. Abort on a failed test; the total error of the ideal circuit is at most $\zeta_A+\sqrt{\zeta_A}$.
+
+\paragraph{Paying for the operations.}
+At fixed parameters all rotation types and local sequences are finite independently of $A$. Trees are run in parallel across cells or across slots of a family, using Boolean controls; the variable measurement residue in a weight-one slot only selects fixed phase bits. Address, rank and erasure circuits otherwise use tables, Clifford operations and exact Toffolis. Thus \Sec{sec:compile} applies with an absolute constant on the linear work and $o_{k,q,\mu}(A)$ additional Toffolis, for $o_{k,q,\mu}(1)$ total compilation error. This channel comparison is made before conditioning on any successful output. All fixed Boolean overheads per cell, including the possibly very large group constants, cost $o_\mu(1)$ excitations per cell after division by $\lfloor k/2\rfloor$ and passage to large $L$.
+
+The weight-one tables are packed $d$ to an excitation. All other position tables cost $O(\mu^2)+o_\mu(1)$ per cell by the light-weight sum, the convergent intermediate series and \eqref{slices}. The remaining gate count per cell is $O(\mu^2 L)+o_\mu(L)$ after the batch limit. The constants on $\mu^2$ are independent of $\mu$ by $\sum_{w=2}^{127}w^6p_w=O(\mu^2)$, the $O(\mu^3)$ slot slack at each fixed light weight, and the estimate in \Sec{sec:firstlayer}. Thus the asymptotic number of full $W[k]$ resources needed per cell is bounded by
+\begin{equation}\label{cost}
+ \frac{p_1+O(\mu^3)}{d}+O(\mu^2)+o_\mu(1)
+ \ \le\ \frac\nu d+O(\mu^2)+o_\mu(1) .
 \end{equation}
-Its squared overlap with the desired product is $1-\zeta_n$, so its half trace distance is $\sqrt{\zeta_n}$. This estimate applies to the entire batch.
+As in \Lm{alphabet}, use a fixed positive margin on the per-cell budget, take the batch limit, then remove the margin. Whole-copy floors and padding have zero limiting cost. Since the cell supplies $M$ targets, $q\,r_k$ is at least $\nu$ divided by the right side of \eqref{cost}. Let $L\to\infty$ at fixed $\mu$, using $\nu>\mu/2$, and finally let $\mu\downarrow0$. This proves \Lm{positions}.
+\end{proof}
 
-\paragraph{Resource count.}
-We have $\ell=O(\log k)$ and $c/D=O(k^{-6})$. Allocation and its inverse cost $O(n\log^3 k)$ Toffolis. There are $O(nk^{-6})$ slots, with $O_q(1)$ lookups each. Exceptional preparation over all slots costs $O_q(nk^{-4}\log k)$ Toffolis and rotations. This includes every slot regardless of occupancy. In particular no factor growing as $\log n$ appears in the cost per block.
-
-\section{Compiling the rotations and closing the rates}\label{compile}
-
-\subsection{Exact Toffolis from extra excitations}
-
-One additional copy of $\W$ yields $\lfloor k/2\rfloor$ exact CCZ states. Write the $k$ binary index bits and their higher monomials from the excitation. For disjoint pairs $(a,b)$ of index bits append separate copies of $ab$. Erase the excitation and the auxiliary higher monomials as in Section~\ref{table}. Since the index is uniform, what remains factors into triples
+\section{Rate limits and finite exposure}\label{sec:limits}
+\subsection{Combining the two stages}\label{sec:combine}
+Under \eqref{window} choose $u\to\infty$ slowly enough that $\log u=o(K)$ and the extracted $k=K-5\log u+O(1)$ satisfies \eqref{width}. For example when $d\ge2$ take $\log u\sim\sqrt{K-dL}$; when $d=1$ take $u=\lceil L\rceil$. In each case $Y/p\to1$ by \Sec{sec:walk}. At each fixed pair we can concatenate the two stages with arbitrarily small rate margins, giving
 \[
- \frac12\sum_{a,b\in\{0,1\}}\ket{a,b,ab}
+ V\ge(Y/p)\,q\,r_k(\phi_q) .
 \]
-and at most one unused plus state. A Hadamard on the last qubit of each triple gives $\ket{\CCZ}=\CCZ\ket+^{\otimes3}$. For injection, XOR the three data bits $x$ into this resource and measure the resource in the computational basis with result $b$. The phase on the data is $(-1)^{g(x\oplus b)}$, where $g(x)=x_1x_2x_3$. The difference $g(x\oplus b)+g(x)$ over the binary field has degree at most two, hence is corrected by Clifford gates up to a global phase. Conjugation by a Hadamard on the target gives Toffoli.
+By \Lm{positions} the lower limit is at least $d$. The condition $(d+1)L-K\to\infty$ implies both $K=O(L)$ and $q^{d+1}/p\to0$, so \Sec{sec:exclude} gives the matching upper limit. A noninteger limiting $\rho>1$ meets these conditions for $d=\lfloor\rho\rfloor$. Since $h(p)/h(q)\sim(p/q)K/L$, we obtain $\mathcal R\to d/\rho$.
 
-\subsection{One global accuracy budget}
-
-Let $N$ count the primary excitations, with $k$ fixed. Each primary circuit has a fixed finite sequence of rotation positions. The table written after a $Y$ readout depends on the record, but its three phase gates have fixed angles. The exceptional preparation also has a fixed sequence across slots, with the logical choices stored as controls. Failed groups can be padded with dummy inputs, and successful groups reordered by classical feedforward. The graph circuits and the erasures outside the primary preparation use only Clifford gates, measurements, lookups and exact Toffolis. Hence the number of parallel rotation batches for fixed $k,\phi$ is independent of $N$. The potentially very large number of classical records does not multiply this count.
-
-A controlled real rotation about $Y$ uses two opposite half-angle rotations and two CNOTs, since conjugation by $X$ reverses that axis. A controlled phase may be applied to a temporary AND and then uncomputed. Clifford changes of axis reduce the remaining rotations to $P(\beta)=\ph{\beta}$ up to a global phase. We group parallel copies only after these decompositions.
-
-For $M$ parallel copies of $P(\beta)$, compute the Hamming weight of their computational bits, apply $P(2^j\beta)$ on binary weight bit $j$, and uncompute. This is Hamming weight phasing \cite[Appendix A]{HWP}. Binary-tree addition and reversal use $O(M)$ Toffolis, with a universal constant. At most $O(\log(M+1))$ individual phases remain. Across all batches there are $O_k(\log(N+2))$ individual phases, where subscripts $k$ here and below also allow dependence on the fixed target.
-
-\paragraph{Preparing the individual phases.}
-We give a direct construction to account for accuracy without presupposing any non-Clifford gates beyond Toffoli. For an angle $\beta$ take one plus state and $d=\lceil6\log(N+2)\rceil$ further plus states. Conditioned on the first bit $b$, partition the $2^d$ auxiliary labels into four intervals and apply the phases $1,-1,i,-i$ on these intervals. Choose lengths so their average $a_b$ satisfies
+If $K/L\to\infty$, take for instance $u=\lceil K\rceil$, so $k\sim K$. For fixed $d\ge1$ let $k_0=\lceil dL+\sqrt L\rceil$. Split every excitation into $\lfloor k/k_0\rfloor$ independent excitations of this width. Equation~\eqref{width} holds for $k_0$, and $k/k_0\to\infty$. Hence
 \[
- |a_0-1/2|+|a_1-e^{i\beta}/2|=O(2^{-d}).
+ \liminf\frac{V}{K/L}\ \ge\ \liminf\frac{Y}{p}\,\frac{\lfloor k/k_0\rfloor}{K/L}\,q r_{k_0}(\phi_q)\ \ge\ \frac1d\,d=1 .
 \]
-Indeed the disk of radius $1/2$ is inside the convex hull of these phases. Round three of the four proportions down to multiples of $2^{-d}$ and assign the balance to the last. Comparisons with the fixed endpoints and clearing the controls cost $O(d)$ Toffolis. Project the auxiliary wires back onto plus states. The remaining unnormalized vector is $(a_0\ket0+a_1\ket1)/\sqrt2$ with squared norm $1/4+O(2^{-d})$, at least $1/8$ for large $N$. The normalized state has half trace distance $O(2^{-d})$ to $(\ket0+e^{i\beta}\ket1)/\sqrt2$, uniformly in $\beta$. Failures are retried offline.
+The entropy converse bounds the limsup by one. The case $L-K\to\infty$ was proved in Section~5. All estimates apply to arbitrary phase sequences; a failure of uniformity would select a contradicting sequence. This proves the nested rate assertions of \Th{moving}. The example $p=q^{3/2}$ gives $R\sim p/q$ and $\mathcal R\to2/3$ even if the entropy prediction is capped at one.
 
-For the ideal angle state, use a CNOT from the data to this state and measure the latter in the computational basis. The two Kraus operators are $P(\beta)/\sqrt2$ and $e^{i\beta}P(-\beta)/\sqrt2$. In the second case inject the doubled angle to correct the sign, continuing with successively doubled angles if necessary. This identity applies to data entangled with any reference.
+\subsection{A simultaneous finite-length window}\label{sec:array}
+We now let $n,p,q$ vary together. Suppose $K/L\to\rho\in(d,d+1)$ with $d\ge1$ and $1\ll\lambda=np\le L^{1/16}$. The upper bound at $sq\ge(d+\eps)\lambda$ follows directly from \eqref{finite}--\eqref{tailrank}. For achievability we cannot assume that the batch at the present $q$ is sufficiently long for Section~7. We use a much sparser, single-group variant with no graph tower.
 
-Set $L=\lceil 32\log(N+2)\rceil$ for both the maximum number of preparation attempts per angle state and the maximum injection depth per phase. Abort to the prescribed failure output if either limit is exceeded. The total extra Toffoli count for individual phases is bounded in the worst case by
+\paragraph{Finite source budget.}
+Use $u=\lceil L\rceil$, $L_0=\lfloor1/(pu^4)\rfloor$, $B_0=L_0u^3$ as in \Sec{sec:walk}. The number of initial trials and the auxiliary capacity are
 \[
- O_k\bigl(\log(N+2)\,L^2 d\bigr)=O_k(\log^4(N+2))=o_k(N).
+ N_{\rm init}=\left\lfloor\frac{n(1-10/u)}{2L_0}\right\rfloor
+ =\left\lfloor\frac{n(1-O(1/u))}{2L_0}\right\rfloor,\qquad
+ R_{\rm aux}=\lceil3\lambda\rceil .
 \]
-Each successful normalized angle state may be replaced by the ideal one at cost $O(2^{-d})$ in half trace distance, keeping the actual offline preparation probabilities. The cost sums by contractivity of the entire adaptive channel, including its classical records. In the replaced protocol every injection sign is fair conditional on the past. The total error from preparation cutoffs, injection cutoffs and replacements is bounded by
+Indeed $2B_0R_{\rm aux}\le(6+2/\lambda)n/u$, so the reserve fits for large parameters. In the unlimited-supply coupling the expected first-pass count is $N_{\rm init}P_{\rm init}=\lambda(1-O(1/u))$, since $L_0z=O(u^{-4})$ and rounding one trial changes the expectation by at most $P_{\rm init}=O(u^{-4})$. The expected final success count is $\lambda(1-O(u^{-1/2}))$. Each count separately is binomial. Set $\eta=\lambda^{-1/4}+u^{-1/4}$ and request $N_* =\lfloor(1-2\eta)\lambda\rfloor$ exact excitations. The probability of exhausting the reserve or missing this request is $o(1)$ by the multiplicative bounds of \Sec{sec:tails}, since $\eta^2\lambda\to\infty$. Keep one excitation for all compilation work. There remain $S=d(N_*-1)$ location slots since $k=K-5\log u+O(1)$ exceeds $d(L+C\log L)$ eventually for every fixed $C$, by $\rho>d$.
+
+\paragraph{Single-hit cells.}
+Take $M=2^{\lfloor\log(\lambda^{-2}/q)\rfloor}$, so $\nu=Mq\in(\lambda^{-2}/2,\lambda^{-2}]$. Use
 \[
- O_k\!\left(\log(N+2)\big[L(7/8)^L+2^{-L}+L2^{-d}\big]\right)=o_k(1).
+ A=\left\lfloor\frac{(1-\lambda^{-1/4})S}{\nu}\right\rfloor=\Theta(\lambda^3),\qquad s=AM .
 \]
-In particular no estimate is divided by the probability of a specific postselection record. All identities on the accepted subspace in Section~\ref{restore} were used on the ideal circuit before this channel comparison.
-
-\subsection{Proof of the lower bounds}
-
-Fix large $k$ and $0<\tau<P_k$. Run $N$ primary trials and request $n=\lfloor N(P_k-\tau)\rfloor$ successes. For large enough $N$ we have $n\ge D^2$. In the ideal protocol, the trials are independent and the probability of a shortfall is at most $e^{-2N\tau^2}$. Conditional on having enough successes the selected blocks are independent copies of the same encoded $\ket\Omega$. Combining \eqref{tail}, \eqref{projection} and the compilation estimate, the unconditional half trace distance for the $mn$ output qubits is at most
-\begin{equation}\label{error}
- e^{-2N\tau^2}+\xi_n+\sqrt{\xi_n}+o_k(1).
-\end{equation}
-The second term pays for rejecting dense flags, and the third for the change on acceptance. Every term tends to zero at this fixed $k,\tau$.
-
-The primary preparations, global test, allocation, exceptional words and final comparisons together use
+Then $sq/\lambda\to d$. The product mass of any cell having at least two ones is at most $A\binom M2 q^2=O(1/\lambda)$ by counting pairs. Projecting this away is justified here, unlike in a batch at fixed target. The conditional law factors across cells, with hit probability
 \[
- O_q\!\left(N(k^{1/2}\log k+\log^3 k)\right)
+ \pi=\frac{Mq}{1-q+Mq}\le\nu .
 \]
-Toffolis and one-qubit rotations before compilation. The linear Hamming weight cost changes only the constant in this bound. With the direct lookups included, the number of extra copies of $\W$ is at most
-\begin{equation}\label{budget}
- O_q(Nk^{-6})+
- O_q\!\left(N\,\frac{k^{1/2}\log k+\log^3 k}{\lfloor k/2\rfloor}\right)
- +o_k(N).
-\end{equation}
-Rounding to whole copies is included in the last term. The constants in the first two terms are independent of $N$ and $\tau$. The last term allows a large constant at fixed $k$.
-
-For clarity, choose a fixed overhead fraction $b_k=O_q(k^{-1/2}\log k+k^{-1}\log^3 k)$ covering the first two terms of \eqref{budget} divided by $N$. For any $\epsilon>0$ and total input length $A$, use $N=\lfloor A/(1+b_k+\epsilon)\rfloor$. For all sufficiently large $A$ the additional reserve covers \eqref{budget}. Taking $A\to\infty$ first, then $\epsilon,\tau\downarrow0$, gives
+Prepare independent coherent flags with this bias and phase $e^{i\theta}$ for a hit. Test only that their sum is at most $S$. Its mean is at most $(1-\lambda^{-1/4})S$ and asymptotic to $S$, so the rejection probability is $e^{-\Omega(\sqrt\lambda)}$. Assign the marks in order to the first available slots, by reversible prefix counts in one group. Each slot uses a table on address, position and enable of width
 \[
- r_k(\phi)\ge\frac{mP_k}{1+b_k}.
+ \lceil\log A\rceil+\log M+1=L+O(\log L) .
 \]
-Since $P_k\to1$ and $m/k\to1/h(q)$, the converse \eqref{FW} proves \eqref{single}.
+Use the weight-one protocol, including idle $Y$ erasure, and the destination selectors to erase sends. Undo the selectors and assignment with the flags still present; finally a cell parity clears each flag. Together with the source shortage, the rejection probability and the square root of the total projected-away mass give $o(1)$ error before compilation.
 
-Finally fix a sufficiently small $p$ and set $k=k(p)$ from Lemma~\ref{walk}. Use a rate strictly below $Y(\psi)$ to supply a deterministic number of excitations to a protocol at any rate below $r_k(\phi)$. On a shortfall supply a fixed output. Otherwise the inputs to the second protocol are exact. The error is at most the shortfall probability plus the second protocol's global error, and both vanish at this fixed pair. Approaching the two rates from below yields
+\paragraph{One additional excitation suffices in the worst case.}
+The naive prefix counters and address selectors need only $O(A^3)$ Boolean gates: compute $A$ counts, compare each against $O(A)$ ranks, form the unique addresses by XOR and reverse. No paid gate is needed for each location bit. The flag rotations and residue corrections also fit $O(A^3)$ individual rotation positions, with absolute constants. Take $B=A^4$ in \Sec{sec:compile} even without grouping. With $G=O(A^3)$ the error bound there tends to zero, since $(7/8)^{32}<2^{-6}$, and the worst-case \emph{total} Toffoli count including all offline attempts and all injections is
 \[
- \frac{R(\psi\to\phi)}{h(p)}
- \ \ge\ \frac{kY(\psi)}{h(p)}\,\frac{r_k(\phi)}{k}.
+ O\left(A^3\big[1+\lceil32\log(A^4+2)\rceil^2\lceil6\log(A^4+2)\rceil\big]\right)
+ =O(A^3\log^3(A+2)) .
 \]
-The first factor has uniform lower limit at least one, the second tends to $1/h(q)$, and \eqref{FP} supplies the matching upper bound. This proves \eqref{weak} and completes Theorem~\ref{main}.
+This is $O(\lambda^9\log^3(\lambda+2))=O(L^{9/16}\log^3 L)=o(L)$, less than $\lfloor k/2\rfloor$ eventually. The one reserved $W[k]$ therefore covers the circuit even on a cutoff branch. The argument is uniform in the angles and uses no hidden fixed-$q$ compilation constant. This completes the simultaneous assertion of \Th{moving}.
 
-\section{Scope and verification}
+\paragraph{Small exposure.}
+If $sq\to0$, the zero word alone has distance $\sqrt{1-(1-q)^s}\to0$. For $sq=O(1)$ its squared fidelity $(1-q)^s$ stays bounded away from zero, so a uniform exponential converse in $n$ cannot hold there. Conversely if $sq\to\infty$, $np=O(1)$ and $K=O(L)$, fix input cutoff $t$. The omitted mass is at most $np/(t+1)$ by Markov's inequality, while $\log B(n,t)=O_t(L)$ because $n=O(1/p)$. Taking $\alpha=1+1/L$ gives $sh_\alpha(q)=\Theta(sqL)$, so the truncated term in \eqref{branch} vanishes. Then let $t\to\infty$ to obtain $F\to0$.
 
-The proof uses the purity and independence of the source, and the target is fixed throughout. The entropy induction permits a mixed conditional logical qubit because a separate site remains independent. This independence would fail for general entangled inputs. In the construction $\delta$ must become small compared with $1/D$ and the number of segments can depend on $q$. The rate calculation therefore makes no simultaneous-limit assertion for a moving target. Neither the graph search nor the table size is intended as an efficient implementation.
+\section{Scope and reproducibility}\label{sec:scope}
+The fixed-target coefficient is an operational regularization. The proof does not establish additivity for every entangled block, or optimality of the fixed-parameter upper bounds away from the weak limit. In particular $R(\ket T\to\ket H)$ with $T$ the body-diagonal state is left open. The gate state $T_{\rm ph}\ket+$ would give a different, Clifford-equivalent pair. The general critical strip $K=dL+O(1)$ is open here, as is part of the narrow transition above $K=L$. For example identical states admit the identity channel. The simultaneous theorem covers the stated window, not every sequence with diverging exposure.
 
-\paragraph{Formal and finite checks.}
-Two local lemmas in \texttt{Round10.lean} were checked with Lean 4.19.0 and Mathlib. The statement \texttt{Round10.liftCapacity} bounds an incoming set assuming local injectivity, inherited directions for a heavy vertex and the parent capacity. The statement \texttt{Round10.xorPhase} verifies a binary sum and cancellation of the two phase exponents associated with \eqref{xor}--\eqref{identities}. Its hypothesis only imposes odd parity on the enabled terms. The actual uniqueness of the assignment is proved in Lemma~\ref{route}. In \texttt{Assignment.lean}, \texttt{Assignment.erase} derives the masks and phase cancellation from a unique sender, with the primary block counted as a possible sender. The quantum operations are justified analytically.
+Lemma~5 is non-constructive: once the signed graphs are supplied, its reversible work bound holds, but the proof gives no efficient uniform procedure for finding the tower. The finite-window construction needs no such graphs. More generally, the unrestricted size of Clifford workspaces is material; an address of logarithmic width may have an exponentially large table of outputs. None of the rate laws is a bound on laboratory circuit size.
 
-The finite scripts \texttt{verify23.py}, \texttt{verify23route.py} and \texttt{verify23payload.py} check small extraction and filtering instances, classical allocation, and the transfer identities, including occupied slots carrying zero words. The earlier \texttt{verify23support.py} enumerates exact supports for two example states through five qubits. Those support counts do not certify the entropy bound. The measurement inequality, the full protocols, the resource estimates and the limiting rate equalities are analytical proofs.
+\paragraph{Finite checks.}
+The accompanying \texttt{verify.py} uses only integers, rational arithmetic and outward integer enclosures. It recomputes the commuting spaces and refinement maxima and checks the local inequalities. Three finite witnesses illustrate the different types of estimates in the proofs:
+\begin{itemize}
+\item For \eqref{renyi} use the nonflat Shannon minimizers for $\CS$ and $\CCZ$. In $N=512$ copies the self-information is $N+(m_0-1)X$ with $X\sim\Bin(N,1/2)$. Taking $\eps=(H_1(P_{\rm block})-1)/2$ makes the strict high-mass event $X<N/4$. The script counts that tail and bounds the moment at $z=1/32$ by enclosing the relevant roots between successive multiples of $2^{-48}$.
+\item For \eqref{potential} take two signed lifts of $K_{8,8}$. On the first use the signs $(-1)^{i\cdot j}$ for binary side indices $i,j$; on the second multiply the inherited signs by $(-1)^{a+b}$ for child bits $a,b$. For selected subsets of the resulting 64 vertices the script counts induced edges directly, checks the signed product identity and bounds both drift steps with outward rounding of $u^{2/3}$.
+\item In Section~8.2 take $\lambda=2^b$, $L=2^{16b}$ and $K=(d+1/2)L$. Tracking the exponents avoids materializing an output register of length near $2^L$. The check compares the initial and auxiliary pair budgets, packed widths and the worst-case compilation expression against the spare excitation for several $b,d$.
+\end{itemize}
+Further tests cover binary image rank, merged columns, finite-alphabet counts, slot masks, ordered erasure, extraction and injection. Named alternative rules must disagree with their witnesses. These tests are not proofs of a limit, a graph construction at arbitrary height or a formal verification of the paper.
 
-\paragraph{Assistance.}
-OpenAI Codex assisted with the construction, proofs, formalization, literature checks, drafting and internal review. This preprint has not undergone external peer review.
+\paragraph{AI assistance.}
+OpenAI language models assisted with mathematical development, exposition, code and consistency checks. The arguments and the finite verification procedure are presented for independent scrutiny.
 
 \begingroup
-\small
-\begin{thebibliography}{9}
-\setlength{\itemsep}{2pt}
-\raggedright
-\bibitem{N} P. Niroula, C. D. White, Q. Wang, S. Johri, D. Zhu, C. Monroe, C. Noel and M. J. Gullans, Phase transition in magic with random quantum circuits, \arx{2304.10481v2} (2024).
-\bibitem{T} P. S. Tarabunga, M. Frau, T. Haug, E. Tirrito and L. Piroli, A nonstabilizerness monotone from stabilizerness asymmetry, \arx{2411.05766v1} (2024).
-\bibitem{Br} S. Bravyi, D. Browne, P. Calpin, E. Campbell, D. Gosset and M. Howard, Simulation of quantum circuits by low-rank stabilizer decompositions, \emph{Quantum} \textbf{3}, 181 (2019), \arx{1808.00128v2}.
-\bibitem{RTT} R. Rubboli, R. Takagi and M. Tomamichel, Mixed-state additivity properties of magic monotones based on quantum relative entropies for single-qubit states and beyond, \arx{2307.08258v4} (2024).
-\bibitem{RL} J. Rizzo and L. Leone, Universal magic state concentration, \arx{2608.13376v2} (2026).
-\bibitem{K} Y. H. Kwan, Magic of Dicke states: density, cost and yield, \arx{2611.17623v1} (2026).
-\bibitem{MSS} A. Marcus, D. A. Spielman and N. Srivastava, Interlacing families I: Bipartite Ramanujan graphs of all degrees, \arx{1304.4132v2} (2014).
-\bibitem{HWP} I. D. Kivlichan et al., Improved fault-tolerant quantum simulation of condensed-phase correlated electrons via Trotterization, \emph{Quantum} \textbf{4}, 296 (2020), \arx{1902.10673v4}.
-\end{thebibliography}
+\small\raggedright
+\bibliographystyle{unsrt}
+\bibliography{citation}
 \endgroup
 \end{document}
