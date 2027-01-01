@@ -1,0 +1,1290 @@
+\documentclass[11pt,a4paper]{article}
+% Keep the PDF independent of the build clock under pdfTeX.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,59,95}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdfauthor={Jinfu Gu},pdftitle={Dirichlet and Neumann Pólya inequalities for planar convex domains near the disk},
+  pdfsubject={Uniform two-term Weyl estimates in the plane}]{hyperref}
+\usepackage{bookmark}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.35em}
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{9pt plus 2pt minus 2pt}
+\raggedbottom
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem*{aone}{Theorem A1}
+\newtheorem*{cthm}{Theorem C}
+\newtheorem*{diskthm}{Disk linear margin theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sph}{\mathbb S^1}
+\newcommand{\Dsk}{\mathbb D}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Rot}{\operatorname{Rot}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Ecal}{\mathcal E}
+\newcommand{\Weyl}{W_U(K)}
+\newcommand{\rel}{\triangleleft}
+\newcommand{\ks}{K_*}
+\newcommand{\code}{\texttt{verify\_paper.py}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem*{an}{Theorem A1N}
+\newtheorem*{adn}{Theorem A2DN}
+\newtheorem*{cor}{Corollary}
+\newcommand{\kn}{K^{\#}}
+\newcommand{\lc}{\mathrel{\lesssim_{\circ}}}
+\newcommand{\act}{\mathcal A}
+\newcommand{\BC}{C_{\circ}}
+\title{Dirichlet and Neumann P\'olya inequalities\\[3pt]
+ for planar convex domains near the disk}
+\author{Jinfu Gu}
+\date{Review preprint \enspace\textperiodcentered\enspace 2027}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\@title\par}\medskip
+    {\large\@author\par}\smallskip
+    {\small\color{ink}\@date\par}
+  \end{center}}
+\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove both P\'olya inequalities at every positive energy for planar open convex sets between the concentric disks of radii $1-\eps_0$ and $1$. The same explicit $\eps_0>0$ works without a curvature bound or a limit on the number of sides. The margins are at least $K/25$ for Neumann counts at wave numbers $K>0$ and for Dirichlet counts at $K\ge1$. We prove quantitative two-term Weyl estimates for sharp counts, with remainders $o(K)$ when the domains approach the disk and $K$ tends to infinity at arbitrary relative rates. We transport observables on a model billiard but prescribe their kernels on the actual boundary. For Neumann conditions a second observable controls a double layer by an averaged sum of squares. We also obtain explicit disk margins from radial phase comparison and finite rational certificates, and prove a uniform two-term estimate for convex polygons of bounded side count between concentric disks of radii $2/5$ and $1$.
+\end{abstract}
+
+\section{Results and strategy}\label{sec:statements}
+The area term of Weyl's law is a conjectured one-sided bound at \emph{every} energy. The sign reverses when one passes from Dirichlet to Neumann boundary conditions. Our aim is to retain the exact area constant on a neighborhood of the disk specified by inclusions alone.
+
+Let $B_r$ be the open disk of radius $r$ centered at the origin and $\Dsk=B_1$. On a nonempty bounded open convex set $U\subset\R^2$, the form $\int_U |\nabla u|^2$ on $H^1_0(U)$ or $H^1(U)$ defines $-\Delta_b$ for $b=D$ or $N$, respectively. These domains are Lipschitz and the spectra are discrete. We write $N_b^\rel(\lambda;U)$ for the number of eigenvalues $\rel\lambda$ with multiplicities, where $\rel\,\in\{<,\le\}$. The Neumann zero mode has rank one. Put
+\[
+ K=\sqrt\lambda,\qquad \Weyl=\frac{|U|K^2}{4\pi},\quad L_U=|\partial U|,\qquad s_D=-1,\quad s_N=1.
+\]
+We abbreviate $W_U(K),L_U$ to $W,L$. Inclusions allow equality. For any integer $X\ge X_0$ define
+\begin{equation}\label{eq:budget}
+\begin{gathered}
+ X_0=10^{10000},\qquad B=10^{3000},\qquad H=X^{10000B},\qquad E=H^{-100000B},\\
+ \kn=2^{H^{500}},\qquad \ks=2^{H^{1000}} .
+\end{gathered}
+\end{equation}
+
+\begin{adn}[All energies, one radius]
+Take $X=X_0$. Suppose $U$ is open and convex in the plane and
+\begin{equation}\label{eq:radius}
+ \boxed{\eps_0=\frac{1}{1000\ks}},\qquad B_{1-\eps_0}\subset U\subset B_1 .
+\end{equation}
+Then
+\begin{equation}\label{eq:A2DN}
+\begin{aligned}
+ N_D^\le(K^2;U)&\le W, & N_N^<(K^2;U)&\ge W+K/25 &&(K>0),\\
+ N_D^\le(K^2;U)&\le W-K/25 && &&(K\ge1).
+\end{aligned}
+\end{equation}
+No upper bound on curvature or vertex count and no lower bound on edge length are required.
+\end{adn}
+
+The radius is extremely small; no optimality is asserted. For a translate of $RU$ one replaces $K$ by $RK$ in the normalized estimates. The endpoint conventions in \eqref{eq:A2DN} give the usual eigenvalue bounds, even at multiple eigenvalues. Indeed, at a Dirichlet eigenvalue of rank $j$ the closed count is at least $j$, while at a positive Neumann eigenvalue of rank $j$ the open count is at most $j-1$. Thus, numbering both spectra from one, we have
+\[
+ \lambda_j^D(U)\ge\frac{4\pi j}{|U|},\qquad
+ \lambda_j^N(U)\le\frac{4\pi(j-1)}{|U|}\qquad (j\ge1) .
+\]
+The following high-frequency statements hold for \emph{every} integer $X\ge X_0$.
+
+\begin{aone}[Dirichlet]
+For open convex $B_{1-E/2}\subset U\subset B_1$, either endpoint and $K\ge2\ks$,
+\begin{equation}\label{eq:A1}
+ \left|N_D^\rel(K^2;U)-W+\frac{LK}{4\pi}\right|\le X^{-1/2}K .
+\end{equation}
+\end{aone}
+\begin{an}[Neumann]
+For open convex $B_{1-E/2}\subset U\subset B_1$, either endpoint and $K\ge2\kn$,
+\begin{equation}\label{eq:A1N}
+ \left|N_N^\rel(K^2;U)-W-\frac{LK}{4\pi}\right|\le X^{-1/2}K .
+\end{equation}
+\end{an}
+Since $L\ge2\pi(1-E/2)$ by convex perimeter monotonicity, the respective margins over the area bound are at least $K/4$ in these ranges. The different thresholds matter: the low-frequency comparison loses order $\eps_0 K^2$ for Dirichlet but order $\sqrt{\eps_0}K^2$ for Neumann.
+
+\begin{cthm}[Convex polygons]
+Let $P$ be an open convex polygon with $m\le X$ sides and $B_{2/5}\subset P\subset B_1$. For $K\ge2\ks$, both $b=D,N$ and either endpoint satisfy
+\begin{equation}\label{eq:C}
+ \left|N_b^\rel(K^2;P)-W_P(K)-s_b\frac{L_P}{4\pi}K\right|\le X^{-1/2}K .
+\end{equation}
+No lower bound on the length of an edge is imposed.
+\end{cthm}
+
+\begin{diskthm}
+For the unit disk one has
+\begin{equation}\label{eq:disk}
+\begin{aligned}
+ z^2/4-N_D^\le(z^2;\Dsk)&\ge z/20 &&(z\ge1),\\
+ N_N^<(z^2;\Dsk)-z^2/4&\ge z/20 &&(z>0).
+\end{aligned}
+\end{equation}
+There is no Dirichlet eigenvalue at or below $1$.
+\end{diskthm}
+
+\paragraph{Uniformity.}
+For a fixed positive thickness $E/2$, \eqref{eq:A1} and \eqref{eq:A1N} give $X^{-1/2}K$, not a uniform $o(K)$. If the closures of convex domains tend to $\overline{\Dsk}$ in Hausdorff distance, their support functions converge uniformly to $1$. Division by the outer radius about the origin puts each domain between concentric disks of radii tending to $1$. If also $K\to\infty$, the rescaled wave numbers tend to infinity. Fix $X$, apply the estimates on a tail, then let $X$ grow: the remainder divided by $K$ tends to zero. Neither limit has a prescribed rate relative to the other. In Theorem~C one cannot send the side budget to infinity at a fixed frequency threshold.
+
+\paragraph{Context.}
+P\'olya's work on vibrating membranes \cite{Polya} gives the classical tiling approach. Filonov, Levitin, Polterovich and Sher proved the Dirichlet inequality for Euclidean balls and the Neumann inequality for the disk \cite{FLPS2023}; see also their Bessel enclosures \cite{FLPS2024} and their work on Dirichlet annuli \cite{FLPS2026Annuli}. We give our own quantitative proof of \eqref{eq:disk}, since the all-energy argument uses the size of the margin. For arbitrary planar convex domains Filonov \cite{Filonov2025} obtained a Neumann lower bound with area term
+\[
+ \frac{|U|\lambda}{2\sqrt3\,j_0^2},\qquad J_0(j_0)=0,\quad j_0\text{ the first positive zero}.
+\]
+This universal bound is strictly weaker than the one with the exact Weyl coefficient $1/(4\pi)$: $j_0>2$ (Section~\ref{sec:certs}) and $2\sqrt3\,j_0^2>8\sqrt3>4\pi$. Jiang and Lin \cite{JiangLin2025} study an $\eps$-loss in P\'olya's conjecture and quantitative Weyl remainders. A loss in the power of $K$ in a remainder bound would not by itself isolate the sign of the perimeter term here.
+
+For the Neumann problem on Euclidean balls, see the July 2026 preprints of Li \cite{Li2026} (\arx{2607.25958}) and of Filonov, Levitin, Polterovich and Sher \cite{FLPS2026NeumannBalls} (\arx{2607.29305}) on the higher-dimensional case. Results for balls alone do not give uniform control of nearby convex domains. None of the cited spectral inequalities is needed as a premise.
+
+\paragraph{Proof strategy.}
+Section~\ref{sec:disk} proves the disk margins and deduces A2DN from A1 and A1N. For the high-frequency problem, Section~\ref{sec:band} reduces a localized sharp trace to a narrow band of incident plane waves. To show nonreturn we transport a test on a disk or half-plane rather than trying to follow a ray through reflections at an irregular wall. Section~\ref{sec:wall} makes this test exact at the true boundary and proves Dirichlet transport. Section~\ref{sec:neumann} treats the extra difficulty of Neumann traces: a double layer is small only after pairing and integration. The key comparison is to filtered squares, not to a purportedly positive left quantization.
+
+Section~\ref{sec:layers} applies both transport estimates in the interior and at intermediate depths. The allowed propagation time varies with the depth to make the errors summable. Section~\ref{sec:thin} recovers the signed perimeter term at the last scale and passes to nonsmooth convex limits. Section~\ref{sec:polygons} instead folds explicit waves along finite sequences of sides. Section~\ref{sec:verify} describes the arithmetic checks. Throughout we use the spectral theorem, min--max, standard Sobolev and Fourier theory, and elementary energy and maximum principles for the wave and heat equations.
+
+\section{The disk and the all-energy conclusion}\label{sec:disk}
+
+\subsection{Radial phases and strict endpoints}
+Expanding in angular Fourier series, the radial equation is
+\[
+ J''+x^{-1}J'+(1-m^2/x^2)J=0,\qquad
+ J_m(x)=\frac{(x/2)^m}{m!}\sum_{j\ge0}\frac{(-x^2/4)^j m!}{j!(m+j)!}.
+\]
+Here $m$ is the absolute angular order. Regularity at the origin selects $J_m$; the other solution is excluded by the energy integral. The positive wave numbers are zeros of $J_m$ or $J'_m$ for $D$ or $N$ respectively, with angular multiplicities $w_0=1$, $w_m=2$ for $m>0$. Every positive root exceeds $m$: the angular energy is at least $m^2$ times the mass and the radial energy is positive for a nonconstant radial factor. All these positive roots are simple by the differential equation and uniqueness.
+
+For $x>m$ put
+\[
+ q=\sqrt{x^2-m^2},\qquad u=q-m\arccos(m/x),\qquad u_x=q/x,\qquad
+ a=(\log q)_u=x^2/q^3.
+\]
+Primes in the next computation denote $u$-derivatives. The equation is $J_{uu}+aJ_u+J=0$. With $Y=\sqrt q\,J$, $V=\sqrt q\,J_u$ we obtain
+\[
+ Y'=aY/2+V,\quad V'=-Y-aV/2,\quad
+ a'=-\frac{x^2(x^2+2m^2)}{q^6}=-a^2(1+2m^2/x^2).
+\]
+Thus the coefficients in the equations $Y''+c_Y Y=0$ and $V''+c_V V=0$ are
+\[
+ c_Y=1+a^2(1/4+m^2/x^2)>1,\qquad
+ c_V=1-a^2(3/4+m^2/x^2)<1.
+\]
+Consecutive positive zeros in $u$ are separated by strictly less than $\pi$ for $Y$, strictly more for $V$. Indeed the continuous angle of $(w',w)$ has derivative $\cos^2\phi+c\sin^2\phi$ for $w''+cw=0$ and advances by $\pi$ between successive zeros. This comparison works even when $c_V$ becomes negative. No initial condition is assigned at the turning point.
+
+We record how to fix the integer in the fixed-order asymptotics. The series above, or expansion of the exponential, gives
+\[
+ J_m(x)=\frac{\ii^{-m}}{2\pi}\int_{-\pi}^{\pi}\ee^{\ii x\cos v-\ii mv}\dd v .
+\]
+For fixed $m$, the leading terms of $\sqrt x(J_m,J'_m)$ are $\sqrt{2/\pi}(\cos\psi,-\sin\psi)$, with $\psi=x-m\pi/2-\pi/4$, up to $o(1)$. Indeed cut off near $0$ and $\pi$ on the integration circle. Away from them integrate once by parts. Near $0$ use $w=2\sin(v/2)$, so the phase is $x(1-w^2/2)$, and use the shifted variable near $\pi$ with opposite sign. Subtract each amplitude's value at zero times a smooth cutoff equal to one there. The difference is $w$ times a smooth amplitude and contributes $O(x^{-1})$ by integration by parts. The constant terms follow from $\int_{\R}\exp(\pm\ii xw^2/2)\dd w=(2\pi/x)^{1/2}\exp(\pm\ii\pi/4)$ by Gaussian damping, with the cutoff tails $O(x^{-1})$. Differentiation inserts $\ii\cos v$.
+
+For $m=0$ the angle for $w=\sqrt{x}J_0(x)$ starts at $0$ and satisfies $\phi'=1+\sin^2\phi/(4x^2)$ in the $x$ variable. The series gives $J_0>0$ up to $1$, so $\phi(1)<\pi$. The limit of $\phi-x$ is between $0$ and $\pi-1+1/4$ and is congruent to $\pi/4$ modulo $2\pi$, hence equals $\pi/4$. Now $(x^{-m}J_m)'=-x^{-m}J_{m+1}$ and $(x^{m+1}J_{m+1})'=x^{m+1}J_m$ show that exactly one zero of $J_{m+1}$ lies between successive zeros of $J_m$, with none before the first. The leading cosine locates it at the intermediate half-step up to $o(1)$. For $m>0$, $(xJ'_m)'=(m^2/x-x)J_m$ similarly gives one derivative zero before the first zero of $J_m$ and one in every gap. For $m=0$ use $J'_0=-J_1$ and assign rank $1$ to the constant. Consequently the $k$th positive Dirichlet root and the positive Neumann roots with this indexing satisfy
+\[
+ j_{m,k}/\pi=k+m/2-1/4+o(1),\qquad
+ j'_{m,k}/\pi=k+m/2-3/4+o(1).
+\]
+Since $u=x-m\pi/2+o(1)$, the phase spacings imply that $u_k/\pi-k$ decreases strictly to $-1/4$ for $D$ and increases strictly to $-3/4$ for positive $N$ roots. In particular, for fixed $z>0$ and
+\[
+ G(m)=\pi^{-1}\big(\sqrt{z^2-m^2}-m\arccos(m/z)\big)\quad(0\le m\le z),
+ \qquad G(m)=0\quad(m>z),
+\]
+the Dirichlet closed radial count is at most $\lfloor G(m)+1/4\rfloor$, and the Neumann open radial count is at least $\lfloor G(m)+3/4\rfloor$. Strict phase inequalities justify both conventions even at a jump. For $m=0$ the constant has rank one in the Neumann count, even when the lower bound is zero.
+
+\subsection{Charging the rounding errors in opposite directions}
+We have $G'=-\arccos(m/z)/\pi$ up to $z$ and $G'=0$ afterwards. Integration by parts gives $2\int_0^\infty G(m)\dd m=z^2/4$. On each unit interval the trapezoid error is the integral of $G''$ against $v(1-v)/2$ in local coordinates. The integrable singularity at $z$ causes no extra term, since $G'$ is continuous. Thus
+\[
+ 0\le \sum_{m\ge0}w_mG(m)-z^2/4\le 2\cdot\tfrac18\cdot\tfrac12=\tfrac18.
+\]
+We may use $1/4$ below. Suppose $z\ge64$. Write $M=\lfloor19z/20\rfloor$ and $d_i=G(i)-G(i+1)$ for $0\le i<M$. The $d_i$ decrease, $1/10<d_i\le1/2$ since $\cos(\pi/10)\ge1-\pi^2/200>19/20$, and $\sum d_i\le z/\pi$.
+
+Take $e_i=\{G(i)+1/4\}$ for $D$, and $e_i=1-\{G(i)+3/4\}$ for $N$. The favorable rounding contribution is $e_i-1/4$ in either case. For $D$, adding $d_i$ to $e_{i+1}$ and reducing to $[0,1)$ gives $e_i$. For $N$, adding $d_i$ to $e_i$ and reducing to $(0,1]$ gives $e_{i+1}$. With $V(x)=(x^2-x)/2\in[-1/8,0]$ on $[0,1]$, either reduction $x+d\mapsto y$ gives
+\[
+ x\ge (1-d)/2+\frac{V(y)-V(x)}d .
+\]
+Indeed there is equality without a wrap, and subtracting $1$ decreases the potential by $x+d-1$ at a wrap. If $b_i=1/d_i$, $V_i=V(e_i)$, then
+\[
+ \sum_{i=0}^{M-1} b_i(V_{i+1}-V_i)
+ =b_{M-1}V_M-b_0V_0-\sum_{i=1}^{M-1}(b_i-b_{i-1})V_i .
+\]
+The positive and negative coefficients each have total absolute mass $b_{M-1}\le10$. Either sign therefore costs at most $10/8$ in the sum, not per interval.
+
+Double the resulting bound. For $D$ it charges $e_1,\ldots,e_M$; for $N$ it charges $e_0,\ldots,e_{M-1}$ and we must subtract at most one for the multiplicity at zero. Discard other nonnegative $e_i$ and charge the phase shifts only through $\lfloor z\rfloor$, at most $(2z+1)/4$. Including the loss of one from the floor in $M$ gives respective lower bounds for the margins in \eqref{eq:disk} of
+\[
+ (19/20-1/\pi-1/2)z-4,\qquad (19/20-1/\pi-1/2)z-19/4 .
+\]
+Here $4=1+2(10/8)+1/4+1/4$, while $19/4=1+2(10/8)+1+1/4$ uses the favorable trapezoid sign. After subtraction of $z/20$ the slope is $2/5-1/\pi>0$ and at $64$ the smaller excess is greater than $0.47$.
+
+\subsection{Finite certificates through wave number 64}\label{sec:certs}
+The complete finite calculation is reproduced by \code. We describe its inclusions, stopping rules and comparison tests so that the computation can also be implemented without that file. Only orders $0\le m\le63$ occur. Strip off $(x/2)^m/m!$ from $J_m$ or $xJ'_m$. What remains is $\sum_{j\ge0}(-1)^jc_j t_j$, where
+\[
+ c_j=1\ \text{or}\ m+2j,\qquad t_0=1,\qquad
+ t_j/t_{j-1}=x^2/(4j(m+j)).
+\]
+For $j\ge132$ the ratio of successive weighted terms is at most $2\cdot32^2/(j+1)^2<1$. On the grid $x=r/10^8$ start with $T_{132}\in[0,c_{132}]$ and run the interval recursion
+\[
+ T_j=c_j-\frac{x^2}{4(j+1)(m+j+1)}T_{j+1}\qquad (j=131,\ldots,0).
+\]
+At each step exchange endpoints under the negative multiplier and round outwards to multiples of $2^{-240}$. The sign of $T_0$ must be strict. A second computation uses grid $2^{-22}$ and unit $2^{-320}$. It bounds each $t_j$ forwards, summing through $143$ and adding $[0,c_{144}t_{144}^{\rm upper}]$ for the tail.
+
+A third computation on $x=r/Q$, $Q=2^{24}$, clears denominators without rounding. Put
+\[
+ L_0=c_0,\qquad L_j=4Q^2j(m+j)L_{j-1}+c_j(-r^2)^j .
+\]
+Then $L_j$ is the partial sum through $j$ times the positive product of the first $j$ denominator factors. The odd and even partial sums at $143,144$ enclose the value, so accept a sign only if $L_{143}>0$ or $L_{144}<0$.
+
+Scan from $m$ to $64$ with steps $2$ in the first calculation and $1$ in the second, and in the third use $2$ for Dirichlet and $3$ for Neumann, shortening the last step if necessary. For order zero use the right-hand signs $+,-$ at the origin. There is no missed pair of positive roots: the equation for $\sqrt{x}J_m$ has coefficient $1-(m^2-1/4)/x^2\le5/4$ on $x\ge1$, giving separation at least $\pi/\sqrt{5/4}>2$, and $J_0$ is positive up to $1$. The positive Neumann zeros have separation greater than $\pi$ since $u_x\le1$. Bisect each sign change to adjacent grid points. The intervals are strictly disjoint within each spectrum on each grid. All three lists agree in order and angular labels, with a common intersection for each triple of corresponding intervals.
+
+For an interval $[a,b]$ occupying ranks $p,\ldots,q$ (including the Neumann constant in the ranking), the tests are
+\[
+ a^2/4-q>b/20\quad(D),\qquad p-1-b^2/4>b/20\quad(N).
+\]
+On the third grid, the floors of $10^6$ times the minimum slack in these tests are $325555$ for $D$ and $60451$ for $N$. In contrast, the last two columns below enclose $10^6$ times the least margin \emph{before} subtracting $z/20$ at a positive jump, first among all clusters and then among double ones. These enclosures are checked separately on the first two grids. The label is (angular order, positive-root index), so the index in this table skips the Neumann constant even though the ranks include it. Each minimizing upper bound is below all competing lower bounds.
+\begin{center}\small
+\begin{tabular}{@{}crrll@{}}
+\toprule
+ & Clusters & Ranks & All positive jumps & Double jumps\\
+\midrule
+$D$ &506&992&$(0,1):\ (445796,445797)$&$(1,1):\ (670492,670493)$\\
+$N$ &537&1055&$(1,1):\ (152510,152511)$&$(1,1):\ (152510,152511)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first Dirichlet interval has $a>2$ (also $J_0>0$ through $2$ by grouping the alternating series in pairs). Between jumps, $z^2/4-z/20$ is increasing for $z\ge1$, so the Dirichlet test is at the left endpoint. For Neumann use the next jump, or $64$ on the last interval, since $z^2/4+z/20$ increases. This proves \eqref{eq:disk}.
+
+\subsection{Two comparisons with the disk}\label{sec:glue}
+For later use, write the boundary of a convex $B_{1-e}\subset U\subset B_1$ as $\rho(\alpha)e_r(\alpha)$, where $0<e<1/10$. The gauge $p_U(x)=\inf\{t>0:x\in tU\}$ is subadditive and bounded by $|x|/(1-e)$, so $\rho=1/p_U(e_r)$ is Lipschitz. At almost every boundary point the supporting line and the formula for the unit normal give
+\begin{equation}\label{eq:slope}
+ \nu\cdot e_r=\frac1{\sqrt{1+a^2}}\ge\frac{1-e}{\rho}\ge1-e,
+ \qquad a=\rho'/\rho,\qquad |a|\le\sqrt{(1-e)^{-2}-1}\le2\sqrt e .
+\end{equation}
+The square root cannot in general be replaced by $O(e)$: on the straight cut of $\Dsk\cap\{x_1<1-e\}$, $\rho=(1-e)/\cos\alpha$, and the essential supremum of $|a|$ attains the first bound in \eqref{eq:slope}.
+
+The map $se_r\mapsto s\rho(\alpha)e_r$ is bi-Lipschitz. In orthonormal polar frames its derivative is $\left(\begin{smallmatrix}\rho&\rho'\\0&\rho\end{smallmatrix}\right)$. Thus the mass and energy pulled back to the disk, with $(g_r,g_\alpha)=(\partial_s f,s^{-1}\partial_\alpha f)$, are
+\begin{equation}\label{eq:radial}
+ m_\rho(f)=\int_{\Dsk}\rho^2|f|^2,\qquad
+ q_\rho(f)=\int_{\Dsk}\big(|g_r|^2+|g_\alpha-a g_r|^2\big).
+\end{equation}
+The integrals use Euclidean area. The origin is immaterial to the Sobolev change of variables. In particular the form domain on the disk is $H^1(\Dsk)$ for Neumann conditions. For $r=\sqrt e\le10^{-4}$, the cross term is bounded by $|a|(|g_r|^2+|g_\alpha|^2)$. Min--max for the Neumann eigenvalues $\mu_j$ gives
+\begin{equation}\label{eq:neumcomp}
+ \mu_j(U)\le\frac{1+2r+4r^2}{(1-r^2)^2}\mu_j(\Dsk)
+ \le(1-4r)^{-2}\mu_j(\Dsk).
+\end{equation}
+Indeed $(1-r^2)^2-(1+2r+4r^2)(1-4r)^2=6r-6r^2-63r^4>0$. This argument does not invoke Neumann domain monotonicity.
+
+\begin{proof}[Proof of Theorem A2DN from A1 and A1N]
+Write $Y_*=H^{500}$, so $\kn=2^{Y_*}$ and $\ks=2^{Y_*^2}$. Since $100000B\log_2 H<Y_*$, we have $\eps_0<E/2$. By A1 and A1N and the perimeter bound after \eqref{eq:A1N}, it remains to consider $K\le2\ks$ for Dirichlet and $K\le2\kn$ for Neumann.
+
+By zero extension, $N_D^\le(K^2;U)\le N_D^\le(K^2;\Dsk)$. This vanishes for $K<1$. For $1\le K\le2\ks$ the area term lost is at most $\eps_0 K^2/2\le K/1000$, so \eqref{eq:disk} leaves more than $K/25$.
+
+For Neumann put $r=\sqrt{\eps_0}$. Then
+\[
+ r\kn=2^{Y_*-Y_*^2/2}/\sqrt{1000}<10^{-4}.
+\]
+Every disk eigenvalue strictly below $z^2$ for $z=(1-4r)K$ gives, by rank in \eqref{eq:neumcomp}, a Neumann eigenvalue strictly below $K^2$ on $U$. Since $W\le K^2/4$, \eqref{eq:disk} gives
+\[
+ N_N^<(K^2;U)-W\ge K\left(\frac{1-4r}{20}-2rK+4r^2K\right).
+\]
+For $0<K\le2\kn$ the bracket is at least $(1-4\cdot10^{-4})/20-4\cdot10^{-4}>1/25$. Had we continued this comparison to $2\ks$, the term $2rK$ would have exhausted the margin. This is the reason for the earlier Neumann switch.
+\end{proof}
+
+\begin{cor}[Radial graphs]
+Take $X=X_0$. For real $f\in C^2(\Sph)$ with $\max_{0\le j\le2}\|f^{(j)}\|_\infty\le 1/(3000\ks)$, the domain bounded by the radial graph $1+f$ satisfies \eqref{eq:A2DN} in the original coordinates, with its own area.
+\end{cor}
+\begin{proof}
+Put $e=1/(3000\ks)$, $r=1+f$. The curvature numerator $r^2+2(r')^2-rr''\ge(1-e)^2-(1+e)e>0$ ensures convexity. Divide by $c=1+\|f\|_\infty$. The new inner radius is at least $(1-e)/(1+e)>1-3e$ and the outer radius is at most one. The wave number becomes $cK$, not $K/c$, and the area term is unchanged. Since $c\ge1$, the stated margins follow.
+\end{proof}
+
+\section{A narrow-band comparison for sharp counts}\label{sec:band}
+
+On a domain in the current units let $\Pp=\sqrt{-\Delta_b}$ and let $\Pp_0$ denote the free operator on $\R^2$. Inner products are linear in their first argument. Write $I_F$ for the indicator of $[-F,F]$ or $(-F,F)$, consistently throughout a comparison. For a measurable $G\subset\Sph$ and a real, compactly supported interior cutoff $\chi$ of class at least $C^4$, set
+\[
+ u=u_{s,\theta}=\chi(x)\ee^{\ii s\theta\cdot x},\quad
+ \mathcal D_G=\frac1{(2\pi)^2}\int_G\int_0^\infty
+ \ip{(I_F(\Pp)-I_F(\Pp_0))u}{u}\,s\dd s\dd\theta .
+\]
+In the free term we extend by zero. Angular measure is arc length on $\Sph$. At $G=\Sph$ this is the localized trace $\Tr(\chi I_F(\Pp)\chi)$ minus $F^2\int\chi^2/(4\pi)$. Indeed for any vector $v$, integration of $|\ip{u}{v}|^2$ over the frequency plane with the displayed normalization gives $\|\chi v\|_2^2$. Apply this separately to the positive projections, using the free Fourier representation for the second one.
+
+\subsection{Band-limited brackets}\label{sec:sinc}
+Put $S(v)=\sin(v)/v$, $S(0)=1$, and let $\rho$ be $S(v/12)^{12}$ normalized to have integral one. Define
+\[
+ b_0(v)=\sum_{j=-1}^{1} S(v/6+j\pi/2)^6,\qquad
+ M_\pm(x)=(I_F*A\rho(A\cdot))(x)\ \pm\ 10^{35}\sum_{\delta=\pm1} b_0(A(x+\delta F)).
+\]
+These even functions satisfy $M_-\le I_F\le M_+$ pointwise for either endpoint and have Fourier support in $[-A,A]$. Indeed a sinc is the transform of an interval density, so the support assertion follows by convolution. The integral before normalization lies between $2(1-1/864)^{12}>1$ and $24+24/11$. For $v\ge0$,
+\[
+ \int_{|x|>v}\rho(x)\dd x\le 10^{20}(1+v)^{-11},\qquad
+ 10^{-10}(1+v)^{-6}\le b_0(v)\le10^{12}(1+v)^{-6}.
+\]
+For the tail use $2\cdot12^{12}/(11v^{11})$ if $v\ge1$. For the lower envelope one numerator has modulus at least $1/\sqrt2$ and its denominator is at most $2(1+v)$. For the upper envelope use $3$ up to $20$ and denominators at least $v/12$ beyond. The convolution error at $x$ is bounded by the tail with $v=A\dist(x,\{-F,F\})$, including $v=0$. This proves the brackets. In particular $\|b_0\|_1\le2\cdot10^{12}/5$ and $\int |v|b_0(v)\dd v\le10^{12}/10$.
+
+\begin{lemma}[Narrow band]\label{lem:band}
+Assume $Z\ge X_0$, $Z^{-1}\le\tau\le A\le Z$, $F\ge Z^{10000}$, $\|\chi\|_2\le1$ and $\|\partial^\alpha\chi\|_2\le Z^{100}$ for $|\alpha|\le4$. Suppose the two cosine matrix elements on $u$ agree for $|t|\le\tau$, and their difference has modulus at most $b$ for
+\[
+ \tau\le|t|\le A,\qquad |s-F|\le Z^{2000},\qquad \theta\in G.
+\]
+Then
+\begin{equation}\label{eq:band}
+ |\mathcal D_G|\le |G|F\left(10^{100}\|\chi\|_2^2/A+Z^{-100}+Z^{3000}b\right).
+\end{equation}
+Alternatively, suppose for every fixed $\tau\le |t|\le A$ that the integral of the absolute cosine difference over $|s-F|\le Z^{2000}$, $\theta\in G$, with respect to $\dd s\dd\theta$, is at most $b_1$. Then
+\begin{equation}\label{eq:bandavg}
+ |\mathcal D_G|\le |G|F\left(10^{100}\|\chi\|_2^2/A+Z^{-100}\right)+F Z^{100} b_1 .
+\end{equation}
+For $A=\tau$ omit the propagation term in either version.
+\end{lemma}
+\begin{proof}
+Both operators satisfy $\|(\Pp-s)^2u\|_2\le Z^{110}$. For $s\ge1$ bound $(p-s)^2\le (p^2-s^2)^2/s^2$ in spectral variables, and expand $(-\Delta-2\ii s\theta\cdot\nabla)^2\chi/s^2$. For $s<1$ use $\Pp^2+2\Pp+1$. Interior support gives membership in the domain of $\Pp^4$. Outside $|s-F|\le D_1=Z^{2000}$ subtract $\one_{s<F}\|u\|^2$ from each sharp matrix element. Their difference is at most $2Z^{220}/|s-F|^4$. Integrating with $s\le F+|s-F|$ costs at most $10Z^{220}(F D_1^{-3}+D_1^{-2})$ per direction.
+
+Inside the band an upper bound is the matrix element of $M_+(\Pp)-M_+(\Pp_0)$ plus that of $(M_+-I_F)(\Pp_0)$. For the lower bound use $M_-$ throughout. This order of comparison leaves a bracket error only in free space. By even Fourier inversion the first difference uses just cosines. The absolute integral of each Fourier transform on $\tau\le|t|\le A$ is at most $10^{55}(1+\log(A/\tau))$: the convolution part is bounded by $2/|t|$ and each envelope by $10^{35}\|b_0\|_1/A$. Thus the time comparison costs at most $F Z^{3000}b$ per direction, using $s\le2F$, a band of length $2Z^{2000}$ and $A/\tau\le Z^2$. Under the integral hypothesis, take absolute values in Fourier inversion and use Fubini at each fixed time. Bounding $s$ by $2F$ gives cost at most $2F\cdot10^{55}(1+\log(A/\tau))b_1\le F Z^{100}b_1$ in total. There is no second factor of the band length or of $|G|$.
+
+For the remaining free error average $M_+-M_-$ at $|s\theta+\eta|$ against the Plancherel measure $|\widehat\chi(\eta)|^2\dd\eta/(2\pi)^2$. For $|\eta|\le F/4$, $3F/4\le s\le5F/4$, the derivative with respect to $s$ is at least $1/3$. Changing variables and integrating the envelopes costs at most $10^{60}F\|\chi\|_2^2/A$. The mass at $|\eta|>F/4$ is at most $16\cdot4^8 Z^{200}F^{-8}$ by the fourth derivatives. Even multiplied by $10^{50}F D_1$, this and the off-band cost total less than $FZ^{-100}$. This proves \eqref{eq:band} and \eqref{eq:bandavg}.
+\end{proof}
+
+\paragraph{Locality of the cosine.}
+For data supported at distance $>\tau$ from the boundary, short-time equality follows from finite propagation. More generally, two waves agree where their backward unit-speed cones stay in a common region with identical initial data and boundary problem. Here is a local energy argument that also works at corners. For the difference $v$ use a nonnegative weight $\varphi(t,x)=\eta(r-t-|x-x_0|)$, where $\eta$ is nondecreasing and vanishes on the negative half-line. Take the weight supported in the region of agreement of the problems. The derivative of the weighted integral of $(|\partial_t v|^2+|\nabla v|^2)/2$ is
+\[
+ \int \left[\tfrac12\varphi_t(|\partial_t v|^2+|\nabla v|^2)
+   -\Re(\partial_t\bar v\,\nabla\varphi\cdot\nabla v)\right]\le0,
+\]
+since $\varphi_t=-|\nabla\varphi|$ almost everywhere. Testing the weak equation with $\varphi\partial_t v$ gives the formula without a fixed-wall flux: the test has zero trace for Dirichlet and is admissible without that restriction for Neumann. One may first regularize in time on a slightly smaller cone, then pass by energy continuity. Initial energy and initial displacement of the difference are zero there. Approximation by common interior data gives the cosine assertion also for $L^2$ inputs supported up to the wall. For longer times we use that the cosine expectation is the real part of the half-wave expectation, not a support property of the half-wave.
+
+\subsection{Convex geometry at each scale}\label{sec:geometry}
+For any convex domain between $B_a$ and $B_1$, $a\ge2/5$, write $\rho(\alpha)e_r(\alpha)$ for its radial graph. The supporting-line inequality gives $\nu\cdot e_r\ge a/\rho\ge a$ almost everywhere. Consequently $\dd S/\dd\alpha=\rho/(\nu\cdot e_r)\le1/a$ and $|\rho'|\le1/a$. These formulas follow by differentiating the graph; it is Lipschitz since its reciprocal on the circle is the gauge of the convex body, a subadditive function bounded by $|x|/a$. For angular difference $\alpha\le\pi$ the chord has length at least $2a\sin(\alpha/2)\ge2a\alpha/\pi$. The arc in that angular direction thus has length at most $\pi/(2a^2)<10$ times the chord. Also $L\le2\pi$ by convex perimeter monotonicity.
+
+The tangent of a smooth convex boundary turns monotonically through $2\pi$ in a circuit. We measure the total turn on the union of the two arcs of length $b$ adjacent to a base point, counting the boundary at most once. If this turn exceeds $q$, the set of such base points has length at most $4\pi b/q$. This follows by integrating the turning measure over the moving intervals and applying Fubini. For a polygon the same argument uses the exterior angles as atoms.
+
+\subsection{A uniform density bound including corners}\label{sec:nash}
+Let $P$ here be any open convex domain between concentric disks of radii $2R_0/5$ and $R_0$, $R_0\ge1$. For either boundary condition and an orthonormal eigenbasis $\phi_j$ we claim
+\begin{equation}\label{eq:density}
+ \sum_{\lambda_j\le K^2}|\phi_j(x)|^2\le10^{30}K^2
+ \quad\text{for almost every }x\in P,\qquad K\ge1 .
+\end{equation}
+First set $R_0=1$ and center at the origin. Extend $u\in H^1(P)$ to a function $v$ on the plane. Keep $v=u$ inside, put
+\[
+ v(r,\alpha)=(6-5r/\rho(\alpha))\,u(2\rho(\alpha)-r,\alpha)
+ \quad\text{for }\rho<r<6\rho/5,
+\]
+and set $v=0$ farther out. The traces agree at both interfaces. Write $r'=2\rho-r$. The area ratio is $r/r'\le3/2$. In orthonormal polar frames the reflection derivative and the squared cutoff gradient are
+\[
+ \begin{pmatrix}-1&2\rho'/r\\0&r'/r\end{pmatrix},\qquad
+ |\nabla(6-5r/\rho)|^2=(5/\rho)^2+(5\rho'/\rho^2)^2 .
+\]
+By Section~\ref{sec:geometry}, $\rho\ge2/5$ and $|\rho'|\le5/2$ almost everywhere. The matrix has Frobenius norm below $20$ and the cutoff gradient has norm below $100$. The map of the two annuli is bi-Lipschitz; the Sobolev chain rule, or approximation and the change of variables, therefore gives
+\[
+ \|v\|_1\le10\|u\|_1,\qquad
+ \|\nabla v\|_2\le500(\|u\|_2+\|\nabla u\|_2).
+\]
+Scaling back to $R_0\ge1$ divides the zeroth order term in the gradient bound by $R_0$, so the displayed bounds remain valid. Split the Fourier integral for $\|v\|_2^2$ at radius $R$. Low frequencies contribute at most $R^2\|v\|_1^2/(4\pi)$ and high ones at most $R^{-2}\|\nabla v\|_2^2$. Optimizing and using $\|u\|_2\le\|v\|_2$ gives the Nash inequality
+\[
+ \|u\|_2^2\le 10^5\|u\|_1(\|u\|_2^2+\|\nabla u\|_2^2)^{1/2} .
+\]
+It holds on either form domain. The heat semigroup is $L^1$ contractive: for the unshifted resolvent $(1+t\Pp^2)^{-1}$ positivity and preservation of the bounds $[0,1]$ follow by testing with the negative part and the excess above one, which belong to the form domain. Iteration, the spectral theorem and duality give the contraction; the positive shift only reduces the norm. For $v_t=\exp(-t(1+\Pp^2))f$, $y(t)=\|v_t\|_2^2$, we have
+\[
+ y'(t)=-2(\|v_t\|_2^2+\|\nabla v_t\|_2^2)
+ \le-\frac{2y(t)^2}{10^{10}\|f\|_1^2} .
+\]
+Integration gives squared $1\to2$ norm at most $10^{10}/t$, hence the same squared $2\to\infty$ norm. On the spectral space $\Pp\le K$, inverting the heat factor at $t=K^{-2}$ costs at most $\ee^2$. The squared norm of point evaluation on this finite-dimensional space is the sum in \eqref{eq:density} (take a countable dense set of coefficients to remove a common null set). This proves \eqref{eq:density}, since $\ee^4 10^{10}<10^{30}$. In particular, multipliers decaying like $(1+|p|)^{-6}$ have absolutely convergent localized traces, also after a fixed dilation.
+
+\section{Transport on a model billiard with a Dirichlet wall}\label{sec:wall}
+
+The next lemma transfers a nonreturn test from a disk or a half-plane to a nearby domain. The phase space test is transported on the model. Its quantization, however, must satisfy an exact condition on the true boundary. We give the construction and its derivative bounds explicitly.
+
+Use the scalar switch
+\[
+ S_0(v)=\frac{\int_0^{[v]_0^1}(w(1-w))^{500}\dd w}
+                  {\int_0^1(w(1-w))^{500}\dd w},\qquad [v]_0^1=\max(0,\min(v,1)).
+\]
+Below an increasing cutoff between two specified values is this switch after affine rescaling; a decreasing cutoff is its complement. For radial cutoffs use squared distance and the squared endpoint radii. These functions of finite differentiability suffice throughout.
+
+\subsection{The test and the desired estimate}
+Let $V$ be a smooth bounded convex domain, $B_{.9R}(o)\subset V\subset B_R(o)$ with $R\ge1$. Use Dirichlet conditions. The model containing $V$ is either the unit disk or a supporting half-plane with $0$ on its boundary. Denote its outward normal by $N_p$ and its oriented unit tangent by $T_p$ at a boundary point $p$. The corresponding actual point is $p_*=p+d(p)N_p$. Assume
+\[
+ |d|,\quad |\partial_{T}d|,\quad |\nu_{p_*}-N_p|\ \le\sigma ,
+\]
+where $\nu$ is the outward normal of $V$. In the disk case the graph is global. In the flat case require the graph over $|p|\le4(A+10)$ with no other boundary in the ball of that radius. The flat test below is supported in $|x|\le A+8$, and its wall extension stays within $|x|\le A+9$. The disk comparison has $o=0$, $R=1$.
+
+\begin{lemma}[Dirichlet transport]\label{lem:transport}
+Let $u,\chi,Z$ be as in Lemma~\ref{lem:band}, $h=1/s$, $0\le t\le A\le Z$, and $h,\sigma\le Z^{-10B}$. On the closed model domain let a real test $a(v,x,\omega)$, $0\le v\le t$, $\omega\in\Sph$, satisfy
+\begin{equation}\label{eq:transport}
+ (\partial_v+\omega\cdot\nabla_x)a=0,\qquad
+ a(v,p,\omega)=g(v,p,\omega\cdot T_p).
+\end{equation}
+Assume $g=0$ for $|l|>1-Z^{-5}$ in its last variable $l$. Suppose the derivatives of $a,g$ of total order at most $200$, including order zero, are bounded by $Z^{10^{500}}$ (use angular coordinates for $\omega$). In the flat case $a$ is supported in $|x|\le A+8$. If $a(0,x,\theta)=0$ and $a(t,x,\theta)=1$ on $\supp\chi$, then
+\begin{equation}\label{eq:prop}
+ \left|\ip{\ee^{-\ii t\Pp}u}{u}\right|\le Z^B(\sqrt h+\sigma).
+\end{equation}
+In free space take the test on all of $\R^2$ and omit the wall conditions. The same bound holds with $\sigma=0$.
+\end{lemma}
+
+We prove the lemma in the next four subsections. The exact exponents used in the proof are accounted for in Section~\ref{sec:jets}. Write $\br y=(1+|y|^2)^{1/2}$ and use the left kernel and Fourier conventions
+\[
+ A_k w(x)=\int_{\R^2}k(v,x,y)w^0(x+hy)\dd y,\qquad
+ \widehat k(v,x,\xi)=\int_{\R^2}k(v,x,y)\ee^{\ii y\cdot\xi}\dd y,
+\]
+where the superscript $0$ means extension by zero. On a modulated cutoff the principal action of this kernel is multiplication by $\widehat k(v,x,\theta)$.
+
+\subsection{An auxiliary Helmholtz solution in a wedge}\label{sec:wedge}
+At a fixed model wall point write $y=rT_p+nN_p$, so $n$ is positive outwards. Put $c=Z^{-10}$, $\beta_l=\sqrt{1-l^2}$ and let $\eta$ be the even cutoff equal to $1$ on $[-1,1]$ and to $0$ outside $[-2,2]$. Set
+\begin{equation}\label{eq:wedge}
+\begin{aligned}
+ Q(v,p,y)&=\eta\left(\frac{n}{c\br r}\right)
+   \frac1{2\pi}\int_{-1}^{1}\ee^{-\ii lr}g(v,p,l)\frac{\sin(n\beta_l)}{\beta_l}\dd l,\\
+ J&=(-\Delta_y-1)Q,\qquad k_\partial=\tfrac12\sgn(n)J .
+\end{aligned}
+\end{equation}
+The integral without the cutoff solves the Helmholtz equation. Thus $J$ is supported in $c\br r\le|n|\le2c\br r$; multiplication by $\sgn(n)$ creates no jump. Real $g$ gives $Q(-y)=-\overline{Q(y)}$ and $k_\partial(-y)=\overline{k_\partial(y)}$, without any parity requirement on $g$.
+
+We first justify decay, then compute the Fourier value. On the support in $l$, $\beta_l\ge Z^{-3}$. For $|r|\ge2$ and $|n|\le2c\br r$,
+\[
+ |\partial_l(-lr\pm n\beta_l)|\ge |r|(1-3Z^{-7})>|r|/2 .
+\]
+Differentiate first in the adapted coordinates. Derivatives in $y$ of the plane waves give bounded frequency factors, and derivatives of $\eta$ cost fixed powers of $Z$. Rotations of the frame cost at most one factor $\br y$ per derivative. After these differentiations, integrate by parts $120$ times in $l$ with the phase divided by $|r|$. There are no endpoint terms. With $40$ powers allowed for coordinate losses this gives at least $80$ powers of decay, since $\br r\ge\br y/2$ on the wedge. For $|r|<2$ use absolute integration. In particular the derivatives of $Q,J,k_\partial$ up to total order $35$ in time, wall coordinate and $y$ are bounded by $Z^{10^{1000}}\br y^{-70}$.
+
+For $e=\exp(\ii y\cdot\xi)$, $|\xi|=1$, integrate $eJ$ separately over the two half-planes. The Green integrand is $Q\partial_\nu e-e\partial_\nu Q$. At $n=0$ we have $Q=0$ and $\partial_n Q=(2\pi)^{-1}\int\ee^{-\ii lr}g(l)\dd l$. The upper half-plane has outward derivative $-\partial_n$, the lower $+\partial_n$. Fourier inversion in $r$ therefore gives, in that order,
+\[
+ \int_{n>0} eJ\dd y=g(\xi\cdot T_p),\qquad
+ \int_{n<0} eJ\dd y=-g(\xi\cdot T_p),\qquad
+ \widehat k_\partial(\xi)=g(\xi\cdot T_p).
+\]
+This computation uses only the unit frequency circle. It fixes both the sign and the factor $1/2$ in \eqref{eq:wedge}.
+
+\subsection{Extending the test and correcting it on the actual wall}\label{sec:correction}
+In the model normal coordinates $x=p+d_x N_p$ extend $k_\partial$ at fixed ambient $y$ by multiplying it by $\psi(d_x)$, where $\psi=1$ on $[-1/8,1/8]$ and $\psi=0$ for $|d_x|\ge1/4$. Call this $k_1$, extended by zero away from the tube. In the disk $p=x/|x|$ and the entire frame is constant on a normal segment. Add to $k_1$ the inverse Fourier transform in $\xi$ of
+\begin{equation}\label{eq:extend}
+ \zeta(|\xi|)\left[a(v,x,\xi/|\xi|)-\widehat k_1(v,x,\xi/|\xi|)\right],
+\end{equation}
+where $\zeta=1$ on $[3/4,5/4]$ and vanishes outside $[1/2,2]$. The result $k$ has $\widehat k=a$ on the unit circle and $k(v,p,\cdot)=k_\partial(v,p,\cdot)$, since the bracket vanishes identically at the model wall. Also $k(v,x,-y)=\overline{k(v,x,y)}$. Integrating by parts $25$ times in inverse Fourier transformation gives, for up to three $(v,x)$ and ten $y$ derivatives together, the bound $Z^{10^{1500}}\br y^{-20}$.
+
+Although $k_1(v,p_*,y)=k_1(v,p,y)$, the added term need not vanish at $p_*$. Use instead
+\[
+ \widetilde k(v,x,y)=k(v,x,y)-\psi(d_x)\big[k(v,p_*,y)-k(v,p,y)\big]
+\]
+in the tube, and $k$ elsewhere. In the flat case the correction is zero well before the graph ends. Both points lie in the plateau of $\psi$, so $\widetilde k(v,p_*,y)=k_\partial(v,p,y)$ exactly. Indeed the bracket equals
+\[
+ d(p)\int_0^1 N_p\cdot\nabla_x k(v,p+u d(p)N_p,y)\dd u .
+\]
+One tangential derivative uses only $d'$, $d\partial_T N_p$ and the first two model derivatives. Hence $\widetilde k-k$ and its first $(v,x)$ derivatives, also after up to ten $y$ derivatives, are bounded by $\sigma Z^{10^{1600}}\br y^{-20}$. Indeed the $y$ derivatives pass inside the same integral at fixed ambient $y$. No second derivative of the actual graph occurs. A residual error of this size \emph{on the wall} would instead be multiplied by $h^{-1/2}$ when taking a trace.
+
+\subsection{Two trace bounds for the corrected kernel}\label{sec:traces}
+Let $w=\ee^{-\ii\alpha\Pp}u$, with $\alpha$ of either sign, and put $f_w=(-h^2\Delta-1)w$, $g_w=h\partial_\nu w$. We have
+\begin{equation}\label{eq:rellich}
+ \|w\|_2\le1,\qquad \|h\nabla w\|_2\le2,\qquad
+ \|f_w\|_2\le hZ^{200},\qquad \|g_w\|_{L^2(\partial V)}\le Z^{300} .
+\end{equation}
+Indeed $(-h^2\Delta-1)u=\ee^{\ii s\theta\cdot x}(-h^2\Delta\chi-2\ii h\theta\cdot\nabla\chi)$, and propagation is unitary and commutes with $\Pp^2$. For $Y=(x-o)/R$ one has $Y\cdot\nu\ge.9$ by the supporting-line inequality. Integration against $2Y\cdot\nabla\bar w$ gives
+\[
+ 2\Re\int_V f_w Y\cdot\nabla\bar w\dd x
+ =\frac{2}{R}\|w\|_2^2-\int_{\partial V}Y\cdot\nu\,|g_w|^2\dd S .
+\]
+The interior gradient coefficient is $2/R-\Div Y=0$ and the boundary gradient is purely normal. This proves the last estimate uniformly in $R$. The identities are legitimate for the smooth domains under consideration by Dirichlet regularity, or by approximation by finite spectral sums. In distributions on $\R^2$,
+\begin{equation}\label{eq:source}
+ (-h^2\Delta-1)w^0=f_w^0+h g_w\dd S .
+\end{equation}
+In fact $\nabla w^0=(\nabla w)^0$, and the divergence of the last vector field has surface term $-\partial_\nu w\dd S$.
+
+Here and below the kernel $h^{-2}\br{(x'-x)/h}^{-6}$ has Schur bounds $10^3$ between volume spaces, $10^3h^{-1/2}$ between boundary and volume, and $10^3/h$ between boundary spaces. To see this, boundary length in any radius-$r$ ball is at most $2\pi r$ by intersecting the convex set with the ball and using perimeter monotonicity. The latter follows from the planar projection formula $L=\int_0^\pi \mathrm{width}(\theta)\dd\theta$: integrating the absolute projection of a unit tangent gives $2$, while the total variation of each projection around a convex curve is twice its width. Sum over the ball of radius $h$ and the shells with radii $2^jh,2^{j+1}h$, $j\ge0$. In dimension $d=1,2$ the integral is bounded by $2\pi h^{d-2}(1+2^d/(1-2^{d-6}))$. Taking the geometric mean of the row and column bounds gives the asserted norms.
+
+Fix an active actual wall point $x=p_*$. For $n\ge c\br r$ we have $\nu_x\cdot y\ge n-\sigma |y|>0$. Convexity puts $x+hy$ outside $V$ on this entire wedge, however far it extends. Thus the positive wedge makes no contribution, and $A_{\widetilde k}w(x)=-\tfrac12\int J(v,p,y)w^0(x+hy)\dd y$. Move $-\Delta_y-1$ from $Q$ and use \eqref{eq:source}. With $y=(x'-x)/h$ the result is exactly
+\begin{equation}\label{eq:wallpair}
+\begin{aligned}
+ A_{\widetilde k}w(x)={}&-\tfrac12\int_V h^{-2}Q(v,p,y)f_w(x')\dd x'\\
+ &-\tfrac h2\int_{\partial V} h^{-2}Q(v,p,y)g_w(x')\dd S' .
+\end{aligned}
+\end{equation}
+The same $h^{-2}$ comes from the scaled test function in both integrals; the explicit $h$ in the second is the coefficient in \eqref{eq:source}.
+
+If both $x,x'$ lie on the actual wall, then
+\begin{equation}\label{eq:chord}
+ |n|=|N_p\cdot y|\le10(\sigma+h|y|)|y| .
+\end{equation}
+Indeed $\nu_x\cdot y\le0\le\nu_{x'}\cdot y$. In the disk, model normals at the two projections differ by at most $4|x'-x|$; in the plane they coincide on the chart. Beyond that chart $h|y|\ge1$ and the bound is automatic. Since $Q(r,0)=0$, integrate $\partial_n Q$ along the normal segment from $0$ to $n$. Wherever $Q$ can be nonzero we have $\br r\ge\br y/2$ throughout the segment. Consequently the boundary-to-boundary kernel gains the factor $(\sigma+h)\br y^2$ against the decay bound, with constant at most $10\cdot2^{70}$ before absorption in the exponent. This gain is used only after moving the Helmholtz operator.
+
+The adjoint kernel in left coordinates is $\overline{\widetilde k(v,x+hy,-y)}$. For $x,x+hy\in\overline V$ it differs from $\widetilde k(v,x,y)$ by at most $h|y|$ times the first spatial derivative bound, by symmetry and convexity of the segment. This comparison also covers wall points where the left kernel vanishes. By \eqref{eq:rellich}--\eqref{eq:chord} and the Schur estimates, writing $T=A_{\widetilde k}$, we obtain
+\begin{equation}\label{eq:traces}
+ \|Tw\|_{L^2(\partial V)}+\|T^*w\|_{L^2(\partial V)}
+ \le Z^{10^{1800}}(\sqrt h+\sigma).
+\end{equation}
+In order, the volume source costs $h^{-1/2}h$, the single layer costs $h^{-1}h(\sigma+h)$, and the adjoint difference costs $h^{-1/2}h$, apart from the stated powers of $Z$.
+
+\subsection{The commutator and the factor vanishing on the circle}\label{sec:comm}
+Set $w=\ee^{-\ii v\Pp}u$ and $w'=\ee^{-\ii(v-t)\Pp}u$, the prime here denoting a second vector. Differentiate $\ip{Tw}{w'}$. Besides $\ip{\dot T w}{w'}$ this gives $\ii(\ip{Tw}{\Pp w'}-\ip{T\Pp w}{w'})$. On the two propagated vectors, replace $\Pp$ by $(h^2\Pp^2+1)/(2h)$. The identity
+\[
+ (h^2p^2+1)/(2h)-p=h(p-s)^2/2
+\]
+and the spectral moment in Lemma~\ref{lem:band} bound each vector error by $hZ^{110}/2$. We never apply $\Pp^2$ to $Tw$. The constants cancel. Passing to zero extensions in the two Laplacians by \eqref{eq:source} leaves the surface term
+\[
+ \frac{\ii}{2}\left(\ip{g_w}{T^*w'}_{\partial V}-\ip{Tw}{g_{w'}}_{\partial V}\right),
+\]
+controlled by \eqref{eq:rellich} and \eqref{eq:traces}. Write $U_1=w^0(x+hy)$ and $U_2=\overline{(w')^0}(x)$. With $y$ fixed, integrate by parts in $x$, moving the two points simultaneously. The terms containing $\nabla U_1\cdot\nabla U_2$ cancel, leaving
+\begin{equation}\label{eq:comm}
+ \frac{\ii h}{2}\iint \nabla_x\widetilde k\cdot
+        (U_1\nabla_x U_2-U_2\nabla_x U_1)\dd x\dd y .
+\end{equation}
+This is a weak integration by parts between $H^1$ zero extensions. Equivalently one can first extend the kernel across the smooth boundary locally in $C^1$ and regularize the vectors. The integrals use only its values and derivatives on the closed domain.
+
+Estimate the contribution of $\widetilde k-k$ in \eqref{eq:comm} and in the time derivative directly, using its first derivative bound, Schur and $\|h\nabla w\|,\|h\nabla w'\|\le2$. The cost is at most $\sigma Z^{10^{1800}}$. Only for the \emph{model} kernel $k$ integrate again, moving $\nabla U_2$ off the second vector. This gives $-\ii h A_{\Delta_x k}/2$ and the integrand $-\ii h\nabla_x k\cdot\nabla_x U_1\,U_2$. Since $h\nabla_x U_1=\nabla_y U_1$, integration by parts in $y$ and addition of the time derivative give the principal kernel
+\[
+ C=\partial_v k+\ii\Div_y\nabla_x k,\qquad
+ \widehat C(v,x,\xi)=(\partial_v+\xi\cdot\nabla_x)\widehat k(v,x,\xi).
+\]
+It vanishes in Fourier variables on $|\xi|=1$ by \eqref{eq:transport} and \eqref{eq:extend}.
+
+Let $q_1=\widehat C/(|\xi|^2-1)$. For $3/4\le r=|\xi|\le5/4$, $\omega=\xi/r$, this is
+\[
+ \frac1{1+r}\int_0^1 \omega\cdot\nabla_\xi\widehat C(v,x,(1+u(r-1))\omega)\dd u .
+\]
+Elsewhere use direct division. Moments through order seven and six integrations by parts in $y$ bound the derivatives of $\widehat C$ through order seven by a constant times $\br\xi^{-6}$. The derivatives of $q_1$ through order six thus decay as $\br\xi^{-8}$ at infinity, with no polar coordinates needed at zero. Six integrations by parts in the inverse transform give $|Q_1|\le Z^{10^{2100}}\br y^{-6}$ for $Q_1=\F^{-1}q_1$; two $y$ derivatives are also permitted by the decay in $\xi$. Now \eqref{eq:source} gives
+\[
+ A_C w=A_{Q_1}(f_w^0+h g_w\dd S),\qquad
+ \|A_C w\|_{L^2(V)}\le Z^{10^{2200}}\sqrt h .
+\]
+Here $A_{Q_1}$ acts on measures using the scaled kernel as in \eqref{eq:wallpair}. The surface source costs $h\cdot h^{-1/2}$ even in this step.
+
+At $v=0$ replace $Tu$ by $a(0,x,\theta)u$; at $v=t$ move $T$ to the second slot and replace $T^*u$ by $a(t,x,\theta)u$. For example, subtracting $\widehat k(v,x,\theta)u$ from $A_k u$ leaves
+\[
+ \ee^{\ii s\theta\cdot x}\int k(v,x,y)\ee^{\ii y\cdot\theta}
+     \big(\chi(x+hy)-\chi(x)\big)\dd y .
+\]
+Use $\|\chi(\cdot+hy)-\chi\|_2\le h|y|\|\nabla\chi\|_2$, the adjoint difference and the correction estimate. Each endpoint replacement thus costs at most $Z^{10^{2300}}(h+\sigma)$ in volume norm. The endpoints are zero and the desired autocorrelation up to these errors. The bounds for the generator substitution, the surface pairing, the correction, the model Laplacian and the principal kernel give in sum
+\[
+ \left|\frac{\mathrm d}{\mathrm d v}\ip{Tw}{w'}\right|
+ \le Z^{10^{2300}}(\sqrt h+\sigma).
+\]
+Integrate in $v$ over length at most $Z$. Since $(2+Z)Z^{10^{2300}}<Z^B$, this gives \eqref{eq:prop}. In free space simply take $k_1=0$ in \eqref{eq:extend}, omit the correction and all boundary terms, and repeat the volume argument. This proves Lemma~\ref{lem:transport}.\hfill$\square$
+
+\subsection{Explicit derivative bounds}\label{sec:jets}
+We detail the intentionally generous accounting behind the kernel estimates, including the two tests constructed below. Write a bound as $Z^p$, $p\ge10$. Retain Taylor coefficients through the order required (at most $250$, and at most $165$ on the input $g$) in at most $12$ variables, with derivatives divided by multi-index factorials. The product
+\[
+ 250!\binom{262}{12}122^{122}2^{120}<X_0
+\]
+covers conversion, coefficient counts and the integration-by-parts multiplicities used below. The inverse normalization of $S_0$ is $1001\binom{1000}{500}\le1001\,4^{500}$. Expanding the integrand gives the derivative bound $1001\,4^{500}2^{500}1000^{250}<10^{5000}$ through order $250$. For the first four derivatives, the product rule and $w(1-w)\le1/4$ instead give $1001\,4^3 2^3 500^3<10^{40}$.
+
+One layer of additions, multiplications, sums of at most $Z^{10}$ terms, or composition with a function whose required derivatives obey the same bound may replace $p$ by $10^4p$. Indeed the sum of absolute Taylor coefficients under substitution is bounded by $Z^{p+1}(1+12Z^{p+1})^{250}$ before conversion back to derivatives. Reciprocals and positive square roots of quantities of modulus at least $Z^{-p}$ obey the same rule by expansion about the constant coefficient: the reciprocal uses at most $251$ inverse factors. Trigonometric functions need no loss beyond this rule, and for $\arccos b$ use its derivative $-(1-b^2)^{-1/2}$. Factor out indicated decay or polynomial growth in the unbounded variables before applying the rule.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Operation & Initial $\log_{10}p$ & Layers & Allowed $\log_{10}p$\\
+\midrule
+Transported tests and their wall values &20&60&500\\
+Wedge and its derivatives &500&60&1000\\
+Normal extension and \eqref{eq:extend} &1000&40&1500\\
+Circle division and inverse transform &1500&40&2100\\
+Schur bounds, pairings and endpoints &2100&40&2400\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here are details on counting the layers. For the tests below, normalization, dot products, the two roots and angle, multiplication by $2j$ and a single rotation, translation, squared distances, cutoffs and summation are each obtained in at most six elementary layers per group. The wall parameterization adds a frame and the root $\sqrt{1-l^2}$ only away from grazing. The smallest cutoff widths, squared radii and nonzero root arguments in those formulas exceed $Z^{-10^{20}}$. There are at most $Z^{10}$ summands; the rotation is not composed $j$ times.
+
+In the wedge, first take the adapted-coordinate derivatives of the plane waves, leaving the oscillatory factors intact. The unit frame, $\beta_l$, cutoff argument, amplitudes and inverse normalized phase derivative each use fewer than ten layers. The ratios $n/|r|$ and $\br r/|r|$ are bounded on the differentiated support when $|r|\ge2$; the normalized phase derivative is bounded away from zero by $1/2$. The $120$ integrations use the expansion of $f\mapsto-\partial_l(f/\phi')$ for the normalized phase $\phi$. Each term has at most $121$ differentiated factors (including the initial amplitude), with at most $122^{122}$ terms. This is a product estimate, not $120$ nested compositions. The total derivative order including parameters is below $165$; the frame losses were already removed as $\br y^{40}$. The bound for $g$ through order $200$ suffices.
+
+For the third row use the model projection, frame, cutoff, Fourier integral and radial projection on an annulus, subtraction, multiplication and inverse transform. On the disk tube $|x|\ge3/4$; the annulus has inner radius $1/2$ and area less than $20$. At most $30$ moments of the wall kernel are used. In particular, taking up to ten $y$ derivatives of the inverse transform in \eqref{eq:extend} multiplies the compactly supported integrand by a polynomial of degree at most ten; it does not cost additional moments. The correction and the trace estimate use only fixed products and sums after extracting $\sigma$ or $h$; multiplying $10^{1500}$ by $100$ already suffices for the correction. The fourth row starts again with the uncorrected kernel. The radial derivative average, the rational divisor away from the circle, and two Fourier integrations with their moments use fewer than $40$ layers. In all Fourier decay estimates integrate in the largest coordinate, costing at most $2^{120}$, and use $\int_{\R^2}\br y^{-6}\dd y<10$. Fixed products and sums in each row are covered by a further multiplier $10^6$ on $p$ beyond $10^{4\,\mathrm{layers}}$; each resulting exponent lies below the listed cap. In particular $4\cdot10^{2400}<B$ covers addition of the estimates and the time integration. None of these bounds uses curvature of the actual wall.
+
+\section{Neumann transport by double-layer pairing}\label{sec:neumann}
+
+For Neumann data the zero extension has a jump. The boundary source now acts on a derivative of a kernel. In particular the vanishing of $Q$ on the tangent line, used in \eqref{eq:wallpair}, is no longer enough. We will compare the resulting boundary pairing, after averaging, with one having a frequency filter on \emph{each} of its two arguments.
+
+\subsection{The averaged assertion and the distributional source}
+Use the same smooth convex domain and model chart as in Section~\ref{sec:wall}, denoting the enclosing radius there by $R_0\ge1$. Now $\Pp=\sqrt{-\Delta_N}$. At a fixed center use a single $\chi$ as in Lemma~\ref{lem:band}, independent of $s,\theta$. Write
+\[
+ R=Z^{B/100},\qquad \BC=Z^{10^{2700}},\qquad D_1=Z^{2000},\qquad
+ \dd\mu=\one_{|s-F|\le D_1}\dd s\dd\theta .
+\]
+The full measure is $4\pi D_1$; write $\mu_G$ for the restriction to $\theta\in G$. We assume $A\ge1$, $F\ge R^{1000}$, $h=1/s$ and $h,\sigma\le R^{-1000}=Z^{-10B}$ throughout the band. All these hypotheses hold in the applications. The active wall $\act$ is the whole boundary for the disk model and the part $|x|\le A+20$ for the plane model. Its length is at most $10^3(A+20)$ by convexity. The notation $\lc$ allows a factor $\BC$, with the total loss accounted for below. In particular this notation cannot absorb any power of $F$ or the perimeter of a dilated body.
+
+\begin{lemma}[Averaged Neumann transport]\label{lem:nt}
+Fix $0\le t\le A\le Z$. Suppose that for the packets in $\mu_G$ there are measurably chosen tests satisfying the transport equation, support, derivative and endpoint hypotheses of Lemma~\ref{lem:transport}. Then
+\[
+ \int |\ip{\ee^{-\ii t\Pp}u}{u}|\dd\mu_G
+ \le \BC^{10^4}(R^{-2}+\sigma).
+\]
+The right side is less than $Z^{-5000}/2$.
+\end{lemma}
+
+We prove the lemma in this section. For fixed $\alpha\in\R$ put $w=\ee^{-\ii\alpha\Pp}u$, $t_w=w|_{\partial V}$, $L_h=-h^2\Delta-1$ and $f_w=L_hw$ in $V$. For zero extension, testing first against a vector field and then against a scalar gives
+\begin{equation*}\tag{N1}\label{eq:N1}
+ \nabla w^0=(\nabla w)^0-\nu t_w\dd S,\qquad
+ L_hw^0=f_w^0+h^2\Div(\nu t_w\dd S).
+\end{equation*}
+The ordinary normal derivative term vanishes because $\partial_\nu w=0$. The interior support of $u$, the spectral moment in Lemma~\ref{lem:band} and unitarity give
+\[
+ \|w\|_2\le1,\qquad \|(\Pp-s)^2w\|_2\le Z^{110},\qquad
+ \|f_w\|_2\le hZ^{200},\qquad \|h\nabla w\|_2\le2 .
+\]
+With $Y=(x-o)/R_0$, integration of $\Div(Y|w|^2)$ gives
+\[
+ .9\|t_w\|_2^2\le (2/R_0)\|w\|_2^2+2\|w\|_2\|\nabla w\|_2\le2+4/h,
+ \qquad \|t_w\|_2^2\le10/h .
+\]
+We use this coarse trace bound only when other factors compensate for it.
+
+In fact no uniform unweighted trace bound follows just from normalization and the residual. For the first Neumann root $z_m$ of order $m>0$ on the disk, the squared trace norm of the normalized mode is $2/(1-m^2/z_m^2)$. To see this, differentiate $[x^2J_m'(x)^2+(x^2-m^2)J_m(x)^2]/2$ to obtain $xJ_m(x)^2$, and evaluate at $z_m$. A radial test increasing linearly from zero to one in the outer strip of width $m^{-2/3}$, zero elsewhere, has radial energy quotient $O(m^{4/3})$ and angular quotient at most $m^2(1-m^{-2/3})^{-2}$ for $m\ge2$. Thus $m^2<z_m^2\le m^2+O(m^{4/3})$ and the trace norm grows at least as $m^{1/3}$. This example concerns individual modes, not the packet average.
+
+\subsection{A local comparison of Neumann cosines}\label{sec:shear}
+Work temporarily at unit frequency. On a smooth convex body of enclosing radius at least one and inner-to-outer ratio at least $.9$, a unit $L^2$ vector in the spectral subspace $\Pp\le2$ has gradient bounded by $10^{30}$, up to the wall. Indeed for a Neumann heat solution $v$ the quantity $J=t|\nabla v|^2+|v|^2/2$ satisfies
+\[
+ (\partial_t-\Delta)J=-2t|\nabla^2v|^2,\qquad
+ \partial_\nu J=-2t\,\mathrm{II}(\nabla_T v,\nabla_T\bar v)\le0 .
+\]
+Here $\mathrm{II}(X,Y)=\ip{\nabla_X\nu}{Y}$ on real tangent vectors, extended bilinearly; the boundary formula follows by tangentially differentiating $\partial_\nu v=0$. The maximum principle gives $\|\nabla v(t)\|_\infty\le(2t)^{-1/2}\|v(0)\|_\infty$. Apply the heat operator for one unit of time to the inverse heat image of the spectral vector, of norm at most $\ee^4$. The first half unit maps $L^2$ to $L^\infty$ with norm at most $2\ee\,10^5$ by Section~\ref{sec:nash}; use the gradient estimate on the second half. All data here may be taken to be finite spectral sums. Curvature has entered only through its sign. On the half-plane the same crude bounds follow directly by even reflection and Fourier integration over $|\xi|\le2$.
+
+Suppose a portion of the wall is a graph with the interior above it and slope $|\phi'|\le\epsilon\le1/10$. Extend the graph with the same Lipschitz bound to the whole line. The map $(p,z)\mapsto(p,z+\phi(p))$ has Jacobian one. The pulled-back Neumann form on the half-plane has matrix
+\[
+ M=\begin{pmatrix}1&-\phi'\\-\phi'&1+|\phi'|^2\end{pmatrix},\qquad
+ \|M-I\|\le4\epsilon,\qquad M\ge I/4.
+\]
+Denote its wave-number operator by $\Pp_g$, and the flat one by $\Pp_+$. A margin of $4T+4$ around the test support in the graph chart suffices to identify the actual cosine matrix element with the graph one for $|t|\le T$: return to physical space, where the two problems are identical in the propagation neighborhood. The shear and its inverse have Lipschitz constants below two.
+
+At any center $x$ in the closed half-plane restrict $(1-|\cdot-x|/a)_+$ to the half-plane and normalize to integral one, obtaining $\psi$, $0<a\le1$. Before normalization the integral is at least $\pi a^2/6$, so $\|\psi\|_2\le10/a$ and $\|\nabla\psi\|_2\le100/a^2$. Then
+\begin{equation*}\tag{N2}\label{eq:N2}
+ \big|\ip{(\cos(t\Pp_g)-\cos(t\Pp_+))\psi}{\psi}\big|
+ \le 10^5\epsilon |t|a^{-3} .
+\end{equation*}
+For $t\ge0$ set $u_v=\cos(v\Pp_g)\psi$ and $v_*=\sin((t-v)\Pp_+)\psi/\Pp_+$ with the continuous value at frequency zero. Differentiate $\ip{\partial_v u_v}{v_*}-\ip{u_v}{\partial_v v_*}$ and integrate from $0$ to $t$. The result before absolute values is the integral of the form difference $I-M$ on $\nabla u_v,\nabla v_*$. The gradient norms are at most $2\|\nabla\psi\|_2$ and $\|\psi\|_2$ by form comparison and spectral calculus. This weak wave identity uses the common form domain $H^1$: one can cut off the two spectral expansions separately and pass in the energy norms. No boundary condition on $\psi$ in the operator domain is required. Evenness covers negative $t$.
+
+For frequencies at most two, replacing evaluation by this average changes the evaluation functional in norm by at most $10^{31}a$. Indeed, in the actual convex body the pushed-forward support is within $2a$ of the evaluation point and we can integrate the gradient along straight segments; the flat case is the same. We use the gradient estimate on the true domain, not on the extended graph, which need not be convex.
+
+\subsection{A small spectral window and the order of averaging}\label{sec:window}
+Dilate $V$ by $F$ and put $T=R^{10}$ and $a=R^{-3}$. At every active wall point the radius-$10T$ ball in the dilated coordinates admits the preceding comparison with slope at most $R^{-980}$. Indeed the normal variation there is at most $2\sigma+100T/F$ by the Lipschitz model projection in the disk and the constant model normal in the plane. In the flat case $10T/F<1$ leaves room in the prescribed chart. In either case projection onto the tangent at the center is strictly monotone on the local arc, with derivative greater than $.9$; it covers the required interval before the arc exits the ball. A second sheet cannot occur: the disk boundary is a radial graph with small slope on this scale, and the plane chart is a single graph. Equivalently, use the arc-to-chord bound of Section~\ref{sec:geometry} to join nearby points along the chart. Rotating to this tangent gives the stated slope, since $F\ge R^{1000}$.
+
+For $S$ as in Section~\ref{sec:sinc}, the even function
+\[
+ \Psi_T(p)=2\sum_{\pm} S\big(T(p\pm1)/4\big)^4
+\]
+majorizes the indicator of $|p-1|\le T^{-1}$, since $2(1-1/96)^4>1$. Its Fourier transform is supported in $[-T,T]$ and $\int|t\widehat\Psi_T(t)|\dd t\le8\pi T<100T$: each unshifted fourth power has nonnegative transform, a fourfold interval convolution of mass $2\pi$, and shifts only introduce phases. By even reflection the half-plane frequency density kernel at frequency $p$ has absolute value at most $p/\pi$ (twice the free circle measure with Fourier normalization). This bound persists for a nonnegative average of mass one in each variable. Thus $\ip{\Psi_T(\Pp_+)\psi}{\psi}\le10^5/T$ by substituting $v=T(p\pm1)/4$, $p\le1+4|v|/T$ and using $|S(v)|^4\le\min(1,|v|^{-4})$.
+
+Let $\Pi=\one_{|\Pp/F-1|\le R^{-10}}$ in the original units. In the dilated coordinates, majorize the squared norm of the \emph{averaging} functional on that window by the $\Psi_T$ matrix element. Apply \eqref{eq:N2} by Fourier inversion. Only on the window itself pass from the average to evaluation; there is no claim that $\Psi_T$ has compact spectral support. On returning to the original area units we get
+\[
+ F^{-2}\Pi(x,x)\le 2(10^5/T+10^7 R^{-980}T a^{-3})+2\cdot10^{62}a^2<R^{-5} .
+\]
+The three exponents of $R$ are $-10,-961,-6$.
+
+At fixed $x\in\act$ and fixed $\alpha$, evaluation after $\Pi\ee^{-\ii\alpha\Pp}$ has a Riesz vector of squared norm $\Pi(x,x)$ independent of $s,\theta$. Multiply that vector by $\chi$, extend by zero, and apply plane Plancherel with $s\ge F/2$. It follows that
+\[
+ \int |t_{\Pi w}(x)|^2\dd\mu
+ \le 2(2\pi)^2 F^{-1}\|\chi\|_\infty^2\Pi(x,x)
+ \le 8\pi^2 Z^{220}F R^{-5} .
+\]
+Here $\|\chi\|_\infty\le Z^{110}$ follows by Fourier Cauchy--Schwarz with weight $(1+|\xi|^2)^{-1}$. Off the window, $D_1/F\le R^{-10}/2$ gives
+\[
+ 1+(p/F)^2\le20 R^{20}(p-s)^2/F^2;
+\]
+use $|p-s|\ge FR^{-10}/2$ up to $2F$ and $|p-s|\ge p/4$ beyond. From \eqref{eq:density}, splitting at $F$ and into dyadic shells thereafter, the squared evaluation norm of $(1+(\Pp/F)^2)^{-1}$ is bounded by $10^{30}F^2(1+4\sum_{j\ge0}4^{-j})$. These bounds hold at the wall by continuity on smooth domains, and the shell estimate gives uniform convergence of the evaluation series. The off-window point value is therefore at most $10^{19}Z^{110}R^{20}/F$ by the spectral moment. Squaring, multiplying by $4\pi D_1$ and adding twice each bound gives
+\begin{equation*}\tag{N3}\label{eq:N3}
+ \boxed{\displaystyle\sup_{x\in\act}\int |t_w(x)|^2\dd\mu\le F R^{-4}.}
+\end{equation*}
+The estimate is uniform in the fixed time, not an integral of a maximal function in space or time.
+
+\subsection{The odd and even auxiliary solutions}
+Denote the sine solution in \eqref{eq:wedge} by $Q_s$ and the corresponding corrected operator by $T_s=A_{\widetilde k}$. Here and below the subscript $s$ on a kernel means sine. For the cosine solution let $d=Z^{-5}$, and let $b(l)$ be one through $|l|=1-d/2$ and zero from $|l|=1-d/4$ onwards. Use $\chi_0=1$ in the disk model; in the plane use a wall cutoff equal to one up to $|p|=A+9$ and zero from $A+12$ onwards. Use the switches of Section~\ref{sec:wall}. With $y=rT_p+nN_p$, $c=Z^{-10}$ and $\beta_l=\sqrt{1-l^2}$ as before, put
+\[
+ Q_c(p,y)=\eta\left(\frac{n}{c\br r}\right)\frac{1}{2\pi}
+ \int_{-1}^1\ee^{-\ii lr}\chi_0(p)^2 b(l)^2\cos(n\beta_l)\dd l .
+\]
+Set $J_Q=(-\Delta_y-1)Q$ and use $\sgn(n)J_Q/2$ for the wall kernel in both cases. For $T_c$ only extend this kernel along model normals with the cutoff $\psi(d_x)$ from Section~\ref{sec:correction}; no unit-circle interpolation is needed. Both kernels at $p_*$ are thus exactly the prescribed wall kernels. Since $\beta_l\ge Z^{-3}$ on both supports, the proof of decay in Section~\ref{sec:wedge} applies unchanged. In particular $J_Q$ vanishes on a neighborhood of $n=0$, so no derivative of the sign produces a singular term.
+
+The sine and cosine amplitudes satisfy $Q_s(-y)=-\overline{Q_s(y)}$ and $Q_c(-y)=\overline{Q_c(y)}$. Multiplication by the sign and the real symbol extension for the sine kernel give the fixed-base-point identities
+\[
+ \overline{k(x,-y)}=e_k k(x,y),\qquad e_s=+1,\quad e_c=-1 .
+\]
+Here $k$ temporarily denotes either full left kernel. In particular the second identity is \emph{not} skew-adjointness of the variable-coefficient operator $T_c$.
+
+\subsection{Two Green identities and the sign of the double layer}\label{sec:green}
+For another propagated vector $w'$ at a fixed time, use the two independent variables $x,q$ in $K_h(x,q)=h^{-2}k(x,(q-x)/h)$. All inner products are linear in the first argument. Green's formula gives
+\[
+ \ip{Tw}{L_hw'}=\ip{L_hTw}{w'}+h^2\ip{\partial_\nu Tw}{t_{w'}}_{\partial V}.
+\]
+In the second term of the commutator apply the conjugate formula to $T^*w'$ and subtract the whole result. Derivatives at fixed $q$ act by $\partial_x-h^{-1}\partial_y$, those at fixed $x$ by $h^{-1}\partial_y$. The two pure $\Delta_y$ terms cancel. Consequently
+\begin{equation*}\tag{N4}\label{eq:N4}
+\begin{aligned}
+ \mathcal D_T&:=h^{-1}\big(\ip{Tw}{L_hw'}-\ip{TL_hw}{w'}\big)\\
+ &=\ip{A_{-h\Delta_x k+2\Div_y\nabla_x k}w}{w'}
+  +\ip{h\partial_\nu Tw}{t_{w'}}_{\partial V}
+  -\ip{t_w}{h\partial_\nu T^*w'}_{\partial V} .
+\end{aligned}
+\end{equation*}
+Green's formula here uses the interior differential expression on $Tw$ and $T^*w'$, not membership of these vectors in the Neumann operator domain. It may first be used on a fixed smooth body with finite spectral data, then by graph-norm approximation.
+
+For the correction $e=\widetilde k-k_{\rm model}$ of Section~\ref{sec:correction} the term $-h\Delta_x e$ must be handled without a uniform second derivative bound. Write
+\[
+ \Delta_x e=(\partial_x|_q)\cdot\nabla_x e+h^{-1}\Div_y\nabla_x e.
+\]
+One integration by parts in $x$ at fixed $q$ leaves the volume terms with $h\nabla_x e\cdot\nabla\bar w'$ and one copy of $\Div_y\nabla_x e$ acting against $\bar w'$. The extra boundary term has kernel $-h\nu_x\cdot\nabla_x e$ with the common density $h^{-2}$. By the first derivative estimates and the volume-to-wall Schur bound of Section~\ref{sec:traces}, its cost is $\lc h\sigma h^{-1/2}\|t_{w'}\|_2\lc\sigma$. The two volume costs are also $\lc\sigma$. This integration concerns only the volume term of \eqref{eq:N4}; in its two original boundary terms the full corrected kernel must be used.
+
+At an output wall point $x$, suppressing $h^{-2}$, the kernel for $h\partial_\nu T$ is
+\[
+ h\nu_x\cdot\partial_x k(x,y)-\nu_x\cdot\partial_y k(x,y),
+ \qquad y=(q-x)/h .
+\]
+For $h\partial_\nu T^*$ it is $\nu_x\cdot\overline{(\partial_y k)(q,-y)}$. Replacing the first argument $q$ by $x$ in this last expression costs $\lc h|y|\br y^{-20}$ by the first derivative bound along the convex segment. The result is $-e_k\nu_x\cdot\partial_y k(x,y)$. This error and the explicit $h\partial_x k$ term have volume-to-wall norm $\lc\sqrt h$.
+
+On the positive wedge $n\ge c\br r$ one has $\nu_x\cdot y\ge n-\sigma|y|>0$. No point of $\overline V$ occurs there. On the remaining support $k=-J_Q/2$ at the wall, so the principal normal kernel is $+\nu_x\cdot\nabla_y J_Q/2$. Move $-\Delta_y-1$ onto the zero extension and use \eqref{eq:N1}. The result for the original operator is
+\begin{equation*}\tag{N5}\label{eq:N5}
+\begin{aligned}
+ H_Qw(x)&=\tfrac12\int_V h^{-2}\nu_x\cdot\nabla_y Q(p,y)f_w(q)\dd q+(G_Qt_w)(x),\\
+ G_Q(x,q)&=-\frac{1}{2h}\,\nu_x^{\mathsf T}(\nabla_y^2 Q)(p,(q-x)/h)\nu_q ,
+ \qquad q\in\partial V .
+\end{aligned}
+\end{equation*}
+The second kernel acts against $\dd S_q$ and is zero at inactive base points. Its factor is $-h^2 h^{-2}h^{-1}/2$: the minus sign comes from pairing the distributional divergence with the test, and $h^{-1}$ from the $q$ derivative. No derivative falls on $\nu_q$. For the adjoint the principal expression is $e_k H_Qw'$.
+
+The volume source in \eqref{eq:N5} has wall norm $\lc h^{-1/2}h=\sqrt h$ up to the indicated factor. For all such remainders the integral of the absolute pairing with a second trace is controlled using \eqref{eq:N3}:
+\begin{equation}\label{eq:acttrace}
+ \int\sqrt h\,\|t_{w'}\|_{L^2(\act)}\dd\mu
+ \le (8\pi D_1/F)^{1/2}\big(10^3(A+20)F R^{-4}\big)^{1/2}\lc R^{-2} .
+\end{equation}
+In the flat case outside $\act$ the left kernel vanishes and any contribution to the adjoint has physical separation at least one from the kernel support. Extracting $h^4$ from its decay before applying Schur and the coarse trace bound suffices, even after integration in $\mu$. No estimate uses the full dilated perimeter. Thus, subject to these errors, the boundary part of \eqref{eq:N4} is
+\begin{equation}\label{eq:pair}
+ \ip{G_Q t_w}{t_{w'}}-e_k\ip{t_w}{G_Q t_{w'}} .
+\end{equation}
+
+\subsection{Freezing and composing boundary kernels}\label{sec:freeze}
+In this subsection an error $E_h$ in a boundary operator is measured by
+\[
+ \int \big|\ip{E_h t_w}{t_{w'}}_{\partial V}\big|\dd\mu .
+\]
+The absolute value is outside the entire pairing and inside the packet integral. The estimates also hold on a restricted measurable set of packets. We do not estimate a small operator norm for the errors.
+
+Use true arclength $u_0$ modulo $L_V$, with position $x(u_0)$ and tangent $\tau_x$ oriented as the model tangent. Let $\Omega(u_0,l)$ denote the turning measure on the arc of radius $l$ about $u_0$, counting the circle at most once. The total turn is $2\pi$, hence Fubini gives
+\begin{equation*}\tag{N6}\label{eq:N6}
+ \int_0^{L_V}\Omega(u_0,l)\dd u_0\le4\pi l .
+\end{equation*}
+For $q=x(u_0+hr)$ and $|hr|<.01$, $\dd S_q=h\dd r$, and
+\[
+ \big|(q-x)/h-r\tau_x\big|\le |r|\Omega(u_0,h|r|),\qquad
+ |\nu_q-\nu_x|\le\Omega(u_0,h|r|).
+\]
+Replace the two quantities in \eqref{eq:N5} by $r\tau_x,\nu_x$. When the turn is less than $1/2$, the interpolating segment stays at distance at least $|r|/2$ from zero, so use a third derivative of $Q$. Otherwise bound both kernels separately, using that the chord is at least a tenth of the shorter arc length by Section~\ref{sec:geometry}. Thus the error in $hG_Q$ is $\lc\br r^{-10}\Omega(u_0,h|r|)$. For the complementary arc use the shorter representative: the chord is at least $.001$. By the kernel decay and the shell bound of Section~\ref{sec:traces}, its pairing costs $\lc h^3\|t_w\|_2\|t_{w'}\|_2$. The same estimate allows us to continue the frozen integral to the whole real line, using periodic translation of the trace. The integrated tail is $\lc F^{-2}$, with the band length included in the constant.
+
+Write the left quantization on the arclength circle as
+\[
+ D_h(b)f(u_0)=\int_{\R}\check b(u_0,r)f(u_0+hr)\dd r,\qquad
+ \check b(u_0,r)=\frac1{2\pi}\int_{\R}\ee^{-\ii r\lambda}b(u_0,\lambda)\dd\lambda .
+\]
+Here $\lambda$ is a tangential frequency. The frozen operator is $D_h(m_Q)$ with
+\[
+ \check m_Q(u_0,r)=-\tfrac12\nu_x^{\mathsf T}(\nabla_y^2Q)(p,r\tau_x)\nu_x .
+\]
+The symbols used below have support in $|\lambda|<1$. Their $\lambda$ derivatives of orders zero through twelve, also with one further derivative in the model point or frame \emph{parameters}, are $\lc1$; we verify this below. Therefore the inverse kernels and their parameter derivatives are $\lc\br r^{-12}$. A shift of the base point by arclength $l$ changes a kernel by at most
+\[
+ \BC\br r^{-12}\big(|l|+\Omega(u_0,|l|)\big).
+\]
+Indeed the model projection is Lipschitz and the change of the true frame is bounded by the turn. For nearby points use the model point and the signed angle of the true frame relative to the model as parameters. The angle changes by at most the turn plus the change of the model angle. Interpolation between the two small relative angles stays in the same near-alignment range. One may use the trivial estimate for turn exceeding $1/2$ or $|l|\ge1$. In the flat chart extend by zero in the unused margin. This argument does not differentiate the actual normal with respect to arclength.
+
+The adjoint has kernel $\overline{\check b(u_0+hr,-r)}$. In products of at most three such operators, including adjoints, write out the integrals in the successive translations $hr_j$. Move their base points back to $u_0$ one at a time. Ordinary convolution then gives the single left quantization of the product, with conjugates for adjoints. We claim that both this operation and replacing $G_Q$ by $D_h(m_Q)$ cost $\lc R^{-4}$ in the above absolute pairing integral.
+
+To prove the claim put $D'=1+\sum_j|r_j|$. For $D'>F/1000$ at least one factor is in a tail. Translation is unitary and the integral of the product of the decay factors on this set is $\lc F^{-9}$; the coarse trace bound gives integrated cost $\lc D_1 F F^{-9}$. In the remaining part, use the kernel differences just proved, $h\le2/F$, and the triangle inequality. The common bound, up to the allowed constant, is
+\begin{equation}\label{eq:shift}
+\begin{aligned}
+ &\int\prod_j\br{r_j}^{-10}\dd\mathbf r\int\dd\mu\int_{\act_0}
+ \big(D'/F+\Omega(u_0,2D'/F)\big)\\[-2pt]
+ &\hspace{38mm}{}\cdot |t_{w'}(u_0)t_w(u_0+h\textstyle\sum_j r_j)|\dd u_0 .
+\end{aligned}
+\end{equation}
+Here $\act_0$ is the entire disk-model wall or the portion $|x|\le A+14$ in the plane model, since the kernels are supported within $A+12$ on the model wall. Formula \eqref{eq:shift} includes the single-kernel chord error. Near the arc cutoff one may simply include all $D'>F/1000$ in the tail.
+
+Use $2|ab|\le |a|^2+|b|^2$. In the second square, \emph{at fixed $s,\theta,\mathbf r$}, translate the integration variable to $u_1=u_0+h\sum_j r_j$. Arclength is preserved and
+\[
+ \Omega(u_0,2D'/F)\le\Omega(u_1,4D'/F).
+\]
+Both integration regions can be enlarged to $\act$. Only now are the weights independent of $s$, and we may apply \eqref{eq:N3} at a fixed point, followed by \eqref{eq:N6}. The cost is at most a fixed budget factor times
+\[
+ F R^{-4}\int\prod_j\br{r_j}^{-10}
+ \left(10^3(A+20)\frac{D'}F+16\pi\frac{D'}F\right)\dd\mathbf r\lc R^{-4} .
+\]
+This proves the claim. All uses of Fubini here are on absolutely bounded integrals by decay and the coarse trace estimates, or on nonnegative majorants.
+
+The order is essential. For $s_j=F+j$, $1\le j\le m$, take indicators $f_j$ of intervals centered at $1/s_j$ of radius $1/(4(F+m)^2)$. The intervals are disjoint, so $\sup_u\sum_j|f_j(u)|^2=1$, but $\sum_j|f_j(0+1/s_j)|^2=m$. Thus \eqref{eq:N3} alone would not apply at a point moving with $s$.
+
+\subsection{The two branches and a factorization without grazing divisors}\label{sec:branches}
+In the frame $(T_p,N_p)$ write $\tau_x=(C,S)$, $\nu_x=(-S,C)$, with $C>0$, $|S|\le\sigma$. On the entire line $r\tau_x$ the wedge cutoff is identically one in a neighborhood of each point because $|rS|/\br{rC}\le|S|/C<c$. Thus its derivatives contribute nothing to the frozen Hessian. For the covectors $(l,\mp\beta_l)$ of the exponentials $\ee^{-\ii lr\pm\ii n\beta_l}$ in adapted coordinates, the tangential projection is $\lambda=Cl\mp S\beta_l$. Put $\gamma_\lambda=\sqrt{1-\lambda^2}$. The normal component retains its sign since $\beta_l\ge Z^{-3}$ on the supports. Inverting the rotation gives
+\[
+ l_\pm=C\lambda\pm S\gamma_\lambda,\qquad
+ \beta_{l_\pm}=C\gamma_\lambda\mp S\lambda,\qquad
+ l'_\pm=C\mp S\lambda/\gamma_\lambda=\beta_{l_\pm}/\gamma_\lambda>0 .
+\]
+Since $|\lambda-l|\le2\sigma$, both cosine branches are supported in $|\lambda|\le1-d/8$. Compute the inverse expressions there, extending the symbols by zero in the remaining gap. In particular $l'_\pm\ge1/2$ on this chart. The negative normal Hessian multiplies each exponential by $\gamma_\lambda^2$. Include the factor $1/2$ from the kernel, the two exponential coefficients, and the Jacobian $l'_\pm$. This gives
+\begin{equation*}\tag{N7}\label{eq:N7}
+\begin{aligned}
+ m_c&=b_+^2+b_-^2, & b_\pm&=\tfrac12\chi_0(p)b(l_\pm)\sqrt{(1-\lambda^2)l'_\pm},\\
+ m_s&=\frac{\gamma_\lambda}{4\ii}\big(g(v,p,l_+)-g(v,p,l_-)\big).
+\end{aligned}
+\end{equation*}
+In the sine formula the positive exponential $\ee^{+\ii n\beta_l}$ corresponds to $l_+$, and $l'_\pm/\beta_{l_\pm}=1/\gamma_\lambda$ cancels the original reciprocal normal frequency.
+
+If either $g$ is nonzero, $|\lambda|\le1-d+2\sigma\le1-3d/4$. Moreover \emph{both} $|l_\pm|\le1-d+4\sigma<1-d/2$. In the plane model $g$ is supported where $|p|\le A+8$. Thus $\chi_0(p)=b(l_+)=1$ even if only the minus branch of $g$ contributes. With $\zeta_0$ equal to one through $|\lambda|=1-3d/4$ and zero from $1-d/2$ onwards, set
+\[
+ c_s=\zeta_0(\lambda)\frac{4m_s}{(1-\lambda^2)l'_+},\qquad m_s=b_+^2 c_s .
+\]
+The quotient is taken only on the cutoff support. There is no division by $b$ or $\chi_0$. In particular
+\[
+ g(v,p,l_+)-g(v,p,l_-)
+ =2S\gamma_\lambda\int_0^1\partial_l g(v,p,l_-+u(l_+-l_-))\dd u .
+\]
+Through twelve $\lambda$ derivatives the right side retains the factor $S$. The reciprocals of all denominators are bounded by fixed powers of $d^{-1}$. A further frame parameter derivative may lose $S$, but still satisfies the bound used in Section~\ref{sec:freeze}. The same parameter bounds for $b_\pm,m_c,m_s$ follow from the displayed inverse expressions and cutoffs. In particular
+\[
+ \|D_h(c_s)\|_{2\to2}\le\int_{\R}\sup_{u_0}|\check c_s(u_0,r)|\dd r\lc\sigma
+\]
+by the unitarity of periodic translation. This estimate has no perimeter factor.
+
+\subsection{Where positivity enters}\label{sec:positive}
+Apply \eqref{eq:N4} with $T_c$ and $w'=w$. Its left side has modulus at most $2\|T_c\|\|w\|_2\|f_w\|_2/h\lc1$. Its volume term involves only model derivatives and is also $\lc1$ per packet. For $z=\ip{G_{Q_c}t_w}{t_w}$ the two boundary terms in \eqref{eq:pair} give
+\[
+ z-\ip{t_w}{-G_{Q_c}t_w}=z+\bar z=2\Re z ,
+\]
+not a difference of equal terms. Write $B_\pm=D_h(b_\pm)$. Applying Section~\ref{sec:freeze} first to $G_{Q_c}$ and then to each $B_\pm^*B_\pm$, with \eqref{eq:N7}, yields
+\begin{equation}\label{eq:square}
+ \int\left|\Re z-\sum_{\pm}\|B_\pm t_w\|_2^2\right|\dd\mu\lc R^{-4}.
+\end{equation}
+Combining with \eqref{eq:acttrace} and integrating the bounds on the left and volume terms of \eqref{eq:N4} over mass $4\pi D_1$ proves
+\begin{equation*}\tag{N8}\label{eq:N8}
+ \int\sum_\pm\|B_\pm t_w\|_2^2\dd\mu\lc1 .
+\end{equation*}
+This also holds for $w'$. For the sine pairing, freeze and then replace $D_h(m_s)$ by $B_+^*D_h(c_s)B_+$, using the three-factor version of the same estimate. Hence by Cauchy--Schwarz
+\begin{equation*}\tag{N9}\label{eq:N9}
+\begin{aligned}
+ \int |\ip{G_{Q_s}t_w}{t_{w'}}|\dd\mu_G
+ &\lc \left[R^{-4}+\sigma\left(\int\|B_+t_w\|_2^2\dd\mu\right)^{1/2}
+                 \left(\int\|B_+t_{w'}\|_2^2\dd\mu\right)^{1/2}\right]\\
+ &\lc (R^{-4}+\sigma) .
+\end{aligned}
+\end{equation*}
+The transposed pairing follows by conjugation and interchange of the vectors. The sine test may depend on the packet and the two times. The filters $B_\pm$ depend only on the chart, scales and $h$, so their nonnegative squared norms may be integrated over all packets. A filter on just one side would leave a coarse trace loss on the other.
+
+\paragraph{Why positivity of the left quantization would be false.}
+First consider the arclength circle of length $2\pi$. Let $h=1/n$ for an integer $n\ge1$ and take the nonnegative symbol $(1+\cos nt)\psi(\lambda)/2$, where $\psi$ is smooth, compactly supported and nonnegative, with $\psi(0)=1$ and $\psi(1)=0$. The compression to the normalized modes $1,\ee^{\ii nt}$ is $\left(\begin{smallmatrix}1/2&0\\1/4&0\end{smallmatrix}\right)$: the left quantization samples $\psi$ at the input frequency. The real form on $(1,-3)$ is $-1/4$.
+
+The distinction in \eqref{eq:square} is necessary even for the actual symbol $m_c$ in our geometric class. Fix $X=X_0$, keep the model centered at zero and take the offset disk $\delta e_1+B_{1-\delta}$ with $0<2\delta<\eps_0$. It contains $B_{1-2\delta}$ and lies in $B_1$. For the interior parameters of Section~\ref{sec:diskflow}, $d=H^{-500}$ and $2\delta<\eps_0<E/2$. At $x(t)=\delta e_1+(1-\delta)\ee^{\ii t}$, put $r=\delta/(1-\delta)$. The actual and model normals have dot product $(1+r\cos t)/|1+r\ee^{\ii t}|$. Both cutoffs in \eqref{eq:N7} are one at $\lambda=0$, and therefore
+\[
+ a(t):=m_c(t,0)=\tfrac12(1-r\partial_r)|1+r\ee^{\ii t}|,\qquad m_c(t,1)=0 .
+\]
+Here arclength is $(1-\delta)t$. Choose $h=(1-\delta)/n$ and $F=s=1/h$ with any sufficiently large integer $n$, so the modes $1,\ee^{\ii nt}$ sample frequencies $0,1$. With $a_n$ the $n$th Fourier coefficient and $d_j=\binom{1/2}{j}$, the convergent binomial series gives
+\[
+ 2a_n=\sum_{j\ge0}(1-n-2j)d_{n+j}d_j r^{n+2j} .
+\]
+For $n\ge2$ the leading term is nonzero. The ratio of the absolute tail to its magnitude is at most $\sum_{j\ge1}(1+2j)r^{2j}<.01$, since $|d_{n+j}|\le|d_n|$ and $r<.01$. Thus the compression of $D_h(m_c)$ in these normalized modes is
+$\left(\begin{smallmatrix}a_0&0\\a_n&0\end{smallmatrix}\right)$, whose Hermitian part has determinant $-|a_n|^2/4<0$.
+
+In fact $a_n$ is real and $a_0>0$, so the vector $(-a_n/(2a_0),1)$ gives real part $-a_n^2/(4a_0)$. This refutes nonnegativity of the real quadratic form of the left quantization, even though the symbol is nonnegative. It says neither that $G_{Q_c}$ has a negative direction nor that arbitrary two-mode vectors are propagated traces. In \eqref{eq:square} the positive operator is $\sum B_\pm^*B_\pm$ itself. Its difference from the real pairing is controlled in absolute value \emph{after pairing}, integrated over the actual family. Nonzero errors of either sign, including the discrepancy between a left product and an operator product, are explicitly allowed.
+
+\subsection{Completion of the averaged transport estimate}\label{sec:ntfinish}
+Fix $t$, put $w=\ee^{-\ii v\Pp}u$, $w'=\ee^{-\ii(v-t)\Pp}u$ and let $0\le v\le t$. Differentiate $\ip{T_s(v)w}{w'}$. As in Section~\ref{sec:comm} use $(h^2p^2+1)/(2h)-p=h(p-s)^2/2$ only on the two propagated vectors. After cancellation of constants, the derivative is
+\[
+ \ip{\dot T_s w}{w'}+\tfrac{\ii}{2}\mathcal D_{T_s}
+\]
+up to a per-packet error of modulus $\lc h$. The correction terms, including the time derivative of the correction, cost $\lc\sigma$ per packet by Section~\ref{sec:green}. The integrated boundary terms cost $\lc (R^{-2}+\sigma)$ by \eqref{eq:acttrace}, \eqref{eq:pair} and \eqref{eq:N9}. The remaining $-\ii h\Delta_x k/2$ uses the uncorrected model kernel $k$ and costs $\lc h$ per packet. Its principal companion is
+\[
+ C_1=\partial_v k+\ii\Div_y\nabla_x k,\qquad
+ \widehat C_1|_{|\xi|=1}=(\partial_v+\xi\cdot\nabla_x)a=0 .
+\]
+As in Section~\ref{sec:comm}, take $Q_1$ to be the inverse transform of $\widehat C_1/(|\xi|^2-1)$, using the radial derivative average on the annulus and direct division elsewhere. The same moment bounds give $|Q_1|+|\nabla_y Q_1|\lc\br y^{-6}$. Now \eqref{eq:N1}, not \eqref{eq:source}, gives
+\[
+ A_{C_1}w(x)=A_{Q_1}f_w(x)-h\int_{\partial V}h^{-2}
+ \nabla_y Q_1(x,(q-x)/h)\cdot\nu_q\,t_w(q)\dd S_q .
+\]
+The volume cost is $\lc h$; the active surface cost in volume norm is $\lc\sqrt h\|t_w\|_{L^2(\act)}$, integrable by \eqref{eq:acttrace}. In the flat case the remaining wall is separated from the first-variable support by at least one. Extract $h^2$ in the kernel tail and apply the same Schur estimate with decay $\br y^{-4}$, still summable in both dimensions, and the coarse trace bound.
+
+At $v=0$ apply $T_s$ to $u$; at $v=t$ move it to the second slot as $T_s^*$ acting on $u$. The translation bound on $\chi$, the adjoint comparison and the correction estimate of Section~\ref{sec:comm} give errors $\lc (h+\sigma)$ in volume norm. The model values are zero and one, respectively. Thus the difference of endpoint pairings is the desired half-wave expectation up to these errors. For each fixed $t,v$ first integrate the absolute estimates over $\mu_G$, and only then integrate in $v$ over $[0,t]$. This fixes both propagation times when \eqref{eq:N3} is used. We obtain
+\begin{equation*}\tag{N10}\label{eq:N10}
+ \int |\ip{\ee^{-\ii t\Pp}u}{u}|\dd\mu_G
+ \le \BC^{10^4}(R^{-2}+\sigma)<Z^{-5000}/2 .
+\end{equation*}
+
+\paragraph{Derivative and integration bounds.}
+The additional exponent costs beyond Section~\ref{sec:jets} are as follows. The even wedge has the same derivative budget as the sine wedge. Starting from $Z^{10^{2400}}$, the new symbol formulas use frame dot products, a root, branch substitutions, a Jacobian, switches, products, a quotient away from grazing, a derivative average and Fourier inversion. Even allowing four elementary layers per operation gives at most $40$ layers and order at most $14$ on the input symbol. The reciprocal denominators cost only fixed powers of $d^{-1}$. Thus $2400+4\cdot40+10<2600$ suffices for the exponent index. After that there are only products of up to three kernels, sums over two branches, squared norms, the shell and translation integrals, band mass $4\pi Z^{2000}$, and length or time factors at most $10^4 Z$. Even $10^4$ factors bounded by $Z^{10^{2600}}$ cost less than $\BC$. Allowing another $10^4$ such bounds in the final estimate gives $\BC^{10^4}<R^{1/10}$ since $10^4\cdot10^{2700}<B/1000$. With $\sigma\le R^{-1000}$ this proves the last inequality of \eqref{eq:N10} and Lemma~\ref{lem:nt}.\hfill$\square$
+
+\section{Localization and the two models for near-disks}\label{sec:layers}
+
+We work first on smooth convex $B_{1-E}\subset U\subset B_1$, at $K\ge\ks$ for Dirichlet and $K\ge\kn$ for Neumann. In this section both arguments in fact work for $K\ge\kn$. The slightly wider geometric class and lower frequency thresholds allow passage to the limit. The localization below will also be used for the polygons in Theorem~C.
+
+\subsection{A square partition and the units of trace}
+Let $d_U(x)=\dist(x,U^c)$ on the whole plane. Use $S_0$ to make a nonnegative radial cap equal to one up to radius $1/2$ and zero from radius $1$ onwards. Normalize it in $L^1$ and $L^2$ respectively to obtain $\varphi,\kappa$, and put $\varphi_a(x)=a^{-2}\varphi(x/a)$. Define
+\[
+ p_r=\varphi_{r/4}*\one_{\{d_U>2r\}},\quad
+ s_r=\sin(\pi p_r/2),\quad c_r=\cos(\pi p_r/2),\quad \delta=H^{-1} .
+\]
+Since distance is $1$-Lipschitz, $s_r=0$ for $d_U\le7r/4$ and $s_r=1$ for $d_U\ge9r/4$. Choose $r_0=2^{-j}\delta\in[H/K,2H/K)$; this is possible since $K\ge\kn>2H^2$. The identity $s_{2r}\ne0\Rightarrow s_r=1$ gives on $U$
+\[
+ c_{r_0}^2+\sum_{r=r_0,2r_0,\ldots,\delta/2}(s_rc_{2r})^2+s_\delta^2=1 .
+\]
+Call the three terms the thin layer, transition layers and interior. Our errors will be for the sharp trace minus the area term localized with the same weight. Their sum is therefore $N_b^\rel(K^2;U)-W$.
+
+In a transition layer dilate space by $1/r$ and use $F=Kr$; in the interior keep the original coordinates and $F=K$. Under the first dilation a normalized eigenfunction becomes $r u(rx)$ and the frequency becomes $rK$. Both the weighted trace and its area term are invariant with these changes. If $w(x)$ is the corresponding square root $s_rc_{2r}$ or $s_\delta$ in current coordinates, set
+\[
+ \chi_y(x)=w(x)\ell^{-1}\kappa((x-y)/\ell),\qquad
+ \int_{\R^2}\chi_y(x)^2\dd y=w(x)^2,\qquad \|\chi_y\|_2\le1 .
+\]
+Integrate the full-direction comparison in Section~\ref{sec:band} over the centers $y$ in these same coordinates. No further dilation factor is needed. The cap is supported in the radius-$\ell$ ball. With $d_0=1$ in transition units and $d_0=\delta$ in the interior, its localized derivatives through order four have $L^2$ norm bounded by
+\[
+ 10^{500}(1+\ell^{-1}+d_0^{-1})^4 .
+\]
+Indeed the cap normalizations are bounded using the radius-$1/2$ plateau. Differentiate the convolution on its smooth factor only. Each derivative of order $i=1,\ldots,4$ of $p_r$ costs at most $10^{50}d_0^{-i}$ in the indicated units by the low-order switch bound. In the products and trigonometric compositions at most four such differentiated factors occur, and the normalized translated cap of order $i$ has $L^2$ bound $10^{50}\ell^{-i}$. This proves the displayed estimate, which is below $Z^{100}$ in all uses below.
+
+Take $\ell=1/100$ in the transition layers. Active centers in original coordinates have depth in $[r,5r]$. Assign each a nearest foot on the boundary. In the smooth case the map $(p,d)\mapsto p-d\nu_p$ has Jacobian $1-d\kappa_{\rm curv}(p)\in[0,1]$ where $p$ is nearest: nonnegativity follows from the second derivative test on squared distance, and the upper bound from convexity. Use the area formula only on this subset; multiplicity increases the upper estimate. In polygons a nearest supporting line may be used, since the closed ball of radius the minimum line distance is in the closed polygon and touches that side. Hence in either case the area of all active centers after dilation is at most $100/r$, and for feet in a set of length $l$ the corresponding bound is $5l/r$. A center with multiple feet can be declared bad if any foot is bad. Such centers form a null set: at a differentiability point of the positive distance function the gradient determines the nearest foot.
+
+\subsection{Transition layers: a plane model}
+Use the same parameters at each scale:
+\[
+ \gamma=\frac{1}{1000B},\qquad A=Z=\min(r^{-\gamma},F^\gamma),
+ \qquad F=Kr,\qquad \tau=1/4 .
+\]
+Here $A\ge X^{10}$, $r\le Z^{-1000B}$ and $F\ge Z^{1000B}$, because $r\le H^{-1}$ and $F\ge H$. Short-time equality in Lemma~\ref{lem:band} follows from the depth. A foot is bad if the total turn on the arc of radius $1000Ar$ about it exceeds $r^{1/3}$. The total bad center area after dilation is at most $10^6Ar^{2/3}/r$ by Section~\ref{sec:geometry}.
+
+At a good foot put the origin at that foot and take its support line for the model. On the indicated arc the tangent varies by at most $r^{1/3}$. Its projection along the support line has derivative at least $1/2$ in the orientation of the initial tangent. The projected arc thus covers the required interval on each side. Any boundary point within $10(A+10)r$ is on this arc by the arc-to-chord bound, since $100(A+10)<1000A$. The domain lies on the inward side of the graph locally. In dilated coordinates, the height, slope and normal error in the chart of Lemma~\ref{lem:transport} are bounded by
+\[
+ \sigma=10^3 A r^{1/3}\le Z^{-10B} .
+\]
+Indeed one integrates the small slope from the foot. The scaled body has enclosing radius $1/r$ and contains its concentric disk of radius $.9/r$. In the narrow band $h\le2/F\le Z^{-10B}$.
+
+For a center $y$ and direction $\theta$, denote by $a_*(x,\omega)$ the product of two decreasing cutoffs in $|x-y|$ and $|\omega-\theta|$, equal to one through $\ell$ and zero from $2\ell$ onwards. Its spatial support is within radius $7$ of the foot and at model depth at least $.9$. For each $\tau\le t\le A$ set $x'=x+(t-v)\omega$ and let $\mathcal R$ be reflection in the support line, acting on velocities by its linear part. Use
+\[
+ a(v,x,\omega)=a_*(x',\omega)+a_*(\mathcal R x',\mathcal R\omega).
+\]
+The supports of the two terms are disjoint. The transport equation holds, and at the wall reflection interchanges the terms. A nonzero wall value requires $|\omega\cdot N_p|\ge .9/A$, since the target is at positive depth. Thus the wall value as a function of $l=\omega\cdot T_p$ is zero for $|l|>1-Z^{-5}$; one may use either branch $lT_p\pm\sqrt{1-l^2}N_p$ elsewhere. The support in $x$ is within radius $A+8$. At $v=t$ the test equals one on the incident cutoff in direction $\theta$. At $v=0$ the direct term cannot return since $t>3\ell$. For a reflected return in position, $t|\theta\cdot T_p|\le3\ell$ would be necessary; then $|\mathcal R\theta-\theta|>1$ and the direction cutoff vanishes. These estimates concern only the model, with no restriction on the number of actual reflections.
+
+The free test is just the direct term. The derivative bounds follow from Section~\ref{sec:jets}, using $|\omega\cdot N_p|\ge.9/A$ on the wall support. For Dirichlet, Lemma~\ref{lem:transport} applied to both tests gives the pointwise cosine difference bound
+\[
+ b\le 2Z^B(\sqrt{2/F}+Z^{-10B})\le Z^{-5000} .
+\]
+For Neumann, $R=Z^{B/100}$ gives $F\ge Z^{1000B}\ge R^{1000}$, $h,\sigma\le R^{-1000}$. At each fixed $t$, use Lemma~\ref{lem:nt} and the free part of Lemma~\ref{lem:transport}. The integral of the absolute cosine difference is at most
+\[
+ b_1\le \BC^{10^4}(R^{-2}+\sigma)+4\pi Z^{2000}Z^B\sqrt{2/F}\le Z^{-5000} .
+\]
+Indeed the cosine expectation is the real part of the half-wave expectation. These choices of test are continuous in the packet parameters for a fixed good center. Use \eqref{eq:band} or \eqref{eq:bandavg} at good centers; the new Neumann propagation term is at most $F Z^{-4900}$ per center. At bad centers use the short-time version $A=\tau$ with the original $Z$. Integrating the bounds over the two center sets and using $F/r=K$ gives for the absolute transition error $\Ecal_r$
+\begin{equation}\label{eq:dyad}
+ \Ecal_r\le10^{120}K(A^{-1}+Ar^{2/3})
+ \le10^{122}K\big(r^\gamma+(Kr)^{-\gamma}\big).
+\end{equation}
+Here $Ar^{2/3}\le r^\gamma$. From the two ends of the dyadic sequence,
+\[
+ \sum_r\big(r^\gamma+(Kr)^{-\gamma}\big)
+ \le\frac{2H^{-\gamma}}{1-2^{-\gamma}}\le8\gamma^{-1}X^{-10} .
+\]
+The last inequality uses $1-2^{-\gamma}\ge\gamma/4$ for $0<\gamma\le1$. Since $8\gamma^{-1}10^{122}<X^9$, all transition errors total less than $K/X$. A bound independent of the scale on the right of \eqref{eq:dyad} would not suffice: the number of scales grows with $K$.
+
+\subsection{Interior: the disk flow in forward coordinates}\label{sec:diskflow}
+Now take
+\[
+ F=K,\quad A=X,\quad \tau=(10H)^{-1},\quad \ell=H^{-20},\quad Z=H^{100} .
+\]
+Since $10^6 B+10^9<X\le H$ and $\log_2 H\le H$, already $H^{500}>(10^6 B+10^9)\log_2 H$. Thus $K\ge\kn$ gives $K\ge Z^{1000B}\ge4Z^{10000}$ and $2/K\le Z^{-10B}$. From $\nu\cdot e_r\ge1-E$ and $|\rho'|/\rho=\sqrt{(\nu\cdot e_r)^{-2}-1}$ the three actual wall deviations are at most $10\sqrt E\le Z^{-10B}$. For any active center $y_0$ the entire radius-$2\ell$ target lies at distance $\ge1/H$ from the unit circle, and the incident support has actual depth $\ge7/(4H)$. Use the same two caps $a_*$ with center $y_0$.
+
+Let $J_0$ denote counterclockwise rotation by a right angle in this subsection. For $x$ in the disk and $|\omega|=1$ write
+\[
+ b=x\times\omega=x_1\omega_2-x_2\omega_1,\qquad y=x\cdot\omega,\qquad
+ \beta=\sqrt{1-b^2},\qquad x=y\omega-bJ_0\omega .
+\]
+Along free flight $b$ is constant and $y$ increases at speed one. At impact $y=\beta$, the outgoing velocity and new longitudinal coordinate are
+\[
+ \omega'=\omega-2\beta x=(2b^2-1)\omega+2b\beta J_0\omega,
+ \qquad x=-\beta\omega'-bJ_0\omega'.
+\]
+The turn is $2\arccos b$, also for negative $b$. Any line reaching the target must have $\beta\ge H^{-1/2}$ by its depth. Take an increasing switch $\Lambda$ in $1-b^2$ from $1/(4H)$ to $1/H$. Set $a=0$ where the switch vanishes; elsewhere set
+\begin{equation}\label{eq:diskflow}
+\begin{aligned}
+ \omega_j&=\Rot(2j\arccos b)\omega,\\
+ a(v,x,\omega)&=\Lambda(1-b^2)\sum_{j=0}^{H^2}
+ a_*\big((y+t-v-2j\beta)\omega_j-bJ_0\omega_j,\omega_j\big).
+\end{aligned}
+\end{equation}
+A nonzero term requires $|y+t-v-2j\beta|<\beta$, so the terms are mutually exclusive. The quantity $y+t-v$ is invariant under $\partial_v+\omega\cdot\nabla_x$. At the wall the incoming $j=0$ term is on or outside the circle, the incoming $j+1$ term equals the outgoing $j$ term, and the outgoing $H^2$ term is zero since $2(H^2-1)\beta>X+2$ on the switch support. This verifies both requirements of \eqref{eq:transport}. At $v=t$ only $j=0$ can contribute, and the switch is one on the target. At the wall $|b|=|\omega\cdot T_p|$; the cutoff excludes grazing and the two branches yield the same $g$. All root and angle expressions are evaluated only on the cutoff support. The calculation in Section~\ref{sec:jets} applies, without inversion of a ray projection at a focus.
+
+Declare $(y_0,\theta)$ bad if for some $1\le j\le H^2$,
+\[
+ |\exp(2\ii j\arccos(y_0\times\theta))-1|\le H^{-6} .
+\]
+For each $j$, the corresponding angles $\alpha\in[0,\pi]$ have length at most $10H^{-6}$: $2|\sin(j\alpha)|\le H^{-6}$ confines $j\alpha$ to intervals of radius at most $H^{-6}$ about multiples of $\pi$. Passing to $b=\cos\alpha$ does not increase length. For fixed direction the chord length is at most $2$, so the product measure of bad centers and directions is at most $10^4H^{-4}$. This is a bound on pairs, not on their projection onto directions.
+
+Moving from $y_0$ to $x\in\supp\chi_{y_0}$ changes $b$ by at most $\ell$, and the phase by at most $4H^{5/2}\ell$ since the segment stays at depth $1/H$ in the disk. At good pairs every $j\ge1$ term at $v=0$, $\omega=\theta$, is therefore excluded by the direction cap. The direct term is excluded by $t\ge\tau>4\ell$, also in free space. At each fixed center let $G$ be the set of good directions. As in the transition layers, Lemma~\ref{lem:transport} bounds the Dirichlet cosine difference by $Z^{-5000}$, and Lemma~\ref{lem:nt} with the free estimate gives $b_1\le Z^{-5000}$ for Neumann. The cutoff $\chi_{y_0}$ is fixed while averaging, and \eqref{eq:diskflow} gives measurable tests on $G$. Apply \eqref{eq:band} or \eqref{eq:bandavg} on $G$ and the short-time bound on its complement. The centers have total area less than $10$, and the bad pairs cost at most a factor $1/\tau=10H$ each in the leading term. Thus the absolute interior error is at most
+\begin{equation}\label{eq:core}
+ 10^{120}K(X^{-1}+H^{-3}+Z^{-100}).
+\end{equation}
+We have made no assumption on periodic rays of the actual domain.
+
+\section{The boundary layer and passage to convex limits}\label{sec:thin}
+
+It remains to compare the thin-layer trace, weighted by $c_{r_0}^2$, with the free trace and recover the perimeter term. For Dirichlet we use monotonicity of heat kernels, not pointwise monotonicity of spectral projectors. For Neumann we use \eqref{eq:N2} instead.
+
+\subsection{Good boundary points and Dirichlet heat moments}
+At the boundary dilate by $K$, so the frequency is one. Choose
+\[
+ n=H^{100},\qquad D=n^3,\qquad s_0=2^{-n^2},\qquad \eta_0=H^{-10}.
+\]
+A point is bad if the total turn on the arc of radius $1000D/K$ about it exceeds $K^{-1/4}$. By Section~\ref{sec:geometry} the bad length in original coordinates is at most $10^5DK^{-3/4}$. At a good point, use inward depth $z$ from the support line, with the point as origin. In the scaled ball of radius $2D$ the arc argument used for \eqref{eq:dyad} excludes a second wall, bounds the slope by $2K^{-1/4}$ and bounds the graph height by $10^4 D K^{-1/4}$.
+
+For Dirichlet, $\log_2 K\ge H^{1000}$, $n^2=H^{200}$ and $D=H^{300}$ imply $10^4 D K^{-1/4}<s_0$. Thus in this ball the domain lies in $z>0$ and contains the part with $z>s_0$.
+
+At an interior point within $10H$ of this origin let $\mu$ be the diagonal energy spectral measure on the dilated domain, namely the sum of squared eigenfunction values at their energies. Let $\mu_0$ be the corresponding measure at the same point in the half-plane. Then for $1\le j\le n+1$,
+\begin{equation}\label{eq:heat}
+ 0\le\int \ee^{-j\lambda}(\dd\mu_0-\dd\mu)
+ \le 10s_0+10\exp\left(-\frac{D^2}{100(n+1)}\right).
+\end{equation}
+The maximum principle gives heat kernel comparison by inclusion, first with the outer half-plane and then with the translated half-plane $z>s_0$ intersected with the radius-$D$ ball. The half-plane diagonal heat kernel is $(1-\ee^{-z^2/j})/(4\pi j)$ by reflection. Translating it costs at most $10s_0$; if $z\le s_0$ just use the untranslated upper bound. For $z>s_0$ the difference made by adding the ball boundary solves the heat equation with zero initial value and zero data on the flat part. On the spherical part it is bounded by the free heat kernel from the evaluation point, at distance at least $D/2$. For $0<t\le n+1$ the supremum of $(4\pi t)^{-1}\exp(-D^2/(16t))$ is at most the exponential term in \eqref{eq:heat}. The comparison may be made first with an approximate point source and then passed to the limit. At every interior point, good or bad, the sharp diagonal count through energy $1$ is at most $\ee\int\ee^{-\lambda}\dd\mu\le \ee/(4\pi)<1$.
+
+\subsection{From finitely many moments to either sharp endpoint}
+Write $y=\ee^{-\lambda}$ and $y_*=\ee^{-1}$. The indicator of $y\ge y_*$ or $y>y_*$ is bracketed from above by a ramp increasing linearly from $0$ to $1$ on $[y_*-\eta_0,y_*]$ and from below by the corresponding ramp on $[y_*,y_*+\eta_0]$. Each is zero to the left and one to the right. Divide the ramps by $y$, extending by zero at $0$, to get $f_\pm$ bounded by $4$ with Lipschitz constant at most $100/\eta_0$. For
+\[
+ B_n f(y)=\sum_{k=0}^n f(k/n)\binom nk y^k(1-y)^{n-k}
+\]
+the binomial variance gives $\|B_nf-f\|_\infty\le e_n=100/(\eta_0\sqrt n)$. The sum of the absolute coefficients in ordinary powers is at most $4\sum_k\binom nk 2^{n-k}=4\cdot3^n$. Hence $y(B_nf_\pm\pm e_n)$ are polynomial brackets using powers $1$ through $n+1$ only. Multiplication back by $y$ is essential, since the zeroth moment need not be finite.
+
+The half-plane energy density is at most $2/(4\pi)$: the free Fourier measure in an energy shell is $\dd\lambda/(4\pi)$ and reflection multiplies its integrand by $1-\cos(2z\xi_2)$. The ramp region has energy width at most $10\eta_0$. Apply the upper and lower polynomials to $\mu$, transfer each to $\mu_0$ by \eqref{eq:heat}, and compare there to the sharp indicator using the ramp width and $2e_n\int y\dd\mu_0\le2e_n$. For $J=\{\lambda\ge0:\lambda\rel 1\}$ this gives
+\begin{equation}\label{eq:sharp}
+\begin{aligned}
+ |\mu(J)-\mu_0(J)|
+ &\le10\eta_0+\frac{200}{\eta_0\sqrt n}
+ +10\cdot3^n\left(10s_0+10\ee^{-D^2/(100(n+1))}\right)\\
+ &< H^{-8} .
+\end{aligned}
+\end{equation}
+Indeed $3^n<2^{2n}$, $D^2/(100(n+1))\ge n^5/200>n^2$, and $\eta_0\sqrt n=H^{40}$.
+
+\subsection{Neumann comparison in the last layer}\label{sec:nthin}
+Take the same good boundary points and dilate by $K$, now using the Neumann Laplacian. We do not compare Neumann heat kernels by inclusion. In the radius-$2D$ ball the actual graph over the support line has slope at most $2K^{-1/4}$, by the turning condition. At an interior point within $10H$ of the base point apply the shear of Section~\ref{sec:shear}. In the flattened coordinates take an average of radius $a=H^{-20}$ and compare multipliers $M_\pm$ from Section~\ref{sec:sinc} with
+\[
+ F=1,\qquad A=T=H^{40} .
+\]
+The graph has the required margin since $D=H^{300}$. This uses the brackets themselves, not the large-$F$ assumption of Lemma~\ref{lem:band}. The convolution part has transform bounded by $2/|t|$, and the two envelopes together by $2\cdot10^{35}\|b_0\|_1/A$. Hence
+\[
+ \int |t\widehat M_\pm(t)|\dd t\le (4+2\cdot10^{35}\|b_0\|_1)A<10^{55}A .
+\]
+By \eqref{eq:N2} and cosine localization the two averaged matrix elements for either bracket differ by at most $2\cdot10^{60}K^{-1/4}A a^{-3}$. As in the band proof, the remaining bracket error is paid only on the flat half-plane. Its averaged frequency density is at most $p/\pi$ by reflection, so integrating the envelope difference with $v=A(p\pm1)$ and $p\le1+|v|/A$ costs at most $10^{60}/A$ by the two moments of $b_0$.
+
+On each side pass from the sharp averaged spectral projection to the diagonal at the center of the average. For the evaluation and averaging functionals $\ell_x,\ell_a$ on the sharp spectral subspace, use $\big|\|\ell_x\|^2-\|\ell_a\|^2\big|\le(\|\ell_x\|+\|\ell_a\|)\|\ell_x-\ell_a\|$. By \eqref{eq:density} and Section~\ref{sec:shear} the total cost is at most $10^{70}a$. At depth $z$ from the original support line the flattened height differs from $z$ by at most $100H K^{-1/4}$ by the slope bound. The derivative of the image function $I$ in \eqref{eq:image} below has modulus at most one by direct differentiation. Consequently the scaled Neumann diagonal count through frequency one, denoted by $e_N$, obeys for either endpoint
+\begin{equation}\label{eq:sharpN}
+\begin{aligned}
+ |e_N-1/(4\pi)-I(z)|
+ &\le10^{100}(H^{-40}+K^{-1/4}H^{100})\\
+ &\quad+10^{70}H^{-20}+100H K^{-1/4}<H^{-8} .
+\end{aligned}
+\end{equation}
+Here $K\ge\kn>H^{1200}$ by Section~\ref{sec:diskflow}, so $K^{-1/4}<H^{-300}$. At bad points the uniform bound is $10^{30}$ by \eqref{eq:density}, not the Dirichlet heat bound.
+
+\subsection{The reflected term and the radial area element}
+For both boundary conditions define
+\begin{equation}\label{eq:image}
+ I(z)=\frac1{(2\pi)^2}\int_{|\xi|\le1}\cos(2z\xi_2)\dd\xi,\quad
+ |I(z)|\le100(1+z)^{-3/2},\qquad \int_0^\infty I(z)\dd z=\frac1{4\pi} .
+\end{equation}
+The half-plane diagonal density through frequency $F$ at depth $d$ is $F^2/(4\pi)+s_b F^2 I(Fd)$ by odd or even extension. For the bound in \eqref{eq:image} use the slice $f(v)=2\sqrt{1-v^2}$ on $[-1,1]$. When $z\ge2$ integrate once by parts. On the two end intervals of length $1/z$ the absolute integral of $f'$ totals at most $6/\sqrt z$. In the middle integrate again: $f'$ is decreasing and its endpoint magnitudes are at most $2\sqrt z$, so the integral of $f'$ against the oscillation there is bounded by $8\sqrt z/(2z)$. Including the first factor $1/(2z)$ gives the stated bound; for small $z$ use $|I|\le1/(4\pi)$. To integrate in $z$ insert $\ee^{-az}$, $a>0$. The kernel $a/(a^2+4v^2)$ concentrates at zero with mass $\pi/2$. Multiplying by $f(0)=2$ and $(2\pi)^{-2}$ and using the proved integrability gives the value in \eqref{eq:image}.
+
+We integrate radially to avoid a uniform normal tube assumption. At a wall point $p=\rho e_r$ put $c=\nu\cdot e_r\ge1-E$. For $x=p-(u/K)e_r$ the scaled model depth and original area element are
+\[
+ z=cu,\qquad \dd x=c\left(1-\frac{u}{K\rho}\right)\dd S(p)\,\frac{\dd u}{K} .
+\]
+The convex hull of $p$ and $B_{.9}$ contains at $x$ a disk of radius $.9u/(K\rho)\ge.9u/K$, using the fraction $u/(K\rho)$ of the inner ball. The distance to the wall is also at most $u/K$. Since $H\le Kr_0<2H$, the weight $c_{r_0}^2$ is one for $u\le H$ and zero for $u>10H$. On a good radius \eqref{eq:sharp} and \eqref{eq:sharpN} give the scaled excess density $s_b I(cu)$ up to $H^{-8}$. The original density has an additional factor $K^2$. Changing variables to $z=cu$ cancels $c$. Discarding the tail after $.9H$ costs at most $200(.9H)^{-1/2}$ per unit length. The sharp error costs at most $10H^{-7}$ and the area correction at most $200H^2/K$ per unit length after division by $K$. On bad radii use the diagonal bound $1$ for Dirichlet and $10^{30}$ for Neumann, and also charge the missing model perimeter. For the signed thin-layer excess $\mathcal D_{\rm thin}$ we conclude
+\begin{equation}\label{eq:thin}
+ \left|\frac{\mathcal D_{\rm thin}}{K}-s_b\frac{L}{4\pi}\right|
+ \le10^{40}\left(H^{-1/2}+H^{-7}+H^2/K+HDK^{-3/4}\right)<1/X .
+\end{equation}
+Here $D=H^{300}$, $K\ge\kn>H^{1000}$ and $H^{1/2}>X^2$ suffice.
+
+\subsection{Convex limits and the proofs of Theorems A1 and A1N}
+Adding \eqref{eq:dyad} summed over the scales, \eqref{eq:core} and \eqref{eq:thin} gives an error below $10^{130}K/X<X^{-1/2}K$ for the smooth class at $K\ge\ks$ for Dirichlet and $K\ge\kn$ for Neumann.
+
+For a general convex $B_{1-E/2}\subset U\subset B_1$ let $h_U$ denote the support function of its closure. Convolve it on the circle with nonnegative smooth approximate identities $\omega_i$ of mass one and use
+\[
+ h_i=\frac{\omega_i*h_U+\eta_i}{1+\eta_i},\qquad \eta_i\downarrow0,\quad \eta_i>0 .
+\]
+The convolution is a support function, being a Minkowski average of rotated copies (equivalently its degree-one homogeneous extension is sublinear). For a smooth support function $f$ one has $f+f''\ge0$ by convexity of that extension in tangent directions. Thus $h_i+h_i''>0$; the curve $h_i e_r+h_i'e_\alpha$ has derivative $(h_i+h_i'')e_\alpha$ and gives a smooth strictly convex body. Its interior $U_i$ lies between $B_{1-E}$ and $B_1$. Uniform convergence of support functions and the common inner disk give $(1-\alpha_i)U\subset U_i\subset(1+\alpha_i)U$ with $\alpha_i\to0$, for example by taking $\alpha_i=\|h_i-h_U\|_\infty/(1-E/2)$ for large $i$. Area converges by inclusion and perimeter by the projection formula. Dirichlet min--max and scaling imply convergence of every eigenvalue.
+
+For the Neumann eigenvalues we justify convergence on the fixed form domain of \eqref{eq:radial}. The inclusions above give uniform convergence of the radial functions $\rho_i\to\rho$, hence local uniform convergence of the convex gauges $p_{U_i}\to p_U$. At a differentiability point of $p_U$ away from zero, each directional derivative of $p_{U_i}$ is squeezed between the backward and forward difference quotients with step $b>0$. First let $i\to\infty$ and then $b\downarrow0$. This gives gradient convergence. By Lipschitz differentiability almost everywhere and homogeneity, the exceptional rays have angular measure zero. Thus $a_i=\rho_i'/\rho_i\to a=\rho'/\rho$ almost everywhere with a common bound by \eqref{eq:slope}.
+
+In the orthonormal polar frame write
+\[
+ M_i=\begin{pmatrix}1+a_i^2&-a_i\\-a_i&1\end{pmatrix},\qquad
+ q_{\rho_i}(f)=\|M_i^{1/2}\nabla f\|_2^2 .
+\]
+The matrices have determinant one, are uniformly elliptic and converge almost everywhere to $M$ defined with $a$. On the span of the first $j$ limiting modes, all mass and energy matrix entries converge by dominated convergence. Finite dimensionality and min--max give the upper limit inequality for the $j$th eigenvalue. For the lower limit take a subsequence realizing the lower limit and extract simultaneous weak $H^1$ and strong $L^2$ limits of the first $j$ mass-orthonormal modes, using the upper bound and uniform ellipticity. The limits remain mass-orthonormal. For any fixed linear combination $f_i$ of these vectors with limit $f$ and every $L^2$ vector field $v$, $M_i^{1/2}v\to M^{1/2}v$ strongly by dominated convergence. Testing against $v$ therefore gives $M_i^{1/2}\nabla f_i\rightharpoonup M^{1/2}\nabla f$. Weak lower semicontinuity of the norm and min--max on the limiting span give the reverse inequality. We did not apply dominated convergence to moving gradients.
+
+Put $K_D=\ks$, $K_N=\kn$. Fix $K\ge2K_b$ and $0<\eta<K-K_b$. Convergence at the first rank not counted by the open count on $U$, and at the last rank counted by the closed count (if any), implies for large $i$
+\[
+ N_b^\le((K-\eta)^2;U_i)\le N_b^<(K^2;U)
+ \le N_b^\le(K^2;U)\le N_b^<((K+\eta)^2;U_i) .
+\]
+Use the smooth lower estimate on the left and upper estimate on the right. Let $i\to\infty$ in their area and perimeter terms and then $\eta\downarrow0$. This proves \eqref{eq:A1} and \eqref{eq:A1N}, even at jumps. Together with Section~\ref{sec:glue} this completes Theorem~A2DN.\hfill$\square$
+
+\subsection{A separate enlargement of the radius}\label{sec:wider}
+The following observation is not needed for Theorem~A2DN. In the Dirichlet argument alone the threshold $2\ks$ in A1 may be lowered to $2\kn$. Indeed the comparisons in Section~\ref{sec:layers} use only the common lower scale $\kn$; the extra Dirichlet heat comparison requires
+\[
+ H^{500}/4> H^{200}+300\log_2 H+14
+\]
+for $10^4 D K^{-1/4}<s_0$ to hold at $K=\kn$. This follows from $\log_2 H\le H$. The polynomial bracket error in \eqref{eq:sharp} is unchanged since $3^n<2^{2n}$ and $D^2/(100(n+1))\ge H^{500}/200>n^2$. Thus the smooth proof works from $\kn$ and the limit leaves the factor two. No polygon approximation is involved.
+
+In particular, at $X=X_0$ one may replace $\eps_0$ in \eqref{eq:radius} by
+\[
+ \eps_1=(10^4\kn)^{-2},\qquad
+ \frac{\eps_1}{\eps_0}=10^{-5}2^{Y_*^2-2Y_*}>1,\qquad Y_*=H^{500} .
+\]
+Indeed $\eps_1<E/2$ and $\sqrt{\eps_1}\kn=10^{-4}$. Switch both comparisons at $2\kn$. The Neumann proof of Section~\ref{sec:glue} still applies and the Dirichlet loss $\eps_1 K^2/2$ on the low range is at most $10^{-8}K$. This improves the radius, but it remains very small.
+
+\section{Convex polygons: proof of Theorem C}\label{sec:polygons}
+
+Let $B_{2/5}\subset P\subset B_1$ be a convex polygon with $m\le X$ sides and fix $K\ge2\ks$. We prove \eqref{eq:C} for $D$ and $N$ without either wall transport lemma. Keep the square partition and transition parameters of Section~\ref{sec:layers}. The two changes are a local trace comparison near straight edges and a different treatment of long times in the interior. The latter must account for repeated visits to a side, even when unfolded copies overlap.
+
+\subsection{Straight sides and the vertex neighborhoods}\label{sec:straight}
+Use current spatial units and suppose the radius-$A$ propagation neighborhood of a bounded support sees the same domain and boundary condition as a half-plane, meaning that within that neighborhood the two domains agree. If $\Pp_+$ denotes its wave-number operator, then for a bounded multiplier $\chi$ on this support and any $F>0$,
+\begin{equation}\label{eq:straight}
+ \left|\Tr\big(\chi I_F(\Pp)\chi\big)-\Tr\big(\chi I_F(\Pp_+)\chi\big)\right|
+ \le10^{100}(F/A+A^{-2})\int\chi^2 .
+\end{equation}
+Here $\chi$ is real. Indeed the compressed quadratic forms of $M_\pm$ from Section~\ref{sec:sinc} agree by finite propagation and even Fourier inversion. Compare each sharp compression from above and below by these two common compressions before taking the trace. The forms identify via the common support; absolute trace convergence follows from \eqref{eq:density} and the half-plane formula. The half-plane diagonal frequency density is at most $s/\pi$ at frequency $s$, by reflection. Integrating $M_+-M_-$ against this bound gives \eqref{eq:straight}, using $s\le F+|s\pm F|$ for the respective envelopes and the two moments of $b_0$. The argument works for nonsmooth weights by taking their square roots for $\chi$ and adding over a measurable subdivision into comparison patches. In particular, \eqref{eq:straight} at $F=1$ does not require the large-frequency hypothesis of Lemma~\ref{lem:band}.
+
+In a transition layer mark a center bad if a vertex occurs within arc length $1000Ar$ on either side of its original foot. The scaled area of bad centers is at most $10^6mA$. At a good center, the arc-to-chord bound of Section~\ref{sec:geometry} guarantees a single straight wall throughout the comparison neighborhood. By \eqref{eq:straight} the local difference from the half-plane is at most $10^{100}(F/A+A^{-2})$. The distance in scaled units is at least one on the support, so by \eqref{eq:image} the local difference of half-plane and free traces is at most $100\sqrt F$. Use only the short-time version of \eqref{eq:band} for bad centers. Multiplying by the respective area bounds gives total absolute error per layer at most
+\[
+ 10^{120}K\big(A^{-1}+F^{-1/2}+mAr\big) .
+\]
+Here $F^{-1/2}\le F^{-\gamma}$ and $mAr\le Xr^{1-\gamma}\le r^\gamma$, since $r\le H^{-1}$. The same geometric sums as in \eqref{eq:dyad} give total transition error less than $K/X$.
+
+In the thin layer discard the feet within length $100H^{10}/K$ of either end of each side, possibly discarding whole sides. Since the weight is zero for $d_P>10H/K$, all discarded points lie in the union of $m$ disks of radius $1000H^{10}/K$ about the vertices. By \eqref{eq:density} their sharp trace and area cost together are less than $10^{40}mH^{20}$. The removed portion of the model perimeter term is at most $10^4mH^{10}$.
+
+At a retained foot no other wall occurs within $3H^{10}/K$: otherwise a connecting arc of length at most $30H^{10}/K$ would reach a vertex. Thus the inward normal strips to depth $10H/K$ are contained in the polygon and disjoint up to null sets, with unique nearest side. Dilate by $K$ and use \eqref{eq:straight} with $F=1$, $A=H^{10}$. The scaled area is at most $10HK L_P$ and the comparison error is at most $10^{104}KH^{-9}$. In scaled normal distance $u$ the weight is one for $u\le H$ and zero for $u>10H$. Integrate $s_b I(u)$ in these straight strips with no curvature Jacobian. By \eqref{eq:image}, including the discarded costs, the resulting signed thin-layer excess satisfies
+\[
+ \left|\frac{\mathcal D_{\rm thin}}K-s_b\frac{L_P}{4\pi}\right|
+ \le 10^{120}(H^{-1/2}+mH^{20}/K)<1/X .
+\]
+This estimate has not divided by the length of any edge.
+
+\subsection{How many reflections can occur?}\label{sec:reflections}
+A unit-speed billiard ray avoiding vertices has fewer than
+\[
+ M=1000m(X+2)
+\]
+collisions up to time $X+1$. To prove it, observe that $x\cdot\omega\in[-1,1]$ has slope $1$ between impacts and at a collision drops by $2(x\cdot\nu)|\omega\cdot\nu|\ge .8|\omega\cdot\nu|$. The number of collisions with normal component at least $.1$ is at most $12.5(X+3)$. Cut at these collisions and at time increments $.1$. In each remaining piece all impact points are at distance at most $.1$ from the first one, say $x_0$. Their normals satisfy $x_0\cdot\nu\ge.3$, hence are within angle $1.3$ of $x_0/|x_0|$ since $\cos(1.3)<.3$.
+
+At a small collision both velocities lie within angle $\arcsin(.1)<.11$ of the same oriented tangent, because reflection preserves the tangential component. With $1.3+.11<\pi/2$, their projections on a fixed common tangent perpendicular to $x_0$ have the same nonzero sign. Between collisions the velocity is constant, so a single orientation works on the whole piece. Lift the tangent and velocity angles into the corresponding interval of width $\pi$. For tangents oriented with the interior on the left, the outgoing velocity angle is strictly above the present tangent angle, and that same angle is strictly below the next tangent angle since the ray then comes from inside. For the other orientation both inequalities reverse. The tangent angles are strictly monotone, so no side is reused within the piece. A tangential segment along the boundary cannot be reached from inside without meeting a vertex. Thus each piece has at most $m$ small collisions. Including cuts, the total is at most
+\[
+ 13(X+3)+m\big(10(X+1)+1+13(X+3)\big)<M .
+\]
+The bound on every finite prefix also precludes infinitely many nonvertex collisions in this time.
+
+\subsection{Unfolded words and exceptional pairs}\label{sec:words}
+For a side $e$ let $R_e$ reflect the plane across its line. Start with $F_\varnothing=\mathrm{Id}$ and define $F_{we}=F_w\circ R_e$ for words in the sides. The copy for $w$ is $F_wP$. Count all words of length at most $M+2$, including unrealizable ones and with repetitions. Put
+\[
+ W_0=(m+1)^{M+4},\qquad Y=H W_0,\qquad d_1=Y^{-10},\qquad
+ \ell=Y^{-40},\qquad Z=Y^{100} .
+\]
+The number of copies, edges and vertices together is at most $4W_0$, by summing $(1+2m)\sum_{j=0}^{M+2}m^j$. Also $\log_2 W_0\le10^5 X^3<H$. Consequently $\log_2 Z\le200H$ and $\ks\ge4Z^{10000}$. Keep $A=X$, $\tau=(10H)^{-1}$, $F=K$ in the interior. The center support and cutoff bounds of Section~\ref{sec:layers} apply with this new $\ell$.
+
+For an active interior center $y$ and direction $\theta$ call the pair bad if any of the following holds:
+\begin{itemize}
+\item The full line $y+\R\theta$ comes within $d_1$ of any unfolded vertex.
+\item For some unfolded edge with unit normal $\nu'$, $|\theta\cdot\nu'|\le d_1$.
+\item For some word $w$ and some $t\in[\tau,X]$, $|y+t\theta-F_w y|\le4\ell$.
+\end{itemize}
+For each vertex and fixed direction the centers are in a strip of width $2d_1$ in the disk. For each edge the parallelism condition removes at most $10d_1$ of angular length. For the last condition fix the center and put $v=F_w y-y$. If $|v|<\tau/2$ there is no such $t$, since $4\ell<\tau/2$. Otherwise $\bigl|\theta-v/|v|\bigr|\le8\ell/\tau$, so the angular length is at most $100\ell/\tau$. These estimates include the identity, rotations with fixed points, reflections and translations. The product measure of bad pairs is bounded by
+\begin{equation}\label{eq:polbad}
+ 10^6W_0(d_1+\ell/\tau).
+\end{equation}
+In particular a family of parallel periodic rays has been charged by its angular width, not as a region of returning directions of fixed positive measure.
+
+\subsection{Folding a wave, with the boundary conditions preserved}\label{sec:fold}
+Fix a good pair. Follow the unfolded center line until time $X+1$. It cannot encounter a vertex: until a first such encounter every finite prefix is bounded in length by Section~\ref{sec:reflections}, and the corresponding vertex would have been excluded. List the successive prefix words $w_0=\varnothing,w_1,\ldots,w_J$ whose copies it crosses. At an exit through side $e$ the next copy is obtained by $F_{we}=F_w\circ R_e$; the continued straight line enters it. One may stop with the copy whose closure contains the terminal point, keeping the last exit at or after $X+1$.
+
+We make precise why this list suffices on a whole tube. For a translated line $y+q+t\theta$, $|q|\le\ell$, the intersection time with any of the relevant supporting lines changes by at most $\ell/d_1$. Whether an intersection lies on the edge segment cannot change during the translation: that would require meeting an endpoint or parallelism, both excluded by the buffers. Each convex copy cuts the line in one interval, with its entrance and exit on the same two sides as before translation. In the first copy the translated starting point is still at depth $>1/H$. The exit from one interval is exactly the entrance of the next, and reflection makes the latter extend forwards. By induction the intervals are consecutive in this order, and the last exit stays beyond $X$ since $\ell/d_1<1/4$. This orders intervals on each line, not planar images of polygons. Copies may overlap elsewhere. The first and last intervals have enough room that no unpaired entrance or exit meets the moving support for $0\le t\le X$.
+
+Let $\Box=\partial_t^2-\Delta$, $D_\theta=\partial_t+\theta\cdot\nabla$ and, in the unfolded plane, put
+\begin{equation}\label{eq:packet}
+\begin{aligned}
+ U(t,x)&=\ee^{\ii s(\theta\cdot x-t)}(a_0(t,x)+s^{-1}a_1(t,x)),\\
+ a_0(t,x)&=\chi_y(x-t\theta),\\
+ a_1(t,x)&=\frac{t}{2\ii}\big((\theta\cdot\nabla)^2-\Delta\big)\chi_y(x-t\theta).
+\end{aligned}
+\end{equation}
+The conjugated operator is $\Box-2\ii sD_\theta$, and $D_\theta a_0=0$, $2\ii D_\theta a_1=\Box a_0$, $a_1(0)=0$. On the original polygon take the actual sum
+\[
+ U_b(t,x)=\sum_{j=0}^{J}\epsilon_{w_j} U(t,F_{w_j}x),\qquad
+ \epsilon_w=\begin{cases}(-1)^{|w|},&b=D,\\1,&b=N.\end{cases}
+\]
+There is no time-dependent indicator in this formula. A nonzero term or derivative has $F_w x=y+q+t\theta$ with $|q|\le\ell$. By the interval argument, if $x$ is on a side this point must be a paired entrance or exit. For the two corresponding prefixes $w,we$ the arguments agree on $e$ and the images of the physical outward normal under the linear parts are opposite. Thus the values cancel for $D$ and normal derivatives cancel for $N$. Repeated visits to a physical edge pair by successive prefixes, not by distinct physical sides. The tube misses all vertices and the translated cap vanishes smoothly at its support boundary. Hence the sum satisfies the boundary condition in the operator domain with no extra distributional source. At time zero only the first copy has data, since zero lies strictly inside its interval. At any $t\in[\tau,X]$ a point of the initial cap in the support of the folded sum would imply $|y+t\theta-F_wy|\le2\ell$, excluded for a good pair.
+
+It remains to bound the approximation to the half-wave. On each copy the only residual is $s^{-1}\ee^{\ii s(\theta\cdot x-t)}\Box a_1$ in unfolded coordinates. By the four-derivative bound its $L^2$ norm is at most $100(1+X)Z^{100}/s$. The initial value is $u$; the leading initial velocity is $-\ii s u-\ee^{\ii s\theta\cdot x}\theta\cdot\nabla\chi_y$. To compare it to $-\ii\Pp u$, use
+\[
+ \Pp=s+\frac{\Pp^2-s^2}{2s}-\frac{(\Pp-s)^2}{2s}
+\]
+on $u$. Expanding the middle term gives precisely the transport derivative plus the Laplacian term divided by $2s$. The latter, $s^{-1}\partial_t a_1(0)$ and the moment bound of Lemma~\ref{lem:band} give initial velocity error at most $Z^{150}/s$. The wave equation with this velocity error and the residual has solution given by the sine propagator and its time convolution. Since $\|\sin(t\Pp)/\Pp\|\le t$ for $t\ge0$, including value $t$ on the zero mode, we obtain
+\[
+ \sup_{0\le t\le X}\|U_b(t)-\ee^{-\ii t\Pp}u\|_2
+ \le \frac{XZ^{150}+ (X^2/2)\,4W_0\,100(1+X)Z^{100}}s < Z^{300}/s .
+\]
+The free wave satisfies the same estimate using just \eqref{eq:packet}; its translated cap misses the initial one for $t\ge\tau$. Taking inner products with $u$ and then real parts bounds the difference of the two cosine expectations by $2Z^{300}/s\le Z^{-5000}$ in the required band.
+
+Apply \eqref{eq:band} to good directions and the short-time version to the remaining ones. The bound \eqref{eq:polbad} multiplied by $10H$ is at most $10^7 H(Y^{-9}+10Y^{-39})<X^{-1}$. Integrating over centers gives interior error below $10^{120}K/X$. Adding the transition and thin-layer bounds gives an error below $10^{130}K/X<X^{-1/2}K$, proving \eqref{eq:C}. Vertex diffraction has not been set to zero: the construction is made only on the good tubes, and the possible contribution of the others is bounded by the short-time comparison.\hfill$\square$
+
+\section{Verification and scale comparisons}\label{sec:verify}
+The accompanying \code\ takes no input. Its two directed-rounding computations, exact denominator calculation and rank tests are specified in Section~\ref{sec:certs}. As a redundant finite-band check, it also compares the lower endpoints of the jump margins to $0.026$ times $b^2/4$ for $D$ and $p-1$ for $N$, with the interval and rank notation of that section. For scalar comparisons it brackets $\pi$ by the consecutive alternating sums with $30$ and $31$ terms in $4(\arctan(1/2)+\arctan(1/3))$. In addition to the inequalities used in the proof, it tests both wrap conventions on a rational grid and the three shifted sinc terms at $v=6\pi k/8$, $-40\le k\le40$, by rational sine bounds after reduction to $[0,\pi/2]$.
+
+A sign check for \eqref{eq:wedge} uses the Taylor coefficients of $\sin(n\beta)/\beta$ through the order needed for the Helmholtz identity in degrees $0$ through $39$. Independently, for rational points $(l,\beta)$ of the circle and signed frequencies $\pm\beta$ it uses $q(n)=w n(1-n^2)^4$ on $[-1,1]$ and solves
+\[
+ P'+\ii(\pm\beta)P=-q''-\beta^2 q
+\]
+by descending coefficients over $\mathbb Q[\ii]$. The primitive $\ee^{\pm\ii\beta n}P(n)$ has zero outer endpoints and $P(0)=-w$; the upper and lower integrals are $w$ and $-w$. These finite tests of signs do not replace the two-dimensional integration in Section~\ref{sec:wedge}. The script also checks the derivative and scale comparisons using exponents, without constructing $\ks$, and the numerical inequalities in the reflection, density and folding arguments. The statements for continua of parameters follow from the estimates in the text, not from sampling.
+
+\paragraph{Neumann sign and order checks.}
+For \eqref{eq:N4}, on the unit interval the script integrates polynomial kernels $h^{-1}x^i((q-x)/h)^j$ against Neumann polynomials by monomial moments. Of $1152$ identities, $906$ fail if the second boundary sign is flipped. For example, with $k(y)=-y$ and $w=w'=3x^2-2x^3$ the two signed boundary terms are both $1/(2h)$ and the volume term is zero. For \eqref{eq:N5} it integrates $J'\cos(\beta n)/2$ on $n<0$, with $J=-Q''-\beta^2Q$ and $Q$ a polynomially cut off $\cos(\beta n)$ or $\sin(\beta n)/\beta$. The respective results are $+\beta^2/2$ and zero. In the transition interval the oscillatory part has a polynomial primitive times $\ee^{2\ii\beta n}$ whose endpoint terms vanish.
+
+Rational circle parametrizations test both Jacobians in \eqref{eq:N7}, including a case with only one contributing sine branch. Cyclic convolutions on $89$ sites with jumping coefficients test the difference between composed and frozen operators on $9612$ paths. Other checks include the shifting spikes of Section~\ref{sec:freeze}, a negative two-mode compression, the binomial tail estimate of Section~\ref{sec:positive}, the two-sided Cauchy--Schwarz bound, clipped disks, and exponent comparisons for $\kn$, $\ks$ and both radii. These are finite identities, inequalities and negative controls, not computations of the continuous wave evolution.
+
+\paragraph{Scale comparisons.}
+For reference, the following are the inputs to Lemma~\ref{lem:band} on good sets; at bad pairs or centers one shortens $A$ to $\tau$ without changing $Z$. The last layer is treated separately by \eqref{eq:heat}--\eqref{eq:sharp}, \eqref{eq:sharpN} or \eqref{eq:straight}.
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Region & $F$ & $A$ & $\tau$ & $\ell$ & $Z$\\
+\midrule
+Transition & $Kr$ & $\min(r^{-\gamma},F^\gamma)$ & $1/4$ & $1/100$ & $A$\\
+Near-disk interior & $K$ & $X$ & $1/(10H)$ & $H^{-20}$ & $H^{100}$\\
+Polygon interior & $K$ & $X$ & $1/(10H)$ & $Y^{-40}$ & $Y^{100}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row $H^\gamma=X^{10}$ and $F\ge Z^{1000B}$. In the last two, $\log_2 Z\le200H$. To compare a sum $\sum c_jH^j$ with $H^p$ it suffices here that $0\le j<p$ are integers, $c_j\ge0$ and $\sum c_j<X_0$. For example, the heat comparison needs $4(14+300H+H^{200})<H^{1000}$ since $\log_2 H\le H$, and the cost of the polynomial brackets is controlled by $8+2H^{100}+10H<H^{200}$. These are integer exponent comparisons, not computations with the represented thresholds.
+
+\paragraph{Scope and assistance.}
+The analytic arguments prove the all-frequency inequalities A2DN, the two-term estimates A1, A1N and C, and the disk linear margins, using finite certificates for the low disk frequencies. The numerical checks in \code\ cover only finite certificates and scalar identities and inequalities; they are not a formal proof of the PDE arguments. At fixed positive thickness the near-disk error bound is $X^{-1/2}K$, not a uniform $o(K)$. Theorem~C retains its side budget at a fixed threshold.
+
+\textbf{Open problems.} The all-frequency P\'olya inequalities remain open for general planar convex domains without the near-disk inclusion and for general non-convex bounded open sets. An explicit all-frequency Neumann P\'olya theorem for convex domains near the ball in three dimensions also remains open.
+
+AI assisted with derivation, internal verification, and drafting. This work is not formally verified in Lean 4. This review preprint has not been externally peer reviewed.
+
+\newpage
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{Polya} G.~P\'olya,
+\emph{On the eigenvalues of vibrating membranes}, Proc. London Math. Soc. (3) \textbf{11} (1961), 419--433.
+
+\bibitem{FLPS2023} N.~Filonov, M.~Levitin, I.~Polterovich, and D.~A.~Sher,
+\emph{P\'olya's conjecture for Euclidean balls}, Invent. Math. \textbf{234} (2023), 129--169, \arx{2203.07696}.
+
+\bibitem{FLPS2024} N.~Filonov, M.~Levitin, I.~Polterovich, and D.~A.~Sher,
+\emph{Uniform enclosures for the phase and zeros of Bessel functions and their derivatives}, SIAM J. Math. Anal. (2024).
+
+\bibitem{Filonov2025} N.~Filonov,
+\emph{On the P\'olya conjecture for the Neumann problem in planar convex domains}, Comm. Pure Appl. Math. \textbf{78} (2025), no.~3, 537--544, \arx{2309.01432}.
+
+\bibitem{FLPS2026Annuli} N.~Filonov, M.~Levitin, I.~Polterovich, and D.~A.~Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli}, J. Lond. Math. Soc. (2026), \arx{2505.21737}.
+
+\bibitem{JiangLin2025} R.~Jiang and F.~Lin,
+\emph{P\'olya's conjecture up to $\varepsilon$-loss and quantitative estimates for the remainder of Weyl's law}, Preprint (2025, revised May 2026), \arx{2507.04307}.
+
+\bibitem{Li2026} Y.~Li,
+\emph{P\'olya's Conjecture for the Neumann Eigenvalues on Euclidean Balls}, Preprint (July 2026), \arx{2607.25958}.
+
+\bibitem{FLPS2026NeumannBalls} N.~Filonov, M.~Levitin, I.~Polterovich, and D.~A.~Sher,
+\emph{P\'olya's conjecture for higher-dimensional Neumann balls}, Preprint (July 2026), \arx{2607.29305}.
+\end{thebibliography}
+\end{document}
