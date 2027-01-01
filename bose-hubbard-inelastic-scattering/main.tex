@@ -1,0 +1,1007 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{inconsolata}
+\usepackage{microtype}
+\usepackage[a4paper,textwidth=151mm,textheight=237mm,top=30mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{booktabs,array,enumitem,fancyhdr,caption,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{ink}{HTML}{162F48}
+\definecolor{teal}{HTML}{006D70}
+\definecolor{rust}{HTML}{B33C19}
+\definecolor{mist}{HTML}{E9F2F4}
+\definecolor{slate}{HTML}{476581}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true,
+ pdftitle={Inelastic scattering without repeated multiplication in the untilted Bose-Hubbard chain},
+ pdfsubject={First slow dynamics, rank statistics and local control in one dimension}]{hyperref}
+\urlstyle{same}
+\linespread{1.055}
+\raggedbottom
+\setlist{leftmargin=*,topsep=4pt,itemsep=3pt,parsep=0pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.3pt plus .4pt}
+\setlength{\textfloatsep}{16pt plus 2pt minus 3pt}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\textfraction}{.08}
+\captionsetup{font=small,labelfont={bf,sf,color=ink},labelsep=period}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Inelastic scattering without repeated multiplication}
+\fancyhead[R]{\small\sffamily\color{teal}Bose--Hubbard chain}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheoremstyle{claim}{8pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ep}{\epsilon}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\pr}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\w}[1]{\ensuremath{\mathtt{#1}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\K}{K_{\mathrm{sec}}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\openq}{\textsf{\textbf{\color{rust}[OPEN]}}}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\newcommand{\side}[1]{\textsf{\small\bfseries\color{teal}#1}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{teal}\sffamily\bfseries QUANTUM MANY-BODY DYNAMICS\hfill RESEARCH ARTICLE}\par
+\vspace{3pt}\hrule height .7pt\vspace{16pt}
+\noindent{\fontsize{22}{26}\selectfont\bfseries\color{ink}Inelastic scattering without repeated\\multiplication in the untilted\\Bose--Hubbard chain\par}
+\vspace{9pt}
+\noindent{\large\itshape Two seeds, odd-run freezing and a uniform microscopic prefix law\par}
+\vspace{16pt}
+\noindent\side{Abstract}\quad
+Can scattering in a fragmented chain start a repeating reaction? In an alternating background of empty and triply occupied sites we find an inelastic channel of the first slow generator: two singly occupied sites scatter into a cluster of four singles and a receding fourfold occupation. The conversion probability is positive almost everywhere on an explicit overlap of energy bands. Yet a closed ten-class space forbids a second fourfold occupation and any double occupation. We prove both statements without assuming that the remaining scattering graph is finite. An equal-sign preparation instead realizes free fermions, with a physical-cut entropy growth rate at least $3/\pi$ at finite seed density.
+
+Without injected seeds a mixed binary word is stationary on this clock exactly when every maximal run of threes has odd length. Short-time nucleations on typical long words have a joint Poisson approximation. For one seed the outer speed is $12J^2/U$ and the front has an Airy edge. A state-dependent bound on the untruncated dynamics controls the reduced density matrix of an entire prefix for $s=o(\ep^{-1/3})$, where $\ep=J/U$ and $s=J^2t/U$. The scattering, sparse-event and prefix limits are distinct. None decides thermal avalanches at fixed coupling.
+\vspace{9pt}\par\noindent\rule{\linewidth}{.35pt}
+\head{The distinction} A matrix element, an outgoing wave and a repeating reaction are three different tests of instability. On the first slow clock the first two tests succeed and the third fails within the two-seed sector. The distinction matters even for snapshots: one moving interface can rewrite a macroscopic number of conserved labels while the state has bounded Schmidt rank. Conversely, integrable motion can produce linear spatial entanglement when many interfaces are prepared together.
+
+We use occupation words: $\w{103}$ means three sites with occupations $1,0,3$. A statement about multiplication counts \emph{sites}, not conserved bosons. In the reaction $2\times1\to4\times1+1\times4$ two background threes are consumed. Both the number of bosons and the on-site interaction energy balance exactly.
+
+\head{Setting and relation to earlier work} Statistical localization in fragmented spaces concerns the fluctuating position of an ordered symbol, not a strictly local operator \cite{statloc}. Experiments on strongly interacting untilted chains probe slow relaxation of doublon patterns \cite{honda}. Other settings include the controlled removal of rank integrals in $t$--$J_z$ chains \cite{lis}, tilted two-dimensional lattice systems \cite{adler}, and excitable zero modes in constrained Rydberg systems \cite{desaules}. Here a fast zero mode must pass a second, dynamical test: it must couple to the prepared channel and have an outlet at the same energy.
+
+Two related questions have different quantifiers. The open problem PC-4276 \cite{pcdense} concerns a one-dimensional $N$-state Temperley--Lieb model ($N>2$), dense perturbations and $\lim_{t\to\infty}\lim_{L\to\infty}$ at fixed coupling. PC-3768 \cite{pcdip} concerns weak fragmentation above $\nu_c=1/(k-2)$ in finite-dimensional dipole chains. Neither is a statement about the singular clocks below. Free-fermion front and counting statistics \cite{antal,eisler,gamayun} motivate the tests, but the conversion between logical and physical cuts needs a separate argument. In contrast with general bosonic propagation estimates \cite{ks}, our prefix proof uses a specified inactive interval of the initial state.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.26\linewidth}p{.35\linewidth}p{.32\linewidth}@{}}\toprule
+Preparation & Effective result & Microscopic comparison\\\midrule
+One left seed & Nested counts, outer ray & $1\ll s=o(\ep^{-1/3})$, $L/s\to\infty$\\
+Two separated seeds & Cap and open exit & Finite packets first; $\ep(1+s)L\to0$\\
+Alternating gap filling & Spatial entropy lower bound & $1\ll s\ll L$, $\ep(1+s)L^2\to0$\\
+Random binary word & Sparse joint counts & $s=L^{-\alpha}$, $1/4<\alpha\le1/2$, $\ep L\to0$\\\bottomrule
+\end{tabular}
+\end{center}
+The comparisons are sufficient conditions, not claimed optimal breakdown scales. We first construct the effective dynamics, then prove the error estimates used to return to the microscopic chain. Throughout, $x\ll y$ in a scaling limit means $x/y\to0$; logarithms are natural.
+
+\section{Fast invariants and the first slow generator}\label{sec:fast}
+\subsection{What survives every fast hop}
+Set the lattice spacing and $\hbar$ to one. On an open chain of length $L$ and fixed total number $N$, put
+\[
+ H=H_{\rm BH}/J=D/\ep+T,\quad D=\sum_i\binom{n_i}{2},\quad
+ T=-\sum_{i=1}^{L-1}(b_i^\dagger b_{i+1}+\mathrm{h.c.}),\quad
+ \tau=Jt,\quad s=\ep\tau .
+\]
+Here $U,J>0$, $\ep=J/U$, $b\ket n=\sqrt n\ket{n-1}$, $n_i=b_i^\dagger b_i$, and h.c. denotes the adjoint. No occupation cutoff is imposed. A shell $D=d$ is a matching condition, not an exact microscopic symmetry. A hop from $a$ into $b$ changes $D$ by $b-a+1$. Thus the shell-preserving part $T_0$ exchanges just the neighboring numbers $a,a-1$ with matrix element $-a$. A configuration block is the span of a connected component of this edge graph; the cyclic space of one vector may be smaller.
+
+Define diagonal operators by scanning from the left, with a distinct missing symbol for each absent rank. The ranks start at one:
+\begin{itemize}
+\item $E_k$ is the value of the $k$th even occupation, including zeros.
+\item $Q_k$ retains only $0,1,3$ and asks whether retained symbol $k$ is $3$.
+\item $Q_k^+$ retains $0,1,3,4$ and asks whether symbol $k$ belongs to $\{3,4\}$.
+\end{itemize}
+A fast edge moves a retained symbol past a deleted one or interchanges two retained symbols of the same color. Two even numbers never exchange. Thus \emph{all three families commute with $T_0$ on the full alphabet}. The site indicator for a three fails on $\w{32}$.
+
+For precision about statistically localized integrals of motion (SLIOMs), fix symbol multiplicities and use the uniform permutation mixture. It is stationary under $T_0$. For $b$ retained symbols the $b+1$ gaps of deleted symbols are a uniform weak composition of $L-b$. The position $X_k$ is $k$ plus the sum of the first $k$ gaps. Its generating polynomial is the coefficient of $x^{L-b}$ in $z^k(1-zx)^{-k}(1-x)^{-(b+1-k)}$, divided by $\binom Lb$. Two derivatives at one give
+\[
+ \EE X_k=\frac{k(L+1)}{b+1},\qquad
+ \Var X_k=\frac{k(b+1-k)(L+1)(L-b)}{(b+1)^2(b+2)} .
+\]
+At positive retained density the width is $O(\sqrt L)$. With two colors of positive density there is nonzero label variance and a binomial, exponentially large number of disjoint color words. This is the sense of fragmentation used here, without a claim about the fraction in the largest component.
+
+\subsection{Two separate projections}
+Write $P_d$ for the shell projection, $\mathcal P$ for deletion of all cross-shell blocks, and $R_d=(1-P_d)/(d-D)$ with inverse on the complement only. Suppress the exterior $P_d$'s. In the Schrieffer--Wolff convention with no generator within a shell, the relevant operators are
+\begin{equation}\label{eq:sw}
+ W=TR_dT,\quad B_d=TR_dTR_dT-\tfrac12\{T_0,TR_d^2T\},\qquad
+ \K=\sum_\lambda\Pi_\lambda W\Pi_\lambda .
+\end{equation}
+Here $\Pi_\lambda$ are the spectral projections of $T_0$ within that shell. The first two coefficients multiply $\ep,\ep^2$ in $J$ units. We derive them in \secref{sec:micro}; $B_d$ is not the entire next correction after fast-energy averaging. In a fixed box the interaction picture on the $s$ clock gives off-diagonal terms $e^{\ii(\lambda-\mu)s/\ep}\Pi_\lambda W\Pi_\mu$. Their primitives are $O(\ep/|\lambda-\mu|)$. Integrating once by parts between the two slow propagators, whose derivatives are bounded by $\|W\|$, yields the averaged evolution on bounded $s$. Restore the fast phases for observables not commuting with $T_0$. The uniform estimates later do not use the minimum many-body level spacing.
+
+\head{Local arithmetic} In polynomial coordinates $\ket w_{\rm pol}=\prod_i(b_i^\dagger)^{w_i}\ket{\rm vac}$ a hop has coefficient $-a$. To obtain an orthonormal matrix element from column $w$ to row $v$, multiply by $\sqrt{m(v)/m(w)}$, $m(w)=\prod_i w_i!$. Two disjoint hops with total shell change zero cancel between their two orders, or both intermediates are excluded. On one bond the diagonal contribution is
+\[
+ f(a,b)=\frac{a(b+1)}{a-b-1}+\frac{b(a+1)}{b-a-1},
+\]
+where zero denominators are omitted separately. Double transfer swaps numbers differing by two, with coefficient $(a+1)(a+2)$ for $a,a+2$. On successive bonds the only net changes are $\pm(1,0,-1)$ and $\pm(1,-2,1)$. The first requires end numbers differing by one; the second requires $\pm(a-2b+c)+3=0$.
+
+For clarity, the following is the complete off-diagonal list on $0,1,3,4$ inputs with at most one four, including inverses and spatial reflections. Entries use orthonormal coordinates.
+\begin{center}
+\begin{tabular}{@{}lr@{\qquad\qquad}lr@{}}\toprule
+Move & $W$ & Move & $W$\\\midrule
+$\w{13}\leftrightarrow\w{31}$ & $6$ & $\w{011}\leftrightarrow\w{110}$ & $-2$\\
+$\w{031}\leftrightarrow\w{130}$ & $1/6$ & $\w{041}\leftrightarrow\w{140}$ & $1/12$\\
+$\w{304}\leftrightarrow\w{403}$ & $4/3$ & $\w{314}\leftrightarrow\w{413}$ & $8/3$\\
+$\w{334}\leftrightarrow\w{433}$ & $-12$ & $\w{033}\leftrightarrow\w{114}$ & $-\sqrt6$\\\bottomrule
+\end{tabular}
+\end{center}
+One way to reproduce the list is to let the ends be $a,a+1$. Moving the right boson left gives $(a+1)[(b+1)/(a-b)+b/(b-a-1)]$, with the same omissions. For outward transfer the polynomial coefficient is $b(b-1)[1/(b-a-1)+1/(b-c-1)]$. Impose $a+c=2b-3$: for $b=3$ the allowed ends are $0,3$; for $b=4$ they are $1,4$; smaller centers cannot supply two. Inward transfer requires $a+c=2b+3$ with both ends positive. At $b=0$ the pair $1,2$ is unavailable, at $b=1$ one gets $1,4$, and at $b\ge3$ the sum exceeds eight. Thus even allowing several fours, the only exits from this alphabet are $\w{144}\to\w{225}$ and its mirror, with polynomial coefficient $12(1/2-1)=-6$. For example $\w{031}$ gives $3/2-4/3=1/6$; $\w{033}\to\w{114}$ gives $-3$ before the metric conversion. The putative move $\w{11}\to\w{02}$ is not in the shell.
+
+\head{Three-hop diagnostic} In a path with successive shell changes $u,v,w$ summing to zero, multiply the three hop coefficients by $1/[u(u+v)]$ if both denominators are nonzero. If just one is zero use $-1/(2x^2)$ with $x$ the nonzero one of $u,u+v$; if both vanish use zero. These are the two folds in \eqref{eq:sw}. For $x=\w{10301030}$, $Wx=6x$ in ket shorthand. The complete polynomial column of $B_d$ is
+\begin{center}\small
+\begin{tabular}{@{}rl@{}}\toprule
+Coefficient & Output words\\\midrule
+$43/72$ & $\w{01301030},\w{10310030},\w{10300130}$\\
+$-11/72$ & $\w{00311030},\w{11300030},\w{10300031}$\\
+$-3/2$ & $\w{03101030},\w{13001030},\w{10031030},\w{10130030}$,\\
+ & $\w{10300310},\w{10301300},\w{10301003}$\\\bottomrule
+\end{tabular}
+\end{center}
+The absence of a two here has a local explanation. Three-hop connected terms use at most four sites, by the commutators in \eqref{eq:bch}. On an input over $0,1,3$ the shell energy is a multiple of three. Since $\binom n2$ is one modulo three precisely for $n=2\bmod 3$ and zero otherwise, an output containing a two needs three such sites. A five with two twos exhausts even the maximum shell energy twelve but cannot then match the twelve bosons with a zero-energy fourth site. With three twos, matching both charges leaves only the multiset pairs $1113\to0222$ and $1333\to2224$. Both preserve the parity on the even sublattice, impossible in three hops. This argument does not include inputs with a four: for example $B_d$ takes $\w{3034}$ to $\w{2215}$ with polynomial coefficient $-3/2$.
+
+For an alternating word $I_M=(\w{03})^M\w0$, $T_0 I_M=0$, $W I_M=3M I_M$, but swapping a single $\w{03}$ costs three hops on that bond, with product $-6$ and two denominators $2$. Both endpoints are fast-frozen, so the folds vanish. Its first operator bridge has order $r_*=2$ in $J$ units, not a lifetime exponent.
+
+\section{Gaps, moving labels and false two-seed preparations}\label{sec:gaps}
+\subsection{The equal-sign sector at any filling}
+Number the $M+1$ zeros of $I_M$ from $0$ to $M$. They are ordinary gaps between separators $\w3$, with the end gaps included. Replace a selected zero by either $L=\w{10}$ or $R=\w{01}$, using these letters locally. In a gap of length $n$ with $m$ ones, $T_0$ is hard-core hopping of strength $-1$. The functions
+\[
+ u_a(x)=\sqrt{2/(n+1)}\sin\frac{\pi ax}{n+1},\quad 1\le a,x\le n,
+ \qquad e_a=-2\cos\frac{\pi a}{n+1}
+\]
+are orthonormal by the finite geometric sum and solve the one-body recurrence with zero exterior values. On ordered positions $x_1<\cdots<x_m$, determinants of $u_{a_i}(x_j)$ solve the many-body equation with energy $\sum e_{a_i}$: collisions give equal columns, and a legal hop does not change order. Expanding the determinants and summing over positions gives orthonormality, and their number is $\binom nm$. In particular the dimer $D_\sigma=(L+\sigma R)/\sqrt2$ has energy $-\sigma$, $\sigma=\pm1$.
+
+\begin{proposition}[Equal signs]\label{prop:free}
+Select $k$ distinct gaps, each in $D_\sigma$ with the same sign. Their span is invariant under $\K$, which on ordered positions equals
+\begin{equation}\label{eq:jac}
+ 3M+19k/6+\mathrm d\Gamma(K_\sigma),\qquad
+ K_\sigma=3\sigma A_{[0,M]}-\tfrac{19}{12}(\pr0+\pr M).
+\end{equation}
+Here $A$ is unit adjacency and $\mathrm d\Gamma$ sums the one-body operator over the exterior power.
+\end{proposition}
+\begin{proof}
+An interior one replaces one $f(0,3)=3/2$ by $f(1,3)=14/3$, with $f(0,1)=0$. At an end the replacement occurs with probability $1/2$. The $\w{13}$ exchange connects $R_j$ to $L_{j+1}$ through an empty target gap; projection gives $6\sigma/2$. The bypass $\w{031}\leftrightarrow\w{130}$ leaves an isolated one with fast energy zero. At an occupied target the two active dimers turn into a three-site doublet of particles with energies $0,\pm\sqrt2$, or $\w{11}$ and $\w{00}$ with zero. None can match $-2\sigma$. All other gaps retain their own fast energies. The list in \secref{sec:fast} is exhausted. Hard-core ordering gives the exterior power by the same determinant argument.
+\end{proof}
+Exchange therefore has phase $-1$ with no two-particle bound branch. A localized Slater determinant with fixed $k$ has bounded Schmidt rank even in physical coordinates: fix how many seeds precede the cut and the finitely many ways to split a gap. The logical cut is then fixed; expanding by subsets of occupied orbitals gives at most $2^k$ terms per case. This is not uniform in $k$.
+
+\subsection{The boundary spectral law and its edge}
+For a single seed ($M\ge1$) the two physical words at $j$ are
+\[
+ L_j=(\w{03})^j\w{10}(\w{30})^{M-j},\qquad R_j=(\w{03})^j\w{01}(\w{30})^{M-j} .
+\]
+Starting at $L_0$, the two signs have equal weight and $K_-$ is obtained from $K_+$ by staggering $(-1)^j$. Summing the probabilities of $L_j,R_j$ cancels the fast interference \emph{exactly} in the ideal evolution. Thus $p_j=|\bra j e^{-\ii sK_+}\ket0|^2$. At a fixed cut the seam to one side leaves the other side fixed; only a cut between the inserted pair can add two exceptional terms. The ideal single-seed Schmidt rank is at most four.
+
+\begin{lemma}[Boundary source]\label{lem:ray}
+Let $J_g$ have hopping $g>0$ on $j\ge0$ and potential $gd$ at $j=0$. At the origin its band measure and generalized polynomials are
+\[
+ \dd\nu_d(k)=\frac{2\sin^2 k\dd k}{\pi(1-2d\cos k+d^2)},\qquad
+ P_j(k)=\frac{\sin((j+1)k)-d\sin(jk)}{\sin k},\quad E=2g\cos k.
+\]
+If $|d|>1$ there is in addition the normalized mode $\sqrt{1-d^{-2}}\,d^{-j}$ at $g(d+d^{-1})$; otherwise there is no point mass. For $|d|<1$, the position $J(s)$ of the evolved origin obeys
+\[
+ J(s)/s\ \Rightarrow\ 2g\sin k,\quad k\sim\nu_d,\qquad
+ z^{2/3}p_{\lfloor 2z+\xi z^{1/3}\rceil}\longrightarrow
+ \frac{4\Ai(\xi)^2}{1+d^2},\quad z=gs .
+\]
+Rounding is to a nearest integer. The last limit is locally uniform in $\xi$.
+\end{lemma}
+\begin{proof}
+Eliminating the first row of the free half-line resolvent gives $m_0=1/(E-g^2m_0)$ with $m_0\sim1/E$ at infinity. Thus $m_0=(E-\sqrt{E^2-4g^2})/(2g^2)$ and $m=m_0/(1-gdm_0)$. On the upper bank of the cut $m_0=e^{-\ii k}/g$. The jump $-\operatorname{Im} m/\pi$ times $|\dd E|$ gives the displayed weight. Outside, the decaying solution $z_0^j$ requires $dz_0=1$. To see completeness directly, integrate $e^{-\ii sE}m(E)$ on a large circle with factor $1/(2\pi\ii)$; the series in $1/E$ gives the return amplitude. Shrink to the cut and the possible pole. Endpoint singularities are at worst inverse square roots. The recurrence $P_j(J_g)\ket0=\ket j$ (with the polynomial read in $E$) now gives every amplitude, including the stated atom.
+
+For positive time split $P_j$ into two exponentials. The outgoing integral has phase $-jk-2gs\cos k$ and coefficient
+\[
+ a(k)=\frac{\ii\sin k(e^{-\ii k}-d)}{\pi(1-2d\cos k+d^2)},\qquad
+ 2\pi |a(k)|^2=\nu'_d(k).
+\]
+First cut smoothly away from $0,\pi$. The other phase on $j\ge0$ and this one on $j<0$ have derivatives bounded below in modulus by $c(s+|j|)$; repeated integration by parts makes their squared sums vanish. On the whole line Plancherel follows by orthogonality of the exponentials, first for trigonometric polynomials and then by approximation. Multiplying the probability by $e^{\ii t j/s}$ shifts one Fourier argument by $t/s$. The phase difference tends to $2tg\sin k$, proving the ray formula by integration against Fourier tests. The removed intervals cost at most the square root of their spectral weight. Tightness and moment control also follow from the path bound $\sum_{n\ge j}(Cs)^n/n!$ beyond a sufficiently large multiple of $s$.
+
+At $k=\pi/2+q$ the outgoing phase, up to a constant, is
+$-(j-2z)q-zq^3/3+O(zq^5)$. On $|q|\le Bz^{-1/3}$ set $v=z^{1/3}q$. Outside, for large $B$ the derivative has magnitude $\ge c z q^2$, monotone on each side. Integration by parts bounds the omitted integral by $O(z^{-1/3}B^{-2})$; the incoming integral is $O(z^{-1})$. Letting $B\to\infty$ yields $2\pi a(\pi/2)\Ai(\xi)$ up to phase after multiplication by $z^{1/3}$, where $2\pi\Ai(x)=\int_{\RR}e^{-\ii(v^3/3+xv)}\dd v$ in the symmetric oscillatory sense. Squaring gives the assertion. For a far end at $M$ a path detecting it needs at least $M$ steps, so $M/s\to\infty$ suffices also for the edge.
+\end{proof}
+
+\head{Rank-resolved full counting statistics (FCS)} Here $g=3$, $d=-19/36$. Relative to the initial word, call $Y_r$ the indicator that \emph{both} $Q_{2r},Q_{2r+1}$ have flipped, with missing ranks counted as failure. On either word at $j$ precisely ranks $2$ through $2j+1$ change. Consequently for every $K\le M$,
+\[
+ Y_r=\ind_{j\ge r},\quad \EE(Y_aY_b)=\sum_{j\ge\max(a,b)}p_j,\qquad
+ H_K=\sum_{r\le K}Y_r=\min(j,K).
+\]
+The law of $H_K$ has masses $p_h$ below $K$ and all the remaining mass at $K$. The average two-time sign correlation of the pair, with signs $1-2Q_i$, is $1-2\Pr(j\ge r)$. These are nested spatial records in one snapshot, not a first-passage history. With $K/s\to b>6$ the rescaled count converges in law and moments to $6\sin k$. Each cell spans two sites, so the outer speed is
+\[
+ \boxed{v_{\rm edge}=12J^2/U} .
+\]
+The density is positive up to the extremal ray from below. For $r=\lfloor3s\rfloor+1$ the limiting contrast between $L_0$ and the reflected $R_M$, each decoded against itself, is $\int_{\pi/6}^{5\pi/6}\dd\nu_{-19/36}\simeq0.891946$. Indeed the right seed must cross almost the entire box to affect this pair. The control matches $L,N,D$; the unseeded word is also inert but has different charges.
+
+\head{A higher occupation can stop} Inserting $\w5$ within an interior $\w{03}$ gives only $\w{0530}\leftrightarrow\w{0350}$ with $W=20$ off diagonal. Triples containing the five are permutations of $0,3,5$, with neither unit end difference nor $8-3b=\pm3$ for a middle $b$ in this set. Both words have $T_0=0$ and the two possible outer insertions, e.g. $\w{503030}$ and its reflection, are singletons. The arrest concerns this clock only.
+
+\subsection{Why two written tens need not be two dimers}\label{sec:literal}
+Two $L$ seeds at distinct gaps $i<j$ give $(\w{03})^i\w{10}(\w{30})^{j-i-1}\w3\,\w{10}(\w{30})^{M-j}$. Compare the literal preparation
+\[
+ (\w{03})^a\w{10}(\w{30})^b\w{10}(\w{30})^c .
+\]
+For $b\ge1$ it contains $\w{10}$ and $\w{010}$: the second one already has a zero on its left. The middle of a trimer has no overlap with its zero mode. The occupied fast energies are $\pm1\pm\sqrt2$, not $0,\pm2$.
+
+\begin{proposition}[Reflection and contact]
+For $b\ge1$ the trimer at gap $h=a+b$ stays fixed on the first slow clock and the dimer moves on $j<h$. For $b=0$ the four-site component with squared energy five is pinned; that with squared energy one has a release channel when a neighboring gap is available.
+\end{proposition}
+\begin{proof}
+For the separated case retain all internal positions of the two indicated gaps. A direct transfer to an ordinary gap either translates the dimer or, from the trimer, produces a second dimer and a vacant pair of zeros. An end exchange across a three isolates a single or moves the trimer particle into a singleton, leaving only one dimer. At contact a direct transfer gives two particles in three or four sites, or one gap loses its particle to the other by an end exchange. The possible exterior fast energy squares are $0,1,2,4,5$: the one-body and two-body lists follow by adding the sine energies. None matches $3\pm2\sqrt2$. Within the retained space the diagonal is $\sum f$ averaged with dimer weights $(1,1)/2$ and trimer weights $(1,2,1)/4$. It is constant apart from the dimer end correction $-19/12$. Hopping is $3\sigma$ to each available neighbor. There is no contact potential: the missing site at $h$ imposes a Dirichlet node, hence reflection $-1$ referred to that node, with no contact mode.
+
+For $b=0$ the gap $Q'=\w{0011}$ (letters here specify a multiset) starts at $\w{1010}$. The six energies are $0,0,\pm1,\pm\sqrt5$; the two zero vectors vanish on $\w{1010}$ by the recurrence. In fact the squared-energy weights at one and five are $1/2,1/2$ since $\|T_0\ket{\w{1010}}\|^2=3$. A direct transfer leaves a trimer and dimer, with squares $1,3\pm2\sqrt2$; end exchange leaves a four-site single and a singleton, with squares $(3\pm\sqrt5)/2$. Thus the $\pm\sqrt5$ components stay. At $\pm1$ only the trimer zero mode $T'=(\w{100}-\w{001})/\sqrt2$ with one dimer survives. The closed classes are $Q'$, $DT'$ and $Dhs_1$, with $h=\w{000}$, $s_1=\w1$; the original gap is respectively $Q',T',h$ (here $h$ denotes a type). Indeed a direct exit from $T'$ to a normal gap gives two dimers with even total energy; an end exchange gives $h,s_1$. The singleton can trade with a normal zero or return to $h$. Direct departure of the singleton to a normal gap gives a second dimer and thus even energy. Departure into $h$ gives a four-site single alongside a dimer; its energies $\pm(\sqrt5\pm1)/2$ cannot supplement the dimer to $\pm1$. The dimer moves or recombines with $T'$; direct transfer into $h$ yields a four-site single, end exchange into it a trimer, and contact with $s_1$ a frozen pair or trimer. Direct transfer from $T'$ into the dimer leaves a three-site pair and two zeros in the other gap. End exchange between the two special gaps gives this pattern or $\w{11}$ with $\w{000}$, all off resonance. Dimer bypass to an ordinary gap loses its unit energy. Thus no extra class or empty gap survives the projection.
+
+For an explicit release put $x=\w{03101030}$, $z_\lambda=(1+\lambda T_0)T_0^2(T_0^2-5)\ket x$ for $\lambda=\pm1$. Inside the four-site gap its coefficients on $1010,0101,1100,0011$ are $-2,2,2\lambda,-2\lambda$. The left release test $u=(\w{10}-\lambda\w{01})\w3(\w{100}-\w{001})\w{30}$ has fast energy $\lambda$, as does $z_\lambda$. The direct transfer gives $\bra u W\ket{z_\lambda}=-12$; the right test with the trimer on the left of the dimer gives $12\lambda$. Only the neighboring gap on the tested side is needed.
+\end{proof}
+
+\section{Two seeds: the inelastic exit and the multiplication cap}\label{sec:collision}
+\begin{theorem}[Scattering dichotomy]\label{th:collision}
+In the first slow generator, the entire opposite-sign dimer subspace evolves inside an invariant space with at most one four, at most four singles and no two. In the translation-invariant bulk it has a reducing elastic branch with a dispersive bound state, and a second branch with nonzero scattering into a separated four and a cluster of four singles. For almost every total momentum with overlapping open lead bands, the conversion probability is positive for almost every energy in the overlap.
+\end{theorem}
+The theorem concerns incoming waves, not a branching fraction assigned to a short product word. We prove the cap by closing a larger space than the cyclic space, then prove the exit using a matrix element of the resolvent of the \emph{whole} closed graph.
+
+\subsection{Ten classes suffice}
+Split at each $3$ or $4$, counting empty gaps even at the ends. A gap not specified is a single $0$. Use the following multisets, retaining all orders until the fast projection:
+\[
+\begin{array}{c|cccccccccc}
+ &D&P&s_1&T'&u&d&e&h&Q'&R'\\ \hline
+ \text{gap}&01&011&1&001&00&11&\varnothing&000&0011&01111
+\end{array}
+\]
+Here $D$ in a gap label is not the shell operator. In each placement take the \emph{whole zero eigenspace of the sum} of the gap Hamiltonians. There are $M+1$ gaps without a four and $M$ with a four; $F$ denotes the sole separator equal to four. Positions are distinct, otherwise arbitrary up to the constraints below, including reflected placements. There is no adjacent $\w{34}$ or $\w{43}$, so the gap calculation indeed gives the full fast orbit.
+\begin{center}\small
+\begin{tabular}{@{}llcl@{}}\toprule
+Class & Required contact & Dimension & Other classes coupled\\\midrule
+$DD$ & none & 2 & $P,ud$\\
+$P$ & none & 1 & $DD$\\
+$ud$ & consecutive gaps & 1 & $DD,T's_1$\\
+$T's_1$ & none & 1 & $ud,Q'e,hs_1s_1$\\
+$Q'e$ & consecutive gaps & 2 & $T's_1,Q'Fd,R'F$\\
+$hs_1s_1$ & none & 1 & $T's_1,hde$\\
+$hde$ & $d,e$ consecutive & 1 & $hs_1s_1,Q'Fd,hdFd$\\
+$R'F$ & none & 1 & $Q'e$\\
+$Q'Fd$ & gaps flank $F$ & 2 & $Q'e,hde$\\
+$hdFd$ & both $d$ flank $F$ & 1 & $hde$\\\bottomrule
+\end{tabular}
+\end{center}
+Dimensions are per placement. If $V_0$ has the corresponding orthonormal product columns of sine minors, the complete matrix is $V_0^*WV_0$. This prescription includes self-edges, translations and end potentials. For example $DD$ uses the two opposite signs, not zero modes in the individual gaps. The $P$ mode has amplitudes $(1,0,-1)/\sqrt2$ on $110,101,011$. In $Q'$ the coordinates on $1010,0101$ vanish and the remaining four, ordered $1100,1001,0110,0011$, obey $x_1=x_4$, $x_1+x_2+x_3=0$ by the two nontrivial fast rows. The $R'$ mode has a hole on $1,3,5$ with amplitudes $(1,-1,1)/\sqrt3$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small},
+ cell/.style={draw=slate,rounded corners=2pt,fill=white,minimum height=7mm,minimum width=12mm},
+ hot/.style={cell,draw=rust,fill=rust!6},link/.style={line width=.85pt,slate},
+ pathx/.style={line width=1.45pt,rust}]
+\node[cell,fill=mist] (a) at (0,0) {$DD$};
+\node[cell] (b) at (0,1.55) {$P$};
+\node[cell] (c) at (2.1,0) {$ud$};
+\node[cell] (d) at (4.1,0) {$T's_1$};
+\node[cell] (e) at (6.4,0) {$Q'e$};
+\node[cell] (f) at (4.1,-1.55) {$hs_1s_1$};
+\node[cell] (g) at (6.4,-1.55) {$hde$};
+\node[hot] (h) at (8.85,0) {$R'F$};
+\node[hot] (i) at (8.85,-.99) {$Q'Fd$};
+\node[hot] (j) at (8.85,-1.97) {$hdFd$};
+\draw[link] (a)--node[left] {$H$} (b);
+\draw[pathx] (a)--node[above] {$G$} (c)--(d)--(e)--(h);
+\draw[link] (d)--(f)--(g)--(j) (g)--(i)--(e);
+\draw[rust,very thick,-{Stealth}] (h)--(12.5,0) node[midway,above] {outgoing $4$};
+\node[anchor=west,align=left,text=ink] at (1.22,1.55) {Elastic pair and bound mode};
+\node[anchor=west,align=left,text=rust] at (7.96,1.55) {$2\times1\ \longrightarrow\ 4\times1+1\times4$};
+\node[anchor=west,align=left,font=\sffamily\small,text=teal] at (-.63,-1.55) {$N_4\le1,\quad N_2=0$\\$N_1=2+2N_4$};
+\node[anchor=west,align=left,font=\footnotesize,text=slate] at (9.95,-1.49) {No vacant gap\\for a second\\nucleation};
+\end{tikzpicture}
+\caption{Opposite-sign closure, with edges within each class suppressed. All links in this diagram are reversible under the slow generator. The highlighted shortest route ends at a lead, not an absorbing vertex. The two remaining classes containing $F$ have both sides of that separator occupied by special gaps.}\label{fig:graph}
+\end{figure}
+
+\head{Exhaustion of outgoing edges} The following checks establish invariance independently of the number of ordinary gaps. In testing an active neighborhood, unaffected gap factors retain their energies.
+
+\emph{Direct transfer through a three.} The exchange $\w{13}\leftrightarrow\w{31}$ moves a single and preserves each gap's zero count. If all zero counts are one, the only distributions are $DD,P$. With one double zero and one missing zero, $ud$ can split across their common separator to $T's_1$; in the other direction a transfer to an ordinary gap leaves a dimer and singleton, off resonance. From $T's_1$, either exceptional gap giving to a normal one produces an uncompensated dimer or leaves a trimer of zero energy with a dimer. Between the two special gaps one gets $ud$ or $Q'e$. A transfer from $Q'$ to an ordinary gap gives a trimer plus dimer, never zero. With one triple zero and two missing zeros the candidates are $hs_1s_1,hde$. Moving into $h$ gives a four-site single with no zero mode, moving into a normal gap gives an unmatched dimer, and merging the two singletons requires neighboring gaps. This accounts for the adjacency conditions, including an empty gap at an end.
+
+\emph{End exchange through a three.} This preserves both gap lengths. Contact $DD$ can give $ud$; away from contact an exchanged dimer leaves the spectator dimer unmatched. From $P$ an exit to an ordinary gap could only start at $101$ to leave a trimer with nonzero zero-mode projection (the other starts leave $010$); $101$ has no weight. From $ud$ one can return to $DD$, but $d$ against an ordinary gap leaves a dimer. In $T's_1$ the trimer can give $hs_1s_1$, and the singleton can trade places with an ordinary zero. Entry into $T'$ from the singleton on a nonzero input leaves $101$, orthogonal to the $P$ mode. Loss from $Q'$ leaves a four-site single. A singleton entering $h$ gives $T'$; $d$ giving to $h$ leaves a dimer and trimer. Empty gaps cannot make an end exchange.
+
+\emph{Changing the alphabet.} Forward $\w{033}\to\w{114}$ needs an internal empty gap. In $Q'e$ taking the zero from $Q'$ produces $R'F$; taking it from the other side gives $Q'Fd$. In $hde$ only the non-$d$ side has a zero, producing $Q'Fd$ if that side is $h$, otherwise $hdFd$. The inverse requires an adjacent $\w{11}$ on the appropriate side of $F$, and reverses exactly these possibilities. None of the three classes with $F$ has an empty gap. The four can cross a one-letter ordinary zero by $\w{304}\leftrightarrow\w{403}$; there is no singleton one or empty gap next to $F$. Only $R'F$ has a free rail.
+
+\emph{Other exits with a four present.} A $d$ giving to a normal gap leaves an uncompensated dimer. A spectator $Q'$ is in its zero mode, not an arbitrary fast eigenstate. The $d,h$ and $Q'$, ordinary tests are as above. Exchange through $F$ in $Q'Fd$ leaves a four-site triple and dimer, whose energies cannot cancel. In $R'$ a direct exit gives the same mismatch. End exchange through three or four leaves two holes on sites of the same parity in a five-site gap. Its zero modes are determinants of complementary momenta: the partner sine equals the first times $(-1)^{x+1}$. The two rows on equal parities are proportional. Hence there is no projection. Finally, $\w{011}\leftrightarrow\w{110}$ within a gap and all diagonals preserve type. Together these tests give precisely the indicated class links; the nontrivial projections are read from the small vectors above.
+
+This proves the strict cap. Equal signs are already closed by Proposition~\ref{prop:free}; hence the cap holds for an arbitrary superposition of the four incoming sign assignments, in particular for two genuine $\w{10}$ dimers. The number of placements and hence of configurations is $O(M^3)$, so even the crude spatial entropy bound is $O(\log M)$. The cap is not an invariant of unaveraged $T_0+\ep W$. In particular the local arithmetic alone would allow $\w{144}\to\w{225}$ if two fours could meet.
+
+\subsection{Contact resolution and the elastic branch}\label{sec:elastic}
+Pass to the bulk, subtract $c=3M+19/3$ before taking long boxes, and use $i<j$. Write $A_{ij}=D_+(i)D_-(j)$, $B_{ij}=D_-(i)D_+(j)$ and
+\[
+ H_{ij}=\tfrac{(-1)^j A_{ij}+(-1)^i B_{ij}}{\sqrt2},\qquad
+ G_{ij}=\tfrac{(-1)^j A_{ij}-(-1)^i B_{ij}}{\sqrt2} .
+\]
+The letter $H$ with indices now labels a channel; $L,R$ below denote the two dimer orders. Each coordinate hops with strength three. At contact the combinations are, up to signs, $(RL-LR)/\sqrt2$ and $(LL-RR)/\sqrt2$. Direct exchange to $P_i=(-1)^i(110-011)/\sqrt2$ or $P_{i+1}$ gives $3$ from $H$ and zero from $G$. End exchange gives opposite matrix elements of modulus $1/(6\sqrt2)$ to the two orientations of $ud$ from $G$ and zero from $H$. The $P$ diagonal is $d=-31/6$: in an interior $M=3$ example the bond sum is $49/6$, the end-pair swap adds $2$, and $c=46/3$. All farther ordinary bonds cancel in the subtraction. This proves reduction, not merely orthogonality at time zero.
+
+Fourier transform the center $(i+j)/2$ with variable $p\in(-\pi,\pi)$, and put $r=j-i$ with $P$ at $r=0$. The $H$ fiber is a half-line with $g=6\cos(p/2)$ and contact potential $d$. For $E=2g\cos k$ the ansatz $e^{\ii kr}+S_H e^{-\ii kr}$ at $r\ge0$ gives $(E-d)(1+S_H)=g(e^{\ii k}+S_H e^{-\ii k})$. Consequently
+\begin{equation}\label{eq:phase}
+ S_H=\frac{d-ge^{-\ii k}}{ge^{\ii k}-d},\qquad z=g/d,\qquad E_b=d+g^2/d\quad (|z|<1).
+\end{equation}
+The bound wave is $\sqrt{1-z^2}z^r$ for $|\cos(p/2)|<31/36$; equality is a threshold, and $g=0$ is a disconnected limit. In particular the pole disperses with center momentum.
+
+\head{An elastic wave need not have fixed Schmidt rank} Start at a bulk $P_0$. Apply Lemma~\ref{lem:ray} with parameter $d/g$. For the outgoing relative wave let $p_1=p/2+k$, $p_2=p/2-k$, $z_j=e^{\ii p_j}$. Its kernel up to constants and separate phases is
+\begin{equation}\label{eq:pole}
+ \frac{g\sin k}{ge^{\ii k}-d}\ \propto\ 
+ \frac{(1+z_1z_2)(z_1-z_2)}{z_1z_2[3(z_1+1/z_2)-d]} .
+\end{equation}
+On an open rectangle $0<p_1<\pi$, $-\pi<p_2<0$ away from thresholds the rational rows have distinct poles $-3/(3z_1-d)$, uncanceled except at finitely many points. Any finite number of generic rows are independent: a linear relation continued as a rational identity has zero residue at each pole. Select columns giving a nonsingular minor, and replace evaluations by sufficiently narrow smooth tests. Evolve the two sets of tests freely with dispersion $6\cos p_j$. Their wrong-half norms tend to zero by nonstationary phase. On the allowed halves, one dimer per side, the physical coding is a product of isometries; select the $A$ component and undo staggering. The free phases cancel in the outgoing integral. The incoming wave has vanishing positive-$r$ norm away from band ends, and the bound wave has vanishing mass at $r\asymp s$ by its geometric tail and bounded convergence in $p$. Omitted threshold intervals can be restored with arbitrarily small spectral norm. Thus the tested overlap matrix tends to the chosen nonsingular minor. A fixed rank bound, even up to vanishing state-norm error, would force all larger minors to vanish. This argument does not prove divergence of the two-particle von Neumann entropy.
+
+\subsection{From a fourth moment to an outgoing four}\label{sec:exit}
+\head{Short paths, with the metric kept} Let $Z=\Pi_0 W\Pi_0$. The only route of length four to $R'F$ is $DD,ud,T's_1,Q'e,R'F$. For $v=\Pi_0\ket{\w{031031030}}_{\rm pol}$, successive selected entries of $Z^nv$ are
+\[
+\begin{array}{c|rrrr}
+ n&1&2&3&4\\ \hline
+ \text{row}&\w{031130030}&\w{031310030}&\w{033001130}&\w{114001130}\\
+ \text{entry}&1/12&1/4&9/10&-27/10
+\end{array}
+\]
+The word at $n=2$ has $Y_1=0,Y_2=1$. Loss of nesting alone need not imply multiplication. For an interior outgoing contact take instead
+\[
+ x=\w{030310310303030},\qquad y=\w{030301111403030} .
+\]
+Here $\Pi_0 LL=(LL-RR)/2$. In the orientation leading to $y$ the $ud$ coefficient is $1/12$; multiplying by six and projecting to the trimer difference gives $\pm1/4$. At the next step, in the $Q'e$ orientation with $e$ on the right, the two trimer terms feed $1001$ and $0011$ with opposite signs via direct transfer. The unprojected four entries are $(0,3/2,0,-3/2)$. Orthogonal projection onto $x_1=x_4$, $x_1+x_2+x_3=0$ gives $(-9/10,6/5,-3/10,-9/10)$. The rightmost zero can feed $\w{033}$ from $0110$ or $1100$. With coefficient $-3$ this gives $9/10,27/10$ at hole positions one and three. The hole difference mode gives $(9/10-27/10)/3=-3/5$ at $y$. The opposite orientation gives the positive $9/10$ in the short-word example, where the left zero is consumed on the other side of $e$. No order below four contributes to $y$. Passing from the polynomial column to the normalized $G$ and $R'F$ contacts gives modulus
+\[
+ \frac{|-3/5|}{1/\sqrt2}\ \frac{\sqrt{2/3}}{1/\sqrt3}=\frac65,
+ \qquad m(y)/m(x)=2/3 .
+\]
+
+\head{Bulk operator and the three designated leads} Take the Hilbert sum of the finite deviations from an infinite alternating background, in the stated classes and with the energy subtraction above. Every row and column has a bounded number of nonconstant terms of bounded size: far bonds contribute only the subtracted scalar. The matrix is bounded by the geometric mean of the absolute row and column bounds (apply weighted Cauchy--Schwarz to each row and sum). Real symmetry thus gives a bounded self-adjoint operator. Label a placement by a chosen anchor and relative coordinates. Fourier series in the anchor implement translation by a two-site cell. The alternating signs in $G$ mean $p_G=p_{\rm phys}+\pi$ modulo $2\pi$, reduced to $[-\pi,\pi]$. Use this same physical character throughout the other classes.
+
+Take the contact of $G$ at $r=1$, and the two contacts with $F$ just to the right or left of $R'$. Beyond each contact there is a bare half-line. On the latter two, $R'$ is immobile and $F$ moves across zeros with hopping $4/3$. In the separated configuration the three hole positions have bond sums relative to $c$ of $-37/2,-34/3,-37/2$. The pair exchanges add $8/3$ to their average, giving $-121/9$. Translation phases can be removed on each ray by rephasing its sites. Accordingly the two band intervals are
+\begin{equation}\label{eq:bands}
+ I_G(p_G)=[-12\cos(p_G/2),12\cos(p_G/2)],\qquad
+ I_{RF}=[-145/9,-97/9].
+\end{equation}
+The outgoing speed of $F$ is $(8/3)\sin k_F$ in separator units. The residual graph need not be finite.
+
+Write $J_p$ for the full nonelastic fiber, $C$ for its three contacts and $\mathcal G(z)=P_C(z-J_p)^{-1}P_C^*$, where $P_C$ restricts to contact coordinates. For open rays define $E=b_a+2g_a\cos k_a$, $\gamma_a=g_a\sin k_a$, $0<k_a<\pi$, using $(b_a,g_a)=(0,6\cos(p_G/2))$ or $(-121/9,4/3)$. The exact flux-normalized scattering submatrix, with distances measured from the contacts, is
+\begin{equation}\label{eq:lead}
+ S_{ba}(E)=-\delta_{ba}+2\ii\sqrt{\gamma_b\gamma_a}\,\mathcal G_{ba}(E+\ii0).
+\end{equation}
+We give the analytic and time-dependent details because a finite self-energy fit or a nonzero short-time amplitude alone would not establish this statement.
+
+\subsection{Boundary uniqueness and scattering without a completeness hypothesis}
+\begin{lemma}[Boundary values]\label{lem:h}
+For a bounded self-adjoint $J$, every entry of a finite compression of $(z-J)^{-1}$ has a finite nontangential upper boundary value almost everywhere. Unless identically zero it cannot vanish there on a set of positive measure.
+\end{lemma}
+\begin{proof}
+We prove the bounded analytic boundary-uniqueness principle (the F.\ and M.\ Riesz uniqueness property) in the form needed here. Map the upper half-plane conformally to the disk by $(z-\ii)/(z+\ii)$; null sets correspond locally away from the point at infinity. For a bounded analytic disk function $f=\sum c_n z^n$, circle orthogonality gives $\sum |c_n|^2\le\|f\|_\infty^2$. Thus $\sum c_ne^{\ii n\theta}$ exists in $L^2$ as a boundary function $f_*$ and $f$ is its Poisson integral, by summing $\sum_{n\in\ZZ}r^{|n|}e^{\ii n\theta}$. This tends to $f_*$ nontangentially at its Lebesgue points: at depth $h=1-r$ the shifted kernel is bounded by $C h/(h^2+\theta^2)$ in a fixed cone, so dyadic annuli give a summable multiple of the local mean oscillations.
+
+For completeness, the exceptional points here have measure zero. The set where a centered interval average of $|u|$ exceeds $a$ has measure at most $3\|u\|_1/a$: cover a compact subset by finitely many witnessing intervals and choose disjoint ones longest first, whose triples cover the rest. Approximate $f_*$ in $L^1$ by its polynomial approximants. The upper local oscillation of the difference is bounded by its maximal average plus its pointwise modulus. The preceding estimate and the integral bound on the latter make the exceptional measure arbitrarily small.
+
+If $f$ is not identically zero, remove any power of $z$ at zero. On circles avoiding zeros the mean of $\log|f|$ is at least $\log|f(0)|$: divide out each interior zero $a$ by the factor $r(z-a)/(r^2-\bar a z)$ of boundary modulus one and use the harmonic mean identity for the zero-free logarithm. Thus the integrals of $\log(\|f\|_\infty/|f|)$ stay bounded on radii tending to one. A positive-measure boundary zero set would contradict this by truncating the nonnegative logarithm at arbitrarily large heights. This proves the needed $H^\infty$ boundary uniqueness directly.
+
+For $\operatorname{Im}z>0$, the inverse exists: $\|(z-J)u\|\ge\operatorname{Im}z\,\|u\|$ gives closed range and the adjoint has zero kernel. The scalar $q=-\bra u(z-J)^{-1}\ket u$ has imaginary part $\operatorname{Im}z\,\|(z-J)^{-1}u\|^2$. Thus $q$ is a Herglotz function and $(q-\ii)/(q+\ii)$ is bounded analytic. Inverting this Cayley transform expresses $q$ as a quotient of bounded analytic functions with denominator nonzero almost everywhere by the preceding argument. Polarizing with $u\pm v,u\pm\ii v$ and taking a common denominator gives the same property for any entry. Apply uniqueness to its numerator.
+\end{proof}
+
+\head{Wave packets and flux} Here is a direct proof of \eqref{eq:lead}. Detach the three rays at the links from site zero to site one. Write $h$ for their free Dirichlet sum on sites $n\ge1$, $I$ for inclusion, $B=J_pI-Ih$. The sine representation, in energy measure $\dd E$, has waves $\sin(nk_a)/\sqrt{\pi\gamma_a}$, by sine orthogonality and $|E'|=2\gamma_a$. Thus $Bf=P_C^*\int l(E) f(E)\dd E$ with diagonal $l_a=\sqrt{\gamma_a/\pi}$, zero on closed bands. Smooth packets away from thresholds are dense. For them $\|Be^{-\ii ht}f\|$ decreases faster than any power by integration by parts. Differentiating $U(t)=e^{\ii J_pt}I e^{-\ii ht}$ shows that $W_\pm=\lim_{t\to\pm\infty}U(t)$ exist on these packets, hence by isometry on all rays. Shifting time in the limit gives $e^{-\ii J_pt}W_\pm=W_\pm e^{-\ii ht}$. No claim about the orthogonal complement is required.
+
+Average $P_C U(-u)$ against $\eta e^{-\eta u}\dd u$ on $u>0$. Since $P_C I=0$, integration of $U'$ gives exactly
+\[
+ \int\mathcal G(E+\ii\eta)l(E)f(E)\dd E\ \longrightarrow\ P_C W_- f .
+\]
+Indeed $-\ii\int_0^\infty e^{-\eta u}e^{\ii(E-J_p)u}\dd u=(E+\ii\eta-J_p)^{-1}$. The averaged maps have norm at most one, so their finitely many representing rows have uniformly bounded $L^2$ norms. Lemma~\ref{lem:h} gives pointwise limits almost everywhere; these are also weak $L^2$ limits, by truncating the test function and using Cauchy--Schwarz on exceptional sets of small measure. This step prevents an implicit exchange of a singular boundary limit with an integral.
+
+With inner product antilinear in its first argument, integrate $\partial_t\langle U(t)g,W_-f\rangle$ from $-\infty$ to $+\infty$. The result is
+\[
+ \langle g,(W_+^*W_- -1)f\rangle
+ =-\ii\int_{\RR}\langle Be^{-\ii ht}g,W_- e^{-\ii ht}f\rangle\dd t
+ =-2\pi\ii\int g^*l\mathcal G(E+\ii0)l f\dd E .
+\]
+The Fourier pairing follows first by integrating the smooth test transform against the second transform (Fourier inversion), then by density. The Dirichlet sine has opposite incoming $e^{\ii kn}$ and outgoing $e^{-\ii kn}$ coefficients. Thus physical $S=-W_+^*W_-$, giving \eqref{eq:lead}. The same nonstationary-phase estimate as in Lemma~\ref{lem:ray} places these packets at distances of order $|t|$ on their respective time sides. A nonzero cross entry therefore detects an actual escaping wave: the late state has a nonvanishing overlap with a freely receding test packet on that rail.
+
+\head{Completion of Theorem~\ref{th:collision}} At infinity the resolvent expansion has coefficients $P_C J_p^n P_C^*$. The fourth coefficient from $G$ to the right rail is a finite Fourier polynomial up to an origin phase. The real-space coefficient $6/5$ computed above cannot be changed by the scalar subtraction, since all shorter paths vanish. Thus this polynomial is not identically zero, and has at most a null set of zeros. For almost every $p_G$ the resolvent entry is not identically zero. Lemma~\ref{lem:h} excludes a positive-measure boundary zero set. The lower $G$ edge lies below the upper rail edge exactly when $12\cos(p_G/2)>97/9$. Thus the open bands in \eqref{eq:bands} overlap for $\cos(p_G/2)>97/108$, a set of positive measure. Both flux factors are positive in the overlap. Equation~\eqref{eq:lead} now proves positive conversion almost everywhere there. Choosing a packet in this set and Fourier inverting in the anchor gives the asserted bulk process.\hfill$\square$
+
+For computation one can invert balls of graph radius $n$ first at fixed $\operatorname{Im}z>0$, then take the boundary limit. Indeed zero-extended compressions converge strongly on finitely supported vectors and have a common norm bound, so the resolvent identity gives strong convergence at fixed imaginary part. Reversing these limits would give discrete poles. \openq\ The remaining channels and invisible bound modes in the $G$ graph are not classified by this construction.
+
+\section{Many equal signs: an entropy bound at a physical cut}\label{sec:entropy}
+The free branch gives a useful counterpoint to the multiplication theorem. Set $m=M+1$ divisible by four. Fill the even-numbered gaps with $D_+$ and leave the odd ones ordinary. The reflected preparation interchanges the parities and matches $L,N,D$. A gap is encoded as its physical letters followed by a three, except for the final gap. The separation in the $Q$ or $Q^+$ word between consecutive threes, minus two, is the internal seed bit. End bits follow from the initial and terminal lengths. The measurements below therefore use true fast invariants, without resolving a dimer phase.
+
+\subsection{The determinant law}
+Write $S_0$ for the initial occupied gaps, $U_s=e^{-\ii s K_+}$ and $C=U_s C_0 U_s^*$ with $C_0$ the projection onto $S_0$. For a set $I$ of gaps let $X_I$ count the occupied ones and $C_I$ denote compression. Then
+\begin{equation}\label{eq:fcs}
+ \EE z^{X_I}=\det[1+(z-1)C_I],\qquad
+ \Pr(S)=|\det (U_s)_{S,S_0}|^2\quad (|S|=|S_0|).
+\end{equation}
+Indeed the product of evolved creation orbitals in ordered coordinates is the minor in the second formula. Put $V=(U_s)_{:,S_0}$. Expanding $\det(V^*\operatorname{diag}(z_j)V)$ by permutations cancels repeated row indices in pairs; grouping the rest by their set gives $\sum_S\Pr(S)\prod_{j\in S}z_j$. For $z_j=z$ on $I$ and one elsewhere this is $\det(1+(z-1)V_I^*V_I)$, with the same nonunit factors as the determinant in \eqref{eq:fcs}. Thus the full multivariate law is known. In particular $\Var X_I=\tr(C_I-C_I^2)\le |I|/4$.
+
+In the bulk the staggering matrix $B_{jj}=(-1)^j$ anticommutes with $3A$, so $2C-1=e^{-6\ii sA}B$. Write $J_d(x)$ for the coefficient of $z^d$ in $\exp[x(z-z^{-1})/2]$. Taking $z=-\ii e^{\ii k}$ gives the kernel $(-\ii)^{i-j}J_{i-j}(12s)$ for the doubled-time walk, hence density $[1+(-1)^jJ_0(12s)]/2$. The integral of $e^{-\ii x\cos k}$ tends to zero by cutting out small stationary intervals and integrating by parts elsewhere. Only $O(s+\log m)$ sites near the ends need be discarded for a summable error: a walk detecting an end from distance $r$ costs the Taylor tail starting at $r$. The count of initial bits retained concentrates by the variance bound. Therefore $m/2+o_{\Pr}(m)$ gap bits change when $1\ll s\ll m$.
+
+\subsection{The fluctuating code length}
+\begin{theorem}[Spatial entanglement]\label{th:entropy}
+Let $\ell=m/2$, and cut the \emph{physical} chain after $2\ell+\ell/2$ sites. In the ideal quench above, for $1\ll s\ll m$, the von Neumann entropy $S_{\rm phys}$ satisfies $\liminf S_{\rm phys}/s\ge3/\pi$. This persists for an $o(1)$ full-state norm perturbation, in particular in the microscopic model if $\ep(1+s)L^2\to0$.
+\end{theorem}
+\begin{proof}
+First cut the logical chain before gap $\ell$ and put $X=X_{[0,\ell)}$. Rotate occupied orbitals by a unitary diagonalizing the Gram matrix of their left restrictions. Both left and right restrictions are now orthogonal families, with squared norms $\nu_i$ and $1-\nu_i$. Expanding the wedge gives a Schmidt decomposition with all products of these probabilities. Deterministic factors do not matter. If $p_{\max}$ is its largest probability, $-\log\max(\nu,1-\nu)\ge\nu(1-\nu)$ gives
+\begin{equation}\label{eq:ent}
+ \begin{aligned}
+ -\log p_{\max}&\ge\Var X=\sum_{i<\ell\le j}|C_{ij}|^2
+ =\tfrac14\sum_{d\ge1}dJ_d(12s)^2+o(1)\sim 3s/\pi,\\
+ &\hspace{16mm}\liminf_{s\to\infty}\frac{S_{\rm phys}}s\ge\frac3\pi .
+ \end{aligned}
+\end{equation}
+We justify the asymptotic and the change of cut in turn. The cross sum follows by $C^2=C$. An end correction to a cross entry in the power series for $U_s C_0 U_s^*$ must traverse from one side of the cut to the other via an end and hence has total degree $\Omega(m)$. Summing the two series at each degree gives the tail $\sum_{n\ge cm}(Cs)^n/n!$ even after a polynomial counting factor. Missing infinite-line pairs obey the same summable bound in their separation. Exactly $d$ pairs at separation $d$ straddle the cut. The law $\Pr(D_x=d)=J_d(x)^2$ on $\ZZ$ is normalized by Fourier orthogonality. As in Lemma~\ref{lem:ray}, a Fourier shift shows $D_x/x$ tends in law to the sine of a uniform angle. Differentiating the Fourier phase gives $\EE(D_x/x)^2=1/2$, hence convergence of the mean positive part to $1/\pi$. This proves the first line of \eqref{eq:ent}.
+
+The mean of $X$ differs from $\ell/2$ by $O(1)$. Indeed $\dot C=-\ii[K_+,C]$ leaves only the current across the central bond in the derivative of its left trace. The bulk kernel gives $\pm3J_1(12s)$ and the same end bound applies uniformly up to $s$. Its integral is bounded since $J_0'=-J_1$ by the generating function. Thus the layers $X=x$ outside $|x-\ell/2|\le s^{2/3}$ have total squared norm $o(1)$ by the variance estimate.
+
+In layer $x$ the correct physical cut lies after $2\ell+x$ sites. On its two sides the map from logical states is a product of isometries: different gap fillings have disjoint supports, and each dimer has norm one. Projection to the layer at the logical cut is a local number projection and cannot increase the largest Schmidt amplitude of the unnormalized layer. Take any unit test state of rank at most $r$ at the prescribed physical cut. First project site by site to $\{0,1,3\}$, which does not increase rank or norm and preserves its overlap with the ideal state. Moving the cut by $d$ sites multiplies rank by at most $3^{|d|}$, by expanding those site indices. The overlap in each retained layer is at most
+\[
+ \sqrt{r\,3^{\lceil s^{2/3}\rceil}p_{\max}}.
+\]
+In fact a rank-$q$ test uses at most $q$ left directions; the squared projected norm there is at most $q p_{\max}$. Summing over only $O(s^{2/3})$ layers and paying the discarded norm still gives $o(1)$ for $r=\lfloor e^{cs}\rfloor$, $c<3/\pi$. A normalized truncation to the top $r$ Schmidt terms realizes the square root of their total probability as an overlap. Thus this mass tends to zero also for any state at norm distance $o(1)$. Every probability after the first $r$ is at most $1/r$, giving $S_{\rm phys}\ge(1-o(1))\log r$. Let $c\uparrow3/\pi$. This proves the second line without using dimension-dependent entropy continuity. The microscopic norm estimate is proved in \secref{sec:micro}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,x=1.28cm,y=1cm,
+ raw/.style={teal,thick,mark=*,mark size=1.45pt},
+ ideal/.style={rust,thick,dashed,mark=square,mark size=2pt},
+ lit/.style={slate,thick,densely dotted,mark=triangle*,mark size=2pt}]
+\node[anchor=west,font=\sffamily\small\bfseries,text=ink] at (-.42,6.43) {(a)\quad Rank contrast $\Delta Y_1$};
+\node[anchor=west,font=\sffamily\small\bfseries,text=ink] at (5.16,6.43) {(b)\quad Joint four probability};
+\foreach \dy/\L in {3.35/8,0/10}{
+\begin{scope}[yshift=\dy cm,y=2.55cm]
+\foreach \y in {0,.5,1}{\draw[slate!22] (0,\y)--(4,\y);\node[left] at (-.03,\y) {$\y$};}
+\draw[slate] (0,1)--(0,0)--(4.05,0);
+\node[fill=white,inner sep=1.2pt,anchor=north east] at (4,.97) {$L=\L$};
+\ifnum\L=8
+\draw[ideal] plot coordinates {(0,.2561347)(1,.6816459)(2,.6242385)(3,.1123168)(4,.2941017)};
+\draw[raw] plot coordinates {(0,.2294672)(1,.6918445)(2,.6045831)(3,.1230609)(4,.3936676)};
+\else
+\draw[ideal] plot coordinates {(0,.2567506)(1,.7096123)(2,.8741892)(3,.2472298)(4,.375893)};
+\draw[raw] plot coordinates {(0,.2747616)(1,.7053417)(2,.8315571)(3,.3124329)(4,.4279695)};
+\fi
+\end{scope}}
+\begin{scope}[xshift=7.62cm,y=1.18cm]
+\foreach \y/\p in {0/-8,1/-7,2/-6,3/-5,4/-4,5/-3}{\draw[slate!22] (0,\y)--(4,\y);\node[left] at (-.03,\y) {$10^{\p}$};}
+\draw[slate] (0,5)--(0,0)--(4.05,0);
+\draw[raw] plot coordinates {(0,3.107972)(1,3.790585)(2,4.258935)(3,4.439348)(4,4.720976)};
+\draw[ideal] plot coordinates {(0,.453993)(1,1.853085)(2,2.045869)(3,1.194311)(4,2.050074)};
+\draw[lit] plot coordinates {(0,.891475)(1,1.101088)(2,1.224746)(3,1.491662)(4,1.803062)};
+\end{scope}
+\foreach \shift in {0,7.62}{\begin{scope}[xshift=\shift cm]
+\foreach \x/\v in {0/.18,1/.36,2/.60,3/1,4/2}{\node[below] at (\x,-.03) {$\v$};}
+\node[below] at (2,-.44) {sampled slow time $s$};
+\end{scope}}
+\draw[raw] plot coordinates {(-.22,-1.27)(.21,-1.27)};\node[right] at (.28,-1.27) {microscopic};
+\draw[ideal] plot coordinates {(3.01,-1.27)(3.46,-1.27)};\node[right] at (3.52,-1.27) {first slow law};
+\draw[lit] plot coordinates {(6.55,-1.27)(7,-1.27)};\node[right] at (7.05,-1.27) {literal, microscopic};
+\end{tikzpicture}
+\caption{Finite-box tests on a common, unequally timed sample grid (horizontal spacing indexes samples). (a) Left minus reflected right success probability, Chebyshev--Krylov versus the finite Jacobi chain, $\ep=.04,.065$ for $L=8,10$. (b) $\Pr(D=D_{\rm in},N_4>0)$ for $\w{031031030}$ ($\ep=.045$) and literal $\w{10301030}$ ($\ep=.04$); logarithmic ordinate. The literal secular prediction is identically zero, off scale. Lines only connect samples. Neither a reflection nor a large transient four signal is an infinite-volume scattering measurement.}\label{fig:bench}
+\end{figure}
+
+\head{What is visible in small boxes} Figure~\ref{fig:bench} illustrates why one should resolve fast energies before assigning a mechanism to finite-time data. The front contrast is already appreciable at $s=.36$. By contrast, for the true two-dimer word at $s=2$ the measured four signal in the initial shell exceeds the secular value by a factor of roughly $470$. Even the literal word has a small microscopic signal. These are simultaneous shell-and-occupation probabilities, not ratios conditioned on staying in the shell. We detail the algorithms and cutoff tests in \secref{sec:num}.
+
+\section{Without a seed: a parity theorem and two kinds of wall}\label{sec:odd}
+\subsection{The local source is not the secular source}
+For any binary word on $0,3$ we have $T_0=0$ on the word and
+\[
+ \langle W\rangle=\tfrac32\#\{03,30\}-24\#\{33\}.
+\]
+The only off-diagonal possibilities are $\w{033}\to\w{114}$ and the mirror. The three-hop diagnostic of \secref{sec:fast} adds a swap with coefficient $-3/2$ for every unlike bond. For clarity the table gives all other terms on the 24 isolated three- and four-site inputs. Entries are polynomial; each displayed $W$ output has coefficient $-3$. A slash pairs reflected inputs and corresponding outputs.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Input & Off-diagonal $W$ & Additional $B_d$\\\midrule
+$\w{000,003,030,300,303,333}$ & --- & ---\\
+$\w{033}/\w{330}$ & $\w{114}/\w{411}$ & ---\\
+$\w{0000,0003,0030,0300}$ & --- & ---\\
+$\w{3000,3003,3333}$ & --- & ---\\
+$\w{0033}/\w{3300}$ & $\w{0114}/\w{4110}$ & $\w{1014}/\w{4101}:9/4$\\
+$\w{0303}/\w{3030}$ & --- & $\w{1104}/\w{4011}:1$\\
+$\w{0330}$ & $\w{1140,0411}$ & ---\\
+$\w{0333}/\w{3330}$ & $\w{1143}/\w{3411}$ & $\w{1134}/\w{4311}:-18$, $\w{1314}/\w{4131}:1/2$\\
+$\w{3033}/\w{3303}$ & $\w{3114}/\w{4113}$ & ---\\\bottomrule
+\end{tabular}
+\end{center}
+For a reproducible finite derivation, let $t_i$ range over both directions of each bond, $a_i(x)$ its source occupation and $t_i x$ the changed word; skip a zero source. For each ordered triple $i,j,k$ form $y=t_i x$, $z=t_j y$, $v=t_k z$. Add $-a_i(x)a_j(y)a_k(z)$ times the two-denominator rule above to row $v$ exactly when $D(v)=D(x)$. This is at most $6^3$ elementary terms per column. Odd hop count changes the parity of the particle number on the even sublattice, excluding a diagonal. One cannot remove both folds on the basis of a frozen input, since the output need not be frozen.
+
+\subsection{The cyclotomic filter}
+\begin{theorem}[Odd runs if and only if]\label{th:odd}
+A word containing both zeros and threes is a stationary ray for $\K$ if and only if every maximal run of threes has odd length. The two monochromatic words are separately stationary. At an oriented interface with adjacent maximal runs $0^a3^b$ or its reflection, $a\ge1$, $b\ge2$, the zero-fast-energy weight of the normalized daughter is
+\begin{equation}\label{eq:zeta}
+ \boxed{\displaystyle\zeta(a,b)=\ind_{b\ {\rm even}}\,\frac2b
+ \begin{cases}1,&a=1,\\ 2/(a+2),&a\ge2 .\end{cases}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The local result of the outward transfer is $0^{a-1}11\,4\,3^{b-2}$. The only fast motions are those of two hard-core singles in $a+1$ sites and one four in $b-1$ sites with hopping $-4$. The adjoining other colors or the ends seal these intervals. Their energies add. Each single contributes a signed sum of a root of unity and its inverse. A cancellation therefore requires the sum of the two unit-chain energies to equal $4(\omega+\omega^{-1})$ up to sign for a root of unity $\omega=e^{\ii\pi k/b}$.
+
+We justify the use of all Galois images in this cyclotomic field. Choose a common order $q$ divisible by all orders. For a primitive $q$th root $\theta$ and a prime $p\nmid q$, $\theta^p$ has the same minimal polynomial as $\theta$. Otherwise distinct monic irreducible factors $f,g$ of $X^q-1$ have $f(\theta)=g(\theta^p)=0$, so $f\mid g(X^p)$. These factors are integral: clearing denominators and extracting contents works because a product of primitive integer polynomials is primitive, as reduction modulo each prime shows. Modulo $p$, $g(X^p)=g(X)^p$, forcing a common factor of $f,g$ there, impossible since $X^q-1$ has derivative $qX^{q-1}$ coprime to it. Iterating over prime factors gives the automorphism $\theta\mapsto\theta^u$ for every unit modulo $q$ (the inverse exponent gives its inverse). Reduction to units modulo any divisor $n$ is onto: lift the desired residue and require residue one at primes dividing $q$ but not $n$, by successive coprime congruences.
+
+Under each such automorphism the two unit-chain terms still have absolute values strictly below two, since their roots have orders other than one and two. Hence every primitive image of $\omega$ must have real part strictly between $-1/2$ and $1/2$. For its order $n\ge6$, $e^{2\pi\ii/n}$ violates this. For $n=5$ take its square; $1,2,3$ also fail. Only $n=4$ survives. Thus the four itself has zero energy: $b$ must be even and its edge weight is $2/b$.
+
+The two unit momenta must now be complementary. Set $n=a+2$. Taking their sine minor at the two adjacent end sites and summing its square gives
+\[
+ \frac{16}{n^2}\sum_{1\le j<n/2}\sin^2(j\pi/n)\sin^2(2j\pi/n).
+\]
+The middle term of the full sum vanishes when present. Doubling and expanding the product gives frequencies $0,1,2,3$ in units $2\pi/n$ with constant $1/4$. All nonconstant sums vanish for $n\ge4$, giving $2/n$ after normalization; at $n=3$ the sole minor has weight one. This proves \eqref{eq:zeta}.
+
+Each daughter changes the $Q^+$ bit at the edge three facing its zero run. Even on opposite sides of a length-two run the two changed ranks are distinct. Fast evolution preserves the whole word of these bits. Thus different projected daughters are orthogonal, and for the initial ket $w$,
+\[
+ \norm{(1-\pr w)\K\ket w}^2=6\sum_{\text{oriented interfaces}}\zeta(a,b) .
+\]
+Every even run in a mixed word touches at least one zero. A vanishing sum is equivalent to an eigenvector, proving both directions.
+\end{proof}
+
+For $0<n<L$ threes the number of stationary words is
+\begin{equation}\label{eq:census}
+ A_{L,n}=\sum_{\substack{1\le j\le n\\j\equiv n\ (2)}}
+ \binom{L-n+1}{j}\binom{(n-j)/2+j-1}{j-1}.
+\end{equation}
+Choose the $j$ nonempty slots among zeros, put one three in each and distribute the remaining threes in pairs. For $n=1,\ldots,7$ this gives $A_{8,n}=(8,21,26,25,16,9,2)$, as in Figure~\ref{fig:odd}. In particular $\w{03330}$ has two bare $W$ exits and none on this clock; $\w{0033}$ has half weight. An isolated $\w{033}$ has full weight but merely a two-level system with diagonals $-45/2,-4+f(1,4)$ and coupling $-\sqrt6$. The parity theorem distinguishes a stationary state from one that can start to move, not a localized from a thermal phase.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\node[anchor=west,font=\sffamily\small\bfseries,text=ink] at (-.3,4.57) {(a)\quad Frozen words, $L=8$};
+\node[anchor=west,font=\sffamily\small\bfseries,text=ink] at (7.15,4.57) {(b)\quad Edge weight $\zeta(a,b)$};
+\begin{scope}[x=.79cm,y=.126cm]
+\foreach \y in {0,10,20,30}{\draw[slate!20] (.42,\y)--(7.6,\y);\node[left] at (.42,\y) {$\y$};}
+\foreach \x/\v in {1/8,2/21,3/26,4/25,5/16,6/9,7/2}{
+\fill[teal] (\x-.31,0) rectangle (\x+.31,\v);
+\node[above] at (\x,\v) {$\v$};\node[below] at (\x,0) {$\x$};}
+\draw[slate] (.42,30)--(.42,0)--(7.6,0);
+\node at (4,-5.5) {number $n$ of threes};
+\end{scope}
+\begin{scope}[xshift=7.65cm,x=1.04cm,y=.65cm]
+\foreach \b in {2,3,4,5,6,7}{
+\node[left] at (-.03,7.5-\b) {$\b$};
+\foreach \a in {1,...,5}{
+\pgfmathtruncatemacro{\weight}{mod(\b+1,2)*(\a==1 ? 2 : 4/(\a+2))/\b*67+4}
+\fill[teal!\weight] (\a-1,7-\b) rectangle (\a,8-\b);
+\draw[white,thick] (\a-1,7-\b) rectangle (\a,8-\b);
+\ifodd\b\node[text=slate] at (\a-.5,7.5-\b) {$0$};\fi}}
+\foreach \a/\x/\y/\z in {1/1/{1/2}/{1/3},2/{1/2}/{1/4}/{1/6},3/{2/5}/{1/5}/{2/15},4/{1/3}/{1/6}/{1/9},5/{2/7}/{1/7}/{2/21}}{
+\node at (\a-.5,5.5) {$\x$};\node at (\a-.5,3.5) {$\y$};\node at (\a-.5,1.5) {$\z$};\node[below] at (\a-.5,0) {$\a$};}
+\node at (2.5,-1.08) {zero-run length $a$};
+\node[rotate=90] at (-.92,3) {three-run length $b$};
+\end{scope}
+\end{tikzpicture}
+\caption{A finite census and its local explanation. Bars count stationary mixed words, not fast components. Every other row of the interface map vanishes exactly, independent of the neighboring zero-run length. The exceptional first column comes from a completely occupied two-site gap.}\label{fig:odd}
+\end{figure}
+
+\subsection{An isolated double three: two rails and a large atom}
+Embed one $\w{33}$ in alternating ice with outer ends cut on zeros. The central configuration $C=\cdots\w{3033030}\cdots$ couples to $\cdots\w{3114030}\cdots$ and its mirror. In each daughter the $\w{11}$ stays put while the four trades with a three across a single zero away from or back toward the pair. Every other outward move of a one leaves an unmatched fast dimer; only a four in contact can undo the birth. This proves two-rail closure by the local list. Subtracting the common far-rail diagonal, direct bond summation gives
+\begin{equation}\label{eq:rails}
+ E_C=-26,\quad K_{C,(\pm,0)}=-\sqrt6,\quad E_{\pm,0}=-7/4,
+ \qquad g=4/3,\quad E_{\pm,j\ge1}=0 .
+\end{equation}
+For example the displacement of the four from contact replaces the contact bond $14$ by $13$ and changes one $03$ to $04$; $f(1,3)-f(1,4)+f(0,4)-f(0,3)=7/4$. End zeros preserve the rail diagonal.
+
+On infinite rails the odd combination sees only the end potential, with root $z=g/(-7/4)$ and no overlap with $C$. In the even combination the coupling is $-\sqrt{12}$. Write its rail amplitudes $u z^j$ and central amplitude $v$. Then $(E+26)v=-\sqrt{12}u$, $(E+7/4-gz)u=-\sqrt{12}v$ and $E=g(z+z^{-1})$. Thus
+\[
+ (g+26z+gz^2)(g+7z/4)-12z^2=0,\qquad
+ |v|^2=\left[1+\frac{(E+26)^2}{12(1-z^2)}\right]^{-1}.
+\]
+The polynomial changes sign on $(-15,-13)$, $(-1.1,-1)$ and $(-.06,-.05)$. This exhausts the cubic. Only the final root is normalizable. Numerically the roots are $-13.98943,-1.079147,-.05046845$; the visible bound energy is $-26.48644$ and its central weight is $0.9806144$. To check the rest of the measure, compose the free surface function of Lemma~\ref{lem:ray} first with $m\mapsto(E+7/4-g^2m)^{-1}$ and then with $m\mapsto(E+26-12m)^{-1}$. Neither map kills the imaginary part inside the band, and neither band edge is a root of the coupled denominator. The same contour argument leaves just a positive band density and the one visible atom. For the band wave beyond contact the recurrence gives the two exponentials $e^{\pm\ii kj}$ with smooth coefficients inside the band; the outgoing coefficient cannot vanish there since the real standing solution would then be zero. Cutting off the endpoints and applying the Fourier proof above gives ballistic continuous weight about $1.94\%$, with velocity supremum $8/3$ cells. The emitted four does not start a relay: $Q^+$ records only one changed rank.
+
+A four \emph{replacing} one three on the alternating chain has only the $4/3$ hopping rail, with no fast edge. A four \emph{inserted} inside an $03$ instead gives $\w{0430}\leftrightarrow\w{0340}$ at fast energies $\pm4$. Its end exchanges land at fast energy zero. Thus this insertion stays in its fast pair on the first slow clock.
+
+\subsection{Tunneling of one dimer}
+\head{Double zero} A $\w{00}$ gap is $u$. Direct transfer into it leaves a trimer with energies $0,\pm\sqrt2$, off the dimer band. End exchange gives $D_\sigma\,3\,u\leftrightarrow u\,3\,D_\sigma$ with amplitude $\sigma/12$ from the $1/6$ edge and two dimer factors. The wall shifts one gap on passage and returns on recrossing. Labeling by the position in this ordered exchange path leaves a single weak link: the rest have hopping $3\sigma$ and $f(0,0)=0$ produces no detuning. Divide by the regular hopping and set $q=1/36$. For a wave $e^{\ii kn}+r e^{-\ii kn}$ on $n\le0$ and $t e^{\ii kn}$ on $n\ge1$, matching gives $t=q(1+r)$ and $1+r e^{-2\ii k}=qt$. Thus
+\[
+ \mathcal T(k)=\frac{4q^2\sin^2 k}{(1-q^2)^2+4q^2\sin^2 k} .
+\]
+A decaying even or odd solution would require ratio $\pm1/q$, impossible for a weak bond. There is reflection but not disconnection.
+
+\head{Double three} The two allowed classes in band $-\sigma$ are a dimer and an empty gap, or a dimer plus $d=\w{11}$ with one $F$. Direct entry into the empty gap leaves an isolated single. Birth from the dimer side leaves three adjacent singles, frozen, but birth on the opposite side preserves the fast energy. With $F$ present there is no empty gap. From $d$ a transfer or exchange into a normal gap gives two dimers and a singleton, with even total energy; direct contact with the dimer gives a trimer or frozen word. End exchange can trade $d$ and the dimer. The four moves across ordinary zeros and can recombine at $d$. In particular
+\begin{equation}\label{eq:tunnel}
+ D_\sigma\,33\,0\ \xrightarrow{-\sqrt6}\ D_\sigma\,4\,11
+ \ \xrightarrow{\sigma/24}\ 11\,4\,D_\sigma
+ \ \xrightarrow{-\sqrt6}\ 0\,33\,D_\sigma .
+\end{equation}
+Recreating this same wall on the other side of the seed needs a creation, a trade and an annihilation; at three steps there is no room for a rail move. The middle amplitude is $1/12$ times $\sigma/2$. The first two powers vanish between these states, the third is $\sigma/4$, and the probability is $s^6/576+O(s^8)$ by reality of the matrix. \openq\ This is not a full transmission coefficient. The wall can radiate before an incoming packet reaches it, and the complete reflection, transmission and radiation fractions remain undetermined.
+
+\section{Sparse nucleation at many interfaces}\label{sec:gas}
+A nonzero single-event norm does not imply independent events on a long chain. We prove a joint approximation for the microscopic state without requiring level-spacing estimates for a random fast Hamiltonian. Time shrinks in slow units, but the number of registered events can diverge.
+
+\subsection{A finite-sample statement}
+Let $w$ be any product word on $0,3$. Partition it into blocks by cutting inside alternating segments, leaving at least eight consecutive alternating sites on each side of each cut, with the alternation continuing across it. No cuts are required. Write $b_*$ for the longest block. For each oriented interface $i$ with $b\ge2$ as in Theorem~\ref{th:odd}, let $y_i$ be its normalized daughter basis state. Let $A_i$ be the sum of the two fast operators on the intervals described there, identity on spectators understood. Put $\sinc x=\sin(x)/x$, continuously at zero, and
+\begin{equation}\label{eq:mass}
+ m_i=6s^2\norm{\sinc\big(A_i s/(2\ep)\big)y_i}^2,\qquad
+ M_B=\sum_{i\in B}m_i,\qquad \Lambda=\sum_i m_i .
+\end{equation}
+An event is assigned to the block containing its source triple. Its full fast orbit is strictly inside the protected seams: a nontrivial run cannot traverse the alternating interval, and an adjacent zero run there has at most one site.
+
+\begin{theorem}[Joint counts without shell selection]\label{th:gas}
+Suppose $0\le s\le1$, $b_*s^2\le1$. The total variation distance between the microscopic occupation distribution and the following block experiment is at most
+\begin{equation}\label{eq:poisson}
+ C\,[\ep L(1+s)+s^2b_*\sqrt L] .
+\end{equation}
+Independently in each block $B$, leave its word intact with probability $1/(1+M_B)$ or select one interface $i$ with probability $m_i/(1+M_B)$. For a selected interface, sample the normalized squared moduli of
+\[
+ e^{-\ii A_i s/(2\ep)}\sinc(A_i s/(2\ep))y_i .
+\]
+Each event flips just its own edge rank of $Q^+$, and contributes $(N_1,N_4)=(2,1)$, where $N_a$ counts sites of occupation $a$. For this marked count law one may instead take independent Poisson multiplicities of means $m_i$, with additional error $C\sum_B M_B^2\le C Lb_*s^4$. In particular the total count is approximated by $\operatorname{Pois}(\Lambda)$.
+\end{theorem}
+
+\subsection{Orthogonal residuals in the dressed frame}
+\begin{proof}
+Write $w_B$ for the block's initial word and $V_B=W_B-\langle W_B\rangle_{w_B}$. This $V_B$ is a centered interaction, not the circuit $V$ below. Use slow time in the trial functions
+\[
+ \xi_B(s)=-\ii\int_0^s e^{-\ii T_{0,B}(s-u)/\ep} V_B w_B\dd u,
+ \qquad \phi_B=\frac{w_B+\xi_B}{(1+\|\xi_B\|^2)^{1/2}},\qquad
+ \Phi=\bigotimes_B\phi_B .
+\]
+The source is the sum of $-\sqrt6\,y_i$ inside the block. Integrating a scalar exponential gives the sinc vector in the theorem times $\ii\sqrt6 s$. Different interface ranks separate these components and the initial word into disjoint configuration supports. Thus $\|\xi_B\|^2=M_B\le6|B|s^2$; the displayed product state has exactly the claimed distribution. Every component has the original block number and interaction energy. All terms of $T_0,W$ crossing a seam act there as the already known alternating scalar, since their supports have at most three sites and remain far from every possible activity.
+
+Differentiate $\xi_B$: $\ii\dot\xi_B=T_{0,B}\xi_B/\ep+V_B w_B$. For $\phi_B$ the derivative of its normalization is parallel to $\phi_B$. The parallel coefficient of its Schr\"odinger residual is real by normalization and self-adjointness; remove it by a phase. What remains is orthogonal to $\phi_B$ and bounded by $\|V_B\xi_B\|\le C |B|^{3/2}s$. Indeed $W$ has bounded local columns on inputs of occupation at most four, so its restriction has norm at most $C|B|$ by the triangle inequality over local terms. In the tensor product two such residuals at different blocks are orthogonal, each meeting an unchanged factor in the other. The residual norm is therefore bounded by
+\[
+ C s\bigg(\sum_B|B|^3\bigg)^{1/2}\le C s b_*\sqrt L .
+\]
+This is the step that permits more than one event in the sample.
+
+Apply Duhamel's formula \emph{directly in the dressed frame} $H^V=V^*HV$ to this factorized state, with the common scalar phases (including $D/\ep$) restored. In microscopic time the last residual is multiplied by $\ep$. Every column of the trial state has occupations $\le4\le5$; the local column estimate \eqref{eq:normal} below adds $C\ep^2L$ to the norm per unit $\tau$. At the initial and final times the circuit difference costs $C\ep L$. Indeed for any trial path $\psi$ the derivative of $e^{\ii H^V\tau}\psi(\tau)$ has norm $\|(\ii\partial_\tau-H^V)\psi\|$. Integrating up to $s/\ep$ gives \eqref{eq:poisson}, since total variation of squared amplitudes is bounded by the norm distance of unit vectors by Cauchy--Schwarz. We never apply a low-input estimate to the unknown microscopic solution.
+
+For independent Poisson variables in a block the zero and single weights are $e^{-M_B}$ and $m_i e^{-M_B}$, respectively. Conditional on at most one event they give precisely the block probabilities. The excluded probability is $1-(1+M_B)e^{-M_B}\le M_B^2/2$. Couple independently across blocks and sum the mismatch probabilities. For example let $B_i$ be the change bit at the specified edge rank, assigning any fixed failure value in $\{0,1\}$ to missing ranks. With $|z_i|,|u|,|v|\le1$ the generating function is
+\[
+ \EE\Big[u^{N_1}v^{N_4}\prod_i z_i^{B_i}\Big]
+ =\exp\Big(\sum_i m_i(u^2v z_i-1)\Big)
+ +O\big(\ep L(1+s)+s^2b_*\sqrt L+Lb_*s^4\big).
+\]
+Indeed multiply the independent Poisson series and bound the expectation error of the modulus-one tests by twice total variation. This also proves the sum law. A multiple event in the Poisson description is a count, not an assertion that the same bit flipped twice in a snapshot.
+\end{proof}
+
+\subsection{Typical words and a matched inactive control}
+Start a stationary symmetric two-state chain by a fair initial bit. On each bond independently repeat the preceding color with probability $p$, otherwise alternate. For $0<p<1$ a fixed trial interval has probability bounded below of being entirely alternating. Use disjoint trial intervals of a fixed length larger than 16, cutting successful ones at their centers. Failure for $r$ consecutive trials has probability at most $(1-c_p)^r$. A union bound gives $b_*=O_p(\log L)$ with probability tending to one, even eventually almost surely on a common sequence by choosing the constant for summable failure. Similarly, runs of $r$ repeat or alternate bonds have probabilities bounded by $Lp^r$ and $L(1-p)^r$ somewhere in the word.
+
+Set $s=L^{-\alpha}$, $1/4<\alpha\le1/2$, $\ep L\to0$. Both bounds in Theorem~\ref{th:gas} vanish. The conditional mean has the samplewise asymptotic
+\begin{equation}\label{eq:rate}
+ \frac{\Lambda}{Ls^2}\longrightarrow\lambda(p)
+ =6(1-p)\sum_{a\ge1,\,b\ge2}(1-p)^2 p^{a+b-2}\zeta(a,b)>0 .
+\end{equation}
+Indeed each switch bond has frequency $1-p$, and conditional on a switch the two adjacent run lengths are independent geometric variables. Reflection orders the zero run first, regardless of orientation. For bounded lengths these frequencies follow by splitting local bond-pattern indicators into finitely many residue classes with disjoint supports. In each class the centered sample sum has fourth moment $O(L^2)$ by independence and pairing, so fixed relative deviations have summable probabilities. The probability of infinitely many deviations is at most each tail sum, hence zero. With fixed lengths $s/\ep\to\infty$ selects the exact zero weight in \eqref{eq:mass}. Truncate lengths first and use the same frequency argument on long-run indicators and the bounded sinc weight to remove the geometric tail. The term $a=1,b=2$ is already positive.
+
+At $\alpha=1/2$ one obtains a finite Poisson limit. At smaller $\alpha$ in this window the mean diverges and the relative fluctuations vanish, although the event density goes to zero. The equivalent in \eqref{eq:rate} does not silently replace a diverging Poisson parameter in a total variation estimate. For comparison, collect the same number of threes in one interval. This preserves $L,N,D$, but the centered source norm is at most $\sqrt{12}$ from the two ends. The constant trial word with its scalar phase gives escape amplitude $O(s+\ep L)$ in the same frame. Detecting at least one $Q^+$ change distinguishes the preparations without aligning their absolute densities. The endpoints $p=0,1$ have no source. Positivity throughout the interior describes onset, not a thermal transition.
+
+\section{Uniform microscopic control with unbounded occupation}\label{sec:micro}
+We now compare with the actual Hamiltonian, not with its compression to a shell. All estimates are first on arbitrary finite $L,N$ sectors. Constants below are independent of them, except for explicitly indicated volume factors. The proof has two parts: a local circuit produces small source columns in ice, and a conditional deletion makes sources at different distances orthogonal as operators. Merely bounding the norm of each source and adding would lose the result.
+
+\subsection{Local normal form, column estimates and the different clocks}
+\head{Derivation of the coefficients} Temporarily work in the tensor product of local matrix algebras of occupations $0,\ldots,b$ with $b=8$. Put $T^b$ for the compressed hopping and use the prescription
+\[
+ [D,S_1]=-(1-\mathcal P)T^b,\qquad
+ Z_1=[T^b,S_1]+\tfrac12[[D,S_1],S_1],\qquad
+ [D,S_2]=-(1-\mathcal P)Z_1 .
+\]
+Set same-shell entries to zero and divide entrywise by nonzero integer shell differences otherwise. These skew-adjoint, number-preserving sums have ranges two and at most three: the difference only sees the support of each summand and disjoint commutators vanish. Expanding $e^{-S}H^b e^S$ with $S=\ep S_1+\ep^2 S_2$ by successive derivatives in a parameter multiplying $S$ leaves $D/\ep+T_0^b+\ep\mathcal P Z_1$ to first order. The complete coefficient at order two is
+\begin{equation}\label{eq:bch}
+\begin{split}
+ B={}&[T^b,S_2]+\tfrac12\big([[D,S_1],S_2]+[[D,S_2],S_1]+[[T^b,S_1],S_1]\big)\\
+ &+\tfrac16[[[D,S_1],S_1],S_1] .
+\end{split}
+\end{equation}
+At each fixed commutator depth there are only $O(L)$ connected choices of bounded local terms. The integral remainder uses a fourth commutator on $D/\ep$ and a third on $T^b$ under a unitary, hence is bounded by $C\ep^3L$ in this auxiliary algebra. It is not necessary that $\ep\|S_1\|$ be small.
+
+Here are the shell reductions explicitly, suppressing $b$ for the algebra. Write $T_o=T-T_0$, $Z_o=(1-\mathcal P)Z_1$. Since $(S_1)_{\mu d}=T_{\mu d}/(d-\mu)$ for $\mu\ne d$, the diagonal blocks of $[T_o,S_1]/2$ give $TR_dT$. In \eqref{eq:bch} the diagonal blocks of $[T_o,S_2]$ and $[Z_o,S_1]$ agree, since in both the sum contains $(T_{d\mu}Z_{\mu d}+Z_{d\mu}T_{\mu d})/(d-\mu)$ with $Z=Z_1$. The remaining diagonal blocks are those of
+\[
+ \tfrac12[[T_0,S_1],S_1]+\tfrac13[[T_o,S_1],S_1].
+\]
+The first gives the two folds and $TR_dT_0R_dT$. In the second, for distinct intermediates $\mu,\nu\ne d$, the two outside placements of $T_o$ contribute the sum
+\[
+ \frac{1}{(\nu-\mu)(d-\nu)}+\frac{1}{(\mu-\nu)(d-\mu)}
+ =\frac{1}{(d-\mu)(d-\nu)},
+\]
+and the middle placement contributes twice this. This proves \eqref{eq:sw}, with range at most four for $B$. For any given finite input the algebraic identity also follows with the auxiliary cap taken above all intermediate occupations. Paths of at most three hops from occupation at most five do not exceed eight. In particular the diagonal of $B$ vanishes by odd sublattice parity. The alternating background has no hidden order-two bulk phase.
+
+\head{A circuit, not capped dynamics} Extend each local skew matrix by zero if any site of its support is outside $0,\ldots,8$. Its exponential is then the identity on that complement. Color intervals by start modulo a fixed integer exceeding their length, separating the finitely many shapes. In each color the intervals are disjoint. List the layer generators $A_1,\ldots,A_q$ including their factors $\ep$ or $\ep^2$. Use the palindrome
+\[
+ V=e^{A_1/2}\cdots e^{A_q/2}e^{A_q/2}\cdots e^{A_1/2} .
+\]
+Its expansion through degree two agrees with the exponential of the sum: each ordered mixed product has half weight by reversal, and the square terms have the exponential coefficients. The depth is fixed. It may cover the full box, or only a prefix with the same layering. We apply it to the \emph{true} $H$. In a fully covered region, including an actual open end, group the resulting local terms as
+\begin{equation}\label{eq:normal}
+ \begin{aligned}
+ H^V&=V^*HV=D/\ep+\sum_X h_X,\\
+ h_X&=\big(T_{0,i}^{b=5}+\ep W_r^{b=5}\big)+R_X,
+ &\quad\|R_X P_{\le5,X}\|&\le C\ep^2,\qquad 0<\ep\le1 .
+ \end{aligned}
+\end{equation}
+The notation on the second line is local: $i$ labels a bond and $r$ a connected one- or two-bond contribution to $W$, with absent terms set to zero; repeated shapes can have separate indices $X$. The superscript $b=5$ here means a self-adjoint extension of the \emph{input columns} of the true coefficients on $P=P_{\le5,X}$, for example $AP+PA(1-P)$. It is not a compression that discards outputs above five. $X$ includes the fixed circuit neighborhood needed for the term. We spell out why the statement is termwise and what is true on high columns.
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item Expand each transformed bare site or bond through order one after subtracting $D/\ep$. Its neighborhood has bounded size. The zero-order pieces group by original bond, the first-order pieces by the union of the original hopping bonds in the commutators. This is precisely the preceding algebra through $Z_1$: the commutator with $D$ is summed on the support of each local skew term. Group the actual low Taylor coefficients this way, retaining the higher remainders on their original neighborhoods. On low inputs the auxiliary matrices give the true coefficients, since at most two hops occur. Subtract the indicated extensions from the grouped coefficients and assign the differences to $R_X$. They vanish on low inputs, even if they do not vanish on high ones. On a fixed support with low input the total number available is bounded by $5|X|$. Local number preservation therefore bounds the derivatives of the remainders on a finite space, giving \eqref{eq:normal}. There are uniformly finitely many terms touching any point. In particular, on the prescribed alternating word $\Omega_X$,
+\[
+ \|(1-\pr{\Omega_X})h_X\ket{\Omega_X}\|\le C\ep^2 .
+\]
+This requires grouping the cancelling low orders before estimating the local norm.
+\item On \emph{all} inputs each local matrix has bounded row and column degree, changes each occupation by a bounded amount, and has entries bounded by $C(1+\sum_{i\in X}n_i)$. Indeed a local unitary only mixes a finite set of occupations and acts identically elsewhere. Telescoping $V^*D_iV-D_i$ gives a bounded $O(\ep)$ difference: each elementary difference on a support containing $i$ is zero on its high complement. After division by $\ep$ this stays bounded. Only the bare hopping needs the linear growth allowance. The same bounds hold for the Taylor pieces and their regrouping, and in a partly covered end region for the actual terms before any low-order cancellation. Outside the circuit use the original hopping. We have not bounded the global unbounded remainder in operator norm.
+\item In a box of length $B_0$ the cost of $V-1$ on general low inputs is $C\ep B_0$. On the single-seam space it is $C(\ep\sqrt{B_0}+\ep^2B_0)$. Include the one-step off-band words specified below. Each possible seam position has only a bounded number of columns, alternating with opposite phases on the two sides except within a fixed width. A sum of finite-range off-diagonal terms has absolute column sum $O(B_0)$ there, but absolute row sum $O(1)$: two inputs reaching the same output differ only on the union of two bounded intervals, whereas seams separated by $d$ cells disagree at $2d-O(1)$ sites. For each possible input a changed site fixes the support to finitely many choices. The row-column bound gives $O(\sqrt{B_0})$. Apply it to the off-diagonal $S_1$ layers and use the linear bound on $S_2$. In telescoping a product the other factors to the left are unitary and $\|(e^A-1)v\|\le\|Av\|$ for skew $A$, so only the original vector is tested. For a single ice word or the fixed five pair the same counting is immediate.
+\end{enumerate}
+
+The summed $R_X$ on these spaces has norm at most $C(\ep^2\sqrt{B_0}+\ep^3B_0)$. For off-diagonal entries use the preceding row-column argument with \eqref{eq:normal}. For the diagonal, the circuit agrees with the exponential through degree two. Its possible degree-three difference in $V$ changes the order-two Hamiltonian only by a commutator with $D$, hence not on the diagonal. Equivalently every order-two path in the Hamiltonian has three hops. The remaining local Taylor terms cost $C\ep^3 B_0$. All these estimates refer to columns, not to a hypothesized occupation bound at later times.
+
+\head{Resolving the fast bands} Let $I$ embed the chosen fast modes, $T_0 I=I A$, and let $K$ be the restricted secular matrix with its common bulk constant $c$ removed. Put $W'=W-c$, $Y=W'I-IK$. For input energy $\lambda$ and output energy $\mu$ define $X_{\mu\lambda}=Y_{\mu\lambda}/(\lambda-\mu)$ if distinct and zero otherwise. The equal-energy part of $Y$ is zero by the closure proofs. Direct multiplication now gives
+\begin{equation}\label{eq:inter}
+ (T_0+\ep W')(I+\ep X)-(I+\ep X)(A+\ep K)
+ =\ep^2(W'X-XK) .
+\end{equation}
+For the single seed $c=3M+19/6$. The one-step images outside a band have energies in the opposite band or zero. The latter come from $\w{031}\leftrightarrow\w{130}$, with a double zero and a one isolated between threes or at an end. There is no actual $\w{33}$. Applying $W'$ again cannot create a four and acts nontrivially only within bounded distance of the seam, since the alternating scalar has been subtracted up to a bounded end correction. Both $X$ and $W'X-XK$ have bounded absolute row and column sums by the same reverse counting. Their norms are uniform. For ice and the immobile or paired five use $X=0$ and the exact restricted $W$.
+
+In the dressed frame the trial vector is
+\[
+ e^{-\ii(d_0/\ep+\ep c)\tau}(I+\ep X)e^{-\ii(A+\ep K)\tau}\psi_0,
+ \qquad d_0=D(w).
+\]
+For a seed at $j_0$ the initial vector uses $\ket{j_0}$ in each occupied band. The scalar phase above includes the whole bulk subtraction; the possible order-two diagonal phase is zero. Integrating the residual from \eqref{eq:normal} and \eqref{eq:inter} and paying both endpoint changes gives, uniformly through $\tau_*$ with $s_*=\ep\tau_*$, the full-box norm error relative to the bare ideal state
+\begin{equation}\label{eq:box}
+ C(1+s_*)\big[\ep\sqrt{B_0}+\ep^2 B_0\big] .
+\end{equation}
+In particular the bound is not obtained by accumulating an extensive $O(\ep^2 B_0)$ generator error over the entire microscopic time.
+
+\head{Other preparations} In the two-seed and isolated-wall spaces only a bounded number of bounded gaps are exceptional. After one $W$ step no two occurs and the newly active fast intervals remain bounded: singles move only in short zero-one intervals and fours only in short three-four intervals. The nonzero energy differences used in \eqref{eq:inter} therefore belong to a finite set. The forward column bound for $W'$ is constant, and reverse counting is constant as well: an off-diagonal reverse move must touch one of the finitely many nonalternating neighborhoods of the output. Each fast projection affects only these neighborhoods. Thus $X$ is uniformly bounded and $W'X-XK$ at worst $O(L)$. All these inputs are low. The crude endpoint and remainder bounds suffice for full-state error $C\ep(1+s_*)L$. To compare a scattering experiment, approximate each packet at a finite early time by finite support, evolve to a finite late time and put the ends far away. In the bounded effective graph reaching an end at distance $r$ requires at least $cr$ local steps, so the Taylor tail controls this replacement. Then choose $\ep$ small enough for the stated error. A diagonal sequence of these experiments realizes arbitrarily accurate packet tests, not an infinite-time microscopic scattering theorem at fixed $\ep$.
+
+For any number of equal-sign dimers the input energy is a single $-k\sigma$. Spectators cancel. The off-band gaps are bounded below by $2-\sqrt2$ by Proposition~\ref{prop:free}. On low columns $\|W'\|$ as a restricted map is $O(L)$; the reduced inverse on the one-step image is bounded, hence $\|X\|\le CL$. Its image still has low occupations and $\|W'X-XK\|\le CL^2$. Inserting these estimates into the trial state gives $C\ep(1+s_*)L^2$ when $\ep L\le1$. For example $L\asymp\ep^{-1/4}$ and $s\asymp\ep^{-1/5}$ suffice for Theorem~\ref{th:entropy}. Theorem~\ref{th:gas} instead used only \eqref{eq:normal} and the crude endpoint bound, not a fast inverse.
+
+\subsection{Deleting first errors in an ice buffer}\label{sec:guard}
+\begin{theorem}[Untruncated prefix law]\label{th:prefix}
+Fix a left ice preparation, a single seed within a fixed distance of the open left end, or a fixed five control as above. A reflected remote seed may serve as the left-ice control. Put $T_*=1+\tau_*$ and choose $R=\lceil C_0 T_*\rceil+O(1)$ with the parity adapted to the word. If $L\le2R+O(1)$ and the full word is one of these preparations, compare on the whole chain by \eqref{eq:box}. Otherwise require the indicated word through site $2R$, with the second $R$ sites alternating and the seam between $R$ and $R+1$ an ordinary alternating bond. Outside $[1,2R]$ allow any product occupations $n_i(0)\le n_{\max}$ for a fixed $n_{\max}$, e.g. five. On $[1,\lfloor R/2\rfloor]$ the microscopic reduced state is close in trace distance to the ideal left-box state, with the uniform error in \eqref{eq:prefix} below.
+\end{theorem}
+\begin{proof}
+Use a circuit on the first $2R$ sites only. The independent left and right circuits omit the crossing operations and use the same layer schedule. On the right chain alone label sites by $i=1,2,\ldots,L-R$, so site $i$ means full site $R+i$. Denote the fixed seam support width by $d_s$ and the circuit enlargement radius by $d_V$; neither is the full-chain length $R$. Let $H_{\rm right}^V$ be the independent right Hamiltonian in its own circuit frame. Its left end has the open-end form of \eqref{eq:normal}.
+
+\head{(i) Uniform source norm} For each fully covered right term with interval $X=[a,b]$ in the buffer, set $P_X=\pr{\Omega_X}$ for its correct alternating word and $P_{<a}$ for all right-chain sites strictly before $a$ being correct. Stop a fixed distance from the far circuit edge. Define
+\[
+ D_X=P_{<a}(1-P_X)h_XP_X,\qquad
+ H_{\rm guard}=H_{\rm right}^V-\sum_X(D_X+D_X^*) .
+\]
+In $h_X=(T_{0,i}^{b=5}+\ep W_r^{b=5})+R_X$ the first two terms act by a scalar on correct ice. Hence $\|D_X\|\le C\ep^2$ for $0<\ep\le1$ even with arbitrary occupations on the complement. Each output's \emph{first} incorrect site belongs to $X$. Color the finite-overlap family with a bounded number of colors so that same-color intervals are disjoint. Their ranges are pairwise orthogonal: the later interval requires every earlier site correct. For each color $\|\sum D_X v\|^2=\sum\|D_Xv\|^2\le C\ep^4 R\|v\|^2$. Adding the colors and taking the adjoint gives
+\[
+ \left\|\sum_X D_X\right\|\le C\ep^2\sqrt R,\qquad
+ \|H_{\rm right}^V-H_{\rm guard}\|\le C\ep^2\sqrt R .
+\]
+These are bounded differences on unbounded Fock space, by the same estimate in every number sector. Conditioning on the preceding interval, rather than deleting all source terms, is essential for orthogonality.
+
+\head{(ii) The remaining transport} Evolve the bare right product word with $H_{\rm guard}$. Extend its reference $\Omega_i$ by zero beyond the buffer. Define diagonal observables
+\[
+ q_i=(n_i+1)^2\ind_{n_i\ne\Omega_i},\qquad
+ F=\sum_{i\ge1}e^{-i}q_i,
+\]
+where $i$ in the real exponential is the right-chain index. We claim
+\begin{equation}\label{eq:weight}
+ |\partial_\tau\langle F\rangle|\le C_1\langle F\rangle+C e^{-R},\qquad
+ \langle F(0)\rangle\le C e^{-R} .
+\end{equation}
+The second inequality uses the prescribed bound $n_i(0)\le n_{\max}$ outside the covered full-chain prefix. For the first, $D/\ep$ commutes with $F$. In the occupation basis take absolute values for each local term. For an allowed change $x\to y$ on $[a,b]$, the change in $F$ is bounded by $C e^{-a}(1+\sum_X n_i(x))$: occupations change by a bounded amount, and switching correctness forces a bounded occupation there. Multiplying by the linear matrix-element bound gives $C e^{-a}(1+\sum_X n_i(x)^2)$, and the same bound with $y$.
+
+If both local words are incorrect, the constant and all correct occupations are absorbed by $C\sum_X q_i$ on either side. If exactly one is correct, the other word is locally bounded. An undeleted transition then needs an error strictly to the left, common to both configurations, since the clean-prefix element and its adjoint were removed. For a configuration $x$ these costs sum to at most
+\[
+ C\sum_a e^{-a}\ind_{\exists j<a:\,x_j\ne\Omega_j}
+ \le C\sum_j\ind_{x_j\ne\Omega_j}\sum_{a>j}e^{-a}\le C F(x).
+\]
+Two correct ends cause no change. In the unprotected exterior and its fixed-width collar use $C e^{-a}(1+\sum_X q_i)$ with constant tail $O(e^{-R})$. In all cases use $2|\psi_x\psi_y|\le|\psi_x|^2+|\psi_y|^2$, bounded row and column degree per term, bounded overlap and comparability of weights within $X$. The diagonal prefix projectors only delete entries, not increase their number or change size. This proves \eqref{eq:weight}.
+
+Integrating the differential inequality after multiplication by $e^{-C_1\tau}$ gives $\langle F\rangle\le C\exp(C_1\tau_*-R)$ with $C_1\ge1$. On the first $d_s$ sites, if $P_s$ projects onto the correct word, then
+\[
+ \norm{(1+\textstyle\sum_{i\le d_s}n_i)(1-P_s)\psi_{\rm guard}}
+ \le C\exp[(C_1\tau_*-R)/2] .
+\]
+Indeed on a wrong word at least one $q_i$ pays the constant and every correct site is bounded. This is a first-occupation \emph{weighted norm}, stronger than a small probability; it can pay for an unbounded seam hopping term.
+
+\head{(iii) Rejoining the seam} Take $C_0>C_1+4$, enlarged as necessary for the fixed circuit widths and Taylor bounds. In the full dressed frame use the product of the left trial vector of \eqref{eq:inter} and the right guarded solution. The full $H^V$ minus the independent dressed generators is supported within $d_s$ of the seam: outside, the finite-depth circuits have identical neighborhoods. Its entries obey the same linear growth estimate. On correct ice on both sides the order-zero column vanishes; the first-order difference is exactly $\ep f(0,3)$ from the crossing bond, since all crossing three-site off-diagonals vanish. Include this scalar in the trial phase. The remaining correct column is $O(\ep^2)$ by \eqref{eq:normal}.
+
+A wrong right seam costs the weighted norm just proved; left occupations are bounded on the trial state. The wrong left seam, including $X$, requires a path of length $\ge cR$ from the left source and costs $C\sum_{n\ge cR}(Cs_*)^n/n!\le C e^{-c'R}$. For this bound use $\sum_{n\ge k}x^n/n!\le e^{-k}e^{ex}$ and increase $C_0$. The right seam's unconditional first-occupation norm is bounded by its correct part plus the weighted estimate. Thus the seam residual integrates to $C\tau_*[\ep^2+e^{-cR}]$. The deleted right sources cost $C\tau_*\ep^2\sqrt R$. Both costs enter a \emph{single} Duhamel comparison with the full evolution; an error in a replacement right state is never multiplied by an unbounded hopping norm a second time.
+
+At the initial time the full circuit acts only on the first $2R$ sites and the seam counting estimate applies there. At the final time, for an arbitrary bounded observable supported in $[1,\lfloor R/2\rfloor]$, the exact circuit transformation is the same as using only the independent left circuit since $R/2>d_V$. Undo that circuit on the left trial state with the endpoint estimate, and drop $\ep X$ at cost $O(\ep)$. This controls every norm-one test, including off-diagonal ones. For a self-adjoint trace difference the supremum over such tests is its trace norm, by diagonalizing and testing the signs. Absorbing the polynomial time prefactor in the exponential, we have, with $B_0=L$ if uncut and $B_0=2R+O(1)$ otherwise,
+\begin{equation}\label{eq:prefix}
+ \boxed{\displaystyle
+ \TV_{\rm prefix}\le\tfrac12\|\rho_{\rm prefix}-\rho^{\rm ideal}_{\rm prefix}\|_1
+ \le C\big\{(1+s_*)[\ep\sqrt{B_0}+\ep^2B_0]+\ind_{\rm cut}e^{-cR}\big\}.}
+\end{equation}
+The left inequality follows by testing the signs of diagonal differences. In the uncut case use \eqref{eq:box} on the whole chain. This proves the trace-distance assertion, without a factor for the number of outcomes.
+\end{proof}
+
+\subsection{Extracting the powers}
+For $1\ll s_*$, $B_0\le C(1+s_*/\ep)$ makes the algebraic error $O(\ep^{1/2}s_*^{3/2}+\ep s_*^2)$. This tends to zero for $s_*=o(\ep^{-1/3})$. For fixed small tolerance take $s_*=c\ep^{-1/3}$ with $c$ small, giving time of order $\ep^{-4/3}$ in $J$ units. The edge probability in Lemma~\ref{lem:ray} is multiplied by $s^{2/3}$, so the first error becomes $O(\ep^{1/2}s^{13/6})$. Thus $s=o(\ep^{-3/13})$ suffices for the microscopic Airy law. These powers are the limiting balances in this estimate; no converse about breakdown is implied.
+
+With $M/s\to\infty$ the ideal end is beyond the rays whether the box is cut or not. For $K/s\to b>6$, the prefix needed to read $H_K$ contains only retained letters on the ideal path. In the true measurement the probability that a letter there is illegal is bounded by \eqref{eq:prefix}; any rule for completing a failed scan changes probabilities by at most that error. Thus even single-bin edge probabilities for $j<K$ can be compared. For a remote seed outside the cut the left trial box is unseeded ice, with scalar $3(R-1)/2$ on its $R$ sites; otherwise reflection gives the control. No assertion for an active random buffer is used.
+
+\subsection{Comparison with a growing occupation cutoff}\label{sec:legacy}
+Figure~\ref{fig:windows} compares these powers with a less efficient cutting procedure for arbitrary bounded product inputs. We derive it also for the fast-clock control in \secref{sec:controls}. It does not assume ice. Use $T_*=1+\tau_*$ and, for any center $a$, let
+\[
+ w_i=e^{-|i-a|/T_*},\quad \bar w_i=(w_i+w_{i+1})/2,\qquad
+ F_w=\sum_i w_i(n_i+1)^2,\quad G_w=F_w+2\ep\sum_i\bar w_i T_i,
+\]
+where $T_i$ is the bare hopping on bond $i$. For unit weights $G_w=2\ep H+3N+L$. For every fixed integer $h\ge0$,
+\[
+ \|F_w^h(G_w-F_w)F_w^{-h-1}\|\le C_h\ep,\qquad
+ \|F_w^h[H,G_w]F_w^{-h-1}\|\le C_h/T_* .
+\]
+Indeed in $[T_i,F_w]+2\bar w_i[D,T_i]$ the constant-weight terms cancel, leaving a weight difference at most $C\bar w_i/T_*$ times the hop times a linear occupation. In the hopping-hopping commutator only overlapping bonds with a weight difference remain. Each column sum before the powers is therefore bounded by $C F_w/T_*$ on that column, or $C\ep F_w$ in the first estimate, by the quadratic occupation bound. Row sums have the same property by adjoint symmetry. A bounded number of local hops changes $F_w$ by at most a bounded factor in either direction. The row-column bound proves both inequalities.
+
+Factor $G_w^pF_w^{-p}$ as the ordered product of $F_w^hG_w F_w^{-h-1}$ for $h=0,\ldots,p-1$. It is $1+O_p(\ep)$ with uniformly bounded inverse for small $\ep$. Replacing one $G_w$ by $[H,G_w]$ and summing bounds $\|[H,G_w^p]F_w^{-p}\|$ by $C_p/T_*$. Differentiating $\|G_w^p\psi\|$ in the interaction picture and integrating its relative growth gives
+\[
+ \sup_{a,\,\tau\le\tau_*}\|(n_a+1)^{2p}\psi(\tau)\|\le C_p T_*^p ,
+\]
+since $F_w$ initially is at most $CT_*$ and the inverse product controls $F_w^p\psi$. This estimate uses the actual evolved state.
+
+Take $R_c\asymp C_0 T_*^{5/3}$ and $K_c=\max(6,\lceil T_*^{2/3}\rceil)$. Compress the first $R_c$ hoppings on both sides to occupations at most $K_c$ on the bond. The difference requires at least one input occupation $\ge K_c$ there, so applying it to the \emph{true} solution and integrating costs at most $C_p\tau_*R_c K_c^{1-2p}T_*^p=O(T_*^{-2})$ at $p=16$. The same argument restores the uncapped isolated box after cutting.
+
+Here is the bounded-range estimate used in between. Removing the strictly on-site evolution leaves the compressed hoppings on the same bonds with norm $\le C(K_c+1)$. For an observable on $X$ and a remote test $B$, let $c_B(X,t)$ be the supremum of the commutator norm for unit observables on $X$ evolved to $t$. Differentiation leaves only terms meeting $X$ at the initial commutator; by the Jacobi identity the term rotating the commutator itself is a unitary rotation. Integrating the remaining terms gives
+\[
+ c_B(X,t)\le c_B(X,0)+2\sum_{Z\cap X\ne\varnothing}\int_0^{|t|}\|h_Z(u)\| c_B(Z,u)\dd u .
+\]
+For time dependence use the Heisenberg map from time zero to $u$, so the inserted operator is the evolved $h_Z(u)$. Iteration counts paths of overlapping bonds, with at most $C|X|$ initial choices and $C$ successors per step. The simplex volume is $|t|^n/n!$ and a path to the seam needs $n\ge R_c-|X|-O(1)$ steps for a left prefix. Multiplying the tail by the exponential distance weight as above bounds the cutting error for $|X|\le R_c/2$ by
+\[
+ C\tau_*(K_c+1)|X|\exp[C'(K_c+1)\tau_*-(R_c-|X|)] .
+\]
+Indeed in Duhamel's formula the commutator is between the cut bond and the independently evolved inner observable, so the exterior hopping norms never enter. Take $C_0$ large. Together with \eqref{eq:box} this gives an alternative error $O((1+s_*)(\ep\sqrt{R_c}+\ep^2R_c)+T_*^{-2})$. For large $s_*$ the first term scales as $\ep^{1/6}s_*^{11/6}$, yielding powers $1/11$ and, after edge magnification, $1/15$. The gain in \eqref{eq:prefix} is the change from $R_c\asymp T_*^{5/3}$ to $R\asymp T_*$, not a higher order in the normal form.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\node[anchor=west,font=\sffamily\small\bfseries,text=ink] at (-.5,5.12) {(a)\quad Single-seed prefix};
+\node[anchor=west,font=\sffamily\small\bfseries,text=ink] at (7.1,5.12) {(b)\quad Other preparations};
+\begin{scope}[x=.36cm,y=.86cm]
+\fill[teal!8] (0,0)--(12,4)--(12,0)--cycle;
+\draw[-{Stealth},slate] (0,0)--(13,0);
+\draw[-{Stealth},slate] (0,-.06)--(0,4.9) node[above] {$\log s$};
+\draw[teal,very thick] (0,0)--(12,4) node[right] {prefix $1/3$};
+\draw[teal,thick,dashed] (0,0)--(12,2.76923) node[right] {edge $3/13$};
+\draw[rust,thick] (0,0)--(12,1.09091)--(12.5,1.36) node[right] {prefix $1/11$};
+\draw[rust,thick,dashed] (0,0)--(12,.8)--(12.5,.54) node[right] {edge $1/15$};
+\node[below] at (7,-.18) {$\log(1/\epsilon)$};
+\end{scope}
+\begin{scope}[xshift=7.7cm,yshift=1.48cm,x=.40cm,y=.49cm]
+\fill[teal!13] (0,0)--(10,2.5)--(10,0)--cycle;
+\fill[rust!18] (0,0)--(10,-2.5)--(10,-1.25)--cycle;
+\draw[-{Stealth},slate] (0,0)--(11.1,0);
+\draw[-{Stealth},slate] (0,-2.95)--(0,5.5) node[above] {$\log s$};
+\draw[teal,thick,dashed] (0,0)--(10,5) node[right] {$s\sim\epsilon^{-1/2}$};
+\draw[teal,thick] (0,0)--(10,2.5) node[right] {$s\sim L_d$};
+\draw[rust,thick,dashed] (0,0)--(10,-1.25) node[right] {$L_p^{-1/4}$};
+\draw[rust,thick] (0,0)--(10,-2.5) node[right] {$L_p^{-1/2}$};
+\node[text=teal] at (7.7,.86) {dense};
+\node[text=rust,anchor=east] at (5.5,-2.45) {Poisson};
+\node[below] at (6,-3.3) {$\log(1/\epsilon)$};
+\end{scope}
+\end{tikzpicture}
+\caption{Sufficient windows, not dynamical phase boundaries. (a) Slopes of the power envelopes from the growing cutoff (red) and guarded ice (green); little-$o$ is required at each envelope. (b) Different volume sequences illustrate different quantifiers. For $L_d\asymp\ep^{-1/4}$, $\ep(1+s)L_d^2\to0$ requires $s\ll\ep^{-1/2}$ and the entropy limit further needs $1\ll s\ll L_d$. For $L_p\asymp\ep^{-1/2}$ the sparse window is $s=L_p^{-\alpha}$ with $1/4<\alpha\le1/2$.}\label{fig:windows}
+\end{figure}
+
+\section{Controls: position, order and a force spectrum}\label{sec:controls}
+\subsection{Two moving fronts that preserve rank}
+\head{A strong first bond in the binary doublon background} For $\w1(\w{20})^m$ the fast orbit inserts the one into every position of the same even word. Its links, after removal of signs, are $a,b,a,b,\ldots$ with $a=2,b=1$, the Su--Schrieffer--Heeger (SSH) path. The $E_k$ never change. In contrast $\w3(\w{20})^m$ permits just the initial exchange with a two and cannot cross the zero. Squaring the half-line SSH operator on even positions gives bulk diagonal $a^2+b^2$, hopping $ab$ and end correction $-b^2$. Lemma~\ref{lem:ray} with $d=-b/a$ excludes an end mode. The two bands are $E_\pm=\pm\sqrt{a^2+b^2+2ab\cos k}$; the odd component is obtained by one hop divided by $E_\pm$. The two normalized internal vectors at each momentum are orthogonal since their signs on the odd component are opposite and their two component norms equal. Thus the Fourier shift proof applies to the two bands separately. The speed in sites is $2ab\sin k/|E_\pm|\le2b$, with equality at $\cos k=-b/a$ by completing $(a\cos k+b)^2$. There is positive weight up to this speed. On the microscopic fast clock the preceding growing-cutoff comparison plus dropping $\ep W$ on the bounded trial columns costs $C\ep R_c(1+\tau_*)+O(T_*^{-2})$. Thus $1\ll\tau_*\ll\ep^{-3/8}$ suffices with the far end beyond the rays.
+
+\head{Spin-one dipoles} On $s_i\in\{-1,0,1\}$ give amplitude one to each legal addition of $\pm(1,-2,1)$ on successive triples, and add $\ep$ times the same rule for $\pm(1,-1,-1,1)$ on quadruples. Both conserve $\sum s_i,\sum i s_i$. In heights $h_i=\sum_{a\le i}s_a$, the triple rule swaps neighboring heights differing by one subject to the spin bound; the middle spin must reverse between $1$ and $-1$. In particular the ordered $+1,-1$ height subword is conserved. To see statistical localization, fix $h_L=0$ and $m$ nonzero interior heights, all $\pm1$, with both sign counts extensive and $2m<L$. Choose a uniform sign order; insert one mandatory zero between opposite signs and distribute the remaining zeros uniformly among $m+1$ gaps. This is stationary because legal swaps preserve the sign order and the weight is constant within it. Dipole moment is $-\sum_{i<L}h_i$. Given the order the gap formula gives rank variance $O(L)$. The conditional mean depends on the mandatory count and the count before that rank with bounded coefficients. Interchanging two signs changes at most four interfaces; revealing a uniform permutation one sign at a time, completions for either sign couple by one swap. Each conditional-mean increment is therefore bounded and these increments are orthogonal by conditioning. Their variance sum is $O(L)$ as well.
+
+Let $d_j=(\eta_j,-\eta_j)$ with $\eta_j=(-1)^{j+1}$. The word $d_1\cdots d_m$ lacks either alternating triple and is frozen. Insert a zero after $j$ tiles. The only legal triples are $0,\eta,-\eta\leftrightarrow\eta,-\eta,0$ against that zero; a triple centered on zero cannot move. The exact path has unit hopping from $j$ to $j\pm1$. For a left start site $2r$ reverses exactly when $j\ge r$. Lemma~\ref{lem:ray} gives edge speed four sites and cell-speed moments $16/(3\pi),3$ by integrating $2\sin k$ and its square against $2\sin^2 k/\pi$. The height order remains intact. A single zero on an all-plus background is arrested. The quadruple rule can already erase $+--+$ to four zeros. For an interval of length $\ell$, Duhamel and the commutator iteration above with bounded couplings cost $C\ep t(\ell+1+t)$: use the trivial bound inside distance $Ct$ and sum the exponential tail outside. Thus for $\ell=O(t)$, $1\ll t\ll\ep^{-1/2}$, this positional front survives the perturbation.
+
+\subsection{Why a bridge is not a rate}
+If the first nonzero coupling out of a specified block $P$ has order $r_*$, deleting it and integrating gives only $\|(1-P)e^{-\ii H\tau}P\|\le |\tau|\|(1-P)HP\|$. The probability bound is quadratic in \emph{time} as well as in the small coupling. A universal bare lifetime $\tau_{\rm pre}\ge c\ep^{-2r_*}$ is false even for a Bose--Hubbard dimer.
+
+Take $N=m=2$ or $3$ on two sites. The degenerate pair $\ket{m0},\ket{0m}$ has equal diagonal self-energies by reflection. In $U$ units a contour of fixed radius below the unperturbed gap around the pair gives a spectral projection differing by $O(\ep)$ from the bare one: expand the inverse geometrically on that circle. Eliminating the complement by solving its rows gives the pair matrix $PHP+PHQ(E-QHQ)^{-1}QHP$ in the same units, $Q=1-P$. Its energy derivative is $O(\ep^2)$ near the pair. The shortest off-diagonal path transfers all $m$ particles; its numerator is $(-1)^m m!$ and the gaps after $k$ transfers are $k(m-k)$. The geometric expansion thus gives in $J$ units a half-splitting
+\[
+ |a_m|\ep^{m-1}+O(\ep^m),\qquad a_m=\frac{(-1)^m m!}{[(m-1)!]^2}=2,\,-3/2 .
+\]
+The even and odd eigenvectors project to the symmetric and antisymmetric bare combinations. The transfer probability is $\sin^2(|a_m|\ep^{m-1}\tau)+o(1)$ for bounded scaled time. It approaches one at the first half-oscillation, already on the inverse-amplitude clock $r_*=m-1$.
+
+\head{A genuine detuned square clock} For contrast take a filled chain of signs, potential $\frac12\sum_{i=0}^{L-1}(-1)^i s_i$ and exchanges of unlike neighbors at strength $\ep$. Viewing pluses as hard-core particles gives, up to a scalar, the exterior-power evolution for $h=S+\ep A$ with $S_{ii}=(-1)^i$. Since $SA+AS=0$, $h^2=1+\ep^2A^2=B^2$. Hence
+\[
+ e^{-\ii ht}=\cos(Bt)-\ii hB^{-1}\sin(Bt)
+ =e^{-\ii St}e^{-\ii\ep^2t SA^2/2}+O(\ep+\ep^4|t|)
+\]
+uniformly in length, by $\|A\|\le2$ and scalar Taylor expansion. Densities ignore the first phase. On each parity sublattice the slow hopping has modulus $1/2$. For periodic $++--$ initial order the two sublattices are staggered, hence the bulk contrast is $J_0(2\ep^2t)$ by the doubled-time kernel. In an open box use the actual $SA^2/2$ including its ends. This square clock is caused by detuning, not a universal incoherent rate.
+
+\subsection{A conditional square bound and an exact bulk countertest}
+In a stationary state $\rho$ for the chosen full generator $H$ let $Q$ be centered, self-adjoint, with $\tr\rho Q^2=1$. Write $F=\ii[H,Q]/\ep^{r_Q}$ and $C_Q(\tau)=\tr\rho Q(\tau)Q$. In a simultaneous eigenbasis of $H,\rho$ let $\mu_F$ put weight $\rho_j|F_{ij}|^2$ at $E_i-E_j$. Integrating $\dot Q$ and taking the squared norm in $\tr\rho A^*A$ gives
+\begin{equation}\label{eq:force}
+ 1-\operatorname{Re} C_Q(\tau)=\tfrac12\ep^{2r_Q}
+ \int\left|\frac{e^{\ii\omega\tau}-1}{\omega}\right|^2\dd\mu_F(\omega) .
+\end{equation}
+If $\mu_F([-a,a])\le K a$ for $a\ge1/\tau_{\max}$ with $K$ independent of $\ep$ and of any volume limit, then $1-\operatorname{Re} C_Q\le C K\ep^{2r_Q}\tau$ through $\tau_{\max}$. Use $\tau^2$ up to $1/\tau$ and $4\tau^2/4^j$ on successive shells starting at $2^j/\tau$; their masses cost at most $K2^{j+1}/\tau$. Only if this hypothesis covers the proposed time does it give a square lower bound.
+
+For the full shell generator $T_0+\ep W$, take the uniform mixture of words with $n$ twos and $L-n$ zeros, $0<n<L$. The binary space is invariant: all end differences are even and $a-2b+c$ cannot be odd, while the only off-diagonal bond is $02\leftrightarrow20$ with amplitude two. Thus the state is stationary. The rank indicator $\ind_{E_i=2}$ is just the local occupation bit on this space. Normalize it with mean $p=n/L$ and variance $p(1-p)$ and take $r_Q=1$. Each of the two bonds at a bulk site is unlike with probability $2p(1-p)L/(L-1)$. Their outputs are distinct and each exchange changes the normalized bit by modulus $1/\sqrt{p(1-p)}$. Consequently
+\[
+ \mu_F(\RR)=2\cdot4\cdot\frac{2p(1-p)L}{(L-1)p(1-p)}=\frac{16L}{L-1},
+ \qquad L=6,8:\quad 19.2,\quad 128/7 .
+\]
+At density bounded away from zero and one, $F$ and $[W,F]$ on this invariant space have bounded support and norm, since disjoint bonds commute. Thus $\int\omega^2\dd\mu_F=\ep^2\|[W,F]\|_\rho^2\le C\ep^2$. The mass outside $[-A\ep,A\ep]$ is at most $C/A^2$; a fixed large $A$ traps positive mass uniformly in $L$. This rules out the regularity hypothesis down to these frequencies, without extrapolating a small-box peak. The conclusion concerns the specified shell evolution, not the bare microscopic stationary ensemble.
+
+\section{Finite-volume benchmarks and reproducibility}\label{sec:num}
+The numbers in this section are finite tests. All table inputs, bases, times and readouts are specified so that no data file is needed. The companion \texttt{verify.py} uses integer and rational arithmetic for local columns and double precision for the large evolutions. Run \texttt{python3 -B verify.py} with NumPy and SciPy. The optional \texttt{--large} run adds the two high-filling rows marked by a star. The default suite has 91 named controls and mutant comparisons, not 91 independent software fault injections.
+
+\subsection{Exact checks and independent reductions}
+In a permutation sector the factorial metric is constant. Starting from $q=T_0^2\ket w$, orthogonalize the Krylov sequence of $T_0^2$ and subtract the resulting orthogonal projections from $\ket w$. The result is $\Pi_0\ket w$: on the finitely many nonzero eigenvalues of $T_0^2$ in the column, polynomial interpolation expresses the indicator of nonzero eigenvalue as $x$ times a polynomial in $x$. This is an exact rational alternative to classifying small floating-point eigenvalues. The same technique with a shifted fast operator tests \eqref{eq:tunnel}. For $M=1,2,4,6$, spanning all the placements in Figure~\ref{fig:graph} gives dimensions $12,40,153,362$. The successive support sizes for the short $Z^n v$ test are $2,8,18,36,62$. The script tests the full folded column of $\w{10301030}$, including $\w{10300031}:-11/72$ and $\w{10300310}:-3/2$. It separately forms \eqref{eq:bch} in a dense fixed-number matrix and checks all diagonal shell blocks.
+
+A five-site check uses the entire $N=6$ basis, reference $\w{03030}$, and the actual symmetric local circuit. For each interval $[i,j]$ let $A_{ij}$ be its independently dressed Hamiltonian minus its bare on-site term, extended by identity factors. Taking $A_{ij}-A_{i+1,j}-A_{i,j-1}+A_{i+1,j-1}$ (zero on intervals of length below two) isolates a connected term, and summation telescopes. Form the conditional sources and their adjoints from these terms. At $\ep=.008,.004$ the norms of the fully guarded source sums are $0.0008271524,0.0002067838$. Disjoint ranges are tested by products $D_X^*D_Y$. For both full protection and a two-site unprotected exterior the absolute commutator row sum
+\[
+ \sum_y |(H_{\rm guard})_{xy}|\,|F(y)-F(x)|
+\]
+is bounded in the sample by $10[F(x)+\ind_{R<5}e^{-R}]$, with the clean row zero to numerical precision for full protection. The test also evaluates a nonstationary derivative starting at $\w{03021}$. This probes the mechanism of \eqref{eq:weight}; it is not the uniform proof.
+
+For the single seed, at $M=1,5,28$ the pairs $(\|X\|,\|W'X-XK\|)$ are $(2.298,10.580)$, $(2.823,19.897)$, $(2.989,20.718)$. For the equal-sign quench at $m=32s$ one finds
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+$s$ & 2 & 4 & 8 & 16\\\midrule
+Logical variance & 1.9101 & 3.8191 & 7.6394 & 15.2788\\
+Logical $-\log p_{\max}$ & 4.9137 & 10.1634 & 20.7080 & 41.8433\\\bottomrule
+\end{tabular}
+\end{center}
+The min-entropy row is not a physical entropy estimate by itself. In the independent detuned $L=16$ control, at $\ep=.04,.02,.01,.005$ the maximum absolute contrast errors versus the finite slow matrix are $.002902,.000674,.000174,.0000476$ on $\ep^2t=.25,.5,.75,1,1.5,2$. Here contrast is $L^{-1}\sum_{ij}\eta_i\eta_j|U_{ij}|^2$ with $\eta=++--$ repeated.
+
+\subsection{Microscopic Krylov evolution}
+In the fixed-$N$ basis with a \emph{numerical} on-site cutoff $b=6$ or $8$, include all shells. Each hop has matrix element $-\sqrt{n_i(n_j+1)}$. Center $H$ at $c=(D_{\max}+D_{\min})/(2\ep)$ and use radius $r=(D_{\max}-D_{\min})/(2\ep)+2N$. Indeed the one-particle adjacency norm is at most two by row sums, and the hopping is its sum over $N$ particles restricted to symmetric states, then compressed. With $A=(H-c)/r$, iterate $v_0=\ket w$, $v_1=Av_0$, $v_{j+1}=2Av_j-v_{j-1}$. Up to scalar phase the solution is
+\[
+ J_0(r\tau)v_0+2\sum_{j\ge1}(-\ii)^j J_j(r\tau)v_j .
+\]
+For a scalar argument $\cos\theta$ the recurrence gives $\cos(j\theta)$; the generating function proves the expansion and $\|v_j\|\le1$. With $x=r\max\tau$ and first omitted index $K>x$, integrate the coefficient on $|z|=e^u$, $u=\operatorname{arcosh}(K/x)$. The geometric tail is bounded by $2\exp(x\sinh u-Ku)/(1-e^{-u})$. We increase $K$ until this is below $2\cdot10^{-14}$. Individual coefficients below $10^{-17}$ in modulus are skipped. Norm checks and comparison to full diagonalization at $L=6$ test the implementation, not a rigorous floating-point enclosure.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Cutoff diagnostics for the grid $s=.18,.36,.60,1,2$. TV68 is the maximum total variation between the two full configuration distributions after padding by zeros. Top is the largest probability of any occupation above six in the $b=8$ run. Stars indicate the extended calculation.}\label{tab:kry}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Input & $\ep$ & $\dim_6$ & $\dim_8$ & TV68 & Top\\\midrule
+$\w{10303030}$ & .040 & 18488 & 19384 & $9.11\,10^{-12}$ & $1.10\,10^{-15}$\\
+$\w{1030303030}^\star$ & .065 & 447370 & 490270 & $1.24\,10^{-9}$ & $4.15\,10^{-13}$\\
+$\w{10301030}$ & .040 & 6371 & 6435 & $9.18\,10^{-13}$ & $1.38\,10^{-19}$\\
+$\w{1031030}$ & .035 & 2954 & 3003 & $4.28\,10^{-12}$ & $7.79\,10^{-16}$\\
+$\w{031031030}^\star$ & .045 & 71127 & 75177 & $2.86\,10^{-11}$ & $3.34\,10^{-15}$\\
+$\w{5030000000}$ & .050 & 24210 & 24310 & $3.53\,10^{-6}$ & $1.06\,10^{-9}$\\
+$\w{000003300000}$ & .045 & 12376 & 12376 & 0 & 0\\
+$\w{000033000001}$ & .080 & 31812 & 31824 & $4.58\,10^{-7}$ & $8.63\,10^{-11}$\\\bottomrule
+\end{tabular}
+\end{table}
+
+The $L=12$, $N=6$ row has identical spaces by construction. The $N=7$ row is a nontrivial $6$ versus $8$ comparison, as is the $L=10$ five sample. Neither $L=12$ row represents a filled alternating single-seed chain. Table~\ref{tab:kry} does not bound the error above cutoff eight. Small TV68 does not imply that the first slow approximation is already accurate.
+
+\head{Position versus reaction} At $s=.36$, the two raw contrasts in Figure~\ref{fig:bench} are $.691845,.705342$, versus $.681646,.709612$ in the finite Jacobi model. In the latter the right preparation reaches the first pair only in the last cell, so the difference is $1-p_0-p_M$. At $s=.36,.60,1,2$ the last-cell probabilities are
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ & $.36$ & $.60$ & $1$ & $2$\\\midrule
+$L=8$, raw & .02786 & .33081 & .81549 & .13492\\
+$L=8$, Jacobi & .03041 & .32749 & .81995 & .28208\\
+$L=10$, raw & .00331 & .07577 & .58835 & .14612\\
+$L=10$, Jacobi & .00232 & .07563 & .73100 & .14409\\\bottomrule
+\end{tabular}
+\end{center}
+For comparison, the effective $M=420$ walk at $s=32$ gives $\Pr(j/s>v)=.88745,.24222,2.69\cdot10^{-8}$ at $v=3,5.8,6.6$. A 4096-denominator sine quadrature of Lemma~\ref{lem:ray} at $z=16,64,256$ gives maximum edge errors $.148,.101,.0664$ at the sites nearest $\xi=-1,0,1$, using their actual rescaled coordinates. Small reflecting boxes do not establish the velocity.
+
+For $\w{1031030}$ and $\w{031031030}$ the raw probabilities at $s=2$ of remaining in the initial shell but leaving the two-dimer space are $.108116,.107237$. Joint shell-and-four probabilities are $.000591,.000526$; the first-generator values are $9.43\cdot10^{-7},1.12\cdot10^{-6}$. The literal $\w{10301030}$ gives $6.35\cdot10^{-7}$ microscopically against zero in the projected sector. For $\w{5030000000}$ escape from the initial word is $.028457$, with $.022186$ escaping within the shell. In the last two rows of Table~\ref{tab:kry} joint four probabilities are $.305109,.458404$. For the first of these the secular value is only $.018181$. The shell-and-four event commutes with $T_0$; retaining all fast bands but dropping interference between different energies is exact for its ideal value. For the nine-site two-dimer preparation only the opposite-sign sector contributes to this event. Its initial squared norm is $1/2$, which is retained, not divided out. No postselection is applied.
+
+\subsection{A finite full-shell force diagnostic}
+Use $H=T_0+\ep W$ on the complete shell, not the binary restriction in the three case. Start from the uniform binary permutation mixture and dephase by this $H$, preserving coherent blocks within degeneracies (numerical energy tolerance $10^{-9}$). This yields a stationary density matrix because the surviving blocks commute with $H$. Take the one-based rank $L/2$ of $Q^+$ or $\ind_{E=2}$, with missing ranks zero, then center and normalize in that state with $r_Q=1$. We give masses of $[-40\ep,40\ep]$ at the three indicated couplings; the last column is the total at the smallest coupling.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+$L$ and content & Shell size & .005 & .0025 & .00125 & Total\\\midrule
+$6$, two threes & 75 & 1.59474 & 1.59502 & 1.59509 & 3.52215\\
+$8$, two threes & 196 & .828697 & .829021 & .829099 & 2.25177\\
+$8$, three threes & 896 & 2.09327 & 2.09412 & 2.09435 & 4.80833\\
+$6$, three twos & 80 & 19.2 & 19.2 & 19.2 & 19.2\\
+$8$, three twos & 336 & 18.28571 & 18.28571 & 18.28571 & 18.28571\\\bottomrule
+\end{tabular}
+\end{center}
+For example for $L=8$ and two threes only $2.18\cdot10^{-5}$ lies inside $[-\ep,\ep]$ at the smallest coupling. A narrow band of nonzero frequencies is not a zero-frequency commutator matrix element. Unlike the exact binary-two argument, these three data sets do not establish a uniform-in-volume spectral law.
+
+\section{What remains open}
+The exit and the cap use different facts. The exit needs overlap of continua and a nonvanishing boundary value; the cap follows from the absence of an empty gap once the four has been made. Neither follows from a count of local resonances. The same distinction explains why a wall that can nucleate a daughter may keep nearly all its weight in a bound state. The prefix law controls long single-seam experiments, whereas the many-interface law resolves a short-time gas of events. Their error budgets cannot be exchanged.
+
+\begin{itemize}[leftmargin=*,itemsep=4pt]
+\item \openq\ \textbf{Three seeds.} Two incident singles in the stated preparation cannot supply $\w{144}$. At least a third seed is needed there. Whether a three-seed experiment can assemble this context, pass the fast projection and scatter through $\w{144}\to\w{225}$ or $\w{441}\to\w{522}$ is undecided.
+\item \openq\ \textbf{Scattering classification.} We do not classify all channels and dark bound states of the $G$ remainder or the branching fractions for incidence on a radiating $\w{33}$ wall.
+\item \openq\ \textbf{Typical memory and avalanches.} The SLIOM lifetime in a typical active background and sustained growth of a thermal region at fixed $\ep>0$ in $\lim_{t\to\infty}\lim_{L\to\infty}$ remain open. Neither linear entropy from a dense Slater quench nor many independent nucleations proves such growth.
+\end{itemize}
+
+\head{Assistance and verification} AI assistance was used in developing the exposition, checking derivations and preparing the computational tests and graphics. The finite checks are reproducible diagnostics, not independent peer review or a substitute for proof. All figures are drawn from the stated formulas or the finite calculations above.
+
+\begingroup\small
+\bibliographystyle{unsrt}
+\bibliography{citation}
+\endgroup
+\end{document}
