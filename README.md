@@ -88,14 +88,6 @@ How do noisy two-qubit gates, finite memory coherence T_2 < ∞, and asymmetric 
 **Earlier base preprints consolidated here:**
 - [Purification before swapping versus swapping before purification for Werner states](https://gjf-web.github.io/Jinfu-Gu-Research/purification-order/)（Werner 态中先纯化后交换与先交换后纯化的顺序比较）· [Archived guide](purification-order/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/purification-order.pdf) · [Base Lean 4 audit](purification-order/lean/lean-audit.zip)
 - [Optimal entanglement swapping and multiplexing order in quantum repeaters](https://gjf-web.github.io/Jinfu-Gu-Research/repeater-multiplexing/)（量子中继中的最优纠缠交换与复用调度顺序）· [Archived guide](repeater-multiplexing/) · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/repeater-multiplexing.pdf) · [Base Lean 4 audit](repeater-multiplexing/lean/lean-audit.zip)
-
-### [Dirichlet and Neumann Pólya inequalities for planar convex domains near the disk](https://gjf-web.github.io/Jinfu-Gu-Research/polya-near-disk/) · [Paper guide](polya-near-disk/)
-
-近圆盘平面凸域的 Dirichlet 与 Neumann 全频 Pólya 不等式 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/polya-near-disk.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/polya-near-disk/citation.bib) · [Finite checks](https://gjf-web.github.io/Jinfu-Gu-Research/polya-near-disk/checks.zip) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/polya-near-disk/main.tex)
-
-For every planar open convex domain U with B_{1-ε₀} ⊂ U ⊂ B₁ at an explicit universal ε₀ = (1000 K_*)⁻¹, both all-frequency Pólya inequalities hold with margins ≥ K/25 for Neumann (K > 0) and Dirichlet (K ≥ 1). Sharp two-term Weyl estimates hold with remainders o(K) as domains approach the disk and K → ∞ at arbitrary relative rates, together with a uniform two-term estimate for convex polygons of bounded side count between B_{2/5} and B₁.
-
-
 ### [Dense strong exposure in the mixed-state Hudson problem](https://gjf-web.github.io/Jinfu-Gu-Research/mixed-state-hudson/) · [Paper guide](mixed-state-hudson/)
 
 混合态 Hudson 问题中的稠密强暴露点与非高斯操作分离 · [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/mixed-state-hudson.pdf) · [BibTeX](https://gjf-web.github.io/Jinfu-Gu-Research/mixed-state-hudson/citation.bib) · [Finite checks](https://gjf-web.github.io/Jinfu-Gu-Research/mixed-state-hudson/checks.zip) · [LaTeX](https://gjf-web.github.io/Jinfu-Gu-Research/mixed-state-hudson/main.tex)

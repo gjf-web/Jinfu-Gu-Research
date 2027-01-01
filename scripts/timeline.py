@@ -53,7 +53,7 @@ for line in git('log','--reverse','--first-parent','--format=%H %cI','origin/mai
     # Skip withdrawn papers even when replaying an older public snapshot.
     for row in git('ls-tree','-r',h).decode().splitlines():
         info,path=row.split('\t',1)
-        if any(path == f'papers/{w}.pdf' or path.startswith(f'papers/{w}-') for w in ('anderson-interior','three-qubit-entanglement','squashed-entanglement','scrooge-heredity','weak-coin-flipping')):
+        if any(path == f'papers/{w}.pdf' or path.startswith(f'papers/{w}-') for w in ('anderson-interior','three-qubit-entanglement','squashed-entanglement','scrooge-heredity','weak-coin-flipping','polya-near-disk')):
             continue
         if path in pages or path=='research.json' or (path.startswith(('notes/','papers/')) and path.endswith('.pdf')):
             tree[path]=info.split()[-1]

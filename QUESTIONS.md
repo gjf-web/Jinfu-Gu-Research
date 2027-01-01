@@ -1264,14 +1264,6 @@ Two pure states of three qutrits agree on every one-party spectrum and allow exa
 Jinfu Gu · Independent companion preprint · 30 December 2026
 
 [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/beyond-entanglement-profiles.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/beyond-entanglement-profiles/#cite)
-
-## Do both all-frequency Dirichlet and Neumann Pólya inequalities hold uniformly for planar open convex domains near the disk without curvature or side-count bounds?
-
-近圆盘平面凸域的 Dirichlet 与 Neumann 全频 Pólya 不等式 · NOVA26-045 · Planar convex Pólya inequalities near the disk <br>
-[Dirichlet and Neumann Pólya inequalities for planar convex domains near the disk](https://gjf-web.github.io/Jinfu-Gu-Research/polya-near-disk/) <br>
-For every planar open convex domain U with B_{1-ε₀} ⊂ U ⊂ B₁ at an explicit universal ε₀ = (1000 K_*)⁻¹, both all-frequency Pólya inequalities hold with margins ≥ K/25 for Neumann (K > 0) and Dirichlet (K ≥ 1). Sharp two-term Weyl estimates hold with remainders o(K) as domains approach the disk and K → ∞ at arbitrary relative rates, together with a uniform two-term estimate for convex polygons of bounded side count between B_{2/5} and B₁. <br>
-[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/polya-near-disk.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/polya-near-disk/#cite)
-
 ## Are extreme Wigner-positive bosonic states dense in trace norm, what determines mixed-state extremality, and can every non-Gaussian Wigner-positive state outperform the entire Gaussian convex hull?
 
 混合态 Hudson 问题中的稠密强暴露点与非高斯操作分离 · SYN26-001 · Mixed-state Hudson theorem and Wigner-positive geometry <br>
