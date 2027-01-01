@@ -1,0 +1,1062 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+% Give Latin Modern's size-specific math glyphs their semantic text values.
+\pdfgentounicode=1
+\newcommand{\mapdelim}[2]{%
+  \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+  \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+\mapdelim{parenleft}{0028}\mapdelim{parenright}{0029}
+\mapdelim{bracketleft}{005B}\mapdelim{bracketright}{005D}
+\mapdelim{braceleft}{007B}\mapdelim{braceright}{007D}
+\mapdelim{ceilingleft}{2308}\mapdelim{ceilingright}{2309}
+\mapdelim{floorleft}{230A}\mapdelim{floorright}{230B}
+\mapdelim{angbracketleft}{27E8}\mapdelim{angbracketright}{27E9}
+\mapdelim{radical}{221A}
+\pdfglyphtounicode{parenlefttp}{239B}\pdfglyphtounicode{parenleftex}{239C}\pdfglyphtounicode{parenleftbt}{239D}
+\pdfglyphtounicode{parenrighttp}{239E}\pdfglyphtounicode{parenrightex}{239F}\pdfglyphtounicode{parenrightbt}{23A0}
+\pdfglyphtounicode{summationtext}{2211}\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{producttext}{220F}\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{integraltext}{222B}\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{circleplustext}{2295}\pdfglyphtounicode{circleplusdisplay}{2A01}
+\usepackage[textwidth=158mm,textheight=239mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,enumitem,fancyhdr,titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\definecolor{ink}{HTML}{19324B}
+\definecolor{tide}{HTML}{006E70}
+\definecolor{rust}{HTML}{A34319}
+\definecolor{mist}{HTML}{EDF4F5}
+\usepackage[colorlinks,linkcolor=ink,citecolor=tide,urlcolor=tide,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Continuous Mixing and Deterministic Gibbs Sweeps: A Linear Separation and a Four-Dimensional Non-GNS Entropy-Ratio Pole},pdfauthor={},pdfsubject={Unrefereed review preprint on reversible local dynamics},pdfkeywords={Gibbs sampling, systematic scan, KMS symmetry, entropy decay}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Continuous mixing and deterministic Gibbs sweeps}
+\fancyhead[R]{\small\sffamily\color{tide}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{tide}}{\thesubsection}{.65em}{}
+\setlist{nosep,leftmargin=*}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cl}{\mathcal L}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\tmix}{t_{\mathrm{mix}}^{\mathrm{cont}}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\lit}{\mathrm{lit}}
+\newcommand{\core}{\mathrm{core}}
+\newcommand{\flag}{\mathrm{flag}}
+\newcommand{\tree}{\mathrm{tr}}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\small\sffamily\bfseries\color{tide} MATHEMATICAL PHYSICS\quad /\quad UNREFEREED REVIEW PREPRINT}\par
+\vspace{6mm}
+{\LARGE\bfseries\color{ink}Continuous Mixing and Deterministic Gibbs Sweeps\par}
+\vspace{2mm}
+{\Large\color{ink}A Linear Separation and a Four-Dimensional\\[2pt] Non-GNS Entropy-Ratio Pole\par}
+\vspace{4mm}
+{\small\itshape This monograph supersedes and expands our preliminary note of December 2026.}
+\end{center}
+\vspace{2mm}
+\begin{abstract}
+At unit rates, one unit of continuous time gives each local update one opportunity on average. One deterministic sweep gives each update exactly one turn. We construct a constrained heat bath for which these schedules have sharply different effects. On a bounded-degree expander of $n$ qubits, projective jumps reversible in both the GNS and KMS inner products have worst-input trace mixing time $\Theta(\log n+\log(1/\eps))$. A fixed order leaves trace-norm error $2-o(1)$ through $cn$ sweeps, at either a common constant dwell or infinite dwell. A weighted Hilbert-space estimate gives the matching $O(n)$ bound at fixed error. The construction uses a single dyadic path register and a network of release flags.
+
+We then ask what changes under uniform continuous entropy decay. For local projections with domination constant $K$, a comparison by independent clock histories gives a one-sweep inverse loss bound $O(1+\log K)$ under explicit degree conditions. A star with $r$ leaves attains at least $c_r\log K/\log^{(r)}(\log K)$ for each fixed admissible $r$. Finally, for a KMS-symmetric, non-GNS qubit generator, the ratio of Jensen--Shannon divergence to entropy loss is bounded on pure extensions but has a simple pole on full-rank entangled two-qubit inputs. The pole concerns a local comparison, not a global sweep inequality.
+\end{abstract}
+
+\section{Three comparisons for local dynamics}\label{sec:intro}
+A deterministic order can repeatedly give priority to one of several competing moves. In our example the favored move reduces the scale of the next step. Independent clocks instead favor the four competing moves in aggregate. A path that takes only logarithmic time to finish under those clocks can occupy a linear number of sweeps. Finishing the path is only the first part of the problem: a mixing theorem must also treat illegal paths, initial correlations, and the distribution after release.
+
+There are two reasons to examine entropy separately. First, rapid trace mixing need not imply rapid decay of relative entropy as a fraction of its initial value. Second, a local bound used to compare successive updates must survive tensoring with an idle system. We isolate the price of large equilibrium odds in the first question and a failure of stabilization in the second.
+
+\subsection{Schedules, reversibility and error}\label{sec:notation}
+All spaces are finite dimensional. A state is a positive matrix of trace one; a classical law is a diagonal state. A channel is completely positive and trace preserving. A local map acts on its support and as the identity outside. We use $L_i$ for state generators, $L_i^\dagger$ for their trace adjoints and $\cl=\sum_{i=1}^d L_i$ for the continuous generator; here $d$ counts terms. Each term fixes the same faithful state $\sigma$. For an ordering $i_1,\ldots,i_d$, one round applies
+\[
+ S_{\boldsymbol t}=\e^{t_{i_d}L_{i_d}}\cdots\e^{t_{i_1}L_{i_1}},\qquad
+ E_i=\lim_{t\to\infty}\e^{tL_i},\qquad S=E_{i_d}\cdots E_{i_1}.
+\]
+Infinite times mean the indicated limits. A projective jump of rate $a$ is $a(P-\id)$ for a channel $P^2=P$; its time-$t$ map is $\e^{-at}\id+(1-\e^{-at})P$. Rate refers to attempts, not to successful changes. A constrained heat bath redraws a target from equilibrium only when a local test independent of the old target permits it.
+
+On observables the Gelfand--Naimark--Segal (GNS) and Kubo--Martin--Schwinger (KMS) inner products are, respectively,
+\[
+ \ip{X}{Y}_{\rm GNS}=\tr(\sigma X^\dagger Y),\qquad
+ \ip{X}{Y}_{\rm KMS}=\tr(X^\dagger\sigma^{1/2}Y\sigma^{1/2}).
+\]
+Reversibility means self-adjointness of the observable generator in the specified inner product. A unital completely positive map is an operator-norm contraction: writing it as $X\mapsto U^\dagger(X\otimes I)U$ with $U$ isometric proves this directly. Thus a reversible generator has nonpositive real spectrum, its exponential converges to the orthogonal kernel projection, and the dual limit is a channel. The KMS gap $\gamma$ is the lower spectral bound of $-\cl^\dagger$ on $I^\perp$. Write $g$ for the maximum degree of the graph joining distinct noncommuting generators. It is bounded by the maximum support-intersection degree, but the two can differ greatly.
+
+We use the full trace norm $\norm{X}_1=\tr\sqrt{X^\dagger X}$, not half of it. The continuous mixing time $\tmix(\eps)$ is the first $t$ with $\sup_x\norm{\e^{t\cl}x-\sigma}_1\le\eps$. For sweeps use the analogous count of rounds. Channels contract trace norm on Hermitian differences by decomposing into positive and negative parts. We write $\HH(x)=-\tr x\log x$ and, with natural logarithms unless specified,
+\begin{align*}
+ D(x\Vert y)&=\tr x(\log x-\log y), &D(x)&=D(x\Vert\sigma),\\
+ J(x,y)&=\HH((x+y)/2)-\tfrac12\HH(x)-\tfrac12\HH(y),
+ &\Delta_t(x)&=D(x)-D(T_t x).
+\end{align*}
+Here $T_t$ is the semigroup under discussion. Use $0\log0=0$ and $D=+\infty$ without support inclusion. A continuous entropy rate $\alpha$ means $D(\e^{t\cl}x)\le\e^{-\alpha t}D(x)$ for every state and every $t\ge0$; this fixes our normalization of the modified logarithmic Sobolev inequality.
+
+\subsection{Results and their quantifiers}\label{sec:claims}
+\begin{theorem}[One module, linear delay]\label{thm:delay}
+For all sufficiently large $n$ there are $n$-qubit product Gibbs states at inverse temperature one, with uniformly bounded fields, and constrained heat baths on bounded-degree expanders, of range one and bounded support-intersection degree. Every term is a unit-rate projective jump, both GNS and KMS reversible. The KMS gap is bounded below by a positive constant, and for all $0<\eps\le1$,
+\begin{equation}\label{eq:mix}
+ c'\bigl(\log n+\log(1/\eps)\bigr)\le\tmix(\eps)\le C\bigl(\log n+\log(1/\eps)\bigr).
+\end{equation}
+For a fixed order and a single product input the trace-norm error is $2-o(1)$ uniformly over the first $cn$ rounds, both at infinite dwell and at common dwell $\log 256$. For any fixed positive lower bound on dwell, all orders need at most $O(n)$ rounds at fixed error. Thus the worst count at either displayed schedule is $\Theta(n)$ for each fixed error in $(0,1]$. The delay uses one module, without replication.
+\end{theorem}
+Here it is the round count that is linear. At fixed error the ratio of worst-order rounds to continuous time is $\Theta(n/\log n)$. The slow order is fixed before the dynamics starts.
+
+\begin{theorem}[A pole with one spectator]\label{thm:pole}
+Let $u>1$, $k=1+u^2$, $\omega=\diag(u^2,1)/k$, and set
+\[
+ V=\begin{pmatrix}0&u\\1&0\end{pmatrix},\qquad
+ L=\cD_V,\qquad \cD_V(x)=VxV^\dagger-\tfrac12\{V^\dagger V,x\}.
+\]
+The generator is KMS but not GNS reversible. For $T_t=\e^{tL}\otimes\id$ and reference $\omega\otimes I/2$, there exist full-rank two-qubit states $\rho(t)$ with negative partial transpose such that
+\begin{equation}\label{eq:pole}
+ \frac{J(\rho(t),T_t\rho(t))}{\Delta_t(\rho(t))}\sim\frac{3}{8(1+u^2)t}\qquad(t\downarrow0).
+\end{equation}
+In contrast, $J\le C_u\Delta_t$ holds without a spectator and on all joint pure inputs with an arbitrary idle finite system and faithful product reference with system factor $\omega$.
+\end{theorem}
+The input varies with $t$; the generator and reference do not. No assertion about a whole sweep with a uniform continuous entropy rate follows from this pole.
+
+\begin{definition}[Inverse fractional loss]\label{def:class}
+Fix bounds independent of $K$ on local support dimension, generator norm (diamond norm, or classical maximum exit rate), and degrees as below, and fix a lower bound $\alpha_0>0$ on the continuous entropy rate. Require $x\le K E_i x$ for every state and every $i$. Each local term is reversible in the classical case or KMS reversible in the quantum case. For classical systems and projective jumps bound $g$; for general quantum terms bound the support-intersection degree. More generally one may instead fix the comparison bounds $b,h,g_E$ in \Sec{sec:comparison}. Within the chosen class put
+\[
+ R(K)=\sup_{\text{systems, orders},\ x\ne\sigma}
+ \frac{D(x)}{D(x)-D(Sx)}.
+\]
+The order in this definition uses infinite dwell. All constants may depend on the fixed class bounds.
+\end{definition}
+
+\begin{theorem}[Successive transfers and a degree obstruction]\label{thm:star}
+For each fixed integer $r\ge1$, when the bounds admit the $r$-leaf star of \Sec{sec:star}, for all sufficiently large $K$,
+\begin{equation}\label{eq:star}
+ c_r\frac{\log K}{\log^{(r)}(\log K)}\le R(K)\le C(1+\log K),
+\end{equation}
+where $\log^{(r)}$ means $r$ iterations. In particular two leaves exclude $\Theta(\log K/\log\log K)$ in such a class. Within this star model the order of the lower bound is optimal for fixed depth. Separately, there are commuting KMS terms of bounded support size and uniform continuous entropy rate for which the traceless-jump, single-Kraus polar completion of \Sec{sec:polar} has unbounded comparison degree, even though $g=0$.
+\end{theorem}
+
+\begin{proposition}[Finite-dwell weighted transfer]\label{prop:transfer}
+Suppose $A_i=-L_i^\dagger$ are KMS self-adjoint, $0\le A_i\le\ell I$, and $\sum_i A_i\ge\gamma I$ on $I^\perp$, with $\gamma>0$. For any order with $t_i\ge\tau>0$, possibly infinite, the squared KMS operator norm of the observable sweep on $I^\perp$ is at most
+\begin{equation}\label{eq:transfer}
+ \frac{C_\tau}{C_\tau+\gamma},\qquad
+ C_\tau=\bigl((2\tau)^{-1/2}+g\sqrt\ell\bigr)^2.
+\end{equation}
+If all dwells are infinite, use $C_\infty=g^2\ell$. Under the bounded local energy hypothesis of \Sec{sec:transfer}, $O((1+C_\tau/\gamma)(n+\log(1/\eps)))$ rounds suffice in trace norm, even with order and dwell changed between rounds.
+\end{proposition}
+
+\head{Relation to earlier work}The infinite-dwell weighted Hilbert-space detectability comparison has a precedent in Fang--Lu--Tong--Zhao~\cite{FangLuTongZhao2026}, Sec.~III. We include the proof to identify the finite-time residual and its effect on the trace bound. Related questions concern systematic scan from approximate tensorization of entropy~\cite{BlancaRafid2026}, cost comparisons between scans~\cite{Kwon2026}, and matrix entropy inequalities for overlapping observations and Gibbs sampling~\cite{Ercan2026}. Our first theorem assumes no uniform entropy rate. The third imposes such a rate but lets local domination deteriorate. These are different comparisons even for diagonal inputs. We make no priority claim based on identifying their hypotheses with those of other scan results.
+
+\head{Reading order}Section~\ref{sec:path} constructs the slow order and proves rapid continuous mixing. Section~\ref{sec:transfer} closes the upper bound. Section~\ref{sec:entropy} proves the entropy comparison and the star bounds; \Sec{sec:qubit} proves the pole independently. Section~\ref{sec:scope} discusses the limits of the results, and \Sec{sec:checks} describes finite checks.
+
+\subsection{Entropy and channel facts used below}\label{sec:facts}
+We give the background arguments to specify precisely which inequalities are used. A completely positive map $F$ has a representation $F(x)=\sum_j V_jxV_j^\dagger$: expand the positive matrix $C_F=\sum_{ab}F(\ket a\bra b)\otimes\ket a\bra b$ as a sum of rank-one matrices and reshape each vector into a matrix with columns indexed by the second factor. Conversely this formula ensures complete positivity. Trace preservation says $\sum_j V_j^\dagger V_j=I$, so $U=\sum_j V_j\otimes\ket j$ is an isometry and $F$ is conjugation by $U$ followed by partial trace. The diamond norm is the supremum of the induced trace norm after adjoining any finite identity map. For trace duality, a singular value decomposition of $x$ gives $|\tr(Y^\dagger x)|\le\norm Y_\infty\norm x_1$, with equality for the norm-one partial isometry mapping right singular vectors to their left partners when $x\ne0$. Isometric conjugation preserves trace norm, and partial trace contracts it since the dual sends $Y$ to $Y\otimes I$. Thus channels have diamond norm one.
+
+We use Lindblad generators in the form $L(x)=Ax+xA^\dagger+\sum_j V_jxV_j^\dagger$, $A=-\sum_j V_j^\dagger V_j/2-iH$, $H=H^\dagger$. Their exponentials are channels: the completely positive step with operators $I+sA,\sqrt{s}V_j$ equals $\id+sL+O(s^2)$; its powers for $s=t/N$ converge to $\e^{tL}$, which preserves trace by the generator identity. A jump $P-\id$ is included by using the channel operators of $P$. We need no representation theorem in the opposite direction.
+
+\begin{lemma}[Processing and conditioning]\label{lem:dpi}
+Relative entropy is jointly convex and nonincreasing under channels. It is nonnegative, vanishing only at equal states. If $\bar x=\sum_j p_jx_j$, then
+\begin{equation}\label{eq:ensemble}
+ \sum_j p_jD(x_j\Vert y)=D(\bar x\Vert y)+\HH(\bar x)-\sum_j p_j\HH(x_j).
+\end{equation}
+Conditional entropy $\HH(A\mid B)=\HH(AB)-\HH(B)$ cannot increase when the conditioning system is enlarged.
+\end{lemma}
+\begin{proof}
+For positive definite $x,y$ let $\mathsf L_y,\mathsf R_x$ denote left and right multiplication on Hilbert--Schmidt space. They commute. The scalar integral for $-\log z$, obtained by integrating $(z+s)^{-1}-(1+s)^{-1}$ from zero to infinity, gives
+\[
+ D(x\Vert y)=\int_0^\infty\left(\ip{x}{(\mathsf L_y+s\mathsf R_x)^{-1}x}_{\rm HS}
+ -\frac{\tr x}{1+s}\right)\dd s.
+\]
+Indeed apply it to $\mathsf L_y\mathsf R_x^{-1}$ against $\sqrt x$ and split the logarithm. The quadratic term $\ip{v}{B^{-1}v}$ is the supremum over $w$ of $2\operatorname{Re}\ip{w}{v}-\ip{w}{Bw}$ by completing the square. It is jointly convex in $v,B$, giving the first claim. Adding $\delta I$ to both matrices and taking $\delta\downarrow0$ extends it to the support convention by spectral decomposition.
+
+On a factor of dimension $l$, average conjugations by all products of cyclic shifts and diagonal phases $\diag(\e^{2\pi i j/l})_{j=0}^{l-1}$ raised to all powers modulo $l$. The phases kill off-diagonal blocks and the shifts average the diagonal blocks. The result is partial trace tensored with $I/l$. Joint convexity and unitary invariance prove contraction under the trace; isometries preserve relative entropy on their range. This proves data processing. Tracing everything out gives nonnegativity. If the states differ, measuring a spectral projection of their difference gives distinct binary laws with positive relative entropy by strict scalar convexity of $z\log z$.
+
+Expansion gives \eqref{eq:ensemble}, also for probability integrals by linearity. In particular the entropy difference on the right equals $\sum p_jD(x_j\Vert\bar x)$. Finally $D(x_{AB}\Vert x_A\otimes x_B)=\HH(A)-\HH(A\mid B)$ by taking partial traces. Discarding part of $B$ proves the last assertion. This also proves subadditivity and the nonincrease of mutual information under local channels.
+\end{proof}
+
+\section{A path with two competing time scales}\label{sec:path}
+We first work with classical bits. In the absence of light, only the tip of a legal path can move. An illegal path cannot repair its violations by these moves, so it already supplies a source of light. Once many flags are lit, a comparison in two different product bases controls the dynamics on trajectories that stay in this region. We give a separate tree and strip comparison to indicate exactly where the single-module estimate saves size and time.
+
+\subsection{The dyadic register and its guards}\label{sec:register}
+Set $m=2^s$, $s\ge2$, $q=1/256$, $p=1-q$. Every physical bit has law $(q,p)$ in the product equilibrium $\pi$; value one is called selected for an edge and lit for a flag. Each update clock is independent. Whenever a guard tests a predicate at both target values, both tests must pass. The resulting permission $c_i$ does not read the old target. With $E_i^{\rm bit}$ unconditional averaging in that bit, the negative backward generator of a unit clock is
+\begin{equation}\label{eq:bit}
+ c_i Q_i,\qquad Q_i=I-E_i^{\rm bit},\qquad
+ \ip{f}{c_i Q_i f}_\pi=\pi(c_i\Var_i f).
+\end{equation}
+Here $\pi f$ denotes expectation. The two factors commute and are orthogonal projections on $L_2(\pi)$, so the update $I-c_i Q_i$ is a reversible projection. In this section $\mathcal A$ denotes the sum of backward generators, $P_t=\e^{t\mathcal A}$ and $\cE(f,f)=-\ip{f}{\mathcal A f}_\pi$.
+
+\head{Edges, not vertices}Use a directed acyclic multigraph with root $(0,0)$ and vertices
+\[
+ (j,z),\qquad 0\le z\le s,\qquad j=2^z,2\cdot2^z,\ldots,m.
+\]
+The vertices with $j=m$ are terminal. At each nonterminal $(j,z)$ there is one edge of type U and there are four distinct parallel edges of type D. Their targets are
+\begin{equation}\label{eq:arcs}
+ \begin{aligned}
+ \mathrm U &: \bigl(j+2^z,(z-1)_+\bigr),\\
+ \mathrm D &: \bigl(2^{z+1}(\lfloor j/2^{z+1}\rfloor+1),z+1\bigr).
+ \end{aligned}
+\end{equation}
+Both increase $j$ and stay within $j\le m$. There are $1+\sum_{z=0}^s m/2^z=2m$ vertices, $s+1$ terminals and $e=5(2m-s-1)$ edge bits. A D target can have two source positions with four edges each. Above level zero at most one U edge also enters; at zero at most two U edges enter and no D edge does. Thus indegree is at most nine and outdegree at most five.
+
+Write $a_v,c_v$ for the selected incoming and outgoing counts at vertex $v$. Its predicate is
+\begin{equation}\label{eq:guard}
+ a_v\le1,\qquad c_v\le a_v+\one_{\{v=\text{root}\}}.
+\end{equation}
+A legal configuration satisfies all predicates. Every selected edge can then be traced backwards to the root by strictly decreasing $j$, and there is no branching. Thus legal configurations are precisely single path prefixes, including the empty prefix. An unselected chord between visited vertices does not count as an incoming edge.
+
+Each edge bit has one unit path clock, testing the two endpoint predicates at both target values. When the test passes, the edge is redrawn. All violated predicate locations are unchanged: the touched predicates hold before and after, and no others read the edge. On a legal path one can append any outgoing edge of its tip, or delete its last edge. Every other addition would violate connectivity or nonbranching, and any earlier deletion would orphan the next edge.
+
+\head{Release and reporting}Use $M=e+2m$ distinct flags. Pair one release flag $j(e')$ with each edge $e'$ and one reporting flag with each vertex. An additional unit clock on each edge redraws it whenever its own release flag is lit, ignoring both predicates. A vertex triggers its reporter when its predicate fails, or when it is terminal with a selected incoming edge. Release flags have no trigger. Fix 32 permutations on the flags as in \Sec{sec:entry}; they give directed arcs from each flag to its images. A flag has a single unit clock, permitted when a different out-neighbor is lit or when the flag itself is triggered. Loops do not count, and repeated neighbors give no additional clocks. Figure~\ref{fig:path} shows how the two graphs interact. The number of physical bits is exactly
+\begin{equation}\label{eq:size}
+ n=e+M=22m-10(s+1).
+\end{equation}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily,>=Stealth,
+  vertex/.style={circle,draw=ink,fill=white,inner sep=2.3pt,line width=.7pt},
+  bit/.style={rounded corners=2pt,draw=tide,fill=white,minimum width=1.7cm,minimum height=.62cm},
+  pathline/.style={->,draw=ink,line width=.8pt}]
+\fill[ink!4,rounded corners=4pt] (0,0) rectangle (8.0,5.2);
+\fill[mist,rounded corners=4pt] (8.2,0) rectangle (15.1,5.2);
+\node[anchor=west,text=ink,font=\small\sffamily\bfseries] at (.18,4.83) {A\quad Dyadic path register};
+\node[anchor=west,text=ink,font=\small\sffamily\bfseries] at (8.38,4.83) {B\quad One cell per flag};
+\foreach \name/\xx/\yy/\lab in {a/.65/2.1/{0,0},b/2.05/2.1/{1,0},c/3.47/2.1/{2,0},d/5.2/2.1/{3,0},f/7.1/2.1/{6,0}}{
+ \node[vertex] (\name) at (\xx,\yy) {};
+ \node[below=2pt of \name,font=\footnotesize] {$(\lab)$};}
+\node[vertex] (g) at (5.2,3.26) {};
+\node[above=2pt of g,font=\footnotesize] {$(4,1)$};
+\node[vertex] (h) at (7.1,4.03) {};
+\node[above=1pt of h,font=\footnotesize] {$(8,2)$};
+\draw[->,tide,very thick] (a)--(b);\draw[->,tide,very thick] (b)--(c);
+\node[text=tide] at (1.78,2.58) {selected prefix};
+\draw[pathline] (c)--node[pos=.79,above=0pt,font=\footnotesize] {U} (d);
+\foreach \bend in {-16,-5,6,17}{\draw[rust,->,thin] (c) to[bend left=\bend] (g);}
+\node[text=rust,font=\footnotesize] at (3.45,3.46) {D $\times\,4$};
+\draw[pathline] (g)--node[below left,font=\footnotesize] {U} (f);
+\draw[->,rust,line width=1.2pt] (g)--node[below right,font=\footnotesize] {D $\times\,4$} (h);
+\node[align=center,text=ink] at (4,.76) {Test both endpoint counts at bit values 0 and 1.\\Each parallel edge has its own bit.};
+\draw[tide,dashed,rounded corners=4pt] (8.65,1.22) rectangle (11.53,4.31);
+\node[bit] (edge) at (10.09,3.78) {edge bit $e'$};
+\node[bit] (rel) at (10.09,1.81) {flag $j(e')$};
+\draw[tide,->,thick] (rel)--node[right,font=\footnotesize] {release} (edge);
+\node[bit,draw=ink] (report) at (13.38,3.78) {reporter};
+\node[bit,draw=ink] (neigh) at (13.38,1.81) {neighbor};
+\draw[->,rust] (edge)--node[above,font=\scriptsize] {test} (report);
+\draw[<->,ink] (report)--(neigh);
+\draw[<->,ink] (rel)--(neigh);
+\node[font=\footnotesize,text=ink] at (11.68,.62) {Flag permissions follow permutation arcs.};
+\fill[ink,rounded corners=4pt] (0,-1.19) rectangle (15.1,-.21);
+\node[text=white] at (3.97,-.70) {Unit clocks: $\tmix(1/2)=O(\log n)$};
+\draw[white!55!ink] (8.1,-1.01)--(8.1,-.39);
+\node[text=white] at (11.58,-.70) {Reverse order, U first: $\Theta(n)$ rounds};
+\end{tikzpicture}
+\caption{Two graphs with different jobs. Only a fragment of the register for $m=8$ is shown. A path clock tests the register, whereas the paired release clock reads one flag. The arcs at right illustrate permissions, not extra clocks.}\label{fig:path}
+\end{figure}
+
+A path clock touches at most $2(9+5)-1=27$ bits, and a flag clock at most $1+32+14=47$. Counting also the single-bit dephasings introduced later, an edge is in at most $27+2+1+1$ supports and a flag in at most $33+1+1$. The latter count uses the permutation indegrees. Thus the support-intersection degree is at most $47\cdot35-1$.
+
+\head{A strip for comparison only}The following alternative will not enter the single-module bound. Use rows $1\le j\le m$, heights $0\le h\le W=3s$, a permanently occupied virtual root $(0,W)$ and either one vertex or four labeled vertices per cell. Terminal means $j=m$ or $h=0$. From every nonterminal, including the root, send a U edge to label one at height $\min(W,h+1)$ in the next row and D edges to all labels at $h-1$ there. Now occupancy is on vertices. For each occupied vertex require exactly one occupied parent (except at the root) and at most one occupied child. These two separate tests again characterize prefixes by backward tracing.
+
+The clock $u\to v$ redraws $v$ if $u$ is occupied and all subpredicates reading $v$ pass at both values. Equivalently $u$ is the only occupied parent of $v$, the children of $v$ are empty, and the other children of $u$ are empty: these conditions follow by testing respectively the parent count of $v$, the parent counts of its children and the child count of $u$. They suffice also at an illegal input. Violations are frozen. The standard two-lane choice (one U and one D) gives rates $1/16$ and $1$; the four-down choice gives all rates one. The respective indegree and outdegree bounds are $(2,2)$ and $(8,5)$: two heights can feed the capped U level, and otherwise there is at most one height per type. The target, parents, children and siblings give $d_{\rm in}+2d_{\rm out}$, hence $6$ in the standard case ($11$ is a looser bound) and $18$ for four-down. There is one release clock per real vertex with a distinct source flag in the tree below. All flag and release rates are one. A radius-two neighborhood in the strip has at most $1+13+13^2$ possible targets, each with at most eight path clocks; adding at most 14 reporter tests, a release and a dephasing gives fewer than 2048 incidences per bit. Tree degrees are at most four. These coarser bounds are independent of $s$.
+
+\subsection{Reverse visits and the progress martingale}\label{sec:reverse}
+Start all physical bits at zero. In each round visit path clocks first, then releases, then flags and finally dephasings. On the dyadic graph visit sources by decreasing $j$, grouping each source consecutively and using U before D there. Fix all ties once. On the strip use decreasing target row and the same priority. Until a terminal is reached the path is legal and all later stages act trivially.
+
+\begin{lemma}[One new choice]\label{lem:progress}
+At most one new edge can be appended during the path part of such a round. Let $Z$ denote the tip scale $z$ or the strip deficit $W-h$, initially zero. Retain the final tip reading in the first terminal round and set the moment variable to zero in subsequent rounds. With $a=2,4$ and prior history $\cF$, the next reading satisfies
+\begin{equation}\label{eq:mom}
+ \EE[a^{Z'}\mid\cF]\le1+\left(1/a+\frac{2qa}{1-aq}\right)a^Z\le1+\tfrac35 a^Z.
+\end{equation}
+It suffices that the dwell of each path attempt of rate $b$ be at least $b^{-1}\log(1/q)$, including infinity.
+\end{lemma}
+\begin{proof}
+After any successful append the new tip's outgoing clocks have already been visited. Its chosen edge cannot be deleted in this round, so other choices at the source and deletions upstream are blocked. On the strip a different edge with the same target cannot act because its source is not the unique occupied parent. If no append occurs at the initial tip, one can retreat, possibly changing to an unvisited sibling after a deletion. Such a change is itself the single append. A terminal once reached therefore persists until at least the release stage.
+
+The first U attempt at the original tip succeeds with probability at least $(1-q)p=p^2$. Its contribution is bounded using $a^{(Z-1)_+}\le1+a^Z/a$. Conditional on failure, let $B$ count original edges deleted, including $B=0$ for immediate D success. Each successive deletion needs a fresh zero at a particular as yet unvisited clock, so $\PP(B\ge l\mid\text{failure},\cF)\le q^l$. Any intervening success stops the retreat. On this branch $Z'\le Z+B+1$, and $\EE[a^B\mid\text{failure},\cF]\le\sum_{l\ge0}(aq)^l$. Since $1-p^2\le2q$, this proves \eqref{eq:mom}. At infinite dwell in the standard strip the U, D and double-failure probabilities are $p,qp,q^2$, giving the sharper coefficient $p/2+2pq+2q^2/(1-2q)$ at $a=2$.
+\end{proof}
+
+For the strip the expected stopped $2^Z$ is at most $5/2$ by iteration. There is no way to reach the last row before round $m$, and the probability of hitting height zero in the first $m-1$ rounds is at most $(5/2)m2^{-W}=o(1)$.
+
+For the dyadic graph let $X_i=2^{Z_i}$ with the stopping convention above, $X_0=1$. Freeze $j$ at $m$ after the first hit. The conclusion about one append does \emph{not} bound the increment of $j$ by one. Instead,
+\[
+ j_i-j_{i-1}\le 2 X_i.
+\]
+The last new source is no farther than the old tip, and a U span is at most twice the target scale $2^{Z_i}$ while a D span is at most that scale. A pure retreat only helps. Thus hitting by round $T$ implies $\sum_{i=1}^T X_i\ge m/2$. By \eqref{eq:mom}, $\sup_i\EE X_i^2\le5/2$. With $\cF_i$ the history through round $i$, let
+\[
+ M_T=\sum_{i=1}^T(X_i-\EE[X_i\mid\cF_{i-1}]).
+\]
+Different summands are orthogonal by conditioning on the earlier history, so $\EE M_T^2\le5T/2$. Summing the first-moment inequality yields
+\[
+ \tfrac25\sum_{i=1}^T X_i\le T+3/5+M_T.
+\]
+For $T=\lfloor m/10\rfloor$ a hit requires $M_T\ge m/10-3/5$, of probability $O(1/m)$ by the second moment. In particular we have a vanishing failure probability, rather than just a constant survival probability. Testing the all-dark event, which has equilibrium probability $q^M$, gives at every round through $T$
+\begin{equation}\label{eq:slow}
+ \norm{x_i-\pi}_1\ge2\bigl(1-O(1/m)-q^M\bigr).
+\end{equation}
+
+\subsection{Continuous entry into a region of high flag density}\label{sec:entry}
+When all flags are dark define a penalty $b=0$ for an illegal core. On a legal dyadic core set
+\[
+ k=(m-j)/2^z,\qquad b=\operatorname{bitlength}(k),
+\]
+where the bit length is zero at zero and $1+\lfloor\log_2 k\rfloor$ otherwise. A D step sends $k$ to $\lfloor(k-1)/2\rfloor$; U sends it to $2(k-1)$, or $k-1$ at $z=0$. Thus D reduces $b$ by one or two, U changes it by at most one, and popping an edge can increase it by \emph{two}. A terminal or illegal core has a trigger and $b=0$. The strip version uses $b=\min(h,m-j)$ on legal inputs; there D decreases it by one and a pop increases it by at most one.
+
+\head{Expansion from permutations}For every $M\ge32$ we can fix 32 permutations such that every $A$ with $a=|A|\le M/2$ sends at least $32a/8$ arcs outside. Indeed, for independent uniform permutations, the probability that any specified $28a$ of its source slots all land in $A$ is at most $(a/M)^{28a}$ by sampling without replacement within each permutation. Taking a union over sets and slots bounds the failure probability by
+\[
+ \sum_{a=1}^{\lfloor M/2\rfloor}
+ \left[\e(M/a)(8\e)^4(a/M)^{28}\right]^a
+ \le\sum_{a\ge1}\left(6\cdot24^4/2^{28}\right)^a<1.
+\]
+Here $\binom{l}{j}\le(\e l/j)^j$ follows by bounding the coefficient in $(1+j/l)^l\le\e^j$. One may choose the lexicographically first successful tuple. Every cut has equal incoming and outgoing multiplicities since the directed degrees balance.
+
+Let $r$ count lit flags and $\lambda_+,\lambda_-$ be its instantaneous increase and decrease rates given the full state. Counting arcs from dark flags to lit flags and dividing by 32 gives
+\begin{equation}\label{eq:rates}
+ \lambda_+\ge p\min(r,M-r)/8,\qquad \lambda_-\le qr.
+\end{equation}
+Triggers can only help the birth bound. Write $r_*=\lceil15M/16\rceil$, $g_0=\lceil7M/8\rceil$, $G=\{r\ge g_0\}$, and let $\tau_*$ be the first time $r\ge r_*$. We will control an entire interval in $G$, not just its endpoints.
+
+\begin{lemma}[Entry and persistence]\label{lem:entry}
+For every initial configuration and $b_1,b_2>0$,
+\begin{align}
+ \PP(\tau_*>t)&\le4mM\e^{-t/1000},\label{eq:enter}\\
+ \PP(\exists t\in[b_1,b_1+b_2]:X(t)\notin G)
+ &\le4mM\e^{-b_1/1000}+M(b_1+b_2)2^{g_0-r_*}.\label{eq:stay}
+\end{align}
+Here $X(t)$ is the full classical process. For $b_i=C_i\log n$, with $C_1$ large enough and $C_2$ any fixed positive constant, the latter bound is at most $n^{-3}$ for all sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+Use $F=1/r$ for $r>0$ and $F=2^{1+b}$ in darkness. The last light can go out only by a trigger, so the new $b$ is zero and $F=2$. Core changes at positive $r$ do not change $F$. Consequently for $1\le r<r_*$,
+\[
+ \frac{\mathcal A F}{F}\le-\frac{p\min(r,M-r)}{8(r+1)}+\frac{qr}{\max(1,r-1)}\le-1/1000.
+\]
+For $r\le M/2$ use $-p/16+2q$; otherwise $M-r>r/15$ and $r\ge16$, so one may use $-16p/(17\cdot120)+16q/15$. In darkness an illegal core retains a trigger, giving rate at least $p$ of halving $F$; at a terminal a possible pop adds at most $3q$ in relative drift. At a legal nonterminal the four D attempts compete with just one U, giving relative drift at most $-4p/2+p+3q<-1/4$.
+
+For clarity, the stopping argument used here follows by conditioning over a time step $h$: a single clock rings with its rate times $h+O(h^2)$, and the chance of two or more rings is $O(h^2)$ for each fixed system. Thus a nonpositive stopped space-time drift gives a nonincreasing expectation by summing and letting the mesh vanish on a bounded interval. Applying this also conditionally gives the supermartingale property. Fresh clocks after a stopping time follow from exponential memorylessness, first on a time grid and then by decreasing grid approximation. Apply the drift test to $\e^{(t\wedge\tau_*)/1000}F(X(t\wedge\tau_*))$. Initially $F\le4m$ and before hitting $F\ge1/M$, proving \eqref{eq:enter}.
+
+For $g_0\le r<r_*$, \eqref{eq:rates} and $M-r>r/15$ give
+\[
+ \lambda_+/\lambda_->255/120=2.125>2,
+\]
+with the ratio infinite at zero death rate. Hence $2^{-r}$ has nonpositive drift up to exit from this interval. Starting at $r_*-1$, stopping at either boundary (or a deterministic cutoff, then letting it grow) bounds the probability of reaching $g_0-1$ before return by $2^{g_0-r_*}$. Every such excursion after entry starts with a flag ring. Their expected number of starts through time $b_1+b_2$ is at most $M(b_1+b_2)$. Condition at each start and sum these probabilities, adding the chance of late entry. This proves \eqref{eq:stay}.
+\end{proof}
+
+\subsection{Product entropy and the separate tree comparison}\label{sec:tree}
+Write $\Ent_\mu Y=\mu(Y\log Y)-(\mu Y)\log(\mu Y)$ for $Y\ge0$. For a finite law with positive atoms, normalize $\mu f^2=1$. On $0\le z\le1/\sqrt{\mu_{\min}}$,
+\[
+ z^2\log z^2-z^2+1\le (2+\log(1/\mu_{\min}))(z-1)^2.
+\]
+The two sides agree to first order at one and the second derivative on the left is $4+2\log z^2$. Also $\mu(|f|-1)^2=2(1-\mu|f|)\le2\Var_\mu |f|\le2\Var_\mu f$. This proves a one-factor entropy bound by variance. On products, both entropy and variance are at most the sum of the averaged single-factor functionals: decompose first into a conditional functional and the functional of the conditional mean, and move the inner average outside the latter by convexity. For variance convexity follows by writing it as half the mean squared difference of two copies. For entropy the Hessian in direction $Z$ is $\mu(Z^2/Y)-(\mu Z)^2/\mu Y\ge0$ by Cauchy--Schwarz, with boundary cases by continuity. Induction proves the assertion. In particular on our unconditioned bits,
+\begin{equation}\label{eq:prod}
+ \Ent_\pi(f^2)\le C_q\sum_i\ip{f}{Q_i f}_\pi,
+ \qquad C_q=2(2+\log(1/q)).
+\end{equation}
+This is the only result of this subsection needed for the dyadic graph.
+
+\head{Tree geometry for the strip}Let $d_c=m(W+1)$ or $4m(W+1)$ be the number of real strip bits. Build a full binary tree of height $H=\lceil\log_2(1+d_c)\rceil$, with $a=2^{H+1}-1$ base vertices. At each base vertex attach a private tail of length $L=8(H+1)$. Each leaf also has a source arm of length $B=L+2H$. Assign the strip vertices, including the root, injectively to the far ends of source arms. Every tree, tail and arm vertex is a flag. A unit flag clock redraws if a neighbor is lit or if its own source is triggered by a violation or an occupied terminal at the assigned vertex. Unassigned sources do not trigger. A real strip vertex is released by its source flag. A block consists of a base vertex, its tail, any source arm there and any assigned real bit. The size is
+\[
+ N=d_c+a(1+L)+2^H B=\Theta(ms^2).
+\]
+Let $G_{\tree}$ mean that every block has at least one lit flag. Then $\pi(G_{\tree})\ge1-aq^{L+1}\ge1/2$ and $\nu=\pi(\cdot\mid G_{\tree})$ is still a product over blocks.
+
+For each base vertex $u$ use a separate distance to its tail tip $w_u$. Tree and tail edges have length one. On the arm at leaf $v$, give the first $2H-\dist_{\rm tree}(u,v)$ edges from the leaf length two, and the rest length one. All sources are at distance $D_*=L+2H+B$ from $w_u$, and no other flag is farther. Let $r_u$ be the nearest lit distance, or $D_*+1+b$ when dark, and $F_u=2^{r_u}$. Then
+\begin{equation}\label{eq:tree-drift}
+ \mathcal A F_u\le-F_u/4+\one_{\{r_u=0\}}.
+\end{equation}
+Indeed for positive lit distance one step along a shortest path gives at least rate $p$ of halving. Only a unique closest light going out can increase the distance. If enabled by a lit neighbor the increase is at most two. If enabled by its trigger it is an equidistant farthest source, and the new dark penalty is zero if it was the last light. Thus relative drift is at most $-p/2+3q$; at distance zero only $3q$ is charged. In darkness the illegal and terminal cases work as in Lemma~\ref{lem:entry}; for a nonterminal use $-p/2+p/16+q$ or $-4p/2+p+q$. Equal source distances prevent a long upward jump on losing a triggered light.
+
+\head{Conditional path estimate}Keep only updates enabled by a lit neighbor inside each block, and the release of its real bit when present. In a block the flags form a path, ordered with the source first when present. These restricted moves preserve nonemptiness. Write $\cE_0$ for their form under $\nu$. We claim
+\begin{equation}\label{eq:block}
+ \Var_\nu f\le100\cE_0(f,f),\qquad
+ \Ent_\nu(f^2)\le C(H+1)\cE_0(f,f).
+\end{equation}
+First consider an independent tail with the first site free to update, and later sites enabled by the preceding one. Write $E_i$ for bit averaging just in this argument, $E_{<i}=\prod_{j<i}E_j$ and $d_i=(I-E_i)E_{<i}f$. These orthogonal differences telescope from $f$ to its mean. In $E_{<i}(I-E_i)f$ insert $c_i+(1-c_i)$, where $c_1=1$ and $c_i$ is the preceding light. The squared norms of the good parts sum to at most $\sum_i\pi(c_i\Var_i f)$ by Jensen. For $i>1$ Cauchy--Schwarz in bit $i-1$ bounds the bad squared norm by
+\[
+ q\norm{(I-E_i)E_{<i-1}f}_2^2\le q(\norm{d_{i-1}}_2^2+\norm{d_i}_2^2).
+\]
+Indeed split off the mean in bit $i-1$ and use the contraction $I-E_i$ on the orthogonal remainder. The triangle inequality in the direct sum over $i$ gives variance constant $(1-\sqrt{2q})^{-2}<2$.
+
+On a path of $l$ flags conditioned nonempty let $k$ be the first light, with probabilities $\eta_k=pq^{k-1}/(1-q^l)$, and let $m_k,v_k$ be the conditional mean and variance of the function. For now fix any core bit. The tail estimate gives $\sum_k\eta_k v_k\le2\cE_{\flag}$, using only a subset of edges of the flag form. Telescoping $m_k-m_1$ and multiplying by $\sqrt{\eta_k}$ gives a sum of shifts of the weighted differences with coefficients $q^{j/2}$, $j\ge0$. The $\ell_2$ triangle inequality yields
+\[
+ \Var_\eta m\le(1-\sqrt q)^{-2}\sum_{k\ge2}\eta_k(m_k-m_{k-1})^2.
+\]
+Lighting $k-1$ in layer $k$ produces the law in layer $k-1$ conditioned on bit $k$ lit. Its mean differs from $m_{k-1}$ in square by at most $v_{k-1}/p$. The squared function differences across these moves, averaged with weights $p\eta_k$, belong to the form, counting each undirected edge once. Splitting at the intermediate mean bounds the last sum by
+\[
+ 2\cE_{\flag}/p+(2q/p)\sum_{k\ge2}\eta_{k-1}v_{k-1}.
+\]
+Thus the flag variance constant is less than eight. With a real bit, decompose variance as the average flag variance plus the variance over that bit of the flag mean. Insert in the latter the flag mean conditional on light at position one, an event of probability at least $p$. Its bit variance is bounded by the averaged release form divided by $p$ by Jensen, and the squared difference of the two means by the flag variance divided by $p$. Using $(x+y)^2\le2x^2+2y^2$ gives a block constant below 100. Its smallest conditional atom is at least $q^{L+B+2}$. The scalar inequality above and product tensorization over blocks now prove \eqref{eq:block}.
+
+\subsection{A restricted entropy inequality from two product bases}\label{sec:restricted}
+Return to the dyadic construction. The purpose of expansion is not to compare all flag configurations to independent updates: the all-dark configuration would prevent that argument. We compare on functions supported where most flags are lit.
+
+\begin{lemma}[High-density comparison]\label{lem:high}
+There is a numerical $C_*$ such that every function vanishing off $G$ satisfies
+\begin{equation}\label{eq:restricted}
+ \Ent_\pi(f^2)\le C_*\cE(f,f)+C_* M2^{-M}\norm{f}_{2,\pi}^2.
+\end{equation}
+The form on the right includes edges leaving $G$.
+\end{lemma}
+\begin{proof}
+Use the full product space with zero extension. Denote multiplication by the dark indicator at flag $j$ by $P_j^0$. In the orthonormal basis of normalized dark and lit indicators, the constant unit vector is $(\sqrt q,\sqrt p)$, and $Q_j$ projects onto $(\sqrt p,-\sqrt q)$. The difference $P_j^0-Q_j$ has eigenvalues $\pm\sqrt q$, so its norm is $1/16$. Set $N_f=\sum_{i\in\flag}Q_i$ and $N_c=\sum_{e'\in\core}Q_{e'}$. The positive operator for flag energy satisfies
+\begin{equation}\label{eq:flag}
+ \mathcal H_{\flag}\ge\frac1{32}\sum_{i\to j,\ i\ne j}Q_i(I-P_j^0)
+ \ge\frac1{32}\sum_{i\to j}Q_i(I-Q_j)-\frac1{16}N_f.
+\end{equation}
+Indeed the permission dominates the average of nonloop neighbor indicators divided by 32, with multiplicities. Distinct factors commute, and the newly included loop terms are zero.
+
+In the product basis of constants and their complements, index a flag vector by the set $A$ of nonconstant positions. The positive sum on the far right has eigenvalue the outgoing cut of $A$ divided by 32. Including the subtraction, the lower bound is at least $|A|/16$ when $|A|\le M/2$ and at least $-|A|/16$ otherwise. With $\Pi_>$ the spectral projection onto $|A|>M/2$, this gives
+\[
+ \ip{f}{\mathcal H_{\flag}f}_\pi\ge\tfrac1{16}\ip{f}{N_f f}_\pi-\tfrac M8\norm{\Pi_> f}_2^2.
+\]
+In the physical indicator basis every configuration in $G$ has at most $M/8$ dark flags. Against a high-order vector there are at least $3M/8$ coordinates that are both physically lit and nonconstant, each with squared overlap $q$. Bounding operator norm by Hilbert--Schmidt norm on the flag factor alone gives
+\begin{equation}\label{eq:leak}
+ \norm{\Pi_>\one_G}^2\le 4^M q^{3M/8}=2^{-M}.
+\end{equation}
+The identity on the core does not change the operator norm. Counting its basis vectors in the Hilbert--Schmidt estimate would give a spurious size factor.
+
+The release operator obeys
+\[
+ \sum_{e'}Q_{e'}(I-P^0_{j(e')})\ge(1-1/16)N_c-N_f,
+\]
+since $Q_{e'}Q_{j(e')}\le Q_{j(e')}$ and the pairs are injective. Use $1/32$ of this nonnegative form and all the flag form, discarding the remaining energy. The coefficients of $N_f,N_c$ are then at least $1/32,15/512$ respectively, up to the error $M2^{-M}\norm f_2^2/8$. Equation~\eqref{eq:prod} proves the claim.
+\end{proof}
+
+\head{Full gap on the comparison tree}Only the strip argument needs an additional gap estimate before smoothing. With $F=\sum_u F_u$, \eqref{eq:tree-drift} gives $\mathcal A F\le-F/4+a$. An empty block forces its private tip to have distance at least $L$, so $F\ge2^L\ge8a$ off $G_{\tree}$. Hence $-\mathcal A F/F\ge1/8$ there and $\ge-1$ everywhere since $F\ge a$. For any positive $F$, reversibility gives
+\[
+ \pi[f^2(-\mathcal A F/F)]\le\cE(f,f).
+\]
+Subtract the left side edge by edge: the remainder for $x,y$ is their common conductance $\pi(x)\mathcal A(x,y)$ times $(f(x)\sqrt{F(y)/F(x)}-f(y)\sqrt{F(x)/F(y)})^2$. Apply this to $f-\nu f$ and use $\pi(G_{\tree})\cE_0\le\cE$, since the internal moves have no larger rates. It follows that
+\begin{equation}\label{eq:tree-gap}
+ \Var_\pi f\le8\cE(f,f)+9\pi(G_{\tree})\Var_\nu f\le908\cE(f,f).
+\end{equation}
+
+\subsection{Killed trajectories, smoothing and all error levels}\label{sec:smoothing}
+For a set $G$ let $K_t$ be the transition kernel counting only paths staying in $G$ throughout $[0,t]$, zero outside at either end. It is the exponential on $G$ of the principal restriction of $\mathcal A$: a jump out kills the path, so the original diagonal is retained. It is reversible and its form is the zero-extension form, equivalently the internal edge form plus killing at the exit rate. It is sub-Markov; no normalization by survival is made.
+
+\begin{lemma}[Smoothing with a defect]\label{lem:smooth}
+Suppose $\Ent_\mu(f^2)\le A\cE_K(f,f)+B\norm f_{2,\mu}^2$ for functions on the surviving set, either under its conditional reversible probability or under the original probability by zero extension. For $r>1$ and $r'=1+(r-1)\e^{4t/A}$,
+\begin{equation}\label{eq:smooth}
+ \norm{K_t f}_{r',\mu}\le\e^{B(1/r-1/r')}\norm{f}_{r,\mu}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use positivity to take $f\ge0$. At zeros first replace $f$ by $f+\delta\one_G$ on the surviving set, then let $\delta\downarrow0$ after integration. Nonzero no-jump probabilities ensure strict positivity there. For $z=K_s f$ and exponent $l=l(s)$, differentiation gives
+\[
+ (\mu z^l)\frac{\mathrm d}{\mathrm ds}\log\norm z_{l,\mu}
+ =\frac{\dot l}{l^2}\Ent_\mu(z^l)-\cE_K(z^{l-1},z).
+\]
+Integrating the derivative of $x^{l/2}$ between $x$ and $y$ and using Cauchy--Schwarz gives
+\[
+ (x^{l-1}-y^{l-1})(x-y)\ge\frac{4(l-1)}{l^2}(x^{l/2}-y^{l/2})^2,
+\]
+including a killing edge $y=0$. Set $\dot l=4(l-1)/A$, $l(0)=r$. Applying the hypothesis to $z^{l/2}$ leaves an upper bound $B\dot l/l^2$ for the logarithmic derivative. Integration proves \eqref{eq:smooth}.
+\end{proof}
+
+\head{One window for the dyadic graph}Run for $b_1=C_1\log n$ and let $f$ be the density at that time relative to $\pi$. By reversibility, the density from paths staying in $G$ for the next $b_2=C_2\log n$ is $g=K_{b_2}(\one_G f)$. Its missing mass is at most $n^{-3}$ by \eqref{eq:stay}. Since $\pi_{\min}=q^n$, $\norm f_\infty\le q^{-n}$ and
+\[
+ \norm{f}_{1+n^{-2},\pi}\le(q^{-n})^{1-1/(1+n^{-2})}\le\e^{C/n}.
+\]
+Take $C_2$ large enough for \eqref{eq:smooth} with \eqref{eq:restricted} to raise $1+n^{-2}$ to at least $n^2$. The defect is $O(M2^{-M})$, so $\norm g_{n^2,\pi}\le\e^{C'/n}$ and
+\[
+ \norm g_\infty\le q^{-n/n^2}\norm g_{n^2,\pi}\le 1+O(1/n).
+\]
+The full density has excess above one of total mass at most $O(1/n)+n^{-3}$. For $T_0=b_1+b_2$ we obtain $\sup_x\norm{P_{T_0}(x,\cdot)-\pi}_1\le C/n$. Since $\mathrm{TV}=\tfrac12\norm{\cdot}_1$, each row has TV distance at most $C/(2n)\le C/n$ from $\pi$, and two rows are within $C/n$ of each other in TV. For a zero-mass signed measure, its two parts have equal mass; the images of their normalizations are convex combinations of rows. Thus the one-window contraction factor in $\ell_1$ is at most $C/n$. Taking
+\[
+ \left\lceil \frac{\log(2/\eps)}{\log(n/C)}\right\rceil
+\]
+windows proves the upper bound in \eqref{eq:mix} classically, with no extra logarithm multiplying $\log(1/\eps)$. Applying the same contraction to a mean-zero eigenfunction times $\pi$ yields a gap at least $T_0^{-1}\log(n/C)$, uniformly positive for large $n$.
+
+\head{Why the tree estimate is different}Put $b_0=256(H+1)$. From \eqref{eq:tree-drift} by integrating the expectation inequality, after $b_0$ time units
+\[
+ \EE F_u\le4+2^{D_*+1+W}\e^{-b_0/4}\le5.
+\]
+Stop during the next $b_0$ at the first value at least $2^L$. Since $\mathcal A F_u\le1$, the hitting probability is at most $(5+b_0)2^{-L}$. A union over $u$ shows that in each window of length $2b_0$, conditional on any prior history, failure to stay in $G_{\tree}$ throughout the second half has probability at most $a(5+b_0)2^{-L}\le\e^{-c_0b_0}$ for a fixed $c_0>0$ and large $H$.
+
+Use \eqref{eq:block} under $\nu$ for the killed form, which dominates $\cE_0$, with $A=C(H+1)$ and $B=0$. Passing back to $\pi$ costs $\pi(G_{\tree})^{1/r'-1/r}$ per increase of exponent. Start at $1+1/N$ with norm at most $q^{-1}$; stop increasing at two. The factors telescope to
+\[
+ \pi(G_{\tree})^{1/2-1/(1+1/N)}\le\sqrt2<2.
+\]
+Among $k$ windows the paths with fewer than half good have mass at most $2^k\e^{-c_0 b_0 k/2}$ by sequential conditioning and a union over masks. For the rest, specify the good windows and relax every other requirement. Their subdensity is pointwise bounded by a sum of at most $2^k$ product densities with killed kernels on the specified second halves and unrestricted kernels elsewhere. Unrestricted kernels contract each fixed $L_r$ by Jensen and stationarity. If $kb_0/2\ge C(H+1)\log N/4$, each product reaches exponent two by \eqref{eq:smooth}, with norm at most $2/q$.
+
+Run the full process for another $2kb_0$. Subtract the good subdensity's mass times equilibrium. Orthogonal centering can only reduce its $L_2$ norm, and \eqref{eq:tree-gap} gives exponential decay by differentiating its squared norm. The resulting $\ell_1$ error is at most $(2^{k+1}/q)\e^{-2kb_0/908}$ plus twice the bad mass. For large $H$ this is $O(\e^{-c k b_0})$. Taking $k=\lfloor t/(4b_0)\rfloor$, for $t\ge C(H+1)^2\ge8b_0$ we have $4kb_0\ge t-4b_0\ge t/2$ and the exponent condition holds since $\log N=O(H+1)$. Contract for the remaining time. Adjusting constants for the finitely many small sizes by the gap, we have proved only the following onset for one tree module:
+\begin{equation}\label{eq:tree-mix}
+ \sup_x\norm{P_t(x,\cdot)-\pi}_1\le C\e^{-ct},\qquad t\ge C(H+1)^2.
+\end{equation}
+
+\subsection{Quantum inputs, size accounting and entropy rates}\label{sec:quantize}
+For each classical update first dephase its entire support in the computational basis, then apply its stochastic kernel to the diagonal, leaving the exterior untouched. This is a channel: for a kernel $P(a,b)$ use operators $\sqrt{P(a,b)}\ket b\bra a$ on the support. It is idempotent, fixes $\sigma=\diag(\pi)$, kills the local off-diagonal matrix units and acts on diagonal observables by the reversible projection. Local diagonal and off-diagonal subspaces are orthogonal for both weighted inner products, which factor across the support boundary. Thus every jump has both symmetries.
+
+In addition give each bit a unit dephasing clock $\Delta_v-\id$, placed last in the scan. Off the support of a channel $P_i$ its dephasing commutes by tensor structure. On the support $P_i\Delta_v=P_i=\Delta_vP_i$ because the input is read diagonally and the output is diagonal there. Consequently the added clocks commute with the other evolution. Except on an event of probability at most $n\e^{-t}$ they have all rung, so replacing the input by its full diagonal costs at most $2n\e^{-t}$ in trace norm. This independent-clock representation follows by expanding each jump exponential, or conditioning over a time step as in Lemma~\ref{lem:entry}. Convexity of the point-input classical bound treats arbitrary correlated diagonals and hence every quantum input, including entangled ones. Off the full diagonal the sum of dephasing energies alone has gap at least one, as each off-diagonal unit differs at some bit. The other energies are nonnegative and the diagonal gap was proved above.
+
+In the order $\ket0,\ket1$ the single-site Hamiltonian is $\diag(\log(p/q),-\log(p/q))/2$ at inverse temperature one. This gives probability $p$ of one, not of zero. On every support $U$ the touching energy has norm at most $|U|\log(p/q)/2=O(1)$. The quantum lifts have bounded local norm since they are differences of channels. The diagonal slow input is unchanged by the lift, so \eqref{eq:slow} applies with either dwell of Theorem~\ref{thm:delay}.
+
+\head{A matching continuous lower bound}For this estimate only, initialize each qubit in $\ket{+}=(\ket0+\ket1)/\sqrt2$. Conditional on all clock times and indices, the sites not touched by any ringing support remain in this product state. The touched sites are jointly diagonal, independently of the untouched ones. This follows inductively because each jump dephases its whole support even if the redraw is forbidden. Thus measurement in the Pauli $X$ basis gives $+1$ on untouched sites and independent fair signs on the touched sites: every diagonal configuration gives the same uniform sign law. Equilibrium gives only independent fair signs.
+
+Choose a set $B$ of sites no two of which occur in one support. A greedy selection gives $|B|\ge n/(1+35\cdot46)$ since selecting a site excludes at most 46 others per incident clock. For $v\in B$ the events of being untouched are independent, being determined by disjoint clock families. The measured signs on $B$ are therefore independent with means $\e^{-d_vt}$, where $1\le d_v\le35$ counts the clocks touching $v$. At $t=(\log n)/140$ their sum has mean at least $|B|n^{-1/4}$ and variance at most $|B|$. At equilibrium its mean is zero and variance $|B|$. Testing at half the lower mean bound gives both error probabilities at most $4\sqrt n/|B|=o(1)$ by the variance bound, hence trace-norm separation $2-o(1)$. A single sign also gives trace error at least $\e^{-35t}$ by duality. The maximum of the two resulting lower bounds on time is at least half their sum, proving the other side of \eqref{eq:mix}. The argument includes the single-site padding clocks of \Sec{sec:geometry}.
+
+\head{Comparison of module sizes}Taking $B_s=2^{s^2}$ independent tree modules gives $n=B_sN$. From a point input their laws factor and telescoping the product costs at most $B_s$ times \eqref{eq:tree-mix}. Convexity and dephasing again cover all inputs. Now $\log n=\Theta(s^2)$ absorbs the onset, and the first module alone witnesses a delay $m-1$ with $m=\exp(\Theta(\sqrt{\log n}))$. This replication belongs only to the strip comparison. The dyadic result used \eqref{eq:size} and one smoothing window.
+
+\begin{corollary}[Loss of uniform entropy decay]\label{cor:alpha}
+The dyadic generators have continuous entropy rate at most $O(1/n)$. For the replicated strip the upper bound is $O(1/m)$.
+\end{corollary}
+\begin{proof}
+We use the infinite-dwell sweep $S$ in \Sec{sec:comparison}, since $\alpha$ depends only on the continuous generator. There is no converse use of this corollary in that proof. For fixed-dimension projective jumps with our fixed field and degree, \eqref{eq:fraction} below gives a loss fraction at least $c\min(1,\alpha)$ per sweep. Start the dyadic module at zero, with entropy $n\log(1/q)$. At round $\lfloor m/10\rfloor$, processing to the event of darkness gives entropy at least $(1-O(1/m))M\log(1/q)-\log2$: the binary entropy costs at most $\log2$. This is a positive fraction of the initial value. Iterating the loss bound and using $1-z\le\e^{-z}$ gives $\alpha=O(1/m)=O(1/n)$. For the strip initialize just the first module at zero and all others at equilibrium. Initial entropy is $N\log(1/q)$; at $m-1$ rounds the corresponding lower bound is $(1-o(1))(N-d_c)\log(1/q)-\log2=\Omega(N)$. The same argument applies.
+\end{proof}
+
+\subsection{Range, expansion and interpolation in size}\label{sec:geometry}
+Use the undirected simple graph of flag arcs as a skeleton. Removing loops costs no cut edges; collapsing multiplicities leaves at least $a/8$ distinct crossing edges for a smaller flag side of size $a$, by counting arcs in that direction only. A cell consists of a flag and, for a release flag, its paired edge bit. Connect the cell internally and put a clique on each update support. The incidence bounds imply bounded degree and all terms have range one.
+
+For an intermediate size choose the largest $n_s=22\cdot2^s-10(s+1)$ not exceeding the target $n$. There is room to distribute the extra bits among cells of final size at most four: $4M-n_s=26m-10(s+1)\ge n_{s+1}-n_s=22m-10$ for large $s$. Give each padding qubit the same equilibrium field and its own unit-rate dephasing-reset jump $x\mapsto\diag(q,p)\otimes\tr_v x$ minus the identity, with the factors placed in their original order. Join it to its host flag. These independent resets add at most $2n\e^{-t}$ to the continuous error by the no-ring bound, even with initial correlations; their gap is one. They change neither the original marginal nor the linear lower bound, since $n=O(m)$. They may start at equilibrium in Corollary~\ref{cor:alpha}.
+
+For any cut of the padded graph let $a$ be its smaller volume and $b$ the number of split cells. If $b\ge a/8$, internal edges suffice. Otherwise each side has at least $(a-3b)/4$ flags from unsplit cells because a split cell contributes at most three sites on a given side. The skeleton alone then gives at least $(a-3b)/32\ge a/128$ crossing edges. This proves uniform expansion for all these sizes. Together with \Sec{sec:transfer} this finishes Theorem~\ref{thm:delay}.
+
+\section{A uniform upper bound for arbitrary orders}\label{sec:transfer}
+We prove Proposition~\ref{prop:transfer}. The estimate concerns a singular norm; it does not require that a noncommuting product be normal or even diagonalizable. At infinite dwell it is a weighted-space projection argument of the kind in \cite[Sec.~III]{FangLuTongZhao2026}. Finite dwell leaves a residual energy just after each update. We keep that energy separate from energy subsequently reintroduced by other terms.
+
+\head{The residual}Work in the observable KMS Hilbert space, and number the terms in the order of action there. This reversal relative to the state picture is harmless since every order is allowed. Let $T_i=\e^{-t_i A_i}$, $y_0\perp I$, $y_i=T_i y_{i-1}$ and $a_i=\norm{y_{i-1}}^2-\norm{y_i}^2$. All iterates remain orthogonal to $I$. Scalar spectral calculus gives
+\begin{equation}\label{eq:resid}
+ \norm{y_i-y_{i-1}}^2\le a_i,\qquad
+ \norm{A_i^{1/2}y_i}^2\le a_i/(2\tau).
+\end{equation}
+Indeed $(1-z)^2\le1-z^2$ on $[0,1]$ and $\lambda/(\e^{2t_i\lambda}-1)\le1/(2t_i)$ for $\lambda>0$. The second norm is zero for an infinite dwell.
+
+\head{A suffix that cancels exactly}Fix $i$. For $j\ge i$ define
+\[
+ B_j=\prod_{\substack{k>j\\{[A_k,A_i]=0}}}^{\leftarrow}T_k,\qquad z_j=B_jy_j,
+\]
+with larger indices to the left and the empty product equal to the identity. For $j>i$ commuting with $i$, $B_{j-1}=B_jT_j$, so $z_j=z_{j-1}$. For the other $j$ we have $B_{j-1}=B_j$, hence
+\[
+ \norm{A_i^{1/2}(z_j-z_{j-1})}\le\sqrt{\ell a_j}.
+\]
+The operator $B_i$ is a contraction commuting with $A_i$, and $z_d=y_d$. Telescoping thus gives
+\[
+ \norm{A_i^{1/2}y_d}\le(2\tau)^{-1/2}\sqrt{a_i}
+ +\sqrt\ell\sum_{j>i:\,[A_i,A_j]\ne0}\sqrt{a_j}.
+\]
+There has been no interchange of factors across a noncommuting term. The strictly upper triangular incidence matrix of the last sum has row and column sums at most $g$; its $\ell_2$ norm is at most $g$ by Cauchy--Schwarz in each row and summation over columns. Using the gap gives
+\[
+ \gamma\norm{y_d}^2\le\sum_i\norm{A_i^{1/2}y_d}^2\le C_\tau\sum_i a_i
+ =C_\tau(\norm{y_0}^2-\norm{y_d}^2).
+\]
+This proves \eqref{eq:transfer}, including $g=0$ and the all-infinite limit.
+
+\head{Duality and energy}For $\norm X_\infty\le1$, $\norm X_{\rm KMS}\le1$: in an eigenbasis of $\sigma$ use $\sqrt{\sigma_j\sigma_k}\le(\sigma_j+\sigma_k)/2$ and the squared row and column bounds. Subtracting the KMS projection onto $I$ does not increase this norm. Pairing against an initial difference by Hilbert--Schmidt duality costs at most
+\[
+ \norm{\sigma^{-1/4}(x-\sigma)\sigma^{-1/4}}_2\le2/\sqrt{\lambda_{\min}(\sigma)}.
+\]
+Consequently the trace error after $l$ arbitrary rounds is at most this prefactor times $(C_\tau/(C_\tau+\gamma))^{l/2}$, by iterating the norm bound. The case $C_\tau=0$ takes just one round.
+
+For the energy assertion assume $\sigma=\e^{-\beta H}/\tr\e^{-\beta H}$, $\beta\ge0$, with site dimensions at most $d_{\rm loc}$ and, for each update support $U$,
+\begin{equation}\label{eq:energy}
+ H=I_U\otimes H_{\bar U}+V_U,\qquad \norm{V_U}_\infty\le J_0.
+\end{equation}
+Choose at most $n$ supports covering every nontrivial site: an uncovered site would have nonconstant fixed observables. The normalized partial traces followed by filling with identity on these supports are commuting operator-norm contractions, since they are products of single-site unitary averages. Their product sends $H$ to a scalar. For each one the change of the original $H$ has norm at most $2J_0$ by \eqref{eq:energy}. Telescoping after the preceding contractions shows that $H$ is within $2nJ_0$ of a scalar, so its spectral width is at most $4nJ_0$. In particular, at fixed parameters,
+\begin{equation}\label{eq:lambda}
+ \log\lambda_{\min}(\sigma)^{-1}\le n(4\beta J_0+\log d_{\rm loc})=O(n).
+\end{equation}
+Using $\log(1+x)\ge x/(1+x)$ finishes the round bound. In Theorem~\ref{thm:delay} we may take $\ell=1$, constant $g$, and a constant gap; together with \eqref{eq:slow} this matches the claimed worst order.
+
+Conversely, the all-error continuous upper bound in \eqref{eq:mix} already forces a constant reversible gap. For each fixed size a slow nontrivial eigenmode in the state picture can be taken Hermitian and traceless by adjoint preservation and trace preservation. A zero mode besides stationarity would preclude mixing. Add a small nonzero multiple of the mode to faithful $\sigma$, obtaining error $c_n\e^{-\gamma t}$, $c_n>0$. In \eqref{eq:mix} send $\eps\downarrow0$ at this fixed size to get $\gamma\ge1/C$. A single fixed-error guarantee would not justify this limit. The small-$\tau$ behavior in \eqref{eq:transfer} is a Hilbert-space estimate, not an entropy contraction theorem.
+
+\section{How the local domination constant enters entropy loss}\label{sec:entropy}
+This section assumes a uniform continuous entropy rate when giving a size-independent comparison. Its first task is to pass from that rate to a sum of local discrepancies. The main issue is that the entropy of an average over update histories is not the average of the entropies. We bound the information carried by these histories before comparing a deterministic sweep.
+
+\subsection{A comparison by segments of independent clocks}\label{sec:comparison}
+\head{Fixed points and the exact local loss}Consider one local term, writing $E$ for its limiting channel and $\omega$ for the faithful invariant marginal on its support. The fixed observables $\cN$ are a unital star algebra. To see this, let $F$ be any observable semigroup map and let $X$ be fixed. The Schwarz difference $F(X^\dagger X)-F(X)^\dagger F(X)$ is positive by the isometric representation: it is the compression of $(X^\dagger\otimes I)(I-UU^\dagger)(X\otimes I)$. Its $\omega$ expectation vanishes, so it is zero. Thus $(I-UU^\dagger)(X\otimes I)U=0$, and the same holds for $X^\dagger$. Inserting these identities on either side of another observable gives $F(XY)=XF(Y)$ and $F(YX)=F(Y)X$. This proves closure under products and the two module identities for the limit.
+
+For clarity, split the identity of $\cN$ into orthogonal minimal projections by successive refinement. In a minimal corner every Hermitian element is scalar there, since its spectral projections belong to the corner. If a cross-corner between two minimal projections is nonzero, any nonzero element in it is a scalar multiple of a partial isometry identifying their ranges: both squared moduli are scalar in their corners. The cross-corner is then one dimensional by multiplication by the inverse isometry on those ranges. This equivalence partitions the projections into classes. Choosing identifications to one representative in each class gives matrix units by composition. Hence, for multiplicity spaces $B_a$,
+\begin{equation}\label{eq:algebra}
+ \cN=\bigoplus_a\mathcal B(H_a)\otimes I_{B_a},\qquad
+ E x=\bigoplus_a\tr_{B_a}(x_{aa})\otimes\tau_a.
+\end{equation}
+Indeed central projections kill off-block inputs to $E^\dagger$, and the matrix-unit module identities give the same positive unital functional on $\mathcal B(B_a)$ in every matrix entry of the $a$th block. Its density is $\tau_a$; taking trace adjoints gives the formula, also with any exterior tensor factor. Since $E\sigma=\sigma$, we have $\sigma=\bigoplus_a\sigma_{H_a,\rm ext}\otimes\tau_a$ with faithful, possibly subnormalized first factors. In particular $\log E x-\log\sigma$ belongs to the extended fixed algebra for faithful $x$. Pairing it with $x-E x$ gives zero, and therefore
+\begin{equation}\label{eq:delta}
+ \delta_i(x):=D(x)-D(E_i x)=D(x\Vert E_i x).
+\end{equation}
+For singular $x$, pair $x-E x$ with $\log(E x+\delta E(I))-\log\sigma$, still in the fixed algebra. Here $E(I)$ is faithful and commutes with $E x$ by \eqref{eq:algebra}. The pinching argument below gives $\supp x\subseteq\supp E x$, so simultaneous diagonalization permits $\delta\downarrow0$ on the support. For a classical reversible chain a fixed function is constant on each communicating class: at a maximum the generator equation forces equality at every neighbor, and this propagates along edges. The limit replaces each conditional law by equilibrium since class masses are invariant. The same identity follows by summing over classes.
+
+Here is a useful choice of domination constant under \eqref{eq:energy}. On a support of dimension $d_0$,
+\[
+ \omega\ge \e^{-2\beta J_0}I/d_0.
+\]
+In fact evaluate diagonal elements of $\e^{-\beta H}$ in product vectors made of any local unit vector and an eigenbasis of $H_{\bar U}$. Scalar Jensen in the spectral measure gives the lower bound $\e^{-\beta J_0}\tr\e^{-\beta H_{\bar U}}$ after summing over that basis. The partition function is at most $d_0\e^{\beta J_0}\tr\e^{-\beta H_{\bar U}}$, since the ordered eigenvalues change by at most $J_0$ under the perturbation. This last bound follows by taking the maximal Rayleigh quotient on a span of the first $j$ eigenvectors and intersecting with the complementary spectral subspace starting at $j$ for the other matrix. No operator monotonicity of the exponential is needed.
+
+Every eigenvalue of $\tau_a$ is then at least $\e^{-2\beta J_0}/d_0$ since the other factor of the local block has norm at most one. Pinch $x$ by the joint family of block and $B_a$ eigenbasis projections. There are at most $d_0$ of these. The squared norm of a sum of at most $d_0$ vectors, applied to $x^{1/2}$ times the projected input vectors, bounds $x$ above by $d_0$ times the pinching. Each diagonal compression is bounded by the corresponding partial trace. Thus even with an exterior system we may use
+\begin{equation}\label{eq:K}
+ x\le K E x,\qquad K=d_0^2\e^{2\beta J_0}.
+\end{equation}
+Without the energy bound the same proof works with $d_0/\min_a\lambda_{\min}(\tau_a)$.
+
+\head{Why use the square root of Jensen--Shannon divergence}Set $d_J=\sqrt J$, $v_i(x)=d_J(x,E_i x)$ and $U(x)=\sum_i v_i(x)^2$. By \eqref{eq:ensemble}, $J$ is the average of the two relative entropies to the midpoint. Thus $d_J$ contracts under channels and separates states. We prove the two additional facts needed here.
+
+\begin{lemma}[Triangle inequality and change of divergence]\label{lem:metric}
+The function $d_J$ is a metric. For $x\le Ky$, $K\ge1$,
+\begin{equation}\label{eq:change}
+ 2J(x,y)\le D(x\Vert y)\le c_K J(x,y),\qquad c_K=\frac{3+2\log K}{2\log2-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For positive definite $x,y$ put $A=x+sI,B=y+sI$. Integrating the primitive $(s+a)\log(s+a)-(s+a)$ on each eigenvalue, the constant and linear terms cancel at infinity, giving
+\begin{equation}\label{eq:stein}
+ J(x,y)=\int_0^\infty\left(\log\det\tfrac{A+B}2-\tfrac12\log\det A-\tfrac12\log\det B\right)\dd s.
+\end{equation}
+The integrand is $\sum_k\log\cosh(\log s_k(A^{-1/2}B^{1/2}))$, where $s_k$ denotes a singular value. Indeed the eigenvalues of $A^{-1/2}BA^{-1/2}$ are the squared singular values, and $(1+z^2)/(2z)=\cosh(\log z)$.
+
+For an intermediate matrix $B$ factor $A^{-1/2}C^{1/2}$ into $A^{-1/2}B^{1/2}$ and $B^{-1/2}C^{1/2}$. Let $u,v,w$ be their respective log singular value vectors, product first. The norm of the $j$th exterior power is the product of the largest $j$ singular values, by taking exterior powers of a singular value decomposition. Submultiplicativity and equality of the full determinant products give strong majorization $u^\downarrow\prec v^\downarrow+w^\downarrow$: every prefix sum is bounded and equality holds at $j=n$ in dimension $n$. Karamata's inequality here uses convex, symmetric (even) $\log\cosh$; no monotonicity on $\mathbb R$ is needed. Indeed the prefix bounds imply the sum inequality for $(x-a)_+$ by maximizing the prefix sum minus its length times $a$. Affine parts agree, and piecewise linear convex approximation proves the inequality for every convex function on the spectral interval.
+
+The function $h(z)=\sqrt{\log\cosh z}$ is increasing and concave on $[0,\infty)$, with $h(0)=0$: the second derivative sign follows from $2\log\cosh z\le\sinh^2 z$, itself obtained by differentiating. Thus $h(a+b)\le h(a)+h(b)$ for nonnegative arguments by concavity, and evenness extends subadditivity to real arguments. Majorization followed by the $\ell_2$ triangle inequality proves the triangle inequality for the square root of the integrand in \eqref{eq:stein}. The $L_2(\dd s)$ triangle inequality proves it for $d_J$; continuity covers the boundary.
+
+For the comparison write $z_t=(1-t)y+tx$, $X=x-y$ and $f(t)=\tr z_t\log z_t$. Taylor's integral remainder gives
+\[
+ D(x\Vert y)=\int_0^1(1-t)f''(t)\dd t,\qquad
+ J(x,y)=\tfrac12\int_0^1\min(t,1-t)f''(t)\dd t.
+\]
+The first inequality follows at once. To see the Hessian explicitly, differentiate the resolvent integral for $\log z$. Its derivative $\mathcal T_z(X)=\int_0^\infty(z+sI)^{-1}X(z+sI)^{-1}\dd s$ is positive, self-adjoint and sends $z$ to $I$. Hence $f'=\tr X(I+\log z_t)$ and $f''=\tr X\mathcal T_{z_t}(X)$. At fixed $X$ this quadratic form is antitone in its base point and homogeneous of degree $-1$. Indeed matrix inversion reverses the positive order by congruence and diagonalization; after vectorization the form uses the tensor product of a transposed inverse and an inverse, ordered factor by factor. Scaling $s$ proves homogeneity.
+
+Put $F=f''(1/2)$. Since $z_t\le2\max(t,1-t)z_{1/2}$, integration gives $J\ge(2\log2-1)F/4$. On the first half use $x\le Ky$ to obtain
+\[
+ z_{1/2}\le\frac{K+1}{2(1+t(K-1))}z_t;
+\]
+on the second use $z_{1/2}\le z_t/[2(1-t)]$. In the first integral bound $(1-t)(K+1)$ by $K-1+2(1+t(K-1))$. The two contributions to $D/F$ are at most $1/2+\tfrac12\log((K+1)/2)$ and $1/4$, respectively (if $F=0$ the states coincide). This gives \eqref{eq:change}. Restrict to $\supp y$ and approximate $x$ by $(1-\delta)x+\delta y$ to include singular inputs.
+\end{proof}
+
+\head{Compatibility hypotheses}Suppose there are channels $\Phi_i$ fixing $\sigma$, and $b\ge1$, such that
+\begin{equation}\label{eq:compat}
+ E_i\Phi_i=\Phi_i E_i=E_i,\qquad Q=\sum_i(\Phi_i-\id),\qquad bQ-\cl
+ \ \text{is a generator fixing }\sigma.
+\end{equation}
+The last generator is Lindblad in the quantum setting, Markov in the classical setting. Join $i\ne j$ when $[E_i,\Phi_j]\ne0$ or $[E_j,\Phi_i]\ne0$ and denote the maximum degree by $h$. Separately let $g_E$ be the degree of noncommutation of the $E_i$. We do not require $\Phi_i$ and $\Phi_j$ to commute. On faithful inputs the entropy derivative is linear in the generator. By processing for $bQ-\cl$ it is nonpositive for that difference; the rate for $\cl$ therefore implies a rate at least $\alpha/b$ for $Q$. Indeed apply the derivative inequality along the trajectory and integrate; faithful inputs dominate a positive multiple of $\sigma$ throughout. Continuity gives the claim for all inputs.
+
+\begin{lemma}[Information in the clock histories]\label{lem:clock}
+Under \eqref{eq:compat} and domination by $K$, for every $t>0$,
+\begin{equation}\label{eq:clock}
+ (1-\e^{-\alpha t/b})D(x)\le
+ c_K\left[1+(1+34h)\int_0^t\e^{33hs}\dd s\right]U(x).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $X_t$ be the random state obtained by applying $\Phi_i$ whenever independent rate-one clock $i$ rings, from $X_0=x$. Its expectation solves the equation for $Q$ by conditioning over a short interval. A jump from $y$ to $\Phi_j y$ has entropy loss at most $\delta_j(y)$ by applying $E_j$ afterwards. It moves by at most $2v_j(y)$ in $d_J$ by using $E_jy$ as intermediate state and \eqref{eq:compat}. If $i$ and $j$ are not neighbors, including $i=j$, $v_i$ cannot increase by processing. At a neighbor, the triangle inequality and contraction under $E_i$ give
+\[
+ v_i(\Phi_j y)\le v_i(y)+4v_j(y),\qquad
+ v_i(\Phi_j y)^2\le2v_i(y)^2+32v_j(y)^2.
+\]
+Summing increases over all unit clocks and both indices gives derivative at most $33h\EE U(X_s)$, and hence $\EE U(X_s)\le\e^{33hs}U(x)$.
+
+For any random output $Y$ write its label information as $\chi(Y)=\HH(\EE Y)-\EE\HH(Y)$. By \eqref{eq:ensemble},
+\[
+ D(x)-D(\EE X_t)=\EE[D(x)-D(X_t)]+\chi(X_t).
+\]
+The first term is an expected sum of jump losses. We must also control the second. For a function of independent labels, $\chi$ is at most the sum, over labels, of the expected information in that label when all other labels are fixed. To verify this, reveal labels successively. The differences of expected entropies of the successive conditional mean states telescope. Each difference is an average relative entropy of the new conditional mean to the preceding one. By independence both are averages over the same distribution of future labels; joint convexity moves that average outside the relative entropy. This is exactly the asserted bound. It holds for label integrals as well: on a compact matrix range the convex inequality follows by finite approximation, or by the supremum and integral representation in Lemma~\ref{lem:dpi}.
+
+Take each complete clock history as one label. Fix all histories except $i$. Subdivide $[0,t]$ at the rings of neighbors of $i$; conditional on the fixed histories these are fixed times. The restrictions of clock $i$ to these segments are independent, so apply the preceding argument again. With all other segments fixed, the starting state $y$ of a segment is fixed. Replace it by $E_i y$ for comparison. Every intervening other channel commutes with $E_i$ and preserves its image, on which $\Phi_i$ acts as the identity. Thus the comparison output, even after the fixed suffix, is independent of the variable segment history. For each history the actual output is within relative entropy $D(y\Vert E_i y)=\delta_i(y)$ of this common reference by processing. Subtract the nonnegative relative entropy of the mean output to the reference in \eqref{eq:ensemble}. The information cost of this segment is at most $\delta_i(y)$. No jump has been moved across another.
+
+The initial segments cost at most $c_K U(x)$ by \eqref{eq:change}. For the others average the outside histories back under their original law. A new segment starts just after a neighbor $j$ rings. With $N_j$ its point set,
+\[
+ \EE\sum_{j\sim i}\sum_{s\in N_j\cap(0,t]}\delta_i(\Phi_j X_{s-})
+ =\int_0^t\EE\sum_{j\sim i}\delta_i(\Phi_j X_s)\dd s.
+\]
+For a direct proof, on $[0,t]$ the density of $l$ ordered points of a unit Poisson clock is $\e^{-t}$ on the ordered simplex, by multiplying exponential waiting densities and the final no-ring probability. In the integral of a sum over marked points, remove the marked point and integrate it separately at $s$. The possible positions of insertion partition the remaining simplex for each $s$. The past is unchanged by insertion, and a deterministic $s$ has no original point almost surely. This proves the identity and the corresponding jump-loss identity. The segment count is integrable; all the costs are bounded at fixed size by \eqref{eq:delta}.
+
+Summing over $i$ now bounds subsequent segment information by $34h c_K\int_0^t\EE U(X_s)\dd s$, using the squared neighbor estimate. The expected jump loss contributes at most $c_K\int_0^t\EE U(X_s)\dd s$. Combining with the entropy decay of the mean state proves \eqref{eq:clock}.
+\end{proof}
+
+\head{A deterministic last visit}Take $t_0=1/[33(h+1)]$ and let $C_0$ be the bracket in \eqref{eq:clock} at $t_0$ divided by $1-\e^{-\alpha t_0/b}$. Number projections in the deterministic order, $x_0=x$, $x_i=E_i x_{i-1}$. Immediately after visit $i$, $v_i=0$. A subsequent commuting projection cannot increase it. A noncommuting visit $j$ adds at most $2v_j(x_{j-1})$ by contraction and the triangle inequality. The row and column degree bound as in \Sec{sec:transfer} gives
+\[
+ U(Sx)\le4g_E^2\sum_j v_j(x_{j-1})^2\le2g_E^2[D(x)-D(Sx)].
+\]
+Apply \eqref{eq:clock} to $Sx$ and rearrange:
+\begin{equation}\label{eq:fraction}
+ \frac{D(x)-D(Sx)}{D(x)}\ge\frac1{1+2g_E^2 C_0 c_K}\qquad(x\ne\sigma).
+\end{equation}
+Only one factor $c_K$ occurs. At fixed $b,h,g_E,K$ this is at least $c\min(1,\alpha)$, by $1-\e^{-z}\ge z/(1+z)$. At a fixed entropy rate lower bound it proves the asserted $O(1+\log K)$ inverse loss bound whenever the comparison parameters are bounded.
+
+\subsection{Polar completion and the limits of a degree bound}\label{sec:polar}
+For jumps $L_i=a_i(E_i-\id)$ take $b\ge\max(1,\max_i a_i)$ and $\Phi_i=\id+L_i/b$. The same formula works for classical generators when $b$ bounds their exit rates: the transition matrix is nonnegative with unit row sums in the backward picture. Both give $bQ-\cl=0$, $E_iL_i=L_iE_i=0$, and $h,g_E\le g$ because commuting terms commute with each other's exponentials and limits. A general quantum generator need not admit this linear step.
+
+\head{A comparison independent of the field}We construct \eqref{eq:compat} on the original quantum supports. Suppress $i$ and work on a space of dimension $d_0$. Use a representation
+\begin{equation}\label{eq:lin}
+ L(x)=Ax+xA^\dagger+\sum_j V_jxV_j^\dagger,\qquad
+ B_0=\sum_j V_j^\dagger V_j,\qquad A=-B_0/2-iH.
+\end{equation}
+Here $H$ is the Hamiltonian drift of the generator, not the Gibbs energy. Take all jumps traceless: writing a jump as $V+cI$ with $\tr V=0$, absorb the cross terms into the left and right drifts and split $|c|^2x$ equally between them. Trace preservation forces $A+A^\dagger=-B_0$.
+
+Use the unnormalized Choi matrix of \Sec{sec:facts}. Its compression perpendicular to the vectorized identity is $\sum_j|V_j\rangle\!\rangle\langle\!\langle V_j|$, because each drift term has the identity on one side. For $\norm L_\diamond\le\ell$ we have $\norm{C_L}_\infty\le\norm{C_L}_1\le d_0\ell$ by applying the amplified map to the rank-one matrix of the identity vector. A bound only on $\norm{L^\dagger}_\diamond$ also suffices: reshaping the matrix of a map preserves its Frobenius norm, and taking the adjoint does too. Thus
+\[
+ \norm{C_L}_\infty\le\norm{C_L}_{\rm F}=\norm{C_{L^\dagger}}_{\rm F}\le\norm{C_{L^\dagger}}_1\le d_0\ell.
+\]
+The trace of the compression is $\tr B_0$, giving $\norm{B_0}_\infty\le d_0^3\ell$. Choose a common $b\ge\max(1,2d_0^3\ell)$ using the largest bounds over supports.
+
+For $X\in\cN$ expand \eqref{eq:lin} to get
+\[
+ 0=L^\dagger(X^\dagger X)-L^\dagger(X^\dagger)X-X^\dagger L^\dagger(X)
+   =\sum_j[V_j,X]^\dagger[V_j,X].
+\]
+Closure of $\cN$ was proved above. Applying this also to $X^\dagger$ shows that $V_j,V_j^\dagger$ commute with $\cN$; substituting into the fixed equation gives $[H,X]=0$. Thus $A,H,V_j\in\cN'$, the commutant. In \eqref{eq:algebra} these operators are block diagonal and act only on $B_a$ in each block, as follows by commuting with all matrix units.
+
+We justify using the local marginal $\omega$ for KMS reversal even when $\sigma$ is correlated. On an observable block $(a,b')$, the generator acts as the identity on the matrix space between the $H$ and exterior factors tensored with a map on the rectangular matrix space between $B_{b'}$ and $B_a$. The KMS product factors there: for equal first-factor matrices $Z\ne0$ its first factor is
+\[
+ \tr\bigl(Z^\dagger\sigma_{H_a,\rm ext}^{1/2}Z\sigma_{H_{b'},\rm ext}^{1/2}\bigr)>0.
+\]
+Distinct block positions are orthogonal. Cancel this positive scalar in the symmetry identity on the block; the remaining identity depends only on $\tau_a,\tau_{b'}$. Reinserting the local first-factor weights gives KMS symmetry for $\omega$. In the state picture it reads $L=\Gamma_\omega L^\dagger\Gamma_\omega^{-1}$, $\Gamma_\omega x=\omega^{1/2}x\omega^{1/2}$.
+
+The reversed jumps $\omega^{1/2}V_j^\dagger\omega^{-1/2}$ are again traceless. Compressing the two equal Choi matrices perpendicular to the identity shows that the two completely positive jump parts agree, since their Choi matrices already lie in that compression. Evaluating at $\omega$ gives
+\begin{equation}\label{eq:reversecp}
+ \sum_j V_j\omega V_j^\dagger=\omega^{1/2}B_0\omega^{1/2}.
+\end{equation}
+Let $M_0=I-B_0/b\ge I/2$ and define
+\begin{equation}\label{eq:polar}
+ \omega^{1/2}M_0^{1/2}=U_0(M_0^{1/2}\omega M_0^{1/2})^{1/2},\qquad W_0=U_0 M_0^{1/2}.
+\end{equation}
+The factor $U_0$ is unitary by multiplication with the inverse positive square root. In each block the positive first-factor weight cancels from $U_0$, so $U_0,W_0\in\cN'$. Squaring \eqref{eq:polar} against its adjoint gives
+\[
+ W_0^\dagger W_0=M_0,\qquad W_0\omega W_0^\dagger=\omega^{1/2}M_0\omega^{1/2}.
+\]
+Hence the single additional Kraus operator in
+\begin{equation}\label{eq:phi}
+ \Phi(x)=b^{-1}\sum_j V_jxV_j^\dagger+W_0xW_0^\dagger
+\end{equation}
+completes the jump part to a trace-preserving channel fixing $\omega$. Its operators are in $\cN'$, so on each diagonal block it preserves the $B_a$ trace and fixes $\tau_a$. Off-block inputs remain off-block. This gives $E\Phi=\Phi E=E$ and invariance of the full $\sigma$. Finally, subtracting \eqref{eq:lin} gives the exact generator identity
+\begin{equation}\label{eq:difference}
+ b(\Phi-\id)-L=i[H,\cdot]+\cD_{\sqrt b W_0}.
+\end{equation}
+The right side as a whole fixes $\sigma$; the individual pieces need not. In particular the Hamiltonian cannot simply be dropped. No support is enlarged, so bounded support-intersection degree supplies bounded $h,g_E$. This completes the proof of the upper bound in Theorem~\ref{thm:star}.
+
+\head{A commuting family that defeats this completion}Take a central qutrit with equilibrium $I/3$ and arbitrarily many outer qubits with equilibrium $I/2$, all independent. Let $P,Q'$ be the central permutation matrices swapping $01,12$, respectively. Use a central generator
+\[
+ L=\Ad_P+\Ad_{Q'}-2\id,\qquad \Ad_P(x)=PxP^\dagger,
+\]
+a separate central uniform reset minus identity, and for each outer qubit $j$ a jump $E_j-\id$, where $E_j=\Delta_{\rm center}\otimes\mathcal R_j$ dephases the center and resets qubit $j$ to its uniform state. All are reversible for the tracial law and commute: permutations commute with the dephasing channel under conjugation, the central reset commutes with each unital trace-preserving central map, and the remaining resets act on distinct factors. Thus $g=0$. Each outer projection loses at least as much entropy as the outer reset alone, by processing after the reset. The reset estimate in \Sec{sec:star} gives continuous entropy rate at least one. The support sizes and local norms are bounded independently of the number of qubits.
+
+In the traceless convention the central jumps are $P-I/3,Q'-I/3$, so
+\[
+ B_0=20I/9-2(P+Q')/3,\qquad W_0=\sqrt{I-B_0/b}.
+\]
+The positive square root is real symmetric and commutes with the reflection $J_{\rm ref}$ interchanging 0 and 2. Thus $(W_0)_{21}=(W_0)_{01}$, and symmetry and this reflection give explicitly
+\[
+ \frac{2}{3b}=(W_0^2)_{01}
+ =(W_0)_{01}\bigl((W_0)_{00}+(W_0)_{11}+(W_0)_{02}\bigr).
+\]
+In particular $(W_0)_{01}\ne0$ at every finite admissible $b$. On $\ket1\bra1$ both traceless jumps have zero $02$ output, whereas the completion gives $(W_0)_{01}^2\ne0$. Testing with the outer qubits already uniform shows $[E_j,\Phi]\ne0$ for every $j$. This makes the comparison degree unbounded. The central term itself can instead be uniformized by a mixture of the original permutation channels and the identity. The conclusion is specific to the traceless single-Kraus completion, not an impossibility of other comparisons or a disproof of an upper bound from bare $g$.
+
+\subsection{Successive transfers on a star}\label{sec:star}
+\head{Common dynamics and its continuous rate}Take independent equilibrium bits with faithful factors $\sigma_i$. A reset $\mathcal R_i$ replaces bit $i$ by $\sigma_i$ and preserves the exterior marginal. A transfer $T_{ij}$ resamples the pair from its equilibrium conditional law given its occupation number. Thus only the single-occupation sector permits a move between sites. In the quantum version first dephase the pair. Both types are projections reversible in both weighted products by the local diagonal argument of \Sec{sec:quantize}. Use generators $(P-\id)/5$ throughout this construction.
+
+For a faithful $x$, convexity bounds the entropy production of $P-\id$ below by $D(x)-D(Px)$: the derivative toward $Px$ is at most the secant slope. Each loss is nonnegative. For the resets,
+\[
+ D(x)-D(\mathcal R_i x)=-\HH(i\mid\bar i)-\tr x_i\log\sigma_i.
+\]
+By Lemma~\ref{lem:dpi}, $\sum_i\HH(i\mid\bar i)\le\sum_i\HH(i\mid <i)=\HH(x)$, the equality telescoping. Thus the reset losses sum to at least $D(x)$. Integrating the production inequality gives $\alpha\ge1/5$ for all inputs by continuity. The same proof gives rate one for unit reset rates, also if each reset is followed by an additional channel fixing the product law and the other generator contributions have nonnegative entropy production. This proves the rate used in the commuting example.
+
+\head{A one-transfer benchmark}For a chain of $m$ sites take probabilities $p_i=m^{-i}$ of one. Visit $\mathcal R_i,T_{i,i+1}$ for $i=1,\ldots,m-1$ in that order, then $\mathcal R_m$. Start with just the rightmost site occupied. When the distinguished occupation is at $i+1$, the fresh left site has just been reset. With $a=p_i(1-p_{i+1})$ and $b'=(1-p_i)p_{i+1}$, the chance of leftward transfer is at least $(1-p_i)a/(a+b')\ge1-2/m$ because $b'/a\le1/m$. The new site will not be visited again that round. Following the success branch through $\lfloor m/4\rfloor$ rounds has probability at least $1/2$ by the union bound, whereas equilibrium occupation there is vanishing. In one round,
+\[
+ D(x)=m\log m+O(1/m),\qquad D(Sx)\ge(1-2/m)(m-1)\log m-\log2.
+\]
+The first estimate sums $-\log(1-p_i)$ on the empty sites; the second tests occupation of site $m-1$. The last reset needs $K\ge m^m$ and \eqref{eq:K} allows $16m^{2m}$ since each centered field has norm at most $m\log m/2$. This benchmark trades a loss of order $\log m$ for a starting entropy of order $m\log m$. The next construction pays for large odds only on a branch that has not yet succeeded.
+
+\head{The star}Use bits of entropy and base-two logarithms for the remainder of this subsection; all entropy ratios are unchanged. Give the center $A$ odds $w=2^{-L}$ and leaf $i$ odds $w\xi_i$ for $1\le i\le r$, where $1\le\xi_i\le2^{L/2}$ and odds mean probability of one divided by probability of zero. Initially $A$ is occupied and the leaves are in their independent equilibrium law. Reset all leaves, apply $T_{A i}$ in increasing $i$, then reset $A$. The support-intersection degree is at most $r+1$ and the support dimension at most four. We have
+\[
+ D(x)=\log_2(1+2^L)\in[L,L+1].
+\]
+Conditional on no transfer out of the center so far, it is still occupied and the next leaf is fresh. The probability of first transfer on this attempt is conditionally
+\begin{equation}\label{eq:success}
+ s_i=\frac1{1+w\xi_i}\frac{\xi_i}{1+\xi_i},\qquad
+ 1-s_i\le\frac1{\xi_i}+w\xi_i\le\frac2{\xi_i}.
+\end{equation}
+On success that leaf is occupied permanently for this round, whether or not the center later acquires another occupation. Put $f_0=1$, $f_i=\prod_{j\le i}(1-s_j)$. The output occupation probability of leaf $i$ is at least $f_{i-1}s_i$. Relative entropy to a product dominates the sum of marginal relative entropies by subadditivity. A binary marginal of occupation probability $z$ on leaf $i$ has relative entropy at least $z(L-\log_2\xi_i)-1$ since binary entropy is at most one. Thus
+\begin{equation}\label{eq:toll}
+ D(x)-D(Sx)\le1+r+L f_r+\sum_{i=1}^r f_{i-1}s_i\log_2\xi_i.
+\end{equation}
+Let $L_0=L$, $L_{j+1}=\log_2 L_j$ and choose $\xi_i=L_{r-i}$ for sufficiently large $L$. The first attempt costs at most $L_r$. For $i\ge2$, $\log_2\xi_i=\xi_{i-1}$ and $f_{i-1}\le2/\xi_{i-1}$, so each later expected cost is at most two. The last residual $L f_r$ is at most two as well. We conclude that
+\begin{equation}\label{eq:starloss}
+ D(x)-D(Sx)\le L_r+3r+1.
+\end{equation}
+For two leaves the first cost is $\log_2\log_2 L$ and only the unsuccessful branch pays $\log_2 L$. This is a one-round entropy calculation; it does not assert survival over many rounds.
+
+The center reset forces $K\ge1+2^L$ by testing the occupied center. In natural energy units the centered pair field has norm at most $L\log2$, so \eqref{eq:K} gives an admissible $K_L=16\cdot2^{2L}$. Choose the largest integer $L$ with $K_L\le K$. Then $L=\Theta(\log K)$ and fixed iterations of logarithms in either base agree up to constant factors. Equations~\eqref{eq:starloss} and \eqref{eq:fraction} prove \eqref{eq:star}. For $r=2$ the lower bound divided by $\log K/\log\log K$ tends to infinity. The two sides also give $\log R(K)/\log\log K\to1$ in these classes. The degree bound is fixed before taking the limit, so one may not send $r$ to infinity with $K$.
+
+\head{Optimality within this device}Keep the initial state, order and odds range fixed as above, allowing the $\xi_i$ to vary. Immediately after the leaf resets, all leaves are empty except on an event of probability at most $r2^{-L/2}$. Conditional on emptiness the ideal process succeeds at most once. Assign cost $\log_2\xi_i$ to success at leaf $i$ and $L$ to complete failure. The negative log equilibrium probability of a leaf configuration $z$ is
+\[
+ \sum_i\log_2(1+w\xi_i)+\sum_{i:z_i=1}(L-\log_2\xi_i).
+\]
+The center ends independently at equilibrium. Output relative entropy is bounded by the leaf cross entropy, which on the ideal branch is $L$ minus the expected cost plus $O_r(2^{-L/2})$; the complementary branch has cross entropy at most $rL+O_r(1)$. Thus actual loss is at least the ideal expected cost minus $O_r(L2^{-L/2})$, uniformly in the allowed odds.
+
+With $j$ unused attempts the minimum ideal cost $T_j$ satisfies
+\begin{equation}\label{eq:bellman}
+ T_0=L,\qquad T_j=\min_{1\le\xi\le2^{L/2}}
+ \frac{\xi\log_2\xi+T_{j-1}}{1+\xi}.
+\end{equation}
+Indeed the first fresh empty leaf succeeds with probability $\xi/(1+\xi)$ and on failure the remaining problem is unchanged. For large $T=T_{j-1}$, if $\xi\ge\sqrt T$ the first contribution is at least $(\log_2 T)/4$; otherwise the second is at least $T/(1+\sqrt T)$. Taking $\xi=T$ gives at most $1+\log_2 T$, feasible since $T\le L$ (use $\xi=1$ for this last bound). For fixed $r$ induction gives $T_r=\Theta_r(L_r)$. Together with \eqref{eq:starloss} this proves that the optimal ratio in this model is $\Theta_r(L/L_r)$. It supplies no upper bound for other bounded-degree networks beyond \eqref{eq:fraction}.
+
+\section{A local entropy comparison with an idle qubit}\label{sec:qubit}
+The infinite-dwell proof used a metric displacement relative to a projection. A tempting finite-time substitute is to bound $J(x,T_t x)$ by the entropy lost during that same local evolution. For the generator of Theorem~\ref{thm:pole} we first show why testing single-qubit and pure joint inputs would support that conjecture. We then give a mixed input for which the powers of time are different. Figure~\ref{fig:pole} summarizes the two distinct entropy obstructions.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily,>=Stealth]
+\fill[ink!4,rounded corners=4pt] (0,0) rectangle (7.45,6.12);
+\fill[mist,rounded corners=4pt] (7.65,0) rectangle (15.1,6.12);
+\node[anchor=west,text=ink,font=\small\sffamily\bfseries] at (.18,5.72) {A\quad Two qubits, one idle};
+\node[anchor=west,text=ink,font=\small\sffamily\bfseries] at (7.83,5.72) {B\quad One round, $r$ successive leaves};
+\node[text=ink] at (3.73,5.05) {Full rank, negative partial transpose};
+\draw[->,ink] (1.00,2.00)--(6.78,2.00) node[right] {$t$};
+\draw[->,ink] (1.00,2.00)--(1.00,4.62);
+\draw[tide,line width=1.3pt,domain=0:1,samples=61] plot ({1+5.15*\x},{2+2.41*\x*\x});
+\draw[rust,line width=1.3pt,dashed,domain=0:1,samples=61] plot ({1+5.15*\x},{2+1.40*\x*\x*\x});
+\node[text=tide] at (3.68,3.78) {$J\;:\;t^2$};
+\node[text=rust] at (5.75,2.46) {$\Delta_t\;:\;t^3$};
+\node[anchor=north east] at (.98,2.01) {$0$};
+\node[font=\footnotesize\sffamily] at (3.73,1.49) {Common scale $\lambda\log(1/\lambda)$ removed};
+\node[text=ink] at (3.73,.65) {$\displaystyle \frac{J}{\Delta_t}\sim\frac{3}{8(1+u^2)t}$};
+\node[text=ink] at (11.38,5.06) {Higher odds only after earlier failure};
+\node[fill=ink,text=white,circle,inner sep=3pt] (hub) at (8.63,3.25) {$A$};
+\foreach \y/\lab in {4.38/1,3.25/2,2.12/r}{
+ \node[draw=tide,fill=white,circle,minimum size=.54cm,inner sep=1.2pt] (leaf) at (10.16,\y) {$\lab$};
+ \draw[->,tide,thick] (hub)--(leaf);}
+\node at (10.16,2.75) {$\vdots$};
+\node[anchor=west] at (10.85,4.38) {$\log K/\log^{(1)}(\log K)$};
+\node[anchor=west] at (10.85,3.25) {$\log K/\log^{(2)}(\log K)$};
+\node[anchor=west] at (10.85,2.12) {$\log K/\log^{(r)}(\log K)$};
+\draw[ink!40] (8.17,1.51)--(14.58,1.51);
+\node[text=ink] at (11.38,.97) {Upper bound across the class};
+\node[text=tide] at (11.38,.46) {$R(K)\le C(1+\log K)$};
+\end{tikzpicture}
+\caption{Local and whole-round questions. Left: schematic leading powers along the mixed family, not data at a fixed input. Right: lower-bound scales for stars of the indicated total depths, up to constants depending on depth. The nodes represent successive opportunities to transfer, not independently additive lower bounds.}\label{fig:pole}
+\end{figure}
+
+\subsection{The qubit and its entropy production}\label{sec:bloch}
+Use $V,L,u,k,\omega$ from Theorem~\ref{thm:pole}, and put
+\[
+ o=u^2/k,\quad a=1-o=1/k,\quad z_*=2o-1,\quad a_\pm=(u\pm1)^2/2.
+\]
+The identity $\omega^{1/2}V^\dagger\omega^{-1/2}=V$ and $[V^\dagger V,\omega]=0$ give $\Gamma_\omega L^\dagger\Gamma_\omega^{-1}=L$, so the term is KMS reversible and fixes $\omega$. In the observable picture the two off-diagonal matrix units are coupled in both directions with coefficient $u$ but have GNS squared norms $a,o$ in opposite order. These are unequal, excluding GNS symmetry.
+
+Write $T_t=\e^{tL}$, tensoring it with an identity when needed. In real Bloch coordinates $\rho=\tfrac12\left(\begin{smallmatrix}1+z&x-iy\\x+iy&1-z\end{smallmatrix}\right)$, direct multiplication gives $\dot\rho_{00}=u^2\rho_{11}-\rho_{00}$ and $\dot\rho_{01}=u\rho_{10}-k\rho_{01}/2$. Thus
+\begin{equation}\label{eq:bloch}
+ x_t=\e^{-a_-t}x,\qquad y_t=\e^{-a_+t}y,\qquad z_t=z_*+\e^{-kt}(z-z_*).
+\end{equation}
+For $v=(x,y,z)$, write $r=|v|$, $v_*=(0,0,z_*)$ and
+\[
+ f(r)=\frac{\operatorname{atanh} r}{r}=\int_0^1\frac{\dd w}{1-w^2r^2},\qquad f(0)=1.
+\]
+The eigenvalues are $(1\pm r)/2$, so $\HH(\rho)=h_2((1+r)/2)$ with $h_2(b)=-b\log b-(1-b)\log(1-b)$. Differentiating this formula and the reference term, using $\operatorname{atanh}z_*=\log u$, gives exactly
+\begin{equation}\label{eq:production}
+ \Delta_t(\rho)=\int_0^t\!\left[
+ f(r_s)\bigl(a_- x_s^2+a_+ y_s^2+kz_s(z_s-z_*)\bigr)
+ -k\log u\,(z_s-z_*)\right]\dd s.
+\end{equation}
+An initially singular endpoint is interpreted by an improper integral. Indeed positive definite states stay positive definite by comparison with $\omega$. A singular output at positive time would force singularity on an interval from zero, impossible since the determinant is analytic and the limit $\omega$ is faithful.
+
+At one instant split off
+\[
+ k(z-z_*)(\operatorname{atanh}z-\operatorname{atanh}z_*)\ge k(z-z_*)^2.
+\]
+In the remainder only $kz(z-z_*)[f(r)-f(|z|)]$ can be negative, and only for $0<z<z_*$. The integral formula gives $f(r)-f(|z|)\le f(r)(r^2-z^2)/(1-z^2)$ by subtracting the integrands. The identity
+\[
+ a_-(1-z^2)-kz(z_*-z)=\tfrac12\bigl((u+1)z-(u-1)\bigr)^2
+\]
+shows that the net transverse coefficient is nonnegative. Near $z_*$ it is bounded below by a strictly positive constant since $a_->0$ and $z_*<1$. Away from that neighborhood the longitudinal square already controls $|v-v_*|^2$ on the bounded ball. Integrating with \eqref{eq:bloch} therefore gives
+\begin{equation}\label{eq:unassisted}
+ \Delta_t(\rho)\ge c_u\min(t,1)|v-v_*|^2.
+\end{equation}
+For $v$ sufficiently close to $v_*$ the whole segment to $v_t$ lies in a fixed interior ball. Bounded entropy Hessian there and \eqref{eq:bloch} imply $J(\rho,T_t\rho)\le C_u\min(t,1)^2|v-v_*|^2$ by Taylor expansion at the midpoint.
+
+For the complement we record a dimension-independent inequality:
+\begin{equation}\label{eq:js-trace}
+ J(x,y)\le(\log2)\norm{x-y}_1/2.
+\end{equation}
+For faithful inputs let $m_s=(1-s)x+sy$. The derivative of $D(x\Vert m_s)$ is $\tr[(x-y)\mathcal T_{m_s}(x)]$ with the logarithm derivative of Lemma~\ref{lem:metric}. Since $0\le\mathcal T_{m_s}(x)\le I/(1-s)$, the derivative is at most $\tr(x-y)_+/(1-s)$. Integrate to $1/2$, exchange $x,y$ and average. Continuity extends the result to the boundary. As $\norm{T_t\rho-\rho}_1\le\min(2,t\norm L_\diamond)$ by integration, \eqref{eq:unassisted} and \eqref{eq:js-trace} give $J\le C_u\Delta_t$ away from equilibrium too.
+
+\subsection{Pure inputs with a spectator}\label{sec:pure}
+For a first exact calculation take $\ket\psi=\sqrt b\ket{00}+\sqrt{1-b}\ket{11}$ and use $\psi$ also for its projector. Set $v=\e^{-kt}$, $c=\sqrt{b(1-b)}$, $U=\e^{-kt/2}\cosh(ut)$ and $Y=\e^{-kt/2}\sinh(ut)$. On ordered pairs $00,11\mid01,10$ the solution of the matrix-element equations is
+\begin{equation}\label{eq:pure}
+ \rho_t=T_t\psi=
+ \begin{pmatrix}b[o+av]&cU\\cU&(1-b)[a+ov]\end{pmatrix}
+ \oplus\begin{pmatrix}(1-b)o(1-v)&cY\\cY&ba(1-v)\end{pmatrix}.
+\end{equation}
+In particular the odd-sector coherence $cY$ cannot be dropped: the two opposite matrix units mix. For a block with diagonal $A,B$ and real off-diagonal $C$ the two eigenvalues are $(A+B\pm\sqrt{(A-B)^2+4C^2})/2$. Applying this also to the midpoint gives the exact quotient, when the denominator is positive,
+\[
+ \frac{\HH((\psi+\rho_t)/2)-\HH(\rho_t)/2}
+ {\HH(\rho_t)+\tr[(\rho_t-\psi)(\log\omega\otimes I)]}.
+\]
+The denominator is equivalently $\int_0^t\tr[\dot\rho_s(\log\omega\otimes I-\log\rho_s)]\dd s$ on the supported space. For positive time the same analyticity argument as above applies on that space, since the limiting state is $\omega$ times the spectator marginal. The spectator term in the reference cancels because that marginal does not change.
+
+\begin{lemma}[Uniform bound on pure extensions]\label{lem:pure}
+For any finite spectator and any joint pure input $\psi$, $J(\psi,T_t\psi)\le C_u\Delta_t(\psi)$ for all $t\ge0$.
+\end{lemma}
+\begin{proof}
+The two system basis coefficients of the pure vector span a spectator space of dimension at most two. This does not require alignment of the energy and Schmidt bases. Let $\eta$ be the system marginal. Expanding relative entropy to the product reference splits it into marginal relative entropies and mutual information. Thus joint loss dominates system loss by data processing of mutual information. Outside a fixed neighborhood of $\omega$, \eqref{eq:unassisted} and \eqref{eq:js-trace}, with the amplified generator norm, suffice.
+
+Inside a sufficiently small neighborhood use the initial purity derivative
+\[
+ \left.\frac{\mathrm d}{\mathrm dt}\tr(\rho_t^2)\right|_{t=0}
+ =2\bigl(|\tr\eta V|^2-\tr\eta V^\dagger V\bigr).
+\]
+This follows by $\psi^2=\psi$ and is strictly negative at $\eta=\omega$, hence uniformly negative in the neighborhood. The second derivative is uniformly bounded: differentiate twice and use $\norm{\dot\rho_t}_1\le\norm L_\diamond$, $\norm{\ddot\rho_t}_1\le\norm L_\diamond^2$. Let $\eps_t=1-\lambda_{\max}(\rho_t)$. With $\lambda_j$ the eigenvalues we have, for all $\eps_t\in[0,1]$,
+\[
+ (1-\eps_t)^2\le\tr(\rho_t^2)=\sum_j\lambda_j^2
+ \le\lambda_{\max}\sum_j\lambda_j=1-\eps_t.
+\]
+Consequently $c_ut\le\eps_t\le C_ut$ at small time: the lower bound uses $1-(1-\eps_t)^2\le2\eps_t$, the upper bound $\eps_t\le1-\tr(\rho_t^2)$. Grouping all eigenvalues except the largest gives $\HH(\rho_t)\ge h_2(\eps_t)$. The reference energy change is $O_u(t)$, so $\Delta_t\ge c'_u t\log(1/t)$ for uniformly small $t$. Use \eqref{eq:js-trace} then, and later use monotonicity of loss and $J\le\log2$. This proves the claim.
+\end{proof}
+An orthogonal classical label retained by the spectator also permits averaging the pure estimates, since the common label entropy cancels from both differences. A general mixed input need not have a readable label, and discarding a label need not preserve a lower bound on the loss.
+
+\subsection{A mixed family in dimension four}\label{sec:mixed}
+Choose a fixed $y>0$ and set $x=uy$ with
+\begin{equation}\label{eq:npt}
+ \frac{a}{2u^2}<y^2<\frac a2.
+\end{equation}
+Here $x,y$ are real matrix elements, not Bloch coordinates. With system first in the ket labels, group by the spectator in the order $00,10\mid01,11$. For $0<\lambda<1/2$ define
+\begin{equation}\label{eq:family}
+ \rho_\lambda=
+ \begin{pmatrix}
+ (1-\lambda)\omega&\sqrt{\lambda(1-\lambda)}X\\
+ \sqrt{\lambda(1-\lambda)}X^\dagger&\lambda I/2
+ \end{pmatrix},\qquad X=\begin{pmatrix}0&x\\y&0\end{pmatrix}.
+\end{equation}
+Regrouping into parity pairs, the two determinants divided by $\lambda(1-\lambda)$ are $o/2-x^2$ and $a/2-y^2$, both strictly positive. Thus the state is full rank. Partial transpose on the spectator exchanges $x$ and $y$ in these tests and gives $a/2-x^2<0$. Every convex mixture of product states stays positive under partial transpose because ordinary transpose preserves positivity. Hence these are entangled states with negative partial transpose (NPT). Their spectator marginal is $\diag(1-\lambda,\lambda)$, but it is not necessary to change the reference: $\omega\otimes I/2$ gives the same loss as the product with the actual spectator marginal.
+
+The large diagonal block stays fixed and the small one becomes $\lambda\eta_t$, $\eta_t=T_t(I/2)$ diagonal. The cross vector evolves by
+\begin{equation}\label{eq:form}
+ v_t=\binom{x_t}{y_t}=\e^{tG}v,\qquad v=\binom{x}{y},\qquad
+ G=\begin{pmatrix}-k/2&u\\u&-k/2\end{pmatrix},\qquad
+ Q(v)=x^2/o+y^2/a.
+\end{equation}
+The midpoint is obtained by using the arithmetic means of the small block states and of the vectors. The following expansion is uniform for all three matrices, which is important because the leading entropy loss will vanish to third order in $t$.
+
+\begin{lemma}[Entropy of the small sector]\label{lem:small}
+For $\rho$ equal to \eqref{eq:family}, its output or their midpoint, with corresponding cross vector $v_\rho$,
+\begin{equation}\label{eq:small}
+ \HH(\rho)=\HH(\omega)+\lambda\log(1/\lambda)\,[1-Q(v_\rho)]+O_u(\lambda).
+\end{equation}
+The error bound does not require a positive lower bound on the small eigenvalues divided by $\lambda$.
+\end{lemma}
+\begin{proof}
+In either parity block write the diagonal entries as $A=(1-\lambda)o_i$ and $B=\lambda d_i$ with $o_i=o,a$ and $d_i$ the corresponding small-block probabilities. The cross entry is $\sqrt{\lambda(1-\lambda)}z_i$. Positivity gives $z_i^2\le o_i d_i$. The small eigenvalue $e_i$ lies in $[0,B]$ by the Rayleigh principle and satisfies, for sufficiently small $\lambda$,
+\begin{align*}
+ e_i&=B-\frac{\lambda(1-\lambda)z_i^2}{A-e_i},\\
+ \left|e_i-\lambda(d_i-z_i^2/o_i)\right|
+ &=\frac{\lambda z_i^2 e_i}{o_i(A-e_i)}=O_u(\lambda^2).
+\end{align*}
+Indeed $A-e_i\ge(1-\lambda)a-\lambda$, uniformly separated from zero. The large eigenvalue $E_i=A+B-e_i$ differs from $o_i$ by at most $\lambda$, so its entropy contribution changes by $O_u(\lambda)$. For the other one use the exact identity
+\[
+ -e_i\log e_i=e_i\log(1/\lambda)+\lambda[-(e_i/\lambda)\log(e_i/\lambda)].
+\]
+The bracket is bounded on $[0,1]$ even at zero. Substituting the small-eigenvalue estimate in the first term costs $O_u(\lambda^2\log(1/\lambda))$. Sum over the two blocks using $\sum_i d_i=1$ to prove \eqref{eq:small}.
+\end{proof}
+
+\head{A moving direction of zero instantaneous dissipation}The reference energy changes by $O_u(\lambda)$ because only the small diagonal block contributes. Put $L_\lambda=\log(1/\lambda)$. The midpoint identity for quadratic forms and Lemma~\ref{lem:small} give
+\begin{align}
+ J(\rho_\lambda,T_t\rho_\lambda)&=\lambda L_\lambda Q(v_t-v)/4+O_u(\lambda),\label{eq:jexp}\\
+ \Delta_t(\rho_\lambda)&=\lambda L_\lambda[Q(v)-Q(v_t)]+O_u(\lambda).\label{eq:dexp}
+\end{align}
+Direct multiplication of $G$ with the weight matrix $\diag(1/o,1/a)$ gives
+\begin{equation}\label{eq:null}
+ -\frac{\mathrm d}{\mathrm dt}Q(v_t)=\frac{k}{o}(x_t-u y_t)^2.
+\end{equation}
+This square vanishes initially. But for $h=(u^2-1)/2>0$ we have $Gv=h(-uy,y)^\top$, so the actual motion does not stop. In particular $x_t-u y_t=-2huyt+O_u(t^2)$. Expanding the displacement and integrating \eqref{eq:null} now yields
+\begin{align}
+ Q(v_t-v)/4&=\frac{h^2y^2}{2a}t^2+O_u(t^3),\label{eq:quad}\\
+ Q(v)-Q(v_t)&=\frac{4kh^2y^2}{3a}t^3+O_u(t^4).\label{eq:cubic}
+\end{align}
+Take $\lambda=\exp(-t^{-4})$ and $\rho(t)=\rho_\lambda$. Upon dividing \eqref{eq:jexp}--\eqref{eq:dexp} by $\lambda L_\lambda$, both errors are $O_u(t^4)$. The cubic coefficient is positive. Dividing the two leading coefficients proves
+\[
+ \lim_{t\downarrow0}t\,\frac{J(\rho(t),T_t\rho(t))}{\Delta_t(\rho(t))}
+ =\frac{3}{8k}.
+\]
+This finishes Theorem~\ref{thm:pole}. In particular, neither a growing spectator nor a singular reference is needed to defeat a uniform local bound.
+
+\head{A finite certificate with explicit error margins}For $u=2$, $x=1/2$, $y=1/4$ we have $Q(v)=5/8$. The coefficients in \eqref{eq:quad} and \eqref{eq:cubic} are $45/128$ and $75/16$, with ratio $3/40$. For $\lambda\le1/64$ the denominators in the proof satisfy
+\[
+ A-e_i\ge(63/64)/5-1/64=58/320>1/6.
+\]
+Thus the small-eigenvalue approximation error is at most $6\lambda^2$. On the full interval between $E_i$ and $o_i$, the argument is between $1/6$ and one, so in particular $|1+\log E_i|\le2$ since $\e^3>6$. The bracket in the small-eigenvalue identity is at most one. Using $\lambda\log(1/\lambda)\le1$, the two blocks together cost at most $2(6+1+2)\lambda=18\lambda\le100\lambda$ per entropy. For either difference, including the energy variation at most $\lambda\log4$ in the loss, we may use $202\lambda\le210\lambda$.
+
+Here is a strictly finite choice. Put $r=1-1/m$, $t=-2\log r$, $H=m^6$ and $\lambda=2^{-H}$. The two eigenvalues of $\e^{tG}$ are exactly $r,r^9$, so
+\[
+ v_t=\tfrac12\begin{pmatrix}r+r^9&r-r^9\\r-r^9&r+r^9\end{pmatrix}v.
+\]
+Set $j=Q(v_t-v)/4$, $d=Q(v)-Q(v_t)$. Since $1/2\le\log2\le1$ by integrating $1/x$ from one to two, we have $H/2\le L_\lambda\le H$. For $m=10000$ one has $Hd/2>210$ and $Hj/2-210>100(Hd+210)$. For example, writing $z=1/m$, $A'=1-r$, $B'=1-r^9$, the vector difference is $-((3A'+B')/8,(3A'-B')/8)^\top$. Taylor's formula for $(1-z)^9$ gives $9z-36z^2\le B'\le9z$. At $z=10^{-4}$ the two absolute coordinates therefore exceed $11z/8$ and $5z/8$, respectively, so $j>z^2$. For a direct bound on $d$, \eqref{eq:null} gives $x_s-2y_s=3(\e^{-9s/2}-\e^{-s/2})/8$. Hence
+\[
+ \frac{75}{16}\e^{-9t}t^3\le d\le\frac{75}{16}t^3,
+ \qquad 2z\le t\le2z/(1-z).
+\]
+Indeed the absolute difference of exponentials lies between $4s\e^{-9s/2}$ and $4s$. At $z=10^{-4}$ these bounds give $30z^3<d<38z^3$ using $\e^{-9t}\ge1-9t$. Consequently $Hj/2-210>100(Hd+210)$ as claimed. The true finite quotient is greater than 100 without floating-point diagonalization. Section~\ref{sec:checks} describes the independent rational evaluation.
+
+\section{Boundaries of the comparisons}\label{sec:scope}
+The three results ask for different hypotheses and use different output criteria. It is useful to state what a counterexample to one of the stronger possible assertions would still have to do.
+
+\head{Geometry and the meaning of a heat bath}The expander is a graph of local supports, not an assertion about a Euclidean lattice. Its linear cut bound and bounded degree imply logarithmic diameter: until a ball contains more than half the vertices, its boundary adds at least a fixed fraction of its size at each step. Two balls larger than half intersect. A bounded-range embedding with bounded site occupancy in a fixed-dimensional Euclidean lattice would then put $n$ vertices inside a lattice ball of radius $O(\log n)$, containing only $O((\log n)^d)$ sites in dimension $d$. This excludes such an embedding of the present mechanism. It leaves open whether two- or three-dimensional lattice dynamics can show the same separation by another mechanism.
+
+For this same product equilibrium, an unconstrained single-site heat bath at infinite dwell resets each coordinate once and gives the exact product in one sweep. An irreducible single-site Metropolis generator on independent bits has the same limiting reset: its nonconstant eigenvalue is minus the sum of its two transition rates. At positive dwell bounded below, with these sums bounded away from zero, the no-refresh probability after $l$ rounds is at most $\e^{-cl}$ per bit by the two-state exponential formula. A union bound gives logarithmically many rounds at fixed error. Our construction uses constraints that read other bits even though the equilibrium does not couple them. The case of unconstrained single-site sampling for non-product Gibbs laws remains open here.
+
+\head{Trace mixing, entropy decay and finite time}The gap controls an absolute quadratic error. Passing to arbitrary states by duality can cost an exponential prefactor in the system size. In the dyadic construction this cost cannot in general be removed from a deterministic scan bound by assuming only \eqref{eq:mix}. Corollary~\ref{cor:alpha} quantifies why the positive entropy comparison does not rule out that example. Conversely the stars have uniform continuous entropy decay; their obstruction is the allowed growth of $K$, not a long path from a completely dark state.
+
+The local pole rules out a uniform estimate of the type used in a direct metric proof with $T_t$ in place of $E_i$. It does not give a slowly contracting whole sweep with a uniform continuous entropy rate. In the example the spectator is stationary under the tested term, and the pole occurs along a time-dependent sequence of states. The question whether a general KMS sweep under appropriate uniform locality, domination and continuous entropy hypotheses loses a fraction at least $c\tau$ for small common dwell $\tau$ is not settled by this calculation. An argument combining the productions of several terms might avoid the local comparison entirely.
+
+\head{The endpoint for bounded degree}The residual in \eqref{eq:bellman} is necessary for the specific fresh-leaf model. It is not known here whether a network of fixed degree can evade it and attain order $\log K$ for $R(K)$, or whether a corresponding improvement of the upper bound holds for a whole class. Nor does the commuting example preclude a different construction of comparison channels controlled by bare generator noncommutation degree. These are distinct questions: the first already arises for reversible projections, where polar completion is unnecessary.
+
+\section{Reproducibility and status}\label{sec:checks}
+\subsection{What the finite checks establish}\label{sec:finite}
+Run \texttt{python3 -I -B verify.py} in the directory containing this manuscript. Only the Python standard library is used. The tests use integers and exact rational arithmetic, no floating-point tolerances or random samples. A named negative control, called a mutant in the output, is a specific false assertion tested on a finite witness. The program requires exactly 38 distinct rejections and terminates with \texttt{38/38 mutants PASS} and \texttt{PASS}. This checks particular calculations, not the validity of the size-uniform proofs. No proof assistant is used.
+
+\head{Paths and flags}The one-label strip checks enumerate 512, 4096 and 4096 occupation masks. For $m=4,W=2$ there are 23 legal prefixes, with finite-dwell holding probabilities $q$ for U and $q^{16}$ for D. The call \texttt{strip(2,2,4)} enumerates the 31 legal prefixes only, not all illegal four-down masks. For the dyadic graph $s=1,2,3$ give 11, 61 and 881 prefixes; both dwell choices, both moments, dark drift and progress are checked. Illegal dyadic masks are exhausted only at $s=1$. Additional geometry checks reach $s=11$.
+
+The matrix and cut example in \texttt{expander\_check()} is an eight-flag complete-graph toy model. It checks squared overlaps and a nine-dimensional form on zero extensions. The analytic construction and cut argument cover every $M\ge32$ using 32 permutations; the program checks the union-bound constants and density drift for $32\le M<300$, not a list of expanders of all sizes. Separate tests include 49,140 small-tree drift cases and 16 masks for four windows. The conditional block variance test has 30 states. For a symmetric rational matrix, a negative first pivot rules out positivity, a zero pivot requires a zero row by the two-coordinate quadratic forms, and a positive pivot can be removed by completing the square. Iterating gives the exact positive-semidefiniteness check used here. The atom bound $2^{-40}$ and the scalar estimate in \Sec{sec:tree} give the tested block entropy constant $2(2+40)\cdot100=8400$.
+
+\head{Sweeps and comparison channels}Finite-dimensional averaging tests distinguish the commuting-suffix cancellation from deletion of a suffix. The chain check reaches $m=256$, and the two- and three-leaf stars reach $L=65536$ bits. The tests also expand the ideal cost in first-success probabilities and compare it with the backward recursion. The bare-degree test checks the swap symmetries, the zero jump contributions and the nonzero entry of $W_0^2$ rather than numerically taking a matrix square root.
+
+For a nonzero Hamiltonian test in \texttt{polar()}, put $D_0=\diag(2,1,1)$, $\omega\propto D_0^2$, $b=2^{16}$ and
+\[
+ W=I-b^{-1}\begin{pmatrix}4&2&0\\1&8&0\\0&0&0\end{pmatrix},\qquad
+ Z=\diag(1,-1,0),\qquad V=\begin{pmatrix}0&2\\1&0\end{pmatrix}\oplus0.
+\]
+Set $B=b(I-W^\dagger W)$ and use the jump covariance $\left(\begin{smallmatrix}a&h\\h&c\end{smallmatrix}\right)$ on $(Z,V)$ with $c=(B_{11}-B_{00})/3$, $a=B_{00}-c$, $h=B_{01}$ (zero-based indices). The program checks strict positivity and the loss matrix $B$. The real skew matrix $-iH$ has entry $-h/6$ at $01$ and no other independent nonzero entry. For $A=-B/2-iH$, amplification of $x\mapsto UxV^\dagger$ costs at most $\norm U_\infty\norm V_\infty$ by trace duality. Hence the explicit rational bound is
+\[
+ \norm L_\diamond\le2\sum_{ij}|A_{ij}|+|a|+4|c|+4|h|
+ =\frac{3800839}{65536}<58\le256.
+\]
+The two jump directions generate the full first two-dimensional block: the spectral projections of $Z$ separate the coordinates and $V$ connects the first two. Their commutant is $\mathbb C I_2\oplus\mathbb C$, and it also commutes with the drift. The program verifies $WD_0\ge0$ and $M=W^\dagger W\ge I/2$. This picks out exactly \eqref{eq:polar}: $WD_0$ is the unique positive square root of $D_0 M D_0$, and the factor from \eqref{eq:polar} has the same property since its product with $D_0$ is a unitary conjugate of $(M^{1/2}D_0^2 M^{1/2})^{1/2}$. All nine matrix units test \eqref{eq:difference} and the two compatibility identities.
+
+\head{The small spectator}The pure-state formula is compared with the generator recurrence through power 12. The mixed checks verify strict positivity, a negative partial-transpose determinant, the degenerate quadratic form and the coefficients in \eqref{eq:quad}--\eqref{eq:cubic}. They check the error margins in \Sec{sec:mixed} and the finite inequality using $r,r^9$ rather than representing a probability with $m^6$ denominator bits. Four rational values of $u$ test the pole coefficient separately.
+
+\subsection{Disclosure}
+This is an unrefereed review preprint. AI assistance was used in organizing the arguments, drafting and editing the exposition, preparing the diagrams and implementing computational checks. The proofs are given in the text; the computations are finite consistency tests, not a formal verification or an independent peer review. The bibliography is for context and is not needed to supply steps in the derivations.
+
+\bibliographystyle{unsrt}
+\bibliography{citation}
+\end{document}
