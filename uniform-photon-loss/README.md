@@ -20,3 +20,10 @@ A quartic Hamiltonian with uniform single-photon loss encodes circuit acceptance
 The preparation bound starts from vacuum. Convergence from arbitrary normal inputs has no uniform time guarantee.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#uniform-photon-loss) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#uniform-photon-loss) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+<!-- editorial-note -->
+## Related work and scope
+
+- **Prior related work:** Kuo, Motamedi, Hafezi & Mehraban, *The computational complexity of bosonic Lindbladian fixed points* (arXiv:2611.25519, Nov 2026). This note supplies an explicit rational quartic Hamiltonian compiler with vacuum-start polynomial convergence.
+- **Verification:** Offline Python `checks.zip` only; no Lean 4 formalization or peer review.
+<!-- end editorial-note -->

@@ -20,3 +20,11 @@ Under the stated arithmetic model, a 288-vertex graph defeats every tree-optimal
 Depth four with shared angles in each layer on connected simple cubic bipartite graphs. The score is the expected cut divided by the true maximum cut. The smaller graph is used only for tree-optimal angles.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#cubic-octagon) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#cubic-octagon) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+<!-- editorial-note -->
+## Verification caveat
+
+- The `>3e-13` reoptimization gap is certified **only under a non-interval `binary64` floating-point model**, and regeneration scripts are not yet publicly released.
+- `Octagon.lean` checks conditional implication logic only; rigorous interval/rational enclosures and public reproduction scripts remain pending.
+- Removed from Selected papers (`featured/`) pending certification upgrade.
+<!-- end editorial-note -->

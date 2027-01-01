@@ -1044,17 +1044,6 @@ Jinfu Gu · Preprint · 13 December 2026
 
 [PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/long-range-ground-state.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/long-range-ground-state/#cite) · [Related work · arXiv:2509.12014v2](https://arxiv.org/html/2509.12014v2)
 
-## Photonic quantum information · 光子损耗预示
-
-Which heralding errors appear when extra photons and optical loss occur together?
-
-The mixed fidelity response is evaluated for the specified five- and six-mode Fourier circuits. In six modes a photon added to one herald port can be hidden by loss at another.
-
-[Mixed multiphoton and loss errors in heralded photonic Bell-state generation](https://gjf-web.github.io/Jinfu-Gu-Research/heralded-loss/) <br>
-Jinfu Gu · Preprint · 13 December 2026
-
-[PDF](https://gjf-web.github.io/Jinfu-Gu-Research/papers/heralded-loss.pdf) · [Cite](https://gjf-web.github.io/Jinfu-Gu-Research/heralded-loss/#cite) · [Related work · arXiv:2608.01549v1](https://arxiv.org/html/2608.01549v1)
-
 ## Stabilizer theory · 共享稳定子
 
 How many stabilizers survive in every branch of a fixed Pauli readout?

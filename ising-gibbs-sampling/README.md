@@ -27,3 +27,11 @@ In the fault-line regime at fixed field and inverse temperature, an upper bound 
 - **Scope & limits**: Partial Lean 4.19.0 audit (1 module(s), 42 checked declarations) checks selected main-text lemmas while leaving remaining steps analytic. Exact scope and remaining gaps: 不含定理 2.1。生成元比较与全尺度混合时间上下界待接。
 - **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/portfolio-lean-20261230`
 - **SHA-256 (`lean-audit.zip`)**: `96dc5e42e4563f8557db2a6aed3db9e8b2ac781d0b49ec5272d322a2a3f4609c`
+
+<!-- editorial-note -->
+## Public chronology, related work, and verification boundary
+
+- **First public display:** 13 December 2026 in this archive. Retained online for provenance.
+- **Contemporaneous independent work:** Chen, Ding & Lu, arXiv:2612.38475 (23 December 2026).
+- **Scope & Lean boundary:** Covers only the fault-line sub-regime of the ordered phase; partial Lean 4.19.0 archive (1 module, 42 declarations) explicitly excludes Theorem 2.1.
+<!-- end editorial-note -->

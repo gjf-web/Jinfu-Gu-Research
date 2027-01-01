@@ -20,3 +20,11 @@ For each fixed m ≥ 2 and trace distance accuracy at most 1/32, the minimum is 
 For each fixed m ≥ 2 and trace distance accuracy at most 1/32, the minimum is 2m − 1 copies per block when only classical information passes between blocks. With fewer copies per block, every finite protocol has worst-case success infimum zero even on faithful inputs.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#gaussian-block-threshold) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#gaussian-block-threshold) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+<!-- lean-verification -->
+## Lean 4.19.0 verification
+
+- **Level:** Lean 4.19.0 verified (explicit analytic interfaces) (`analytic_interface`)
+- **Coverage:** 6 modules, 78 declarations, zero `sorry`, standard axioms only
+- **Bundle:** `lean/lean-audit.zip` (SHA-256 `9ccd820eb72237e2fbfa7ac037b2aa4cd4fb3a3e94802e2125db5c50b4bbbcc4`)
+<!-- end lean-verification -->

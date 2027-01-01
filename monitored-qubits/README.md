@@ -32,3 +32,11 @@ This criterion uses the original circuit law and times at two-row boundaries. Th
 - **Scope & limits**: Lean 4.19.0 audit (21 modules: Phase 1 #064 Rounds 1–2; R2 adds 19 modules, 291 declarations, 0 sorry, standard axioms only, AUDIT_DIFF_ZERO_OK) closes the v11 general-row channel-to-label history and lifetime tail bridge requested for the main manuscript, and builds the Theorem 2 fixed-memory chain (paperMemory / extractAny). The gap_flagged grade strictly reflects the remaining Dec 29 addendum formalization gaps: strip bound (5) and multi-block Sheet reconnection. No mathematical counterexample was found.
 - **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/pi-lean-audit-20261230/064-monitored-qubits`
 - **SHA-256 (`lean-audit.zip`)**: `f5477884984eb1f79c02ff6c641944b56333c421427e1b2c81e5427a89b3c9a8`
+
+<!-- editorial-note -->
+## Edition note and addendum Lean boundary
+
+- Selected edition: Revision 11 (`paper.pdf` == `papers/monitored-qubits-integrated-20261217-v11.pdf`); historical 13 December snapshot preserved at `papers/monitored-qubits.pdf`.
+- Lean 4.19.0 Round 2 (21 modules, zero `sorry`) closes the Rev 11 channel/lifetime bridge.
+- Dec 29 addendum (`submission-20261229`) Theorems 1–2 remain unclosed in Lean.
+<!-- end editorial-note -->

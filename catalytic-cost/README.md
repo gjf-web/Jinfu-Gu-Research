@@ -20,3 +20,11 @@ With correlations allowed between the product target and the returned catalyst, 
 With correlations allowed between the product target and the returned catalyst, exact LOCC cost equals a regularized broadcast cost. This gives convexity and a strict separation from ordinary convexification.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#catalytic-cost) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#catalytic-cost) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+<!-- editorial-note -->
+## Public chronology and related work
+
+- **First public display:** 13 December 2026 in this archive (revised PDF 27 December 2026). Retained online to preserve first-display provenance.
+- **Contemporaneous independent work:** Parentin & Ganardi, *All about entanglement cost* (arXiv:2612.27193, announced 16–17 December 2026, v2 21 December 2026).
+- **Scope & verification:** 4-page analytical draft; no Lean 4 formalization or external peer review. Theorem 3 is restricted to the maximally correlated face with positive definite `(a_ij)`.
+<!-- end editorial-note -->

@@ -30,3 +30,11 @@ Finite single-source Bell tests with additional calibration settings on the same
 - **Scope & limits**: Phase 1 #079 Rounds 1–2 Lean 4.19.0 audit (32 modules in zip: R1 12 plus R2 20 new modules, 137 R2 declarations, 90 R2 theorems, 133 exact 3-axiom triples, 0 sorry, AUDIT_DIFF_ZERO_OK) is packaged alongside the existing showcase-native Compression.lean (untouched). R2 proves unconditional raw-Born-table rigidity for all positive Schmidt qubit pairs (raw_schmidt_pair), multi-branch shared-site isometry reuse (shared_sites), and rules out arbitrary extension of the R1 8-point model (eight_point_no_extension). Remaining end-to-end gaps are isolated to bipartite d>2 raw-table menus and the n>=3 multipartite inductive step; no counterexample to the main theorem was found.
 - **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/pi-lean-audit-20261230/079-exact-bell-self-testing`
 - **SHA-256 (`lean-audit.zip`)**: `f103d17dd3651d401a192e17cace0260f6b2f71a926b741fcffb729f29da0a94`
+
+<!-- editorial-note -->
+## Public chronology, related work, and verification boundary
+
+- **First public display:** 15 December 2026 in this archive. Retained online for provenance.
+- **Contemporaneous independent work:** Han & Bu, arXiv:2612.30464 (18 December 2026). This preprint focuses on exact local POVM extremality/projectivity criteria; exact correlations only.
+- **Lean 4.19.0 boundary:** 32 modules / 129 declarations (zero `sorry`) close qubit Schmidt pairs and shared-site reuse; `d > 2` and `n >= 3` raw-table derivations remain unclosed in Lean.
+<!-- end editorial-note -->

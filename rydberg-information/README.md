@@ -20,3 +20,9 @@ In the projected-flip model an exact balance separates blockade and coherence te
 In the projected-flip model an exact balance separates blockade and coherence terms. A population-based bound quantifies what can be inferred about local Holevo information from published measurements.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#rydberg-information) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#rydberg-information) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+<!-- editorial-note -->
+## Scope and verification status
+
+- Ideal real-drive projected-flip Holevo/trace-distance bound only; does not certify experimental entanglement backflow. Finite-difference estimator overshoots 232/390 matched tomographic points. No Lean 4 or `checks.zip`.
+<!-- end editorial-note -->

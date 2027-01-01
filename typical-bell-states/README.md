@@ -28,3 +28,9 @@ Three binary settings per party suffice for known Haar-typical qubit targets up 
 - **Scope & limits**: Lean 4.19.0 audit (22 modules: Phase 1 #077 Rounds 1–2; R2 adds 17 modules, 288 declarations, 164 theorems, 0 sorry, standard axioms only, AUDIT_DIFF_ZERO_OK) concretizes dist, square, and score on a single finite-dimensional tensor space (Bell.witnessDistance, Bell.bestExtraction). The remaining end-to-end formalization gap is isolated to the (★) chain (gamma*L <= e, e+t rounding transfer, and |C| telescoping). No mathematical counterexample was found.
 - **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/pi-lean-audit-20261230/077-typical-bell-states`
 - **SHA-256 (`lean-audit.zip`)**: `285d1fd53589a2767989c109966511ac2e951ce72b3e07f482f90cde0330cfad`
+
+<!-- editorial-note -->
+## Lean 4.19.0 boundary
+
+- Key quantitative chain inequality `(*)` remains unproved in Lean (three open sub-tasks: spectral gap, local rounding, telescoping cancellation). Haar-typical guarantee only.
+<!-- end editorial-note -->

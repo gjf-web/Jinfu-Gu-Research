@@ -14,21 +14,24 @@ def write(name,s):
 def dump(x):return json.dumps(x,ensure_ascii=False,indent=2)+'\n'
 papers={x['slug']:x for x in json.loads(Path('research.json').read_text())['records']}
 selected={
-    'Generalized theory and solo E7 companion':{
-        'beyond-entanglement-profiles':'Two three-qutrit pure states match all one-party spectra and pairwise LOCC round trips yet forbid unit-rate conversion.',
-        'general-dephased-squashing':'Exact d-ary affinity-Holevo duality and universal double separation for arbitrary-dimension dephased states.',
-        'general-graph-mbqc-gap':'Universal MBQC fidelity-operator spectral gap classification across general graphs, D-dim cluster lattices, and 3D RHG architectures.',
-        'noisy-repeater-scheduling':'Exact noisy-gate and finite-T2 scheduling phase boundaries with a two-branch 5-sigma experimental falsification protocol.'},
-    'Algorithms, learning and resources':{
-        'hamiltonian-learning':'Two fixed evolution times replace a range of short experimental durations under a bounded-incidence assumption.',
-        'cubic-octagon':'Two explicit graphs probe different versions of a depth-four QAOA benchmark. The arithmetic assumptions matter.',
-        'rectangular-choi-tomography':'A channel family tests whether exact local Markov constraints suffice for efficient global reconstruction.',
-        'qubit-bound-magic':'A pair of states separates individual distillation from joint activation.'},
-    'Quantum channels and inverse problems':{
-        'petz-channel-chain-rule':'A spectral formulation isolates the role of nested idempotent channels.',
-        'qutrit-kraus-products':'A dimension threshold separates qutrit reachability from higher-dimensional counterexamples.',
-        'general-cp-divisible-propagators':'A complete four-regime dimension-rank classification of continuous full-space UCP propagators extending the original qutrit counterexample.',
-        'arbitrary-rank-hidden-spectra':'Universal identifiability, exact single-gap collision counting, and O(1/r) inverse Holder stability collapse across all finite ranks.'}}
+    'Entanglement, catalysis and quantum capacity':{
+        'ppt-catalysis':'Two qutrits-to-two-qubits conversion passes every regularized relative-entropy PPT test yet fails under exact catalytic return, with quantitative approximate-return cost.',
+        'three-player-repetition':'Exponential parallel repetition for connected-support three-player entangled games in commuting-operator and finite-dimensional models.',
+        'three-player-phase-repetition':'Complete factorization-versus-exponential-decay dichotomy for three-player phase correlations and abelian sum games, with sharp hexagonal bounds.',
+        'depolarizing-gain':'Exact uniform (L ln L)(Q - Q^(1)) superadditivity scaling curve for high-dimensional depolarizing channels across all replacement probabilities.'
+    },
+    'Quantum codes, many-body physics and circuits':{
+        'quantum-code-distance':'Limiting relative distance bound below 0.316985 for exact binary quantum codes of dimension at least two, including nonstabilizer codes.',
+        'critical-peps':'Sharp bond-dimension dichotomy for periodic critical PEPS under logarithmic area laws: exponential at error 1/L versus polynomial at error 1/sqrt(L).',
+        'equipartition-remainder':'Sharp remainder bounds and common-test constructions for quantum equipartition across all scales.',
+        'monitored-haar-circuits':'Phase transition and entanglement structure in monitored Haar random circuits.'
+    },
+    'Learning, tomography, magic and algorithms':{
+        'weak-magic-conversion':'Optimal asymptotic conversion rate from weak magic states to fixed pure qubit targets.',
+        'gaussian-block-threshold':'Exact minimum joint copy block size 2m - 1 for energy-uniform tomography of centred m-mode Gaussian states, with matching converse and adaptive attainability.',
+        'block-state-recovery':'Optimal worst-case query complexity for unknown state recovery from exact block encodings via a positive spectral filter and matching hidden-set lower bound.',
+        'long-range-ground-state':'Deterministic polynomial-bit-time MPS construction for unique gapped ground states of 1D power-law spin chains with decay exponent above two.'
+    }}
 def page(route,title,desc,body):
     nav=''.join(f'<a href="../{r}/">{v}</a>' for r,v in [('featured','Selected papers'),('origins','Problem sources'),('timeline','Timeline'),('evidence','Version evidence'),('cite','Cite')] if route!=r)
     write(route+'/index.html',f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -80,7 +83,7 @@ for group,works in selected.items():
 <small>{by(p)}</small><p><b>{e(p['question'])}</b></p><p>{e(why)}</p>
 <details><summary>Result, scope and verification</summary><p>{e(p['result'])}</p>{limits(p)}</details>{links(p)}</article>'''
 write('featured.json',dump({'selection':'Editorial reading list. No ranking or priority claim.','records':cards}))
-page('featured','Selected papers','Twelve entry points into quantum information, algorithms, learning and channel theory.',body)
+page('featured','Selected papers','Twelve flagship entry points across entanglement, quantum codes, many-body physics, tomography and algorithms.',body)
 body='''<p lang="zh-Hans">引用具体成果时请使用该篇的 BibTeX，保留原作者顺序。只有使用整个目录时才引用数据集。</p>
 <h2>Research catalogue</h2><p>Jinfu Gu, <i>Jinfu Gu Research: Quantum Problems and Preprint Catalogue</i>. GitHub. Include your access date or a commit permalink.</p>
 <footer><a href="../CITATION.cff">CITATION.cff</a><a href="../catalogue.bib">Catalogue BibTeX</a><a href="../archive.bib">All paper citations</a></footer>

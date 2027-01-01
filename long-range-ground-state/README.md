@@ -20,3 +20,11 @@ With fixed physical bounds, inverse-power decay exponent above two, rational com
 With fixed physical bounds, inverse-power decay exponent above two, rational complex input and a unique uniformly gapped ground state, a deterministic algorithm approximates the global state by a matrix product state.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#long-range-ground-state) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#long-range-ground-state) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+<!-- editorial-note -->
+## Public chronology and related work
+
+- **First public display:** 13 December 2026 in this archive (preceding independent OpenRSI Physics Commons `PC-7729` accepted 27 December 2026).
+- **Source question & imported bound:** Kim et al., arXiv:2509.12014 (PRX 2026).
+- **Scope:** Power-law decay `eta > 2` with fixed physical bounds; `1 < eta <= 2` remains open.
+<!-- end editorial-note -->

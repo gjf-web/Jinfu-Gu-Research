@@ -30,3 +30,11 @@ Section 21 proposes a particle-number criterion and local Hölder estimates for 
 - **Scope & limits**: Lean 4.19.0 audit (60 modules: base B14.lean plus Phase 1 #014 Rounds 1–3; R3 adds 17 modules, 115 declarations, 82 theorems, 0 sorry, AUDIT_DIFF_ZERO_OK) closes the cylinder Remaining statement and adds Image, TwistedCell, DiskMass, DiskModes, ProductPrice, and PairLower. It flags a version mismatch between papers/laughlin-torus-gap.pdf (7-row 2026-12-14 version, SHA-256 1f62ab16...) and laughlin-torus-gap/paper.pdf (64-row refined version, SHA-256 745a5a48...), proving LockedTarget.missing_degree at m=17 against the 7-row target. Both PDFs remain untouched on disk. Four exact torus equalities remain isolated as end-to-end formalization gaps; no mathematical counterexample to the refined main theorem was found.
 - **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/pi-lean-audit-20261230/014-laughlin-torus-gap`
 - **SHA-256 (`lean-audit.zip`)**: `6d6be6960faefbb3043364254f2883c1128cfaccdc9d9befcc2e1441b99b8fce`
+
+<!-- editorial-note -->
+## Public chronology, edition note, and Lean boundary
+
+- **First public display:** 14 December 2026; current selected edition is Revision 11 (17 December 2026, `paper.pdf` == `papers/laughlin-torus-gap-integrated-20261217-v11.pdf`). The earlier 14 December snapshot (`papers/laughlin-torus-gap.pdf`) is preserved solely for version-history verification.
+- **Contemporaneous independent work:** Seidel & Tang, arXiv:2612.41373 (24 December 2026).
+- **Lean 4.19.0 boundary:** Round 3 closes the infinite-cylinder remaining statement; 3/4-body torus matrix-element transfer remains unclosed.
+<!-- end editorial-note -->

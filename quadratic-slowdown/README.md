@@ -20,3 +20,10 @@ For a translation-invariant open random-unitary chain initially mixing in time o
 Sections XI.15–16 concern finite-range, translation-invariant open random-unitary chains with fixed positive retained rates and zero-field trace mixing in o(log² n). The proposed O(log⁵ n) diamond mixing bound requires a fixed jump sublist with a uniform commutator gap and bounded commutant dimension on every interval. A polynomial lower bound on nonzero projection weights improves this to O(log³ n). Time constants may depend on the chosen small, fixed translated Hamiltonian perturbation.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#quadratic-slowdown) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#quadratic-slowdown) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+<!-- editorial-note -->
+## Edition note and verification status
+
+- Selected edition: 89-page Revision 11 (`paper.pdf` == `papers/quadratic-slowdown-integrated-20261217-v11.pdf`). The historical 4-page 13 December snapshot at `papers/quadratic-slowdown.pdf` is preserved solely for version-history verification.
+- Verification: Zero Lean 4 formalization (finite internal checks only). Not externally peer reviewed.
+<!-- end editorial-note -->

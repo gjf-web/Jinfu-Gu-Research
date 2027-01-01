@@ -605,10 +605,6 @@ Eight analytical preprints for review. [Search this collection](https://gjf-web.
   How well can one oscillator store a qubit when Kerr evolution becomes strong?<br>
   Bosonic codes · 强 Kerr 量子存储 · Related literature — arXiv:1708.05010v3<br>
   Jinfu Gu · Integrated manuscript for review · Revision 11 · 17 December 2026 · [PDF](papers/strong-kerr-storage-integrated-20261217-v11.pdf) · [Version history](https://gjf-web.github.io/Jinfu-Gu-Research/strong-kerr-storage/#history)
-- [Mixed multiphoton and loss errors in heralded photonic Bell-state generation](https://gjf-web.github.io/Jinfu-Gu-Research/heralded-loss/) · [Paper guide](heralded-loss/)<br>
-  Which heralding errors appear when extra photons and optical loss occur together?<br>
-  Photonic quantum information · 光子损耗预示 · Related literature — arXiv:2608.01549v1<br>
-  Jinfu Gu · 13 December 2026 · [PDF](papers/heralded-loss.pdf) · [15 Dec 2026 Multiphoton filtering](papers/heralded-loss-extension-20261215-14.pdf)
 - [Self-testing typical multipartite states with three binary measurements per site](https://gjf-web.github.io/Jinfu-Gu-Research/typical-bell-states/) · [Paper guide](typical-bell-states/)<br>
   Can the original parties certify a typical target without extra entangled pairs?<br>
   Bell certification · 典型 Bell 态认证 · Related literature — arXiv:2605.15106v1<br>

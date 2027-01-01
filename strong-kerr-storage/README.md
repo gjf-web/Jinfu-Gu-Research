@@ -27,3 +27,9 @@ For a fixed transmission strictly between zero and one, Theorem 8 proposes finit
 - **Scope & limits**: Partial Lean 4.19.0 audit (1 module(s), 2 checked declarations) checks selected supplementary or bridge lemmas; main theorems remain analytic. Exact scope and remaining gaps: 弱损耗标度末步的标量不等式。
 - **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · Private companion archive: `research/logs/research-decisions/portfolio-lean-20261230`
 - **SHA-256 (`lean-audit.zip`)**: `e250a17f38ff401eaa3625320fb99226404b3bffc835adf5996be4982529c145`
+
+<!-- editorial-note -->
+## Scope and Lean boundary
+
+- 104-page Revision 11 manuscript without external peer review or bundled `main.tex`. Bundled Lean files verify only two local scalar lemmas, not the full proof.
+<!-- end editorial-note -->

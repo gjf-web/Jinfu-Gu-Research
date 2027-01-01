@@ -22,3 +22,9 @@ Two square-region families violate the entropy component of the joint shallow-ci
 Two square-region families violate the entropy component of the joint shallow-circuit conjecture. Weak boundary gates obstruct the confidence scale even when a rank count alone is inconclusive.
 
 [Theorem statements](https://gjf-web.github.io/Jinfu-Gu-Research/theorems/#shallow-scrooge) · [Problem sources and related literature](https://gjf-web.github.io/Jinfu-Gu-Research/sources/#shallow-scrooge) · [Browse research questions](https://gjf-web.github.io/Jinfu-Gu-Research/questions/)
+
+<!-- editorial-note -->
+## Scope and verification status
+
+- 2-page technical note refuting only a boundary min-entropy floor clause; core relative moment question remains open. No Lean 4 formalization or `checks.zip`.
+<!-- end editorial-note -->

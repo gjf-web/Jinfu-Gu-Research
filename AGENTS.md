@@ -4,6 +4,7 @@ This repository (`gjf-web/Jinfu-Gu-Research`) is the public non-arXiv working-pr
 
 ## 1. arXiv Exclusion & Solo Companion Policy
 - **No arXiv duplication**: Once a paper is posted on arXiv, withdraw its hosted landing page, PDF mirrors, evidence ZIP, and live catalogue entries from this repository; arXiv serves as the canonical public host.
+- **First-display non-arXiv priority retention**: If a preprint was **first displayed in this repository before** an independent external arXiv preprint on the same or overlapping topic (for example `catalytic-cost`, `exact-bell-self-testing`, `ising-gibbs-sampling`, and `laughlin-torus-gap`), keep it hosted here with a neutral first-display chronology and related-work note rather than withdrawing it. Only the author's own arXiv publications are withdrawn under the no-duplication rule.
 - **Preserve solo non-arXiv companions**: Before withdrawing an arXiv paper, inspect its folder for any independent non-arXiv companion preprint (for example `beyond-entanglement-profiles`, which was rescued and promoted to a standalone top-level preprint when `three-qubit-entanglement` / `arXiv:2612.22293v1` was withdrawn).
 - **Record withdrawals explicitly**: Log withdrawn arXiv slugs in `catalogue-bridge.json` (`status: "withdrawn_to_arxiv"`), `arxiv.json`, and `scripts/timeline.py`'s exclusion list (matching the `anderson-interior` withdrawal precedent `11990da`). Never leave stale links in `featured.json`, `priority/records.json`, `lean-audits.json`, `tests/queries.tsv`, or cross-referenced `<slug>/index.html` pages.
 
@@ -36,3 +37,8 @@ This repository (`gjf-web/Jinfu-Gu-Research`) is the public non-arXiv working-pr
   5. `python3 scripts/check_showcase_hygiene.py` (verifies zero V2 score leaks, zero clickable private-repo links, valid root JSON, and every `<slug>/SHA256SUMS` file on disk).
   6. `python3 scripts/ai_showcase_query.py` provides zero-dependency AI querying over `catalogue-bridge.json`, `research.json`, and `lean-audits.json` (see [AI_START_HERE.md](AI_START_HERE.md)).
   7. Never force-push `main`; always verify `git ls-remote origin refs/heads/main` matches local `HEAD`.
+
+## 5. Three-Tier Homepage Organization & Editorial Entry Policy
+- The public homepage (`index.html`) organizes all live non-arXiv preprints into three score-free editorial tiers (keeping every `<section class="row">` unhidden so search and `tests/search.mjs` traverse the full archive): **Selected flagship preprints** (matching `scripts/curate.py` / `featured/`), **Preprints**, and **Technical notes & working archive**.
+- **No internal scoring labels**: Never display internal review scores, tiers, or rankings in public HTML, Markdown, JSON, or search files.
+- New standalone additions should clear internal pre-display review and carry honest Lean 4 / `checks.zip` boundaries before promotion to `Selected flagship preprints`.
