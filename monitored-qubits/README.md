@@ -27,8 +27,8 @@ This criterion uses the original circuit law and times at two-row boundaries. Th
 
 ## Lean 4 Verification
 
-- **Audit level**: Lean 4.19.0 audit flagged end-to-end formalization gap (no math counterexample)（`检出端到端形式化 GAP（无数学反例）` · `2` module(s) · `23` theorem/lemma declaration(s)）
+- **Audit level**: v11 bridge closed in Lean 4.19.0; Dec 29 addendum keeps explicit strip/Sheet gaps (no math counterexample)（`v11 主稿桥接已闭合；12-29 附稿余条带界式 (5) 与 Sheet 重连 GAP（无数学反例）` · `21` module(s) · `186` theorem/lemma declaration(s)）
 - **Lean grade**: `gap_flagged`
-- **Scope & limits**: Phase 1 #064 Round 1 Lean 4.19.0 audit (2 new modules, 23/23 standard axioms, zero sorry) flags an end-to-end Lean formalization gap with no mathematical counterexample: v11 lacks bidirectional channel-vs-label lifetime equivalence, and the d=2 addendum lacks the bridge from arbitrary cuts to Sheet and coding/martingale/decoding steps.
+- **Scope & limits**: Lean 4.19.0 audit (21 modules: Phase 1 #064 Rounds 1–2; R2 adds 19 modules, 291 declarations, 0 sorry, standard axioms only, AUDIT_DIFF_ZERO_OK) closes the v11 general-row channel-to-label history and lifetime tail bridge requested for the main manuscript, and builds the Theorem 2 fixed-memory chain (paperMemory / extractAny). The gap_flagged grade strictly reflects the remaining Dec 29 addendum formalization gaps: strip bound (5) and multi-block Sheet reconnection. No mathematical counterexample was found.
 - **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/064-monitored-qubits)
-- **SHA-256 (`lean-audit.zip`)**: `cd54f09e3f1647db5dce698d9c0013501acb1dd0e25f634fa7ce63aa550e34ce`
+- **SHA-256 (`lean-audit.zip`)**: `f5477884984eb1f79c02ff6c641944b56333c421427e1b2c81e5427a89b3c9a8`

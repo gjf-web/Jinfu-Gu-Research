@@ -25,8 +25,8 @@ Finite single-source Bell tests with additional calibration settings on the same
 
 ## Lean 4 Verification
 
-- **Audit level**: Lean 4.19.0 audit flagged end-to-end calibration gap (no math counterexample)（`检出端到端形式化 GAP（保留原 Compression.lean）` · `12` module(s) · `39` theorem/lemma declaration(s)）
+- **Audit level**: Unconditional qubit Schmidt pairs & shared-site reuse closed; d>2 and n>=3 gaps flagged (no math counterexample)（`正 Schmidt 对与同站复用已无条件机证；余 d>2 与 n≥3 GAP（保留原 Compression.lean）` · `32` module(s) · `129` theorem/lemma declaration(s)）
 - **Lean grade**: `gap_flagged`
-- **Scope & limits**: Phase 1 #079 Round 1 Lean 4.19.0 audit (12 new modules, zero sorry, standard axioms only) is added alongside the existing public Compression.lean artifact (preserved untouched). The audit flags a substantive Lean formalization gap: physical_decoder assumes remote isometries U and compatible calibrations as inputs rather than deriving them from the full Bell correlation table (an 8-point mixed-state counterexample shows tomography alone is insufficient). No paper-refuting counterexample was found.
+- **Scope & limits**: Phase 1 #079 Rounds 1–2 Lean 4.19.0 audit (32 modules in zip: R1 12 plus R2 20 new modules, 137 R2 declarations, 90 R2 theorems, 133 exact 3-axiom triples, 0 sorry, AUDIT_DIFF_ZERO_OK) is packaged alongside the existing showcase-native Compression.lean (untouched). R2 proves unconditional raw-Born-table rigidity for all positive Schmidt qubit pairs (raw_schmidt_pair), multi-branch shared-site isometry reuse (shared_sites), and rules out arbitrary extension of the R1 8-point model (eight_point_no_extension). Remaining end-to-end gaps are isolated to bipartite d>2 raw-table menus and the n>=3 multipartite inductive step; no counterexample to the main theorem was found.
 - **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/079-exact-bell-self-testing)
-- **SHA-256 (`lean-audit.zip`)**: `acdb7d28688b9551a805508160f54346e5e6790b5a67896e0eb256669c7cb7af`
+- **SHA-256 (`lean-audit.zip`)**: `f103d17dd3651d401a192e17cace0260f6b2f71a926b741fcffb729f29da0a94`

@@ -25,8 +25,8 @@ Section 21 proposes a particle-number criterion and local Hölder estimates for 
 
 ## Lean 4 Verification
 
-- **Audit level**: Lean 4.19.0 audit flagged torus formalization gap (cylinder closed)（`检出环面 blocks 形式化 GAP（圆柱已闭合）` · `43` module(s) · `266` theorem/lemma declaration(s)）
+- **Audit level**: Lean 4.19.0 audit flagged torus gap & PDF mismatch (cylinder closed; no math counterexample)（`检出环面精确等式 GAP 及 PDF 版本错配（圆柱已闭合，无数学反例）` · `60` module(s) · `348` theorem/lemma declaration(s)）
 - **Lean grade**: `gap_flagged`
-- **Scope & limits**: Lean 4.19.0 audit (43 modules: base B14.lean plus Phase 1 #014 Rounds 1–2) closes the cylinder Remaining statement with no extra interface, while flagging an end-to-end Lean formalization gap for the physical torus refined blocks (three-/four-body matrix elements and outer-leg porting). No mathematical counterexample to the main theorem was found.
+- **Scope & limits**: Lean 4.19.0 audit (60 modules: base B14.lean plus Phase 1 #014 Rounds 1–3; R3 adds 17 modules, 115 declarations, 82 theorems, 0 sorry, AUDIT_DIFF_ZERO_OK) closes the cylinder Remaining statement and adds Image, TwistedCell, DiskMass, DiskModes, ProductPrice, and PairLower. It flags a version mismatch between papers/laughlin-torus-gap.pdf (7-row 2026-12-14 version, SHA-256 1f62ab16...) and laughlin-torus-gap/paper.pdf (64-row refined version, SHA-256 745a5a48...), proving LockedTarget.missing_degree at m=17 against the 7-row target. Both PDFs remain untouched on disk. Four exact torus equalities remain isolated as end-to-end formalization gaps; no mathematical counterexample to the refined main theorem was found.
 - **Downloads**: [lean-audit.zip](lean/lean-audit.zip) · [MANIFEST.json](lean/MANIFEST.json) · [Lean README](lean/README.md) · [Upstream archive](https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/014-laughlin-torus-gap)
-- **SHA-256 (`lean-audit.zip`)**: `6952d033a844436ec8842d07b35ecca2d657a60c6fd5e8e9f1f6d94fac792122`
+- **SHA-256 (`lean-audit.zip`)**: `6d6be6960faefbb3043364254f2883c1128cfaccdc9d9befcc2e1441b99b8fce`

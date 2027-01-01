@@ -1,6 +1,6 @@
 {
   "slug": "exact-bell-self-testing",
-  "audit_date": "2026-12-31",
+  "audit_date": "2027-01-01",
   "lean_version": "4.19.0",
   "flags": [
     "-DwarningAsError=true"
@@ -11,10 +11,10 @@
     "Quot.sound"
   ],
   "lean_grade": "gap_flagged",
-  "level_zh": "检出端到端形式化 GAP（保留原 Compression.lean）",
-  "level_en": "Lean 4.19.0 audit flagged end-to-end calibration gap (no math counterexample)",
-  "module_count": 12,
-  "declarations_count": 39,
+  "level_zh": "正 Schmidt 对与同站复用已无条件机证；余 d>2 与 n≥3 GAP（保留原 Compression.lean）",
+  "level_en": "Unconditional qubit Schmidt pairs & shared-site reuse closed; d>2 and n>=3 gaps flagged (no math counterexample)",
+  "module_count": 32,
+  "declarations_count": 129,
   "declarations": [
     "pull_read",
     "born_entry",
@@ -54,10 +54,31 @@
     "transpose_span",
     "intertwining_units",
     "gram_formula",
-    "general_blocks"
+    "general_blocks",
+    "bisector",
+    "anti_from_table",
+    "binary_neg",
+    "corr_neg",
+    "mirror_anti",
+    "branch_kernel",
+    "rank_row",
+    "physical_gram",
+    "phase_rules",
+    "split_norm",
+    "frame_split",
+    "split_action",
+    "real_action",
+    "coarse_ray",
+    "edge_scalars",
+    "finite_rays",
+    "coarse_transfer",
+    "weight_right",
+    "weight_z",
+    "weight_read",
+    "weight_corr"
   ],
-  "scope_en": "Phase 1 #079 Round 1 Lean 4.19.0 audit (12 new modules, zero sorry, standard axioms only) is added alongside the existing public Compression.lean artifact (preserved untouched). The audit flags a substantive Lean formalization gap: physical_decoder assumes remote isometries U and compatible calibrations as inputs rather than deriving them from the full Bell correlation table (an 8-point mixed-state counterexample shows tomography alone is insufficient). No paper-refuting counterexample was found.",
-  "scope_zh": "在保留原有公开 Compression.lean 的基础上增补 Phase 1 #079 R1 审计包（12 新模块 / 39/39 三公理）：检出实质 Lean 形式化 GAP——physical_decoder 仅在远端等距 U 与校准作前提时证末站等距，尚未从完整 Bell 表推出各站兼容校准；无主稿反例。",
+  "scope_en": "Phase 1 #079 Rounds 1–2 Lean 4.19.0 audit (32 modules in zip: R1 12 plus R2 20 new modules, 137 R2 declarations, 90 R2 theorems, 133 exact 3-axiom triples, 0 sorry, AUDIT_DIFF_ZERO_OK) is packaged alongside the existing showcase-native Compression.lean (untouched). R2 proves unconditional raw-Born-table rigidity for all positive Schmidt qubit pairs (raw_schmidt_pair), multi-branch shared-site isometry reuse (shared_sites), and rules out arbitrary extension of the R1 8-point model (eight_point_no_extension). Remaining end-to-end gaps are isolated to bipartite d>2 raw-table menus and the n>=3 multipartite inductive step; no counterexample to the main theorem was found.",
+  "scope_zh": "保留展示库原有 Compression.lean；lean-audit.zip 共 32 份 .lean 源码（#079 R1 12 模块 + R2 新增 20 模块 / 137 声明 / 90 定理 / 133 条精确三公理 / 零 sorry / AUDIT_DIFF_ZERO_OK）。R2 无条件机证全部正 Schmidt qubit 对原始 Born 表刚性（raw_schmidt_pair）及多分支同站等距复用（shared_sites），并证 R1 八点模型不可任意扩展（eight_point_no_extension）。仍隔离双站 d>2 原始表菜单与 n≥3 多方归纳步 GAP，未检出主定理反例。",
   "upstream_archive": "https://github.com/gjf-web/open-problems-and-solutions/tree/main/research/logs/research-decisions/pi-lean-audit-20261230/079-exact-bell-self-testing",
   "files": [
     {
@@ -119,6 +140,106 @@
       "path": "round1/SignGram.lean",
       "bytes": 6642,
       "sha256": "0086bdaee35f1d9d7a92a20940745aefde61dd83d51eb3563eb763e10ce6c593"
+    },
+    {
+      "path": "round2/Bisectors.lean",
+      "bytes": 3866,
+      "sha256": "ba12d7ccbdc92dbe099f179de78adfdaaad8d5e3b6192d834723241c1f940d1a"
+    },
+    {
+      "path": "round2/BranchRows.lean",
+      "bytes": 4284,
+      "sha256": "3f9320dfa6f0977e46f333bc33fcecc24f5663dcaf8a89b8db4df86c5508f861"
+    },
+    {
+      "path": "round2/CliffordRows.lean",
+      "bytes": 6457,
+      "sha256": "1fba5a968f11a6b0067aea15d04a4527c1ed2f2bedb75f7530fdc251f0f3a4b7"
+    },
+    {
+      "path": "round2/CoarseRays.lean",
+      "bytes": 6084,
+      "sha256": "8eaac82f79f75951880b560818a4ee59ee486769a9970855272c0de729971884"
+    },
+    {
+      "path": "round2/Filter.lean",
+      "bytes": 4572,
+      "sha256": "cd17ccb3a80a98dad9d175e7941203c0c987e3f233bed38ab546dd68315256c1"
+    },
+    {
+      "path": "round2/FrameTests.lean",
+      "bytes": 3805,
+      "sha256": "0cc6a859c47b14fb65698c1be7e66aa9e7abaae2c718f51abeca536dcb1797a7"
+    },
+    {
+      "path": "round2/GlueRows.lean",
+      "bytes": 4175,
+      "sha256": "174fe72fe2e9eff2c427ab9d41108d23e6ec41e77d7fde383376e3b35a61b4fa"
+    },
+    {
+      "path": "round2/Ideal.lean",
+      "bytes": 4106,
+      "sha256": "6907025545d2d0db1b4e1053d98b2b90830c95c937dee55de1ef286b323a4d98"
+    },
+    {
+      "path": "round2/Menu.lean",
+      "bytes": 7896,
+      "sha256": "332c0d2703f014f2653f353ce90d5d339fc0c810620b4bacd1a07ec8602f0360"
+    },
+    {
+      "path": "round2/RawMoments.lean",
+      "bytes": 5955,
+      "sha256": "18555f6e8c0a86ad5eb630b032a8419094b987c6ba1c7ccc1162bc62d5b9a7f7"
+    },
+    {
+      "path": "round2/Schmidt.lean",
+      "bytes": 6261,
+      "sha256": "2746f49830cda27236074dfdd4f2a7e9f1183d038124614531b762737c400e15"
+    },
+    {
+      "path": "round2/SchmidtTable.lean",
+      "bytes": 6725,
+      "sha256": "dc63404268d7fd8c4721a7e3d31175e9aa97efa3b0e9a1ead7f984e96fa7051a"
+    },
+    {
+      "path": "round2/SharedSites.lean",
+      "bytes": 5029,
+      "sha256": "4271adc566ad000ae2118401dd41a12c18da4087cd32a880ca895423c700be9f"
+    },
+    {
+      "path": "round2/Station.lean",
+      "bytes": 4402,
+      "sha256": "db2f06a4b2e74fccdeff0af71aa5958c0410880c65438b513a151c05c0687cd3"
+    },
+    {
+      "path": "round2/Synchronized.lean",
+      "bytes": 5237,
+      "sha256": "68b2ed958df5aed823722ac917ff3057efac2e6310f55db968ace147cbee3a9a"
+    },
+    {
+      "path": "round2/TiltAlgebra.lean",
+      "bytes": 3993,
+      "sha256": "fc28cd3dc88bee786f7bfa8200c260cc27131a7d192aa71af36faeafd2fb9d75"
+    },
+    {
+      "path": "round2/TiltData.lean",
+      "bytes": 3275,
+      "sha256": "a360d1942685ddc1563955756af1688f4af5b03105f20f9703819703d98d2807"
+    },
+    {
+      "path": "round2/TiltEquality.lean",
+      "bytes": 4608,
+      "sha256": "356e786d58b24d4b81abc0b012aa93cd7651a995d057d9e8f5aff96ce6164744"
+    },
+    {
+      "path": "round2/TiltLift.lean",
+      "bytes": 4142,
+      "sha256": "33dca3ad0ff9064cc0021d40dd1ca81a3e8d6f74ece4d0bb8f05a2d52246e4ca"
+    },
+    {
+      "path": "round2/TwoQubit.lean",
+      "bytes": 4217,
+      "sha256": "627c030b08c6495477213aa1f1eff220e340b2a3f3ec16a61fc36ef9745355d9"
     }
   ]
 }
