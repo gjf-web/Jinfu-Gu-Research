@@ -1,0 +1,1307 @@
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage[margin=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype,booktabs,enumitem,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{titlesec,fancyhdr,caption}
+\definecolor{ink}{HTML}{18314A}
+\definecolor{lagoon}{HTML}{006B69}
+\definecolor{clay}{HTML}{98421E}
+\definecolor{slate}{HTML}{46596A}
+\usepackage[colorlinks=true,linkcolor=lagoon,citecolor=lagoon,urlcolor=lagoon,
+ pdftitle={All-field gaps for zero-error capacity on connected Cayley graphs},
+ pdfsubject={Graph powers, rank bounds and the asymptotic spectrum},
+ pdfauthor={},pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\setlist{leftmargin=*,itemsep=3pt,topsep=5pt}
+\setlist[enumerate,1]{label=\textup{(\roman*)}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}\nouppercase{\leftmark}}
+\fancyhead[R]{\footnotesize\sffamily\bfseries\color{lagoon}ZERO-ERROR CAPACITY}
+\fancyfoot[C]{\sffamily\small\color{slate}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\color{lagoon}\thesection}{.7em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .3ex}{1.4ex}
+\titlespacing*{\subsection}{0pt}{2.35ex plus .4ex minus .3ex}{.85ex}
+\captionsetup{font=small,labelfont={sf,bf,color=ink},labelsep=period,skip=7pt}
+\tikzset{pane/.style={draw=ink!60,rounded corners=2pt,fill=ink!3,line width=.65pt,
+ align=center,font=\small,inner sep=5pt},
+ teal/.style={pane,draw=lagoon,fill=lagoon!5},rust/.style={pane,draw=clay,fill=clay!5},
+ flow/.style={-{Stealth[length=2.1mm]},line width=.85pt,draw=ink},
+ cue/.style={font=\footnotesize\sffamily\bfseries,text=slate,align=center}}
+\newtheoremstyle{paper}{7pt}{7pt}{\normalfont}{}{\color{ink}\bfseries}{.}{.55em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{mainQ}{Theorem Q}
+\newtheorem*{mainB}{Theorem B}
+\newcommand{\lead}[1]{\par\smallskip\noindent{\bfseries\color{ink}#1.}\enspace\ignorespaces}
+\newcommand{\fighead}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\thp}{\vartheta'}
+\newcommand{\tht}{\vartheta}
+\newcommand{\cc}{\bar\chi}
+\newcommand{\cf}{\bar\chi_f}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Ha}{\mathcal H_f}
+\newcommand{\HF}{\Ha^{\F}}
+\newcommand{\Fit}{\mathcal H}
+\newcommand{\Las}{\operatorname{Las}}
+\newcommand{\SA}{\operatorname{SA}}
+\newcommand{\Ical}{\mathcal I}
+\newcommand{\Izero}{\mathcal I_0}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\Qhat}{\widehat Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\all}{\mathbf J}
+\newcommand{\projcap}{\Theta_*^{\mathrm{proj}}}
+\newcommand{\pr}{\preceq}
+\newcommand{\conf}{\sim_{\!*}}
+\newcommand{\apart}{\not\sim_{\!*}}
+\newcommand{\bx}{\boxtimes}
+\newcommand{\Alt}{\mathfrak A}
+\newcommand{\eqn}[1]{\tag{#1}\label{#1}}
+\newcommand{\sect}[1]{Section~\ref{#1}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{Tr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Cay}{Cay}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\diag}{diag}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\small\bfseries\color{lagoon}GRAPH THEORY\quad /\quad ZERO-ERROR INFORMATION THEORY}\par
+\smallskip\noindent{\color{ink}\rule{\linewidth}{1.2pt}}\par
+\vspace{2mm}
+\noindent{\fontsize{25}{29}\selectfont\sffamily\bfseries\color{ink}All-field gaps for zero-error capacity\\on connected Cayley graphs\par}
+\vspace{2.5mm}
+\noindent{\large\sffamily\color{slate}Finite codes, semidefinite relaxations and the asymptotic spectrum\par}
+\vspace{6mm}
+\noindent{\sffamily\bfseries\color{lagoon}Abstract}\par\smallskip
+\noindent We construct a connected vertex-transitive graph on which the Lov\'asz and Schrijver numbers, the two clique covers and the fractional Haemers bounds over \emph{all} fields coincide at an integer more than 256 times the Shannon capacity. The equality persists under finite geometric interpolation on types. A signed Gram decomposition gives the capacity upper bound. Its negative terms correct one nonzero inner product in a four-dimensional ray system; the corresponding nonedge forces a rank deficit in every characteristic. We preserve the deficit on one prescribed type and transfer the gap to an explicit alternating-group Cayley graph.
+
+For every sufficiently large order we also construct two connected graphs whose optimal short code sizes agree and whose relaxation values agree on every strong power. The common data include every field and block width, fixed levels of the moment hierarchy and polynomially many rounds of Sherali--Adams with all clique inequalities. Their capacities differ by a polynomial factor. In contrast, a prime-power selector determines all code sizes throughout two intervals of binary distance graphs. Finally, we characterize simultaneous spectral upper bounds by mixed codes and reduce a computable-point obstruction to a single connected Cayley coordinate. These statements do not decide computability of Shannon capacity.
+\medskip
+\begingroup\small\tableofcontents\endgroup
+\clearpage
+
+\section{Capacity gaps and matched data}\label{intro}
+In a confusability graph, an independent set is a code, and a block code is an independent set in a strong power. Write $\alpha$ for the maximum size of such a set, $G^n$ for the $n$th strong power and
+\[
+ \Theta(G)=\sup_{n\ge1}\alpha(G^n)^{1/n}.
+\]
+One can enlarge the block length to look for better codes, or change the upper bound to look for a tighter certificate. How much information is lost if we do both, but use only a prescribed family of certificates? We give two answers. The first concerns the value of the best certificate even on a highly symmetric graph. The second concerns what can be inferred from a table of exact values, including values that are not themselves capacity upper bounds.
+
+\subsection{A common value over every field}
+We write $\tht,\thp$ for the Lov\'asz and Schrijver numbers, $\cf,\cc$ for fractional and integral clique covers, and $\HF$ for the fractional Haemers bound. The family $\Izero$ starts with $\tht$ and all $\HF$ and allows any finite number of the type interpolations defined in \sect{interp}, with arbitrary real weights in $[0,1]$. On a transitive graph each operation is a weighted geometric mean. On general graphs it is essential to take types first.
+
+\begin{mainQ}[All-field separation]
+There are an explicit integer $b_0$ and an explicit connected vertex-transitive graph $Q$ such that, for every field $\F$ and every $f\in\Izero$,
+\[
+ \boxed{\quad \Theta(Q)< b_0/256,\qquad
+ \thp(Q)=\tht(Q)=\HF(Q)=\cf(Q)=\cc(Q)=f(Q)=b_0.\quad}
+\]
+Every positive integer block width gives the same normalized rank. The equalities and gap also hold on a connected Cayley graph of an alternating group. Moreover, for $v=|V(Q)|$, a prescribed count vector gives a connected Cayley graph $\Qhat$ on $\Alt_{4(v+1)}$ with
+\[
+ \frac{\inf_{f\in\Izero}f(\Qhat)}{\Theta(\Qhat)}>\frac{64^{4v}}{v^4}.
+\]
+The claims concerning $\Izero$ remain true for its pointwise closure.
+\end{mainQ}
+
+The two Cayley realizations have different uses. A subgroup construction preserves the exact values. The fixed-count construction in Figure~\ref{arch} is a coordinate in a family which determines the entire asymptotic spectrum. Here and below, explicit means specified by finite generation rules, not small enough to store.
+
+\lead{Why two factors} A signed fit on a binary distance graph costs much less than its theta number. On a different graph, a real Gram matrix of rank four almost fits, but one new zero is required. The exact correction costs very little in our signed bound and forces a dimension loss over every field, including fields in which the real rays have no prescribed interpretation. Using one exponent for both decompositions lets us multiply their costs without assuming submultiplicativity of capacity. The rank loss must survive restriction to a single orbit. For this we prove an inequality with a separate width at every vertex, not just an inequality for fractional rank.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[teal,minimum width=6.85cm,minimum height=1.42cm] (a) at (-3.79,0)
+ {\fighead{Distance factor $A$}\\$d=2^{16},\ r=d/4$\\$U_{3/4}<2^{21}$,\quad $\thp>2^{d/20}$};
+\node[rust,minimum width=6.85cm,minimum height=1.42cm] (j) at (3.79,0)
+ {\fighead{Ray factor $J$}\\Peres--Mermin $+$ 512 projections\\$U_{3/4}<4(1+2^{-180})<W_0$};
+\node[pane,minimum width=14.43cm,minimum height=1.03cm] (p) at (0,-2.02)
+ {\fighead{Two estimates on $A\bx J$ and its mixed powers}\\signed Gram costs multiply \qquad $\vert$ \qquad unequal-width rank weights tensor};
+\draw[flow] (a.south) -- (a.south |- p.north);
+\draw[flow] (j.south) -- (j.south |- p.north);
+\node[pane,minimum width=14.43cm,minimum height=1.06cm] (z) at (0,-3.79)
+ {\fighead{One type for all fields}\quad $Z_0=A^l\bx T$,\quad $T=J^n[\mathrm{counts}=np]$\\$\Theta(Z_0)<2^{2n+22l}$\qquad $\min\{\thp(Z_0),\inf_{\F}\HF(Z_0)\}>b_0=2^{2n+40l}$};
+\draw[flow] (p) -- (z);
+\node[teal,minimum width=6.68cm,minimum height=1.15cm] (q) at (-3.87,-5.64)
+ {\fighead{Double-copy truncation}\\$Q=B_{b_0}(Z_0)$\quad(common value $b_0$)};
+\node[teal,minimum width=6.68cm,minimum height=1.15cm] (h) at (3.87,-5.64)
+ {\fighead{Alternating-group orbit}\\$\Qhat$ on $\Alt_{4(v+1)}$\quad(four of each letter)};
+\draw[flow] (q.north |- z.south) -- (q.north);
+\draw[flow] (q) -- (h);
+\end{tikzpicture}
+\caption{Two lower bounds meet one signed upper bound. Only $J$ is restricted to a type before truncation. The last arrow is a second, independent use of types.}\label{arch}
+\end{figure}
+
+\subsection{What all powers can fail to reveal}
+Write $\Fit_d^{\F}$ for the minimum rank of a width-$d$ fitting matrix, \emph{divided by} $d$; in particular $\Fit_1^{\F}$ is the usual Haemers rank. We use Lasserre moment relaxations $\Las_s$ and $\Las_s^+$, the latter with nonnegative monomial moments, and a literal-based Sherali--Adams relaxation $\SA_s$. The precise levels and all-clique constraints are given in \sect{moments}.
+
+\begin{mainB}[Connected pairs at every large order]
+Fix integers $k\ge2$, $\ell\ge1$, a real $R_0>1$ and an arbitrary finite set $\Pcal$ of graph spectral points, possibly empty. There are fixed positive integers $t,D$ specified in Sections~\ref{packets} and~\ref{orders}. Set $c=1/(12kD)$. For \emph{every sufficiently large} $N$ there are connected $N$-vertex graphs $G_0,G_1$ and integers $a<B$ with
+\begin{equation*}
+\begin{aligned}
+ &\Theta(G_0)=a,\qquad \alpha(G_0^n)=\alpha(G_1^n)=a^n\quad(1\le n<k),\\
+ &B>\Theta(G_1)\ge\alpha(G_1^k)^{1/k}>a\max\{R_0,N^c\}.
+\end{aligned}\eqn{B1}
+\end{equation*}
+For $j\in\{0,1\}$ and \emph{every} $n\ge1$, each of the following on $G_j^n$ equals $B^n$:
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Quantity & Range of queries \\\midrule
+$\cf,\cc,\tht,\thp$ & both covers and both theta numbers\\
+$\Las_s,\Las_s^+$ & $1\le s\le\ell$, including all clique localizers\\
+$\SA_s$ & $1\le s\le\lfloor N^{2/(tD)}\rfloor$, with every clique inequality\\
+$\Fit_d^{\F},\HF$ & every field $\F$ and every integer $d\ge1$\\\bottomrule
+\end{tabular}
+\end{center}
+In addition, for one $h=h(N)\to\infty$ and all $f\in\Pcal$,
+\[
+ f(G_0)>R_0a,\qquad 1\le f(G_1)/f(G_0)\le 1+1/h.
+\]
+There are also pairs $G_0^+,G_1^+$ with all these properties and, for a fixed $\epsilon_0>0$,
+\[
+ \inf_{f\in\Izero}f(G_0^+)/a\ \ge\ N^{\epsilon_0}.
+\]
+Here again the pointwise closure is allowed.
+\end{mainB}
+
+The table is exact. The estimate for additional probes is relative, and the last assertion is an approximation lower bound on the low graph, not an equality across the pair. Arbitrary probes need not have effective descriptions. When $\Pcal$ is empty the construction needs no choice based on unknown spectral values.
+
+Choose a rational threshold strictly between $a$ and $\alpha(G_1^k)^{1/k}$. Even an adaptive procedure reading only the order, the threshold, the short independence numbers and the displayed table sees identical answers. This is a restriction on the data read by the procedure; an algorithm given the adjacency matrix need not respect it. In particular we use $\thp$ and the moment relaxations as bounds on a \emph{block} independence number, without assuming their one-block values bound capacity.
+
+\lead{Comparison of exponents} Alon and Lubetzky~\cite{AL} study the information in the first powers. Chen, Chen, Liang, Mao and Zuoning~\cite{CC} report, for every sufficiently large $N$, separation greater than $N^{1/2-\varepsilon}$ while matching $\alpha_1,\ldots,\alpha_k$ and $\tht$, where $\alpha_i=\alpha(G^i)$. Our $k$ denotes the \emph{first separating power}. To match their prefix of length $k$, substitute $k+1$ in Theorem B, including in its constants. Our exponent $1/(12kD)$ then becomes $1/(12(k+1)D)$ with $D$ evaluated for that choice. It is much smaller than $1/2-\varepsilon$ for small $\varepsilon$. The additional conclusions are simultaneous matching over all fields and widths, the moment and polynomial-round all-clique constraints on all powers, and the separate transitive and Cayley constructions of Theorem Q.
+
+\subsection{Further questions and organization}
+Sections~\ref{framework}--\ref{orbit} prove Theorem Q. Section~\ref{positive} gives exact distance intervals, an exact family with $\cc-\alpha=1$, and a separation even in the presence of an explicit projective entanglement-assisted code. Sections~\ref{moments} and~\ref{assemble} prove Theorem B; \sect{small} gives independent examples on 75 and 410 vertices. Sections~\ref{effective} and~\ref{minimax} address what it takes for a collection of numerical bounds to come from one spectral point, and why failure of one interpolation family does not imply a computability obstruction.
+
+We measure graph capacity in messages per use on the exponential scale $\Theta$, rather than in bits $\log_2\Theta$. For the broader computability context see Xiao~\cite{Xiao} and also \texttt{arXiv:2601.22471}. The uncomputability question for quantum capacity is distinct from the graph problem and from zero-error classical transmission through quantum channels~\cite{DSW}. No conclusion about computability of either general $\Theta$ or channel $C_0$ is inferred from those comparisons.
+
+\section{Graph bounds and rank truncation}\label{framework}
+\subsection{Confusability and the spectrum}
+All graphs are finite and simple. Put $|G|=|V(G)|$, $[a]=\{1,\ldots,a\}$ and $D_a=\overline K_a$. The relation $x\conf y$ means equality or adjacency; $x\apart y$ means distinct nonadjacent vertices. In $G\bx H$ two vertices are confusable precisely when they are confusable in both coordinates. We use $G^0=K_1$, $G\sqcup H$ for disjoint union, $aG$ for $a$ disjoint copies and $G\vee H$ for the join, which adds all edges across the two sides. A map witnessing $G\pr H$ sends $x\apart y$ to distinct nonadjacent vertices. It need not preserve edges. Both graph operations $\sqcup,\bx$ preserve this preorder. A universal vertex can be retracted to any old vertex of a nonempty graph in this preorder. Thus adjoining one preserves every power's independence number.
+
+The graph spectrum $\Delta$ consists of nonnegative real functions on isomorphism classes, monotone under $\pr$, additive under $\sqcup$, multiplicative under $\bx$ and normalized by $f(D_a)=a$. Products of codes give supermultiplicativity, so the capacity supremum is a limit. We use Zuiddam's graph spectrum duality~\cite{Zui} in the form
+\[
+ \alpha(G)\le \Theta(G)=\lim_{n\to\infty}\alpha(G^n)^{1/n}
+       =\min_{f\in\Delta} f(G)\le f_0(G)\le \cc(G)\quad(f_0\in\Delta).
+\]
+Indeed $D_{\alpha(G)}\pr G\pr D_{\cc(G)}$, where $\cc$ is the minimum size of a clique partition, equivalently a clique cover. The empty graph has value zero; all graphs inside logarithms are nonempty. For any partition of the vertices, deleting the edges between parts gives an upper bound by the sum of spectral values of the induced parts. We do not make this inference for capacity. Duality does give $\Theta(aG)=a\Theta(G)$, $\Theta(G^a)=\Theta(G)^a$ and $\Theta(D_a\sqcup G)=a+\Theta(G)$.
+
+The fractional cover $\cf$ minimizes the sum of nonnegative clique weights covering each vertex to weight at least one. The dual maximizes the sum of nonnegative vertex weights of total at most one on each clique. Pulling cliques back along a preorder map preserves feasibility. Covers on disjoint unions add. Product cliques give a product upper bound, and dual weights tensor since a product-graph clique lies in the product of its two clique projections. Thus $\cf\in\Delta$.
+
+\subsection{Theta conventions}
+Write $\all$ for an all-ones matrix, with dimension indicated when needed. We use the real programs of Lov\'asz~\cite{Lov} and Schrijver~\cite{Sch}:
+\[
+ \tht(G)=\max\{\langle\all,M\rangle:M\succeq0,\ \tr M=1,\ M_{xy}=0\ (xy\in E(G))\}.
+\]
+For $\thp$ impose also $M\ge0$ entrywise. On the empty graph both numbers are zero. On a join the program splits into diagonal blocks with a shared trace, so each theta number takes the maximum. Tensoring witnesses gives a lower bound for $\thp$ on a product; no matching upper bound by multiplicativity is assumed.
+
+For clarity, if $M$ is the Gram matrix of rows $z_x$ and $e$ is a unit vector along $\sum_x z_x\ne0$, then the nonzero normalized rows on each clique are orthonormal. The weights $|\langle e,z_x/\|z_x\|\rangle|^2$ (zero at zero rows) are dual feasible. Cauchy--Schwarz and $\sum_x\|z_x\|^2=1$ give
+\[
+ \alpha(G)\le\thp(G)\le\tht(G)\le\cf(G)\le\cc(G),
+\]
+where the first inequality uses a normalized all-ones block on an independent set. The same block shows why edge zeros in theta must not be confused with nonedge zeros in a fit.
+
+\lead{The Lov\'asz identities} We recall the arguments to fix the direction of the preorder. For nonempty $G$ the ordinary program has the dual description
+\[
+ \tht(G)=\min\{t:\ F_{xx}=1,\ F_{xy}=0\ (x\apart y),\quad tF\succeq\all,\quad t>0\},
+\]
+with a real symmetric matrix $F$. Indeed the dual slack is $tI+E-\all$, where $E$ is supported on edges. Set $tF=tI+E$; the diagonal requires $t\ge1$, and $I/|G|$ is strictly feasible in the primal. Pulling this matrix back proves monotonicity. Dual matrices tensor because $t_1F_1\otimes t_2F_2\succeq\all\otimes\all$; primal matrices tensor for the reverse inequality.
+
+For a disjoint union, use $F_1\oplus F_2$ at cost $t_1+t_2$: writing $s_i$ for the coordinate sum of the $i$th test vector, Cauchy--Schwarz gives $(s_1+s_2)^2\le(t_1+t_2)\sum_i s_i^2/t_i$. Conversely, in optimal primal Gram systems rotate the two vector sums to point in the same direction and scale the systems by $\sqrt{t_i/(t_1+t_2)}$. The combined trace is one and the squared norm of the total sum is $t_1+t_2$. Normalization on $D_a$ follows from the sandwich. Thus $\tht\in\Delta$.
+
+If $J$ is transitive of order $v$, average an optimal primal $M$ over automorphisms. Its diagonal is $1/v$ and row sum $\tht(J)/v$. Then $vM$ is a dual fit for $\bar J$ at cost $v/\tht(J)$: check the constant direction and its orthogonal complement separately. The diagonal code in $J\bx\bar J$ gives the opposite bound. Hence $\tht(J)\tht(\bar J)=v$ and, by self-complementarity, $\tht(C_5)=\sqrt5$.
+
+\subsection{Block fits and extraction}
+A width-$d$ fit in dimension $u$ over $\F$ comprises maps
+\[
+ X_v:\F^d\longrightarrow\F^u,\qquad Y_v:\F^u\longrightarrow\F^d,
+ \qquad Y_vX_v=I_d,\qquad Y_vX_w=0\quad(v\apart w).
+\]
+The matrix of blocks $Y_vX_w$ has rank at most $u$, and conversely a rank factorization of any fitting block matrix gives these maps. We minimize $u/d$ at fixed $d$ to obtain $\Fit_d^{\F}$, then take the infimum over $d\ge1$ to obtain $\HF$. Restriction to a code and a coordinate block for each partition clique give lower and upper bounds $\alpha$ and $\cc$ at each width. Fits pull back along $\pr$. On a join at fixed width one embeds the two factorizations in the larger ambient dimension, with no cross restrictions. On a disjoint union the fitted matrix is block diagonal. Repeating a fit by direct sum multiplies both width and dimension, so taking common widths gives additivity of $\HF$.
+
+Here is the product argument for fractional rank~\cite{BC}, stated to expose the extraction step. Tensoring gives the upper bound. From a width-$d$ fit on $G\bx H$, stack the $Y_{g,h}$ vertically and juxtapose the $X_{g,h}$ horizontally at fixed $g$. The product of these two arrays has rank at least $e=\lceil d\HF(H)\rceil$. Row and column operations followed by restriction extract $I_e$. For $g\apart g'$ the whole cross product of the arrays is zero and survives these operations. This gives a width-$e$ fit on $G$ in the same ambient space, so $u\ge e\HF(G)$. Consequently $\HF\in\Delta$ for every field. The argument also extracts different identity sizes at different vertices.
+
+\subsection{A two-copy truncation}\label{trunc}
+For $b\ge2$, the graph $B_b(Z)$ has vertices $(v,c)$ with $v\in V(Z\sqcup Z)$ and $c\in[b]$, and
+\[
+ (v,c)\apart(w,c')\quad\Longleftrightarrow\quad v\apart w\ \text{ in } Z\sqcup Z\quad\text{and}\quad c\ne c'.
+\]
+Each color is a clique. The projection to the two copies preserves distinct nonadjacency.
+
+\begin{lemma}[Truncation at a single-copy lower bound]
+For every field,
+\begin{equation*}
+ \HF(Z)\ge b\quad\Longrightarrow\quad\HF(B_b(Z))=b.\eqn{B2}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Suppose a width-$d$ fit has $u<bd$. At each bottom vertex concatenate the $X_{v,c}$ into $X_v$ and stack the $Y_{v,c}$ into $Y_v$. Let $\delta>0$ be the least of all the numbers $bd-\rank X_v$ and $bd-\rank Y_v$. By transposing the full fit if needed, assume it occurs at $Y_w$. Use only bottom vertices $v$ in the copy opposite $w$.
+
+The kernel of $X_v$ has dimension at least $\delta$. Some color projection of it has dimension at least $e=\lceil\delta/b\rceil$, since the sum of the projection dimensions bounds the kernel dimension from above. Choose an injection $S_v:\F^e\to\F^d$ into that projection, of color $c=c(v)$. Every vector in $\im X_{v,c}S_v$ also has an expression using only the other colors, by the kernel relation. For $z\apart v$, every $Y_{z,c'}$ therefore kills this image: use its original expression if $c'\ne c$, its other expression if $c'=c$.
+
+In particular all chosen images lie in $\ker Y_w$, of dimension $u-bd+\delta<\delta$. Restrict $Y_{v,c}$ to this space and postcompose by a left inverse of $S_v$. Together with $X_{v,c}S_v$ these maps fit the opposite copy of $Z$ at width $e$, with normalized rank less than $\delta/e\le b$. This contradicts the hypothesis. The color cliques give the reverse bound. The second copy provided a common annihilator; the kernel argument needed only one participating color per vertex.
+\end{proof}
+
+\section{A signed budget and the distance graph}\label{signed}
+\subsection{A trace inequality with the signs retained}
+Let $M$ fit a graph in the scalar sense: $M_{xx}=1$ and $M_{xy}=0$ for $x\apart y$. First suppose the vertices form a finite abelian group and $M$ has a Hermitian character expansion, with characters of modulus one. For $0<s<1$ we claim
+\begin{equation*}
+ M_{xy}=\sum_\xi\mu_\xi\xi(x)\overline{\xi(y)},\quad \mu_\xi\in\RR
+ \quad\Longrightarrow\quad
+ \Theta(G)\le U_s=\left(\sum_\xi|\mu_\xi|^s\right)^{1/(1-s)}.\eqn{Q1}
+\end{equation*}
+The coefficients here are eigenvalues divided by the group order. They need not be nonnegative.
+
+Restrict the matrix to an independent code of size $q$. It becomes $I_q$. Discarding the negative terms now gives $VV^*\succeq I_q$, with columns the positive square roots of the coefficients times the restricted characters. Diagonalizing $V^*V$ expresses each diagonal entry as an average of eigenvalues, with a doubly stochastic array of weights given by squared moduli of unitary entries. Concavity yields
+\[
+ q\le\tr((VV^*)^s)=\tr((V^*V)^s)
+ \le\sum_j((V^*V)_{jj})^s=q^s\sum_{\mu_\xi>0}\mu_\xi^s.
+\]
+Apply this argument to the full signed tensor power. The sum over its positive terms is at most the corresponding absolute sum, which factors. Taking roots proves \eqref{Q1}. One must \emph{tensor before discarding negative terms}: two negative coefficients make a positive one.
+
+\begin{proposition}[Signed Gram bound]\label{gram}
+Suppose $H_i\in\mathbb C^{|G|\times r_i}$ have all row norms at most one and $c_i\in\RR$. For $0<s<1$,
+\begin{equation*}
+ M=\sum_i c_i H_iH_i^*\ \text{ fits }G\quad\Longrightarrow\quad
+ \Theta(G)\le U_s:=\left(\sum_i r_i^{1-s}|c_i|^s\right)^{1/(1-s)}.\eqn{Q2}
+\end{equation*}
+The cost of this particular decomposition does not increase on restriction to an induced subgraph, and costs multiply on tensoring decompositions with the same $s$.
+\end{proposition}
+\begin{proof}
+For a positive term, the $r_i$ columns of $\sqrt{c_i}H_i$ on the code have total squared norm at most $q c_i$. The sum of the $s$th powers of their squared norms is at most $r_i^{1-s}(q c_i)^s$. The trace argument applies block by block. Row norms under tensor products are products, as are column counts. The absolute sum in \eqref{Q2} therefore factors at every power and on mixed products. Restriction just deletes rows.
+\end{proof}
+
+We write $U_s(G)$ when referring to a specified decomposition, not to a spectral point. We will take $s=3/4$ throughout the construction. This choice allows the distance factor to have low cost even with a large number of columns and the ray factor to pay for a very small correction.
+
+\subsection{A binary distance with a large nonnegative theta witness}\label{distance}
+Set $d=2^{16}$ and $r=d/4$. In the graph $A$ on $\F_2^d$, different vertices are nonadjacent precisely at Hamming distance $r$. The fit
+\[
+ 1-4d_H(x,y)/d=-1+\frac2d\sum_{i=1}^d(-1)^{x_i+y_i}
+\]
+has cost $U_{3/4}(A)=(1+2^{3/4}d^{1/4})^4<33^4<2^{21}$. In the other direction we show $\thp(A)>2^{d/20}$. The argument uses the multiplicities of the middle Krawtchouk eigenvalues, rather than an estimate of each polynomial separately.
+
+Let $P$ be the adjacency matrix of distance $r$ divided by $\binom dr$. A parity character on $j$ coordinates is an eigenvector with eigenvalue
+\[
+ \gamma_j=\frac{K_j(r)}{\binom dj},\qquad
+ K_j(r)=[z^j](1-z)^r(1+z)^{d-r}.
+\]
+Indeed the sign is determined by the parity of the intersection of a random $r$-set with a fixed $j$-set. Exchanging the roles of the sets gives the coefficient formula. Complementing the $j$-set shows $\gamma_{d-j}=\gamma_j$ since $r$ is even. Differentiation of the generating function gives
+\[
+ (j+1)K_{j+1}=\tfrac d2K_j-(d-j+1)K_{j-1}.
+\]
+Starting from $K_1/K_0=d/2$, if $K_j/K_{j-1}\ge d/(4j)$ and $1\le j\le d/16$, the right hand side is at least $(d/2-4j)K_j\ge(d/4)K_j$. This proves positivity at both ends by induction and reflection.
+
+For the intervening weights, the multiplicities $\binom dj$ and $\tr P^2=2^d/\binom dr$ give
+\[
+ |\gamma_j|\le\sqrt{\frac{2^d}{\binom dr\binom d{d/16}}}
+ \le(d+1)2^{-9d/160}<2^{-d/20}.
+\]
+Here $H_2(u)=-u\log_2 u-(1-u)\log_2(1-u)$ is the binary entropy. The modal term of the binomial distribution of parameter $u$ gives $\binom d{ud}\ge 2^{dH_2(u)}/(d+1)$ when $ud$ is integral. The bounds $H_2(1/4)>4/5$ and $H_2(1/16)>5/16$ follow from $(4^4/3^3)^5>2^{16}$ and $16^{16}/15^{15}>2^5$; also $(d+1)^{160}<2^d$. Thus $I+2^{d/20}P$ is positive semidefinite, nonnegative, one on the diagonal and zero on edges of $A$. Its row sum is $1+2^{d/20}$. Division by $|A|$ gives the promised feasible matrix.
+
+\section{The ray graph in all characteristics}\label{rays}
+\subsection{Six contexts, one extra basis and a chain}
+Write $Z=\diag(1,-1)$, $X=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$, and abbreviate $Z\otimes I_2$ by $ZI$, $Z\otimes X$ by $ZX$, and so on. Juxtaposed parenthesized cells denote matrix multiplication. Use the rows and columns of the real Peres--Mermin square as six contexts:
+\begin{equation*}
+ \begin{array}{ccc}
+ ZI&IZ&ZZ\\ IX&XI&XX\\ ZX&XZ&(ZX)(XZ)
+ \end{array}.\eqn{Q3}
+\end{equation*}
+The tensor operators $ZX$ and $XZ$ commute by two sign reversals. Each context consists of commuting symmetric involutions, with products as in Figure~\ref{squarefig}. The products are $+I_4$ except for column three, where $(ZZ)(XX)=-(ZX)(XZ)$. In each context the first two operators $L,M$ and $LM$ have trace zero. Thus $(I+\sigma L)(I+\tau M)/4$, for $\sigma,\tau\in\{1,-1\}$, are orthogonal rank-one projections summing to $I$. The four real joint eigenlines form a basis of rays.
+
+Write $e,a,c,b'$ for the computational basis in order $00,01,10,11$. Put
+\[
+ g=(a+b')/\sqrt2,\quad g'=(a-b')/\sqrt2,\quad u_0=(e+a)/\sqrt2.
+\]
+The rays $a,g,u_0$ lie in row one, column two and column one, respectively. Add $\{e,g,c,g'\}$ as a seventh basis. Set $L_0=512$ and define $(F_j,F'_j)=(a,b')$ for even $j$ and $(g,g')$ for odd $j$, including $F_0=a$. For $1\le j\le L_0$ include the basis
+\[
+ \{u_j,w_j,c,F'_j\},\qquad u_j\parallel e+2^{-j/2}F_j,\qquad
+ w_j\parallel F_j-2^{-j/2}e.
+\]
+Adjacent $F$'s have inner product $1/\sqrt2$, so $w_j\perp u_{j-1}$. Each occurrence of a ray denotes the \emph{same} vertex, not a new vertex with the same coordinates.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[cue] at (-4.07,2.47) {CONTEXT PRODUCTS};
+\node[cue] at (3.56,2.47) {ALTERNATING PROJECTIONS};
+\fill[ink!3,rounded corners=2pt] (-7.17,-1.16) rectangle (-1.99,1.96);
+\draw[ink!40] (-5.76,-1.16)--(-5.76,1.96) (-4.37,-1.16)--(-4.37,1.96)
+ (-7.17,.92)--(-1.99,.92) (-7.17,-.12)--(-1.99,-.12);
+\foreach \y/\aa/\bb/\ccell in {1.44/ZI/IZ/ZZ,.40/IX/XI/XX,-.64/ZX/XZ/{(ZX)(XZ)}}{
+ \node at (-6.46,\y) {$\aa$};\node at (-5.06,\y) {$\bb$};\node at (-3.18,\y) {$\ccell$};
+ \node[text=lagoon] at (-1.42,\y) {$+I_4$};}
+\foreach \x in {-6.46,-5.06}{\node[text=lagoon] at (\x,-1.69) {$+I_4$};}
+\node[text=clay] at (-3.18,-1.69) {$-I_4$};
+\draw[ink!28] (-.66,2.03)--(-.66,-2.12);
+\foreach \x/\i/\r in {.25/0/a,1.78/1/g,3.31/2/a,6.46/512/a}{
+ \node[teal,minimum width=1.14cm,minimum height=7mm,inner sep=2pt] (f\i) at (\x,1.38) {$\r$};
+ \node[pane,minimum width=1.14cm,minimum height=7mm,inner sep=2pt] (u\i) at (\x,.04) {$u_{\i}$};
+ \node[font=\footnotesize,text=slate] at (\x,1.99) {$F_{\i}$};
+ \draw[ink!55,densely dotted] (f\i) -- (u\i);}
+\foreach \v in {f,u}{\draw[flow] (\v0)--(\v1);\draw[flow] (\v1)--(\v2);}
+\node (df) at (4.87,1.38) {$\cdots$}; \node (du) at (4.87,.04) {$\cdots$};
+\draw[flow] (f2)--(df); \draw[flow] (df)--(f512);\draw[flow] (u2)--(du);\draw[flow] (du)--(u512);
+\draw[clay,line width=1pt] (u512.south)--(6.46,-.84)--(7.24,-.84)--(7.24,1.38)--(f512.east);
+\node[font=\small,text=slate] at (2.82,-.84) {$w_j\perp u_{j-1},\quad |\langle a,g\rangle|^2=1/2$};
+\node[font=\small,text=clay] at (3.53,-1.69) {added nonedge $a,u_{512}$: $\ 0<\eta<2^{-256}$};
+\end{tikzpicture}
+\caption{Products are shown to the right of rows and below columns. On the right, arrows indicate successive indices, not graph edges. The terminal pair marked in brown is nonorthogonal.}\label{squarefig}
+\end{figure}
+
+There are $m_0=6+1+512=519$ bases and 1,048 distinct rays. To see the latter count, the first row gives four coordinate rays. The second and third rows give the eight full-support sign vectors up to overall sign (the product of the four signs is positive and negative, respectively). The columns give the twelve two-support rays with equal absolute entries, two for each support. The seventh basis reuses these rays. Each even positive step adds two rays supported on $e,a$ with different signed ratios, of absolute ratio different from one. Each odd step adds two rays on $e,a,b'$ with equal $a,b'$ entries, and again the signed ratios to $e$ distinguish the steps. Hence there are $24+2\cdot512$ rays.
+
+\subsection{One additional zero}
+In $J$, distinct nonadjacent pairs are all orthogonal pairs of rays and the single extra pair $u_{512},a$. Choose unit representatives with
+\[
+ \eta=\langle u_{512},a\rangle=2^{-256}/\sqrt{1+2^{-512}}.
+\]
+The Gram matrix of the unit rows has four columns in its factor. Subtract $\eta(E_{u_{512},a}+E_{a,u_{512}})$, with $E_{xy}$ a matrix unit. For the two coordinate columns $s_1,s_2$ at this pair, the correction is the sum of the dyads of $s_1+s_2$ and $s_1-s_2$ with coefficients $-\eta/2$ and $+\eta/2$. It changes neither diagonal. This is an exact fit and
+\begin{equation*}
+ U_{3/4}(J)\le\left(4^{1/4}+2(\eta/2)^{3/4}\right)^4<4(1+2^{-180}).\eqn{Q4}
+\end{equation*}
+Indeed $(1+2\cdot2^{-192})^4<1+2^{-180}$. In the rank proof that follows, real coordinates are used only to specify which products must be zero. No reduction of real projectors modulo a prime is involved.
+
+\subsection{An aggregate rank deficit}\label{stability}
+Allow a different width $d_v\ge0$ for every vertex in a fit in ambient dimension $u$. This includes zero-width maps. Set $P_v=X_vY_v$. These idempotents have ranks $d_v$, and $P_vP_w=P_wP_v=0$ for $v\apart w$. They need not be self-adjoint. For each listed basis $B$ set
+\[
+ T_B=\sum_{v\in B}P_v,\qquad \delta_B=\rank(I-T_B)=u-\sum_{v\in B}d_v,
+ \qquad D_*=\sum_B\delta_B.
+\]
+Here $T_B$ is idempotent with image the direct sum of the indicated images.
+
+\begin{lemma}[Stability over an arbitrary field]\label{deficit}
+Every such fit satisfies
+\begin{equation*}
+ u\le 2^{30}D_*.\eqn{Q5}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Write $R\simeq_j S$ when $\rank(R-S)\le jD_*$. Indices add along chains or sums, and multiplying on either side never increases an index. In particular, replacing one factor at a time bounds the error in a product by the sum of the indices.
+
+\lead{Matching a cell across contexts} In a row or column sum the $P_v$ with positive outcome in the chosen cell, and separately those with negative outcome. These are the two outcome idempotents. Opposite outcomes across the two contexts have product zero in either order, since the corresponding real rays are orthogonal. If $P,Q$ are the row and column versions of the same outcome, then
+\[
+ P-Q=P(I-T_{\rm col})-(I-T_{\rm row})Q.
+\]
+Thus $P\simeq_2 Q$, with the sharper cost $\delta_{\rm row}+\delta_{\rm col}$ in actual rank.
+
+\lead{Characteristic two} Use the negative-outcome idempotent as a bit, retaining the signs as labels from the real construction. In each context the three bits add to zero except in the final column, where they add to $T_{\rm col}$: this is the parity identity on each ray. Adding the six equations pairs the two versions of every bit. Each pair costs at most $2D_*$ in rank because addition is subtraction. Adding the last column's deficit yields $u\le19D_*$.
+
+\lead{Other characteristics} Subtract the negative-outcome idempotent from the positive one to form a sign matrix. Its square is the context total, its rank loss is at most $D_*$, and its row and column versions agree up to $\simeq_4$. Write the row versions as
+\[
+ \begin{pmatrix}A&B&AB\\ C&D&CD\\ E&F&H\end{pmatrix},\qquad EF=FE=H.
+\]
+Here $A,B,C,D$ are local matrix names, not graphs or dimensions. Products within a context commute exactly, since they are linear combinations of the same disjoint idempotents. Substituting the three cells of each column gives
+\[
+ AC\simeq_{12}E,\qquad BD\simeq_{12}F,\qquad (AB)(CD)\simeq_{12}-H.
+\]
+Consequently $A(CB+BC)D\simeq_{36}0$. Reverse the first two row products and use $FE=H$ to get $B(DA+AD)C\simeq_{36}0$. Cancelling outside factors costs at most the sum of their two rank losses, by the rank inequality for a product. Comparing each order with the corresponding column product also gives the commutator estimates
+\[
+ CB+BC\simeq_{38}0,\quad DA+AD\simeq_{38}0,\quad
+ AC-CA\simeq_{16}0,\quad BD-DB\simeq_{16}0.
+\]
+
+\lead{Four nearly equal spaces} On any first-row joint sign space, intersect with the kernels of $AC-CA$ and $CB+BC$. At most $54D_*$ dimensions are lost. The map $C$ preserves the first sign and reverses the second there, losing at most $D_*$ more dimensions to its kernel. A vector with nonzero sign eigenvalues lies in the image of the row total by squaring, and the two signs specify a unique summand since 2 is invertible. Thus the target really is the prescribed joint space. Similarly $D$ reverses just the first sign. In at most two moves any sign pair can be sent to the pair of $a$. Each space therefore has dimension at most $\rank P_a+110D_*$. Including the first-row deficit gives
+\begin{equation*}
+ u\le4\rank P_a+441D_*.\eqn{Q6}
+\end{equation*}
+
+\lead{Two compressed overlaps} We next show
+\begin{equation*}
+ P_aP_gP_a\simeq_{42}\tfrac12 P_a,\qquad
+ P_aP_{u_0}P_a\simeq_{42}\tfrac12 P_a.\eqn{Q7}
+\end{equation*}
+The signs of $a$ are $A=+1,B=-1$. In column two, $g$ is the unique ray with $B=-1,D=+1$. Compressing the column's positive $D$ outcome by $P_a$ kills its $B=+1$ summand exactly. That outcome equals half the column total plus half its sign matrix. It differs from $(I+D)/2$ by rank at most $3D_*$: the two outcome comparisons cost at most $2(\delta_{\rm row}+\delta_{\rm col})\le2D_*$, and the column total costs at most $D_*$. Now $P_a(AD+DA)P_a=2P_aDP_a$, so $P_aDP_a$ has rank at most $38D_*$. This proves the first estimate with slack. For $u_0$ use column one, where $A=+1,C=+1$, and compress $BC+CB$ using the negative $B$ sign of $a$.
+
+\lead{Propagation to the extra nonedge} Put $R_j=P_{F_j}$ and $V_j=P_{u_j}$. In $R_jV_{j-1}$ insert first the total of the plane basis $\{e,F_{j-1},c,F'_{j-1}\}$, either row one or basis seven. Only the $F_{j-1}$ term survives: $F_j\perp e,c$ and $u_{j-1}\perp F'_{j-1}$. Instead insert the $j$th new basis. Only $u_j$ survives, since $w_j\perp u_{j-1}$ and $F_j\perp c,F'_j$. Thus
+\[
+ R_jR_{j-1}V_{j-1}\simeq_2 R_jV_jV_{j-1}.
+\]
+Starting with $j=1$ at the right end and moving left gives
+\[
+ R_{512}\cdots R_0V_0P_a\simeq_{1024}R_{512}V_{512}\cdots V_0P_a=0.
+\]
+Indeed $R_{512}=P_a$ and the added nonedge kills $P_aV_{512}$. On the other hand, collapse $256$ occurrences of $P_aP_gP_a$ and then $P_aV_0P_a$ using \eqref{Q7}. The left side agrees up to $\simeq_{257\cdot42}$ with $2^{-257}P_a$. This scalar is invertible in every characteristic other than two, irrespective of its real size. Hence $\rank P_a\le(1024+257\cdot42)D_*$. In \eqref{Q6} the resulting coefficient is $4(1024+257\cdot42)+441<2^{30}$, proving \eqref{Q5}.
+\end{proof}
+
+\subsection{Weights that survive tensoring}\label{weights}
+Let $c_v$ count the listed bases containing ray $v$. Since $\sum_v c_v=4m_0$, rearranging \eqref{Q5} gives
+\begin{equation*}
+ \begin{gathered}
+ \sum_v w_v d_v\le u,\qquad w_v=\frac{c_v}{m_0-2^{-30}}=W_0p_v,\qquad p_v=\frac{c_v}{4m_0},\\
+ W_0=\frac{4m_0}{m_0-2^{-30}}>4(1+2^{-48}).
+ \end{gathered}\eqn{Q8}
+\end{equation*}
+The distribution $p$ is independent of the field. It is not uniform on the vertices.
+
+\begin{lemma}[Unequal-width tensorization]\label{tensor}
+On any induced subgraph of $J^n$, a fit with widths $d_x$ and ambient dimension $u$ satisfies $\sum_x (\prod_{i=1}^n w_{x_i})d_x\le u$.
+\end{lemma}
+\begin{proof}
+Set missing widths to zero. At a first letter $v$ form the stacked suffix fit as in \sect{framework}, and let $h_v$ be the rank of its block matrix. Refactor that matrix in dimension $h_v$. The induction hypothesis gives $h_v\ge\sum_z w_z d_{vz}$, where $w_z$ is the product of suffix weights. Extracting $I_{h_v}$ from the original arrays for each $v$ preserves all cross zeros at nonadjacent first letters. Apply \eqref{Q8} to the resulting unequal widths $h_v$ and sum. The base case is \eqref{Q8} itself.
+\end{proof}
+
+Taking equal widths already gives $\inf_\F\HF(J)\ge W_0>\Theta(J)$. There is an independent four-set. Moreover $4^{80}((1+2^{-180})^{80}-1)<1$ (bound the binomial tail by a geometric series of ratio $80\cdot2^{-180}$). Thus integrality and \eqref{Q4} imply $\alpha(J^i)=4^i$ for $1\le i\le80$. This alone does not separate theta.
+
+\section{One type and a common cutoff}\label{cutoff}
+\subsection{A simultaneous type for all fields}
+A type is the vector of counts of individual letters in a word. Fix
+\[
+ n=4m_0\,2^{120},\qquad l=n/2^{60},\qquad
+ T=J^n[\text{type }np],\qquad Z_0=A^l\bx T,\qquad b_0=2^{2n+40l}.
+\]
+Here brackets denote an induced graph. The counts are integral. Coordinate permutations act transitively on $T$, and translations act transitively on $A$, so $Z_0$ is transitive. Lemma~\ref{tensor} applied at constant width gives, simultaneously in every field,
+\[
+ \HF(T)\ge W_0^n\Pr_{p^{\otimes n}}[\text{type }np]\ge W_0^n(n+1)^{-4m_0}.
+\]
+For the second inequality, the integral mean type is a mode: moving one unit from an excess count $k_i$ to a deficient count $k_j$ multiplies probability by $k_i p_j/((k_j+1)p_i)\ge1$. There are at most $(n+1)^{4m_0}$ types.
+
+We need a code on this very type as well. Divide positions into $m_0$ equal segments, one per basis. In each use the four rays of its basis exactly $n/(4m_0)$ times each, in any order. All resulting words have type $np$, and two different words differ at orthogonal rays in some segment. The same mode bound in each segment gives $\alpha(T)\ge4^n(n+1)^{-4m_0}$.
+
+Since $4m_0\log_2(n+1)<l$, the estimates yield
+\begin{equation*}
+\begin{aligned}
+ \Theta(Z_0)&\le2^{21l}4^n(1+2^{-180})^n<2^{2n+22l},\\
+ \HF(Z_0)&\ge 2^{2n+n/2^{48}-l}>b_0,\\
+ \thp(Z_0)&\ge 2^{(d/20)l}4^n2^{-l}>b_0.
+\end{aligned}\eqn{Q9}
+\end{equation*}
+The first line tensors the specified decompositions of \eqref{Q2} and uses $\log_2(1+x)\le2x$ for $x\ge0$. The second uses $\HF(A)\ge1$, $\log_2(1+x)\ge x$ for $0\le x\le1$ and $n/2^{48}=2^{12}l$. The third tensors the trace-one distance witnesses with the normalized all-ones block on the code just constructed. No product upper bound on $\Theta$ for unlike factors, or multiplication law for $\thp$, is needed.
+
+\subsection{Truncating both lower bounds}
+Set $Q=B_{b_0}(Z_0)$. Each color and each fiber at a fixed bottom vertex is a clique, giving paths of length at most two. The two copies can be interchanged and colors permuted independently of the bottom automorphisms. Hence $Q$ is connected and vertex-transitive. Projection gives
+\[
+ \Theta(Q)\le\Theta(2Z_0)=2\Theta(Z_0)<b_0/256,
+\]
+where $1+22l<40l-8$. The single-copy rank estimate in \eqref{Q9} permits \eqref{B2}; the $b_0$ color cliques then force equality at every width.
+
+To retain $\thp$, extend the trace-one witness for $Z_0$ by zero to the second copy, average over the transitive group of $2Z_0$, and scale to diagonal one. The resulting nonnegative positive semidefinite matrix $M$ is zero on edges and has constant row sum $w\ge b_0$. The symmetric stochastic matrix $K=(M-I)/(w-1)$ vanishes on the diagonal and edges and has spectrum in $[-1/(w-1),1]$. Order vertices by color. Then
+\[
+ M'=I+(\all_{b_0}-I_{b_0})\otimes K
+\]
+is nonnegative, has diagonal one, and vanishes on every edge of $Q$. Its eigenvalues are of the forms $1+(b_0-1)\lambda$ and $1-\lambda$, both nonnegative for $\lambda\in\operatorname{Spec}(K)$. Its row sum is $b_0$. Thus $M'/|Q|$ proves $\thp(Q)\ge b_0$, forcing equality for both theta numbers and both clique covers.
+
+Finally $|T|\le(4m_0)^n<2^{12n}$, so
+\[
+ |Q|=2b_0|Z_0|\le2^{J_0},\qquad J_0=20n,
+\]
+since $1+2n+40l+12n+dl<20n$. The symbol $J_0$ will denote this absolute constant even when later block lengths vary.
+
+\subsection{A Cayley realization with the exact same values}\label{cosets}
+For a finite group $\Gamma$ and inverse-closed $S\subseteq\Gamma\setminus\{1\}$ use the convention $g\sim h$ in $\Cay(\Gamma,S)$ if $g^{-1}h\in S$. Put $v=|Q|$ and embed $\Aut(Q)$ as $H\le\Alt_{v+2}$ by swapping the two extra letters exactly for odd permutations. Fix $x\in V(Q)$. Use the connection set
+\[
+ (\Alt_{v+2}\setminus H)\ \cup\ \{h\in H\setminus\{1\}: x\conf hx\}.
+\]
+Denote the resulting Cayley graph by $\widetilde Q$. The connection set is inverse-closed. Different left cosets are completely joined. Within a coset $tH$ the map $th\mapsto hx$ pulls back confusability exactly, giving a clique over each vertex. Choose one representative $t$ per coset to define the map on the whole graph. It preserves distinct nonadjacency, and a section in a single coset embeds $Q$ as an induced subgraph. The graph is connected, with the same values under $\Theta$, every spectral point, every fixed-width fit and $\cc$. The induced section gives the lower bound for $\thp$, and $\cc$ gives the upper bound. Thus $\Theta(\widetilde Q)=\Theta(Q)$ and all the listed bounds on $\widetilde Q$ still equal $b_0$. The more structured lift below will not require access to an automorphism group.
+
+\section{Cayley coordinates and interpolation}\label{orbit}
+\subsection{A uniform orbit estimate}\label{orbitestimate}
+Let $G$ be nonempty. Write $F=K_1\vee G$, $d=|F|$, $N=n+3d$ for $n\ge1$; $N$ in this section is a word length. For $a=(a_1,\ldots,a_d)$ with $a_i\ge2$ and $\sum a_i=N$, let $T_a$ be the graph induced by words of type $a$ in $F^N$. Fix a word $w$ of this type, set $(gw)_i=w_{g^{-1}i}$, and define
+\[
+ Q_a=\Cay\big(\Alt_N,\{g\ne1:w\conf gw\text{ in }F^N\}\big).
+\]
+The relation $gw\conf hw$ is left invariant since $(gh)w=g(hw)$ and permuting coordinates preserves confusability. In particular the connection set is inverse-closed. The stabilizer in the symmetric group contains a transposition, so every image of $w$ is obtained by an even permutation. The fibers are cliques. Projection and a section give $Q_a\pr T_a\pr Q_a$.
+
+The type graph is connected. Interchanging two adjacent letters gives a step in the graph. For nonadjacent letters at $i,j$ use a universal letter at position $u$ and perform the swaps $(i,u),(i,j),(j,u)$ in that order. Each involves the universal letter, which returns to $u$. Since transpositions suffice to permute the word, connectivity follows, and the complete fibers and complete joins above edges give connectivity of $Q_a$.
+
+\begin{proposition}[Orbit coordinates]\label{coordinates}
+For $p\in\Delta$ or $p=\Theta$ set $M_n(p)=\max_a p(Q_a)$, with $G$ understood. Then
+\begin{equation*}
+ M_n(p)^{1/N}\le p(G)\le\big((N+1)^d M_n(p)\big)^{1/n}.\eqn{C4}
+\end{equation*}
+The ratio of upper to lower endpoint is at most $[(N+1)^d d^{3d}]^{1/n}$.
+\end{proposition}
+\begin{proof}
+The left bound follows from $T_a\subseteq F^N$ as an induced subgraph and retraction of the universal letter. For a spectral point, partition $G^n$ into at most $(n+1)^d$ types. Each type embeds into some $T_a$ by appending a common suffix to the words in that type: add two of each letter, then distribute the spare positions. The spectral partition bound gives the right side.
+
+For capacity, take an optimal independent code in $G^{mn}$. Some type $c$ contains at least a fraction $(mn+1)^{-d}$ of the code, with the universal letter counted zero times. Start with $a_i=\lceil c_i/m\rceil+2$, whose sum is at most $N$, and distribute any remaining positions to reach $N$. Append a common suffix giving type $ma$. A uniform permutation of the $mN$ coordinates sends each such word into $T_a^m$ with probability
+\[
+ \frac{\binom Na^m}{\binom{mN}{ma}}\ge (N+1)^{-dm},\qquad
+ \binom Na:=\frac{N!}{\prod_i a_i!}.
+\]
+Indeed, expand the denominator by the types of the $m$ consecutive blocks. There are at most $(N+1)^{dm}$ terms. For each letter the product of the block factorials is minimized at equal counts, by transferring one unit from a larger to a smaller count if they differ by at least two. Every term is therefore at most the numerator. A single permutation attaining at least the expected count preserves all separations. Hence
+\[
+ \alpha(G^{mn})\le(mn+1)^d(N+1)^{dm}M_n(\Theta)^m.
+\]
+Taking $m$th roots and passing to the limit proves the desired bound without summing capacities. Finally $1\le M_n(p)\le d^N$ gives the claimed ratio.
+\end{proof}
+
+The ratio tends effectively to one for each input, uniformly given $d$. In particular computing capacity on these connected Cayley graphs is equivalent to computing it on all graphs. The same bounds recover any spectral point from its orbit values and reflect pointwise order: if the orbit coordinates of $f$ do not exceed those of $g$, the upper bound for $f(G)$ is at most the ratio times $g(G)$. For effective recovery one can choose $n$ first, using $p(G)\le d$, then evaluate a finite maximum to adequate precision. No efficient running time is asserted.
+
+\subsection{Type interpolation and logarithmic coordinates}\label{interp}
+We give a direct type argument related to the probabilistic refinement of graph spectra~\cite{Vrana}. For $f,g\in\Delta$ and $0\le t\le1$, let $\Phi(H)=f(H)^{1-t}g(H)^t$ on nonempty graphs, and set the empty value to zero. Write $H_{n,a}=H^n[\text{type }a]$, now allowing zero counts. Put
+\[
+ m_n(H)=\max_a\Phi(H_{n,a}),\quad m_0(H)=1,\qquad
+ p_t(f,g)(H)=\lim_{n\to\infty}m_n(H)^{1/n}
+\]
+for nonempty $H$, and again use zero on the empty graph. Concatenating types gives supermultiplicativity; hence the limit exists and is at most $\Phi(H)$.
+
+\begin{lemma}[Cover by translates]\label{translate}
+If $J$ is vertex-transitive and an induced subgraph $J'$ occupies a fraction $\beta>0$ of its vertices, then $f(J)\le\beta^{-1}f(J')$ for every $f\in\Delta$.
+\end{lemma}
+\begin{proof}
+For $v=|J|$, at most $\lceil(1+\log v)/\beta\rceil$ images suffice to cover $J$: the expected number missed by that many independent uniform automorphisms is at most $v\exp(-(1+\log v))<1$. Assign vertices to covering images and use the spectral partition bound. Apply this estimate to $J^s,(J')^s$, whose proportion is $\beta^s$, and take $s$th roots as $s\to\infty$.
+\end{proof}
+
+\begin{theorem}[Interpolation]\label{interpol}
+The operation $p_t$ gives a spectral point. It is bounded above by $\Phi$ and agrees with $\Phi$ on every nonempty vertex-transitive graph. Moreover
+\[
+ \mathscr L:\Delta\longrightarrow\RR^{\{Q_a\}},\qquad f\longmapsto (\log f(Q_a))_{Q_a}
+\]
+is an effective homeomorphism onto a compact convex image for the pointwise topologies. In these coordinates $p_t$ is straight-line interpolation. Finite intersections of strict or weak coordinate upper bounds, even at general graphs, have convex relative images.
+\end{theorem}
+\begin{proof}
+A map preserving distinct nonadjacency takes a fixed type into a fixed type under powers, giving monotonicity. For transitive $H$, the largest type by cardinality has fraction at least $(n+1)^{-|H|}$ in the transitive power $H^n$. Lemma~\ref{translate} simultaneously controls both spectral values on this type. Taking roots gives equality with $\Phi$, in particular normalization on $D_a$.
+
+For products a joint type embeds into the product of its two marginal types, giving the upper bound for $m_n(H\bx J)$. Conversely take maximizing marginal types. Their product is transitive, since each side admits independent coordinate permutations. Partition it into at most $(n+1)^{|H||J|}$ joint types and use Lemma~\ref{translate} on a largest one. It retains both values up to that polynomial factor. Roots yield multiplicativity.
+
+In a type of $(H\sqcup J)^n$ the choices of the $i$ positions on the $H$ side give disjoint copies of a product of two types: distinct position patterns have a nonconfusable coordinate. Since $\Phi$ scales linearly on identical copies,
+\[
+ m_n(H\sqcup J)=\max_{0\le i\le n}\binom ni m_i(H)m_{n-i}(J).
+\]
+The upper bound follows by $m_i(H)\le p_t(H)^i$ and the binomial theorem, abbreviating $p_t(f,g)$ by $p_t$. For strictly smaller positive bases $x<p_t(H),y<p_t(J)$ there are constants $c,c'>0$ with $m_i(H)\ge c x^i$, $m_i(J)\ge c'y^i$ for all $i\ge0$, by convergence. The maximum is at least $cc'(x+y)^n/(n+1)$. Taking roots and increasing the bases proves additivity.
+
+The spectrum is compact: it is a closed subset of the countable product of intervals $[0,|G|]$, by the defining identities and inequalities. The continuous coordinate map $\mathscr L$ is injective by \eqref{C4}, with a computable inverse on its image by the effective ratio there. Computability here refers to coordinatewise fast rational Cauchy names; evaluation, logarithm on $[1,\infty)$ and the finite maximum are effective. Transitivity of $Q_a$ gives the line segment formula. Finally $p_t(H)\le f(H)^{1-t}g(H)^t$ preserves both strict and weak upper constraints when both endpoints satisfy them.
+\end{proof}
+
+In particular $p_t$ is computable from names of $f,g,t$, without a computable rate for the limit defining it. If only uniformly decreasing rational upper approximations to $f,g$ are given, rational $t$ still gives such approximations to $p_t$: interleave upper estimates for the right side of \eqref{C4} over all $n$ and keep the smallest so far. The orbit coordinates are positive, so rational powers there cause no endpoint difficulty.
+
+\subsection{A specified alternating-group lift}\label{explicitlift}
+Define $\Izero$ precisely as the smallest family containing $\tht$ and all $\HF$ and closed under $p_t$ for real $t\in[0,1]$, with only finitely many operations per expression. By transitivity and Theorem~\ref{interpol} all these points equal $b_0$ at $Q$, as do their pointwise limits. This also holds on the exact realization of \sect{cosets}.
+
+Now take $G=Q$, $v=|Q|$, $n=d=v+1$ and $N=4d$ in \sect{orbitestimate}. Let $w$ be the word listing every letter, including the universal one, four times in order. Define $\Qhat=Q_{(4,\ldots,4)}$. This fixes its generators without any optimization over types. The balanced type in $Q^{4v}$ has relative size
+\[
+ \beta=\frac{(4v)!}{24^v v^{4v}}\ge\frac{(4/\mathrm e)^{4v}}{24^v}>4^{-4v};
+\]
+the factorial bound follows by integrating $\log x$. Appending four universal letters embeds this type into $T_a$. For every $f\in\Izero$, Lemma~\ref{translate} yields $f(\Qhat)\ge\beta b_0^{4v}$. On the other hand $\Theta(\Qhat)\le\Theta(Q)^{4v+4}<(b_0/256)^{4v}v^4$. Thus
+\begin{equation*}
+ \frac{\inf_{f\in\Izero} f(\Qhat)}{\Theta(\Qhat)}>
+ \frac{64^{4v}}{v^4}>1.\eqn{C7}
+\end{equation*}
+This proves Theorem Q. In particular $f(\Qhat)<(b_0/4)^{4v}$ is a rational upper constraint met by a spectral point but by none of $\Izero$. The claim at this particular coordinate is a ratio bound, not a transfer of the integer $b_0$ itself.
+
+The same ratio bound holds for $\thp$ at $\Qhat$, without assuming that it is spectral. Indeed the diagonal-one witness on $Q$ has constant row sum $b_0$. Its $4v$th tensor power, of order $s=v^{4v}$, dominates $(b_0^{4v}/s)\all$ in positive semidefinite order by splitting off the constant vector. Restrict to the $\beta s$ balanced words and divide by $\beta s$. The resulting trace-one witness has entry sum at least $\beta b_0^{4v}$, and extends by zero along the induced embedding into $\Qhat$.
+
+\Needspace{9\baselineskip}
+\section{Exact distance intervals and assisted tests}\label{positive}
+\subsection{An interval on the even-weight group}
+Let $q=p^h$ be an odd prime power with $h\ge1$, let $q\mid d$ and $d\ge2q$, and put $E_d=\{x\in\F_2^d:|x|\text{ even}\}$, with $|x|$ the Hamming weight. Choose any set $S$ between the two indicated sets:
+\begin{equation*}
+ \{x\in E_d:|x|>0,\ 2q\mid |x|\}\ \subseteq\ S\ \subseteq\ \{x\in E_d:|x|\ge2q\}.\eqn{P1}
+\end{equation*}
+No invariance under coordinate permutations is required. In fact the conclusion for $H=\Cay(E_d,S)$ holds if the graph itself is chosen arbitrarily between the endpoint graphs, edge by edge.
+
+\begin{theorem}[Modular distance interval]\label{interval}
+For every graph $H$ between these endpoints and all $j\ge1$,
+\begin{equation*}
+ \alpha(H^j)=R^j,\qquad \Theta(H)=\Ha^{\F_p}(H)=R,
+ \qquad R=\sum_{\substack{0\le i<q\\i\ {\rm even}}}\binom di.\eqn{P2}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+The even-weight ball $|x|<q$ has size $R$ and diameter at most $2q-2$, so its powers give the lower bound. Over $\F_p$ on the full cube consider
+\[
+ F(x)=\binom{|x|-1}{q-1}\bmod p=[z^{q-1}](1+z)^{|x|-1}.
+\]
+This includes weight zero via the power series for $(1+z)^{-1}$. Since $(1+z)^q=1+z^q$ in characteristic $p$, writing $|x|=kq+r$, $0\le r<q$, reduces the coefficient to that of $(1+z)^{r-1}$. It is one for $r=0$ and zero otherwise. This uses the base field, not a putative field of residues modulo $q$.
+
+The coefficient in $\prod_i(1+x_i z)/(1+z)$ has multilinear degree at most $q-1$. Substituting $x_i=(1-(-1)^{x_i})/2$ expresses it in parity characters of at most this size. Complementing all bits preserves $F$ since $q\mid d$, and multiplies each odd-degree character by $-1$. The characters are a basis over $\F_p$ by orthogonality and $p\ne2$, so all odd-degree coefficients vanish. Thus $[F(x\oplus y)]$ is a sum of at most $R$ rank-one matrices. On $E_d$, any positive distance in its support is a multiple of $2q$. The required edges in \eqref{P1} therefore ensure a fit; tensor powers finish the proof.
+\end{proof}
+
+These are recognizable classes: check the inclusions in a given labeling, or enumerate the finitely many parameters and labelings compatible with the order. For fixed base prime, the formulas extend under disjoint union and strong product, using the same field for upper bounds and the one-use codes for lower bounds.
+
+\lead{How much freedom} At $d=5q$ all even weights strictly between $2q$ and $4q$ are optional. Their fraction tends to one by binomial concentration (conditioning on even parity costs at most a factor two). There are therefore $2^{(1-o(1))|E_d|}$ distinct labeled connection sets. This is not a claim of nonisomorphism or of a typical random-graph property.
+
+\lead{An exponential theta error} At $d=4q$ the lower endpoint has distances $2q$ and $d$. The squared inner product of normalized sign vectors vanishes at $2q$ but fails at antipodes. Instead use
+\[
+ M_{xy}=\big(1-2d_H(x,y)/d\big)^2\big(1-d_H(x,y)/d\big).
+\]
+The first factor is a Gram matrix by tensor squaring; the second is the average of the all-ones matrix and the sign Gram matrix. Their entrywise product is positive semidefinite, nonnegative, with diagonal one and zeros at both required distances. Pairing $y$ with its antipode removes the odd moment, and different sign coordinates have zero pairwise expectation under the uniform even-weight distribution. The row sum is $|E_d|/(2d)$. Hence $\thp(H)\ge |E_d|/(2d)$ while $R\le 2^{dH_2(1/4)}$ by the binomial tail estimate (weight each term with the Bernoulli-$1/4$ probability of its string). This is an exponential ratio.
+
+\subsection{Deleting the antipodes and shortening}
+Assume $2q\mid d$ and $d\ge4q$. Force every positive multiple of $2q$ strictly below $d$, and permit edges only for distances in $[2q,d-2q]$. For every graph in this second interval the answer in \eqref{P2} is $2R$ in place of $R$, and on the first-bit slice $E'_d=\{x\in E_d:x_1=0\}$ it is $R$.
+
+Indeed, take the small ball and its antipodal translate. Cross distances are at least $d-2q+2$; the union splits evenly between the two first-bit slices by complementation. The previous fit restricted to either slice works because it contains no antipodal pair. Put these two fits in separate diagonal blocks for the whole graph. In particular this covers pure distance $2q$ when $d=4q$. We use this endpoint as a benchmark, without a novelty claim for special distance formulas.
+
+\subsection{Projective maximally entangled codes}\label{assisted}
+We distinguish a restricted assisted model from both general entanglement assistance and unassisted coding. For $l$ messages let $P_{i,x}$ be complex orthogonal projections of common matrix size $D$ such that, for each $i$, they are a decomposition of $I_D$ indexed by graph inputs $x$. Allow zero projections. For $i\ne i'$ require $P_{i,x}P_{i',y}=0$ whenever $x\conf y$. These are projective measurements on a maximally entangled state: conditional receiver supports are the conjugate ranges and are orthogonal for confusable inputs from different messages. Let $\projcap$ be the supremum of the corresponding block message counts to the reciprocal block length. Product strategies show that one use already gives a lower bound. We write $\Theta_*$ for the unrestricted entanglement-assisted classical graph capacity, so $\projcap\le\Theta_*$.
+
+\begin{proposition}[A signed bound for projective strategies]
+Every cost in \eqref{Q2} also bounds $\projcap$.
+\end{proposition}
+\begin{proof}
+Replace $H_j$ by the block matrix $V_j$ with $(i,k)$ block $\sum_x(H_j)_{xk}P_{i,x}$. Then $\sum_j c_j V_jV_j^*=I_{lD}$. For unequal messages the confusable terms vanish by the projection condition, and the other terms by the zeros of the fit. Within a message orthogonality and completeness give the diagonal identity. There are $Dr_j$ columns in $V_j$ with total squared norm at most $lD$, since for each message the sum over $x$ of the projection traces is $D$ and the $H_j$ rows have norm at most one. The trace proof gives
+\[
+ (lD)^{1-s}\le \sum_j(Dr_j)^{1-s}|c_j|^s.
+\]
+Cancel $D^{1-s}$ and repeat for tensor powers, retaining signs until the full expansion.
+\end{proof}
+
+This applies on $Q$ itself. To fit two disjoint copies use two disjoint column blocks in each Gram factor, doubling $r_j$ and hence multiplying $U_s$ by two. Pull back the rows along the bottom projection. By the first line of \eqref{Q9}, which was proved by such a cost, $\projcap(Q)<b_0/256$. This is not a bound on arbitrary assisted strategies.
+
+\lead{An assisted code on a different graph} Take $q=27$, $d=108$ and pure distance $54$ on $E'_d$, giving $H'$ of order $v'=2^{106}$. We have $\Ha^{\F_3}(H')\le R$ and
+\[
+ 16d^2R=16\cdot108^2\sum_{i=0,2,\ldots,26}\binom{108}i<2^{106}=v'.
+\]
+For instance $R=7\,605\,505\,358\,889\,842\,911\,207\,450<2^{83}$ by summing the binomial coefficients, and $16d^2<2^{18}$. In $D_d\bx H'$ there are $v'$ projective messages. Message $x$ uses the columns of the normalized complex Fourier matrix of order $d$ multiplied on the left by $\diag((-1)^{x_i})$. The input is the column index together with $x$. Different indices are nonconfusable. For the same index the inner product of two columns is $(d-2d_H(x,y))/d$, zero at distance $54$. This realizes the projection condition with no assumption about real Hadamard matrices.
+
+For example, in the transitive product $Q\bx(D_d\bx H')^j$ the field-three upper bound $b_0(dR)^j$ is eventually below the assisted count $(v')^j$, but using just this one field cannot beat the infimum over fields. Instead form the join
+\[
+ M_*=(v'Q)\vee\big(b_0(D_d\bx H')\big),\qquad b_*=b_0v'.
+\]
+This graph is not transitive. Its complement has two connected components of orders $v'|Q|$ and $b_0dv'$, unequal since $|Q|=2b_0|Z_0|>108b_0$. Each component is a join of at least two nonempty graphs.
+
+Choose $\sigma\in\Delta$ minimizing $Q$ and interpolate it at weight $1/2$ with $\Ha^{\F_3}$. On the first side the resulting spectral point is less than $b_*/16$ by Theorem Q. On the second side use $\sigma(D_d\bx H')\le dv'$ to get at most $b_*\sqrt{d^2R/v'}<b_*/4$. A spectral partition bound gives the sum. Conversely the first side supplies theta and every fractional rank lower bound, while the disjoint copies on the second side supply the projective messages. Thus
+\begin{equation*}
+ \boxed{\ \Theta(M_*)<5b_*/16,\qquad
+ \min\big\{\tht(M_*),\inf_{\F}\HF(M_*),\projcap(M_*)\big\}\ge b_*.\ }\eqn{P3}
+\end{equation*}
+
+Li~\cite{Li} gives context for bounds $\Theta_*\le O<\tht$ on the McLaughlin graph and $Q^-(5,q)$ examples ($q\ge3$). We make no identification of $O_p$ with $U_s$, or of its parameter with a characteristic. Whenever a parameter is known to upper-bound $\Theta_*$ on $M_*$, \eqref{P3} also separates it from $\Theta(M_*)$. This conditional observation is not a comparison on $Q$; whether there is a strict improvement over $O_p$ on that same transitive graph remains open here.
+
+\subsection{A difference-one family}
+For $j\ge1$ put $H_j=D_{b_0^j-1}\vee Q^j$. The wildcard lemma \eqref{B7} below gives
+\[
+ \alpha(H_j)=\Theta(H_j)=b_0^j-1,\qquad \cc(H_j)=b_0^j.
+\]
+Indeed $\Theta(Q^j)<(b_0/256)^j\le b_0^j-1$, and clique partitions across a join merge by index. Every $f\in\Izero$ is at least $b_0^j$ on the $Q^j$ side, and at most the displayed cover. Thus the gap of one is exact even against this family, and every power has the code from the edgeless side as an optimum. This is a solvable subclass, not an algorithm for all graphs with $\cc-\alpha=1$.
+
+\section{Short powers and two relaxation certificates}\label{moments}
+The proof of Theorem B uses three different sources of lower bounds. A modular distance graph supports many rounds of linear inequalities. A second graph, built from pairs of vectors and covectors, supports positive semidefinite moment matrices. A third graph will force large rank in every field. We join the graphs so each lower bound can use its own induced subgraph, while the same clique partition size bounds them all from above.
+
+\subsection{Prime packets and modular fits}\label{packets}
+Fix $k,\ell,R_0,\Pcal$ as in Theorem B. For a set $P$ of primes let $W(P;m,t)$ be the graph on $[m]^t$ with adjacency at positive Hamming distances divisible by at least one $p\in P$. For $p\in P$, a fit over $\F_p$ is
+\begin{equation*}
+ F_p(x,y)=1-d_H(x,y)^{p-1},\qquad
+ \rank F_p\le\sum_{i=0}^{p-1}\binom ti m^i.\eqn{B3}
+\end{equation*}
+Fermat's identity gives the zeros. Expand $d_H=t-\sum_j[x_j=y_j]$ and use idempotence of the equality indicators. The product on a coordinate subset $I$ is a matrix of rank at most $m^{|I|}$, since its row depends only on the tuple on $I$.
+
+Take $|\Pcal|+1$ pairwise disjoint packets of $k$ distinct primes each, and denote the largest prime by $P_*$. Choose them and $t$ so that
+\[
+ 16k\mid t,\qquad 192k(P_*-1)<t<\min_{p\ne q}pq,\qquad p>4k,\quad p\nmid t
+\]
+for all primes in use, with the minimum over all distinct ones. For existence, if $s_0$ primes are needed, take one prime in each of $s_0$ successive doubling intervals starting sufficiently far out, by Bertrand's postulate. The lower endpoint for $t$ grows linearly in the starting scale and the upper endpoint quadratically. Among $s_0+1$ consecutive multiples of $16k$ in this interval, each prime excludes at most one since it can be taken larger than $16k+s_0$. In particular a positive distance up to $t$ hits at most one prime among all packets.
+
+For a growing integer $i_0$ let
+\[
+ m=5^{i_0},\qquad h=m^t,\qquad b=h^4,\qquad
+ r_Z=2^{t+1}m^{12(P_*-1)}\le h^{1/(16k)}.
+\]
+The last inequality holds eventually by the strict lower inequality on $t$. For each packet construct $Z_P=W(P;m^{12},t)$ of order $b^3$. Its rank bound in each packet field is at most $r_Z/2$. For different packets the diagonal $(x,x)$ is a code of size $b^3$ in the product: no positive distance hits both packets. By multiplicativity a spectral point can be below $b^{3/2}$ on at most one packet. Thus a single packet $P=\{p_1,\ldots,p_k\}$ satisfies $f(Z_P)\ge b^{3/2}$ for every $f\in\Pcal$. This is a pigeonhole choice; it need not be effective for arbitrary probes. Put $Z=Z_P$.
+
+Label the vertices of $Z$ by their three base-$b$ digits. Use the same bottom vertex in the first copy of $B_b(Z)$ in each of three positions, coloring by the successive digits. For distinct nonadjacent vertices some digit differs, giving $Z\pr B_b(Z)^3$. Hence $f(B_b(Z))\ge b^{1/2}=h^2$ for all specified probes. If one includes a finite list of fractional ranks as probes, \eqref{B2} in fact forces value $b$ for each of those fields. The final all-field conclusion will not use any such finite list.
+
+\subsection{A graph of dual frames and the moment convention}\label{frames}
+Define
+\[
+ r_U=2\ell\lceil\log_2(b+1)\rceil+2\ell^2+3\ell+6.
+\]
+Then $r_U\ge2\ell+2$, $r_U/r_Z\to0$, and
+\begin{equation*}
+ 32(b+1)^{2\ell}2^{2\ell^2+3\ell-r_U}\le1/2.\eqn{B4}
+\end{equation*}
+A vertex of $U=U(P,r_U,b)$ consists of a color in $[b]$ and, for each $p\in P$, a column $x_p$ and a row $y_p$ of length $r_U$ over $\F_p$ with $y_px_p=1$. Distinct vertices are nonadjacent exactly if the colors differ and $y_px'_p=y'_px_p=0$ for every $p$. Each chosen field gives the scalar fit $y_px'_p$ of rank at most $r_U$. The $b$ colors are cliques.
+
+For the level-$s$ Lasserre (sum-of-squares, SOS) relaxation $\Las_s$ take real variables $z_v$ with relations $z_v^2=z_v$ and $z_vz_w=0$ on edges. A functional $L$ on polynomials through degree $2s$ respects these relations including all multiples within the degree bound, has $L(1)=1$, and satisfies $L(f^2)\ge0$ for $\deg f\le s$. Maximize $\sum_v L(z_v)$. In $\Las_s^+$ require in addition all monomial moments to be nonnegative. For a clique $C$, $Z_C=\sum_{v\in C}z_v$ is idempotent modulo the relations. Hence $L(Z_C)\le1$ by positivity of $(1-Z_C)^2$. For $\deg q\le s-1$,
+\[
+ L((1-Z_C)q^2)=L(((1-Z_C)q)^2)\ge0.
+\]
+The same applies to $Z_C,z_v,1-z_v$. These include every standard clique localizing constraint at this degree, not arbitrary higher-degree cutting planes.
+
+For at most $2\ell$ specified colors take independently in each field a uniform ordered dual frame: matrices of columns $X$ and rows $Y$ labeled by the colors, satisfying $YX=I$. Select for each color the vertex given by the corresponding columns and rows. Define a monomial's moment to be the probability of the indicated selections, counting repeated variables once and inconsistent requirements as zero. This is consistent under restrictions: the general linear group acts transitively on ordered dual frames by $(X,Y)\mapsto(AX,YA^{-1})$, using a basis adapted to $\im X\oplus\ker Y$. Conditioned on part of a frame, the remaining frame is uniform in the residual space $\ker Y_{\rm fixed}$, with rows annihilating $\im X_{\rm fixed}$. The moments obey the relations and fill every color to one. Local consistency alone does not give a global positive semidefinite moment matrix; we prove that next.
+
+\subsection{Conditional mixing, including small residual dimensions}\label{mix}
+In dimension $d$ over $\F_p$ the count of ordered dual frames of length $j\le d$ is
+\[
+ N_p(d,j)=p^{(d-j)j}\prod_{i=0}^{j-1}(p^d-p^i),\qquad
+ (1-p^{j-d})p^{2dj-j^2}\le N_p(d,j)\le p^{2dj-j^2}.
+\]
+Choose independent columns and then a left inverse. The sum of the factors' relative losses $\sum_{i<j}p^{i-d}$ is less than $p^{j-d}$, giving the lower bound.
+
+Temporarily let $1\le a,c\le\ell$, $d\ge a+c+1$, and suppress $p$ on $N_p$. On a uniform frame of length $a+c$, let $K$ be conditional expectation from functions of the last $c$ positions to functions of the first $a$, with uniform $L^2$ measures. For a first frame $A$, there are $D=N(d-a,c)$ compatible last frames. Relative to the uniform measure on first frames, the kernel of $KK^*$ has density
+\[
+ R(A,A')=N(d,c)D^{-2}\,\#\{B:B\text{ compatible with both }A,A'\}.
+\]
+Indeed $K$ averages over $D$ completions and the reverse conditional law has the same joint density $N(d,c)/D$ on compatible pairs.
+
+Call $A'$ exceptional if either the combined old columns or the combined old rows have rank less than $2a$. For fixed $A$ the probability is at most
+\[
+ 2\frac{(p^a-1)^2}{p^d-1}\le4p^{2a-d},
+\]
+by bounding the probability of nonzero intersection by the expected number of nonzero common vectors, once for column spaces and once for row spaces. On this exceptional set $R\le N(d,c)/D\le2p^{2ac}$.
+
+\begin{itemize}
+\item If $d<2a$, all pairs are exceptional. No generic count involving negative dimension is used.
+\item If $2a\le d<2a+c$, a nonexceptional pair has common kernel dimension $d-2a<c$, so there are no compatible last frames.
+\item If $d\ge2a+c$, a nonexceptional pair admits at most $p^{(d-2a)c}$ choices of new columns. They must be independent modulo the span of the old columns, or no left inverse annihilating the old columns exists. When independent, prescribing the values on these $2a+c$ columns leaves at most $p^{(d-2a-c)c}$ choices of rows.
+\end{itemize}
+Consequently on the nonexceptional part,
+\[
+ R\le(1-p^{a+c-d})^{-2}\le1+8p^{a+c-d}.
+\]
+Each row has mean one. Its mean absolute deviation from one is twice the positive deviation, hence at most $2(8p^{2ac+2a-d}+8p^{a+c-d})\le32p^{2\ell^2+2\ell-d}$. Symmetry and the absolute row-sum norm bound applied to $KK^*$ minus projection to constants show that on centered functions the norm of $K$ is at most the square root of this last bound.
+
+For independent fields the kernels tensor. Decompose each factor into constants and their orthogonal complement. On every summand except the all-constant one, at least one factor satisfies the centered estimate and the rest are contractions. Thus one takes the worst centered bound over fields, not a sum growing with the number of fields.
+
+\subsection{From local functions to a positive moment matrix}\label{momentproof}
+Let $\Omega_I$ be the local assignment space for the color set $I$. Subset functions pull back isometrically in $L^2(\Omega_I)$. Collect a polynomial of degree at most $\ell$ by the sets of colors used. Starting at the largest sets, split each function orthogonally into the \emph{linear sum} of functions on proper subsets and its orthogonal complement. Decompose the former in any way into subset functions and send them down to their smaller sets. Continuing downward leaves functions $f_I$ of conditional mean zero given any proper subset of $I$. This is an identity for evaluating the quadratic form: each local function is a linear combination of full assignment indicators of degree at most $|I|$, and an equality almost surely on $\Omega_I$ still holds when pulled back to any pairwise union used in the form. No joint distribution on all colors is needed.
+
+For distinct nested sets the cross term is zero. For incomparable $I,J$, condition on $I\cap J$ and use \sect{mix} with
+\[
+ d=r_U-|I\cap J|,\qquad a=|I\setminus J|,\qquad c=|J\setminus I|.
+\]
+Then $d\ge a+c+1$, and both conditional functions are centered. The exponent in the mixing estimate is negative by \eqref{B4}; thus base two gives a uniform estimate. Applying Cauchy--Schwarz over the common assignment yields
+\[
+ |L(f_If_J)|\le\eta\|f_I\|_2\|f_J\|_2,\qquad
+ \eta^2=32\,2^{2\ell^2+3\ell-r_U}.
+\]
+There are at most $s_0'=(b+1)^\ell$ index sets, by encoding a sorted list padded with zeros. Using $2uv\le u^2+v^2$, the quadratic form is bounded below by $(1-(s_0'-1)\eta)\sum_I\|f_I\|_2^2\ge0$ by \eqref{B4}. This proves positivity at level $\ell$; smaller moment matrices are principal submatrices.
+
+\lead{Transfer through graph operations} Take independent tables on disjoint components and set unused join-side variables to zero. For a strong product send each vertex variable to the product of its coordinate variables in independent tables. The degree in each coordinate is bounded by the original degree. Edges of a product have an adjacent pair somewhere, and the Boolean relations hold. The moment matrix is a pullback of the tensor product of coordinate moment matrices: one restricts indices and may repeat rows and columns, since the index map need not be injective. Positivity and entrywise nonnegativity persist. Objectives add on disjoint unions and multiply on products.
+
+Whenever such a table fills a clique partition of size $B'$, the objective equals $B'$. The matrix $[L(z_vz_w)]/B'$ is positive semidefinite, nonnegative, zero on edges and has trace one. Its entry sum is at least $B'$ by $L((\sum_v z_v)^2)\ge L(\sum_v z_v)^2$; equivalently each filled clique sum equals one in the moment inner product because $L((1-Z_C)^2)=0$. It certifies $\thp=B'$, and $\tht,\cf,\cc$ are squeezed to the same value. This applies at every power.
+
+\subsection{Many rounds with all clique inequalities}\label{sa}
+For $\SA_s$ use consistent distributions on sets of at most $s+1$ Boolean variables, respecting edge exclusion on every local event. Start with the box inequalities and $1-\sum_{v\in C}z_v\ge0$ for every clique $C$. Require their expectations to be nonnegative after multiplication by at most $s$ literals $z_v$ or $1-z_v$, expanding the linear factor term by term. Maximize the usual first-moment objective. We count rounds by this literal degree. This table is different from the positive semidefinite one.
+
+Use only the first copy in $B_b(Z)$, putting $M=m^{12}$, so $b=M^{t/3}$. For up to $\lfloor M/2\rfloor+1$ colors, in each of the $t$ coordinates independently assign their symbols uniformly without replacement from $[M]$. Select the resulting vertex in each color, and no other. Restrictions are consistent. Two selected colors are at distance $t$, which is divisible by no packet prime. Thus all pair exclusions hold and each color contributes one.
+
+\begin{lemma}[Conditional clique bound]\label{conditional}
+After fixing complete assignments for at most $s\le\lfloor M/2\rfloor$ colors, the conditional first-moment sum of any clique is at most one, for all sufficiently large $M$.
+\end{lemma}
+\begin{proof}
+Each remaining color is uniform on a box of side $r\ge M/2$ of unused symbols in each coordinate. If a clique contains an already selected point, all other possible selections in it have conditional mass zero. Otherwise consider only the remaining colors and possible bottom points in this box. If no bottom occurs twice the count is at most $r^t$.
+
+If a bottom point $x$ occurs in two colors, every bottom in the clique must be confusable with $x$, by choosing a different color at $x$. Moreover all repeated bottoms form a clique in the bottom graph. Its closed neighborhood at $x$ has size at most $t r^{t-1}$, because confusability requires agreement somewhere: full distance is forbidden. Write
+\[
+ \mathcal D_{\mathrm{pos}}=\{1\le d\le t:p\mid d\text{ for some }p\in P\},
+ \qquad |\mathcal D_{\mathrm{pos}}|\le kt/\min P<t/4.
+\]
+The real matrix $[\prod_{d\in\mathcal D_{\mathrm{pos}}}(d_H(x,y)-d)]_{x,y}$ is nonsingular diagonal when restricted to any bottom clique. On the whole box its rank is at most $2^t r^{|\mathcal D_{\mathrm{pos}}|}$ by expanding as in \eqref{B3}. Counting each distinct bottom once and then allowing $b-1$ extra occurrences at repeated bottoms bounds the colored count by
+\[
+ t r^{t-1}+(b-1)2^t r^{t/4}<r^t.
+\]
+Indeed after division by $r^t$ the terms are at most $2t/M$ and a constant depending on $t$ times $M^{t/3-3t/4}$. Division by $r^t$ converts the count to the conditional sum.
+\end{proof}
+
+For disjoint components and different positions of a product use independent copies of the local law. Again set unused join variables to zero and use products of indicators on product vertices. To check any literal product reveal complete assignments of all active colors used by its at most $s$ variables, at most $s$ colors in each copy. The literal product is now constant. Each pending summand in a clique constraint requires at most one further color per copy. The conditional marginals factor across positions, and every product clique lies inside the product of its projected cliques. The conditional first-moment sum on the clique is thus at most one by Lemma~\ref{conditional}; averaging gives the lifted inequality. Box constraints and local edge exclusions follow from the same construction. This argument works on arbitrarily long powers and the objectives multiply.
+
+\lead{Why this does not give many rounds of sums of squares} In the injection table let $Y$ count colors whose first symbol is a fixed one. Then $L(Y)=b/M>1$ and $L(Y^2)=L(Y)$ since no two can have the symbol. The centered variance is negative. A first-symbol class is not a clique. Conversely, putting a positive power of the final order in place of $\ell$ in the frame construction would make the exponent in the size of $U$ at least linear in that power. These are limitations of the two certificates, not a general impossibility theorem.
+
+\subsection{The first pair of graphs}\label{firstpair}
+Set $H_i=W(P\setminus\{p_i\};m,t)$ and
+\[
+ V=D_{r_Z}\vee B_b(Z)\vee U,\qquad
+ F_0=\bigsqcup_{i=1}^k(V\vee K_h),\qquad F_1=\bigsqcup_{i=1}^k(V\vee H_i).
+\]
+Eventually $b>h,r_Z$ and $r_U\le r_Z$. Merge the clique partitions on the sides of each join by index, padding with empty parts, to obtain $b$ cliques per component. Every packet field fits $V$ in dimension $r_Z$, since the two copies of $Z$ together cost at most $r_Z$ and their fit pulls back. At position $i$ the high component has the same rank bound in each packet field other than $p_i$, by \eqref{B3}.
+
+For $F_0$ use a single packet field at every power. For $F_1^n$ with $n<k$, a word of component indices omits some $i$, so use field $\F_{p_i}$ throughout that word. Different component words have no edges between them. Sum their independent-set bounds, and use $D_{r_Z}$ for the converse. This gives $\Theta(F_0)=kr_Z$ and $\alpha(F_j^n)=(kr_Z)^n$ for $n<k$. In the all-distinct order at length $k$, the diagonal in $\bx_{i=1}^k H_i$ has size $h$: a positive distance hitting one prime is rejected where that prime was omitted, and one hitting none is rejected everywhere. Thus $\alpha(F_1^k)\ge h$.
+
+At this stage both relaxation tables fill the $kb$ cliques on every power, and any preselected fields included as probes can be made tight. But a packet field still detects the low rank of $F_0$. Passing from a finite list to \emph{all} fields requires an additional branch.
+
+\section{Assembling connected pairs at every order}\label{assemble}
+\subsection{A five-cycle with independent twins}\label{twins}
+Use $T=C_5[D_2]$ in this and the next section, no longer the fixed type of \sect{cutoff}. Replace each vertex of $C_5$ by two nonadjacent vertices, joining fibers completely above cycle edges. The color of $(i,s)$ is $i+s\pmod5$ for $s=0,1$; this gives five cliques. Sending $(i,s)$ to $i$ in copy $s$ of $2C_5$ preserves distinct nonadjacency. Thus $\tht(T)\le2\sqrt5<5^{15/16}$, the strict comparison following from $20^8<5^{15}$.
+
+For a width-$d$ fit of $C_5$ in dimension $u$, the column spaces at adjacent vertices are both killed by the row map at a common nonneighbor. Their sum has dimension at most $u-d$, so their intersection has dimension at least $3d-u$. At a fixed vertex the intersections with its left and right neighbors are in direct sum: those two neighbor spaces intersect trivially by nonadjacency. Hence $2(3d-u)\le d$. The five edge coordinates with each vertex using its two incident coordinates give width two in dimension five. For $T$ combine the two independent twins at each vertex into a width-$2d$ block in a fit of the cycle. Consequently
+\begin{equation*}
+ \HF(C_5)=5/2,\qquad \HF(T)=5=\cc(T)\quad\text{over every field}.\eqn{B5}
+\end{equation*}
+
+\subsection{Bounding mixed branch words}\label{mixbranches}
+With the parameters of \sect{packets} define
+\[
+\begin{aligned}
+ C&=128k, & L&=b^C, & e&=\log_5(b^{C+1}),\\
+ Y_j&=LF_j, & W&=k(T^e), & X_j&=Y_j\vee W,\\
+ B&=Lkb, & \rho&=Lkr_Z, & R&=Lk h^{5/(8k)},\\
+ a&=4kR, & \lambda&=1/(8k).&&
+\end{aligned}
+\]
+The exponent $e$ is integral since $m$ is a power of five. The divisibility $16k\mid t$ ensures that $R$ and $a$ are integers. We have $a<B$ eventually. The $W$ branch has a partition into $B$ cliques and $\HF(W)=B$ over every field by \eqref{B5}, while $\tht(W)\le k b^{(C+1)15/16}$. The $Y_j$ branch has $B$ cliques filled by the certificates of \sect{moments}.
+
+Consider $Y_j^u\bx W^v$. If $j=0$ or $u<k$, partition the $Y_j$ positions by component words as before and fit each word in its own packet field, using a clique fit on $W$. The total independence number is at most $\rho^u B^v$. Independently theta gives the upper bound $B^u\tht(W)^v$. Their weighted geometric mean with weights $1-\lambda,\lambda$ assigns the following costs per position:
+\begin{equation*}
+\begin{aligned}
+ \rho^{1-\lambda}B^\lambda
+ &\le Lk h^{(1-\lambda)/(16k)+4\lambda}\le Lk h^{9/(16k)}<R,\\
+ B^{1-\lambda}\tht(W)^\lambda
+ &\le k b^{(C+1)(1-\lambda/16)}\le Lk.
+\end{aligned}\eqn{B6}
+\end{equation*}
+Indeed $(C+1)(1-\lambda/16)\le C$. This is precisely why many copies $L$ were used. We take two bounds on the \emph{same} independence number, not a pointwise geometric mean asserted to belong to $\Delta$. Partition $X_j^n$ by the choice of branch at each position. Discarding edges between parts and summing the binomial expansion gives $\alpha(X_0^n)\le(2R)^n$ for all $n$ and $\alpha(X_1^n)\le(2R)^n$ for $n<k$.
+
+For arbitrary $u$ in the high graph, choose in each component word an index $i$ occurring at most $u/k$ times. Field $\F_{p_i}$ fits the other components in dimension $r_Z$. At the exceptional positions use dimension $h$ for $H_i$ and still $r_Z\le h$ for $V$. The first bound grows by at most $h^{u/k}$, and so does the interpolated bound. Summing gives $\Theta(X_1)\le2R h^{1/k}$. In the all-distinct order at length $k$ every position admits $L$ disjoint choices of copy. The earlier diagonal code in each copy word yields $\alpha(X_1^k)\ge L^k h$.
+
+\subsection{A common branch defeating type interpolation}\label{strong}
+The ordinary pair needs nothing further before the final join. The strengthened pair must force a large value at a whole family of points even though a minimizing spectral point must remain small. Theorem Q provides a branch with these two properties. Use the fixed $Q,b_0,J_0$ from \sect{cutoff}. Set
+\[
+ z=\lfloor(\log_2 h)/J_0\rfloor,\quad \xi=1/(64k),\quad
+ D'=\left\lceil\frac{a2^{\lfloor\xi z\rfloor}}{b_0^z}\right\rceil,\qquad
+ E_h=D'Q^z,\quad X_j^+=X_j\vee E_h.
+\]
+Since $b_0^z\le |Q|^z\le h<a$, the clique count $B_E=D'b_0^z$ is between $a2^{\lfloor\xi z\rfloor}$ and twice that quantity. In particular $B_E<B$ eventually: $B_E/B\le8k h^{5/(8k)+\xi/J_0-4}$. Also $|E_h|\le2ah^2$. Every point in $\Izero$ or its pointwise closure takes value $B_E$ on this branch, by Theorem Q.
+
+For a fixed branch word $Y_j^u\bx W^v\bx E_h^w$ multiply each of the two preceding upper bounds by $B_E^w$. A third upper bound comes from one point $\sigma\in\Delta$ minimizing $Q$:
+\[
+ B^{u+v}(B_E 2^{-8z})^w.
+\]
+Take the geometric mean of the result of \eqref{B6} and this bound with weights $1-\xi,\xi$. When $j=0$ or $u<k$ the three per-position costs for $Y_j,W,E_h$ are respectively at most
+\[
+ Lk h^{9/(16k)+4\xi}\le R,\qquad Lk h^{4\xi}\le R/2,\qquad
+ B_E2^{-8\xi z}\le 2a\,2^{-7\xi z}\le R/2
+\]
+for sufficiently large $h$. The sum is still at most $2R$. For general $u$ in the high graph the extra factor is at most $h^{u/k}$ as before. We retain every code bound of \sect{mixbranches}, including the all-distinct lower bound. All three estimates were for the complete independence number of a fixed branch word. There is no requirement that different component words use the same field.
+
+\subsection{Mixed codes in a join with an edgeless graph}\label{wildcard}
+\begin{lemma}[Wildcard inequality]\label{wild}
+For $X\ne\varnothing$ and an integer $A\ge1$,
+\begin{equation*}
+ \Theta(D_A\vee X)=\max\{A,\Theta(X)\}.\eqn{B7}
+\end{equation*}
+At fixed $n$, if $\alpha(X^t)\le s^t$ for $1\le t\le n$ and $(1+s/A)^n\le2$, then $\alpha((D_A\vee X)^n)=A^n$.
+\end{lemma}
+\begin{proof}
+Fix an independent code in $(D_A\vee X)^n$. For $d\in[A]^n$ keep just words agreeing with $d$ at each of their own $D_A$ positions. Replace those positions by stars and call the resulting collection $\mathcal C_d$. The replacement is injective for this $d$, since each star can be filled back from $d$. Any two retained words are separated at a common $X$ position: shared $D_A$ letters agree, and different sides of the join are always confusable.
+
+Let $t(w)$ count nonstars and $r=\Theta(X)$. Concatenate $m$ members of $\mathcal C_d$ in any order. For each choice, fill all its $z$ stars in order from an optimal code in $X^z$. Different choices are already separated. For $0<r'<r$ there is a constant $c'>0$ with $\alpha(X^z)\ge c'(r')^z$ for every $z\ge0$, by convergence, including $z=0$. Thus
+\[
+ r^{mn}\ge\alpha(X^{mn})\ge c'\left(\sum_{w\in\mathcal C_d}(r')^{n-t(w)}\right)^m.
+\]
+Take $m$th roots, then increase $r'$ to $r$, to get $\sum_{w\in\mathcal C_d}r^{-t(w)}\le1$. Put $M=\max\{A,r\}$ and relax the weights to $M^{-t(w)}$. Each original word is retained by $A^{t(w)}$ choices of $d$ and contributes $(A/M)^{t(w)}\ge(A/M)^n$ to the sum over $d$. Since the sum is at most $A^n$, there are at most $M^n$ words. The two induced sides give the reverse capacity bound.
+
+For the finite claim charge $A^{-t(w)}$ at each $d$. If there is an all-star word it is alone. Otherwise fixing a set of $t$ nonstar positions leaves at most $s^t$ words. The total charge is at most $(1+s/A)^n-1\le1$. Summing over $d$ now counts each word exactly once, and $D_A^n$ attains $A^n$.
+\end{proof}
+
+One cannot use $\alpha(X)$ in place of $r$ in the infinite argument. The five words $(i,2i)$ modulo five in $C_5^2$ with no stars would have total charge $5/4$.
+
+\subsection{Final join, order and padding}\label{orders}
+Start with the two graphs
+\begin{equation*}
+ G_j=K_1\vee D_a\vee X_j,\qquad G_j^+=K_1\vee D_a\vee X_j^+\qquad(j=0,1).\eqn{B8}
+\end{equation*}
+The first $K_1$ is a new universal vertex. Within each pair the orders agree, and both graphs are connected. By \eqref{B7} the low capacity is $a$. On high short blocks use the finite lemma with $s=2R$ and $(1+1/(2k))^{k-1}<\exp(1/2)<2$. It follows in either pair that the short codes have size $a^n$ and
+\[
+ \frac{\alpha(G_1^k)^{1/k}}a\ge\frac{h^{3/(8k)}}{4k^2},\qquad
+ \Theta(G_1)\le\max\{a,2R h^{1/k}\}<B
+\]
+eventually, with the same formulas for the superscript $+$.
+
+It is useful to record which part of the construction supplies each lower bound. The low rank needed for a short-word \emph{upper} bound on $Y_j$ is compatible with the two distinct relaxation certificates on that branch.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Induced part & Quantity certified & Mechanism\\\midrule
+$D_a$ & $a^n$ code & all words on $[a]$\\
+$H_1,\ldots,H_k$ in $Y_1$ & $L^k h$ code at length $k$ & all-distinct order\\
+$U$ copies in $Y_j$ & moments and theta & dual frames\\
+$B_b(Z)$ copies in $Y_j$ & all-clique SA & sampling without replacement\\
+$W$ & all fields and widths & independent twins\\
+$E_h$ in the strengthened pair & the family $\Izero$ & transitive interpolation\\\bottomrule
+\end{tabular}
+\end{center}
+The $W$ branch and multiplicativity of $\HF$ provide a lower bound $B^n$ over every field and hence at every normalized width. The $Y_j$ branch provides that lower bound for both relaxation tables and for $\thp$, by Sections~\ref{momentproof} and~\ref{sa}. For the upper bounds merge cliques by index on each join and use product cliques. This proves the exact table through SA level $\lfloor m^{12}/2\rfloor$ at every power.
+
+For $f\in\Pcal$ we have $f(G_0)\ge Lkh^2$ (from the $Lk$ disjoint copies of $B_b(Z)$ in $Y_0$), eventually greater than $R_0a$. The high graph deletes edges only inside the original $K_h$ parts. Deleting their vertices leaves an induced graph of the low graph, so partitioning gives
+\[
+ f(G_0)\le f(G_1)\le f(G_0)+Lkh.
+\]
+This also holds for the strengthened pair. On that pair the extra branch alone ensures $f(G_0^+)/a\ge2^{\lfloor\xi z\rfloor}$ for every $f\in\Izero$.
+
+\lead{Actual order} There are $p^{r_U}-1$ choices of column and $p^{r_U-1}$ rows pairing to one. Thus
+\[
+ |U|=b\prod_{p\in P}(p^{r_U}-1)p^{r_U-1}\le bP_*^{2kr_U},
+ \qquad r_U\le3\ell\log_2 b
+\]
+for sufficiently large $b$ with fixed parameters. It is $r_U$, not $r_Z$, in this exponent. Set
+\[
+ D=2(C+1)+10+6k\ell\lceil\log_2 P_*\rceil,\qquad c=1/(12kD).
+\]
+We have $|V|=r_Z+2b^4+|U|$, $10^e\le b^{2(C+1)}$, and $|U|\le b^{1+6k\ell\lceil\log_2 P_*\rceil}$. Hence either construction satisfies
+\[
+ N_{\rm raw}\le1+a+k10^e+Lk(|V|+h)+2ah^2\le b^D=h^{4D}
+\]
+eventually. The slack absorbs constant factors uniformly over the finite choice of packets.
+
+\lead{Every sufficiently large order} Write $h_i=5^{it}$. Given $N$, choose the largest $i$ with $h_i^{4D}\le N$ and set $m=5^i$, $h=h_i$. This uses the monotone envelope, not a conjectured monotonicity of the raw orders after packet selection. Then
+\[
+ N^c<(5^t h)^{1/(3k)},\qquad N^{2/(tD)}<(5m)^8\le m^{12}/2
+\]
+for all large $N$. Since $3/(8k)>1/(3k)$, the capacity ratio exceeds both $R_0$ and $N^c$ eventually. Moreover $\lfloor\xi z\rfloor\ge(\xi/J_0)\log_2 h-1-\xi$, whereas $\log_2 N<4D(\log_2 h+t\log_2 5)$. Thus one may take $\epsilon_0=\xi/(8DJ_0)$.
+
+Join one $K_1$ at a time to reach order $N$. Retraction preserves power codes and spectral values. Fits pull back, new variables in the lower-bound tables can be set to zero, and universal vertices can be absorbed into the clique partition. The exact equalities and all strict margins survive. This completes the proof of Theorem B.
+
+\lead{A different depth tradeoff} If $k$ and the packets are fixed and $\ell=\lfloor\log_2 b\rfloor$, the unsimplified formula gives $r_U=O((\log b)^2)$ and $\log N_{\rm raw}=O((\log b)^2)$. Along this sequence the depth is $\Omega(\sqrt{\log N_{\rm raw}})$ and the separation is $\exp(\Omega(\sqrt{\log N_{\rm raw}}))$. This is not polynomial-round positivity.
+
+\section{Small witnesses without the large-order construction}\label{small}
+The following examples are nontransitive: they have universal vertices as well as nonadjacent pairs. They use neither packets nor long projection chains. The first exhibits a strict simultaneous gap on 75 vertices. The second matches an entire table on a pair of order 410, with a shorter prefix and fewer moment levels than Theorem B.
+
+\subsection{Two complementary building blocks}
+Let $S$ be the complement of the Schl\"afli graph, described explicitly as follows. Use vertices $a_i,b_i$ for $i\in\mathbb Z/6\mathbb Z$ and $c_{ij}=c_{ji}$ for the fifteen unordered pairs. Join $a_i$ to $b_j$ for $i\ne j$, join $a_i,b_i$ to every $c$ containing $i$, and join two $c$'s precisely for disjoint index sets. The adjacency matrix $A$ has row sum ten. To verify common neighbor counts, the following table gives the contributions from the two kinds of vertices, up to relabeling and exchanging $a,b$:
+\begin{center}
+\begin{tabular}{@{}lrrc@{}}\toprule
+Pair & $a,b$ neighbors & $c$ neighbors & Adjacent\\\midrule
+$a_0,a_1$ &4&1&no\\
+$a_0,b_0$ &0&5&no\\
+$a_0,b_1$ &0&1&yes\\
+$a_0,c_{01}$ &1&0&yes\\
+$a_0,c_{12}$ &2&3&no\\
+$c_{01},c_{02}$ &2&3&no\\
+$c_{01},c_{23}$ &0&1&yes\\\bottomrule
+\end{tabular}
+\end{center}
+Thus $A^2=5I-4A+5\all$ and the spectrum is $10^1,1^{20},(-5)^6$, using trace zero for the multiplicities on $\ones^\perp$. The integral fit $I-A$ has rank seven in characteristic zero; all eight-rowed minors vanish as integers and hence over every field. The matrix $M=I+(\all-I-A)/2$ is entrywise nonnegative with diagonal one and edge zeros. Its eigenvalues are $9,0,3$ on the three respective spaces, so $\thp(S)\ge9$.
+
+There is a nine-clique partition: use the six triples $(a_i,b_{i+1},c_{i,i+1})$ and the three triples of $c$'s with subscripts $(24,03,15)$, $(13,25,04)$ and $(02,35,14)$. Hence $Z'=S\vee D_7$ has independence number seven, normalized rank seven in every field at every width, and both theta numbers and clique covers equal to nine. The independent set is on the $D_7$ side, and the upper rank uses the same seven coordinates for both sides.
+
+The second block is $T$ of \sect{twins}. Its independence number is four, and the square code $(i,2i)$ modulo five with either twin independently in each coordinate gives twenty messages. Thus $\Theta(T)=\tht(T)=2\sqrt5$. The matrix
+\[
+ \left(I+\tfrac{\sqrt5-1}{2}A_{\overline{C_5}}\right)\otimes\all_2
+\]
+is positive semidefinite by the least eigenvalue $-(1+\sqrt5)/2$ of the pentagon, obtained by diagonalizing on the fifth roots of unity. It has diagonal one, edge zeros, nonnegative entries and row sum $2\sqrt5$. Also $\cf(T)=\cc(T)=5$ by \eqref{B5} and the fractional cover bound (or by uniform dual weight $1/2$ since the largest clique has size two).
+
+For either nonnegative matrix of order $n_0$ and row sum $w$, set $L(z_i)=w/n_0$ and $[L(z_iz_j)]=(w/n_0)M$. The Schur complement against the constant monomial is zero on constants and nonnegative on their orthogonal complement. These are level-one nonnegative moments. Conversely for any first-level solution of objective $b'>0$, the second moments divided by $b'$ have trace one and entry sum at least $b'$ by nonnegative variance. They bound the objective by $\tht$ and, in the nonnegative case, by $\thp$. These statements persist with the clique localizers of \sect{frames}.
+
+\subsection{A connected graph on 75 vertices}
+Set $P_0=Z'\sqcup4T$. For a component word with $u$ positions of $Z'$ and $v$ of $T$, rank bounds its code by $7^u5^v$ and theta by $9^u(2\sqrt5)^v$. Take the geometric mean before summing over component words. By the binomial theorem,
+\[
+ \begin{aligned}
+ \Theta(P_0)&\le U:=\sqrt{63}+4\sqrt{10\sqrt5}<26.854\\
+ &<9+8\sqrt5=\tht(P_0)<27=\inf_{\F}\HF(P_0).
+ \end{aligned}
+\]
+The graph $K_1\vee P_0$ is connected of order $1+34+40=75$, with exactly the same spectral and capacity values. Thus even the better of theta and all fractional field bounds need not be tight. Unlike $Q$, this example used different bounds on different components.
+
+\subsection{Two connected graphs on 410 vertices}
+Let
+\[
+ X=4P_0,\qquad Y=D_{103}\sqcup T,\qquad
+ L_0=K_7\vee D_{107}\vee X,\qquad L_1=K_1\vee Y\vee X.
+\]
+Here $L_0,L_1$ are graph names local to this example. The orders are $7+107+296=1+113+296=410$. Since $\alpha(X)=92$ and $\alpha(Y)=107$, both independence numbers are $107$. For each $n\ge1$ the following data are identical:
+\begin{center}
+\begin{tabular}{@{}lc@{}}\toprule
+Quantity on $L_i^n$ & Common value\\\midrule
+$\cf,\cc$ & $116^n$\\
+$\tht,\thp,\Las_1,\Las_1^+$ & $(36+32\sqrt5)^n$\\
+$\Fit_d^{\F},\HF$ for all $d\ge1$ and all $\F$ & $108^n$\\\bottomrule
+\end{tabular}
+\end{center}
+Indeed $X$ gives all lower bounds by additivity and multiplicativity of the fractional parameters and by the moment operations of \sect{momentproof}. For the theta lower bound use the moments on $S$ and $T$, with the $D_7$ side of each $Z'$ unused. For the upper bounds $Y$ has at most $103+5$ cliques and the same fixed-width rank upper bound, and $\tht(Y)=103+2\sqrt5<\tht(X)$. Merge cliques across joins, embed equal-width fits in the larger dimension, and use the maximum rule for theta. Tensoring these bounds and using the first-level comparison proves the table.
+
+By \eqref{B7}, retraction of universal vertices and spectral addition of constants,
+\[
+ \Theta(L_0)\le\max\{107,4U\}<107.416<107.472<\Theta(Y)=103+2\sqrt5\le\Theta(L_1).
+\]
+All comparisons follow, for example, by squaring the rational endpoints $2.236<\sqrt5<2.2361$, $\sqrt{63}<7.938$ and $\sqrt{10\sqrt5}<4.729$.
+
+\lead{The high graph also falls short of theta} Put $b_X=36+32\sqrt5=\tht(X)$. We have $2001\tht(Y)<2000b_X$. Replace each vertex of $X$ by 2000 independent twins and each vertex of $Y$ by 2001, and join the two resulting graphs. Each side maps in the preorder to the corresponding number of disjoint copies by using the twin index. Hence the new join has theta at most $2000b_X$.
+
+Analyze a code of length $n$ in $X\vee Y$ after retraction. Each word with at least $\epsilon n$ positions from $Y$ lifts to at least $2000^n(2001/2000)^{\epsilon n}$ mutually independent words, and distinct original words remain separated under every lift. The number of such original words is therefore at most $[b_X(2000/2001)^\epsilon]^n$. For the remaining words, fixing the $j$ positions in $Y$ and their letters leaves at most $(4U)^{n-j}$ possibilities. For $0<t<1$ we get
+\[
+ \sum_{j<\epsilon n}\binom nj|Y|^j(4U)^{n-j}\le[t^{-\epsilon}(4U+t|Y|)]^n.
+\]
+First choose $t$ small since $4U<b_X$, then $\epsilon>0$ small. Both exponential bases are strictly below $b_X$; adding the bounds and taking roots proves $\Theta(L_1)<b_X$. This small pair promises equality of the first independence numbers and the first moment levels only; arbitrary fixed depths require a different construction.
+
+\section{Effective compactness and common budgets}\label{effective}
+\subsection{Which direction is effective?}
+Enumerate finite graphs by adjacency matrices, identifying isomorphisms by finite search. A computable real value has rational approximations within $2^{-j}$ on request $j$; for a computable graph function the procedure is uniform in the graph. A name for a spectral point provides such approximations coordinate by coordinate. We use $\log$ for natural logarithms unless a base is indicated. A function is uniformly right computably enumerable (right-c.e.) if a uniform decreasing rational sequence converges to its value at each input, and left-c.e. means the analogous increasing approximation.
+
+For any rational $t\ge0$, the strict inequality $\Theta(G)>t$ is semidecidable by searching for $\alpha(G^n)>t^n$. A fixed block is a finite search. Thus capacity is uniformly left-c.e.; computability is equivalent to uniform semidecision of the strict upper inequalities $\Theta(G)<t$, by interleaving the two searches to any prescribed precision. It would not automatically decide equality. Restricting the threshold to powers of two would not circumvent the strict comparison problem: for positive integers $a,b$ choose $2^m>a$ and use
+\[
+ \Theta(D_{2^m-a}\sqcup bG)=2^m-a+b\Theta(G).
+\]
+Comparison with $2^m$ is exactly comparison of $\Theta(G)$ with $a/b$.
+
+The spectrum is an effectively closed subset of $\prod_G[0,|G|]$: all normalizations, product and sum identities, and finite-map monotonicity constraints are enumerable closed rational polynomial conditions. We use \emph{effective compactness} in the upper-information sense: disjointness from a rational closed box in finitely many coordinates is semidecidable. Indeed, compactness gives a finite inconsistent subsystem if the intersection is empty, and real closed field quantifier elimination decides each finite test. The same reasoning semidecides coverage by a finite union of rational open cylinders, and hence by an enumerated open set through search for a finite subcover. This does not provide a point of the spectrum in a given open box. In particular the minimum over a finite truncation of the axioms gives a \emph{lower} bound for the minimum over the full spectrum.
+
+Call $\{f:f(G_i)<t_i,\ 1\le i\le s\}$ a finite open upper box; the adjective upper refers to the bounds, not to an upward-closed set. For a box $B$ write $\overline B$ for the closed inequalities with the same endpoints in the ambient product, before restriction to $\Delta$. We say $B$ is hit if $\Delta\cap B\ne\varnothing$. Let $\Delta_{\min}$ be the set of minimal spectral points in pointwise order, not a set of common minimizers on all graphs.
+
+\begin{theorem}[Uniform selection criterion]\label{select}
+The following are equivalent:
+\begin{enumerate}
+\item $\Theta$ is uniformly computable on finite graphs.
+\item Hitting of finite rational open upper boxes is uniformly semidecidable.
+\item There is a uniformly computable sequence of minimal spectral points dense in $\Delta_{\min}$.
+\item There is a uniformly computable sequence $(f_j)$ in $\Delta$ with $\inf_j f_j(G)=\Theta(G)$ for every graph $G$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{(i) to (ii).} Reject nonpositive upper thresholds in the sense of never certifying a hit, and discard vacuous coordinates. For positive rational thresholds choose an integer $q_n$ making each $q_n/t_i^n$ an integer. Put
+\[
+ L_n=\bigsqcup_i(q_n/t_i^n)G_i^n,\qquad
+ \frac{\Theta(L_n)}{q_n}=\min_{f\in\Delta}\sum_i(f(G_i)/t_i)^n.
+\]
+The box is hit exactly if some $n$ makes this value less than one. A common interior point works eventually; conversely a sum below one forces all terms below one for the very same point. This is a strict test, semidecidable under (i).
+
+\emph{(ii) to (iii).} Enumerate certified hit boxes, and construct one minimal point in each, in parallel. Starting with such a box $B$, revisit all graph coordinates $H$ to arbitrarily high precision $j$. Search for a box $B'$ obtained by strictly shrinking \emph{all} old endpoints to rationals $v_i$, and rationals $l<u$, $u-l<2^{-j}$, such that
+\begin{equation*}
+ \begin{aligned}
+ \Delta\cap B'\cap\{f:f(H)<u\}&\ne\varnothing,\\
+ \Delta\cap\overline B'\cap\{f:f(H)\le l\}&=\varnothing.
+ \end{aligned}\eqn{C1}
+\end{equation*}
+These two requirements are semidecidable by (ii) and effective compactness, respectively. For existence bracket $\inf_{\Delta\cap B} f(H)$ strictly by $l,u$ (allowing $l<0$), choose a point below $u$ in the old box and slightly shrink the endpoints around it. The closed shrunken conditions imply the old strict ones. Now replace $B$ by $B'\cap\{f:f(H)<u\}$; at a repeated coordinate use $\min(v_H,u)$ rather than overwriting $v_H$.
+
+The successive closed boxes intersected with $\Delta$ are nonempty and nested. Their intersection is a singleton, by the effective coordinate brackets. Its member is computable uniformly from the starting box and lies in the original open box. Any smaller spectral point would satisfy every closed upper constraint too, proving minimality. To see density, let $f$ be minimal and $U$ a relative neighborhood. Use open upper boxes bounding the first $n$ coordinates just above those of $f$ by errors tending to zero. If none were contained in $U$ relative to $\Delta$, a convergent subsequence outside an open neighborhood of $f$ contained in $U$ would limit to a different point below $f$. Thus one such box is contained in $U$, as needed.
+
+\emph{(iii) to (iv).} Every hit upper box contains a minimal point. Start at a point inside, take its compact lower set in $\Delta$, and successively minimize each coordinate over the remaining compact set. The nested intersection is a singleton minimal in the whole spectrum and remains in the box. Apply density to $f(G)<\Theta(G)+\epsilon$.
+
+\emph{(iv) to (i).} Dovetail upper estimates from the sequence and lower estimates from finite codes. Their gap becomes arbitrarily small at each input.
+\end{proof}
+
+A hit rational open upper box without any computable spectral point would disprove computability. This is a sufficient obstruction; the theorem does not say that such a box must exist if uniform computability fails.
+
+\subsection{When do simultaneous upper bounds extend?}\label{budgets}
+\begin{theorem}[Mixed-code criterion]\label{extension}
+For a finite or countable family of nonempty graphs $H_i$ and positive real numbers $u_i$,
+\begin{equation*}
+ \exists f\in\Delta\ \forall i\quad f(H_i)\le u_i
+ \quad\Longleftrightarrow\quad
+ \forall\,\mathbf n\in\NN^{(I)}\quad
+ \alpha\left(\mathop{\boxtimes}_{i} H_i^{n_i}\right)\le\prod_i u_i^{n_i}.\eqn{C2}
+\end{equation*}
+Here exponents are nonnegative with finite support. The statement is about upper bounds, not interpolation of exact prescribed values.
+\end{theorem}
+\begin{proof}
+Necessity is monotonicity and multiplication. By compactness it suffices to extend every finite list of $s$ constraints. If impossible, $\min_f\max_i f(H_i)/u_i>1$, by compactness and continuity. Increase the endpoints slightly to rationals $v_i>u_i$ preserving this strict separation. Choose $n$ so large that $\min_f\sum_i(f(H_i)/v_i)^n>s$. Form $L_n$ as in Theorem~\ref{select}, now with graphs $H_i$ and denominators $v_i^n$. Then $\Theta(L_n)>s q_n$. But $L_n^m$ decomposes by copy words into mixed products. Applying the assumed code bounds word by word gives
+\[
+ \alpha(L_n^m)\le\left(\sum_i(q_n/v_i^n)u_i^n\right)^m\le(sq_n)^m,
+\]
+contradicting the capacity inequality.
+\end{proof}
+
+Scaling all budgets by a common factor in \eqref{C2} gives the finite-list minimax formula, with $|\mathbf n|=\sum n_i$:
+\[
+ \min_{f\in\Delta}\max_i\frac{f(H_i)}{u_i}
+ =\sup_{|\mathbf n|>0}\left(
+ \frac{\alpha(\mathop{\boxtimes}_i H_i^{n_i})}{\prod_i u_i^{n_i}}\right)^{1/|\mathbf n|}.
+\]
+An open upper box is hit when this right side is strictly below one: the strict margin must be uniform on the exponential scale. Mere strict estimates that depend on the word do not justify passing a strict inequality through a supremum. For rational inputs the right side can be enumerated from below. A closed budget that fails has a finite witness, namely one mixed code violating it.
+
+\lead{Minimal right-c.e. points} A uniformly right-c.e. minimal point $f$ is computable. For rational $0<t<f(H)$ impose the upper budgets $f(G)$ at all nonempty graphs and the extra budget $t$ at $H$. Minimality excludes an extension. A finite strict violation from \eqref{C2} will eventually be verified even using decreasing rational upper approximations in place of $f(G)$. If $t\ge f(H)$ no such violation is possible. This semidecides strict lower bounds as well. Without minimality the argument need not work.
+
+\lead{One extension for the signed costs} At $s=3/4$ enumerate all finite signed Gram fits with algebraic real and imaginary parts. The diagonal, zero and row-norm tests are exact, and the costs are real algebraic. Every finite mixed product satisfies the required bound by tensoring the decompositions in \eqref{Q2}. Thus there exists a \emph{single} $f\in\Delta$ simultaneously below all these costs. For arbitrary real or complex data at fixed dimensions, if a cost strictly below a rational threshold is attainable, the corresponding finite semialgebraic conditions have a real algebraic solution by real closed field transfer. One may therefore take the infimum over all such data at every graph. The resulting common lower set of spectral points is nonempty and effectively closed. At $Q$ it lies below $b_0/256$, by the explicit signed fit pulled back from two copies of $Z_0$. This is neither a proof that the cost infimum is a spectral point nor a computable selection from that closed set.
+
+\subsection{What a finite catalyst measures}\label{catalyst}
+For a nonempty graph $G$ one has
+\begin{equation*}
+ \inf\left\{M^{1/n}: n,M\ge1,\ H\ne\varnothing,\quad
+ G^n\bx H\pr D_M\bx H\right\}=\cf(G),\eqn{C3}
+\end{equation*}
+where $n,M$ are integers. Indeed, applying $\cf$ and cancelling $\cf(H)>0$ gives the lower bound. An empty catalyst would make the condition vacuous. For the reverse direction no catalyst is necessary. The optimal fractional cover of $G^n$ has weight $w=\cf(G)^n$. Sample cliques independently from its weights normalized by $w$. After $M=\lceil w(1+n\log |G|)\rceil$ samples the expected number of uncovered vertices is at most $|G|^n\exp(-M/w)<1$. Assign each vertex to a covering clique, obtaining $G^n\pr D_M$, and take roots. This proof also shows $f(G)\le\cf(G)$ for every $f\in\Delta$.
+
+The direction in \eqref{C3} measures the cost of mapping to an edgeless graph, not the size of a code extracted from $G$. Already $C_5$ gives $5/2>\sqrt5$: assign weight $1/2$ to each edge in the primal and to each vertex in the dual. On the pairs of Theorem B even adding this search at all powers gives no distinguishing information. Conversely, at a fixed block a sufficiently high Boolean moment level recovers the true independence number. At degree equal to the number of variables, full assignment indicators have nonnegative expectations by idempotence, sum to one, and vanish on infeasible assignments. This gives an actual distribution but no bound on the unexamined block lengths.
+
+\section{Minimax transfer and computable names}\label{minimax}
+\subsection{One point versus a different choice on each orbit}
+Let $\mathcal D\subseteq\Delta$ be any nonempty family. Let $\Ical$ consist of it and all expressions obtained from it by finitely many \emph{rational} type interpolations, without taking topological closure. Write $E(H)=\inf_{f\in\Ical}f(H)$. On a transitive graph $J$, $E(J)=\inf_{f\in\mathcal D}f(J)$ by exact geometric interpolation. The next statement allows choices of probes that need not be enumerable.
+
+\begin{theorem}[Orbit bound for an interpolation envelope]\label{envelope}
+With the notation for $G,F,d,n,N$ and $M_n$ from \sect{orbitestimate},
+\begin{equation*}
+ M_n(E)^{1/N}\le E(G)\le\big((N+1)^d M_n(E)\big)^{1/n}.\eqn{C5}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+The left inequality holds pointwise before the infimum. For the other one fix $m\ge1$ and let $B_b$ in this proof denote the graph of a type $b$ in $G^{mn}$, not a two-copy truncation. Every $B_b$ is transitive. In the finite-dimensional space indexed by these types the closure of the vectors $(\log f(B_b))_b$ for $f\in\Ical$ is precisely the closed convex hull of the vectors from $\mathcal D$, by \sect{interp} and density of rational convex combinations. It is compact since all coordinates lie between zero and $mn\log|G|$. It follows that
+\begin{equation*}
+ \inf_{f\in\Ical}\max_b\log f(B_b)=
+ \max_{\lambda\in\mathcal S}\inf_{f\in\mathcal D}\sum_b\lambda_b\log f(B_b),\eqn{C6}
+\end{equation*}
+where $\mathcal S$ is the probability simplex on the types. Indeed the inequality from right to left is immediate. For any $c$ below the left side, the compact convex hull is disjoint from the closed orthant $x_b\le c$ for all $b$. Strict separation gives a functional bounded above on that orthant, hence with nonnegative coefficients, which normalize to a probability vector. Its infimum on the hull is greater than $c$. Increasing $c$ and using compactness of the simplex proves the equality. The inner infimum is uniformly Lipschitz in $\lambda$ by the coordinate bounds, so it suffices to bound rational choices.
+
+Take $\lambda_b=r_b/r$ with nonnegative integers $r_b$ summing to $r\ge1$. The product $\mathop{\boxtimes}_b B_b^{r_b}$ consists of words with total count $c=\sum_b r_b b$, padded with count zero at the universal letter. Start with $a_i=\lceil c_i/(mr)\rceil+2$ and fill to total $N$. A common suffix embeds this product in the type of count $mr a$ in $F^{mrN}$. Within this transitive type the subgraph $T_a^{mr}$ has fraction at least $(N+1)^{-dmr}$ by the factorial argument of \sect{orbitestimate}. Lemma~\ref{translate} therefore gives for \emph{every} $f$,
+\[
+ \prod_b f(B_b)^{r_b}\le (N+1)^{dmr} f(Q_a)^{mr}.
+\]
+With the denominator fixed, $a$ depends on the distribution, not the spectral point. Take logs, divide by $r$, and take the infimum over $\mathcal D$. The right side of \eqref{C6} is at most $m\log((N+1)^d M_n(E))$. Finally $f(G)^{mn}\le(mn+1)^d\max_b f(B_b)$ by partition into types. Take the infimum over $\Ical$, then $m$th roots and $m\to\infty$, proving \eqref{C5}.
+\end{proof}
+
+Thus $E=\Theta$ everywhere if and only if $\inf_{f\in\mathcal D}f(Q_a)=\Theta(Q_a)$ on all these connected Cayley coordinates. For the reverse implication use the common error factor in \eqref{C4} and \eqref{C5}. In fact if $E(G)>\Theta(G)$, at any maximizing orbit $Q_a$ for $M_n(E)$ one has
+\[
+ \frac{\inf_{f\in\mathcal D}f(Q_a)}{\Theta(Q_a)}\ge
+ \frac{(E(G)/\Theta(G))^n}{(N+1)^d\Theta(G)^{3d}}.
+\]
+A fixed gap is amplified for large $n$. A minimax exchange on the original, possibly nonconvex probe family would not justify this conclusion.
+
+\begin{corollary}[A single-coordinate obstruction]\label{single}
+The following existence statements are equivalent:
+\begin{enumerate}
+\item A finite rational open upper box is hit by $\Delta$ but has no computable spectral point.
+\item Some connected alternating-group Cayley coordinate $Q_a$ above satisfies $\Theta(Q_a)<\inf_{f\ {\rm computable}} f(Q_a)$, the infimum taken over computable spectral points.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Take $\mathcal D$ to be all computable spectral points. It contains theta, computable by real closed field decision on its bounded semidefinite program, and is closed under rational type interpolation by \sect{interp}. No enumeration of this family is required. Given (i), form $L_n$ of Theorem~\ref{select} with $\Theta(L_n)<q_n$. Every computable spectral point fails at least one strict coordinate test and therefore takes value at least $q_n$ on $L_n$. The orbit gap implication gives (ii). Conversely insert a rational threshold strictly in the gap.
+\end{proof}
+
+Neither existence statement has been proved here. Even pointwise approximation on every orbit by some computable spectral points would not supply the \emph{uniform sequence} in Theorem~\ref{select}.
+
+\subsection{Which upper boxes have we separated?}\label{boxes}
+Take $R_0\ge2$ and sufficiently large order in Theorem B. The box $\mathcal B=\{f:f(G_0)<2a\}$ is hit and excludes $\tht$, every $\HF$, $\cf$ and the chosen finite probe list. It does not exclude $\Izero$. Choose a packet prime $p$, take $f=\Ha^{\F_p}$, $g=\tht$ and interpolate with $t=\lambda$ of \sect{mixbranches}. In the low graph this one packet field works for all $Y_0$ components. Thus \eqref{B6} and the upper estimate by the geometric mean give $p_t(Y_0)\le R$ and $p_t(W)\le Lk$. After universal retraction and partition,
+\[
+ p_t(G_0)\le a+R+Lk\le a+2R=(1+1/(2k))a<2a.
+\]
+Over a fixed finite field, enumeration of widths and fits gives uniform upper approximations. Since theta is computable and $\lambda$ is rational, the resulting spectral point is right-c.e. by \sect{interp}. This does not prove it minimal or computable.
+
+In contrast, $\mathcal B^+=\{f:f(G_0^+)<2a\}$ is hit but excludes even the pointwise closure of $\Izero$, by the $E_h$ branch. The simpler constraint $f(Q)<b_0/2$ also excludes this closure, and includes every common extension of the signed costs of \sect{budgets}. Equation~\eqref{C7} gives an orbit version. The quantifier ``all fields'' is not the quantifier ``all computable spectral points.''
+
+\subsection{Two barriers to uniform path decoding}\label{PA}
+A possible obstruction would force every name of a point in a hit box to compute a path through a computable binary tree with no computable infinite path. Here a binary tree is a prefix-closed set of finite bit strings, with computable membership. A path is an infinite sequence all of whose prefixes belong to the tree. This includes proposals using paths encoding complete consistent extensions of Peano arithmetic (PA). We distinguish a decoder acting on points from one allowed to depend on the particular name.
+
+\begin{proposition}[Extensional decoding]\label{extensional}
+An extensional Type-2 computable map from all spectral points in a hit rational open upper box to Cantor space is constant, and its constant output is computable.
+\end{proposition}
+\begin{proof}
+Use the countable product of fast rational Cauchy names: a query $(H,j)$ returns a rational within $2^{-j}$ of $f(H)$. Extensional means that every name of the same point gives the same output sequence. For each point one may choose a name with strict errors in every answer. A computation of a finite output prefix reads finitely many answers, which remain admissible in a relative neighborhood. Every point there has a name extending those answers. Extensionality therefore gives continuity for the pointwise topology.
+
+The domain is path connected: $t\mapsto p_t(f,g)$ stays in the upper box and is continuous (by the homeomorphism $f\mapsto(\log f(Q_a))_{Q_a}$ of \sect{interp}, in which this is a line segment). Every continuous map from a path-connected space to Cantor space is constant, since two different bit values give a separation.
+
+Nonuniformly fix a rational upper box $B'$ with all endpoints strictly shrunk from the given ones and $K=\Delta\cap\overline{B'}$ nonempty. Such a choice exists by any interior witness, and $K$ is effectively compact. For each output bit, enumerate finite consistent answer transcripts ending in zero and those ending in one. Each transcript yields an open cylinder by requiring strict error for the queried answers. Any point in the cylinder has a name extending the transcript. Conversely strict-error names exist everywhere, so these two enumerations cover $K$. Semidecide in parallel coverage of $K$ by either family separately. Exactly one succeeds by constancy, nonemptiness and compactness. The fixed choice of inner box can be hardwired in this bit algorithm; no uniform procedure to find it is claimed.
+\end{proof}
+
+\begin{proposition}[Finite transitive coordinates, even without extensionality]\label{finitecoord}
+Suppose a decoder may depend on the name but can query only a fixed finite set of nonempty vertex-transitive graphs, to arbitrary precisions. It cannot output a path in a fixed computable tree with no computable path on every name of every point in a hit rational open upper box.
+\end{proposition}
+\begin{proof}
+Use a hit inner closed box $K=\Delta\cap\overline{B'}$ as above. For the queried graphs $J_1,\ldots,J_m$, project to
+\[
+ K_m=\{(\log f(J_i))_{i=1}^m:f\in K\}\subseteq\RR^m.
+\]
+This is nonempty, effectively compact and convex. Effective compactness follows by pulling enumerated open covers back under the computable logarithmic coordinates; convexity follows from exact interpolation on the $J_i$ and the upper-bound direction on $B'$.
+
+Any such finite-dimensional convex compact set with this upper information has a computable vector, nonuniformly. Fix its affine dimension $r$ and choose $r$ coordinate projections that together are injective on its affine hull, by a nonzero maximal minor of a basis of the direction space. The image spans $\RR^r$ affinely and contains a full-dimensional simplex, hence contains a rational vector. Fix one. Its inverse image in $K_m$ is a nonempty effectively compact singleton, since the projection uses only coordinates and the fixed values are rational. Search at each precision for a small rational open box covering that singleton. This computes its vector $x^*$; for $r=0$ the original set is already a singleton.
+
+Choose $f^*\in\Delta\cap\overline{B'}$ realizing $x^*$. Exponentiating the computable vector gives computable names for the $m$ queried values $f^*(J_i)$. Extend these to a full product name of $f^*$ by choosing any valid Cauchy names for its other coordinates, which need not be computable. This is a valid input since each coordinate name is independent in the representation. The decoder on that name uses only the computable portion, so its output can be simulated by a computable procedure. This contradicts the tree requirement. The argument has not computed $f^*$ itself.
+\end{proof}
+
+Neither argument treats arbitrary name-dependent decoding with an unbounded set of coordinates, or rules out pointwise PA degree. Infinite-dimensional effective closedness and convexity alone do not ensure a computable point. For example, for disjoint computably enumerable, recursively inseparable sets $U,V$ impose $x_i=0$ on $U$ and $x_i=1$ on $V$ in $[0,1]^{\NN}$. Such sets can be obtained by putting $i$ into $U$ or $V$ when machine $i$ on $i$ outputs $0$ or $1$, respectively: a total binary separator equal to one on $U$ and zero on $V$ contradicts its own index. The resulting closed convex set is nonempty and effectively closed, but approximations to a computable member within $1/4$ would separate the sets. This abstract example has not been embedded in the graph spectrum.
+
+\subsection{Positive restrictions and a failed sufficient condition}\label{restrictions}
+Theta is a computable \emph{minimal} point of the full spectrum. If $f\le\tht$, the diagonal code and the transitive complement identity yield, for every nonempty transitive $J$,
+\[
+ |J|\le f(J)f(\bar J)\le\tht(J)\tht(\bar J)=|J|.
+\]
+Both factors are positive, so $f(J)=\tht(J)$. The orbit coordinates then imply equality everywhere by \eqref{C4}.
+
+On the class generated under $\sqcup,\bx$ by self-complementary vertex-transitive graphs and graphs with $\alpha=\cc$, theta is the least restriction of a spectral point. Indeed a self-complementary graph of the stated kind has a square diagonal code of size $|J|$ and theta $\sqrt{|J|}$. In the other base class the sandwich is exact. Closure follows by taking products of equal-length codes and, for disjoint union, summing over all component words; equivalently duality implies supermultiplicativity and superadditivity of capacity. Theta remains an upper bound throughout. This gives a constant computable sequence on the restricted class, not density in the full spectrum. For the intervals of \sect{positive} with one base prime, the common fractional field rank instead has a computable least restriction by \eqref{P2}. This does not assert its computability on all graphs.
+
+There is a tempting sufficient condition: suppose every orbit graph satisfied $\Theta=\min(\tht,\inf_\F\HF)$. The right side is uniformly right-c.e. For fixed width and ambient dimension, existence of a fit is expressed by finitely many integer polynomial equations. A solution in any field gives a solution in its algebraic closure, hence in the algebraic closure of the prime field of that characteristic by the transfer principle for algebraically closed fields. Enumerate solutions over algebraic numbers and all finite extensions of prime fields, as well as widths and dimensions. These upper approximations and the lower code search would compute orbit capacities, hence all graph capacities by \eqref{C4}. The explicit coordinate in \eqref{C7} disproves the sufficient condition, not the computability conclusion.
+
+\clearpage
+\section{Scope of the separations}\label{scope}
+Figure~\ref{map} summarizes what is and is not preserved across the constructions. In Theorem Q signs must be retained through the product, and a rank inequality must hold before the type is chosen. In Theorem B one may change fields between disjoint component words but not between positions within a word. In \eqref{C5} the obstacle is reversed: different orbits may use different probes, yet the conclusion on the original graph needs a single point. Convexification on transitive coordinates supplies exactly this change of quantifiers.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[pane,minimum width=14.55cm,minimum height=1.18cm] (general) at (0,0)
+ {\fighead{General inequalities}\\$\alpha\le\Theta=\min_{f\in\Delta}f\le f_0\le\cf\le\cc\quad(f_0\in\Delta)$\qquad $\alpha\le\thp\le\tht$};
+\node[teal,minimum width=14.55cm,minimum height=1.37cm] (cut) at (0,-1.93)
+ {\fighead{One connected transitive graph $Q$}\\$\Theta(Q)<b_0/256$\qquad$\thp(Q)=\tht(Q)=\HF(Q)=\cf(Q)=\cc(Q)=b_0$\\every field $\F$\quad $\vert$\quad $f(Q)=b_0$ for every $f\in\Izero$};
+\draw[flow] (general)--(cut);
+\node[pane,minimum width=4.64cm,minimum height=2.26cm] (dist) at (-4.95,-4.38)
+ {\fighead{Exact intervals}\\(P1)--(P2)\\$\alpha(H^n)=R^n$\\$\Theta(H)=\Ha^{\F_p}(H)$};
+\node[pane,minimum width=4.64cm,minimum height=2.26cm] (proj) at (0,-4.38)
+ {\fighead{Assisted test (P3)}\\$\Theta(M_*)<5b_*/16$\\$\projcap(M_*)\ge b_*$\\different graph};
+\node[pane,minimum width=4.64cm,minimum height=2.26cm] (pairs) at (4.95,-4.38)
+ {\fighead{Matched pairs $G_j^+$}\\$\Theta(G_0^+)=a$\\$\inf_{f\in\Izero} f(G_0^+)\ge aN^{\epsilon_0}$\\polynomial-round SA};
+\draw[flow] (cut)--(proj);\draw[flow] (pairs.north |- cut.south)--(pairs.north);
+\draw[flow] (dist.east)--(proj.west);
+\node[rust,minimum width=14.55cm,minimum height=1.17cm] at (0,-6.53)
+ {\fighead{Open questions}\\$O_p$ on $Q$\qquad polynomial-round SOS\qquad general abelian graphs\qquad computability of $\Theta$};
+\end{tikzpicture}
+\caption{Where the bounds agree and where they separate. The arrows to (P3) indicate its two ingredients. Schrijver's number is displayed as a block bound, not placed above capacity in the general chain.}\label{map}
+\end{figure}
+
+\lead{Amplification with exact values} Theorem Q also yields arbitrarily large ratios at a common integer cutoff, not only the factor 256. For $j\ge1$,
+\[
+ \Theta(Q^j)<256^{-j}b_0^j,\qquad
+ \thp(Q^j)=\tht(Q^j)=\Fit_d^{\F}(Q^j)=\HF(Q^j)=\cf(Q^j)=\cc(Q^j)=b_0^j
+\]
+for all widths and fields. Indeed the theta witness and clique partition tensor, while fractional rank and each member of $\Izero$ are multiplicative. The power remains connected by changing one coordinate at a time and remains transitive under independent automorphisms. Applying \sect{cosets} to that power realizes these exact values on a single alternating group, rather than just on a direct product of groups. The fixed-count family in \eqref{C4} has a separate purpose: its coordinates recover arbitrary graphs to a uniform error bound.
+
+\lead{Open boundaries} The binary intervals do not cover arbitrary abelian Cayley graphs or circulants, and the difference-one examples do not classify all graphs with $\cc-\alpha=1$. We do not obtain polynomial-round sums of squares, a same-graph comparison with $O_p(Q)$, or a hit spectral upper box devoid of computable points. General graph capacity computability is open here. The distinct channel problems of computing $C_0$ and deciding $\mathsf{Pos}_C$ (whether some block transmits two zero-error classical messages) are likewise not settled by the graph results.
+
+\clearpage
+\section*{Finite checks and reproducibility}
+\markboth{Finite checks and reproducibility}{}
+\noindent The accompanying \texttt{verify.py} uses integer and rational arithmetic. It enumerates small instances where a hypothesis can be removed and a proposed proof step can be tested directly. Representative checks are listed below.
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Argument & Finite test\\\midrule
+Ray system & 519 bases, 1,048 lines, all pairs and all 512 projection steps\\
+Distance estimate & low-weight recurrence and exact binomial tail at $d=65{,}536$\\
+Cayley transfers & both relations on every ordered pair of elements of $\Alt_6$\\
+Modular selectors & Walsh ranks at $q=3,5,9$ and a shortened distance code\\
+Assisted test & signed block Gram identity for two noncommuting bases\\
+Relaxations & 496 binary frames and conditional colored-clique maxima\\
+Joins and small graphs & 15,862 codes in a join square and both graphs of order 410\\\bottomrule
+\end{tabular}
+\end{center}
+For example, in the colored-clique test the alphabet starts with five symbols, there are six colors, and the bottom graph has distance two on triples. After zero, one, two and three color assignments the exact maximum colored counts in the remaining boxes are $125,64,27,12$, against box volumes $125,64,27,8$. The fourth comparison detects an invalid extra conditioning round in this instance. The program also checks deliberately altered claims against fixed witnesses. These tests do not replace the quantified proofs, particularly for arbitrary characteristics or computable names.
+
+\begin{thebibliography}{10}
+\bibitem{AL} Noga Alon and Eyal Lubetzky.
+The Shannon capacity of a graph and the independence numbers of its powers.
+\emph{IEEE Transactions on Information Theory} \textbf{52}(5), 2172--2176 (2006). \texttt{arXiv:cs/0608021}.
+
+\bibitem{BC} Boris Bukh and Christopher Cox.
+On a fractional version of Haemers' bound.
+\emph{IEEE Transactions on Information Theory} \textbf{65}(6), 3340--3348 (2019).
+
+\bibitem{CC} Siwei Chen, Siqi Chen, Ziheng Liang, Shangqing Mao, and Junqi Zuoning.
+Shannon Capacity of Finite Graphs: From Finite Codes to Product Laws.
+\texttt{arXiv:2612.24294} (2026).
+
+\bibitem{DSW} Runyao Duan, Simone Severini, and Andreas Winter.
+Zero-error communication via quantum channels, noncommutative graphs, and a quantum Lov\'asz number.
+\emph{IEEE Transactions on Information Theory} \textbf{59}(2), 1164--1174 (2013).
+
+\bibitem{Li} Yinan Li.
+Entanglement-assisted Shannon capacity can be smaller than the Lov\'asz theta function.
+\texttt{arXiv:2612.15316} (2026).
+
+\bibitem{Lov} L\'aszl\'o Lov\'asz.
+On the Shannon capacity of a graph.
+\emph{IEEE Transactions on Information Theory} \textbf{25}(1), 1--7 (1979).
+
+\bibitem{Sch} Alexander Schrijver.
+A comparison of the Delsarte and Lov\'asz bounds.
+\emph{IEEE Transactions on Information Theory} \textbf{25}(4), 425--429 (1979).
+
+\bibitem{Vrana} P\'eter Vrana.
+Probabilistic refinement of the asymptotic spectrum of graphs.
+\emph{Combinatorica} (2021).
+
+\bibitem{Xiao} Mingkun Xiao.
+The uncomputability of quantum capacity.
+\texttt{arXiv:2612.19998} (2026).
+
+\bibitem{Zui} Jeroen Zuiddam.
+The asymptotic spectrum of graphs and the Shannon capacity.
+\emph{Combinatorica} \textbf{39}, 1173--1184 (2019).
+\end{thebibliography}
+\end{document}

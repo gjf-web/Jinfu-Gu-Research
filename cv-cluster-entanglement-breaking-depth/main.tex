@@ -1,0 +1,1131 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[width=158mm,height=241mm,top=28mm,headheight=23pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newpxtext,newpxmath}
+\usepackage[scale=1.01]{sourcesanspro}
+\usepackage[scaled=.95]{inconsolata}
+\usepackage{microtype}
+\usepackage{booktabs,array,tabularx,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{caption,titlesec,fancyhdr}
+\usepackage[unicode,pdfencoding=auto,psdextra,hidelinks,bookmarksnumbered=true,
+  pdftitle={Entanglement-Breaking Depth of Colored-Noise Continuous-Variable Photonic Cluster States},
+  pdfsubject={Gaussian channels, causal feedforward and optical depth on synthetic design spectra}]{hyperref}
+\usepackage[open,openlevel=1]{bookmark}
+\definecolor{Ink}{HTML}{18354F}
+\definecolor{Teal}{HTML}{00766F}
+\definecolor{Rust}{HTML}{B64727}
+\definecolor{Slate}{HTML}{415C72}
+\definecolor{Line}{HTML}{C8D6DC}
+\definecolor{Ice}{HTML}{EDF4F7}
+\definecolor{Mint}{HTML}{D9F0EA}
+\definecolor{Peach}{HTML}{FBE7DC}
+\linespread{1.055}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\setlist{leftmargin=1.55em,itemsep=4pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textcolor{Teal}{\sffamily\bfseries\arabic*.}}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=Teal},labelsep=period,
+  justification=raggedright,singlelinecheck=false,skip=5pt}
+\renewcommand{\arraystretch}{1.17}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{20}{23}\selectfont}{\textcolor{Teal}{\thesection}}{.64em}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Teal}\fontsize{14}{17}\selectfont}{\thesubsection}{.62em}{}
+\titlespacing*{\section}{0pt}{0pt}{8pt}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\fancyhead[L]{\sffamily\small\bfseries\color{Teal}PHOTONIC CLUSTER STATES}
+\fancyhead[R]{\sffamily\small\color{Slate}\nouppercase{\leftmark}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .55pt\hfill}}
+\fancyfoot[R]{\textcolor{Line}{\rule[.32ex]{8mm}{.8pt}}\quad\textcolor{Ink}{\sffamily\bfseries\thepage}}
+\newtheoremstyle{result}{6pt}{5pt}{\normalfont}{}{\color{Ink}\sffamily\bfseries}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\renewcommand{\proofname}{\textcolor{Teal}{\sffamily\bfseries Proof}}
+\renewcommand{\qedsymbol}{\textcolor{Teal}{\ensuremath{\square}}}
+\newcommand{\lead}[1]{\textcolor{Ink}{\textbf{#1}}\enspace}
+\newcommand{\kicker}[1]{{\sffamily\bfseries\small\color{Teal}#1\par}}
+\newcommand{\resultbox}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+  \colorbox{Ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{Ink}#1}}\par\endgroup\smallskip}
+\newenvironment{panel}{\par\smallskip\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\newcommand{\EB}{\mathrm{EB}}
+\newcommand{\De}{D_{\mathrm{EB}}}
+\newcommand{\Dn}{D_{\mathrm{neg}}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\U}{\mathsf I}
+\newcommand{\F}{\mathsf F}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\iw}{\int_{\!\omega}}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\smat}[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PPT}{\mathcal P}
+\newcommand{\Bstar}{B_{\!*}}
+\newcommand{\Rstar}{R_{\!*}}
+\newcommand{\ed}{\eta_{\rm det}}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\mmse}{mmse}
+\DeclareMathOperator{\asinh}{arsinh}
+\DeclareMathOperator{\atanh}{artanh}
+\tikzset{wire/.style={draw=Ink,line width=1pt},flow/.style={wire,-{Stealth[length=2mm]}},
+  info/.style={draw=Teal,line width=.9pt,densely dashed,-{Stealth[length=1.8mm]}},
+  box/.style={draw=Ink,fill=Ice,rounded corners=1.8pt,inner sep=4pt,line width=.7pt},
+  axis/.style={draw=Slate,line width=.55pt},guide/.style={draw=Line,line width=.4pt},
+  curve/.style={line width=1.45pt,line join=round,line cap=round},
+  tag/.style={font=\sffamily\bfseries\small,text=Ink,anchor=west,inner sep=0pt}}
+\newcommand{\nav}[2]{\hyperref[#1]{\ref*{#1}\quad #2}\hfill\textcolor{Teal}{\pageref{#1}}\par}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Entanglement-breaking depth}{start}
+\kicker{CONTINUOUS-VARIABLE QUANTUM OPTICS\hfill THEORY AND EXPERIMENTAL DESIGN}
+{\color{Teal}\hrule height 1.2pt}
+\vspace{11mm}
+{\fontsize{25}{30}\selectfont\bfseries\color{Ink}\raggedright
+Entanglement-Breaking Depth of\\
+Colored-Noise Continuous-Variable\\
+Photonic Cluster States\par}
+\vspace{4mm}
+{\Large\sffamily\color{Slate}Spectral projections, causal records and phase noise\par}
+\vspace{7mm}
+\kicker{ABSTRACT}
+How far can a photonic cluster wire teleport one mode without breaking its entanglement with a reference? Single-mode squeezing does not determine the answer. For Gaussian noise we derive the channel from a signed controlled-phase chain and test the noise area against the signal determinant. A second test decides whether \emph{any} displacement driven by the available records can preserve entanglement, even with nonlinear processing.
+
+For each integer $N\ge8$ we construct two rational spectra with identical one-mode marginals and equal static nullifier variances. Their matched depths are $3N$ and $2$ two-edge cells. Optimizing the displacements leaves a separation of at least $3N$ versus at most $8$. In a finite-bandwidth example the depths for three control classes are $(7,8,9)$ online and $(9,11,11)$ with bilateral smoothing. We also distinguish Wigner negativity from entanglement transmission and construct in-line phase laws with matching spectra and second-order output statistics but depths $0$ and $3N$. In a lossy design, a programmed phase flip changes the two predicted depths from $16$ versus $2$ to $2$ versus $6$. We propose a blind test of this reversal at just three cells.
+
+\vspace{3mm}
+\resultbox{\textbf{[MODEL PREDICTION ON SYNTHETIC DESIGN SPECTRA]}\par
+All depth predictions use synthetic designs. No laboratory time traces, fitted platform parameters or measured teleportation depths are used.}
+\vfill
+\kicker{CONTENTS\hfill PAGE}
+{\color{Line}\hrule}\smallskip
+{\sffamily\color{Ink}\small
+\begin{minipage}[t]{.475\linewidth}\setlength{\parskip}{4pt}
+\nav{sec:model}{Depth, records and the clock}
+\nav{sec:channel}{From circuit to channel}
+\nav{sec:eb}{The Gaussian area test}
+\nav{sec:projection}{Spectral scales and certificates}
+\nav{sec:twins}{Equal-marginal spectral twins}
+\nav{sec:reach}{Reachability and the path problem}
+\end{minipage}\hfill
+\begin{minipage}[t]{.475\linewidth}\setlength{\parskip}{4pt}
+\nav{sec:prediction}{Strict prediction versus smoothing}
+\nav{sec:example}{A finite-bandwidth separation}
+\nav{sec:phase}{Negativity and phase mixtures}
+\nav{sec:protocol}{Crossover and blind protocol}
+\nav{sec:limits}{Scope and reproducibility}
+\hyperref[sec:refs]{References}\hfill\textcolor{Teal}{\pageref{sec:refs}}\par
+\end{minipage}}
+\clearpage
+\section[Depth, records and the clock]{Depth, records and the clock}\label{sec:model}
+A time-domain cluster can contain many optical modes while supporting only a short entanglement-preserving wire. A useful distinction is between \emph{preparing} a graph and \emph{transmitting} a state through a chosen sequence of measurements on it. Time-multiplexed clusters and multimode optical operations motivate this question \cite{yokoyama,asavanant,larsen19,larsen21}. The model here is a canonical one-dimensional wire. Section~\ref{sub:bridge} explains what must be calibrated to compare it with other architectures.
+
+\subsection{What depth measures}
+Write $R=(q,p)^\tr$, $[q,p]=2\ii$, $J=\smat{0&1\\-1&0}$ and $V_{ab}=\langle\{\Delta R_a,\Delta R_b\}\rangle/2$. The vacuum has $V=I$. A one-mode Gaussian channel takes means to $X\bar R+d$ and covariances to $XVX^\tr+Y$. Constant displacements are immaterial here. The resource and all environmental degrees of freedom are independent of the input and its reference. There is no postselection.
+
+A channel is entanglement breaking (EB) if acting on the input of \emph{every} joint state with a reference leaves a separable state. This is not a fidelity threshold, a quantum-capacity test or a criterion for classical simulation. With $D$ measured in cells of two controlled-phase edges and two homodynes, set $\Phi_0=\id$ and
+\[
+ \De=\sup\{D\in\mathbb N_0:\Phi_D\text{ is non-EB}\},\qquad
+ T_{\rm hit}=\inf\{D\ge1:\Phi_D\text{ is EB}\}.
+\]
+An empty first-hit set has infimum $+\infty$. Correlations can produce revivals, so the first hit need not locate the last success. For an odd number of edges use the single-edge rule below. An optimized depth allows a separate controller chosen \emph{before} each target run.
+
+\begin{panel}
+\begin{tabularx}{\linewidth}{@{}cY@{}}\toprule
+\textbf{Class}&\textbf{Controls on a fixed measurement circuit}\\\midrule
+$\M$ & Matched teleportation weights; a specified classical monitor may be used to subtract its prediction of the accumulated disturbance.\\
+$\U$ & All linear displacements with signal matrix fixed at $X=I$ in a lossless identity frame.\\
+$\F$ & All available-record displacements, including nonlinear and independently randomized rules, without a prescribed signal gain.\\\bottomrule
+\end{tabularx}
+\end{panel}
+\subsection{Two distinct deadlines}
+A Bell readout timestamped $n$ can first drive a displacement at $n+\ell$, $\ell\ge1$. The output is held optically or the displacement is deferred to delivery. Both output quadratures have access to all completed Bell measurements by then. Optical storage loss counts. There is no same-tick actuation.
+
+In Sections~\ref{sec:prediction}--\ref{sec:example} a separate monitor observes a \emph{classical} drive. At delivery of cell $D$ only $y_k$, $k<D$, have arrived, possibly including a stationary prehistory. Waiting for $y_D$ changes both the information set and the storage budget. Neither unobserved nullifiers nor future samples are accessible. Changing the bases, measuring an environment or adding error correction is a different experiment.
+
+\clearpage
+\subsection{Bandwidth, shot noise and temporal modes}\label{sub:band}
+Use angular frequency per cell, $z=\ee^{-\ii\omega}$ for a unit delay, and $\iw=\int_{-\pi}^{\pi}\dd\omega/(2\pi)$. A real stationary vector has symmetrized lag blocks
+\[
+ C_h=\Cov(E_{j+h},E_j)=\iw\ee^{\ii h\omega}S_E(\omega),\qquad C_{-h}=C_h^\tr .
+\]
+The power spectral density (PSD) is Hermitian; cross-spectra can be complex. Marginal squeezing $r_{\rm marg}=-\tfrac12\log v$ specifies $v=C_0^{pp}$ but not the conjugate variance $t=C_0^{qq}$ or the preparation of a mixed mode. Except where explicitly varied, quantum resources, environments and classical disturbances are jointly Gaussian, with known means removed. We require their \emph{joint} second moments. The input need not be Gaussian.
+
+\lead{A discrete readout.}Separate the two interleaved homodyne streams, each with sampling interval $T$, or calibrate their full polyphase matrix. For each stream consider a single-pole, unity-DC-gain readout with pole $\alpha=2\pi B$:
+\[
+ d_j=H_a(z)(m_j+\sqrt\gamma\,w_j)+e_j,\qquad
+ H_a(z)=\frac{1-a}{1-az},\quad a=\ee^{-\alpha T},\quad \gamma=\frac{1-\ed}{\ed}.
+\]
+Here $m_j$ is the ideal result, $w_j$ is independent unit detector vacuum and $e_j$ is electronics noise \emph{after} the pole. Integrating $\dot x=\alpha(m-x)$ for a drive held constant over one slot gives $x_j=ax_{j-1}+(1-a)m_j$. Specify the initial state by a reset or a preceding sample. This is the discrete model used in the calculations.
+
+\lead{A different normalization for continuous current.}For a white current $i(t)$ of covariance $S_0\delta(t-t')$, the stationary RC output has variance $S_0\alpha/2$, by integrating the squared impulse response. Its fresh interval contributes variance $(S_0\alpha/2)(1-a^2)$. Thus for a unit-variance output and a unit-variance exponentially weighted fresh temporal mode $\xi_j$,
+\[
+ \widetilde x_j=a\widetilde x_{j-1}+\sqrt{1-a^2}\,\xi_j,
+ \qquad \text{not}\quad a\widetilde x_{j-1}+(1-a)\xi_j.
+\]
+For comparison, holding independent box averages of variance $S_0/T$ gives output variance $(S_0/T)(1-a)/(1+a)$. The ratio of continuous to held shot-noise variances is
+\[
+ \left(\frac{-\ln a}{2}\right)\frac{1+a}{1-a}
+ =\begin{cases}1.4071& a=0.1,\\1.0397& a=0.5,\\1.0009& a=0.9\end{cases}
+ \quad\text{(rounded).}
+\]
+Mode mismatch, crosstalk and uncollected vacuum require separate calibration.
+
+\lead{Inversion and sampling.}The strict inverse $z^\ell(1-az)/(1-a)$ has impulse norm $(1+a)/(1-a)$, finite but not uniformly so as $B\downarrow0$. White electronics of variance $\zeta$ become $\zeta|1-az|^2/(1-a)^2$. For a continuous spectrum $S_c$ and collection response $G$, partitioning the Fourier integral into alias bands gives $T^{-1}\sum_{k\in\Z}G(\nu_k)S_c(\nu_k)G(\nu_k)^\dagger$, $\nu_k=(\omega+2\pi k)/T$. Do not filter a calibrated discrete spectrum twice. Keep noninvertible responses in the circuit rather than dividing through a zero.
+\clearpage
+\section[From circuit to channel]{From circuit to channel}\label{sec:channel}
+\subsection{One signed edge and the two-edge cell}
+Let $(Q_j,\delta_j)$ be the position and squeezed momentum of fresh mode $j$ before graph preparation. A signed controlled-phase operation $\mathrm{CZ}_{s_j}$, $s_j=\pm1$, adds $s_jQ_j$ to the old momentum and $s_jq$ to the new momentum, leaving both positions unchanged. The old momentum $m_j=p+s_jQ_j$ commutes with the remaining mode: the two contributions to its commutator with $\delta_j+s_jq$ cancel.
+
+\begin{panel}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily,text=Ink]
+\node[anchor=west] at (0,4.55) {$R_{k-1}$};
+\draw[flow] (1.1,4.55)--(1.73,4.55);
+\node[box,minimum width=10mm] (loss) at (2.24,4.55) {$l$};
+\draw[flow] (2.24,5.24)--(loss.north);
+\node[anchor=west,font=\footnotesize] at (2.31,5.13) {$\sqrt{1-\eta}\,v_k$};
+\draw[wire] (loss.east)--(4.78,4.55);
+\node[anchor=west] at (0,3.36) {$(Q_{2k-1},\delta_{2k-1})$};
+\node[anchor=west] at (0,2.17) {$(Q_{2k},\delta_{2k})$};
+\draw[wire] (2.5,3.36)--(7.02,3.36);
+\draw[wire] (2.5,2.17)--(14.45,2.17);
+\foreach \x/\y/\s in {3.55/4.55/+,5.82/3.36/-}{
+ \draw[wire] (\x,\y)--(\x,\y-1.19) node[midway,right=2pt,font=\footnotesize] {$\mathrm{CZ}_{\s}$};
+ \fill[Ink] (\x,\y) circle (2.1pt) (\x,\y-1.19) circle (2.1pt);}
+\node[box] (m1) at (4.83,4.55) {$p$ hom.};
+\node[box] (m2) at (7.02,3.36) {$p$ hom.};
+\node[box,fill=Mint,draw=Teal,minimum width=22mm,minimum height=17mm,align=center] (filter) at (9.65,3.955) {two streams\\$H_a(z)$};
+\draw[info] (m1.east)--node[above,font=\footnotesize] {$m_{2k-1}$} (8.55,4.55);
+\draw[info] (m2.east)--(8.55,3.36);
+\node[above,font=\footnotesize] at (8.10,3.38) {$m_{2k}$};
+\node[box,fill=Mint,draw=Teal,align=center,minimum width=28mm] (ctrl) at (12.97,3.955) {delayed inverse\\and weights};
+\draw[info] (filter.east)--(ctrl.west);
+\node[box,minimum width=24mm] at (9.65,2.17) {optical hold};
+\node[box,fill=Mint,draw=Teal] (disp) at (12.97,2.17) {displace};
+\draw[info] (ctrl.south)--node[right,font=\footnotesize] {$\ell\ge1$} (disp.north);
+\draw[flow] (disp.east)--(14.65,2.17) node[right] {$R_k$};
+\fill[Ice,rounded corners=2pt] (0,0) rectangle (15.42,1.44);
+\node[align=left,anchor=west,font=\sffamily\bfseries\footnotesize] at (.13,.72) {DUAL-RAIL\\READOUT};
+\foreach \y/\t in {1.02/A,.42/B}{\node at (2.65,\y) {$\t$};\draw[wire] (2.94,\y)--(3.8,\y);}
+\node[box,fill=white,minimum height=9mm] at (4.24,.72) {50:50};
+\draw[flow] (4.83,.72)--(5.64,.72);
+\node at (7.08,.72) {$(A\pm B)/\sqrt 2$};
+\draw[flow] (8.54,.72)--(9.39,.72);
+\node[align=left,anchor=west] at (9.56,.72) {calibrated macronode rows\\signal, ports and records};
+\end{tikzpicture}
+\captionof{figure}{One canonical cell. Solid lines carry modes; dashed lines carry completed readouts. The signed amplitude $l$ includes the selected phase, not the independent loss port. The lower strip illustrates a change of optical basis, not an identification of one macronode with one cell.}\label{fig:cell}
+\end{panel}
+
+After the homodyne, displace the new position by $-s_jm_j$. The unconditional substitution is
+\[
+ R'=F_{s_j}R+e_p\delta_j,\qquad F_s=\mat{0&-s\\s&0},\qquad e_p=\binom01 .
+\]
+Indeed, in the characteristic function $\langle\exp(\ii u^\tr R')\rangle$, the displacement contributes a scalar phase conditional on the measured eigenvalue. Integrating the spectral projections replaces that eigenvalue by the commuting measured operator. This argument does not require a positive Wigner function for the input.
+
+The ordered signs $+,-$ give $F_-F_+=I$ and $F_-e_p=e_q=(1,0)^\tr$. Thus the two added quadratures are $\delta_{2k-1},\delta_{2k}$, not two copies of a postulated white error. In the lossless graph the $qq$ generators commute, so the graph may also be prepared before measuring. At an internal site the static nullifier is
+\[
+ p_j^{\rm graph}-s_jQ_{j-1}-s_{j+1}Q_{j+1}=\delta_j.
+\]
+Omit missing endpoint terms. An actual intermediate displacement shifts subsequent measurements; these shifts must be included when comparing the two implementations. Throughout, the term Bell records refers to the two homodyne outcomes of this cell, expressed in the chosen frame. It does not imply an extra simultaneous measurement of conjugate observables on the input.
+
+\clearpage
+\subsection{Matched propagation and the spectral kernel}
+Before cell $k$ place vacuum loss of power transmissivity $\eta=\lambda^2$ and a known phase of zero or $\pi$, so $l=\pm\lambda$. Write $n_j$ for the input-referred error on Bell result $j$. The first displacement error rotates into momentum with positive sign, while the second enters position. With additional classical cancellation $f_k$ the cell obeys
+\[
+ R_k=lR_{k-1}+\sqrt{1-\eta}\,v_k+b_k,\qquad
+ b_k=\binom{\delta_{2k-1}+n_{2k}}{\delta_{2k}+n_{2k-1}}-f_k .
+\]
+Here $v_k$ are independent vacuum modes. Suppose $b_k$ are jointly Gaussian commuting disturbances, independent of the input and loss ports, as for matched linear control using a monitor independent of the input. Summing the recurrence gives
+\begin{equation}\label{eq:matched}
+ \boxed{\displaystyle X_D=l^D I,\qquad Y_D=(1-\eta^D)I+
+ \sum_{j,k=1}^D l^{2D-j-k}\Cov(b_j,b_k).}
+\end{equation}
+For stationary $b$ the double sum is exactly
+\begin{equation}\label{eq:kernel}
+ \iw |W_{D,l}|^2S_b(\omega),\qquad
+ W_{D,l}=\sum_{h=0}^{D-1}(lz)^h=\frac{1-(lz)^D}{1-lz} .
+\end{equation}
+Use the sum at removable singularities and \eqref{eq:matched} for nonstationary blocks. Moving loss after the new kicks attenuates them too. Repeating equal edge signs changes the frame; one must propagate the actual matrices, not assume a DC sum.
+
+\subsection{The open circuit: arbitrary known linear optics}\label{sub:open}
+Stack resource quadratures, unused ports, detector vacuum, electronics and monitors in $E$. Track each quadrature as a row on $(R_0,E)$. At each edge apply the propagation and port rows, save $p+sQ$ and continue with $(Q,\delta+sq)$, \emph{without} applying displacements. Multiply the saved rows by the measured detector response, add readout errors, append arrived monitors and discard unavailable rows. This gives the open output $O$ and commuting record $M$:
+\[
+ O=KR_0+o,\qquad M=LR_0+n,\qquad \binom{o}{n}=T_D E .
+\]
+Subtracting the known shifts from later readouts recovers $M$ in time order. Conversely the network propagates all displacement shifts linearly to delivery, even when their values are nonlinear functions of previous records. This triangular elimination fails for adaptive changes to the optics. Both final actuators here share a deadline.
+
+For a real linear displacement $FM$, define $V_n$ as the covariance of the \emph{stacked} noise. Then
+\begin{equation}\label{eq:general}
+ \boxed{X=K+FL,\quad Y=[I\ F]V_n[I\ F]^\tr,\quad V_n=T_D V_E T_D^\tr.}
+\end{equation}
+For noise rows $\sum_j T_jE_j$ use $V_n=\iw\mathcal T S_E\mathcal T^\dagger$, $\mathcal T=\sum_j T_j\ee^{\ii j\omega}$, by substitution of $C_{j-k}$. Include state-initialization and cross blocks or extend stable filters into the past; absolute summability and finite second moments give mean-square convergence. Retuning the Bell filter can leak $Q$ \emph{and} change $X$. A momentum PSD alone cannot determine this channel.
+
+\clearpage
+\section[The Gaussian area test]{The Gaussian area test}\label{sec:eb}
+\subsection{Complete positivity and the Holevo criterion}
+For $\chi(u)=\langle\exp(\ii u^\tr R)\rangle$, a Gaussian state has $\chi(u)=\exp(\ii u^\tr\bar R-u^\tr Vu/2)$. More generally, independence of the input and the Gaussian noise in \eqref{eq:general} yields the channel action
+\[
+ \chi_{\rm out}(u)=\chi_{\rm in}(X^\tr u)\exp(\ii u^\tr d-u^\tr Yu/2).
+\]
+This specifies the output on arbitrary inputs, not only the transformation of their moments.
+
+A physical finite quantum block satisfies $V+\ii\Omega\succeq0$, with $\Omega=\bigoplus J$ and additional zero blocks for commuting classical data. Indeed, applying positivity to a complex linear combination of centered quadratures gives this inequality. In \eqref{eq:general} the open output is canonical and commutes with the records, so the final noise has commutator matrix $2\ii(J-XJX^\tr)$. The complete-positivity (CP) constraint is $Y+\ii(J-XJX^\tr)\succeq0$. For any real $2\times2$ matrix $X$, $XJX^\tr=(\det X)J$. A real symmetric $A$ obeys $A+\ii cJ\succeq0$ precisely when $A\succeq0$ and $\det A\ge c^2$, by the principal minors.
+
+\begin{theorem}[One-mode Gaussian area rule]\label{thm:eb}
+For a physical Gaussian channel let $\tau=\det X$. Then
+\begin{equation}\label{eq:eb}
+ \boxed{\qquad \EB\quad\Longleftrightarrow\quad \sqrt{\det Y}\ge1+|\tau|.\qquad}
+\end{equation}
+In particular, equality is EB. For a sequence of such channels, $\De$ is the supremum of the integers for which $\det Y_D<(1+|\det X_D|)^2$.
+\end{theorem}
+
+The one-mode Holevo decomposition asks for $Y=Y_1+Y_2$ with $Y_1+\ii J\succeq0$ and $Y_2+\ii XJX^\tr\succeq0$. For positive semidefinite $A,B$,
+\[
+ \sqrt{\det(A+B)}\ge\sqrt{\det A}+\sqrt{\det B}.
+\]
+For $A\succ0$ apply the arithmetic--geometric mean inequality to the two eigenvalues of $A^{-1/2}BA^{-1/2}$; pass to the limit for singular $A$. The decomposition therefore implies \eqref{eq:eb}, and splitting $Y$ in the ratio $1:|\tau|$ proves the converse, with $Y_2=0$ if $\tau=0$. We next prove the channel interpretation independently, since we will also need it before classical records are discarded.
+
+\subsection{A faithful finite probe}
+\begin{lemma}[Faithfulness]\label{lem:faith}
+A channel, Gaussian or not, is EB if and only if its action on one arm of a single two-mode squeezed vacuum (TMSV) of finite, nonzero squeezing leaves a separable state.
+\end{lemma}
+\begin{proof}
+Write the probe as $\sum_{n\ge0}c_n\ket n\ket n$ with $c_n=\sqrt{1-u^2}\,u^n$, $0<u<1$. Given a pure probe $\sum_{n<m}\ket{r_n}\ket n$, the bounded finite-rank map $K\ket n=\ket{r_n}/c_n$ for $n<m$ and zero otherwise acts only on the reference. It commutes with the channel on the other arm. Local filtering preserves separability: on rescaling the $(K\otimes\id)$ output to trace one, reweight each product term by its filtered trace and normalize the weights by their sum. The same holds in the trace-norm closure. Truncation of the input Fock space, purification and partial trace extend the result to all probes by trace-norm continuity and closedness of the separable set. The reverse implication is the definition of EB.
+\end{proof}
+
+\clearpage
+\subsection{Why the partial transpose suffices here}
+Transposition in a position basis reverses the momentum and leaves the position fixed. For a two-mode covariance we can therefore test positivity of the partial transpose (PPT) on the first arm by adding $\ii(-J\oplus J)$ instead of $\ii(J\oplus J)$. A separable state passes this uncertainty test, since partial transposition preserves positivity on products and their mixtures. For one Gaussian mode on each side the converse can be proved by constructing a mixture.
+
+\begin{lemma}[Two-mode Gaussian separation]\label{lem:ppt}
+A physical two-mode Gaussian state is separable if its partially transposed covariance satisfies the uncertainty inequality.
+\end{lemma}
+\begin{proof}
+Bring each local block $A$ to $\sqrt{\det A}\,I$ by $(\det A)^{1/4}A^{-1/2}$, a determinant-one matrix and hence symplectic in one mode. Two local rotations diagonalize the real cross block by singular-value decomposition, absorbing reflections into the diagonal signs. In the order $(q_1,q_2;p_1,p_2)$ the result is $Q\oplus P$. Schur complementation of the two uncertainty tests gives
+\[
+ Q\succeq P^{-1},\qquad Q\succeq ZP^{-1}Z,\qquad Z=\diag(1,-1).
+\]
+Put $c=Q_{12}$, $h=(P^{-1})_{12}$ and let $u,v$ be the diagonal entries of $Q-P^{-1}$. Then $u,v\ge0$ and $uv\ge\max\{(c-h)^2,(c+h)^2\}=(|c|+|h|)^2$. Set
+\[
+ \theta=\frac{|h|}{|h|+|c|},\qquad A_0=\diag\big((P^{-1})_{11}+\theta u,(P^{-1})_{22}+\theta v\big),
+\]
+taking $\theta=0$ when the denominator vanishes. Since $\theta^2uv\ge h^2$ and $(1-\theta)^2uv\ge c^2$, the minors give $P^{-1}\preceq A_0\preceq Q$. Consequently $Q\oplus P\succeq A_0\oplus A_0^{-1}$. The latter is a product of pure squeezed covariances. Apply correlated classical Gaussian displacements with covariance equal to the difference and undo the local transformations. The resulting separable Gaussian has exactly the desired moments, hence is the state in question.
+\end{proof}
+
+\begin{proof}[\textbf{Proof of Theorem~\ref{thm:eb}}]
+Choose a TMSV with local variance $a_0>1$ and cross block $c_0 Z$, $c_0=\sqrt{a_0^2-1}$. The matrix for the reference-transpose test after transmission is
+\[
+ \mat{a_0 I-\ii J&c_0 ZX^\tr\\c_0 XZ&a_0XX^\tr+Y+\ii J}.
+\]
+The first block is positive definite. Using $a_0I-c_0^2 Z(a_0 I-\ii J)^{-1}Z=\ii J$, its Schur complement is $Y+\ii(1+\tau)J$. Combining this with CP gives the single condition
+\[
+ \sqrt{\det Y}\ge\max\{|1+\tau|,|1-\tau|\}=1+|\tau|.
+\]
+Lemmas~\ref{lem:faith} and~\ref{lem:ppt} identify this PPT condition with EB.
+\end{proof}
+
+For $\tau\le0$, CP alone forces EB. In contrast $X=I$, $Y=\diag(4,0.4)$ is non-EB despite a mean added variance above two. The reference squeezing changes experimental precision, not the exact boundary. For non-Gaussian outputs a passed covariance test alone is not a separability proof.
+\clearpage
+\section[Spectral scales and certificates]{Spectral scales and certificates}\label{sec:projection}
+For two independent, identically distributed quadrature streams with scalar PSD $s$, put $g_D(l)=\iw |W_{D,l}|^2s$. Equations~\eqref{eq:matched} and~\eqref{eq:eb} give
+\begin{equation}\label{eq:scalar}
+ \boxed{\text{non-EB}\quad\Longleftrightarrow\quad g_D(l)<2\eta^D.}
+\end{equation}
+The vacuum term has already been counted. For unequal uncorrelated streams at unit transmission the comparison is $\sqrt{g_qg_p}<2$; use the full determinant for cross-correlated streams.
+
+\subsection{What part of a spectrum is selected?}
+\lead{Lossless, in phase.}Writing $C_h$ for scalar lags,
+\[
+ g_D(1)=DC_0+2\sum_{h=1}^{D-1}(D-h)C_h,\qquad
+ |W_{D,1}|^2=\frac{\sin^2(D\omega/2)}{\sin^2(\omega/2)}.
+\]
+The kernel divided by $D$ integrates to one and is bounded by $1/[D\sin^2(\epsilon/2)]$ outside $|\omega|<\epsilon$. Splitting the integral there proves $g_D/D\to s(0)$ at continuity. If $\sum h|C_h|<\infty$, then $g_D=Ds(0)-2\sum_{h\ge1}hC_h+o(1)$, with error at most $2\sum_{h\ge D}h|C_h|$. For $l=-1$ the center is $\pi$. Even equal marginal and DC values need not fix a finite-depth response: adding $c(\cos\omega-\cos2\omega)$ to a positive floor preserves both but raises $g_2(1)$ by $c$ for small $c>0$.
+
+\lead{Finite correlation length.}For $0<\rho<1$, the Poisson spectrum $P_\rho=(1-\rho^2)/|1-\rho z|^2$ has lags $\rho^{|h|}$ by geometric expansion. For $s=vP_\rho$, summing the lags gives
+\[
+ \frac{g_D(1)}v=D\frac{1+\rho}{1-\rho}-\frac{2\rho(1-\rho^D)}{(1-\rho)^2}.
+\]
+This lies between $\ee^{-(D-1)/\xi}D^2$ and $D^2$, $\xi=-1/\log\rho$. Quadratic growth for $D\ll\xi$ gives way to a linear law, not a quadratic asymptote.
+
+\lead{An integrable power law.}If $s\sim c|\omega|^{-\beta}$, $c>0$, $-1<\beta<1$, and $s$ is integrable elsewhere, then
+\[
+ g_D(1)\sim cD^{1+\beta}K_\beta,\qquad K_\beta=\int_{\R}
+ \left(\frac{2\sin(x/2)}x\right)^2|x|^{-\beta}\frac{\dd x}{2\pi}.
+\]
+Outside a fixed small neighborhood the contribution is $O(1)$. Inside, put $x=D\omega$ and use $|\sin(\omega/2)|\ge|\omega|/\pi$. After rescaling, a constant times $|x|^{-\beta}\min(1,x^{-2})$ dominates the integrand. Dominated convergence proves the claim. For $s=v f$ of fixed shape $f\sim c_0|\omega|^{-\beta}$, $\De^\M\sim[2/(v c_0K_\beta)]^{1/(1+\beta)}$ as $v\downarrow0$: bound all sufficiently large integer depths by the two relative-error power laws. No monotonicity is needed. For uncorrelated arms with different exponents the area grows with power $1+(\beta_q+\beta_p)/2$.
+
+\lead{The $1/f$ case.}Restrict $c/|\omega|$ to $\omega_l\le|\omega|\le\omega_h$. In the range $D\omega_l<1<D\omega_h$ its contribution is $(c/\pi)D^2[\log(1/(D\omega_l))+O(1)]$. Below $1/D$ expand the kernel as $D^2[1+O(D^2\omega^2)]$; above it integrate the bound $\pi^2/\omega^2$. Without the low cutoff the marginal diverges. An unmeasured infrared continuation is a model assumption.
+
+\clearpage
+\subsection{Tail bounds, finite energy and revivals}\label{sub:tails}
+A finite scan of \eqref{eq:eb} is not in general a depth certificate. A useful way to finish such a scan is to bound all later depths by a comparison that remains valid even if the actual noise oscillates.
+
+\lead{Positive floor.}If $S_b\succeq mI$, $m>0$, integration of the squared kernel gives a noise increment at least $m\sum_{h=0}^{D-1}\eta^h I$. Once the scalar bound reaches $2\eta^D$, all later channels are EB, since the bound increases and the threshold does not.
+
+\lead{Loss without a spectral floor.}For $0<\lambda<1$, $|W_{D,l}|\ge(1-\lambda^D)/(1+\lambda)$ by the triangle inequality. Thus if $\iw S_b\succeq vI$, $v>0$, it suffices that
+\[
+ v\frac{(1-\lambda^D)^2}{(1+\lambda)^2}\ge2\lambda^{2D}.
+\]
+This is eventually true. Although $g_D\to\iw s/|1-lz|^2$, the comparator is not a constant two: the signal determinant also decays. At $\eta=0$ the first cell is EB. Pure loss with $g_D=0$ and positive transmission is non-EB at every finite depth.
+
+\lead{A high-pass zero has a quantum cost.}Return to a lossless matched wire without monitors. For each independent, equal-spectrum resource stream let $s=S_{pp}$ and $t=\iw S_{qq}<\infty$. Physicality on every finite block implies $S+\ii J\succeq0$ almost everywhere: test the finite uncertainty matrix on a modulated constant vector over a long window and take the normalized kernel limit at Lebesgue points. Conjugating at the opposite frequency also gives $S-\ii J\succeq0$. The two determinants require $S_{qq}s\ge1+|S_{qp}|^2$. Hence, by Cauchy--Schwarz,
+\[
+ g_D(1)\ \ge\ \frac{1}{t}\left(\iw |W_{D,1}|\right)^2 .
+\]
+The integral grows at least logarithmically. On the positive half-axis use $\sin(\omega/2)\le\omega/2$, set $x=D\omega/2$ and sum the integrals of $|\sin x|/x$ over complete periods of $|\sin x|$; each $[k\pi,(k+1)\pi]$ contributes at least $2/[(k+1)\pi]$. A differencing spectrum proportional to $1-\cos\omega$ would require a nonintegrable conjugate spectrum. Infinite matched depth is therefore impossible in this setting with finite $t$. Free displacement gain will change that conclusion.
+
+\lead{A first hit followed by recovery.}Let $\rho=99/100$ and put
+\[
+ s(\omega)=\tfrac38\big[P_\rho(\omega-\pi/3)+P_\rho(\omega+\pi/3)\big].
+\]
+This strictly positive spectrum admits a sufficiently large finite white conjugate variance. At $l=1$, $g_1=3/4$, $g_2=\tfrac34(2+\rho)>2$ and $g_3=\tfrac34(3+2\rho-\rho^2)>2$. But the sum of six equal phasors at $\pi/3$ vanishes. Subtract the $\rho=1$ lag sum and use $1-\rho^h\le h(1-\rho)$ to obtain
+\[
+ g_6\le\tfrac32(1-\rho)\sum_{h=1}^5 h(6-h)=0.525<1.
+\]
+Unused correlated resources need not induce a channel acting on the previous marginal output alone. This recovery does not undo an EB map by local postprocessing.
+
+\clearpage
+\subsection{Depth intervals from integrated frequency bins}\label{sub:bins}
+Suppose a spectrometer supplies only matrix masses $M_j=\int_{I_j}S_b(\omega)\dd\omega/(2\pi)$ on a partition of the band. These are not point samples. A narrow line can sit close to a kernel zero even if the bin center has appreciable gain. The following bounds avoid imposing flat spectra inside the bins.
+
+Let $u_j,a_j$ be bin centers and half-widths. For $k(\omega)=|W_{D,l}|^2$, pairing terms of equal lag in the product of the two geometric sums gives
+\[
+ k(\omega)=\sum_{r=0}^{D-1}|l|^{2r}+2\sum_{h=1}^{D-1}l^h\cos(h\omega)\sum_{r=0}^{D-1-h}|l|^{2r}.
+\]
+The derivative and amplitude therefore obey
+\[
+ |k'|\le L_D^{\rm bin}=2\sum_{h=1}^{D-1}h|l|^h\sum_{r=0}^{D-1-h}|l|^{2r},\qquad
+ 0\le k\le K_D=\left(\sum_{r=0}^{D-1}|l|^r\right)^2 .
+\]
+Use $k_j^-=\max(0,k(u_j)-a_jL_D^{\rm bin})$ and $k_j^+=\min(K_D,k(u_j)+a_jL_D^{\rm bin})$. Integrate $k\,x^\tr S_b x$ bin by bin for every real vector $x$. Since the spectrum is positive semidefinite and the total is real, this proves the matrix enclosure
+\[
+ Y^-\preceq Y_D\preceq Y^+,\qquad
+ Y^\pm=(1-\eta^D)I+\sum_j k_j^\pm\Re M_j .
+\]
+Simultaneous matrix lower and upper bounds on the masses may replace them on the respective sides. Ordered eigenvalues are monotone under this ordering by the variational characterization. Thus $\det Y^-\ge(1+\eta^D)^2$ certifies EB; $\det Y^+<(1+\eta^D)^2$ certifies non-EB. Otherwise the available resolution is insufficient for this test.
+
+\lead{Example.}Take $l=1$, $D=3$ and isotropic spectra $s=1/2\pm(7/16)\cos\omega$. For each bin $[a,b]$ use scalar mass $[(b-a)/2\pm(7/16)(\sin b-\sin a)]/(2\pi)$. The entries below are display enclosures, rounded outwards to three decimal places. The exact variances follow independently from the three-cell lag sum.
+
+\begin{panel}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lcccl@{}}\toprule
+Spectrum & Exact $g_3$ & One bin & 256 equal bins & Fine-bin decision\\\midrule
+Minus & $0.625$ & $[0,4.5]$ & $[0.581,0.674]$ & non-EB\\
+Plus & $2.375$ & $[0,4.5]$ & $[2.328,2.422]$ & EB\\\bottomrule
+\end{tabular*}
+\end{panel}
+
+Together with a tail certificate, the last certain success and the last depth not excluded give lower and upper bounds on $\De$, including $D=0$. Without such a tail, report the tested window. A window-convolved spectrum or a missing out-of-band contribution is not itself a mass bound.
+
+The companion function \texttt{matched\_bins(D, l, edges, masses)} takes a partition of $[-\pi,\pi]$ and one $2\times2$ mass per bin, with detector noise included but independent loss vacuum excluded. It returns $X_D,Y^-,Y^+$ and a decision or \texttt{UNRESOLVED}. Its floating-point guard is a screen, not directed interval arithmetic. Near equality, bound numerical and calibration errors explicitly.
+\clearpage
+\section[Equal-marginal spectral twins]{Equal-marginal spectral twins}\label{sec:twins}
+\begin{theorem}[Rational twin spectra]\label{thm:twins}
+For every integer $N\ge8$, there are two physical stationary Gaussian chains with identical pre-graph one-mode covariance $\diag(4N,1/2)$ and equal static nullifier variances. With lossless in-phase transmission, noiseless delayed readout inversion and no monitor, their depths satisfy
+\[
+ \begin{array}{c|cc}
+ &\text{anticorrelated }(-)&\text{long-wave }(+)\\\hline
+ \De^\M&3N&2\\
+ \De^\F&\ge3N&\le8
+ \end{array}
+\]
+The separation is unbounded even when optimizing over all record-dependent displacements on the specified circuit.
+\end{theorem}
+
+\subsection{Physical construction}
+Take $\rho=1-1/N$, $v=1/2$ and $t=4N$. The odd and even squeezed momenta form two independent, identically prepared streams. Choose either of the rational PSDs
+\begin{equation}\label{eq:twins}
+ s_-=v(1-\rho\cos\omega),\qquad
+ s_+=\tfrac v2(1+P_\rho),\qquad P_\rho=\frac{1-\rho^2}{|1-\rho z|^2}.
+\end{equation}
+Both integrate to $v$. Their minima are $v/N$ and $v/(1+\rho)$, respectively. Start with independent pure squeezed modes $\diag(t,1/t)$ and add classical momentum displacements of spectrum $s_\pm-1/t>0$ independent of the quantum source. All $Q$ are white with variance $t$ and have zero symmetrized cross-covariance with momentum. To synthesize $A-C\cos\omega$, $A>C>0$, filter unit white noise with two taps $(\sqrt{A+C}+\sqrt{A-C})/2$ and $(\sqrt{A-C}-\sqrt{A+C})/2$. For the plus family add a white term to a scaled stationary autoregression of pole $\rho$ and innovation variance $1-\rho^2$.
+
+\begin{panel}
+\begin{tikzpicture}[font=\sffamily\footnotesize,text=Ink]
+\node[tag] at (0,4.88) {A\quad Momentum spectra};
+\node[tag] at (8.00,4.88) {B\quad Depth in two-edge cells};
+\begin{scope}[shift={(.6cm,.42cm)},x=.035cm,y=.95cm]
+\foreach \h in {0,1,2,3,4}{\draw[guide] (0,\h)--(180,\h);\node[left=2pt] at (0,\h) {$\h$};}
+\draw[axis] (0,4.15)--(0,0)--(180,0);
+\foreach \a/\b in {0/0,45/{\pi/4},90/{\pi/2},135/{3\pi/4},180/\pi}{\node[below=2pt] at (\a,0) {$\b$};}
+\draw[curve,Teal] plot[domain=0:180,samples=141] (\x,{.5*(1-.875*cos(\x))});
+\draw[curve,Rust,densely dashed] plot[domain=0:180,samples=181] (\x,{.25*(1+.234375/(1.765625-1.75*cos(\x)))});
+\draw[curve,Teal] (74,3.42)--(96,3.42) node[right=3pt,text=Ink] {$s_-$};
+\draw[curve,Rust,densely dashed] (74,2.74)--(96,2.74) node[right=3pt,text=Ink] {$s_+$};
+\node[below=16pt] at (90,0) {angular frequency $\omega$};
+\end{scope}
+\draw[guide] (7.48,-.24)--(7.48,4.92);
+\begin{scope}[shift={(9.45cm,.42cm)},x=.196cm,y=1cm]
+\foreach \d in {0,8,16,24}{\draw[guide] (\d,0)--(\d,3.94);\node[below=2pt] at (\d,0) {$\d$};}
+\draw[axis] (0,0)--(24,0);
+\foreach \y/\w/\col/\cl/\s/\lab in {3.53/24/Teal/M/-/24,2.67/2/Rust/M/+/2,1.52/24/Teal/F/-/{\ge24},.66/8/Rust/F/+/{\le8}}{
+ \node[anchor=east] at (-.8,\y) {$\mathsf{\cl}\ \ (\s)$};
+ \fill[\col,rounded corners=.8pt] (0,\y-.18) rectangle (\w,\y+.18);
+ \node[right=2pt] at (\w,\y) {$\lab$};}
+\draw[guide] (-6.4,2.09)--(29,2.09);
+\node[below=16pt] at (12,0) {target depth $D$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{Twins at $N=8$. The curves have equal integrated power, not equal weight near zero. Matched bars are exact depths; free-control bars mark the proved lower and upper bounds, not two estimates of optima.}\label{fig:twins}
+\end{panel}
+
+The two preparations have the same $r_{\rm marg}=\log(2)/2$ and the same underlying pure source. At an internal graph site $\Var p^{\rm graph}=v+2t$ and the nullifier variance is $v$. Neighboring nullifiers belong to different streams, so every linear combination of an adjacent pair has the same variance in both chains. Longer-range covariances differ. The conjugate energy grows with $N$; this is not an unbounded separation under a fixed energy cap.
+
+\clearpage
+\subsection{Exact matched depths and the role of loss}
+\begin{proof}[\textbf{Proof of Theorem~\ref{thm:twins}, matched part}]
+The only nonzero positive lag of $s_-$ is $C_1=-v\rho/2$; for $s_+$ the positive lags are $v\rho^h/2$. Applying the lag sum in Section~\ref{sec:projection} gives
+\[
+ g_D^-=\tfrac12[1+(D-1)/N],\qquad
+ g_D^+=\tfrac12\left[D+\sum_{h=1}^{D-1}(D-h)\rho^h\right].
+\]
+Both are strictly increasing. The minus chain reaches two exactly at $3N+1$, while $g_2^+=(2+\rho)/2<2$ and $g_3^+=(3+2\rho+\rho^2)/2>2$. Equation~\eqref{eq:scalar} gives depths $3N$ and $2$, a ratio of $3N/2$. Since matched control is allowed in $\F$, the first lower bound follows as well. The upper bound on the second chain requires an instrument calculation, completed in Section~\ref{sub:floor}.
+\end{proof}
+
+For positive $l=\lambda$, the diagonal and adjacent terms of the minus chain give
+\[
+ g_D^-=\tfrac12\left[\eta^{D-1}+(1-\lambda\rho)\sum_{k=0}^{D-2}\eta^k\right].
+\]
+For $0<\eta<1$, multiply the non-EB inequality by $2\eta^{1-D}$ to obtain
+\[
+ (1-\lambda\rho)\frac{\eta^{1-D}-1}{1-\eta}<4\eta-1.
+\]
+The left side increases with depth. At $\eta\le1/4$ even the first cell fails. At any fixed $\eta<1$ the factor $1-\lambda\rho\ge1-\lambda$ prevents unlimited growth of the matched depth as $N$ increases. A fixed independent detector floor would likewise change the large-$N$ statement. Finite invertible bandwidth by itself does not force such a floor.
+
+\subsection{A gain change that buys at least one more cell}
+Return to the lossless minus chain at $D=3N+1$, precisely on the EB boundary. In the open records the last even result is $m_{2D}=Q_{2D-2}+\delta_{2D-1}-Q_{2D}$. It contains no input. Change its coefficient in the position displacement from $1$ to $1-h$, leaving every other coefficient unchanged. The result has variance $v+2t$ and covariance $c=v-v\rho/2$ with the original matched position error. Therefore $X=I$ and
+\[
+ Y_q=2-2hc+h^2(v+2t),\qquad Y_p=2,\qquad Y_{qp}=0.
+\]
+The choice $h=c/(v+2t)$ reduces the determinant strictly below four. Thus even $\De^\U\ge3N+1$ for this family. The price of learning the boundary disturbance is the leakage of two anti-squeezed positions. No inaccessible nullifier has been measured. The last result is used only after the physical delay.
+
+An additional independent noise covariance bounded above by $\epsilon I$ preserves the improvement if $(2-c^2/(v+2t)+\epsilon)(2+\epsilon)<4$. For the readout of Section~\ref{sub:band}, one may use $\epsilon=D[\gamma+\zeta((1+a)/(1-a))^2]$ with independent streams, since the squared norms of the two weight vectors are at most $D$. The full matched sum is a finite-target filter, not a claim of uniform stability as $D\to\infty$.
+\clearpage
+\section[Reachability and the path problem]{Reachability and the path problem}\label{sec:reach}
+\subsection{When can any displacement preserve entanglement?}
+An EB result at matched gain need not be a limit of the apparatus. Keep the entire open measurement instrument of Section~\ref{sub:open}, not just the matched output. Set $G=\binom K L$. A purely classical, signal-free monitor can be conditioned out first: subtract its conditional means from $O,M$ and use the Gaussian regression Schur complement for the remaining noise. Denote the number of remaining real records by $m$.
+
+\begin{theorem}[Reachability]\label{thm:reach}
+For the Gaussian open instrument, both actuators having all the specified records and no amplitude constraint, every allowed displacement controller is EB if and only if
+\begin{equation}\label{eq:reach}
+ \boxed{\PPT=V_n+\ii(J\oplus0_m)+\ii GJG^\tr\succeq0.}
+\end{equation}
+If this test fails, a real linear displacement suffices for non-EB transmission. The universal statement includes nonlinear Borel-measurable control maps $f(M,\xi)$, with $\xi$ independent classical randomization, and imposes no Gaussian assumption on the resulting closed channel.
+\end{theorem}
+\begin{proof}
+Feed in the faithful TMSV of Section~\ref{sec:eb} and retain the reference, $O$ and $M$. After adding the reference-transpose uncertainty form, the joint matrix is
+\[
+ \mathcal H=\mat{a_0 I-\ii J&c_0 ZG^\tr\\c_0GZ&a_0 GG^\tr+V_n+\ii(J\oplus0_m)}.
+\]
+Remove deterministic redundant record rows. Eliminating $M$ first gives precisely the conditioned two-mode PPT matrix: completing the square in the joint Gaussian characteristic function for commuting observations yields the regression covariance, independent of the measurement values. Only the means depend on them. Eliminating the reference first gives \eqref{eq:reach} by the identity in Theorem~\ref{thm:eb}. Both pivot blocks are positive definite.
+
+Thus if $\PPT\succeq0$, almost every conditional state is separable by Lemma~\ref{lem:ppt}. Local displacements and mixing over records and random seeds preserve separability. Lemma~\ref{lem:faith} gives EB. This direction does not require finite second moments of the chosen displacement.
+
+Conversely let $(v,w)\in\mathbb C^2\oplus\mathbb C^m$ have strictly negative quadratic form for $\PPT$. Perturb it arbitrarily little so that $\Re v,\Im v$ are linearly independent, retaining strict negativity. The two real equations per row of $F^\tr v=w$ now have a real solution. Then
+\[
+ [I\ F]\PPT[I\ F]^\tr=Y+\ii(J+XJX^\tr)
+\]
+has a negative direction $v$. This is the failed PPT test for the linear channel in \eqref{eq:general}, proving reachability.
+\end{proof}
+
+For a stationary infinite monitor history take projections onto its closed linear span. Gaussian residuals are independent of that history; a strict negative gap can be approximated by finite records. Conversely, a bound valid with the full information is valid for any subset. Conditioning here is a computation with the available record, not selection of favorable outcomes.
+
+\clearpage
+\subsection{Fixed signal gain and path reduction}\label{sub:path}
+\lead{Fixed $X$.}Solve $F_0L=X-K$; if inconsistent, the target cannot be reached linearly. Let the rows of $C$ span the left nullspace of $L$. Every free correction is $ACM$, with no input term. For $u=o+F_0n$ and $w=Cn$, write $V_{uw}=\Cov(u,w)$. With $+$ on a matrix denoting the Moore--Penrose inverse, the optimum is
+\[
+ A_*=-V_{uw}V_w^+,\qquad Y_*=V_u-V_{uw}V_w^+V_{wu} .
+\]
+Indeed a change adds $(A-A_*)V_w(A-A_*)^\tr\succeq0$, since zero-variance directions have zero cross-covariance. This minimizes the noise in matrix order, hence its determinant. Testing $Y_*$ in \eqref{eq:eb} decides the fixed-$X$ linear problem, including $\U$.
+
+\lead{The lossless wire.}Now assume noiseless recovered Bell results, white $Q$ of variance $t$ with zero symmetrized momentum cross-covariance and two independent residual momentum streams of identical covariance $C_D\succ0$ after any monitor projection. Set
+\[
+ \begin{gathered}
+ x_0=q_0,\quad h_0=p_0,\quad x_j=Q_{2j},\quad h_j=-Q_{2j-1},\\
+ d_j^q=\delta_{2j-1},\qquad d_j^p=\delta_{2j},\qquad d_0^p=0 .
+ \end{gathered}
+\]
+Use the centered residuals in these definitions. Two open edges at a time give
+\[
+ m_{2j}=x_{j-1}-x_j+d_j^q,\quad m_{2j-1}=h_{j-1}-h_j+d_{j-1}^p,\quad
+ O=\binom{x_D}{h_D+d_D^p}.
+\]
+Order the even records followed by $O_q$, then the odd records followed by $O_p$, each indexed $0,\ldots,D$. Let $L_D$ be the path Laplacian with endpoints $1$, interior diagonal $2$ and adjacent entries $-1$. Put $E=\diag(1,0,\ldots,0,1)$ on these $D+1$ sites. For row weights $u=(u_0,\ldots,u_D)^\tr$, each independent position contributes through the difference of its two adjacent coefficients. Their variance is therefore
+\[
+ t\sum_{j=1}^D(u_j-u_{j-1})^2=t\,u^\tr L_D u .
+\]
+The input acts only at site zero, and the open output commutator only at site $D$. Thus \eqref{eq:reach} in path order becomes
+\begin{equation}\label{eq:path}
+ \boxed{\PPT_{\rm path}=\mat{A_f&\ii E\\-\ii E&B_f},\qquad
+ \begin{aligned} A_f&=tL_D+(C_D\oplus0),\\ B_f&=tL_D+(0\oplus C_D).\end{aligned}}
+\end{equation}
+Each real block is positive definite: a constant path is the only Laplacian zero mode, and the other term penalizes it. Schur-eliminate interior sites of the real blocks separately to obtain $A,\Bstar$. The imaginary cross block is now $\ii I_2$. In particular,
+\[
+ \text{all }\F\text{ are EB}\quad\Longleftrightarrow\quad \Rstar=\Bstar-A^{-1}\succeq0 .
+\]
+For $D=1$ there is no interior. For diagonal signal gains $g_q,g_p$, set $e_g=(g,1)^\tr$. The two optimal noises are $e_{g_q}^\tr A e_{g_q}$ and $e_{g_p}^\tr\Bstar e_{g_p}$. For either full block $H$, the minimizing interior coefficients are $-H_{ii}^{-1}H_{ie}e_g$, where $i,e$ index interior and endpoints. Opposite-arm interior rows cannot lower the independent residuals. Class $\U$ sets both gains to one; $\M$ sets \emph{every} coefficient to one, giving $\one^\tr C_D\one$.
+
+\clearpage
+\subsection{A universal obstruction from a conditional floor}\label{sub:floor}
+\begin{theorem}[Path threshold]\label{thm:floor}
+In the setting of \eqref{eq:path}, suppose $C_D\succeq v_*I$, $tv_*\ge1$. Define $\theta>0$ and $U_D$ by
+\[
+ \cosh\theta=1+\frac{v_*}{2t},\qquad U_D=\frac{\sinh(D\theta)}{\sinh\theta}.
+\]
+Then
+\begin{equation}\label{eq:floor}
+ \boxed{\qquad (tv_*-1)U_D\ge2t\quad\Longrightarrow\quad\text{all }\F\text{ are EB}.\qquad}
+\end{equation}
+For the white chain $C_D=v_* I$ the condition is necessary as well as sufficient.
+\end{theorem}
+\begin{proof}
+Increasing $C_D$ adds a positive semidefinite block in \eqref{eq:path}. For the white comparison, a minimizing path $u$ obeys $(2+v_*/t)u_j=u_{j-1}+u_{j+1}$ in the interior. The two exponential solutions give
+\[
+ u_j=\frac{u_0\sinh((D-j)\theta)+u_D\sinh(j\theta)}{\sinh(D\theta)} .
+\]
+Substituting into the endpoint rows of the quadratic form gives
+\[
+ A=\mat{h+v_*&-k\\-k&h},\quad \Bstar=\mat{h&-k\\-k&h+v_*},\quad
+ h=t\left(1-\frac{U_{D-1}}{U_D}\right),\quad k=\frac t{U_D} .
+\]
+Since $h+v_*/2=t\sinh\theta\coth(D\theta)$, we have $h(h+v_*)-k^2=tv_*$. Interchanging endpoints on the second arm makes the diagonal blocks identical and the off-diagonal block $\ii\sigma_x$, where $\sigma_x=\smat{0&1\\1&0}$. A phase on that arm followed by symmetric and antisymmetric combinations gives the two tests $A\pm\sigma_x\succeq0$. The stricter determinant requires $h(h+v_*)\ge(k+1)^2$, or $tv_*-1\ge2k$, as claimed. The same formulas use $U_0=0,U_1=1$ for one cell.
+\end{proof}
+
+For $tv_*>1$, $U_D$ increases without bound. Fewer records or independent extra readout errors cannot defeat this obstruction. With more general conjugate noise it suffices that the entire open noise covariance dominate the comparison block with unchanged $G$.
+
+\begin{proof}[\textbf{Completion of Theorem~\ref{thm:twins}}]
+For the plus chain use $v_*=1/4$, since its PSD exceeds this floor. For $x=v_*/t$, the recursion $U_{d+1}=(2+x)U_d-U_{d-1}$ gives
+\[
+ U_d=\sum_{j=0}^{d-1}\binom{d+j}{2j+1}x^j
+\]
+by substitution and two uses of Pascal's identity. Thus $U_9\ge9+30/t$, and for $t=4N\ge32$,
+\[
+ (t/4-1)U_9-2t\ge t/4-9+30(1/4-1/t)>0.
+\]
+All $D\ge9$ fail even in $\F$. For the minus family, $v_*=1/(2N)$ gives $tv_*=2$, so each member has finite free-control depth as well. Their depth ratio is unbounded.
+\end{proof}
+
+\clearpage
+\subsection{The pure-chain boundary and stable weights}\label{sub:pure}
+The white comparison has a singular limit. For a product of pure squeezers, $tv_*=1$, condition~\eqref{eq:floor} fails at every finite depth. One might suspect that reaching arbitrarily large depths requires increasingly large control coefficients. In fact there is a family whose total absolute weight is bounded independently of the target depth.
+
+Now $\det A=1$, so $\Rstar=\smat{0&-2k\\-2k&0}$. Let $p=(1,1)^\tr$ and take the position endpoint vector $q$ parallel to $A^{-1}p$, normalized to have last entry one:
+\[
+ g_p=1,\qquad q=(g_q,1)^\tr,\qquad g_q=\frac{h+k}{h+v_*+k}\in(0,1).
+\]
+We have $p^\tr\Bstar p=p^\tr A^{-1}p-4k$ and $(q^\tr A q)(p^\tr A^{-1}p)=(q^\tr p)^2$ by the chosen proportionality. Hence
+\[
+ Y_qY_p=(1+g_q)^2-4k\,q^\tr A q <(1+g_q)^2 .
+\]
+This is a strict non-EB witness for $X=\diag(g_q,1)$. The interpolation in Theorem~\ref{thm:floor} gives all remaining taps. The left-end profile satisfies
+\[
+ \frac{\sinh((D-j)\theta)}{\sinh(D\theta)}
+ =\ee^{-j\theta}\frac{1-\ee^{-2(D-j)\theta}}{1-\ee^{-2D\theta}}\le\ee^{-j\theta}.
+\]
+Reflecting it gives the right-end bound. Each absolute coefficient sum, even including the unit output endpoint, is at most $2/(1-\ee^{-\theta})$. The delayed inverse of Section~\ref{sub:band} multiplies the record bound by at most $(1+a)/(1-a)$ for fixed $a<1$.
+
+\resultbox{\textbf{Pure white chain.} At $tv_*=1$ the free-gain depth is infinite with uniformly $\ell^1$-bounded displacement weights. This is a family of finite-target controllers. Its determinant margin tends to zero as $k\to0$; it does not promise high fidelity or a uniform experimental witness.}
+
+\lead{Comparison at fixed purity defect.}Let $\epsilon=tv_*-1\ge0$ and $T_*=t\sinh\theta=\sqrt{tv_*+v_*^2/4}$. For the white model define a real critical length $d_c$ for each class. The corresponding integer depth is $\lceil d_c\rceil-1$, with an infinite length interpreted as infinite depth. Explicitly,
+\[
+ d_{\M}=\frac2{v_*},\qquad
+ d_{\U}=\frac{2}{\theta}\atanh(1/T_*),\qquad
+ d_{\F}=\frac1\theta\asinh(2T_*/\epsilon)\quad(\epsilon>0).
+\]
+Indeed matched noise is $Dv_*$, the unit-gain endpoint energy is $2(h-k)+v_*=2T_*\tanh(D\theta/2)$, and the last threshold is \eqref{eq:floor}. At fixed $t$ the last length diverges logarithmically as $\epsilon\downarrow0$, while both other lengths remain bounded. For example, at $t=8$ the depths are
+\[
+ \begin{array}{c|ccc}
+ tv_*-1 & \De^\M & \De^\U & \De^\F\\\hline
+ 0 & 15 & 55 & \infty\\
+ 10^{-3} & 15 & 53 & 66\\
+ 10^{-2} & 15 & 45 & 47
+ \end{array}
+\]
+Figure~\ref{fig:causal} compares this limit with the effect of changing the record deadline.
+\clearpage
+\section[Strict prediction versus smoothing]{Strict prediction versus smoothing}\label{sec:prediction}
+\subsection{The precise content of the innovation formula}
+Let $u_j$ be a classical injected disturbance and $y_j$ its noisy monitor, not a measurement of the quantum nullifier. For one scalar stream assume a stable, invertible causal factor $y=G(z)w$, with $w$ unit white innovations, $G(0)>0$ and both $G,G^{-1}$ absolutely summable. Here $0$ denotes the origin of the delay variable. The closed past spans of $w$ and $y$ agree. Orthogonality gives
+\[
+ \widehat y_{j\mid <j}=\sum_{k\ge1}G_k w_{j-k},\qquad
+ \mmse(y_j\mid y_{<j})=G(0)^2=\exp\!\left(\iw\log S_y\right).
+\]
+For the last equality, $G$ is zero-free on the closed unit disk. Apply the mean-value property to the real part of its analytic logarithm on circles of radius tending to one; $S_y=|G|^2$. This proves the Szeg\H{o}--Kolmogorov formula in the regime used here. Gaussian orthogonal errors are independent, so nonlinear prediction cannot reduce this mean-square error. Spectral holes or a nonintegrable log spectrum do not justify assuming positive innovations. The formula predicts $y_j$, not every target coupled to $y$.
+
+\subsection{Project the whole block at its deadline}
+Write $c_h=\Cov(u_j,w_{j-h})$. The bilateral projection of $u_j$ is $\sum_{k\in\Z}c_{j-k}w_k$. By whitening and Parseval, its residual has spectrum $s_\perp=s_u-|S_{uy}|^2/S_y$. Let $C^{\rm both}$ denote the Toeplitz block of this residual. At delivery the innovations $w_D,w_{D+1},\ldots$ are unavailable. They are orthogonal to the bilateral residual and the earlier innovations. Adding their Gram matrix gives exactly
+\begin{equation}\label{eq:gram}
+ C^{\rm past}_{ij}=C^{\rm both}_{ij}+\sum_{m\ge0}c_{i-D-m}c_{j-D-m},\qquad 1\le i,j\le D .
+\end{equation}
+An independent quantum floor can be added to both blocks. For $U_D^{\rm sig}=\sum_{j=1}^D l^{D-j}u_j$ the extra error variance relative to smoothing is
+\begin{equation}\label{eq:price}
+ \sum_{m\ge0}\left|\sum_{j=1}^D l^{D-j}c_{j-D-m}\right|^2 .
+\end{equation}
+It is positive as soon as one inner sum is nonzero. Let $\widehat U_D$ denote the strict projection of $U_D^{\rm sig}$. Subtract it once at delivery or subtract $\widehat U_j-l\widehat U_{j-1}$ at each cell, starting at $\widehat U_0=0$. The weighted corrections telescope. For matched Bell weights the Gaussian residual is independent of the monitor, so any other monitor-only rule merely mixes further independent displacements. It cannot restore entanglement if the projected channel is EB. For free Bell weights one must instead test the entire block in \eqref{eq:reach}.
+
+\lead{Why one cannot multiply by $D$.}Take independent kicks $u_j$ of variance $s>0$ with a perfect one-step-delayed monitor and $l=1$. At the first step subtract nothing; at every later step subtract $u_{j-1}$. The accumulated error is $u_D$, of variance $s$, not $Ds$. Each fresh kick still has innovation variance $s$. Strict causality permits later corrections of earlier errors.
+
+\clearpage
+\section[A finite-bandwidth separation]{A finite-bandwidth separation}\label{sec:example}
+We now keep the optical source, detector response and measured observables fixed and change only the time support of a classical record. This yields a rational example in which the online and offline depths can be certified over \emph{all} positive integers.
+
+\subsection{An exactly factorable colored model}
+Use a lossless identity wire with noiseless, delayed Bell inversion, two independent arms and pure source variances $t=8$, $v_0=1/8$. On each arm add a colored displacement driven by white $\alpha$ of variance $s=1/2$. The monitor samples the upstream drive through a pole, with independent downstream white electronics $e$:
+\[
+ u=(1-bz)\alpha,\quad b=\tfrac14,\qquad
+ y=H_a\alpha+e,\quad a=\tfrac12,\quad S_e=\tfrac17 .
+\]
+Thus $BT=\log 2/(2\pi)$, and the total momentum spectrum is $21/32-\tfrac14\cos\omega$. Because the sensor is noisy, inverting its pole cannot reveal $\alpha$. Online delivery permits $y_{<D}$ only. Bilateral smoothing is an offline comparison, never an implementable choice under that deadline.
+
+\lead{Whitening.}Multiplying by $H_a^{-1}$ gives $\widetilde y=\alpha+2(1-az)e$. Factor the resulting PSD:
+\[
+ S_{\widetilde y}=\tfrac12+\tfrac47|1-az|^2=g^2|1-bz|^2,\qquad g^2=8/7.
+\]
+Thus the stable filter $w=(1-az)y/[(1-a)g(1-bz)]$ whitens the monitor. The innovation variance of $y$ is $(1-a)^2g^2=2/7$. In contrast,
+\[
+ S_{uw}=\frac{s}{g}\frac{1-bz}{1-bz^{-1}},\qquad
+ c_1=-bs/g,\qquad c_{-m}=(s/g)(1-b^2)b^m\quad(m\ge0),
+\]
+with other coefficients zero, by expanding the denominator. The bilateral explained spectrum is the constant $s^2/g^2=7/32$. Strict one-step prediction of $u_D$ has error $s(1+b^2)-b^2s^2/g^2=265/512$, different from the innovation variance of $y$.
+
+\lead{The missing information is rank one.}Put $K_{ij}=\one_{|i-j|=1}$ and $r_i=b^{D-i}$ for $1\le i\le D$. In \eqref{eq:gram} the coefficient of $rr^\tr$ is $(s/g)^2(1-b^2)^2\sum_{m\ge0}b^{2m}=105/512$. Including the quantum floor gives
+\begin{equation}\label{eq:resid}
+ \begin{aligned}
+ C^{\rm bare}&=\tfrac{21}{32}I-\tfrac18 K, & C^{\rm both}&=\tfrac7{16}I-\tfrac18 K,\\
+ C^{\rm past}&=C^{\rm both}+\tfrac{105}{512}rr^\tr .
+ \end{aligned}
+\end{equation}
+For $\M$ sum all entries of each covariance. In the order bare, bilateral, strict, the per-quadrature variances are
+\[
+ \frac{13D}{32}+\frac14,\qquad \frac{3D}{16}+\frac14,\qquad
+ \frac{3D}{16}+\frac14+\frac{35}{96}(1-4^{-D})^2 .
+\]
+They increase and first reach or exceed two at $5,10,8$ respectively. The strict improvement over no monitor comes from learning earlier disturbances; the remaining price relative to smoothing is a boundary term rather than a new noise floor per cell.
+
+\clearpage
+\subsection{Finite rational certificates and the infinite tail}\label{sub:cert}
+\begin{panel}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lccc@{}}\toprule
+Available monitor & Matched $\M$ & Fixed $X=I$ ($\U$) & Free gain $\F$\\\midrule
+None & 4 & 4 & 4\\
+\textbf{Strict past} $y_{<D}$ & \textbf{7} & \textbf{8} & \textbf{9}\\
+Bilateral, offline & 9 & 11 & 11\\\bottomrule
+\end{tabular*}
+\captionof{table}{Last non-EB depths on the same colored wire. Columns change the control class; rows change the available data. In particular, no nonlinear online displacement reaches cell ten.}\label{tab:strict}
+\end{panel}
+
+\lead{Tail.}All three blocks in \eqref{eq:resid} dominate $(3/16)I$: this is the minimum of the bilateral spectrum, and the other changes are positive semidefinite. Thus \eqref{eq:floor} needs only $U_D\ge32$. With $x=3/128$ the positive-coefficient expansion in Section~\ref{sub:floor} gives
+\[
+ U_{16}\ge16+\binom{17}{3}x+\binom{18}{5}x^2>32 .
+\]
+All $D\ge16$ are excluded, independent of numerical scans or first hits.
+
+\lead{Finite part.}For $1\le D\le15$ let $f=(\one^\tr A\one)(\one^\tr\Bstar\one)-4$ with two-entry ones, and let $d=\det\Rstar$. In all cases $(\Rstar)_{00}>1/2$. Thus $f<0$ certifies and characterizes success for $\U$, while $d<0$ does so for $\F$. The following rational comparisons specify a short reproducible arithmetic proof. Intervals refer to the first nonnegative $d$.
+
+\begin{panel}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lccc@{}}\toprule
+Monitor & All $D$ with $f<0$ & All $D$ with $d<0$ & First $d\ge0$ lies in\\\midrule
+None & $1$--$4$ & $1$--$4$ & $(0.18183,0.18184)$\\
+Strict past & $1$--$8$ & $1$--$9$ & $(0.12907,0.12908)$\\
+Bilateral & $1$--$11$ & $1$--$11$ & $(0.000820,0.000821)$\\\bottomrule
+\end{tabular*}
+\end{panel}
+
+Use exact fractions, zero-based matrix indices and simultaneous updates. Initialize $C$ from \eqref{eq:resid} in each loop, converting its indices to one-based when evaluating $r$. All pivots are positive by \eqref{eq:path}. The endpoints are never eliminated.
+
+\begingroup\small
+\begin{verbatim}
+for (mode,i,j) in [(bare,4,4), (past,8,9), (both,11,11)]:
+  for D in 1..15:
+    for H in [8 L_D + (C direct-sum 0), 8 L_D + (0 direct-sum C)]:
+      while size(H) > 2:
+        S = [0,2,3,...,size(H)-1]
+        H = [H[a,b] - H[a,1]*H[1,b]/H[1,1] for a,b in S x S]
+      save H as A, B respectively
+    R = B - [[A11,-A01],[-A10,A00]] / det(A)
+    f = sum_entries(A)*sum_entries(B) - 4;  d = det(R)
+    assert R00 > 1/2
+    assert (f < -32/100 if D <= i else f > 39/1000)
+    assert (d < -54/1000 if D <= j else d > 8/10000)
+\end{verbatim}
+\endgroup
+The strict inequalities leave no boundary ambiguity. In particular, the small positive determinant at bilateral depth twelve is not a rounded eigenvalue. The tail and the finite comparisons together establish Table~\ref{tab:strict}.
+
+\clearpage
+\subsection{From the certificate to an online controller}
+For the strict case at $D=9$, take both first coefficients equal to $5/4$ and both output endpoints equal to one. Use the minimizing interiors in Section~\ref{sub:path}. Direct rational substitution gives
+\[
+ -0.110 < (e_{5/4}^\tr A e_{5/4})(e_{5/4}^\tr\Bstar e_{5/4})-
+ \big[1+(5/4)^2\big]^2 < -0.109 .
+\]
+Thus an explicit linear gain realizes the ninth cell, even though identity gain cannot. At $D\ge10$, Theorem~\ref{thm:reach} excludes even nonlinear displacement rules for this information set. The statement does not extend to an encoder or measurement circuit that was not tested.
+
+\begin{panel}
+\begin{tikzpicture}[font=\sffamily\footnotesize,text=Ink]
+\node[tag] at (0,5.36) {A\quad Colored wire: record deadline};
+\node[tag] at (8,5.36) {B\quad White wire: approach to purity};
+\draw[guide] (7.45,-.31)--(7.45,5.42);
+\begin{scope}[shift={(.78cm,.48cm)},x=.484cm,y=1cm]
+\foreach \h in {0,3,6,9,12}{\draw[guide] (\h,0)--(\h,3.83);\node[below=2pt] at (\h,0) {$\h$};}
+\draw[axis] (0,0)--(12,0);
+\foreach \y/\cls/\online/\offline in {3.24/M/7/9,1.99/I/8/11,.74/F/9/11}{
+ \node[left=5pt] at (0,\y) {$\mathsf{\cls}$};
+ \fill[Teal] (0,\y+.045) rectangle (\online,\y+.32);
+ \fill[Rust] (0,\y-.32) rectangle (\offline,\y-.045);
+ \node[right=1.5pt] at (\online,\y+.19) {$\online$};
+ \node[right=1.5pt] at (\offline,\y-.19) {$\offline$};}
+\fill[Teal] (0,4.18) rectangle (.56,4.43);\node[right] at (.65,4.3) {Strict past};
+\fill[Rust] (6.2,4.18) rectangle (6.76,4.43);\node[right] at (6.85,4.3) {Bilateral};
+\node[below=16pt] at (6,0) {last non-EB cell};
+\end{scope}
+\begin{scope}[shift={(8.71cm,.48cm)},x=1.56cm,y=.050cm]
+\foreach \v in {0,20,40,60,80}{\draw[guide] (0,\v)--(4,\v);\node[left=1pt] at (0,\v) {$\v$};}
+\draw[axis] (0,88)--(0,0)--(4,0);
+\foreach \x/\lab in {0/{10^{-4}},1/{10^{-3}},2/{10^{-2}},3/{10^{-1}},4/1}{\node[below=2pt] at (\x,0) {$\lab$};}
+% Horizontal coordinate: 4 + log10(epsilon). Steps solve the real critical lengths at integers.
+\draw[Teal,line width=1.04pt] plot[const plot] coordinates {
+(0,84) (.0455,83) (.0998,82) (.1540,81) (.2082,80) (.2624,79)
+(.3166,78) (.3708,77) (.4250,76) (.4792,75) (.5334,74) (.5876,73)
+(.6418,72) (.6959,71) (.7501,70) (.8042,69) (.8584,68) (.9125,67)
+(.9666,66) (1.0207,65) (1.0747,64) (1.1288,63) (1.1828,62) (1.2368,61)
+(1.2908,60) (1.3447,59) (1.3986,58) (1.4525,57) (1.5063,56) (1.5601,55)
+(1.6138,54) (1.6675,53) (1.7212,52) (1.7747,51) (1.8283,50) (1.8817,49)
+(1.9350,48) (1.9883,47) (2.0415,46) (2.0946,45) (2.1476,44) (2.2004,43)
+(2.2532,42) (2.3058,41) (2.3583,40) (2.4107,39) (2.4629,38) (2.5150,37)
+(2.5669,36) (2.6187,35) (2.6703,34) (2.7217,33) (2.7730,32) (2.8242,31)
+(2.8752,30) (2.9260,29) (2.9768,28) (3.0275,27) (3.0780,26) (3.1286,25)
+(3.1791,24) (3.2297,23) (3.2804,22) (3.3312,21) (3.3822,20) (3.4336,19)
+(3.4854,18) (3.5377,17) (3.5907,16) (3.6445,15) (3.6994,14) (3.7556,13)
+(3.8133,12) (3.8730,11) (3.9352,10) (4,10)};
+\draw[Rust,line width=1.12pt] plot[const plot] coordinates {(0,15) (2.8239,14) (3.1549,13) (3.3632,12) (3.5229,11) (3.6576,10) (3.7782,9) (3.8909,8) (4,7)};
+\node[text=Teal,anchor=west] at (2.01,72) {$\F$\quad free gain};
+\node[text=Rust,anchor=west] at (.13,24) {$\M$\quad matched};
+\node[below=16pt] at (2,0) {purity defect $tv_*-1$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{Two different limits at $t=8$. Left: access to future records inflates all three depths of the colored model. Right: white-chain integer depths from Section~\ref{sub:pure}, with a logarithmic horizontal axis. At the excluded endpoint $tv_*=1$, $\De^\M=15$ but $\De^\F=\infty$.}\label{fig:causal}
+\end{panel}
+
+\lead{Streaming matched cancellation.}For the same drive and monitor, the update for a scalar propagation factor $l$ is
+\[
+ \widehat U_D-l\widehat U_{D-1}=\frac{s}{g}\left[-b+l(1-b^2)
+ \frac{1-(lb)^{D-1}}{1-lb}\right]w_{D-1} .
+\]
+Older innovations have identical coefficients in the two terms and cancel: $u_D$ has no projection on $w_k$ for $k\le D-2$. Its coefficient on $w_{D-1}$ is $-bs/g$; the newly revealed coefficients of the earlier disturbances sum to the geometric term. The bracket is uniformly bounded for $|l|\le1$. This is a causal update driven by just one new innovation, not a bilateral filter shifted by one tick.
+
+For $\U$ and $\F$, subtract the conditional mean of each open record and output noise before applying the selected weights, equivalently combine the monitor corrections into the final displacement. The ideal calculation assumes stationary initialization. A stable warm-up approximates it to any prescribed strict margin; do not assign a zero error to an uninitialized filter.
+\clearpage
+\section[Negativity and phase mixtures]{Negativity and phase mixtures}\label{sec:phase}
+\subsection{Wigner negativity for a pure non-Gaussian input}
+So far the channel has been Gaussian when the controller is linear. We first keep it Gaussian and change the input. Write $\Dn(\psi)=\sup\{D:W_{\Phi_D(\psi)}\text{ is negative somewhere}\}$. This is a single-state question, unlike EB. For any pure non-Gaussian input with a Schwartz wavefunction, meaning smooth with all derivatives rapidly decreasing, we claim
+\begin{equation}\label{eq:neg}
+ \boxed{W_{\rm out}\ge0\ \text{everywhere}\quad\Longleftrightarrow\quad
+ \sqrt{\det Y}\ge|\det X|.}
+\end{equation}
+
+\lead{Sufficiency.}Use the convention, for a state $\varrho$,
+\[
+ W_{\varrho}(q,p)=\frac1{4\pi}\int_{\R}\ee^{-\ii py/2}
+ \bra{q+y/2}\varrho\ket{q-y/2}\dd y .
+\]
+Integrating the product of two such kernels over momentum and changing positions gives $4\pi\int W_{\varrho}W_\sigma=\operatorname{tr}(\varrho\sigma)$. Drop constant displacements. For invertible $X$, Fourier transformation of the channel characteristic function yields
+\[
+ |\det X|\, W_{\rm out}(Xr)=(W_\psi*\mathcal G_N)(r),\qquad N=X^{-1}YX^{-\tr},
+\]
+where $\mathcal G_N$ is a centered Gaussian probability measure, possibly degenerate. If $\det N\ge1$, it is the Wigner density of a physical Gaussian state. The convolution is then proportional to its displaced overlap with the input and cannot be negative. For singular $X$, only a commuting scalar quadrature distribution or a constant enters the characteristic function. CP makes $Y$ physical, so this is again a nonnegative mixture.
+
+\lead{Necessity.}If $\det N<1$, choose $\epsilon>0$ so that $P=N+\epsilon I$ has determinant one; the determinant increases continuously to infinity. A nonnegative convolved output of integral one would become strictly positive everywhere after further convolution with $\mathcal G_{\epsilon I}$. But the resulting kernel has covariance $P$ and is the Wigner function of a pure Gaussian probe. At least one of its displaced overlaps with the input must vanish, as follows.
+
+Map this probe to vacuum by a symplectic change of basis. The input remains pure and non-Gaussian. Its Fock coefficients $c_n$ give the entire function $F(z)=\sum_{n\ge0}c_n z^n/\sqrt{n!}$, bounded by $\ee^{|z|^2/2}$ by Cauchy--Schwarz. Coherent-state amplitudes are $\ee^{-|z|^2/2}F(\bar z)$. If $F$ were zero-free, it would have an entire logarithm $h$. On $|z|=R$ the nonnegative function $R^2/2-\Re h$ bounds each of its Fourier coefficients in modulus by its mean. Thus for $n\ge1$,
+\[
+ |[z^n]h|\le 2(R^2/2-\Re h(0))/R^n .
+\]
+Sending $R\to\infty$ makes $h$ at most quadratic. Then $F'=(az+b)F$ implies $(\hat a-a\hat a^\dagger)\ket\psi=b\ket\psi$ for $\hat a=(q+\ii p)/2$. In position space this is a first-order equation with affine coefficient, whose only nonzero normalizable solutions are Gaussian; if the derivative coefficient vanishes there is none. This contradiction proves \eqref{eq:neg}.
+
+\clearpage
+\subsection{Finite-energy grid states: three different questions}\label{sub:gkp}
+For an explicit approximate Gottesman--Kitaev--Preskill (GKP) logical zero choose a Gaussian comb with finite peak width and a decaying envelope. In the present vacuum units take
+\[
+ \psi(q)=\mathcal N\sum_{n\in\Z}\ee^{-\kappa n^2}
+ \exp\!\left[-\frac{(q-Ln)^2}{4\Delta^2}\right],\qquad
+ L=2\sqrt{2\pi},\qquad \kappa,\Delta>0 ,
+\]
+where $\mathcal N$ normalizes the state. The combined quadratic form in $(n,q)$ is positive definite. Its derivatives are polynomial multiples of the same Gaussian, so the sum is Schwartz, even and of finite energy. No distributional infinite-squeezing state is used.
+
+\lead{Checking non-Gaussianity explicitly.}Overlap with a coherent state centered at $(x,p)$. Completing the square in $q$ and removing a nonzero common factor leaves
+\[
+ \sum_{n\in\Z}\exp\!\left[-A n^2+\frac{L(x-\ii p)n}{2(1+\Delta^2)}\right],
+ \qquad A=\kappa+\frac{L^2}{4(1+\Delta^2)} .
+\]
+At $x-\ii p=2(1+\Delta^2)(A+\ii\pi)/L$, the terms for $n$ and $1-n$ cancel pairwise. A pure Gaussian cannot have this coherent-overlap zero: the Gaussian overlap integral has nonzero determinant factor and a nonzero exponential. The hypothesis of \eqref{eq:neg} is therefore satisfied for the whole displayed family.
+
+\lead{State negativity versus channel entanglement.}In the isotropic matched model, $\sqrt{\det Y}=1-\eta^D+g_D$ and $|\det X|=\eta^D$. Thus, for this input,
+\[
+ \begin{array}{rl}
+ \text{negativity survives} &\Longleftrightarrow\quad g_D<2\eta^D-1,\\
+ \text{the channel is non-EB} &\Longleftrightarrow\quad g_D<2\eta^D .
+ \end{array}
+\]
+Pure loss already erases this negativity at $0<\eta^D\le1/2$, yet is non-EB there. For the lossless twins, $g^-_N<1=g^-_{N+1}$ and $g^+_1<1<g^+_2$. The resulting depths for the grid input and the channel are
+\[
+ \begin{array}{c|cc}
+ &s_-&s_+\\\hline
+ \Dn & N & 1\\
+ \De^\M & 3N & 2
+ \end{array}
+\]
+The definition asks for a negative value \emph{somewhere}. It does not lower-bound its magnitude on the phase-space grid accessible to a detector.
+
+\lead{Logical recovery is a third task.}A logical subsystem requires its own observables and decoder; see the modular and subsystem perspectives in \cite{modular,subsystem,hidden}. For an ideal lattice, unit gain, independent Gaussian displacements and nearest-lattice decoding only, the one-axis odd-bin probability is
+\[
+ \sum_{k\ {\rm odd}}\int_{(k-1/2)L/2}^{(k+1/2)L/2}\mathcal N(x;0,g_D)\dd x .
+\]
+The integration limits bisect adjacent lattice indices. Finite envelopes, loss and intermediate syndrome extraction require a separate recovery model. This sum is not a finite-energy logical fidelity, and neither depth above is a logical error threshold.
+
+\clearpage
+\subsection{Unrecorded phase at delivery}\label{sub:terminal}
+An unobserved random rotation generally produces a non-Gaussian channel. Begin with a rotation applied \emph{only after} the Gaussian kernel $\Phi_D$, independently of it. For $D\ge1$ write
+\[
+ \mathcal T_\mu(\varrho)=\int\ee^{-\ii\phi\hat n}\varrho\,\ee^{\ii\phi\hat n}\dd\mu(\phi),
+ \qquad \hat n=\hat a^\dagger\hat a .
+\]
+\begin{theorem}[Terminal phase classes]\label{thm:terminal}
+For $\mathcal T_\mu\circ\Phi_D$, under the unrestricted input-energy definition of EB, the following statements hold.
+
+\textbf{5.1.} Uniform phase on the circle makes every positive depth EB, so $\De=0$.
+
+\textbf{5.2.} If $\mu$ has any atom of positive mass, each depth is EB exactly when its underlying Gaussian kernel is EB. In particular, every finite phase alphabet preserves $\De$.
+\end{theorem}
+\begin{proof}
+Uniform averaging deletes off-diagonal number-basis matrix elements. It measures number and prepares the corresponding number state, proving the first assertion. It need not remove Wigner negativity: a single photon is unchanged by this average.
+
+For the second assertion the EB direction is closure under postprocessing. Suppose the kernel is non-EB. Then $X$ is invertible: at $\tau=0$ CP already gives $\sqrt{\det Y}\ge1=1+|0|$, hence EB. The faithful probe yields a state $\sigma$ with negative partial transpose (NPT). A finite Fock-support vector detects the negativity. Indeed the transposed operator is Hilbert--Schmidt by rearrangement of matrix elements, so a strictly negative quadratic form stays negative under sufficiently large finite truncations. Transposing the finite vector projector back gives a bounded witness $W$ with $\operatorname{tr}(W\sigma)<0$.
+
+Displace the input by $r d$, $Xd\ne0$. Gaussian displacement covariance shifts the output by $rXd$. Undo the fixed atomic angle $\phi_0$ and subtract $rXd$ on the output. The atomic branch is unchanged. Every other angle modulo $2\pi$ carries a remaining displacement $r(R_{\phi-\phi_0}-I)Xd$ whose norm tends to infinity with $r$, where $R_\phi$ is the optical rotation. Any fixed Fock matrix element of a displacement is a polynomial times a decaying Gaussian, by normal ordering the exponential. Approximate $\sigma$ by finite Fock blocks in trace norm: the other branches' witness expectations tend to zero, with approximation error bounded by $\|W\|$ times the trace error. Dominated convergence therefore gives the negative limit $\mu(\{\phi_0\})\operatorname{tr}(W\sigma)$. Some finite displacement suffices, without observing or selecting an angle.
+\end{proof}
+
+\lead{Equal phase PSDs.}The $j$th circular harmonic is $\int\ee^{\ii j\phi}\dd\mu(\phi)$. Compare independent uniform angles on $[-\pi,\pi]$ with independent draws $\phi=\pi(k/4+\varepsilon/\sqrt{48})$, with $k$ uniform on $\{-3,-1,1,3\}$ and $\varepsilon=\pm1$ independently equiprobable. Both have mean zero, variance $\pi^2/3$ and zero first two circular harmonics. Their real-angle PSDs and first two output moments agree. The latter law is atomic and has fourth harmonic $-\cos(4\pi/\sqrt{48})\ne0$. Even the simpler equal $0/\pi$ mixture is non-Gaussian for a centered kernel with $X\ne0$: opposite output means produce characteristic-function zeros. On the even comb its output is unchanged by parity averaging.
+
+\clearpage
+\subsection{In-line rotations inside a colored chain}\label{sub:inline}
+Put an independent unknown rotation at the \emph{entrance of every cell} of the minus chain in \eqref{eq:twins}, with $0<\lambda\le1$. Complete the matched Bell displacements locally, with optical storage, before the next rotation. One cannot defer them using an unrecorded angle. Rotations commute with each other but not with the intervening displacement kicks.
+
+\begin{theorem}[In-line phase separation]\label{thm:inline}
+Let the angles be independent of the resource and identically and independently distributed with an atom $p_0\delta_0$, $0<p_0<1$, and an absolutely continuous remainder. Matched EB depth equals that of the unrotated minus chain. Independent uniform angles instead give depth zero. These laws can have identical real-angle PSDs, first and second circular harmonics, and first and second output moments for every input with finite second moments.
+\end{theorem}
+\begin{proof}
+Condition on the angle path. The signal is $X=\lambda^D R_{\sum_j\phi_j}$ and the $j$th kick is propagated by $\lambda^{D-j}R_{\sum_{k>j}\phi_k}$. Only nearest-neighbor noise correlations survive. Because $R_\phi+R_\phi^\tr=2\cos\phi\,I$, the noise is $Y=(1-\eta^D+g_{D,\phi})I$ with
+\[
+ g_{D,\phi}=v\sum_{k=0}^{D-1}\eta^k-v\rho\lambda\sum_{j=1}^{D-1}\eta^{D-j-1}\cos\phi_{j+1}
+ \ \ge\ g_D^- .
+\]
+The dependence on intermediate angles rules out moving all rotations to delivery. The mixture itself is not Gaussian: changing only an input mean $d$ adds the mean-dependent covariance $\lambda^{2D}\Cov(R_{\sum\phi}d)$ for a coherent input.
+
+If the all-zero path is EB, all conditional channels are EB by \eqref{eq:scalar}, and so is their mixture by convexity and closure. Otherwise the all-zero path has mass $p_0^D$. Every combination involving a continuous draw has an absolutely continuous total angle, hence almost surely nonzero modulo $2\pi$. Apply the preceding displaced witness, subtracting $r\lambda^D d$ at delivery. Almost every other branch escapes to infinite displacement. Its undisplaced output can depend on the path but is trace class; the same witness norm dominates every expectation. The limit is $p_0^D$ times a negative number. Uniform phase, in contrast, measures and reprepares photon number before the input first meets the resource. Later independent processing cannot recover that entanglement.
+
+To match moments set $p_0=1/8$. On $[-\pi,\pi]$ take the continuous part relative to $\dd\phi/(2\pi)$ to have density
+\[
+ 1-p_0-2p_0(\cos\phi+\cos2\phi)+b_3\cos3\phi,
+ \qquad b_3=\tfrac92p_0(3-\pi^2/3).
+\]
+It has mass $1-p_0$ and is positive since $|b_3|<3p_0/2$. It is even and cancels the atom's first two harmonics. Twice integrating by parts gives $\int_{-\pi}^{\pi}\phi^2\cos(n\phi)\dd\phi/(2\pi)=2(-1)^n/n^2$. Thus the variance is $(1-p_0)\pi^2/3+3p_0-2b_3/9=\pi^2/3$. Independence matches the angle PSDs. Signal moments use only the first two total-angle harmonics; the averaged noise covariance uses only the first individual harmonic. This proves the moment matching.
+\end{proof}
+
+Losslessly the depths are \textbf{zero versus $3N$}. The useful atom weighs only $8^{-D}$. No feasible energy budget or detectable witness size follows from this unrestricted EB separation.
+\clearpage
+\section[Crossover and blind protocol]{Crossover and blind protocol}\label{sec:protocol}
+\subsection{Reversing the depth ordering with a phase flip}\label{sub:flip}
+\kicker{[MODEL PREDICTION ON SYNTHETIC DESIGN SPECTRA]}
+Choose $N=8$, $\rho=7/8$, $t=32$ and $v=1/2$ in \eqref{eq:twins}. Now the phase is \emph{programmed}, not random. Before every cell apply zero phase ($\sigma=+1$) or a $\pi$ flip ($\sigma=-1$) to the propagating signal alone. Undo the known total phase at the end. The injected sequence in laboratory coordinates is unchanged. Weights in $\M$ use $l=\sigma\lambda$ and the calibrated delayed inverse, with no monitor. Take
+\[
+ a=1/2,\qquad \ed=0.99,\qquad \zeta=0.001,\qquad
+ \lambda=0.99,\qquad \eta=\lambda^2=0.9801.
+\]
+With a stationary prehistory for the electronics, the detector adds $1/99+\zeta(5-4\cos\omega)$ in each independent stream. For general $v,\ed,\zeta$ at the same pole, put $c=-1$ for the minus spectrum and $c=+1$ for the plus spectrum. The lag sequence, before separately adding propagation vacuum, is
+\[
+ C_0=v+\gamma+5\zeta,\qquad
+ C_h^-=-(v\rho/2+2\zeta)\one_{h=1},\qquad
+ C_h^+=v\rho^h/2-2\zeta\one_{h=1}\quad(h\ge1).
+\]
+Expanding the new row and column in the matched quadratic form gives
+\[
+ g_0=0,\qquad g_D=\eta g_{D-1}+C_0+2\sum_{h=1}^{D-1}l^h C_h,\qquad m_D=g_D-2\eta^D .
+\]
+Non-EB requires $m_D<0$; the pure grid input retains negativity for $m_D<-1$. For both spectra $g_D-\eta g_{D-1}\ge C_0-\lambda(v\rho+4\zeta)>0$: the alternating geometric partial sum in the plus chain is at least its first negative term, and the in-phase sum is nonnegative. Both $g_D/\eta^D$ and $(1+g_D)/\eta^D$ strictly increase, so the next failed depth excludes all later depths.
+
+\begin{panel}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccrr@{}}\toprule
+$(\sigma,c)$ & $\De^\M$ & $\Dn$ & $m_3$ & Last non-EB $m$ & Next $m$\\\midrule
+$(+1,-1)$ & 16 & 5 & $-1.233677$ & $-0.048461$ & $+0.030519$\\
+$(+1,+1)$ & 2 & 1 & $+0.856779$ & $-0.472076$ & $+0.856779$\\
+$(-1,-1)$ & 2 & 1 & $+0.497267$ & $-0.464156$ & $+0.497267$\\
+$(-1,+1)$ & 6 & 2 & $-0.842800$ & $-0.079601$ & $+0.307023$\\\bottomrule
+\end{tabular*}
+\captionof{table}{Predicted crossover. The last two columns are evaluated at $\De^\M$ and $\De^\M+1$. Depths use exact comparisons, not rounded margins. For example the last successful margin in the fourth row is $-0.0796014811$ to ten decimal places.}\label{tab:flip}
+\end{panel}
+
+\lead{Primary contrast.}At $D=3$, in phase the minus chain succeeds and the plus chain fails. With the flip the minus chain fails and the plus chain succeeds. The entire contrast has $|m_3|>0.49$, much larger than the $16/17$ separation. Physically the signed propagation shifts the kernel center from zero to $\pi$; the frequency band is not selected after seeing the outputs. Even raising the in-phase minus variance to $3/5$ increases $m_3$ by at most $(1+\eta+\eta^2)/10<0.3$. It still beats the better-squeezed plus chain at this depth.
+
+\clearpage
+\subsection{Loss-sensitivity envelope}\label{sub:envelope}
+There is a direct design test at $D=3$. Keep $a=1/2$, $\rho=7/8$ and put $T_3=1+\eta+\eta^2$, $H_3=\sqrt\eta(1+\eta)$. The recurrence gives $m_3=v A_{\sigma c}+B_\sigma-2\eta^3$ with
+\[
+ A_{\sigma c}=T_3+\sigma c\rho H_3+\one_{c=+1}\rho^2\eta,\qquad
+ B_\sigma=(\gamma+5\zeta)T_3-4\sigma\zeta H_3 .
+\]
+Each $A_{\sigma c}$ is strictly positive because it integrates the positive unit-normalized spectrum against the kernel. Define $v_{\sigma c}=(2\eta^3-B_\sigma)/A_{\sigma c}$. The strict four-sign contrast holds precisely in the interval
+\[
+ \max(v_{++},v_{--})< v <\min(v_{+-},v_{-+}).
+\]
+On a lower equality the corresponding EB call still holds, but with no margin. For the chosen pure source $t=32$ the minus family also requires $v\ge1/4$ for its classical completion.
+
+\begin{panel}
+\begin{tikzpicture}[font=\sffamily\footnotesize,text=Ink]
+\node[tag] at (0,5.56) {A\quad Blind endpoint at $D=3$};
+\node[tag] at (7.79,5.56) {B\quad Transmission and squeezing};
+\draw[guide] (7.35,-.21)--(7.35,5.63);
+\node at (2.82,4.85) {Minus PSD};\node at (5.55,4.85) {Plus PSD};
+\node[align=right,anchor=east] at (1.32,3.59) {In phase\\$\sigma=+1$};
+\node[align=right,anchor=east] at (1.32,1.57) {$\pi$ flip\\$\sigma=-1$};
+\foreach \x/\y/\fillcol/\txtcol/\lab/\val in {2.82/3.59/Mint/Teal/non-EB/{-1.234},5.55/3.59/Peach/Rust/EB/{+0.857},2.82/1.57/Peach/Rust/EB/{+0.497},5.55/1.57/Mint/Teal/non-EB/{-0.843}}{
+ \fill[\fillcol,rounded corners=2pt] (\x-1.295,\y-.93) rectangle (\x+1.295,\y+.93);
+ \node[text=\txtcol,font=\sffamily\bfseries\small] at (\x,\y+.24) {\lab};
+ \node at (\x,\y-.29) {$\val$};}
+\node at (4.18,.10) {signed channel margin $m_3$};
+\begin{scope}[shift={(8.98cm,.62cm)},x=.255cm,y=8.35cm]
+\foreach \u/\s in {.0/{.20},.1/{.30},.2/{.40},.3/{.50},.4/{.60},.5/{.70}}{
+ \draw[guide] (-.95,\u)--(23,\u);\node[left=1pt] at (-.95,\u) {$\s$};}
+\draw[axis] (-.95,.50)--(-.95,0)--(23,0);
+\foreach \x/\s in {0/{.75},5/{.80},10/{.85},15/{.90},20/{.95},23/{.98}}{\node[below=2pt] at (\x,0) {$\s$};}
+% Coordinates are (100 eta - 75, v - 0.20). The lower edge includes v >= 1/4.
+\def\upperedge{(0,.06307)--(1,.07900)--(2,.09512)--(3,.11144)--(4,.12794)--(5,.14463)--(6,.16150)--(7,.17855)--(8,.19578)--(9,.21318)--(10,.23075)--(11,.24849)--(12,.26639)--(13,.28445)--(14,.30267)--(15,.32105)--(16,.33958)--(17,.35826)--(18,.37709)--(19,.39606)--(20,.41517)--(21,.43442)--(22,.45381)--(23,.47333)}
+\def\loweredge{(23,.08574)--(22,.07747)--(21,.06927)--(20,.06113)--(19,.05306)--(18.62,.05)--(0,.05)}
+\fill[Mint] \upperedge--\loweredge--cycle;
+\draw[curve,Teal] \upperedge;
+\draw[Ink,line width=.95pt] \loweredge;
+\node[text=Teal,font=\sffamily\bfseries\footnotesize] at (15.2,.173) {flip survives};
+\draw[Rust,line width=1.35pt] (-.39,.288)--(.39,.312) (-.39,.312)--(.39,.288);
+\node[anchor=west,text=Rust,fill=white,inner sep=1.8pt] at (.82,.30) {no flip};
+\fill[Teal] (5,.05) circle[radius=2.25pt];
+\node[anchor=west] at (.4,.455) {variance $v$};
+\node[below=16pt] at (11.2,0) {power transmissivity $\eta$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{Left: synthetic design of Table~\ref{tab:flip}. Right: the admissible interval at $\ed=0.90$, $\zeta=0.01$, $t=32$, over $0.75\le\eta\le0.98$. The dot and cross mark the last two rows below. Solid boundaries show the limits; use the inequalities for equality cases.}\label{fig:flip}
+\end{panel}
+
+\begin{panel}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}cccccl@{}}\toprule
+$\eta$ & $\ed$ & $v$ & $\zeta$ & Depths in Table~\ref{tab:flip} order & $D=3$ flip\\\midrule
+0.90 & 0.95 & 0.500 & 0.005 & $(6,2,2,4)$ & Survives\\
+0.85 & 0.92 & 0.316 & 0.010 & $(5,2,2,3)$ & Survives\\
+0.80 & 0.90 & 0.250 & 0.010 & $(4,2,2,3)$ & Survives\\
+0.75 & 0.90 & 0.500 & 0.010 & $(3,1,1,2)$ & Fails\\\bottomrule
+\end{tabular*}
+\captionof{table}{Loss-sensitivity scenarios. These are joint parameter changes, not an empirical loss curve or a universal transmissivity threshold.}\label{tab:loss}
+\end{panel}
+
+For each reported depth $d$, substitute $D=d,d+1$ into the recurrence to check $m_d<0\le m_{d+1}$. With rational inputs every comparison has the form $x+y\sqrt\eta$; for opposite signs compare $x^2$ with $y^2\eta$ using rational arithmetic. The monotonicity proof above completes the tail. At the last point the flipped plus margin is $+0.369750$ at three cells, so neither spectrum succeeds in the flipped program.
+
+\clearpage
+\subsection{Canonical 1D CZ chain versus dual-rail and macronode optics}\label{sub:bridge}
+A graph nullifier, a detector stream and a logical wire are different objects. To use this model on a time-domain device, first specify the measured subgraph, optical basis, gain convention and unit of time. The published context below identifies the relevant platforms; none of these entries supplies a noise spectrum or an EB depth for this calculation.
+
+\begin{panel}
+\small
+\begin{tabularx}{\linewidth}{@{}P{.245\linewidth}YP{.222\linewidth}@{}}\toprule
+Work & Published scope (title) & Context\\\midrule
+Yokoyama et al.\ \cite{yokoyama} & ``Ultra-large-scale continuous-variable cluster states multiplexed in the time domain'' & \emph{Nature Photonics}, 2013\\[3pt]
+Asavanant et al.\ \cite{asavanant} & ``Generation of time-domain-multiplexed two-dimensional cluster state'' & \emph{Science}, 2019; wave-packet width $\Delta t=40\,\mathrm{ns}$ (12\,m free-space / 200\,ns fiber delays)\\[3pt]
+Larsen et al.\ \cite{larsen19} & ``Deterministic generation of a two-dimensional cluster state'' & \emph{Science}, 2019; mode width $\tau=247\,\mathrm{ns}$ (50.5\,m / 606\,m fiber delays)\\[3pt]
+Larsen et al.\ \cite{larsen21} & ``Deterministic multi-mode gates on a scalable photonic quantum computing platform'' & \emph{Nature Physics}, 2021\\\bottomrule
+\end{tabularx}
+\captionof{table}{Published platform context only. A delay-line interval is not a measurement of the transmissivity, detector bandwidth, feedforward latency or number of canonical cells.}\label{tab:platform}
+\end{panel}
+
+\lead{Optical basis.}In a dual-rail implementation one can group physical modes into macronodes on which beam splitters and homodyne bases select measured combinations. For example a balanced mixer acts on each quadrature pair by $(A,B)\mapsto((A+B)/\sqrt2,(A-B)/\sqrt2)$. Insert these rows, rotations, propagation ports and actual homodyne rows into \eqref{eq:general}. Select the transmitted logical mode, track byproducts and check the effective $K,L$ and full noise block. Only a reduction to the signed two-edge cell justifies using \eqref{eq:matched} with one depth unit per such reduction. Unused modes must be included, not assumed absent.
+
+\lead{Squeezing penalty.}The balanced mixer itself is unitary. A penalty can arise when a selected port attenuates the desired signal relative to the noise. For example, if $r=(s+n_A+n_B)/\sqrt2$ with two independent equal-variance errors $v$, restoring unit signal gain gives noise $2v$ instead of $v$, a $10\log_{10}2$ dB penalty in that particular readout. With correlations the answer is $v_A+v_B+2\Cov(n_A,n_B)$; with the other port available one should recompute the regression. Do not subtract a universal number of decibels from published squeezing.
+
+\lead{Storage and loss.}For serial passive sections with independent vacuum ports and no intervening kicks, the effective power transmission is the product of the section transmissions. For example one may write $\eta_{\rm cell}=\eta_{\rm path}\eta_{\rm switch}\exp(-\alpha_{\rm loss}t_{\rm hold})$ for a storage power decay rate $\alpha_{\rm loss}$. A longer hold can make a monitor sample available while also injecting vacuum. If new noise enters between losses, propagate each port at its actual position, separately from $\ed$. A fiber delay equal to a slot duration cannot by itself set $t_{\rm hold}$ or the loss per logical cell.
+
+\lead{A useful calibration check.}For a putative identity-frame cell, test two independent input displacements. They must transform by the same signed amplitude $l$ on both axes with negligible cross terms. Then compare the measured two-cell noise with $(1+\eta)C_0+l(C_1+C_1^\tr)$ after removing the known loss vacuum. Agreement at one cell cannot test the lag term that drives the crossover.
+\clearpage
+\subsection{Preregistration protocol for an independent blind test}\label{sub:blind}
+This is a proposed protocol, not a claim of experimental registration or completed data collection. Its design separates source calibration from transmission testing. The primary endpoint is the joint pattern of four signs at $D=3$, not a search for a depth with a large contrast.
+
+\resultbox{\textbf{Primary hypothesis.} In the order $(+,-),(+,+),(-,-),(-,+)$ of signal program and spectrum, the margin signs are $(-,+,+,-)$. Require simultaneous resolution of all four signs. Secondary depths are $1,2,5,6,7,16,17$. Report each interval even when it fails to resolve the corresponding sign.}
+
+\lead{1. Calibrate on independent blocks.}A calibration team uses shot-noise references, known displacement pulses, coherent frequency sweeps and dark records to identify the temporal modes, complex responses, sampling phases, detector efficiencies, electronics before and after filtering, actuator delays and propagation losses. Check reset states, packet drops, optical holds and time stamps for both Bell and monitor records. Measure monitor--drive cross-spectra rather than inferring them from a marginal.
+
+Sacrifice separate resource blocks for measurements of pre-graph momentum or graph nullifiers. Use separate local-oscillator settings to reconstruct symmetrized $Q,p$ and inter-stream covariance blocks. Test spectral positivity and uncertainty bounds. Use independent phase-lock records to assess harmonics, drift and coupling to anti-squeezing. Unexplained multiplicative phase fluctuations preclude an exact Gaussian EB interpretation. Do not destructively characterize all nullifiers on a block used for transmission.
+
+\lead{2. Freeze the prediction.}Before any blind transmission outputs are inspected, register the physical depth mapping, units, one- or two-sided PSD convention, low- and high-frequency extrapolations, sampling matrices, warm-up, controller taps, hold budget, phase programs, depth set, tolerances and analysis-code digest. Replace the illustrative parameters only with independent calibration. Issue $X_D,Y_D$, expected reference covariance, uncertainty intervals and the margin
+\[
+ m'_D=\sqrt{\det Y_D}-1-|\det X_D| .
+\]
+Specify a tail proof or label results as windowed. In the isotropic model $m'_D=m_D$. If calibration already rules out the primary design, record that finding rather than adjusting the target after testing. Keep bilateral code offline and retain time-stamped control logs.
+
+\lead{3. Conceal and randomize.}A preparation team uses the same pure source with two independent hidden modulation sequences. Require matched local marginals, conjugate variance and adjacent-nullifier controls. Never supply seeds to the controller. Balance the hidden spectral labels, signs and depths across randomized blocks and record drift. Use independently prepared trials with sufficient gaps for slow correlations, or specify an explicit cross-trial model. Adjacent time slots of one colored block are not independent repeats. Declare hardware checks and exclusion rules in advance; failure of a timing or marginal tolerance is a hardware mismatch, not permission to rescale the observed lifetime.
+
+\clearpage
+\subsection{Measurement, uncertainty and falsification}\label{sub:decide}
+\lead{4. Probe the channel two ways.}Inject one arm of a separately calibrated finite TMSV and retain the reference. Choose its squeezing before testing from the precision budget. From repeated preparations and several local-oscillator angles recover the joint covariance $V_{RO}$. Use the smallest eigenvalue of
+\[
+ H_{RO}=V_{RO}+\ii(-J\oplus J)
+\]
+as the PPT margin. For an ideal probe any local variance $a_0>1$ suffices theoretically. Propagate reference loss and readout loss forward or invert them with an independent uncertainty allowance. Inconclusive NPT evidence with an impaired reference is not an EB certificate.
+
+Separately, estimate both columns of $X_D$ by output mean differences for known coherent input displacements. Estimate $Y_D$ by subtracting $X_DX_D^\tr$ from the vacuum-input output covariance. This tomography tests, but never updates, the frozen predictions. A negative result from a single unoptimized quadrature witness is not a complete channel test.
+
+\lead{5. Fix simultaneous coverage and stopping.}One specified choice is familywise error $0.05$ across $K$ preregistered scalar calibration and endpoint intervals. For $n$ independent Gaussian preparations at one setting with sample variance $s^2$, write $q_p$ for the $p$-quantile of $\chi^2_{n-1}$. An interval for the true variance is
+\[
+ \left[\frac{(n-1)s^2}{q_{1-0.025/K}},\ \frac{(n-1)s^2}{q_{0.025/K}}\right].
+\]
+This follows by rotating the standardized Gaussian sample vector into its mean direction and $n-1$ independent residual directions. Reconstruct covariances from the difference of sum and difference variances divided by four. For one mode use rotated quadratures, not simultaneous sharp $q,p$ observations. Budget corresponding Gaussian mean intervals with estimated variance using Student quantiles, within the same $K$. The union bound does not require independence between intervals.
+
+Propagate the joint bounds, systematic calibration errors and missing-band allowances conservatively through the channel calculation. For example if $\|H_{RO}-\widehat H_{RO}\|\le e$ in operator norm, the minimum eigenvalue is within $e$ of its estimate by the Rayleigh quotient. Freeze sample counts, batches and stopping using the smallest targeted margin before unblinding. If the $16/17$ boundary cannot be resolved, retain its interval. Correlated or non-Gaussian repetitions need a different coverage argument.
+
+\lead{6. Decide without refitting.}Significant NPT in a predicted EB cell refutes that prediction even outside the Gaussian model. An interval for $m'_D$ wholly above zero in a predicted non-EB cell refutes that prediction \emph{within} the Gaussian model. An interval spanning zero is unresolved. Report contradictions among tomography, probe, phase diagnostics and the frozen four signs, rather than selecting a new spectrum. No finite sample proves exact Gaussianity. For an auxiliary grid-state experiment, displaced parity can witness negativity at a point; its absence on a finite grid cannot establish global positivity.
+
+\clearpage
+\section[Scope and reproducibility]{Scope and reproducibility}\label{sec:limits}
+The same marginal squeezing can describe two very different wires because it is an integral against a constant, whereas the transmitted mode selects a frequency-dependent quadratic form. Matched propagation fixes that form. Free displacement changes it subject to the information deadline, the signal gain and the conjugate noise that enters through nonmatched weights. The path calculation makes these constraints explicit.
+
+\lead{What remains outside the result.}A full joint Gaussian model yields an exact finite-depth channel. A phase PSD does not determine a general multiplicative mixture, even when the first two circular harmonics are also known. For a known non-Gaussian channel, separability of every normalized finite two-arm Fock truncation of the faithful output, whenever its trace is nonzero, is equivalent to separability of the output itself: local projection gives necessity and trace-norm convergence gives sufficiency. This need not furnish a terminating test. No closed threshold is asserted here for general atomless nonuniform diffusion, an energy-limited witness or active non-Gaussian correction.
+
+\lead{Reproducing the calculations.}Run \texttt{python3 -B verify.py} with NumPy. The offline calculation uses exact fractions for the spectral-twin boundaries, path elimination, colored-depth signs and baseline loss recurrence. Independent numerical checks include direct circuit rows, matrix spectra, raw-monitor regression, the complex test in \eqref{eq:path} and a position-space overlap of the grid input. Numerical quadrature is a cross-check, not the proof of an infinite tail. The script reports 107 checks, rejects 19 deliberately incorrect alternatives and ends with \texttt{PASS}. Table~\ref{tab:loss} can be reproduced separately by the two-sign comparison in Section~\ref{sub:envelope}.
+
+The proposed experiment tests a specific interaction: changing the phase program should interchange the transmitting and nontransmitting wires at fixed depth. Its advantage is that no lifetime extrapolation is needed to test the central spectral prediction.
+
+\vspace{3mm}
+\phantomsection\label{sec:refs}
+\pdfbookmark[1]{References}{references}
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\bibliographystyle{unsrt}
+{\def\markboth#1#2{}\let\oldthebibliography\thebibliography\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{0.5pt}\setlength{\parskip}{0pt}}\bibliography{citation}}
+\endgroup
+\end{document}

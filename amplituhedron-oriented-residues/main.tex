@@ -1,0 +1,1309 @@
+\documentclass[11pt,twoside,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\renewcommand{\rmdefault}{ptm}
+\renewcommand{\ttdefault}{ntxtt}
+\usepackage[scale=0.94]{tgheros}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+% Match the operator and numeral fonts to the body face.
+\SetSymbolFont{operators}{normal}{OT1}{ptm}{m}{n}
+\SetSymbolFont{operators}{bold}{OT1}{ptm}{b}{n}
+\SetMathAlphabet{\mathbf}{normal}{OT1}{ptm}{b}{n}
+\usepackage{microtype,booktabs,array,tabularx,enumitem,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{hyperref}
+% Keep the page and object streams directly inspectable in the archival PDF.
+\ifdefined\pdfcompresslevel\pdfcompresslevel=0\pdfobjcompresslevel=0\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\definecolor{ink}{HTML}{16344B}
+\definecolor{sea}{HTML}{007469}
+\definecolor{rust}{HTML}{B34326}
+\definecolor{mist}{HTML}{E9F4F2}
+\definecolor{slate}{HTML}{4B6171}
+\hypersetup{colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdftitle={Oriented residues and finite cut data for loop amplituhedra},
+  pdfsubject={Rational canonical forms at four and five points},bookmarksnumbered=true}
+\newcommand{\doiLink}[1]{\href{https://doi.org/\detokenize{#1}}{\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\dl}{\dd\!\log}
+\newcommand{\vol}{\mathop{\rm vol}\nolimits}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\crat}{\mathop{\rm cr}\nolimits}
+\newcommand{\PP}{\mathbb P}\newcommand{\RR}{\mathbb R}\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}\newcommand{\QQ}{\mathbb Q}
+\newcommand{\D}{\mathcal D}\newcommand{\OO}{\mathcal O}\newcommand{\Sym}{\mathcal S}
+\newcommand{\one}{\mathbf 1}\newcommand{\om}{\omega}\newcommand{\Om}{\Omega}
+\newcommand{\br}[1]{\langle #1\rangle}\newcommand{\cut}[1]{\mu_{\widehat{#1}}}
+\newcommand{\ii}{\mathrm i}\newcommand{\e}{\varepsilon}
+\newcommand{\cond}{\textsf{\textcolor{rust}{[CONDITIONAL]}}}
+\newcommand{\candidate}{\textsf{\textcolor{slate}{[CANDIDATE]}}}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{\textcolor{ink}{#1}}\enspace\ignorespaces}
+\newcommand{\ruleline}{\par\noindent{\color{sea}\rule{\linewidth}{1pt}}\par}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\parindent}{1.3em}
+\widowpenalty=6000\clubpenalty=6000
+\setlist{leftmargin=1.75em,topsep=4pt,itemsep=3pt,parsep=1pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{1.8em}
+\renewcommand{\arraystretch}{1.12}
+\renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.09}\renewcommand{\floatpagefraction}{.7}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\small\sffamily\color{ink}\thepage}
+\fancyhead[LO]{\small\sffamily\color{slate}Oriented residues and finite cut data}
+\fancyhead[RE]{\small\sffamily\color{slate}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\renewcommand{\headrulewidth}{.3pt}
+\raggedbottom
+\tikzset{flow/.style={-{Stealth[length=1.8mm]},line width=.7pt,draw=slate},
+ box/.style={draw=sea,fill=mist,rounded corners=1.2pt,align=center,inner sep=4pt,font=\small},
+ ext/.style={circle,draw=ink,fill=white,inner sep=.6pt,minimum size=4.1mm,font=\scriptsize},
+ loop/.style={circle,draw=sea,fill=mist,inner sep=.5pt,minimum size=3.9mm,font=\scriptsize\sffamily},
+ prop/.style={line width=.65pt,draw=ink},perim/.style={draw=slate!70,line width=.45pt,densely dashed}}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{6mm}
+{\sffamily\bfseries\small\color{sea}\noindent MATHEMATICAL PHYSICS\quad /\quad POSITIVE GEOMETRY\par}
+\ruleline
+\vspace{4mm}
+{\raggedright\color{ink}\fontsize{28}{32}\selectfont\bfseries
+Oriented residues and finite cut data for loop amplituhedra\par}
+\vspace{3mm}
+{\noindent\large\itshape Geometry of rational canonical forms at four and five points\par}
+\vspace{10mm}
+\noindent\textbf{Abstract.}
+An opposite-edge cut of a four-point loop line splits the remaining lines into two independent strips. At three loops these cuts determine the form, but at four loops they miss seven directions even after dihedral symmetry, loop symmetry and logarithmicity at every divisorial valuation are imposed. We construct the forms before using the cuts. Our boundary operation is the signed difference of real multiplicities on the two sides of an ordered normal; the rational operation is residue of a constant-coefficient sum of wedges of logarithmic differentials.
+
+At three loops a positive chart construction and a complete compressed matrix of $570$ simple-normal-crossing corner rows on $36$ columns give the same answer. At four loops we give seven explicit rational forms and two nonsingular restriction matrices. A signed sweep through the fibre uses $2{,}013$ nonsingular row bases over a function field. Its support calculation keeps at most one additional base wall per term. Seven real flags then fix the signs of eight planar graph orbits, including two negative coefficients.
+
+At five points we require that each line admit a positive lift and that the pair have positive mutual bracket in the image. We count each image pair once. We obtain $24$ rational terms, $22$ mutual-boundary pieces and two injective cut systems. Separately, we compare the four-loop answer with a square projection of three symmetric eight-vertex graphs and the five-point answer with a local integrand of twenty terms.
+
+\vfill
+\noindent\begin{tabularx}{\linewidth}{@{}P{.21\linewidth}L@{}}
+\toprule
+\textsf{Objects} & Labelled MHV loop lines; real oriented chains; rational top forms.\\
+\textsf{Normalization} & Positive one-loop box; no division by the loop factorial.\\
+\textsf{Companion} & \code{verify.py}: exact finite certificates using only the Python standard library.\\
+\bottomrule
+\end{tabularx}
+\clearpage
+\markboth{Contents}{}\tableofcontents
+\vfill
+\heading{Notation at a glance.}\par\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}P{.18\linewidth}L@{}}
+\toprule
+$n,k,L$ & Number of external data vectors, helicity sector and loop order. The maximally helicity violating (MHV) sector has $k=0$. Loop labels are never quotiented out of the chain.\\[3pt]
+$\dl f$ & $\dd f/f$ for a nonzero rational function. No choice of a logarithm on the real locus is needed.\\[3pt]
+$\Res$, $T$ & Ordered normal residue and oriented jump. We write lists of cuts in execution order, not in the order of composition of operators.\\[3pt]
+$\Gr(2,4)$ & The Grassmannian of two-planes in four-space, equivalently projective lines in three-space. A bracket of two lines uses two vectors from each.\\[3pt]
+$\Om_3,\Om_4,\Om_{5,2}$ & The four-point answers at three and four loops, and the two-loop answer for the five-point image chain.\\
+\bottomrule
+\end{tabularx}
+\vfill
+\heading{Reading the certificates.} Sections 2--5 develop the residue test and the three-loop proof, and Section 6 records the sewing dictionary. Sections 7--10 determine a space of ambiguities; Section 11 is a separate existence argument, and Section 12 uses both. Sections 13--14 need only the chain calculus of Section 2. A signed sum of charts denotes an equality of oriented chains on a dense open set, not a claim that all coefficients or all rational densities are positive. The two comparisons in Section 15 use no additional geometric assumptions, and Section 16 summarizes reproducibility and open problems.
+\clearpage
+\section{The problem and the scope of the results}\label{sec:intro}
+
+Suppose one knows the rational double cut of every loop line against both pairs of opposite external edges. Is there a form with the required boundary weights, and if there is, do the cuts specify it? Even for four external points the answers require different arguments. The first question concerns the real chain, including its behavior when several boundary equations cease to be independent. The second is a linear question about numerators. In particular, a zero kernel cannot supply an existence proof.
+
+We work with the MHV sector ($k=0$) and the line-space description of loop geometry \cite{Into}. We specify our boundary convention below rather than inferring it from a proposed integrand. A \emph{blind} form means one with zero rational restrictions for a named family of cuts. A \emph{strong-log} form has at most a simple pole at every divisorial valuation. This condition is stronger than a list of simple propagator poles; it does not by itself prescribe any residue. We use the term \emph{canonical form} for a solution of the real-oriented, labelled, constant-coefficient rational $\dl$ flag problem in Definition~\ref{def:solution}.
+
+\begin{theorem}[Finite determination]\label{thm:main}
+The following canonical forms exist and are unique in this convention.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item At four points and three loops the numerator is \eqref{eq:nthree}. Its $36$ logarithmic summands have the compressed corner system of Section~\ref{sec:matrix}. The absolute full-flag values are exactly $0,1,2,4$.
+\item At four points and four loops, in the indicated torus character, the $D_4\times S_4$-invariant strong-log kernel of the eight labelled opposite-edge cuts has basis \eqref{eq:basis}. One external or one mutual rational residue separates these seven directions. The signed chart construction of Section~\ref{sec:sweep} yields the uncut form \eqref{eq:four}. Its eight orbit coefficients in our order are $(+,+,+,+,+,-,-,+)$.
+\item At five points and two loops the image chain of Section~\ref{sec:pentedge} has form \eqref{eq:five} and mutual residue \eqref{eq:mutfive}. Either all nonadjacent double cuts of individual lines or all five common-edge cuts determine a simple-pole form uniquely. Neither statement counts the number of lifts.
+\end{enumerate}
+\end{theorem}
+
+The theorem is about forms, not about equivalence modulo terms integrating to zero. Its proof keeps three data distinct: the multiplicity of a real chamber, the residue on a positive-dimensional face, and the final number at a full flag. A face with an internal change of orientation can have a jump of two even though every incoming open sheet has multiplicity one.
+
+\subsection{Comparison with all-loop triangulation}
+Pavel Galashin's \emph{Amplituhedra and origami, II: loop level} (June 2026), \arxiv{2606.03439} \cite{OrigamiTwo}, builds on Part~I \cite{OrigamiOne}. According to the published abstract/summary, it proves that Britto--Cachazo--Feng--Witten (BCFW) cells triangulate the $m=4$ amplituhedron at all loop orders, using $L$-punctured extensions of $\Gr_+(k,n)$ and T-duality. \textbf{The comparison with Part~II is based on its published abstract/summary only.} We use neither an internal theorem number nor an identification of its cells with our charts. In particular, no assertion about its choice of lift is needed here.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}P{.18\linewidth}P{.32\linewidth}L@{}}
+\toprule
+Question & Galashin \cite{OrigamiTwo}: scope compared & Independent results in this work\\
+\midrule
+Decomposition & All-loop BCFW triangulation for $m=4$; punctures and T-duality. & Four-point signed fibre decomposition over $2{,}013$ bases. The summands may overlap and have negative weight.\\[2pt]
+Boundary data & The comparison concerns the triangulation statement. & A $570\times36$ oriented corner matrix at three loops; at four loops an explicit seven-dimensional blind space and two invertible $7\times7$ cut matrices.\\[2pt]
+Identification & We do not use an all-loop cell-to-integrand dictionary. & Double cuts and seven flags give the eight signs $(+,+,+,+,+,-,-,+)$ without assuming graph completeness.\\[2pt]
+Five points & No equivalence of positivity prescriptions is inferred. & $24$ terms in line space, $22$ mutual-facet pieces, five common facets and kernel dimensions $0,0$.\\
+\bottomrule
+\end{tabularx}\end{center}
+The columns distinguish the questions used here; they are not negative claims about results elsewhere in that paper. A signed decomposition is not an alternative proof of all-loop BCFW triangulation.
+
+\subsection{Other comparisons and limits}
+The four-point two-loop geometry \cite{TwoLoop} is the initial nontrivial strip calculation. Rao's three-to-five-loop constructions \cite{Rao} already address four-point Mondrian diagrams and positive cuts. We do not claim priority for the diagram list. We ask how much data determine it within a specified space and how to prove closure without assuming the list. Internal boundaries and non-unit leading singularities are central to \cite{Internal}; the point--plane orders below specify our own normals, not a transcription of a numbered contour.
+
+The two-loop momentum amplituhedron treated through fibrations in \cite{Momentum} motivates a distinct comparison at $n=5$. Here the variables are momentum-\emph{twistor lines}; no full momentum-to-twistor pushforward is invoked. Nor is the four-dimensional problem a specialization justified by the two-dimensional all-loop construction \cite{TwoDim}. Negative geometries and Wilson-loop observables \cite{Negative} concern a different choice of region and observable. The tree tilings of \cite{Tiles} and the tree-level ball theorem of Lam \cite{Ball} provide context, not vanishing theorems for holomorphic forms on boundary strata. The three-loop amplitude input \cite{BDS} and the five-point local-integral comparison \cite{Local} will be made explicit. These comparisons concern scope, not a survey of priority. All definitions and finite algorithms used in the proofs are given here.
+
+\section{Real chains, logarithmic forms and flags}\label{sec:chains}
+\subsection{Four-point coordinates and orientation}
+Let $G=\Gr(2,4)$, the variety of projective lines in $\PP^3$, and let $X=G^L$. Use complex varieties for rational functions and the real locus for the chain. A bracket is the determinant of the four displayed vectors in order; a line fills two slots. With the external frame equal to the identity, put
+\[
+ A=(1,x,0,-w),\qquad B=(0,y,1,z),\qquad
+ (p_{12},p_{13},p_{14},p_{23},p_{24},p_{34})=(y,a,z,x,b,w).
+\]
+Here $p_{ij}$ are the two-column minors. The projective equation is $ab=xz+yw$ and the displayed frame has $a=1$, $b=U=xz+yw$. Write $q_i=(x_i,y_i,z_i,w_i)$, $X_{ij}=x_i z_j+x_j z_i$ and $Y_{ij}=y_i w_j+y_j w_i$. The open chain has all four affine letters positive for each label and
+\begin{equation}\label{eq:D}
+\begin{aligned}
+ D_{ij}&=\br{A_iB_iA_jB_j}=X_{ij}+Y_{ij}-b_i a_j-a_i b_j\\
+       &=(x_i-x_j)(z_j-z_i)+(y_i-y_j)(w_j-w_i)>0
+       \qquad (a_i=a_j=1).
+\end{aligned}
+\end{equation}
+Denote by $\D$ the reduced union of the external letter divisors and the mutual divisors $D_{ij}=0$, and by $D_*$ the product of all $D_{ij}$ for $i<j$. We use
+\[
+ \mu=\bigwedge_i\dl y_i\wedge\bigwedge_i\dl w_i\wedge
+       \bigwedge_i\dl x_i\wedge\bigwedge_i\dl z_i,\qquad
+ \om(N)=\mu\,N/D_* .
+\]
+Indices in each block increase. The reference orientation throughout the affine chart is the ordinary volume in this same order, replacing each $\dl u$ by $\dd u$. It agrees with $\mu$ on the positive orthant. On signed pieces extending outside the orthant it is the ordinary volume, not the sign of its logarithmic counterpart, that compares orientations. Permuting entire loops preserves this orientation. At $a=0$ the nonnegative closure requires $xz=yw=0$, so this is not a generic boundary. To move to the $b=1$ chart one divides all four letters by $U$; the logarithmic Jacobian is $1-2=-1$ by homogeneity. The sign matters even if the pole set is unchanged.
+
+\newpage
+\subsection{Ordered jumps and rational residues}
+A top-dimensional chain is an integer multiplicity locally constant on the complement of finitely many real algebraic walls, considered up to lower-dimensional sets. Its coefficients lie in the orientation local system: changing the comparison volume multiplies the coefficient by the sign of the change of coordinates. Along a smooth local normal $t$, order the volume with $\dd t$ first. Take $T_t m=m(0^+)-m(0^-)$. This rule is unchanged by $t\mapsto -t$ with the induced orientation. On the rational side, move $\dd t/t$ to the front and remove it, restricting the coefficient to $t=0$.
+
+A prime divisor is an irreducible codimension-one subvariety. On a normal model its generic local ring is a discrete valuation ring: in a local parameter $s$ each nonzero rational function is $s^n$ times a unit, and its order is $n$. A flag chooses a prime divisor at each step, passes to its function field (using normalization for the chosen branch) and repeats. One may first make a proper birational modification at any step. We call these additional directions exceptional. A full flag in dimension $d$ has $d$ steps. In simple normal crossings (SNC) coordinates, where the marked components are coordinate hyperplanes, the final weight is
+\begin{equation}\label{eq:jump}
+ c_p=\sum_{\sigma\in\{\pm1\}^d}\Big(\prod_{i=1}^d\sigma_i\Big)m_p(\sigma).
+\end{equation}
+The input volume has first been reordered to the chosen normal order. Odd reordering changes the sign. A complex branch without real support has weight zero. For a general iterated limit one uses orders, leading coefficients and signs of the orientation Jacobian in succession. Equations with algebraic dependencies are not independent normal coordinates.
+
+\begin{definition}\label{def:solution}
+A rational logarithmic sum on a $d$-fold is a finite constant-coefficient linear combination of $\bigwedge_{j=1}^d\dl g_j$ for nonzero rational functions $g_j$. Our solutions have rational constants; the uniqueness argument allows complex constants. A solution assigns such a form to the chain and recursively to each induced chain. Residue must implement $T_t$, a zero chain must receive zero, and a zero-dimensional chain receives its signed weight. Equality at a positive-dimensional step means equality in the function field, not just on sampled real components.
+\end{definition}
+
+For a divisorial parameter $s$, write $g_j=s^{n_j}u_j$ with units at the generic point. The rule is
+\begin{equation}\label{eq:res}
+ \mathscr R_s(g_1,\ldots,g_m)=\sum_{j=1}^m(-1)^{j-1}n_j
+          \bigwedge_{h\ne j}\dl(\bar u_h).
+\end{equation}
+This follows by expansion since two $\dl s$ slots wedge to zero. Changing the parameter adds cancelling terms. In particular each wedge is strong-log, even after an arbitrary further pullback at a divisorial valuation. More generally a top form logarithmic on a smooth proper SNC model is strong-log: for each local boundary parameter substitute a power times a unit at the new valuation. Properness supplies a center, and again there is at most one normal logarithmic differential.
+
+\subsection{The corner test and its injectivity}
+Use a smooth projective model over the reals with an SNC marking containing the zeros and poles of the functions, chamber walls and orientation Jacobians. Here a model is birational to the original variety; SNC means that every collection of marked local branches is part of a regular coordinate system. We specify the standard characteristic-zero resolution input we use: on a smooth variety with an SNC divisor, a coherent ideal can be made locally principal and monomial by smooth blowups with centers meeting the accumulated boundary normally. One can work over the reals, and principalizing the base ideal of a projective rational map resolves its indeterminacy. Applied to the union of the finitely many divisors this supplies the required marking. At real points we take split branches: if two conjugate components meet there with equations $u\pm\ii v=0$, blow up their intersection $u=v=0$. Their strict transforms meet the exceptional projective line in nonreal conjugate directions. Repetition separates all such pairs without bringing separated components back together. Complex normals are never given independent real signs.
+
+For ordered columns $\om_j=\bigwedge_l\dl g_{jl}$ and a full ordered corner $p$ with branches $H_1,\ldots,H_d$ set
+\begin{equation}\label{eq:matrix}
+ R_{pj}=\det\big(\ord_{H_i}g_{jl}\big)_{i,l=1}^d .
+\end{equation}
+Local monomial times unit expressions give this full residue. We will use the following elementary analytic fact on compact strata.
+
+\begin{lemma}\label{lem:hol}
+On a smooth projective complex $m$-fold, $m>0$, a holomorphic top form $\eta$ which is a rational logarithmic sum vanishes.
+\end{lemma}
+\begin{proof}
+Work on a common SNC model, where pullback detects vanishing. Off the marking, the wedge of each summand with $\bar\eta$ is the differential of
+\[
+ \log|g_1|^2\,\dl g_2\wedge\cdots\wedge\dl g_m\wedge\bar\eta .
+\]
+The antiholomorphic differential of the logarithm makes no contribution in top antiholomorphic degree. Use a finite smooth partition of unity in coordinate charts. In each chart delete $|t_i|<\e$ for all local boundary coordinates, and integrate by parts. On a circle $|t_i|=\e$, the slot $\dd\bar t_i$ contributes $O(\e)$ and its wedge with a possible $\dd t_i/t_i$ on that same circle is zero. In each other coordinate there is at most one inverse radius, integrable against planar area even with a logarithm. Thus the boundary integrals are $O(\e(1+|\log\e|))$. First take the limit in each chart. Absolute integrability then permits summation, and the terms differentiating the partition of unity cancel. Consequently $\int\eta\wedge\bar\eta=0$. Up to a fixed phase this is the integral of a nonnegative squared norm, proving the claim.
+\end{proof}
+
+\begin{proposition}[Corner criterion]\label{prop:corner}
+In a specified column span, solvability is equivalent to $R\lambda=c$ including the zero rows. The resulting rational form is unique, whether or not its expression in the columns is unique. The same assertion holds after comparing two spans in a common marking.
+\end{proposition}
+\begin{proof}
+Necessity follows from \eqref{eq:matrix}. For injectivity, a sum with zero full residues has zero residues on each component by induction on dimension, using \eqref{eq:res} on the induced marking. There are no extra poles on a stratum: locally, removing a boundary monomial leaves units and monomials in the remaining boundary parameters. The top form is now holomorphic, so Lemma~\ref{lem:hol} applies. This argument on each stratum also implies that equal induced chains receive equal forms and a zero chain receives zero. The following blowup argument shows that equality at marked corners suffices for every continuation of a flag.
+\end{proof}
+
+\begin{lemma}[Transport of jumps]\label{lem:orthant}
+Equality of the corner weights and full residues of an adapted logarithmic form persists along arbitrary divisorial flags. In particular a chamber parametrized, up to lower-dimensional sets, by the positive orthant of real birational coordinates $f_1,\ldots,f_d$ has form $\epsilon\bigwedge_j\dl f_j$, where $\epsilon$ compares the chain orientation to $\bigwedge_j\dd f_j$ on that chamber. Finite signed sums of such charts solve the problem for their sum chain.
+\end{lemma}
+\begin{proof}
+First blow up a smooth center compatible with the marking. Locally let its codimension be $c$ and let $b$ of the center coordinates be old boundary parameters. With a pivot $e$ the other center coordinates become $e u_i$. The orientation factor is $\sgn(e)^{c-1}$ times a fixed permutation sign. There are at most $d-c$ transverse boundary parameters.
+
+If $b=c$, a new corner lies over an old one. The sign substitution on normal orthants is bijective. Its product of signs, with the Jacobian factor, gives exactly the determinant rule for the logarithmic differentials. For the positive orthant, the pivot itself is an old positive coordinate, so the negative half-axis must not be counted again. General weights follow by linearity. If $b<c$, a new full corner can occur only when $c=b+1$ and the pivot is not a boundary coordinate. Expressing the sum in the old boundary signs, the exponent of $\sgn(e)$ is $1+c-1+b$, which is odd. The jump vanishes. The form has order at least $c-1-b\ge0$, giving the same answer. Nonreal centers give no new real weights.
+
+For a chosen first valuation resolve the map from the current adapted model to a projective model carrying it, by the principalization stated above. Its divisor survives at the generic point on the dominating model. If unmarked, both generic jumps and residues vanish; otherwise the preceding comparison supplies all corners on that divisor. Induct there for the rest of the flag. This uses only domination of the next carrier, not a prescribed factorization between two resolutions. Normal orders, residual function fields and orientation signs agree at the generic points where the carrier is unchanged.
+
+On $(\PP^1)^d$ with $0,\infty$ marked, the asserted orthant rule is just the endpoint computation in each coordinate. Transport and linearity prove the result. For a chart given with an orientation sign one needs that sign constant on its open parameter domain; in the constructions below it follows from nonvanishing of the chart Jacobian, or explicitly from triangularity.
+\end{proof}
+
+\heading{Cancellation principle.} A prime divisor with zero generic jump has zero \emph{rational} residue: its complete continuations are zero, and injectivity on the divisor applies. This removes artificial walls, nonreal poles and chart boundaries at infinity, not only the displayed finite parts of the charts. Conversely a nonzero positive-dimensional chain need not have a nonzero form if every lower jump vanishes.
+
+\subsection{Simple-pole sections, gluing and translations}
+The canonical bundle of the quadric $G\subset\PP^5$ is $\OO(-4)$: the ambient top bundle is $\OO(-6)$ and the normal equation has degree two. This is adjunction, obtained by removing the normal differential from a local volume. The four external hyperplanes cancel this degree. Each mutual bracket has degree one on each incident factor, so all forms with simple poles only on $\D$ are $\om(N)$ with $N$ a section of degree $d=L-1$ per line. The displayed $\mu$ is the trivialization for just the four external poles, as its chart transition also shows. Reducing $ab$ gives standard words of degree $d$ containing no $ab$. Their number per line is
+\[
+ h(d)=\binom{d+5}{5}-\binom{d+3}{5},
+\]
+with out-of-range binomials zero. Indeed the ideal is generated by the quadric, so division by its leading monomial gives a basis; restriction from projective space is onto by the hypersurface exact sequence. The product dimension is $h(d)^L$.
+
+The diagonal frame torus acts in the affine chart by $(x,z,y,w)\mapsto(rx,sz,ty,rsw/t)$, $b\mapsto rsb$. Scalar invariance of $N/D_*$ requires character $(rs)^{\binom L2}$, equivalently total counts $\#x=\#z$, $\#y=\#w$, $\#a=\#b$. A positive torus action preserves the chain, so uniqueness implies this character for the solution. We similarly use symmetries on the scalar with the orientation induced on volumes.
+
+\heading{Gluing at simple poles.} Full first residues determine a simple-pole form: the difference is a holomorphic top form on $X$, with negative degree on every factor. We record also the converse for the face arrangement used below. Suppose on each component the specified top form has at most simple poles along the other components, and no others in codimension one. Assume pairwise intersections are generically transverse with no third component containing a whole branch. Opposite-order residues must be negatives. Under these hypotheses this condition suffices.
+
+Indeed the incidence divisors are irreducible by choosing an intersection point and lines through it. Their singularities, at coincident lines, are locally the $2\times2$ determinant cone times smooth factors: the singular locus has codimension three in the divisor. A hypersurface is Cohen--Macaulay and here is regular in codimension one; hence it is normal. After multiplication by the other equations, adjunction makes each datum a regular section of $K_X(\D)$ on its component, by normality. Antisymmetry says precisely that these sections agree generically on every double branch. Locally, if $p$ already lifts the first pieces with equations $f_i$, divide the discrepancy on the next by $\prod f_i$. It is regular in codimension one and thus regular there everywhere. Lift this quotient locally and add it back times the product. The result modulo the full product is unique, giving a section on the union. The only remaining obstruction is $H^1(X,K_X)$, which is zero: the resolution $\OO_{\PP^5}(-6)\to\OO_{\PP^5}(-4)\to\OO_G(-4)$ and projective space cohomology leave only degree four on each factor, hence degree $4L$ on the product. This gluing argument alone does not prescribe the real weights.
+
+\heading{Anchor residues.} Write $y=t\one+u$, $u_1=0$, and $\rho_i(x,y,z,w)=(x,y-y_i\one,z,w)$. These maps dominate the anchor faces. Mutual brackets are fixed; the finite poles in $t$ are $-u_i$. Logarithmicity at $t=\infty$ requires $\deg_t N\le L-1$. Ordinary partial fractions, including the slot signs, then give
+\begin{equation}\label{eq:anchors}
+ \om=\sum_i\dl y_i\wedge\rho_i^*\Res_{y_i=0}\om .
+\end{equation}
+Indeed wedging the residual volume in the $u$ and passive directions kills the extra differentials in $\dl(t+u_i)$. The degree bound removes every polynomial tail. The other axes work in the same way. A common cut setting \emph{all} $y_i$ to zero is not this family of single residues.
+
+\section{Construction at three loops}\label{sec:three}
+\subsection{A positive cover with no integrand input}
+Fix the $x,y$ coordinates. In $v=(z_1,z_2,z_3,w_1,w_2,w_3)^t$ there are nine homogeneous strict inequalities: the six positive coordinates and the three mutual brackets. The closure is a pointed cone. It is full dimensional at generic base points since $z_i=C-x_i$, $w_i=C-y_i$ works for large $C$.
+
+Order $x$ and $y$ separately and record the oriented area of the triangle of points $(x_i,y_i)$. These data determine the signs of all maximal minors of the nine-row matrix. After expanding identity rows, a remaining entry is a signed difference. Two-row minors are zero, products of differences, or the area when both selected columns see the common vertex. For three rows, taking all columns from one axis gives zero by translation. Otherwise expand in the single column on the minority axis. The two terms have the difference on the opposite edge as a common factor, and the remaining difference of products is the area. For example, row signs aside, two $z$ columns and one $w$ column at vertex 1 give a multiple of
+\[
+ (x_3-x_2)\big[(x_2-x_1)(y_3-y_1)-(x_3-x_1)(y_2-y_1)\big].
+\]
+Translation allows the same choice of two independent columns on the majority axis up to sign. These minor signs determine the active sets of extreme rays: take the cofactor vector of each five independent rows, choose its feasible orientation by the other four rows, and identify rays with the same zero set. Thus the face lattice is constant.
+
+For $24$ pairs of nonmonotone orders the area sign is forced. In the other $12$ pairs compare the two ratios of the first to second absolute gaps, each read in $x$ order. Each axis can be reconstructed from its minimum, its second gap and its ratio. Replace the ratios by the smaller and their positive difference. This gives $24+2\cdot12=48$ birational positive base charts; in an unsplit chart use the minimum and the two increasing gaps directly.
+
+Intersect the cone with $\sum v_i=1$. Order the rays by first appearance in the lexicographic enumeration of supporting five-subsets. Recursively choose the earliest vertex and cone over the triangulations of maximal proper faces not containing it. This covers the section with disjoint interiors: a ray out of the chosen vertex exits through such a face except on lower-dimensional sets, and the induced order agrees on shared faces. For a resulting six-column matrix $V$ of oriented rays the fibre parameters are $V^{-1}v>0$. The inverse multiplies by $V$. Scaling a ray by a positive base function changes a logarithmic fibre slot only by a base differential. All orientation signs are fixed inside the chart, before rational continuation.
+
+The enumeration gives $1{,}014$ full charts (\code{triangulation()}). It also evaluates their sum by Cramer's rule: if $V_j$ replaces column $j$ by $v$, the fibre density relative to ordinary volume is the chamber sign of $\det V$ times $(\det V)^5/\prod_j\det V_j$. This count and the sample evaluations are not used to infer coverage. The construction proves it. For two loops the same method needs only the two orders, since there is one mutual row.
+
+By Lemma~\ref{lem:orthant} the chart sum is a solution; the cancellation principle leaves only $\D$. It is strong-log and has the required torus character. We now identify this independently constructed form.
+
+\subsection{Opposite-edge restrictions and two strips}\label{sec:strips}
+Setting either $y_i=w_i=0$ or $x_i=z_i=0$ preserves the leading relation $a_i b_i$ in the standard basis. On the irreducible double cut, other denominators are generically nonzero. Hence a simultaneous kernel word must contain at each label a letter from $xz$ and a letter from $yw$. This is impossible in degree one. In degree two at three loops it would give a total of three $x,z$ letters, contrary to the character. Thus these cuts are injective at two and three loops.
+
+Cut $y_i=w_i=0$ and write $(u,v)=(x_i,z_i)$. For each remaining line $j$,
+\[
+ (x_j-u)(v-z_j)>y_jw_j.
+\]
+There is a left strip $x_j<u,\ z_j>v$ and a right strip $x_j>u,\ z_j<v$. A pair in different strips is automatically mutual-positive: the cross rectangle in the $x,z$ plane has area greater than the sum of the two rectangles to the tag $(u,v)$, which already exceeds the two $yw$ products. The remaining cross terms $y_jw_k+y_kw_j$ are positive.
+
+For clarity, between two tags $(a,d),(b,c)$ with $a<b$, $c<d$, the new four-vector frame is
+\[
+ (1,a,0,0),\quad (1,b,0,0),\quad(0,0,1,c),\quad(0,0,1,d).
+\]
+Its determinant is $(b-a)(d-c)>0$. The four mixed minors in this frame, multiplied by that determinant, are
+\[
+ \begin{pmatrix}
+ (b-x)(d-z)+yw & (b-x)(z-c)-yw\\
+ (x-a)(d-z)-yw & (x-a)(z-c)+yw
+ \end{pmatrix};
+\]
+the two other minors are positive multiples of $y,w$. Row and column sums force $a<x<b$ and $c<z<d$. The inequalities are therefore equivalent in both directions. A limiting endpoint $(0,\infty)$ or $(\infty,0)$ is obtained by first dividing its growing frame vector by the divergent parameter. Mutual brackets within a strip change only by positive factors.
+
+In the left strip the transformed coordinates and mutual bracket are
+\[
+ q'_j=\frac{(x_j,y_j,D_{ij},u w_j)}{u-x_j},\qquad
+ D'_{jk}=\frac{uD_{jk}}{(u-x_j)(u-x_k)} .
+\]
+The logarithmic determinant, ordering $x,y,w$ before $z$, is $[u/(u-x_j)]z_j/z'_j=u z_j/D_{ij}$. The right strip exchanges $x,z$ and gives $v x_j/D_{ij}$. The tag coordinates are positive parameters. Their product with the lower-loop charts, over all assignments of remaining labels, represents the entire generic double-cut chain. By transport and injectivity this gives the \emph{rational} double residue, including its degenerate continuations. It is unnecessary to assert that the fibration is trivial over degenerate tags.
+
+The two-loop numerator is thus $N_2=X_{12}+Y_{12}$. For two labels $j,k$ on the left the extra factor beyond their individual Jacobians is
+\[
+ \frac{Y_{jk}+(x_jD_{ik}+x_kD_{ij})/x_i}{D_{jk}}.
+\]
+The right case exchanges $x,z$, while the two mixed assignments have no additional factor. Clearing the mutual denominators gives the required restriction
+\begin{equation}\label{eq:strip}
+\begin{aligned}
+ N_3|_{y_i=w_i=0}={}&x_i z_jz_k(x_iY_{jk}+x_jD_{ik}+x_kD_{ij})\\
+ &+z_i x_jx_k(z_iY_{jk}+z_jD_{ik}+z_kD_{ij})+x_i z_i X_{jk}D_{jk}.
+\end{aligned}
+\end{equation}
+It follows that the answer is $\Om_3=\om(N_3)$, with
+\begin{equation}\label{eq:nthree}
+\boxed{\begin{aligned}
+ N_3=\sum_{\mathrm{cyc}(i,j,k)}\big[&(x_i z_i X_{jk}+y_i w_i Y_{jk})D_{jk}\\
+ &+(x_i^2 z_jz_k+z_i^2x_jx_k)Y_{jk}\\
+ &+(y_i^2w_jw_k+w_i^2y_jy_k)X_{jk}\big].
+\end{aligned}}
+\end{equation}
+Indeed the homogeneous version is degree two in each label and has the required character. Terms containing $Y_{ij},Y_{ik}$ disappear on the displayed cut. Collecting the three mutual brackets and the free $Y_{jk}$ gives \eqref{eq:strip}; exchanging the axes gives the other three cuts. The six expansions are also compared as sparse integer polynomials by \code{integrands()}. Injectivity identifies the pre-existing chart sum, not a hypothetical extension of its restrictions.
+
+\section{Faces and singular incidence flags}\label{sec:faces}
+\subsection{First residues and all double branches}
+Let $\cut{v}$ mean deletion of one slot without reordering the others, and put $z_*=z_1-(y_1-y_2)(w_2-w_1)/(x_1-x_2)$. The two face orbits are represented by
+\begin{equation}\label{eq:faces}
+ \alpha=\cut{y_1}\left.\frac{N_3}{D_*}\right|_{y_1=0},\qquad
+ \beta=\cut{z_2}\left.\frac{N_3}{(x_1-x_2)z_2D_{13}D_{23}}\right|_{z_2=z_*} .
+\end{equation}
+Here $z_2$ is in slot eleven and $\partial_{z_2}D_{12}=x_1-x_2$. A chart denominator need not be an extra physical pole. In the remaining coordinates the first chain requires the other letters and all mutual brackets positive. The second requires all external letters and the two remaining brackets positive, with sign $\sgn(x_1-x_2)$. These are jumps from the two sides, of absolute value one on a generic contributing sheet.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}P{.33\linewidth}rL@{}}
+\toprule
+Unordered pair & Branches & Parameters at the generic point\\\midrule
+Opposite edges, one line & 6 & Two intersections; e.g. $y=w=0$, $ab=xz$.\\
+Adjacent edges, one line & 24 & Each pair has $a=0$ and $b=0$ branches when $x=y=0$; use the other chart coordinate as unit.\\
+External, different lines & 48 & Separate incidence points and directions.\\
+External and mutual, sharing & 24 & Choose the external line, then impose incidence on the other line.\\
+External and mutual, disjoint & 12 & Independent variables.\\
+Two mutual & 3 & Fix the shared line; the other two meet it independently.\\\bottomrule
+\end{tabularx}\end{center}
+For the adjacent case a line passes through the common point or lies in the common plane; their overlap has lower dimension. In the last case incidence points can be distinct and the remaining two lines skew. The same freedom in the other rows avoids any third prescribed divisor. The incidence choices are irreducible within each listed branch and give two independent normals generically. Thus all $117$ branches, including complex continuations, satisfy the gluing hypotheses. With local parameters $s,t$, the coefficient of $\dl s\wedge\dl t$ is obtained by dividing by the normal Jacobian and the remaining denominators. Reversing the order changes its sign, as it does for the real comparison volume. The routine \code{facet_tests()} checks the $15$ first faces and this $117$-branch count across oriented normal pivots, evaluating the twelve adjacent outer pairs twice in the $(a,b)$ chart with two distinct rational seeds and flipping the orientation sign to verify the $(-1)^3$ factor associated with simultaneous $a\leftrightarrow b$. In particular the $\binom{15}{2}=105$ unordered pairs give twelve extra branches, one for each adjacent pair on the same line.
+
+For any continuation use the columns of Section~\ref{sec:matrix}, apply \eqref{eq:res} once per parameter and discard constant slots. At a mutual first step substitute $z_2=z_*+s/(x_1-x_2)$. On the real side take leading signs in the same order, with normal orientations. This is an executable recursion in every dimension: at a partial flag, uniqueness on the residual model identifies the remaining form. Gluing recovers \eqref{eq:nthree}; independently, its translation degree in $y$ is at most two, so the three $y$ anchors in \eqref{eq:anchors} recover it as well.
+
+\subsection{Point, plane, pencil and coincidence}
+Write $M=\left(\begin{smallmatrix}x&-w\\ y&z\end{smallmatrix}\right)$ so that $D_{ij}=-\det(M_j-M_i)$. Locally use letters $a,b,c,d,e,f$ unrelated to the homogeneous chart letters, with
+\[
+ M_2-M_1=\begin{pmatrix}a&ab\\ ac&abc-P/a\end{pmatrix},\qquad
+ M_3-M_1=\begin{pmatrix}d&de\\ df&def-Q/d\end{pmatrix}.
+\]
+Put $\xi=e-b$, $\eta=f-c$. The three mutual equations become
+\begin{equation}\label{eq:inc}
+ P=D_{12},\qquad Q=D_{13},\qquad T=D_{23}=ad\xi\eta+(d-a)(Q/d-P/a).
+\end{equation}
+The two ordinary coordinate Jacobians are $a,d$. Put $H_0=\prod_i x_i y_i z_i w_i$, $\dd u=\dd^4 q_1\wedge\dd a\wedge\dd b\wedge\dd c\wedge\dd d$. The permutation bringing $P,Q$ forward cancels the relative minus of $\mu$ against loop-by-loop order. After taking $P$ and then $Q$ the form is
+\begin{equation}\label{eq:pencil}
+ \left.\frac{N_3}{H_0}\right|_{P=Q=0}\dd u\wedge\dl\xi\wedge\dl\eta .
+\end{equation}
+A common left kernel ($\eta=0$) means concurrence; a common right kernel ($\xi=0$) means coplanarity. The respective next forms are $-(N_3/H_0)\dd u\wedge\dl\xi$ and $+(N_3/H_0)\dd u\wedge\dl\eta$ on the named loci. At their intersection the signs are opposite. After $P,Q$ the real chain is $\sgn(ad)\one_{ad\xi\eta>0}$ on the externally positive sheet. First jumping in $\xi$ gives $\sgn\eta$, then in $\eta$ gives $2$. This does not make the residual function $N_3/H_0$ a constant two. At the three mutual zeros the last two lines of \eqref{eq:nthree} survive and are nonzero for positive external letters.
+
+An ordinary blowup of $P,Q,\xi,\eta$ has generic volume order three and denominator order three, so it has no generic pole. Instead put $P=s^2p$, $Q=s^2q$, $\xi=s$, $\eta=sv$. Its volume factor is $s^5$ and the three denominator orders sum to six. In order $s,p,q,v,u$ the exceptional residue is
+\[
+ \left.\frac{ad N_3}{H_0}\right|_{P=Q=\xi=\eta=0}
+ \frac{\dd p\wedge\dd q\wedge\dd v\wedge\dd u}
+ {p q\,[ad v+(d-a)(q/d-p/a)]} .
+\]
+Both halves of $s$ contribute because the Jacobian is odd; the weight on the positive sheet is $2\sgn(ad)$. Two coincident lines have codimension four with a quadratic mutual zero. Three coincident lines have codimension eight with mutual order six. Ordinary blowups give orders $3-2=1$ and $7-6=1$. These counts do not exclude further exceptional directions at additional degeneracies. The flag argument, not an extrapolation from these examples, treats those directions.
+
+\section{The complete three-loop corner matrix}\label{sec:matrix}
+\subsection{Birational columns}
+There are two seed scalars, each multiplying $\mu$:
+\[
+ F_A=\frac{x_i z_i x_j z_k}{D_{ij}D_{ik}},\qquad
+ F_B=\frac{x_i^2 z_j z_k y_j w_k}{D_{ij}D_{ik}D_{jk}} .
+\]
+For $A$ take six permutations of $(i,j,k)$ and the two ordered pairs $(x,z),(y,w)$. For $B$ take six permutations and the four choices $(x,z,y,w),(z,x,y,w),(y,w,x,z),(w,y,x,z)$ of the ordered letters. Interchanging $j,k$ already exchanges the last two assignments. The $12+24$ columns sum to \eqref{eq:nthree} divided by $D_*$ times $\mu$. Each scalar is positive on the open chain. For the following slot replacements move the listed inputs forward in the listed order and undo the permutation after replacement.
+
+\heading{Column $A$.} Replace $(x_i,z_i,x_j,z_k)$ by $(u,v,P,Q)=(x_i-x_k,z_i-z_j,D_{ij},D_{ik})$. Write $B_{ij}=(y_i-y_j)(w_j-w_i)$. The inverse is
+\[
+ x_i=x_k+u,\quad z_i=z_j+v,\quad x_j=x_i+(P-B_{ij})/v,\quad z_k=z_i+(Q-B_{ik})/u .
+\]
+The ordinary Jacobian is $vu$, giving logarithmic Jacobian $F_A$.
+
+\heading{Column $B$.} Denote $(x_i,x_j,x_k,z_j,z_k,y_j,w_k)$ by $(X,A,B,r,s,t,u)$. Use instead
+\[
+ X,\quad p=\frac{A}{X-A},\quad q=\frac{B}{X-B},\quad P,Q,\quad T=D_{jk},\quad
+ R=u-w_j-\frac{(A-B)(w_j-w_i)}{X-A} .
+\]
+With $a=X/(1+p)$, $b=X/(1+q)$, $\delta=b-a$ the inverse is
+\[
+\begin{aligned}
+ A&=X-a, \qquad B=X-b, \qquad u=w_j+R+\delta(w_j-w_i)/a,\\
+ t&=y_i+(a/b)(y_k-y_i)+[T-\delta(Q/b-P/a)]/R,
+\end{aligned}
+\]
+\[
+ r=z_i+\frac{P+(t-y_i)(w_j-w_i)}a,\qquad s=z_i+\frac{Q+(y_k-y_i)(u-w_i)}b .
+\]
+At fixed first three variables the $r,s$ to $P,Q$ determinant is $ab$. Holding $P,Q$ fixed then gives $T_t=R$, $R_u=1$, $R_t=0$. The first three logarithmic slots contribute $X^2/(ab)$. Conversion of the last four to logarithmic slots gives $(abR)rstu/(PQTR)$, so their product is exactly $F_B$.
+
+At any full flag, a nonzero determinant of one of these birational columns is $\pm1$. Indeed its $12$ values would be linearly independent. Distinct Laurent monomials would have distinct lexicographic values; thus every rational expression in the coordinates has value in their integral span. They generate the function field, whose full flag has value lattice $\ZZ^{12}$ by successively lifting parameters as units at earlier stages. This proves unimodularity.
+
+\subsection{A constructive definition of all rows}
+Mark the original divisors, the zeros and poles of the twelve affine letters and three mutual brackets, all the column coordinates, the positive chart functions and orientation Jacobians. Include exceptional components on a common SNC model. We compress by discarding zero rows, identifying repetitions, and changing a row and its right-hand side together so that its first nonzero entry is positive. Zero rows are compatible by the chart construction, independently of the enumeration.
+
+Choose a nonzero pivot $j$ and initially normalize its entry to one. Write $f$ for its ordered birational coordinates. Express the $15$ letters as quotients of Laurent polynomials in $f$ by the inverses above. Combine coincident monomials first. Select a unique leading monomial in each numerator and denominator by a common growth vector $p$: an exponent $a$ beats $b$ if $p\cdot(a-b)>0$. Enumerate all feasible selections. A strict homogeneous feasibility test requires only integers. For a coordinate, combine every positive-coefficient inequality with every negative-coefficient inequality by positive multiples eliminating that coordinate. Keep the zero-coefficient rows, discard one-sided bounds and reject $0>0$. The result is equivalent since each lower bound must be strictly smaller than every upper bound. Iterate until the list is empty or inconsistency is found.
+
+For a feasible choice write the leading letters as $k_l f^{v_l}$. The cleared numerator $U_h=D_*F_h$ of each column is a monomial in these letters; let its initial term be $b_h f^{a_h}$. The row and real input are
+\begin{equation}\label{eq:leads}
+ R_h=\begin{cases} b_h/b_j&a_h=a_j,\\0&\text{otherwise},\end{cases}\qquad
+ c=\#\{s\in\mathbb F_2^{12}:v_l\cdot s=\one_{k_l<0}\pmod 2\ \text{for all }l\}.
+\end{equation}
+For the first formula, the pivot logarithmic coefficient is a unit at the corner. Hence each $U_h/U_j$ is regular there, and contributes only at value zero, when its value is $b_h/b_j$. For the second formula, the pivot scalar is positive on the chain. Its normalized logarithmic coefficient is positive near the corner, so the orientation Jacobian sign on the contributing sectors cancels the product in \eqref{eq:jump}. The pivot orders are invertible modulo two. Negative local units in $f$ only translate the resulting affine bijection of sign vectors. Thus the right-hand side is computed from the fifteen inequalities, not by taking an absolute value of the algebraic row sum. Leading signs may be read in a hierarchical limit because the marked functions have constant signs in each sufficiently small orthant.
+
+\begin{lemma}[Completeness of the compression]\label{lem:complete}
+The construction above, over all pivots, gives exactly the nonzero rows up to simultaneous reversal, on any common adapted model. It also covers nonzero full flags obtained by further modifications.
+\end{lemma}
+\begin{proof}
+At an actual corner choose a nonzero pivot. Its invertible matrix of orders makes each Laurent leading term unique. A finite set of strict lexicographic comparisons can be represented by one growth vector, by weighting each earlier component sufficiently heavily. Thus no actual row is lost.
+
+Conversely choose a primitive integral vector inside a feasible open cone, negate it and complete it to a lattice basis. This defines a real monomial valuation of full rank on the pivot field. It has a center on the proper model. The pivot divisors are marked, so the values of the pivot coordinates are integral combinations of the marked parameter values through the center, since units there have value zero. Their rank is twelve. The center must therefore lie on twelve components, hence is a full corner; both integral changes of lattice have determinant $\pm1$. The leading computation at this center gives the row in question, up to orientation. A nonreal corner cannot carry a nonzero pivot: uniqueness of monomial leading values in the real birational coordinates makes the corresponding valuation invariant under complex conjugation, so its unique center is real. The same center argument starts from any nonzero full-flag valuation. This proves both directions.
+\end{proof}
+
+\subsection{Integer certificate and spectrum}
+The routines \code{inverse_letters}, \code{cones} and \code{real_matrix} implement this definition. The two pivot representatives give
+\begin{center}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+Pivot & Open cones & $c=0$ & $1$ & $2$ & $4$ & Distinct pivot rows\\\midrule
+$A$ &455&130&261&60&4&34\\
+$B$ &673&279&287&97&10&48\\\bottomrule
+\end{tabular}
+\end{center}
+For each feasible cone, binary elimination for the real link and the independent exponent comparison satisfy $\sum_hR_h=c$. Extend by label permutations and square permutations of the four affine letters, here fixing $a,b$. These are automorphisms of the affine inequalities; the physical external-label action in Section~\ref{sec:blind} will also act on the diagonals. Compressing gives
+\[
+\begin{aligned}
+ R_{\rm red}&\in\{0,1,-1\}^{570\times36},\\
+ \#\{\text{row sum }0,1,2,4\}&=(360,36,138,36),\\
+ \#\{\text{support size }1,2,4\}&=(36,306,228).
+\end{aligned}
+\]
+All $36$ unit rows occur. Thus the coefficient vector $\one$ is the unique solution. Checking the other rows is essential for compatibility. The integer $570$ counts row types, not points of a distinguished resolution. The complete matrix, with the real right-hand side appended separately to each row, is returned in lexicographic order by \code{real_matrix()}.
+
+Here is a flag with weight of magnitude four. Cut all $y$ and then all $w$ in block order. The $x$ and $z$ orders must now be opposite. For $x$ take $x_2-x_1,x_3-x_1,x_1$ successively to zero and do the same for $z$. Each binary merger permits two opposite expansions, contributing $(-2)^2$. A single merger after opposite endpoint removals gives magnitude two. The example of Section~\ref{sec:faces} instead exhibits the doubling on a mutual face.
+
+\section{Labelled diagrams and the meaning of cuts}\label{sec:dict}
+\subsection{Four-point dual variables}
+We strip the tree amplitude, coupling and common propagator phases, retaining a positive box and all distinct labellings without $1/L!$. Denote the four external dual points by $x,y,z,w$ in cyclic order, so the corresponding bracket distances to an internal point are the same letters. Write $s=d_{yw}$, $t=d_{xz}$ for the nonzero external squared distances. To avoid an ambiguity about integration changes of variables, the following table \emph{defines} the labelled ladder and tennis-court representative motivated by the three-loop amplitude analysis \cite{BDS}. Apply all square and loop permutations, retaining each distinct term once.
+\begin{center}\small
+\begin{tabular}{@{}lcccccr@{}}
+\toprule
+ & $i$ neighbors & $j$ neighbors & $k$ neighbors & Internal & Numerator & Count\\\midrule
+Ladder & $yw$ & $yzw$ & $xyw$ & $ij,ik$ & $s^3t$ &12\\
+Tennis court & $yzw$ & $xw$ & $xy$ & $ij,ik,jk$ & $s^2t\,d_{ix}$ &24\\\bottomrule
+\end{tabular}\end{center}
+A denominator contains one squared distance for each displayed edge. With $h_E$ the bracket of line $E$ with the infinity line, use $d_{EF}=\br{EF}/(h_Eh_F)$. In the unit affine frame this follows by subtracting the two line matrices in the determinant. A line volume has homogeneity four in its Pl\"ucker scale, hence carries $h_E^{-4}$ in this conversion. Internal net valence four and the external $s,t$ powers cancel all the $h$ factors. In the unit external frame the opposite external brackets are one. Dividing by $\mu$ leaves exactly $F_A,F_B$ respectively. The independent adjacency expansion \code{planar_three()} gives the same multiset of monomials and the same polynomial after clearing denominators. This proves an identity of specified rational representatives \emph{before} any cuts. The input that this is the field-theory representative is distinct from that identity.
+
+\subsection{Sewing and maximal orders}
+For the standard four-point supertree $\delta^8(Q)/\operatorname{PT}$, $\operatorname{PT}(a,b,c,d)=\br{ab}\br{bc}\br{cd}\br{da}$ now uses two-spinor determinants. Take $k_1+k_2=p+q=-k_3-k_4$. Integrating two internal Grassmann variables for each of four species gives the fourth power of $\br{pq}$. With $s=(k_1+k_2)^2$, $t=(k_2+k_3)^2$, $t_l=(k_2-p)^2$, $t_r=(p+k_3)^2$, the oriented factor is
+\[
+ -\frac{\br{pq}^4\operatorname{PT}(1,2,3,4)}
+ {\operatorname{PT}(1,2,p,q)\operatorname{PT}(q,p,3,4)}=\frac{st}{t_l t_r} .
+\]
+To see this, expand the cyclic products, use $(i+j)^2=\br{ij}[ji]$, and contract momentum conservation to obtain $\br{q1}[12]=\br{qp}[p2]$, $\br{4q}[qp]=\br{34}[3p]$ and $\br{41}[12]=\br{34}[32]$. Substitution cancels the spinor factors. The sign fixes the double-cut convention; \code{sew()} checks it in general rational frames. Distributing the remaining loop labels on the two sides of this planar cut gives the two strips, using the box and double box at lower orders. This determines the visible part of the four-loop comparison as well.
+
+For independent propagators, ordered integration over the small normal circles with factor $(2\pi\ii)^{-r}$ is iterated Cauchy residue. One must keep the normal Jacobian. For dependent propagators there is no single simultaneous operation without choosing branches and order. A useful pole test for a proposed density with numerator $P$, denominator $Q$ and local volume Jacobian $J$ is absence of poles outside the marking and
+\[
+ \ord_F P+\ord_F J-\ord_F Q\ge-1
+\]
+at every marked prime $F$. The three-loop column presentation proves this even for every divisorial valuation. It does not imply unit leading singularities.
+
+For example, after the common $y,w$ cut, the density of an ordered simplex in $x$ relative to $\bigwedge_i\dl x_i$ is
+\[
+ O_\pi(x)=\frac{\prod_i x_i}{x_{\pi(1)}\prod_{j=1}^{L-1}(x_{\pi(j+1)}-x_{\pi(j)})} .
+\]
+The scalar is $\sum_\pi O_\pi(x)O_{\bar\pi}(z)$ with $\bar\pi$ the reverse order. This follows by taking consecutive increments on each axis. It provides a direct check on endpoint flags: insert a removed label first for a lower endpoint, last for an upper endpoint, or on either side of a retained neighbor for a merger. The last operation contributes the sign of the displacement, and a reciprocal endpoint adds a minus. The routines \code{mixed_flag()} and \code{flags()} compare this rule with leading Laurent terms. This common cut cannot replace the separate labelled opposite-edge data.
+
+\section{What opposite-edge cuts miss at four loops}\label{sec:blind}
+\subsection{Standard words and the external action}
+At $L=4$ a standard word at a label has length three. Of $50$ words, exactly $20$ meet both $xz$ and $yw$: take one from each pair, append one of $x,y,z,w,a,b$ and discard repetitions after sorting. The character condition can be enumerated by assigning to a word with multiplicities $m$ the triple
+\[
+ (m_x+m_w+m_b,\ m_z+m_w+m_b,\ m_y-m_w).
+\]
+Convolve the single-word counts four times and retain $(6,6,0)$. This gives $54{,}762$ before the cut restrictions and $2{,}484$ afterwards. Without a character the full section space has dimension $50^4=6{,}250{,}000$.
+
+For the physical square action write $v=(x,y,z,w)$ with indices $0,1,2,3$. Send $v_j$ to $v_{r+dj\bmod4}$ for $0\le r<4$, $d=\pm1$. Simultaneously exchange $a,b$ if $r+\one_{d=-1}$ is odd. A unit rotation and the reflection fixing $x,z$ both exchange the two diagonal minors, which proves this rule on generators. Holding both diagonals fixed throughout would give the wrong invariant space. In the chart $a=1$ an exchange divides the transformed affine letters by $U$. We act on homogeneous numerators before specializing. We use $S_4$ for permutations of the four loop labels, and $D_4$ of order eight for this external action.
+
+Sort each quadruple of words for the loop quotient. Take the lexicographically least of its eight images for the joint quotient. There are $121$ and $27$ classes. In characteristic zero the invariant basis is given by orbit sums. Summing the coordinates within an orbit rather than writing the full group sum changes the projected vectors only by a nonzero diagonal factor, the stabilizer order for each orbit.
+
+\subsection{Single-residue kernels}
+The dimensions below are kernels \emph{within} the specified character and with all opposite-edge restrictions already zero. An additional cut is a full rational first residue, not a common cut on every loop.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Conditions & Labelled & $S_4$ & $D_4\times S_4$\\\midrule
+Simple poles on $X$ & 2484&121&27\\
+\quad also $\Res_{y_1}=0$ &1395&1&0\\
+\quad instead $\Res_{D_{12}}=0$ &192&0&0\\\midrule
+Strong-log &768&32&7\\
+\quad also $\Res_{y_1}=0$ &408&0&0\\
+\quad instead $\Res_{D_{12}}=0$ &128&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+For the second row count words containing $y$ at label 1. Loop symmetry forces $y$ into all four words. Each word already contains at least one $x$ or $z$; the character forces exactly $yw$ and one $x$ or $z$ per word, with two of each choice. There is just one orbit. Its simultaneous $y$-translation has nonzero fourth coefficient, so it is not strong-log. Joint invariance would require all four letters in a single cubic word.
+
+A zero mutual residue means divisibility by $D_{12}$ as a section: the mutual divisor is reduced and irreducible, and after division there are no poles in codimension one. The quotient of degrees $(2,2,3,3)$ is still blind, since the mutual factor is not identically zero on any of the irreducible opposite-edge loci. Count the first two words from $xy,xw,yz,zw$ and the last two from the $20$ possibilities, retaining balance. This gives $192$. Loop symmetry forces divisibility by every mutual bracket and leaves only a multiple of $D_*$, which is not blind. Two mutual cuts sharing a label force degree one at that label after division, impossible for a blind quotient. Two disjoint cuts need not suffice. We prove the remaining entries by matching necessary ranks with a constructive span.
+
+\section{Necessary valuation equations}\label{sec:upper}
+Let $V$ be the $2{,}484$-dimensional labelled blind numerator space. Trivialize $K_X(\D)$ locally. For a primitive nonnegative integral weight on regular parameters, with unscaled parameters of weight zero, a weighted divisorial valuation $\nu$ has volume order equal to the sum of weights minus one. This follows by completing the primitive vector to a unimodular matrix and using the monomial Jacobian on the transverse torus. Strong logarithmicity requires
+\begin{equation}\label{eq:valu}
+ \nu(N)\ \ge\ \sum_{H\subset\D}\nu(f_H)-\sum_j\text{weight}_j,
+\end{equation}
+where $f_H$ is a local equation and the sum is over components. We use only the following consequences. They are not asserted to resolve the divisor.
+
+\heading{U1. Coordinate isotropic planes.} Choose $S$ consisting of one member of each of $xz,yw,ab$. At any two or three labels give the complementary letters weight one and those in $S$ weight zero. On the quadric this scales toward the same maximal isotropic plane, with two independent normal parameters per label: solve for the letter opposite a chosen unit by the quadric equation. Two external factors have order one per label, and each mutual bracket between selected labels has order at least one. For $k=2,3$ the total complementary count in the selected words must be at least $\binom k2$. There is no cancellation between different standard words of minimal weight because the quadric relation is homogeneous for these weights. For each $S$ it suffices to sort the four counts and test the two smallest and the three smallest.
+
+\heading{U2. Two different leaves at infinity.} Choose ordered leaves $i,j$, with anchors $k,l$. In both leaf charts $x=1$ solve $z=ab-yw$. Give $a,b$ weight one on each leaf, $w_i,y_j$ weight two. In the anchor charts $a=1$ give $x_k,x_l$ and the three differences of $y,z,w$ weight one. Use $(Y,Z,W)=(y_k,z_k,w_k)$ as free units and give $y_i+Z/W,w_j+Z/Y$ weight one. The weight sum is $8+2+3+2=15$. There are at least $8+2$ external orders (in the four external divisors $x,y,z,w$; $a,b$ are chart coordinates rather than divisors in $\D$), four leaf--anchor orders and two anchor--anchor orders, totaling $16$. Thus $N$ vanishes at the center. In the finite test set $Y=Z=W=1$: the leaves have only $(x,y)=(1,-1)$ and $(x,w)=(1,-1)$ nonzero, and each anchor has $(x,y,z,w,a,b)=(0,1,1,1,1,1)$. Take all cyclic rotations of the letters and all choices of leaves. A specialization here gives necessary equations only.
+
+\heading{U3. One pencil at infinity.} In the same two leaf charts take $y_i=t$ a unit, $y_j-t$ of weight one, $a,b$ of weight one and $w$ of weight two at each leaf. Thus $z$ has order at least two. Give $z_h+t w_h$ weight one at each anchor. The weight sum is $11$, while the external, leaf--leaf and leaf--anchor orders are at least $8,2,4$. Hence $\nu(N)\ge3$.
+
+Extract the weight-two coefficient of $a_i b_j$. Only the words $axy,bxy$ on the leaves can contribute; $ab$ in a single $z$ never crosses labels. On the anchors put $z=-tw$. Group the coefficients by the two words after replacing $z$ by $w$ and by the total replaced exponent. For precision, the compatible unrotated anchor pairs are
+\[
+ (awz,bwz),\quad(wwz,wyz),\quad(wxz,wzz)
+\]
+and their reversals. At $a=1$, $b=(y-tx)w$ these six polynomials are independent over $\QQ$. Up to signs and a common $t^2$, the $w_k^2w_l^3$ block contains $y_l-tx_l,y_k,-t x_k$; the other block interchanges $k,l$. This is scalar independence, not independence over a polynomial ring. It justifies the coefficient equations used by \code{upper_tests()}. The auxiliary expansion in \code{valuation_audit()} checks the same six-row rank separately.
+
+\heading{U4. Translations.} Apply the degree test of \eqref{eq:anchors} to all axes. For example after dehomogenization $\#x+\#b=6-\#y\le4$, since the blind words have at least four $y,w$ letters and are balanced. To impose zero fourth translation coefficient on words attaining four, replace $x\mapsto1$, $b\mapsto z$, $a\mapsto1$ and retain the other letters. Collect equal output monomials.
+
+\heading{U5. Concurrence and coplanarity.} The locus of four lines through a point has dimension $3+4\cdot2=11$ and codimension five, and dually for a plane. All six mutual brackets vanish there, so the numerator must vanish. Use the subfamilies, with independent $u_i,v_i$ at the four labels,
+\[
+ (x,y,z,w,a,b)=(u,v,1+v,1-u,1,u+v)
+\]
+and the same assignment with $y,w$ exchanged. In the first, the difference matrices have equal columns; in the second, opposite rows. These are the two kernel conditions. Equate coefficients of the eight free variables.
+
+\subsection{Exact ranks and their interpretation}
+Start from the standard words. For U2 and U3 take all ordered leaf pairs and the four cyclic rotations of $x,y,z,w$, leaving $a,b$ fixed in the valuation charts. These substitutions preserve the quadric and the pole set; they need not be the action used to project onto physical invariants. For a labelled equation $\sum c_p N_p=0$ use $\sum_{p\in O}c_p$ in the invariant column for orbit $O$. The residual dimensions after imposing the indicated equations cumulatively are
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Last equations added & Labelled & $S_4$ & $D_4\times S_4$\\\midrule
+U1 &2196&103&23\\
+U2 &2148&99&22\\
+U3 &1908&89&20\\
+U4 &1512&67&15\\
+U5, first family &984&41&9\\
+U5, both families &768&32&7\\\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility, insert sparse rows in increasing first nonzero column. At a collision of leading coefficients $t$ (new row) and $b$ (pivot), multiply the new row by $b/\gcd(b,t)$ and subtract $t/\gcd(b,t)$ times the pivot. Divide a stored nonzero row by its signed content. The number of occupied columns is the rational rank. The same fraction-free algorithm is used for the lower spans in Section~\ref{sec:lower}. The entries in this table are exact dimensions of necessary spaces, hence only \emph{upper bounds} on the strong-log kernels so far.
+
+\section{Constructive logarithmic spans}\label{sec:lower}
+\subsection{Contact numerators}
+Assign the types $xy,xw,yz,zw$ bijectively to the four labels. Let $T_i$ denote the assigned monomial and $T_0^*=\prod_i T_i$. For leaves $i,j$ and anchors $k,l$ use
+\begin{equation}\label{eq:contact}
+ T_0^*D_{ij}\,r_k s_l,\qquad rs\in\{xz,zx,yw,wy,ab,ba\} .
+\end{equation}
+For opposite leaf types, sharing no letter, keep all six. For adjacent leaf types keep both pairs on the axis of the common letter; among the four remaining pairs retain the hyperplane of coefficient sum zero. This is $2\cdot6+4\cdot5=32$ generators per assignment, with possible dependencies. Each is blind. We prove that their forms are logarithmic sums.
+
+\heading{Eliminate a leaf.} Call the two letters in its type $p,q$, and their opposites $r,s$ respectively. Put
+\[
+ C_{rs}=r_k s_l-r_l s_k,\qquad J=(r_k-r_i)(s_l-s_i)-(r_l-r_i)(s_k-s_i).
+\]
+Replace $(p_i,q_i,r_i,s_i)$ by $(D_{ik},D_{il},r_i/J,s_i/J)$. The ordinary first two-slot Jacobian is $J$; since $J$ is $C_{rs}$ plus a linear form in $r_i,s_i$, the last two logarithmic slots give $C_{rs}/J$. Thus the total logarithmic multiplier is $T_i C_{rs}/(D_{ik}D_{il})$. The last two ratios determine $J$ by a linear equation, then the first two determine $p_i,q_i$. Anchor differentials in the leaf slots disappear against the top anchor volume. After both leaves the remaining anchor multiplier is
+\[
+ \frac{T_kT_l}{C_1 C_2}\frac{r_k s_l}{D_{kl}},
+\]
+where $C_1,C_2$ are the two leaf minors and $rs$ now denotes the chosen anchor pair in \eqref{eq:contact}.
+
+\heading{Eliminate the anchors.} Let $X,Y,Z,W$ be the four ratios at $l$ over $k$, and $e=y_k w_k/(x_k z_k)$. These and three passive letters at $k$ give a unimodular logarithmic change. Put $A=(1-X)(1-Z)$ and $B=(1-Y)(1-W)$, so $-D_{kl}/(x_kz_k)=A + eB$. In the order of \eqref{eq:contact} the anchor numerators divided by $x_kz_k$ are
+\[
+ Z,\quad X,\quad eW,\quad eY,\quad XZ+eYW,\quad 1+e.
+\]
+For a combination $F+eG$, modulo the already saturated ratio slots,
+\begin{equation}\label{eq:anchorleaf}
+ \frac{F+eG}{A + eB}\dl e
+ =\frac FA\dl\frac{e}{A + eB}+\frac GB\dl(A + eB).
+\end{equation}
+Use the following forest identity. Regard variables and $1$ as vertices. When denominator differences $u-v$ form a forest, choose one endpoint per edge as numerator. Multiplying these ratios by the full logarithmic volume gives a signed logarithmic wedge. Root the trees at $1$ when present and at any variable otherwise. Replace each nonroot slot by $\dl(1-u/v)$ or $\dl(1-v/u)$, choosing the desired endpoint. In tree order the logarithmic Jacobian is triangular and its diagonal gives precisely the stated factors up to sign.
+
+For leaves $xy,zw$ and anchors $xw,yz$ the first anchor factor is $YZ/[(W-Z)(Y-X)]$. Adjoining either the two edges in $A$ or those in $B$ gives a tree. Each monomial of $F,G$ supplies allowed endpoints. For leaves $xy,xw$ and anchors $yz,zw$ the first factor is $ZW/[(W-Z)(Y-Z)]$. Adjoining $A$ gives a tree. Adjoining $B$ gives a cycle, but $G$ is a combination of $W,Y,YW,1$ vanishing at $(1,1)$. Expand it in $W-1,Y-1,W(Y-1)$. Each term cancels an edge and leaves a forest with allowed endpoints. These two cases generate the others by axis and label permutations. This proves the claim without testing only the generic propagator poles.
+
+In particular $T_0^*D_{ij}D_{kl}$ is allowed even for adjacent types. An example after cancellations is the window
+\[
+ W_4=\mu\,\frac{x_1y_1z_2y_2z_3w_3x_4w_4}{D_{12}D_{14}D_{23}D_{34}} .
+\]
+It survives averaging because each scalar summand is positive on the open chain. Before averaging it is invisible to the two disjoint mutual cuts $13,24$.
+
+\subsection{The determinant sector}
+For the labelled and loop-invariant counts we need also
+\begin{equation}\label{eq:detsector}
+ T_0^*\Delta_C,\qquad \Delta_C=\det(c_i)_{i=1,\ldots,4;\ c\in C},\quad
+ C=(x,y,z,w),\ (x,z,a,b),\ (y,w,a,b).
+\end{equation}
+These $72$ generators across the assignments have no specified mutual edge removed. We give a finite logarithmic certificate for them.
+
+\heading{Fibre interpolation.} In this subsection use labels $0,1,2,3$ and $T=(xy,xw,yz,zw)$. The remaining base denominator after cancellation is $x_2x_3y_1y_3$. In the fibre $(z_0,\ldots,z_3,w_0,\ldots,w_3)$ there are ten linear forms in order
+\[
+ f_0,\ldots,f_9=-D_{12},-D_{01},-D_{02},-D_{03},-D_{13},-D_{23},z_0,w_0,z_1,w_2 .
+\]
+The determinants in \eqref{eq:detsector} are fibre quadrics since $a=1$, $b=xz+yw$. Let $J_{ij}$ be the determinant of the eight rows remaining after deletion of $i,j$, in original order. The zero pairs are exactly those contained in $B_0=\{3,4,5\}$ or in $E_0=\{6,7,8,9\}$. This is an integer calculation of $45$ determinants: expand along a row with fewest nonzero entries and collect exponent tuples on the normalized slice below. It is included in \code{minor_certificate()}.
+
+Over the base field let $K$ be the kernel of the six mutual forms. Two fibre translations and $(z_i,w_i)=(y_i,-x_i)$ belong to it. Five independent mutual rows exist by the nonzero complementary minors, so $\dim K=3$. Let $H$ kill all rows outside $B_0$. It consists of arbitrary $z_3,w_3$ with other slots zero, has dimension two and satisfies $K\cap H=0$. On $K$ the four Pl\"ucker vectors span a totally isotropic space for the six-dimensional nondegenerate bracket pairing, hence have rank at most three (an isotropic space lies inside its orthogonal complement). On $H$, $z,w,b$ can be supported only in the last row. Thus all three quadrics vanish on $K$ and $H$.
+
+Quadrics vanishing on both have dimension $36-6-3=27$, by choosing the two disjoint subspaces as coordinate blocks. A basis is $f_i f_j$ for $1\le i<j\le9$ with $J_{ij}\ne0$. Each vanishes on both spaces. To separate a pair, take $v_{0ij}$ to be the signed cofactor kernel vector of the seven rows left after deleting $0,i,j$, with component $h$ equal to $(-1)^h$ times the minor omitting column $h$ (zero-based). Only that pair can survive on this vector. Its product there is $(-1)^{i+j-3}J_{0i}J_{0j}\ne0$, proving independence. Interpolate, cancel the two factors and turn the eight remaining fibre forms into logarithmic slots. The base coefficient, up to the common volume order, is
+\begin{equation}\label{eq:interpol}
+ (-1)^{i+j-3}\frac{\Delta_C(v_{0ij})}{J_{0i}J_{0j}J_{ij}}
+ \frac{\dd^4x\wedge\dd^4y}{x_2x_3y_1y_3}.
+\end{equation}
+
+\heading{Reduction to four variables.} The cofactors and $J$ are invariant under independent simultaneous translations of $x$ and $y$. The determinant is at most linear in each translation. When $b$ is present its shift adds $z$ or $w$, and the constant column is already present. Partial fractions at $x_2,x_3$ and $y_1,y_3$ therefore have no polynomial tails. Take the scales to be $x_2-x_3$ and $y_1-y_3$. Rescaling $x,z$ inversely by $s,s^{-1}$ preserves the full density and the relative fibre logarithmic wedge. The first fraction in \eqref{eq:interpol} must scale by $s^{-2}$ since $\dd^4 x/(x_2x_3)$ scales by $s^2$; likewise on the other axis. Equivalently the change to translation, scale and two shape variables has Jacobian the scale squared, and the other endpoint denominator contributes one inverse scale after residue. This leaves two logarithmic scales and the four slices
+\[
+ x=(X,Y,1,0)-\epsilon\one,\qquad y=(A,1,B,0)-\delta\one,\qquad \epsilon,\delta\in\{0,1\}.
+\]
+Only the determinant quotient times $\dd X\wedge\dd Y\wedge\dd A\wedge\dd B$ remains, up to constant signs.
+
+\heading{A terminating exact test.} Of $3\cdot27\cdot4=324$ fractions, $96$ vanish. The following recursion proves membership for each of the other $228$. This gives the details needed to repeat the finite calculation independently.
+\begin{enumerate}
+\item Store integer polynomials as nonzero coefficients indexed by exponent quadruples. Divide the minors by coordinate differences, three-point areas and $X-A,Y-B,Y-A,B-X$ whenever exact; require a constant remainder after removing all factors. Cancel from the numerator by the same exact divisions. For later resultants a residual polynomial may itself be treated as one factor. Nonzero rational constants can be suppressed for this membership test.
+\item Try a variable $t$ for which every denominator factor has degree at most one. Let $r$ factors depend on $t$, and let $k$ be its numerator degree. Require $k<r$. For each such factor $at-b$, replace the numerator $n$ by $a^k n(b/a)$ and every other moving factor $ct+d$ by $cb+da$. Multiply the result by $a^{r-2-k}$, placing a negative power in the denominator. This exponent includes the derivative $a$ in the residue. Reject this order if two roots coincide. Cancel again and recurse in one fewer variable.
+\item A zero numerator succeeds. A nonzero terminal fraction must be constant. Accept a variable order only when every residue succeeds, permitting different next variables in different branches. Each step is the ordinary partial fraction expansion into $\dl(t-b/a)$ wedged with the lower residues, with no polynomial tail. The extra differentials of $b/a$ vanish against the remaining top volume.
+\end{enumerate}
+The successful recursion on all $228$ fractions therefore proves a constant-coefficient logarithmic presentation, not a fit to evaluations. This finishes the determinant-sector proof.
+
+\subsection{Matching dimensions and added cuts}
+In \code{lift_generators()} expand $D_{ij}$ into the six ordered pairs with signs $(1,1,1,1,-1,-1)$ and expand each determinant by alternating permutations. For a coefficient-sum-zero block use differences from its first member. Taking ranks as in Section~\ref{sec:upper} gives
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Cumulative span & Labelled & $S_4$ & $D_4\times S_4$\\\midrule
+Contact terms &696&29&7\\
+Add $xyzw$ &720&30&7\\
+Add $xzab$ &744&31&7\\
+Add $ywab$ &768&32&7\\\bottomrule
+\end{tabular}
+\end{center}
+Every generator is now proved strong-log. The necessary bounds are attained, and in particular within the blind space the intersection of the five necessary tests is sufficient. This last assertion is a dimension argument, not an assertion that the tested valuations suffice on arbitrary numerators.
+
+Generators divisible termwise by $y_1$ span at least $408$ dimensions; the image of all generators upon $y_1=0$ has rank $360$. Since $408+360=768$, the first kernel is exact. Contacts with $ij=12$ have rank $128$. Adjoining the $192$-dimensional simple mutual kernel to the strong-log span gives rank $832$, so the intersection has dimension $768+192-832=128$. These calculations, in \code{blind_certificate()}, complete the table of Section~\ref{sec:blind}. Thus for labelled strong-log forms one additional first residue is insufficient but two mutual residues sharing a label suffice. With loop symmetry one full external or mutual residue suffices, given the double cuts.
+
+\section{Seven rational forms and two cut matrices}\label{sec:seven}
+\subsection{A closed basis}
+Return to labels $1,2,3,4$. Define $T=x_1y_1\,y_2z_2\,z_3w_3\,w_4x_4$, $[rs]_{kl}=r_k s_l$, and let $\Sym$ be the \emph{sum}, not the average, of the $192$ homogeneous actions in Section~\ref{sec:blind}. Set
+\begin{equation}\label{eq:basis}
+ \boxed{K_j=\om(P_j),\qquad P_j=\Sym\big(T D_{1h} B_j\big),\qquad 1\le j\le7.}
+\end{equation}
+\begin{center}
+\begin{tabular}{@{}c*{7}{c}@{}}\toprule
+$j$&1&2&3&4&5&6&7\\\midrule
+$h$&3&3&3&2&2&2&2\\
+$kl$&24&24&24&34&34&34&34\\
+$B_j$&$D_{24}$&$[xz]$&$[zx]$&$[yw]$&$[zx]-[xz]$&$[ab]-[xz]$&$[ba]-[xz]$\\\bottomrule
+\end{tabular}
+\end{center}
+Each bracket uses the pair in its column. This finite closed expression contains no fitted parameters. In particular $K_1$ is $192$ times the averaged window. The first three columns use opposite leaves, the last four leaves sharing $y$. They are contacts, hence strong-log. Averaging the determinant-sector generators gives zero individually: exchange $y,w$ and $a,b$, then restore the type order by a double transposition. The row permutation is even but the column permutation for $xyzw,xzab$ is odd. Use the reflection exchanging $x,z$ for $ywab$. All $72$ cancellations are checked independently. The rank upper bound and either determinant below will prove completeness of \eqref{eq:basis}.
+
+\subsection{Rational residues and a mutual restriction}
+Put $R=\prod_{i<j,\,ij\ne12}D_{ij}$, and take $z_*$ as in Section~\ref{sec:faces}. With $a_i=1$, $b_i=U_i$ after the action,
+\begin{equation}\label{eq:fourfaces}
+ \Res_{y_1}K_j=\cut{y_1}\left.\frac{P_j}{D_*}\right|_{y_1=0},\qquad
+ \Res_{D_{12}}K_j=-\cut{z_2}\left.\frac{P_j}{(x_1-x_2)z_2 R}\right|_{z_2=z_*}.
+\end{equation}
+These are expressions on the entire function fields of the faces. Now $z_2$ is slot fourteen, which accounts for the sign change from \eqref{eq:faces}. For the mutual restriction evaluate at the following points, reading one digit per letter in the order $x_i y_i z_i w_i$ and concatenating the labels. All have $D_{12}=0$, $x_1\ne x_2$ and the other inequalities strict. Multiply the coefficient in the second formula by $-(x_1-x_2)z_2R/g$. The resulting row is $(P_j/g)_j$, where $g$ is the positive row content before division.
+\begin{center}\footnotesize\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}crrrrrrrr@{}}\toprule
+Point & $g$ & 1&2&3&4&5&6&7\\\midrule
+\texttt{1144214441143424}&256&27360&35790&77950&44070&32980&46403&53957\\
+\texttt{1242244242144432}&256&62766&96832&183638&113214&70588&124084&125475\\
+\texttt{1442244331444334}&16&1247820&2713808&4116014&2861913&1348730&2912528&3135852\\
+\texttt{1441214142233311}&8&307488&201680&609156&238453&298629&317888&268587\\
+\texttt{1141214131334122}&12&16464&33392&50962&32783&17852&34384&35650\\
+\texttt{1141241241133133}&12&37764&66809&163063&86079&62590&95998&110112\\
+\texttt{1242234211334123}&16&47068&118734&193222&139145&61210&155557&144609\\\bottomrule
+\end{tabular}
+\end{center}
+The last seven columns give $M_{\rm mutual}$, with
+\[
+ \det M_{\rm mutual}=-1132627012198350125226104596888 .
+\]
+Thus the seven known functions are independent. This use of evaluations does not deduce equality of two unrestricted rational functions from seven values.
+
+\subsection{Seven full flags starting at one external face}\label{sec:outer}
+In an ordinary cut move the named normals to the front, dividing out the fixed permutation sign for the table. For a mutual cut retain the inverse derivative and the original logarithmic-slot denominator. In the remaining independent variables $v$ use the displayed growth weights $p$: largest $p\cdot m$ leads for $v^m$. Complete the negative primitive weight to the first row of a unimodular matrix $B$, substitute $v_i=\prod_k t_k^{B_{ki}}$, take the full flag in the order $t_1,t_2,\ldots$ and divide by $\det B$. This is a birational exceptional flag, not a multiple cover. In each row every active mutual bracket has a unique leading monomial. For each surviving scalar monomial quotient the growth is strictly negative or the entire exponent vector is zero. These exact tests in \code{leading_four()} ensure independence of the chosen completion; equality of total degrees alone would not suffice.
+
+The first six rows begin at $y_1=0$. Read the strings one digit per variable in successive $x_i y_i z_i w_i$ blocks, with a dash for the deleted slot. The weights attach to the named variables; the volume order remains that of $\mu$. In the last row take, in order, $y_4,z_1,w_1,w_2,x_3,y_3$ and $D_{24}$. The last normal eliminates
+\[
+ w_4=-(x_2-x_4)(z_4-z_2)/y_2,\qquad J_{\log}^{-1}=1/(y_2w_4).
+\]
+For $(x_1,y_1;x_2,y_2,z_2;z_3,w_3;x_4,z_4)$ use $(5,9;3,3,1;6,8;1,3)$. No further divisor vanishes identically at a generic step. Renaming old loops $4,2,3,1$ as $1,2,3,4$ makes this also a flag starting at $y_1$. The columns $c$ and $H$ are respectively the real jump and the contribution of the visible graph sum to be derived in Section~\ref{sec:graphs}.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Growth weights & $K_1$&$K_2$&$K_3$&$K_4$&$K_5$&$K_6$&$K_7$&$c$&$H$\\\midrule
+\texttt{1-58840766303550}&8&0&4&0&0&0&0&1&0\\
+\texttt{0-75623904844431}&8&0&4&0&4&0&0&1&0\\
+\texttt{3-79500588226991}&8&0&2&0&0&0&0&0&0\\
+\texttt{7-09732060678900}&0&0&0&1&2&0&0&1&1\\
+\texttt{2-59686296555036}&0&0&0&0&2&0&$-2$&0&0\\
+\texttt{0-77973819714640}&0&0&0&0&2&$-2$&0&0&0\\
+Six external, one mutual&0&$-2$&2&0&4&0&0&0&$-2$\\\bottomrule
+\end{tabular}
+\end{center}
+The $K$ block has $\det M_{\rm outer}=512$. For $c$, positivity of all independent external variables permits only one orthant because the sign map is unimodular. The orientation sign cancels the product of normal signs after the stated normalization. Test the leading signs of the remaining mutual brackets and, in the last row, the solved $w_4$, whose initial term is negative. This computes $c$ independently of the columns. The zero rows of the \emph{right-hand side} are constraints too. The table uses more information than the three-loop answer: a single external face at four loops has dimension fifteen.
+
+\section{Existence by a signed fibre sweep}\label{sec:sweep}
+We now set aside the seven-dimensional calculation. The problem is to build the form of the positive chain without guessing a graph expansion. The fibre has fourteen inequalities. Rather than simultaneously partitioning the base by every possible fibre degeneration, we determine the signs needed by one term at a time.
+
+\subsection{Endpoints and delayed proportionality}\label{sec:delay}
+Use $x,y>0$ as base, $v=(z_1,\ldots,z_4,w_1,\ldots,w_4)^t$ as fibre. The first eight rows of $C$ are the identity. For $12,13,14,23,24,34$ append the rows
+\[
+ \big((x_j-x_i)(e_i-e_j),\ (y_j-y_i)(e_i-e_j)\big),
+\]
+where $e_i$ denotes the $i$th coordinate covector. The fibre is $Cv>0$. Scan the coordinates from left to right. In the current first variable $q$, with remaining variables $u$, write $f_b=d_b q+l_b(u)$. Rows of nonzero slope have endpoints $r_b=-l_b/d_b$. Group proportional rows, using their smallest original index as representative. For the moment let $[b]$ be the whole proportionality class of $b$. The indicator identity is
+\begin{equation}\label{eq:sweep}
+ \one_{\forall h:\ f_h>0}=\sum_{b}\sgn(d_b)\,\one_{q>r_b(u)}
+      \one_{\forall h\notin[b]:\ f_h(r_b(u),u)>0} .
+\end{equation}
+The sum uses one representative per nonzero-slope class and omits any class with opposite signs inside it. In particular a mixed-sign class is not represented by throwing away its negative member. At generic $u$ distinct nonproportional endpoints do not coincide. The left side starts at zero at negative infinity, since a row for $q>0$ persists. Each displayed term is exactly the jump at one endpoint. If another class is contradictory it is still present in the restricted inequalities and gives zero there. This proves \eqref{eq:sweep} away from lower-dimensional coincidences.
+
+The \emph{delayed} rule removes the pivot class only, carrying every original row outside it into the next step. In particular later coordinate rows have zero slope before their own turn and cannot be lost. After eight steps each term uses an ordered row basis $(B,\sigma)=(b_1,\ldots,b_8)$ with each leading $k$-row, $k$-column minor not identically zero. The positive variables $q-r_b(u)$ give a unit triangular birational change, inverted by backward substitution. The product of pivot signs is $\sgn\det C_{(B,\sigma)}$ by elimination. Individual prefix determinants need only be nonzero in the function field: their exceptional zero sets can be removed on the dense open where the identity is used. They do not contribute separate sign tests to the product.
+
+For $h\notin B$ expand $C_h=\sum_{b\in B}l_{hb}C_b$. By Cramer's rule, with the replacement in the original slot,
+\[
+ l_{hb}=\frac{\det C_{B[b\leftarrow h]}}{\det C_B},\qquad S_h=\{b:l_{hb}\ne0\}.
+\]
+After the earlier pivots have been eliminated, the remaining basis rows are independent in the quotient. Thus $h$ joins the current pivot class exactly when the current $b$ is the \emph{last} member of $S_h$ in the order. Its ratio is then $l_{hb}$. A negative ratio kills the term. With positive ratios the pivot must be the least index in that class.
+
+In particular, if a non-basis row $h<b$ has $l_{hb}\ne 0$ at this last-support step, $(B,\sigma)$ is eliminated for both signs of $l_{hb}$ (a negative ratio violates the cone directly; when $l_{hb}>0$, selecting $h$ instead maps the ordered choice $(B,\sigma)$ bijectively, by in-place replacement, to the corresponding order on the distinct basis $B[b\leftarrow h]$). The inverse replaces $h$ by $b$: the prefix spans from this step on are identical, and the new ratio is reciprocal. The replacement basis is already among the $2{,}013$ bases summed below. This bijection compares candidate orders before the minimum test. If several replacements are possible, only the least index in the whole class is admitted, preventing double counting. Proportionalities among non-basis rows outside the pivot class interact with the rule only when their residual support shrinks to a future pivot $b_{k'}$. The delayed rule therefore needs the full determinant sign and at most six replacement signs. It does not require sign choices for every pair of uncancelled rows.
+
+\subsection{The finite support calculation}\label{sec:support}
+Subtract the first entry on each axis and divide by the second minus first, giving $x=(0,1,X,Y)$ and $y=(0,1,A,B)$. Keep the signs of the two original scales. Expanding all selected unit rows of any minor leaves one scale per surviving column of its axis, so no sign factor is lost. Set $x_{ij}=x_i-x_j$, $y_{ij}=y_i-y_j$ and $L_{ij;kl}=x_{ij}y_{kl}-y_{ij}x_{kl}$. Use the following catalogue modulo nonzero constants and repetitions.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lrlL@{}}\toprule
+Type & Count & Polynomial & Indices\\\midrule
+Differences &10& $x_{ij},y_{ij}$ & $i\ne j$\\
+Areas &4& $L_{ij;ik}$ & Three distinct\\
+Parallel &3& $L_{ij;kl}$ & Four distinct\\
+Mixed &12& $x_{ij}y_{il}-y_{ij}x_{ik}$ & Four distinct\\
+Cross-ratio &1& $XB(1-A)(1-Y)-YA(1-B)(1-X)$ & Normalized\\\bottomrule
+\end{tabularx}
+\end{center}
+The first two types are ordinary; the other $16$ factors are extra. For an unordered basis $B$ let $E(B)$ be the set of extra factors dividing its determinant. Only the union of these sets is needed here, not the signs or exponents. Exact trial division to a constant certifies the list without an irreducibility assumption. To recover an actual sign one keeps the multiplicities, the leading constant, scale signs and row order.
+
+\begin{proposition}[One extra wall per term]\label{prop:onewall}
+Exactly $2{,}013$ of the $\binom{14}{8}=3{,}003$ maximal row minors are not identically zero. For each such basis and every prefix-admissible order, let $s$ collect the extra factors in the last-support replacements. Then $|s\cup E(B)|\le1$.
+\end{proposition}
+\begin{proof}
+Here is the complete finite recurrence, implemented by \code{polar_certificate()}. Compute the row minors by expansion along the first row, caching row and column subsets. For each nonzero maximal minor remove content, fix the sign of its leading monomial, and divide by catalogue entries in increasing total degree and then lexicographic coefficient-list order, repeating each exact division. Require the final largest monomial exponent to be zero. Store $E$ keyed by the sorted row set. A replacement belongs to $S_h$ precisely when its key is present.
+
+For $U\subseteq B$, put $\mathcal A(\varnothing)=\{\varnothing\}$. For nonempty $U$ compute
+\begin{equation}\label{eq:support}
+ \mathcal A(U)=\bigcup_{b\in U}^{\prime}
+ \left\{s\ \cup\!\!\bigcup_{h:\ b\in S_h\subseteq U}\! E(B[b\leftarrow h]):
+            s\in\mathcal A(U\setminus\{b\})\right\}.
+\end{equation}
+The prime requires the rows $U\setminus\{b\}$ on the first $|U|-1$ columns to have nonzero determinant; the empty determinant is one. In the backward recursion the determinant for $U$ itself has already been checked. Choosing $b$ last in $U$ triggers exactly the indicated supports. Induction on $|U|$ proves that the recurrence is exhaustive, even before removing choices forbidden by the minimum index or a negative ratio.
+
+The resulting dictionary has $2{,}013$ keys. For each key $\mathcal A(B)$ is nonempty and every $s\in\mathcal A(B)$ passes $|s\cup E(B)|\le1$. The union of all the resulting extra sets contains $3,12,1$ factors of the three respective types. This last count also checks that no type was omitted. All determinant, division and projection calculations in this section are exact in $\ZZ[X,Y,A,B]$ with rational arithmetic for real cell coordinates. Reduction modulo $1009$ is used \emph{only} in \code{valuation_audit()} for the separate six-row U3 check, never in this sweep or its nonvanishing decisions.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[anchor=west,font=\small\bfseries,text=ink] at (0,3.6) {Three loops: compare two integer calculations};
+\node[box,text width=3.3cm] (aa) at (1.94,2.72) {Pivot fans\\$455+673$ cones};
+\node[box,text width=3.8cm] (ab) at (7.13,3.05) {Initial monomial ratios};
+\node[box,text width=3.8cm] (ac) at (7.13,2.33) {Binary sign equations};
+\node[box,text width=3.4cm] (ad) at (12.75,2.72) {$570\times36$, rank $36$\\$R\one=c$};
+\draw[flow] (aa.east)--(ab.west);\draw[flow] (aa.east)--(ac.west);
+\draw[flow] (ab.east)--(ad.west);\draw[flow] (ac.east)--(ad.west);
+\draw[slate!40] (0,1.74)--(14.76,1.74);
+\node[anchor=west,font=\small\bfseries,text=ink] at (0,1.38) {Four loops: test a non-basis row only at its last supported pivot};
+\foreach \i in {1,...,8}{\node[font=\scriptsize] at (.56*\i,.88) {$b_{\i}$};
+ \draw[slate!55] (.56*\i-.24,.17) rectangle ++(.48,.46);}
+\foreach \i in {1,3}{\fill[sea] (.56*\i,.4) circle (2.4pt);}
+\fill[rust] (3.36,.4) circle (2.6pt);
+\draw[flow,rust] (3.36,-.06)--(3.36,.24);
+\node[font=\scriptsize,below,align=center] at (2.5,-.04) {$S_h=\{b_1,b_3,b_6\}$};
+\node[box,text width=3.4cm] (ba) at (7.17,.41) {$2{,}013$ bases\\$|s\cup E(B)|\le1$};
+\node[box,text width=3.4cm] (bb) at (12.75,.41) {Linear projections or\\seven projective lines};
+\draw[flow] (4.86,.41)--(ba);\draw[flow] (ba)--(bb);
+\end{tikzpicture}
+\caption{Two finite reductions with different purposes. Above, the sign equations supply the independent right-hand side. Below, an example support persists through the first five pivots. Only at the sixth is the sign of its replacement ratio needed.}\label{fig:sweep}
+\end{figure}
+
+Figure~\ref{fig:sweep} summarizes the contrast between the three-loop sign equations and the four-loop delayed pivot rule.
+
+\subsection{Rational base chambers}\label{sec:base}
+The support calculation is useful because each resulting sign problem admits rational positive charts. It would not suffice merely to know that its connected components are semialgebraic.
+
+\heading{Mixed, cross-ratio or no extra factor.} For a mixed factor relabel the four points before normalizing. Its representative is $Y-A$ up to sign and scales: take $(i,j,k,l)=(1,2,4,3)$ in the catalogue to obtain $A-Y$. A cross-ratio factor needs no relabelling. More explicitly its unnormalized equation is the vanishing of
+\[
+ \crat(i,j,k,l)=x_{ki}y_{li}y_{jk}x_{jl}-x_{li}y_{ki}y_{jl}x_{jk}.
+\]
+Direct expansion gives $\crat(\pi(1),\ldots,\pi(4))=\sgn(\pi)\crat(1,2,3,4)$. Thus the \emph{wall} is $S_4$-invariant, not the signed polynomial. The two scale powers on each axis are even. The routine \code{parallel_certificate()} compares the expanded polynomials for all $24$ permutations.
+
+Use together the ten differences, four areas, $Y-A$ and the normalized cross-ratio polynomial. Project in order $X,Y,B,A$. For each current variable $t$ check that every factor has degree at most one, store the nonconstant factors of the coefficients of $a+bt$, and include $ad-bc$ for every pair $a+bt,c+dt$ with nonzero slopes. Remove nonzero constants and duplicates up to content and sign. Divide by the current catalogue whenever exact, retaining any nonconstant quotient as a new factor. The successive numbers of factors left are
+\[
+ \begin{array}{c|rrrr}
+ \text{variable eliminated}&X&Y&B&A\\\hline
+ \text{maximum input degree}&1&1&1&1\\
+ \text{output factors}&12&8&5&0
+ \end{array}
+\]
+including the leading coefficients as well as the pairwise resultants. The reverse construction orders all roots, including zero if needed; constant coincidences can be merged. On each lower chamber the signs of the slopes and differences of roots are fixed. For finite endpoints $a<b$ use $(t-a)/(b-t)>0$, and for a single endpoint the corresponding positive difference. These are rational bijections with rational inverses. The last projected line has only rational roots. Restore each axis with its positive absolute scale, scale sign and positive minimum. The minimum index is fixed by the differences and scale sign.
+
+\heading{Parallel factor: the seven-line arrangement.} Modulo translations $x,y$ are vectors in $V=\RR^4/\RR\one$. For independent vectors let $n$ be the normal to their plane in $\PP(V^*)$, with $\sum n_i=0$. In the chart $n_1=1$ write $n=(1,r,s,-1-r-s)$. The omitted locus $n_1=0$ is a \emph{codimension-one projective line}, not an empty set. It is part of the marking; removing it for open-chain parametrization does not discard possible subsequent boundary jumps. With representatives having fourth component zero the plane has oriented basis $(-r,1,0),(-s,0,1)$. A difference covector $(a,b,c)$ restricts to $(b-ar,c-as)$. For two covectors their restricted determinant is the dot product of their cross product with $(1,r,s)$. Multiplication by the oriented $2\times2$ coordinate determinant of $(x,y)$ in the plane gives the corresponding $L_{ij;kl}$.
+
+The $15$ pairs of six difference covectors give exactly the four lines $n_i=0$ (three pairs each) and three lines $n_1+n_j=0$, $j=2,3,4$ (one disjoint pair each). This follows directly from the cross products of the restrictions of $e_i-e_j$. In our affine chart the six remaining equations are
+\[
+ r=0,\quad s=0,\quad 1+r+s=0,\quad 1+r=0,\quad 1+s=0,\quad r+s=0 .
+\]
+The nonvertical graphs have levels $-1,0,-r,-1-r$. Their crossings and the vertical lines project to $r=-1,0,1$. Four open strips each contain five open intervals in $s$, giving $20$ rational cells. Of the resulting sign vectors, twelve occur once and four twice. Since each fixed-sign domain is an intersection of affine half-planes, it is connected, so these are $16$ chambers. The point $(1,-1)$ is a genuine intersection of $s=-r$ and $s=-1$; only the vertical projection seam $r=1$ away from that point is artificial. The chart already covers the complement of the seven projective lines.
+
+For each chamber the six restricted covectors cut out six lines through zero in the plane. Use the perpendicular vectors and their negatives as rational generators of the twelve rays. None coincide, and the signs of their pairwise determinants fix their cyclic order. For an explicit check, at the midpoint of each bounded interval and one unit past a finite endpoint for an unbounded interval, follow each ray to the unique positive turn with no intervening ray. The certificate checks a twelve-cycle with the antipode six steps away on every cell. This finite check suffices because all possible changes of cyclic order occur on the already enumerated determinant lines.
+
+Choose sectors for $x$ and $y$ and use positive coefficients of their two bounding rays. Distinct nonopposite sectors fix $\sgn\det(x,y)$ in plane coordinates. For equal or opposite sectors first reverse the second vector if necessary, then order the two ratios of positive coefficients using the smaller and the positive difference. These choices fix all ordinary and parallel signs. Restore the two minima. The normal is recovered rationally from $x,y$ by the cross product and chart normalization, so there is no multiplicity of plane choices. Dependent vectors and removed directions are lower-dimensional.
+
+\begin{theorem}[Signed sum of positive charts]\label{thm:sweep}
+For every surviving ordered basis and every compatible rational base chart above, concatenate the positive base variables with the eight endpoint differences in \eqref{eq:sweep}, calling the result $f$. Let $\epsilon_f$ compare the orientation of $\bigwedge\dd f$ with the specified original volume. Then
+\[
+ \Om_4=\sum_{(B,\sigma),\,\text{charts }f}
+       \sgn(\det C_{(B,\sigma)})\,\epsilon_f\bigwedge_{j=1}^{16}\dl f_j
+\]
+is the unique canonical form of the four-point four-loop chain.
+\end{theorem}
+\begin{proof}
+The endpoint identity and the last-support rule give the equality of signed chains. The fibre change is triangular with unit determinant wherever defined, so deleted prefix zero sets require no extra orientation sign. In particular the sign comparison uses ordinary volumes as in Section~\ref{sec:chains}; a sweep term need not lie in the original positive orthant. The chart sum is finite by Proposition~\ref{prop:onewall} and the two chamber constructions. Lemma~\ref{lem:orthant} transports the identity through all flags. Every artificial prime with no generic jump cancels, including the divisors introduced by the prefix denominators and by the plane chart. The positive closure at $a=0$ still has no generic face there. Thus only $\D$ remains. Uniqueness, strong logarithmicity, the character and the external and loop symmetries follow from Section~\ref{sec:chains}.
+\end{proof}
+The existence proof is complete without graph coefficients, a choice of cut values from physics, or an assumed extension from a fifteen-dimensional face.
+
+\section{Identification of the four-loop graph sum}\label{sec:graphs}
+\subsection{Encoding and the visible lift}
+For each row of the following table take the sum $I_h$ of all \emph{distinct} labelled images of its seed under the external square group and the loop permutations. Each term includes $\mu$; the scalar for four words $w_i^{\rm ext}$ is
+\[
+ F=\prod_i w_i^{\rm ext}(q_i)\ \frac{\prod_{ij\in U}D_{ij}}{\prod_{ij\in E}D_{ij}} .
+\]
+The word denotes a product of the named letters. To reconstruct the dual graph, draw the external edges to the letters \emph{missing} in the word. Multiplicity $m\ge2$ of a letter $c$ supplies a numerator $d_{ic}^{m-1}$. Internal denominator and numerator edges are $E,U$ respectively. In ordinary dual distances supply $s^p t^q$ with $p=4-\#y$, $q=4-\#x$; interchange them upon an axis swap. Internal net valence is four, so the chart conversion of Section~\ref{sec:dict} applies.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}clllcrrr@{}}\toprule
+ & Four words & $E$ & $U$ & $(p,q)$ & Poles & Orbit & Stabilizer\\\midrule
+$I_1$ & \texttt{w y yw yw} &13 24 34&---&(1,4)&13&48&4\\
+$I_2$ & \texttt{w y yzw xyw} &13 14 23 24 34&12&(1,3)&13&48&4\\
+$I_3$ & \texttt{w yww yz xy} &12 23 24 34&---&(1,3)&13&96&2\\
+$I_4$ & \texttt{ww yz yzw xxy} &13 14 23 24 34&---&(1,2)&13&192&1\\
+$I_5$ & \texttt{www yz xy xyz} &12 13 14 24 34&---&(1,2)&13&96&2\\
+$I_6$ & \texttt{zw yz xw xy} &12 13 24 34&---&(2,2)&12&24&8\\
+$I_7$ & \texttt{zw yzw xy xyw} &12 14 23 24 34&---&(1,2)&11&96&2\\
+$I_8$ & \texttt{zw yzz xy xxw} &12 14 23 24 34&---&(2,1)&13&96&2\\\bottomrule
+\end{tabular}\end{center}
+The pole counts refer to denominator edges before taking a common denominator. Using the full group sum instead requires division by the stabilizer in each row. The disc check in \code{planar_four()} completes each denominator with diagonals to ten triangles on eight vertices and seventeen edges. Each perimeter edge occurs once, other edges twice, and every vertex link is connected (a path at the boundary, a cycle inside). The Euler characteristic is $8-17+10=1$ with one boundary, so the completion is a disc. Figure~\ref{fig:graphs} draws the actual denominators without the auxiliary edges.
+
+\newcommand{\orbitpic}[6]{%
+\begin{scope}[shift={(#1,#2)}]
+\coordinate (px) at (0,2.8);\coordinate (py) at (3.2,2.8);
+\coordinate (pz) at (3.2,0);\coordinate (pw) at (0,0);
+\foreach \j/\u/\v in {#5}{\coordinate (p\j) at (\u,\v);}
+\draw[perim] (px)--(py)--(pz)--(pw)--cycle;
+\foreach \a/\b in {#6}{\draw[prop] (p\a)--(p\b);}
+\foreach \j in {x,y,z,w}{\node[ext] at (p\j) {$\j$};}
+\foreach \j in {1,2,3,4}{\node[loop] at (p\j) {\j};}
+\node[font=\small\bfseries,text=#4] at (1.6,-.46) {$#3$};
+\end{scope}}
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\orbitpic{0}{3.98}{+I_1}{sea}{1/2.69/2.34,2/.51/.46,3/1.96/1.72,4/1.24/1.08}{1/3,2/4,3/4,x/1,y/1,z/1,x/2,z/2,w/2,x/3,z/3,x/4,z/4}
+\orbitpic{3.88}{3.98}{+I_2}{sea}{1/2.31/2.02,2/.89/.78,3/1.02/1.91,4/2.18/.89}{1/3,1/4,2/3,2/4,3/4,x/1,y/1,z/1,x/2,z/2,w/2,x/3,z/4}
+\orbitpic{7.76}{3.98}{+I_3}{sea}{1/2.31/2.01,2/1.5/1.36,3/.57/1.21,4/1.4/.51}{1/2,2/3,2/4,3/4,x/1,y/1,z/1,x/2,z/2,x/3,w/3,z/4,w/4}
+\orbitpic{11.64}{3.98}{+I_4}{sea}{1/2.07/1.89,2/.47/1.17,3/.84/1.99,4/1.41/.77}{1/3,1/4,2/3,2/4,3/4,x/1,y/1,z/1,x/2,w/2,x/3,z/4,w/4}
+\orbitpic{0}{0}{+I_5}{sea}{1/1.89/1.66,2/.56/1.42,3/1.6/.46,4/.83/.76}{1/2,1/3,1/4,2/4,3/4,x/1,y/1,z/1,x/2,w/2,z/3,w/3,w/4}
+\orbitpic{3.88}{0}{-I_6}{rust}{1/1.6/2.21,2/.81/1.4,3/2.39/1.4,4/1.6/.59}{1/2,1/3,2/4,3/4,x/1,y/1,x/2,w/2,y/3,z/3,z/4,w/4}
+\orbitpic{7.76}{0}{-I_7}{rust}{1/2.23/2.02,2/.97/2.02,3/.97/.78,4/2.23/.78}{1/2,1/4,2/3,2/4,3/4,x/1,y/1,x/2,z/3,w/3,z/4}
+\orbitpic{11.64}{0}{+I_8}{sea}{1/1.6/2.21,2/.81/1.4,3/1.6/.59,4/2.39/1.4}{1/2,1/4,2/3,2/4,3/4,x/1,y/1,x/2,w/2,z/3,w/3,y/4,z/4}
+\end{tikzpicture}
+\caption{Denominator representatives in the order of the table. Solid edges are propagators. The dashed external square fixes the cyclic order and is not integrated. The words and $U$ specify the numerator, which is not drawn. Signs are obtained from the full flags, not from planarity.}\label{fig:graphs}
+\end{figure}
+
+\heading{Derivation of the first five rows.} At $y_i=w_i=0$, distribute the three uncut labels between the two strips of Section~\ref{sec:strips}. Each left label $j$ gives $x_i z_j/D_{ij}$. In the lower-loop scalar replace
+\[
+ (x_j,y_j,z_j,w_j)\longmapsto(x_j,y_j,D_{ij},x_i w_j),\qquad
+ D_{jk}\longmapsto x_i D_{jk} .
+\]
+The omitted factors $x_i-x_j$ cancel by net homogeneity at every label. Exchange $x,z$ on the right. Use the empty product, the single box, the four double-box terms and the $36$ three-loop terms. The count is $2\cdot36+6\cdot4=96$. Regard the resulting words and mutual powers as formal uncut monomials and close their set under the physical group. Deduplication gives precisely the first five rows. Conversely these rows have respectively $24,12,24,24,12$ visible terms, each with coefficient one. The last three have none. The procedure \code{strips4()} compares the multisets of sixteen external and six mutual exponents for all eight labelled double cuts. It does not need a sampled kinematic point or a rewrite using the quadratic relation.
+
+Let $H=\sum_{h=1}^5 I_h$. The product construction of the two strips and uniqueness on the induced chain identify the double residues of $H$ with those of $\Om_4$. The formal lift is only one extension of these residues, and at this stage we have not proved that it is strong-log.
+
+\subsection{The necessary-space argument and seven equations}
+The difference $\Om_4-H$ is blind. To place it in the seven-dimensional space it suffices to prove U1--U5 for $H$, rather than assume the stronger pole test for every single diagram. Write $e_{ij}$ for the signed mutual exponent in the seed scalar. The common numerator uses only nonnegative powers $1+e_{ij}$ of mutual brackets.
+
+For U1, for every selected pair or triple the external complementary count plus $\sum e_{ij}$ over internal pairs of that set is nonnegative. This is a count on the words and holds for every choice of one complementary letter per axis. For U4 each letter has total multiplicity at most three and mutual brackets are translation invariant. For U5 at least one mutual factor remains in each common numerator. For U2 and U3 use the following lower bounds with leaves $1,2$, in the fixed six-edge order:
+\begin{center}\small
+\begin{tabular}{@{}lcllc@{}}\toprule
+Test & Mutual orders & External weight 2 & Weight 1 & Required sum\\\midrule
+U2 & $(0,1,1,1,1,2)$ & $z_1,w_1,z_2,y_2$ & $x_3,x_4$ & $\ge1$\\
+U3 & $(2,1,1,1,1,0)$ & $z_1,w_1,z_2,w_2$ & none & $\ge3$\\\bottomrule
+\end{tabular}\end{center}
+For each of the first five orbits add the external weight to the scalar product of $(1+e_{ij})$ with the indicated row and minimize over its labelled images. The bounds in the last column hold, as checked by \code{valuation_audit()}. In particular no lower bound on vanishing is multiplied by a negative exponent. These tests apply also to the visible lift before taking its difference with the solution.
+
+The necessary blind space has dimension seven, and \eqref{eq:basis} is an independent set of seven strong-log members. Thus $\Om_4-H=\sum_j\lambda_j K_j$; in particular it is only now that strong logarithmicity of the \emph{sum} $H$ follows. Taking the seven flags of Section~\ref{sec:outer} on each visible term gives the last column of its table. The linear system is
+\[
+ M_{\rm outer}\lambda=c-\operatorname{flag}(H)=(1,1,0,0,0,0,2)^t,\qquad
+ \lambda=(-1/8,-1/2,1/2,0,0,0,0)^t.
+\]
+The orbit stabilizers or direct expansion of the words give $K_1=8I_6$, $K_2=2I_7$, $K_3=2I_8$. Hence
+\begin{equation}\label{eq:four}
+ \boxed{\Om_4=I_1+I_2+I_3+I_4+I_5-I_6-I_7+I_8 .}
+\end{equation}
+This determines the graph sum without assuming that eight diagrams exhaust a physical ansatz. The pole test for the total sum follows from the independent existence theorem. The first residues follow from \eqref{eq:fourfaces} by replacing $P_j$ with its common numerator; the real mutual jump carries $-\sgn(x_1-x_2)$ relative to the indicated slots. All further ordered residues follow by \eqref{eq:res}.
+
+With a full $y_1$ residue, loop symmetry and \eqref{eq:anchors} would in fact suffice without the double cuts. A mutual residue alone, with no external data, would leave $c\mu$: loop symmetry gives divisibility by all mutual brackets, and the degree is exhausted. One nontrivial opposite-edge restriction removes that constant. Our finite system uses only seven numbers on the external face, so its double-cut input is essential.
+
+\subsection{A four-loop internal boundary}
+Use the coordinates of \eqref{eq:inc} relative to the first line with parameters $(a_i,b_i,c_i,P_i)$ for $i=2,3,4$. After the star cuts $D_{12},D_{13},D_{14}$ one has
+\[
+ D_{ij}=a_i a_j(b_j-b_i)(c_j-c_i),\qquad 2\le i<j\le4.
+\]
+Put $u=c_3-c_2$, $v=c_4-c_2$, $\beta=b_3-b_2$, $\gamma=b_4-b_2$. Taking $u,v$ next gives the all-in-one-point branch; taking $\beta,\gamma$ gives coplanarity. Taking the other pair afterwards gives a pencil. Six mutual equations need not define six independent normals: ordinary concurrence already has codimension five.
+
+For \eqref{eq:four} write its common numerator by explicit mutual degree as $\sum D_{ij}P_{ij}+O(D^2)$. Here $P_{ij}$ collects external words of terms missing just the indicated mutual denominator and with no mutual numerator. With $H_0=\prod_i x_i y_i z_i w_i$, after the star and $u,v$ the coefficient of $\dd\beta\wedge\dd\gamma$ times passive ordinary volume, up to the fixed slot permutation, is
+\begin{equation}\label{eq:star}
+ \left.\frac{a_2a_3a_4}{H_0 a_2a_3\beta}
+ \left(\frac{P_{34}}{a_2a_4\gamma}+\frac{P_{24}}{a_3a_4(\gamma-\beta)}\right)\right|_{P_i=u=v=0} .
+\end{equation}
+Indeed the $u$ step requires the $23$ pole, and the $v$ step then allows just the two indicated trees. $K_1$ contributes zero. For $q_1=(10,11,12,13)$, $a_i=b_i=i-1$, $c_i=1$, the computed $(P_{24},P_{34})$ is $(3486317135808,3119835250272)$, also recovered from the contact expansion.
+
+For $a_i>0$ on an externally positive sheet the star leaves $\beta u,\gamma v,(\gamma-\beta)(v-u)>0$. The $u,v$ jumps give $\sgn\beta\,\sgn\gamma\,\one_{\gamma(\gamma-\beta)>0}$. At $\beta=0$ the jump is $2\sgn\gamma$, then at $\gamma=0$ it is four. The function in \eqref{eq:star} is not asserted to equal that multiplicity. A separate full flag starts with all $y,w$ in block order. On $x$ take $x_4,1/x_3,x_2-x_1,x_1$ to zero, and on $z$ take $1/z_4,z_3,z_2-z_1,z_1$. The two reverse-order pairs surviving the simplex formula of Section~\ref{sec:dict} give $-2$, or $+2$ on reversing orientation. These examples specify paths at the internal boundaries discussed in \cite{Internal}.
+
+\section{Five points: common external cuts}\label{sec:pentedge}
+\subsection{The image and its boundary convention}
+Take $k=0$, $L=2$ and five real four-vectors $Z_1,\ldots,Z_5$ with every ordered maximal minor positive. Write $Z$ for the matrix of rows $Z_i$, extend by $Z_{i+5}=-Z_i$, and abbreviate $Z_i$ by $i$ inside brackets. An oriented line $L=AB$ is a rank-two frame modulo row changes of positive determinant. Write
+\[
+ E_i(L)=\br{AB\,i\,i{+}1},\qquad D=\br{L_1 L_2}.
+\]
+In particular $E_5=\br{AB15}$. The chain in this part of the paper is the following subset of the product of oriented line spaces, with multiplicity one:
+\[
+ \left\{(L_1,L_2):\ \exists\ C_1,C_2\in\Gr_+(2,5),\quad
+       L_m=\operatorname{rowspan}(C_m Z),\quad \br{L_1 L_2}>0\right\}.
+\]
+Here $\Gr_+$ means that all ordered maximal minors of an oriented frame are strictly positive. There is no sum or integration over the fibres of the lift map. In particular, a pair admitting several lifts is still counted once. We do \emph{not} impose $[C_1;C_2]\in\Gr_+(4,5)$, where the semicolon means vertical stacking. Positivity of all stacked minors would imply $D>0$ by determinant expansion; the reverse existence question is not assumed or settled here.
+
+Rescale the five vectors by their positive complementary minors. Cofactor expansion then gives $Z_1-Z_2+Z_3-Z_4+Z_5=0$. Positive rescalings preserve the image by inverse rescaling of lift columns. Use $(Z_1,Z_3,Z_4,Z_5)$ as a unit positive frame. The projection has no base point even for nonnegative lifts. Indeed a rank drop would put the kernel vector $k=(1,-1,1,-1,1)$ in the two-plane. Choose the first row to be $k$ and write the second as $(k_i v_i)$ in a nonnegatively oriented basis. Adjacent minors force $v_i\ge v_{i+1}$; two-step minors force $v_i\le v_{i+2}$. Hence all $v_i$ coincide, a contradiction. Compactness of the nonnegative Grassmannian therefore allows limits to be taken upstairs.
+
+For clarity about all signs, our local line volume is
+\[
+ \mathcal V(AB)=\br{AB\,\dd^2 A}\wedge\br{AB\,\dd^2 B}.
+\]
+Each two-form evaluates on two variations by inserting their two vectors in the last slots, without a factorial. Changing the frame with Pl\"ucker multiplier $g$ multiplies $\mathcal V$ by $g^4$: two powers come from the fixed slots and two from the four variations modulo the line. The oriented volume for two lines is their product in label order. A \emph{common facet} means cutting the same external facet on both factors; its generic codimension in the product is two. We order the normals by loop label.
+
+\subsection{One common edge, directly from lifts}
+On $E_4(L)=0$ the first three columns of a nonnegative lift have all pairwise minors zero. Indeed the three minors occur with strictly positive coefficients in $E_4$. At a generic point these columns have rank one; after a positive row change take the lift to be
+\[
+ \begin{pmatrix}r_1&r_2&r_3&u&v\\0&0&0&1&s\end{pmatrix},\qquad
+ r_i\ge0,\quad s>0,\quad us-v\ge0.
+\]
+The nonzero direction in the first three columns can be oriented by its minors with column four, and the second row then normalized as displayed. Loss of that pivot or a zero endpoint is lower-dimensional. Normalize $r_1+r_2=1$, set $t=r_2+r_3$, use the external relation and subtract a multiple of the second row to remove the $Z_5$ coefficient of the first. This gives
+\begin{equation}\label{eq:tag45}
+ \begin{aligned}
+ A&=Z_1+tZ_3+cZ_4,\qquad B=Z_4+sZ_5,\\
+ &s,t>0,\qquad h=c+(1+1/s)\min(1,t)>0 .
+ \end{aligned}
+\end{equation}
+Indeed $c=(us-v)/s-r_2(1+1/s)$ and $r_2\le\min(1,t)$. Equality in the resulting height bound is on the boundary. Conversely choose
+\[
+ \max\{0,-c/(1+1/s)\}< r_2<\min(1,t),\qquad
+ v=0,\qquad u=c+r_2(1+1/s).
+\]
+This gives a nonnegative lift with all $r_i>0$ and $us-v>0$. To approach it from inside replace the first three zero entries of the second row by $\e r_i a_i$ with $a_1<a_2<a_3$ and $\e>0$ small. All minors become strictly positive and the normal $E_4$ increases to first order. Thus the free choice of $r_2$ describes lifts, not additional sheets of the image.
+
+For two lines in \eqref{eq:tag45} elementary row subtraction gives $D=(t_1-t_2)(s_2-s_1)$. Where this is positive, strict mutual positivity persists in the two independent deformations just constructed. In the frame $A=(1,t,c,0)$, $B=(0,v,1,s)$ the normal is $E_4=v$ and $\mathcal V=-s\,\dd t\wedge\dd c\wedge\dd v\wedge\dd s$. Moving $v_1,v_2$ forward gives the positive remaining factor $s_1s_2$ in the order
+\[
+ \dd\sigma=\dd s_1\wedge\dd s_2\wedge\dd t_1\wedge\dd t_2\wedge\dd c_1\wedge\dd c_2.
+\]
+This fixes the orientation independently of the order in which the interval charts will be listed.
+
+\subsection{Six rational terms and the removable wall}
+Choose a permutation $(i,j)$ of $(1,2)$ and put $a=t_i<b=t_j$. Then $s_j<s_i$. Let $m=0,1,2$ count the initial $t$'s smaller than one. On that group apply $t\mapsto t/(1-t)$ and on the other apply $t\mapsto t-1$. In each group use the first transformed entry and successive positive differences. Use $s_j,s_i-s_j$ on the other axis. The last two coordinates are the positive heights. These maps are birational and their inverses are given by summation and the inverse fractional transformations.
+
+Let $h_k^{(m)}=c_k+(1+1/s_k)q_k$, where $q_k=t_k$ on the initial group of this order and $q_k=1$ otherwise. In the unit frame these two choices of $h_k^{(m)}$ are $E_1(L_k)/s_k$ and $E_2(L_k)/s_k$, respectively. Define
+\[
+ d_0=(a-1)(b-a),\qquad d_1=a(1-a)(b-1),\qquad d_2=a(b-a)(1-b).
+\]
+The full common-edge form is the following sum of six rational continuations:
+\[
+ \Omega_{45,45}=\sum_{(i,j)}\sum_{m=0}^2
+ \frac{\dd\sigma}{s_j(s_i-s_j)\,d_m\,h_1^{(m)}h_2^{(m)}} .
+\]
+To check the factors, differentiate the two fractional interval maps and divide by the corresponding first entry and gap. This yields $1/d_m$ in the order $a,b$. The raw order of slots $s_j,s_i,t_i,t_j,h_1,h_2$ has sign $-1$ in $\dd\sigma$ for either permutation. The orientation correction in Lemma~\ref{lem:orthant} cancels this sign. Every summand uses its indicated rational heights even when evaluated outside its own chamber.
+
+At $a=1$ the first two terms have coefficients $1/(b-1)$ and $-1/(b-1)$ in the $t$ sector, and the heights agree on the wall. At $b=1$ the last two coefficients are $1/[a(1-a)]$ and $-1/[a(1-a)]$. The other term in each case is regular. Thus $\Res_{t_1=1}\Omega_{45,45}=0$ as a rational identity, and likewise for $t_2$. In zero-based notation this is the six-term $\Res_{t_0=1}=0$ test of \code{pentagon_cut()} and \code{common6()}; reversing one contributing sign fails it. Twisted cyclic shift $Z\mapsto(Z_2,Z_3,Z_4,Z_5,-Z_1)$ preserves positivity: moving the first row past three others in a maximal minor cancels the minus, and the corresponding signed shift of lift columns has the same property for two-row minors. This gives the common facets $45,51,12,23,34$. We next derive the uncut form without assuming these residues extend.
+
+\section{Five points: the uncut form and the mutual facet}\label{sec:five}
+\subsection{Three charts on the one-line image}
+Put $b_i=\br{AB1i}$, $f_i=E_i(AB)$. All $f_i$ are positive by expansion in lift minors, so $b_2,b_5>0$. Generically the sequence $b_2,b_3,b_4,b_5$ has exactly two sign changes. To see that they cannot all be positive, note that the lift row span contains a row with all entries positive: the first and last column vectors span a pointed cone containing the intermediate columns, by the signs of the two-by-two minors. Apply a strictly positive linear functional on this cone. Its resulting row projects into $AB$, and applying $Z'\mapsto\br{AB1Z'}$ contradicts positivity of the entire sequence. The positive endpoints now force two changes.
+
+For changes after $i$ and $j$, $2\le i<j\le4$, put $P_h(t)=Z_h+tZ_{h+1}$. The chart and inverse are
+\begin{equation}\label{eq:onefive}
+ \begin{aligned}
+ A'&=P_i(u)+\alpha Z_1,\qquad B'=P_j(v)-\beta Z_1,\\
+ (u,\alpha,v,\beta)&=\left(-\frac{b_i}{b_{i+1}},-\frac{f_i}{b_{i+1}},
+                     -\frac{b_j}{b_{j+1}},\frac{f_j}{b_{j+1}}\right)>0.
+ \end{aligned}
+\end{equation}
+In the quotient by $AB$, pair the first equation with $Z_1,Z_{i+1}$ and the second with $Z_1,Z_{j+1}$. The quotient is two-dimensional and the indicated determinants are nonzero, so the inverse indeed puts $A',B'$ on the line. Expanding gives $b'_{i+1}<0$, $b'_{j+1}>0$; thus the frame change preserves orientation. Conversely the two coefficient rows in \eqref{eq:onefive} have nonnegative ordered minors, even when $j=i+1$ is a shared column. They are limits of strictly positive lifts: right multiply by $(\e^{(r-s)^2})_{r,s=1}^5$, $0<\e<1$, tending to the identity as $\e\to0$. Positive diagonal scalings reduce this matrix to powers of the increasing nodes $\e^{-2r}$, so its two-row minors are positive. Expansion of the product minors proves the assertion.
+
+The strict lift image is open: lift a small perturbation of the projected frame using a fixed right inverse of the surjection onto four-space. Strict positivity survives. The image is semialgebraic and its boundary has smaller dimension, so the closure argument suffices for top chains. The inverse and sign patterns make the three charts disjoint in their interiors. They cover the generic image, not a space weighted by lift multiplicities.
+
+There are no extra generic external walls. In the quotient plane let $z_i$ be the image of $Z_i$. If $b_3=0$ while all adjacent brackets are positive, $z_3$ is a negative multiple of $z_1$ by the signs at $12,23$. The sign at $34$ then gives $b_4<0$. Similarly $b_4=0$ forces $b_3<0$. On both sides the two changes persist, so these are internal chart walls. Simultaneous degeneracies have higher codimension. Where the brackets in the inverse stay nonzero with fixed signs there is no other chart boundary. Thus there are at most five external divisors per line.
+
+\subsection{An explicit sum over twenty-four cells}
+Take a chart for each line. Use the ordered lists
+\[
+ d=(i,j,k,l),\qquad t=(u_1,v_1,u_2,v_2),\qquad
+ h=(\alpha_1,\beta_1,\alpha_2,\beta_2),\qquad P_r=P_{d_r}(t_r).
+\]
+For a repeated edge index, order the two corresponding parameters. For an order $\rho$ let $W_\rho$ be the product of $t_s/(t_s-t_r)$ over these choices $t_r<t_s$. This factor changes a pair of logarithmic coordinates into the first coordinate and the positive gap, with orientation corrected to label order. The three equal chart pairs have four orders each and the six unequal pairs two each. There is no order test for distinct edges.
+
+Define five signed terms and their sum by
+\[
+ \begin{aligned}
+ d'_0&=\det(P_1,P_2,P_3,P_4),\\
+ d'_r&=(-1)^{r-1}h_r\det(P_1,\ldots,P_{r-1},Z_1,P_{r+1},\ldots,P_4)\quad(1\le r\le4),\\
+ D'&=\sum_{r=0}^4d'_r,\qquad P_+=\sum_{r:\,d'_r\,\text{positive on the cell}}d'_r .
+ \end{aligned}
+\]
+In the expansion of the mutual determinant of the primed frames, two insertions of $Z_1$ vanish. This proves the expression for $D'$. To determine signs move an inserted $Z_1$ to the front and sort the other rows by edge and then by parameter on repeated edges. Two rows on a repeated edge wedge to the positive difference times the two endpoints. Endpoints selected on successive distinct edges are weakly increasing. Consequently the sorted determinant is positive if a strictly increasing selection exists, and identically zero otherwise. Undoing the permutation and the height sign determines each $d'_r$ throughout the cell.
+
+The table specifies the full sum without any generic-position choices. Each string gives the signs for $r=0,1,2,3,4$ in that order. List shared edges in increasing order; a bit $0$ means the parameter of line one is smaller, $1$ the reverse. Read the strings in lexicographic bit order, starting at the all-zero string. Here $23$ in a chart column means the pair of flip indices $(2,3)$, not one external edge.
+\begin{center}\small
+\begin{tabular}{@{}cccllll@{}}\toprule
+Line one & Line two & Shared indices & \multicolumn{4}{l}{Signs in order}\\\midrule
+$23$&$23$&$2,3$&\texttt{0-++-}&\texttt{0++--}&\texttt{0--++}&\texttt{0+--+}\\
+$23$&$24$&$2$&\texttt{--++-}&\texttt{+--++}\\
+$23$&$34$&$3$&\texttt{+++++}&\texttt{--++-}\\
+$24$&$23$&$2$&\texttt{+++--}&\texttt{-+--+}\\
+$24$&$24$&$2,4$&\texttt{--++-}&\texttt{+++--}&\texttt{+--++}&\texttt{-+--+}\\
+$24$&$34$&$4$&\texttt{--++-}&\texttt{+++--}\\
+$34$&$23$&$3$&\texttt{-+--+}&\texttt{+++++}\\
+$34$&$24$&$4$&\texttt{+--++}&\texttt{-+--+}\\
+$34$&$34$&$3,4$&\texttt{0-++-}&\texttt{0++--}&\texttt{0--++}&\texttt{0+--+}\\\bottomrule
+\end{tabular}\end{center}
+For instance the first entry has $u_1<u_2$, $v_1<v_2$, $P_+=d'_2+d'_3$ and $W_\rho=u_2v_2/[(u_2-u_1)(v_2-v_1)]$. All entries can also be obtained by using $1,2$ on ordered pairs and $1$ on single edges in the unit frame. This evaluation is justified by the preceding sign argument.
+
+Write $\nu=\bigwedge_{m=1,2}(\dl u_m\wedge\dl\alpha_m\wedge\dl v_m\wedge\dl\beta_m)$. The uncut answer in momentum-twistor line space is
+\begin{equation}\label{eq:five}
+ \boxed{\displaystyle \Omega_{5,2}=\sum_{(i,j),(k,l),\rho}\nu\, W_\rho\,\frac{P_+}{D'} .}
+\end{equation}
+All objects in a summand are pulled back by \eqref{eq:onefive}. The chamber signs select a \emph{fixed rational expression}; one must not reselect the positive terms at the evaluation point. This distinction matters even when that point belongs to the chain.
+
+For evaluation let $A'\wedge B'=g A\wedge B$, so $g=b'_{j+1}/b_{j+1}$. Differentiating the two rows gives $\mathcal V(A'B')=-b'_{i+1}b'_{j+1}\,\dd u\wedge\dd\alpha\wedge\dd v\wedge\dd\beta$ with a positive Jacobian on the chart. Thus the coefficient of its logarithmic block relative to $\mathcal V(AB)$ is
+\[
+ -\frac{g^2}{b_{i+1} b_{j+1}\,u\alpha v\beta},\qquad D'=g_1g_2 D .
+\]
+Using these coefficients for both lines makes \eqref{eq:five} directly computable in any frames.
+
+\subsection{Half-space proof and simplex residues}
+Homogenize the constant term by $h_0$ and recover the original chart by $h_0=1$. For fixed edge parameters this is a positive projective four-simplex. Rescale each height with nonzero coefficient by the absolute value of that coefficient, keeping the zero group unchanged. Write the sums in the positive and negative groups as $P,M$ respectively, so $D'=P-M$ and $P=P_+$ in the original gauge. The numbers $(p,m)$ of positive and negative entries occur as
+\[
+ (2,2):8,\qquad (2,3):8,\qquad (3,2):6,\qquad (5,0):2 .
+\]
+In particular $P$ is never empty. With $P=1$ as gauge, take the fractions within each nonempty group, the zero-group heights divided by $P$, and, if $m>0$, $r=M/P$. The fractions within a group of size $a$ form the open simplex $\Delta^{a-1}=\{z_i>0,\,\sum z_i=1\}$. Dividing all but one member by the remaining member gives independent positive coordinates, inverted by normalizing their sum together with $1$.
+
+The projective height volume becomes the product of the logarithmic wedges of these ratio coordinates and zero-group coordinates, with $\dl r$ when present, up to the ordering sign. To verify it, first gauge by one positive member rather than $P$. Taking ratios to this member instead of to $h_0$ is a unimodular monomial change. Use one negative member for the relative group scale. Changing that scale to $r$ and the zero-group denominators to $P$ adds only differentials of the already saturated within-group variables. Dependence of all rescalings on the edge parameters likewise disappears against the full base volume.
+
+For $m>0$, mutual positivity is exactly $0<r<1$. Replacing $\dl r$ by $\dl(r/(1-r))$ multiplies the volume by $1/(1-r)=P/(P-M)$. For $m=0$ there is no restriction and the factor is one. This proves \eqref{eq:five} by birational positive charts and Lemma~\ref{lem:orthant}. The artificial walls have zero rational residue by the cancellation principle. In particular it is a strong-log solution of the entire recursion. The common-edge jump computed directly in Section~\ref{sec:pentedge} and the double residue here agree by uniqueness on that induced chain; the independent deformations there justify taking both normals. In \code{pentagon_uncut()} the two $E_4$ poles are removed before evaluation and the result multiplied by $s_1s_2$. Comparison with the six terms is repeated in each of the three $t$ regimes at every cyclic image.
+
+For the mutual facet omit the two all-positive cells. In each remaining cell put $W_\rho\nu=\dl r\wedge\eta_\rho$ in the preceding coordinates, including the sign of bringing this slot first. Then
+\begin{equation}\label{eq:mutfive}
+ \boxed{\displaystyle \Res_{D=0}\Omega_{5,2}
+       =-\sum_{(i,j),(k,l),\rho:\ m>0}\left.\eta_\rho\right|_{r=1}.}
+\end{equation}
+Indeed $D$ differs from $1-r$ by a unit there, and the upper endpoint contributes a minus. Each of these $22$ pieces is the ordered four-dimensional edge base times $\Delta^{p-1}\times\Delta^{m-1}$ and $5-p-m$ positive half-lines. Equivalently choose any nonzero moving height coefficient, solve $D'=0$ for $h_j$ and delete slot $a$ containing $\dl h_j$ in $\nu$. Multiply the remaining wedge by $(-1)^{a-1}W_\rho P_+/(h_j\partial_{h_j}D')$ and restrict. This second prescription specifies all signs without choosing an ordering of the simplex variables. Neither description treats two intersecting lines as two independent boxes.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[shift={(2.25,1.98)}]
+\foreach \j/\a in {1/234,2/162,3/90,4/18,5/-54}{\coordinate (p\j) at (\a:1.76);}
+\draw[perim] (p1)--(p2)--(p3)--(p4)--(p5)--cycle;
+\coordinate (la) at (-.72,-.15);\coordinate (lb) at (.72,-.15);
+\foreach \i in {1,2,3}{\draw[prop] (p\i)--(la);}
+\foreach \i in {3,4,5}{\draw[prop] (p\i)--(lb);}
+\draw[sea,line width=1.1pt] (la)--node[below,font=\scriptsize] {$D$} (lb);
+\foreach \i in {1,...,5}{\node[ext] at (p\i) {\i};}
+\node[loop] at (la) {$L_1$};\node[loop] at (lb) {$L_2$};
+\draw[flow,sea] (113:2.15) arc[start angle=113,end angle=66,radius=2.15cm];
+\end{scope}
+\draw[slate!40] (4.63,.16)--(4.63,4.05) (9.94,.16)--(9.94,4.05);
+\node[font=\small\bfseries,text=ink] at (7.28,3.66) {Height ratio $r=M/P$};
+\draw[slate,thin] (5.33,2.73)--(9.32,2.73);
+\draw[sea,line width=1.7pt] (5.47,2.73)--(8.12,2.73);
+\filldraw[fill=white,draw=sea] (5.47,2.73) circle (2.3pt);
+\filldraw[fill=white,draw=rust,line width=.8pt] (8.12,2.73) circle (2.5pt);
+\node[below,font=\small] at (5.47,2.61) {$0$};\node[below,font=\small,text=rust] at (8.12,2.61) {$1$};
+\node[above,font=\small,text=sea] at (6.77,2.8) {$D>0$};\node[above,font=\scriptsize,text=rust] at (8.74,2.8) {$D<0$};
+\node[align=center,font=\small] at (7.28,1.28) {$24$ ordered cells\\$2$ with $M=0$\\$22$ meeting $r=1$};
+\begin{scope}[shift={(10.76,.96)}]
+\coordinate (r1) at (0,0);\coordinate (r2) at (2.08,0);\coordinate (r3) at (1.04,1.77);
+\foreach \j in {1,2,3}{\coordinate (s\j) at ($(r\j)+(1.21,.86)$);}
+\fill[sea!10] (r1)--(r2)--(s2)--(s1)--cycle;
+\fill[sea!18] (r2)--(r3)--(s3)--(s2)--cycle;
+\draw[perim] (r1)--(s1)--(s2) (s1)--(s3);
+\draw[prop] (s2)--(s3)--(r3) (s2)--(r2);
+\filldraw[draw=sea,fill=mist,line width=.8pt,fill opacity=.8] (r1)--(r2)--(r3)--cycle;
+\node[font=\small,text=ink] at (1.04,.56) {$\Delta^2$};
+\node[font=\small,text=ink] at (3.01,.1) {$\Delta^1$};
+\end{scope}
+\node[font=\small,text=ink] at (12.42,.53) {$p=2,\ m=3$};
+\foreach \x/\t in {2.25/{Cyclic double box},7.28/{Mutual inequality},12.42/{One simplex product}}{\node[font=\small\bfseries,text=ink] at (\x,-.12) {\t};}
+\end{tikzpicture}
+\caption{Five external facets and the mutual endpoint. Left: a double-box denominator from the later local comparison, with vertex $i$ standing for $E_i$; both lines meet facet $3$ on the corresponding common cut. Middle and right: the independent geometric construction. The prism is the three-dimensional height part of one seven-dimensional mutual piece.}\label{fig:pent}
+\end{figure}
+
+\subsection{Two zero kernels without symmetry assumptions}
+There are five external hyperplanes per line and one mutual divisor. Adjunction gives numerator bundle $\OO(2,2)$ of dimension $20^2=400$. No character is imposed. In the unit frame the Gram matrix of the five edge bivectors for the wedge pairing has entries one for nonadjacent pairs and zero otherwise. It is the adjacency matrix of a five-cycle, with determinant two (the two oriented five-cycles in the determinant expansion). Thus the five external bracket coordinates are independent and span a nondegenerate space. Add a sixth linear coordinate from the orthogonal complement. Its squared coefficient in the Pl\"ucker quadric is nonzero, so standard words have exponent at most one in this coordinate. The relation remains monic after setting any subset of the five external letters to zero.
+
+For a nonadjacent pair on one line the two incidences are transverse generically: join variable points on two skew edges. For the same edge on different lines the incidence conditions are independent, and distinct incidence points permit a nonzero mutual bracket. In either case no further divisor vanishes identically. The indicated intersections are reduced and irreducible, so zero residue is exactly zero restriction of the numerator. The surviving words are still a basis, and cancellation cannot evade the following counts.
+\begin{itemize}
+\item For all nonadjacent double cuts on either labelled line, a blind word must meet every edge of the complementary pentagon on that line. Two vertices cover at most four of its five edges. A quadratic word cannot do this.
+\item For all five common-edge cuts, the union of the two words must contain all five external letters. Their total degree is four.
+\end{itemize}
+Both simple-pole kernels therefore have dimension zero, and so do their strong-log or symmetric subkernels. In contrast a mutual residue alone has simple-pole kernel $D\,H^0(\OO(1,1))$ of dimension $36$, by division by the reduced incidence equation. This last number is not a strong-log dimension. The two zero kernels establish determination, independently of the existence argument for \eqref{eq:five}.
+
+\section{Two comparisons with local integrands}\label{sec:physics}
+The geometric proofs are now complete. This section compares particular \emph{uncut rational representatives}. We distinguish an equality of Laurent polynomials in formal squared distances, an equality of rational densities on a Grassmannian and an assertion about which density represents a physical observable. The last assertion requires physical input.
+
+\subsection{A square projection of symmetric eight-point graphs}
+For eight vertices use the names $x,y,z,w,1,2,3,4$, with the four letters in boundary order. Treat the $28$ squared distances $d_{uv}$ as independent symbols in this calculation. A signed edge vector $a$ stands for $\prod_{u<v}d_{uv}^{a_{uv}}$; exponent $-1$ is a denominator and positive exponents are numerator multiplicities. An $f$-graph here is such a monomial with incident exponent sum $-4$ at every vertex. By its symmetric sum we mean the sum over the \emph{distinct} members of its $S_8$ orbit. This specifies the normalization even for graphs with automorphisms.
+
+Let $Q=d_{xy}d_{yz}d_{zw}d_{wx}$ be the perimeter. In the notation of Section~\ref{sec:graphs} let $m_{ic}$ be the number of letters $c$ in word $i$, and $e_{ij}$ the internal exponent. Restore the dual distances before dividing by $Q(st)^2$. Thus the square lift $\mathcal L$ of a labelled summand has exponents
+\begin{equation}\label{eq:lift}
+ \begin{aligned}
+ a_{xy}=a_{yz}=a_{zw}=a_{wx}&=-1, & a_{xz}&=q-2, &a_{yw}&=p-2,\\
+ a_{ic}&=m_{ic}-1, &a_{ij}&=e_{ij}.&&
+ \end{aligned}
+\end{equation}
+Here $p=4-\sum_i m_{iy}$, $q=4-\sum_i m_{ix}$, $s=d_{yw}$, $t=d_{xz}$. The external exponent sum, for example at $x$, is $-2+(q-2)+(4-q)-4=-4$. The internal sums follow from net valence four. Conversely select all monomials with four perimeter exponents $-1$ and multiply by $Q(st)^2$. This is the formal square projection $\Pi_\square$, the coefficient operation obtained by cancelling the perimeter poles before setting the perimeter distances to zero. To compare its output with the $I_h$ restore the line volumes and use the dual-distance convention of Section~\ref{sec:dict}. We distinguish the part $\Pi_{\rm conn}$ with connected internal denominator graph from the remaining products.
+
+Let $f_1,f_2,f_3$ be the symmetric sums seeded by \eqref{eq:lift} for $I_1,I_2,I_6$, respectively. These indices specify our graph convention, not a reference numbering. The three seeds have positive exponent multisets $\{2\}$, $\{1,1\}$, $\varnothing$, so the three orbits are distinct. In the last, the denominator graph is the square antiprism: around an octagon join each vertex to those at cyclic distances one and two.
+
+\begin{proposition}[Exact labelled square identity]\label{prop:fg}
+In this normalization the signed completion and its connected projection are
+\begin{equation}\label{eq:fg}
+ \begin{aligned}
+ G_4^{(4)}&=+f_1+f_2-f_3,\\
+ \Pi_{\rm conn} G_4^{(4)}&=I_1+I_2+I_3+I_4+I_5-I_6-I_7+I_8 .
+ \end{aligned}
+\end{equation}
+Completion here extends each connected square monomial to its full $S_8$ orbit, retaining each orbit once with the common sign. It is not a sum of unnormalized symmetrizations of all labelled diagrams.
+\end{proposition}
+\begin{proof}
+The following table is an exponent-vector calculation. The column headed square counts all terms with the fixed perimeter, before the connectivity test.
+\begin{center}\small
+\begin{tabular}{@{}crrrrrl@{}}\toprule
+Seed & Stabilizer & Orbit & Square & Connected & Products & Connected images\\\midrule
+$f_1$ &24&1680&216&144&72& $I_1,I_5$\\
+$f_2$ &8&5040&552&432&120& $I_2,I_3,I_4,I_8$\\
+$f_3$ &16&2520&120&120&0& $I_6,I_7$\\\bottomrule
+\end{tabular}\end{center}
+For an explicit replication, order the pairs of the eight vertices lexicographically. For each permutation $\pi$, insert the tuple $(a_{\pi(u)\pi(v)})_{u<v}$ into a set for its seed. Filter the resulting sets by the four entries of the perimeter. Starting with the first internal vertex, repeat three times the operation of adjoining all internal neighbors of the current set along $-1$ edges. Keep the tuples reaching four vertices. Compare each resulting set with the union of the lifts of the indicated labelled orbits. The two inclusions are checked by \code{correlator_lift()}, as is disjointness of the eight lifted sets. There are $9{,}240$ distinct full tuples and $144+432+120=696$ connected square tuples. In particular every completion has a consistent sign. This proves the identity before imposing any relations among the distances.
+
+As a further check, the remaining $72+120=192$ tuples equal the following multiset of products. Choose three of four internal labels and put the $36$ three-loop terms on them, leaving a box on the fourth: $4\cdot36=144$. Or choose an unordered pairing and one of the four double-box terms on each pair: $3\cdot4^2=48$. Lift the products by the same formula with absent internal edges assigned exponent zero. These two lists together give exactly the disconnected square projection, with multiplicities. There is no additional factor of two from reordering the factors.
+\end{proof}
+
+The antiprism count is particularly sensitive to the second negative sign. There are two alternating squares and eight cycles on four consecutive vertices: on vertices $1,2,3,4$ in cyclic order the latter cycle is $1,2,4,3$. These exhaust the possibilities. Indeed the circular gaps between the four selected vertices sum to eight. If all are at most two, all must be two. If a gap exceeds two, the end vertices of the remaining arc each need two neighbors within distance two along that arc. This forces all three intervening gaps to be one. The alternating square has no chord; the consecutive square has one. Each cycle gives $8$ boundary assignments and $4!$ internal assignments, divided by the $16$ antiprism automorphisms. Thus $I_6$ and $I_7$ account for $2\cdot12+8\cdot12=24+96=120$ \emph{labelled} square choices. Counting only the chordless window would miss four fifths of this negative contribution.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[shift={(2.03,2.43)}]
+\foreach \j in {1,3,5,7}{\coordinate (o\j) at ({90-45*(\j-1)}:1.81);}
+\foreach \j in {2,4,6,8}{\coordinate (o\j) at ({90-45*(\j-1)}:.79);}
+\foreach \j in {1,...,8}{\pgfmathtruncatemacro{\k}{mod(\j,8)+1}\pgfmathtruncatemacro{\l}{mod(\j+1,8)+1}
+ \draw[prop] (o\j)--(o\k) (o\j)--(o\l);}
+\draw[rust,line width=1.35pt] (o1)--(o3)--(o5)--(o7)--cycle;
+\foreach \j in {1,...,8}{\node[ext] at (o\j) {\j};}
+\end{scope}
+\node[font=\small\bfseries,text=rust] at (2.03,.08) {Square antiprism};
+\node[font=\small\bfseries,text=ink] at (7.05,4.35) {Symmetric sums};
+\node[font=\small\bfseries,text=ink] at (12.54,4.35) {Connected square};
+\foreach \y/\lab/\rhs/\val/\clr in {3.49/{+f_1}/{I_1+I_5}/144/sea,2.33/{+f_2}/{I_2+I_3+I_4+I_8}/432/sea,1.17/{-f_3}/{-I_6-I_7}/{24+96}/rust}{
+ \node[box,text width=2.28cm,draw=\clr,fill=\clr!6] (left) at (7.05,\y) {$\lab$};
+ \node[box,text width=4.17cm,draw=\clr,fill=\clr!6] (right) at (12.54,\y) {$\rhs$};
+ \draw[flow] (left.east)--node[above,font=\scriptsize] {$\val$} (right.west);}
+\draw[flow,rust] (4.03,2.19) to[out=-30,in=180] (5.75,1.17);
+\node[font=\small,text=slate] at (10.12,.08) {Disconnected square: $144+48$ lower products};
+\end{tikzpicture}
+\caption{The square lift and its inverse at the level of formal graphs. The highlighted alternating square is one of the ten four-cycles of the fixed antiprism before boundary labels are assigned. The arrows count distinct labelled monomials, not unitarity measurements.}\label{fig:lift}
+\end{figure}
+
+\heading{Physical status.} The rational identity \eqref{eq:fg} (schematized in Figure~\ref{fig:lift}) is exact. Identifying its left side with a physical correlator requires the correlator input and the choice of square-limit normalization. Projection cannot determine possible graphs with no such square. Nor does the projection constitute a computation of independent supersymmetric state sums. In particular:
+\begin{itemize}
+\item \cond\quad For four-dimensional planar $\mathcal N=4$ super Yang--Mills theory, assume a local symmetric strong-log representative of the specified character, with the two-particle sewing data of Section~\ref{sec:dict} and the seven oriented values of Section~\ref{sec:outer} (or equivalent full face data). Then it must equal \eqref{eq:four}. The seven values were computed from real geometry, not from seven independent field-theory cuts. Physical cuts beyond the two-particle comparison remain conditional on such input. Dual conformal weights, the pole bound and the two-particle cuts alone leave all seven directions.
+\item \candidate\quad A term-by-term translation to the diagram numbering of Bern, Czakon, Dixon, Kosower and Smirnov (BCDKS) is not established here. Our labels refer only to the displayed words and edges. No diagram numbers from that convention have been assigned by inference.
+\end{itemize}
+
+\subsection{Local chiral pentaboxes and double boxes at five points}
+We compare \eqref{eq:five} with the following explicit labelled version of the two-loop MHV local-integral representative of Arkani-Hamed, Bourjaily, Cachazo and Trnka \cite{Local}, \arxiv{1012.6032}. Specifying the numerators, brackets and cyclic lift makes the comparison independent of graphical shorthand. Use $L=AB$, $R=CD$, $D=\br{ABCD}$ and put
+\[
+ H_i=\det(Z_1,\ldots,\widehat Z_i,\ldots,Z_5),\qquad
+ N(L)=\br{A123}\br{B345}-\br{B123}\br{A345} .
+\]
+Here $N$ is the alternating pairing with the two planes $123$ and $345$. In the following formulas $E_S(L)=\prod_{i\in S}E_i(L)$, with sets written as strings of digits. Relative to $\mathcal V(L)\wedge\mathcal V(R)$ take the two densities
+\begin{equation}\label{eq:local}
+ I^{\mathrm{pb,ch}}(L,R)=\frac{N(L)H_3^2}{D\,E_{1234}(L)E_{451}(R)},\qquad
+ I^{\mathrm{db}}(L,R)=\frac{H_1H_2H_5}{D\,E_{123}(L)E_{345}(R)}.
+\end{equation}
+The complete comparison function in the positive-box, labelled convention is
+\begin{equation}\label{eq:mhv}
+ M_5^{(2),\mathrm{MHV}}=\sum_{\rm cyc}\left[
+ I^{\mathrm{pb,ch}}(AB,CD)+I^{\mathrm{pb,ch}}(CD,AB)
+ +I^{\mathrm{db}}(AB,CD)+I^{\mathrm{db}}(CD,AB)\right].
+\end{equation}
+Here $\sum_{\rm cyc}$ uses five twisted cyclic frames, recomputing $H_i$ in each frame. There is no loop factorial. The common external facet of the displayed double box is $E_3$, as illustrated in Figure~\ref{fig:pent}.
+
+\heading{One positive non-unit comparison.} The data used in \code{local_five()} are
+\[
+ Z_{\nu,i}=c_i(1,t_i,t_i^2,t_i^3),\qquad
+ c=(2,5,3,7,11),\qquad t=(1,2,4,7,11).
+\]
+The complementary minors in order are $(8731800,6985440,8316000,1247400,113400)$. The factors $c_i$ and unequal Vandermonde determinants test projective weights that a unit frame would hide. Set $a=(1,3,5,6,10)$ and take $A,B,C,D_{\rm vec}$ to be the four vectors $\sum_i a_i^j Z_{\nu,i}$ for $j=0,1,2,3$ in order. Each line admits a strict lift, and the mutual bracket is $101665368000$. In this paragraph the fourth vector $D_{\rm vec}$ is distinguished from the scalar $D$.
+
+The evaluation of the $24$ rational continuations uses the primed-frame Jacobians and the sign table, whereas the $20$ local terms use only the determinants in \eqref{eq:local}. With exact reduced fractions, both uncut densities at this pair of lines are
+\[
+ \frac{2731445475623569}{209712842858875402480511913715450998450175623561216000000000} .
+\]
+The equality tested is \code{Fraction == Fraction}, with type and term-count checks and no tolerance. Deleting any one of the twenty local terms at this point changes the answer. This is a regression test; the next argument supplies a finite identity certificate.
+
+\begin{proposition}[Equality for the specified local representative]\label{prop:local}
+As rational forms on the product of line spaces for positive five-point data,
+\[
+ \Omega_{5,2}=M_5^{(2),\mathrm{MHV}}\,\mathcal V(L)\wedge\mathcal V(R)
+\]
+with the explicit normalization of \eqref{eq:mhv}.
+\end{proposition}
+\begin{proof}
+Clear both densities by $D\prod_{i=1}^5 E_i(L)E_i(R)$. For the geometric side cancellation of the artificial chart walls was proved before making the comparison. Its cleared numerator is a section of $\OO(2,2)$. On the local side the chiral numerator is linear in the Pl\"ucker coordinates of its line, since it is alternating bilinear in the two frame vectors. Counting the uncancelled factors of every term now gives the same bidegree.
+
+At $Z_\nu$ take the lines of Section~\ref{sec:chains} with $q=(r,r^4,r^9,r^{11})$. Use the integers $1\le r\le20$ for the first line and $21\le r\le40$ for the second. In each set form the $20\times20$ matrix of evaluations of the quadratic products of the six Pl\"ucker coordinates, omitting $p_{13}p_{24}$. Both determinants are nonzero by exact elimination. In particular the evaluation maps are injective; their tensor product is injective on the $400$-dimensional space. All chart divisions are defined at the $400$ pairs. The procedure \code{local_five()} checks equality of the two fractions at every pair. Multiplication by the common denominator gives a zero evaluation vector for the numerator difference, proving the identity at $Z_\nu$ without an assumption about sampling a dense set.
+
+Finally all positive ordered five-vector frames in four dimensions are equivalent under positive individual rescalings and a common positive-determinant linear change: normalize the unique relation as in Section~\ref{sec:pentedge} and match the four independent rows. The image chain is covariant under this change, hence so is its unique form. In \eqref{eq:local} the weights in the five external vectors are $(3,3,2,3,3)$ in both numerator and denominator for the pentabox, and $(2,2,3,3,2)$ for the double box. A common transformation of external and line vectors multiplies either density by its determinant to power $-4$, cancelled by the two volumes. This transports the identity to every such external frame.
+\end{proof}
+This comparison is stronger than coincidence on one cut. It is still an identity for the written four-dimensional expression, not a derivation of the physical local-integral expansion, a choice of regulator, or a map from the momentum amplituhedron.
+
+\section{Reproducibility and limits}\label{sec:limits}
+\subsection{What the finite certificates decide}
+The companion \code{verify.py} needs only the Python standard library. Run \code{python3 -B verify.py} in the directory containing it. It has no external data files. Rational numbers are integer fractions; polynomial equality is equality of sparse coefficient dictionaries after zero removal. Primitive integer elimination is used for the dimension bounds. The calculation with $1009$ concerns only the auxiliary U3 expansion and does not certify the fibre decomposition. The following index separates exhaustive calculations from evaluations used to detect convention errors.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}P{.33\linewidth}L@{}}\toprule
+Entry points & Scope of the calculation\\\midrule
+\code{triangulation()}, \code{real_matrix()} & Construct the $48$ base charts and their fibre triangulations; enumerate both initial fans, all real sign links, and the compressed rows. The triangulation density samples test the implementation, not coverage.\\[2pt]
+\code{blind_certificate()}, \code{minor_certificate()} & Upper and lower ranks in three symmetry classes; exact rational logarithmic reductions for the determinant sector.\\[2pt]
+\code{polar_certificate()}, \code{parallel_certificate()} & Exhaustive maximal minors, prefix recursion, affine projections, projective lines, cyclic ray orders and cross-ratio alternation.\\[2pt]
+\code{four_closure()} & Check the eight double-cut multisets, the two determinant tests, the real flag vector and the independent graph expansion. Interior scalar tests at $24$ rational points are not a universal positivity proof.\\[2pt]
+\code{pentagon_cut()}, \code{pentagon_uncut()} & Six common terms and their wall, ordered determinant signs, half-space factors, cyclic comparisons, and the two word-cover counts.\\[2pt]
+\code{correlator_lift()}, \code{local_five()} & Full $S_8$ square projection including products; the positive non-unit example and the two invertible evaluation grids.\\\bottomrule
+\end{tabularx}\end{center}
+To extract the complete three-loop matrix as integers, without transcribing $20{,}520$ entries, use the following in a Python session. The columns are in the two groups of Section~\ref{sec:matrix}, with lexicographic label permutations outermost in each group and the listed letter choices innermost.
+\begin{quote}\small\ttfamily
+from verify import real\_matrix\\
+rows = real\_matrix()\\
+R, c = zip(*rows)\\
+assert len(R) == 570 and all(len(row) == 36 for row in R)\\
+assert tuple(map(sum, R)) == c
+\end{quote}
+\heading{The first external flag.} As an example of how to audit a row without computing the whole form, take the first growth string of Section~\ref{sec:outer} after deleting $y_1$. The leading terms of the six mutual brackets, in edge order, are
+\[
+ x_2z_1,\quad y_3w_1,\quad y_4w_1,\quad y_3w_2,\quad x_2z_4,\quad x_3z_4
+ \qquad\text{of weights }(13,14,13,13,13,11).
+\]
+All six signs are positive, so the real weight is one. In the graph table a term with only internal denominator edges survives precisely when its words multiply to the product of the leading terms on those edges. With a numerator edge include its leading term on the word side. Here the complete matches are
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}\toprule
+Orbit & Words in label order & Denominator edges\\\midrule
+$I_6$ & \texttt{zw xw xy yz} & $12,14,23,34$\\
+$I_8$ & \texttt{zw xxw xy yzz} & $12,14,23,24,34$\\
+$I_8$ & \texttt{zww xw xyy yz} & $12,13,14,23,34$\\\bottomrule
+\end{tabular}\end{center}
+The first product is $(x_2z_1)(y_4w_1)(y_3w_2)(x_3z_4)$. The other two simply add the factors for $24$ and $13$, respectively. Thus $H$ contributes zero, $K_1$ contributes eight and $K_3$ contributes four. The signed diagram answer is $-1+2=1$, in agreement with the independent real calculation.
+
+The program checks a subtotal of $8{,}083$ equalities and $106$ deliberately perturbed alternatives before the additional comparisons. The full run reports $18{,}602$ exact checks and $128$ rejected alternatives, followed by \code{PASS}. A rejected alternative means the designated test distinguishes one particular change of sign, omission or other alteration. Those counts are not independent mathematical lemmas.
+
+\heading{Rebuilding the document.} Export \code{SOURCE_DATE_EPOCH=0} and \code{FORCE_SOURCE_DATE=1} before running TeX. Run pdfLaTeX on \code{main.tex}, BibTeX on \code{main}, then pdfLaTeX until the auxiliary files are stable. The figures are vector drawings in the source. The file \code{SHA256SUMS} records the source, bibliography, program and finished PDF.
+
+\subsection{What remains open}
+The argument gives three finite results in the sense of Definition~\ref{def:solution}. Its order of proof matters. Positive parametrizations or signed identities first produce the forms. Only then do the small cut systems identify them. At four points the jump from three to four loops is visible already in the character of the cubic words: the parity obstruction disappears, and even all divisorial pole bounds leave a seven-dimensional ambiguity after symmetry. At five points a different obstruction operates: quadratic words cannot cover the required edge sets. In neither case can an injectivity test replace the chart construction.
+
+A corresponding method for arbitrary $(n,k,L)$ remains open here. In particular the one-extra-wall bound is specific to the fourteen-row matrix; it does not follow from the endpoint identity in higher dimensions. We have not classified the full four-loop flag spectrum, proved strict positivity of the four-loop scalar everywhere, or proved the pole test separately for every four-loop diagram. We leave open the relation of the five-point image prescription to existence of a stacked positive lift, and the full momentum-versus-twistor dictionary at $n=5$, $L=2$. These questions are distinct from the all-loop BCFW triangulation statement compared in Section~\ref{sec:intro}.
+
+\clearpage
+\markboth{References}{}
+\phantomsection\addcontentsline{toc}{section}{References}
+\begingroup\def\markboth#1#2{}\setlength{\itemsep}{0.5pt}
+\let\startbib\thebibliography
+\renewcommand{\thebibliography}[1]{\startbib{#1}\setlength{\itemsep}{0.5pt}\raggedright}
+\bibliographystyle{unsrt}
+\bibliography{citation}
+\endgroup
+\end{document}

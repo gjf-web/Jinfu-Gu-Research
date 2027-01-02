@@ -1,0 +1,1278 @@
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage[width=164mm,top=24mm,bottom=23mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scale=.95]{sourcesanspro}
+\usepackage{microtype,booktabs,array,enumitem,needspace}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{titlesec,fancyhdr,caption}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle=true,pdftitle={Spectral spaces and slow logical clusters in two-mode dissipative cat qubits},pdfsubject={Trace-class tails, uniform Kerr bounds and a resonant obstruction}]{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17334D}
+\definecolor{deep}{HTML}{006864}
+\definecolor{warm}{HTML}{A4411C}
+\definecolor{soft}{HTML}{526A79}
+\definecolor{tint}{HTML}{ECF3F6}
+\definecolor{mint}{HTML}{E3F3EE}
+\definecolor{sand}{HTML}{FCF0E8}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\renewcommand{\subsectionmark}[1]{}
+\fancyhead[L]{\sffamily\small\color{soft}Two-mode dissipative cat qubits}
+\fancyhead[R]{\sffamily\small\color{ink}\rightmark}
+\fancyfoot[C]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\textcolor{deep}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}}{\textcolor{deep}{\thesubsection}}{.65em}{}
+\titlespacing*{\section}{0pt}{3.0ex plus .5ex minus .5ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{2.3ex plus .3ex minus .3ex}{.75ex}
+\captionsetup{hypcap=false,font=small,labelfont={sf,bf,color=ink},labelsep=period,justification=justified,singlelinecheck=false,skip=6pt}
+\setlist{leftmargin=1.7em,topsep=3pt,itemsep=3pt,parsep=0pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt plus .25pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\jot}{4pt}
+\linespread{1.055}
+\raggedbottom
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\allowdisplaybreaks[1]
+\newtheoremstyle{result}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{deep}}{.}{.6em}{\thmname{#1}\thmnumber{ #2}\thmnote{\enspace(#3)}}
+\theoremstyle{result}
+\newtheorem*{tail}{Proposition T}
+\newtheorem*{mainthm}{Theorem A}
+\newtheorem*{logical}{Theorem B}
+\newtheorem*{barrier}{Theorem C}
+\newtheorem*{reset}{Local reset lemma}
+\newtheorem*{countthm}{Counting bound}
+\newtheorem*{amplify}{Transient amplification}
+\newtheorem*{limitthm}{Adiabatic limit}
+\newtheorem*{cluster}{Slow-cluster theorem}
+\newcommand{\lead}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{ink}#1.}\enspace\ignorespaces}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathfrak T}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\Gbit}{\Gamma_{\rm bit}}
+\newcommand{\Gph}{\Gamma_{\rm phase}}
+\newcommand{\kb}{\kappa_b}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\dy}[2]{\ket{#1}\!\bra{#2}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\secref}[1]{\hyperlink{section.#1}{\S#1}}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\tikzset{axis/.style={-{Stealth[length=4pt]},thin,soft},edge/.style={-{Stealth[length=5pt]},line width=.75pt,deep},panel/.style={font=\sffamily\bfseries\small,text=ink},lbl/.style={font=\sffamily\small,text=ink},sm/.style={font=\sffamily\footnotesize,text=soft}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{23}{25}\selectfont\sffamily\bfseries\color{ink}Spectral spaces and slow logical clusters\\in two-mode dissipative cat qubits\par}
+\vspace{6pt}
+{\large\sffamily\color{deep}Trace-class tails, uniform Kerr bounds and a resonant obstruction\par}
+\end{center}
+\vspace{2pt}
+\noindent\textcolor{deep}{\rule{\linewidth}{.65pt}}\par
+\begin{list}{}{\setlength{\leftmargin}{1.3em}\setlength{\rightmargin}{1.3em}\setlength{\topsep}{5pt}}
+\item[]\small\textbf{Abstract.}
+Which decay rate measures a switch between the two signals of a dissipative cat qubit? With positive one-photon loss, the full trace-class generator has no slowest nonzero eigenvalue. We construct an open interval of even eigenvalues ending at zero by removing a low-energy absorber. The corresponding operators have infinite first moment. In contrast, in the odd sector with finite first moment, a rightmost eigenvalue exists at large drive. At fixed buffer damping and detuning its decay rate is at most $C\exp[-c_*(\alpha+|\chi|\alpha^2)/(2n+1)]$ for fixed bath occupation $n$, uniformly over bounded Kerr strengths $\chi$ including zero. When $g\alpha/\kb$ stays in a positive compact interval at fixed $4g^2/\kb$ and $\chi$, with bounded $\Delta/\kb$, we obtain a quadratic exponent independent of the fixed $n$. We control a whole Riesz projection of the coherent branch difference and a time-averaged quadrature readout, without assuming simple poles or normality. The phase contrast has a separate operational time scale. At fixed buffer and zero Kerr, loss counting gives only the lower bound $c\exp[-C\alpha^4\log\alpha]$. The sharp exponent remains open: $c_*$ is a qualitative guarantee, and resonant amplification obstructs a class of localized proofs, not quadratic-exponential protection itself.
+\end{list}
+\noindent\textcolor{deep}{\rule{\linewidth}{.65pt}}
+\section[Model and results]{Model and principal results}
+A two-photon exchange couples a signal oscillator $a$ to a lossy buffer $b$. Large-excitation tails can contribute to the spectrum without carrying any information about the sign of the signal. This distinction matters even before one takes a large-drive limit. We first specify the dynamics and the operator space, then ask which part of the spectrum can be detected with a prescribed preparation and readout.
+
+On $\HH=\ell^2(\mathbb N_0^2)$ use the usual annihilators, $N_a=a^\dagger a$, $N_b=b^\dagger b$ and $M=N_a+2N_b$. For $D[l]X=lXl^\dagger-\{l^\dagger l,X\}/2$ set
+\begin{equation*}
+\begin{aligned}
+ H&=g\big[(a^2-\alpha^2)b^\dagger+(a^{\dagger 2}-\alpha^2)b\big]+\chi N_a(N_a-1)+\Delta N_b,\\
+ L&=-\ii[H,\cdot]+2qD[b]+2p(n+1)D[a]+2pnD[a^\dagger].
+\end{aligned}\tag{1.1}
+\end{equation*}
+Here $\alpha,g>0$, $2q=\kb>0$, $2p=\kappa_1\ge0$, $n=n_{\rm th}\ge0$ is finite, and $\chi,\Delta$ are real. Set $\kappa_2=4g^2/\kb$ and $\rho=g\alpha/\kb$. Frequencies denote numerical values in one fixed unit. Signal parity is $P=(-1)^{N_a}$; even and odd always refer to $\PP X=PXP=\pm X$, not to left multiplication by $P$. Both sectors are invariant.
+
+Write $V=1+M$, $\T=\mathfrak S_1(\HH)$ and, for $j\ge0$,
+\[
+ \T_j=V^{-j/2}\T V^{-j/2},\qquad \norm{X}_{\T_j}=\norm{V^{j/2}XV^{j/2}}_1 .
+\]
+The subscript $1$ on a norm alone denotes trace norm. A state is a positive trace-one operator. For states, membership in $\T_1$ means finite mean energy in the weight $M$. For differences and coherences we use the two-sided definition above. The compatible $C_0$ semigroups are denoted by $S_t$; $L$ denotes their generator on the indicated space.
+
+\lead{Why the odd sector}
+Two signals related by reflection have identical even observables. Their density difference is odd, and so is the sign of a quadrature aligned with their separation. The evolution of this difference probes distinguishability, whereas the relative phase between the two branches is measured by contrasting their symmetric and antisymmetric superpositions. These experiments need not select the same spectral scale. Throughout, $c,C$ without subscripts may change from line to line; dependence on scaling parameters is specified where uniformity matters.
+\newpage
+\lead{The space changes the question}
+For every fixed finite set of parameters with $p>0$, Proposition T in \S3.3 gives
+\[
+ (-r_*,0)\subset\sigma_{\rm p}(L|_{\T^{\rm even}}),\qquad
+ \sigma_{\rm p}(L|_{\T})\cap\ii\mathbb R=\{0\},\qquad r_*>0.
+\]
+Thus $\min_{\lambda\ne0}|\Re\lambda|$ over the full point spectrum does not exist. The infimum zero is not a logical rate. For the rest of the spectral results take $p>0$ and use instead
+\[
+ \Gbit=\min\{-\Re\lambda:\lambda\in\sigma_{\rm p}(L|_{\T_1^{\rm odd}})\}.
+\]
+We prove attainment in the regimes below; we do not identify this number with a gap of the entire weighted generator.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[tint,rounded corners=3pt] (0,0) rectangle (7.23,4.52);
+\fill[tint,rounded corners=3pt] (7.46,0) rectangle (15.72,4.52);
+\node[panel] at (3.615,4.17) {A\quad Full trace class $\T$\enspace /\enspace even};
+\node[panel] at (11.59,4.17) {B\quad Energy space $\T_1$\enspace /\enspace odd};
+\begin{scope}[shift={(4.93,2.03)}]
+\draw[axis] (-4.45,0)--(1.86,0) node[below left,sm] {$\Re\lambda$};
+\draw[axis] (0,-1.20)--(0,1.67) node[left,sm] {$\Im\lambda$};
+\draw[line width=2.2pt,warm] (-3.76,0)--(-.08,0);
+\draw[warm,fill=white,line width=.95pt] (-3.76,0) circle (2.7pt);
+\fill[ink] (0,0) circle (2.6pt);
+\node[lbl,below=2pt] at (-3.76,0) {$-r_*$};
+\node[lbl,below left=1pt] at (0,0) {$0$};
+\node[lbl,text=warm] at (-2.05,.46) {point spectrum};
+\node[sm] at (-1.32,-1.55) {Infinite first moment on the open interval};
+\end{scope}
+\begin{scope}[shift={(10.17,1.99)},x=1.50cm,y=1.50cm]
+\def\ra{1.015}\def\rb{.48}
+\pgfmathsetmacro{\xx}{(\ra*\ra+1-\rb*\rb)/2}
+\pgfmathsetmacro{\aa}{acos(\xx/\ra)}\pgfmathsetmacro{\bb}{acos((\xx-1)/\rb)}
+\fill[white] (0,0) circle (\ra);\fill[mint] (1,0) circle (\rb);
+\draw[axis] (-1.42,0)--(2.62,0) node[below left,sm] {$\Re z$};
+\draw[axis] (0,-1.15)--(0,1.2) node[left,sm] {$\Im z$};
+\draw[soft,densely dashed] (1,-.94)--(1,.96);
+\draw[deep!60,densely dotted] (0,0) circle (\ra) (1,0) circle (\rb);
+\draw[deep,line width=1.1pt] (\aa:\ra) arc (\aa:{360-\aa}:\ra) arc ({-\bb}:\bb:\rb)--cycle;
+\fill[ink] (0,0) circle (1.35pt) (1,0) circle (1.35pt);
+\node[sm,below left] at (0,0) {$0$};\node[sm,below left] at (1,0) {$1$};
+\foreach \x/\y in {1.14/.22,1.14/-.22,1.295/0}{\fill[warm] (\x,\y) circle (1.9pt);}
+\node[lbl,text=deep] at (-.55,-.54) {$\Gamma$};
+\draw[soft] (1.21,.25)--(1.62,.7)--(1.85,.7);
+\node[sm,anchor=west] at (1.85,.7) {slow poles};
+\node[sm] at (2.34,-.84) {$z=1-\lambda/\beta$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{\textbf{Two different spectral problems.} Left: the open interval is guaranteed, not claimed maximal; the stationary point is marked separately. Right: schematic poles of $(I-zT)^{-1}$, $T=\beta(\beta-L)^{-1}$, lie to the right of $\Re z=1$. The solid boundary $\Gamma=\partial(\{|z|\le r_0\}\cup\{|z-1|\le r_1\})$ encloses $0$ and the poles of the disk centered at $1$ (\S8.3). Pole positions and multiplicities are illustrative.}
+\end{center}
+\begin{mainthm}[Odd spectral rates]
+Fix $\kappa_1,\kappa_2>0$ and any finite $n\ge0$. For all sufficiently large $\alpha$, the minimum exists and is positive in each of the following cases:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For fixed $\kb,\Delta$ and $\chi=0$,
+\[
+ c\exp(-C\alpha^4\log\alpha)\le\Gbit\le C\exp[-c_*\alpha/(2n+1)].
+\]
+\item For fixed $\kb,\Delta$ and $|\chi|\le\chi_m$, even if $\chi$ varies with $\alpha$,
+\[
+ \Gbit\le C\exp[-c_*(\alpha+|\chi|\alpha^2)/(2n+1)].
+\]
+\item If $0<\rho_-\le\rho\le\rho_+<\infty$, $|\Delta|/\kb\le D_*$ and $\chi$ is fixed, then
+$\Gbit\le C\exp(-c_\rho\alpha^2)$.
+\end{enumerate}
+The same $c_*>0$ works in (i) and (ii), independently of $\alpha,\chi,n$ in the stated range. The constant $c_\rho>0$ in (iii) can depend on the fixed Kerr strength, but not on $\alpha$ or $n$. Prefactors and thresholds may depend on $n$.
+\end{mainthm}
+The lower bound is proved for every weighted odd eigenvalue at fixed parameters (\S3.4), including at zero temperature. Upper bounds come from localized dynamics (\S\S5--7) and a separate argument controlling nonnormality (\S8). Formula (7.8) supplies positive, deliberately conservative constants. At fixed buffer and $\chi=0$ the interval between the bounds still admits both $\exp(-c\alpha^2)$ and many stretched exponentials.
+
+\lead{Why the two estimates use different ideas}
+For an upper bound on the rate we keep a state near one branch. The local energy controlling this confinement changes with the relative sizes of the exchange and Kerr frequencies. For a lower bound we start with an arbitrary slow odd eigenvector, without assuming that it is concentrated near either branch. Marking loss counts tests the near-orthogonality required for that mode to survive. The first argument uses a local energy scale; the second pays for a global moment. This difference is central to the open exponent gap.
+\newpage
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[mint,rounded corners=2pt] (1.02,.98) rectangle (7.34,3.91);
+\fill[tint] (1.02,.54) rectangle (7.34,1.57);
+\fill[ink!8,rounded corners=2pt] (9.02,.54) rectangle (14.57,3.91);
+\draw[axis] (.65,.54)--(15.87,.54) node[above left=1pt,lbl] {$\kb/\alpha^2$};
+\draw[axis] (.65,.34)--(.65,4.25) node[right,lbl] {$|\chi|$};
+\node[sm,left] at (.65,.54) {$0$};
+\draw[deep,line width=.8pt,dashed] (1.02,1.57)--(7.34,1.57);
+\node[panel] at (4.17,3.56) {Fixed $\kb$ and $\Delta$};
+\node[lbl] at (4.17,2.86) {$C\exp\!\left[-c_*\,\dfrac{\alpha+|\chi|\alpha^2}{2n+1}\right]$};
+\node[lbl,text=deep] at (4.17,1.96) {Zone II\qquad $2|\chi|s\ge g/\sigma_0$};
+\node[lbl] at (4.17,1.07) {Zone I\qquad $2|\chi|s<g/\sigma_0$};
+\draw[edge] (7.04,4.19)--(2.32,4.19);
+\node[sm,fill=white,inner sep=1.5pt] at (4.65,4.19) {moves toward zero};
+\node[panel] at (11.79,3.56) {Positive compact $\rho$ window};
+\node[lbl] at (11.79,2.95) {$C\exp(-c_\rho\alpha^2)$};
+\node[lbl] at (11.79,2.25) {$\kb/\alpha^2=\kappa_2/(4\rho^2)$};
+\node[sm] at (11.79,1.60) {bounded $|\Delta|/\kb$, fixed $\chi$};
+\draw[warm,line width=1.7pt] (1.02,.54)--(7.34,.54);
+\node[lbl,text=warm,anchor=west] at (.83,-.02) {Open at $\chi=0$, fixed buffer:\quad $c\,\e^{-C\alpha^4\log\alpha}\ \le\ \Gbit\ \le\ C\,\e^{-c_*\alpha/(2n+1)}$};
+\end{tikzpicture}
+\captionof{figure}{\textbf{Asymptotic paths, not a phase diagram.} The horizontal coordinate separates two scalings at fixed $\kappa_2$; the left path is enlarged. The dashed level $2|\chi|s=g/\sigma_0$ separates two energy constructions, not two phases. It moves with the true amplitude $s$. No estimate is interpolated across the blank strip.}
+\end{center}
+\begin{logical}[Preparation, projection and phase]
+Let $s\asymp\alpha$ be the true signal amplitude of \S5, $X_0$ the half-difference of the two corresponding coherent states and $O$ the sign of the aligned signal quadrature. With $B$ from (7.2) or (7.4) and $b$ from (6.4), the readout stays within $C(1+t)\e^{-bB}$ of unity. It sees a slow pole. A finite-rank odd Riesz projection satisfies $\norm{\Pi_s X_0}_1\ge1-C\e^{-bB/2}$. For a cluster selected by a circle centered at zero in the generator plane the analogous error is $C\e^{-bB/3}$. The inverse $1/\e$ time of the even--odd cat contrast is $\Gph=2\kappa_1(2n+1)s^2(1+O(s^{-1}))$.
+\end{logical}
+The normalization has an operational meaning: $\norm{X_0}_1=\sqrt{1-\e^{-4s^2}}$ is the initial trace distance of the branch states. The vector estimate concerns the unaveraged Riesz component of this difference. A separate scalar estimate uses an explicit time average of the readout. Neither estimate assigns a fixed fraction of the response to a single eigenvalue.
+\begin{barrier}[Scope of the obstruction]
+At fixed buffer and zero Kerr, no family of single-box energies uniformly comparable to the displaced total number can satisfy even the weak growth bound (7.10) when $B/s\to\infty$. This holds for arbitrary self-adjoint matrices in the boxes.
+\end{barrier}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,block/.style={rounded corners=2.4pt,fill=tint,align=center,text width=3.15cm,minimum height=1.03cm,inner sep=3pt,font=\sffamily\small,text=ink}]
+\node[block] (core) at (0,3.12) {Nelson and cores\\Moments\quad \S2};
+\node[block] (spec) at (4.02,3.12) {Discrete strip\\Rigidity\quad \S\S3.1--2};
+\node[block,fill=mint] (tail) at (8.04,3.12) {Proposition T\\tail spectrum\quad \S3.3};
+\node[block,fill=mint] (count) at (12.06,3.12) {Tilted counting\\(3.4)--(3.5)};
+\node[block] (true) at (0,1.54) {True branches\\Displacement\quad \S5};
+\node[block] (local) at (4.02,1.54) {Reset, Zones I and II\\\S6, (7.2)--(7.8)};
+\node[block] (poles) at (8.04,1.54) {Powers, readout\\(8.1)--(8.3)};
+\node[block,fill=mint] (clu) at (12.06,1.54) {Riesz cluster\\(8.4)--(8.5)};
+\node[block,fill=sand,text=warm] (bar) at (4.02,0) {Resonant obstruction\\(7.9)--(7.10)};
+\node[block,fill=mint] (phase) at (12.06,0) {Phase and bias\\(8.6)--(8.7)};
+\draw[edge] (core)--(spec);\draw[edge] (spec)--(tail);
+\draw[edge] (spec.north)--++(0,.34)-|(count.north);
+\draw[edge] (core)--(true);\draw[edge] (true)--(local);\draw[edge] (local)--(poles);\draw[edge] (poles)--(clu);
+\draw[edge] (spec.south east)--(poles.north west);
+\draw[edge,warm] (true.south east)--(bar.north west);
+\draw[edge] (poles.south east)--(phase.north west);
+\draw[edge] (true.south)--++(0,-1.86)-|(phase.south);
+\end{tikzpicture}
+\captionof{figure}{\textbf{Proof dependencies.} Counting and the cluster estimate give opposite kinds of information. Neither uses the resonant obstruction as an escape estimate. The dark-state and elimination controls (\S\S4, 9) and the finite diagnostics (\S10) are independent checks.}
+\end{center}
+\noindent Liang and Robin \hyperlink{ref:LR}{[1]} study exponential suppression in the single-mode, zero-temperature, Kerr-free adiabatic model. The fixed-time limit in \secref{9} recovers that generator but does not justify exchanging elimination with the long times needed to see a switch. Ferrari, Cohen, Savona and Minganti \hyperlink{ref:FC}{[2]} motivate the question of saturation and chaos. Here the buffer is retained; the operator space, preparation and damping scale are specified separately. In particular, stability of the stationary drift in \secref{5} does not exclude nonlinear amplification in \secref{7}. Neither reference is used as a proof input.
+\newpage
+
+\section[Realizations and cores]{Realizations, cores and prevention of escape}
+The exchange conserves $M$, not the unweighted number. This has two consequences: unbounded Kerr and exchange terms cost no drift of $M$, and at the edge of a total-energy cutoff the only omitted upward jump is thermal excitation. We use the cutoff to construct the dynamics, never to approximate spectral projections.
+
+\subsection{Hamiltonian and moment inequalities}
+Let $\F$ consist of matrices with finite Fock support. The span of the corresponding basis vectors is the initial domain of $H$. Write $H=H_c+H_d$, where $H_d=-g\alpha^2(b+b^\dagger)$. The restriction of $H_c$ to the finite-dimensional layer $M=m$ has norm $O((1+m)^2)$. The drive connects layers at distance two with norm $O((1+m)^{1/2})$. In particular $\norm{Hu}\le C\norm{V^2u}$. In the commutator with $V^2$, each drive edge acquires a weight difference $O(1+m)$. Bounding each product of adjacent components by the arithmetic mean of their squares gives
+\[
+ |\av{u,[H,V^2]u}|\le C\av{u,V^{3/2}u}\le C\av{u,V^2u}.
+\]
+We use Nelson's commutator theorem in the following form: for a comparison operator $A=A^*\ge I$, a symmetric operator on a core of $A$ is essentially self-adjoint there if it is bounded by $C\norm{Au}$ and its commutator form with $A$ is bounded in absolute value by $C\av{u,Au}$. Here $A=V^2$ and spectral truncation gives its core. This proves essential self-adjointness, but is not by itself a construction of the open-system evolution.
+
+At $(N_a,N_b)=(j,k)$, $m=j+2k$, the dissipative part of $L^* f(M)$ equals
+\begin{equation*}
+\begin{aligned}
+ &2qk[f(m-2)-f(m)]+2p(n+1)j[f(m-1)-f(m)]\\
+ &\hspace{40mm}{}+2pn(j+1)[f(m+1)-f(m)].
+\end{aligned}\tag{2.1}
+\end{equation*}
+Omit a term with vanishing coefficient. The only off-diagonal edges have modulus $g\alpha^2\sqrt{k+1}\,|f(m+2)-f(m)|$. In particular
+\[
+ L^*M=-2pN_a-4qN_b+2pn+2\ii g\alpha^2(b^\dagger-b).
+\]
+For unit vectors the absolute drive expectation is bounded by $4g\alpha^2\sqrt{\av{N_b}}\le 2q\av{N_b}+2g^2\alpha^4/q$. Thus, for $p>0$,
+\begin{equation*}
+ L^*V\le-\nu V+D,\qquad \nu=\min(2p,q),\qquad D=\nu+2pn+2g^2\alpha^4/q .\tag{2.2}
+\end{equation*}
+Three extensions will be used. Until the evolution has been constructed, these are form inequalities on finite vectors.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For any fixed $j>0$, $L^*V^j\le C_j V^j$, also at $p=0$. The relative differences along the edges are $O_j((1+m)^{-1})$; the jump rates are at most linear and the drive edges are sublinear.
+\item For $0<u\le1$, $L^* V^u\ge-Cu V^u$. Indeed, on an allowed edge of displacement $d$, $|\log((1+m+d)/(1+m))|\le C/(1+m)$, so the relative difference is now bounded by $C u/(1+m)$. Use the comparable weights at both ends to bound the drive form. Here $C$ may depend on the parameters but not on $u$.
+\item If $p>0$, choose $h>0$ small. After dividing by $\e^{hM}$ in the sense of forms, the coefficients of $N_a,N_b$ from (2.1) are
+\[
+ 2p[(n+1)(\e^{-h}-1)+n(\e^h-1)]<0,\qquad 2q(\e^{-2h}-1)<0 .
+\]
+The off-diagonal contribution is $O_h(g\alpha^2\sqrt{1+M})$. Consequently $L^*\e^{hM}\le-c_h\e^{hM}+C_h I$. The additive constant is not uniform in drive.
+\end{enumerate}
+
+\subsection{Compatible strongly continuous semigroups}
+Let $E_l=\id_{M\le l}$. Compress $H$ and \emph{each jump separately} to $E_l\HH$, then form the finite Lindblad operator $L_l$. Its semigroup $S_t^{(l)}$ is completely positive (CP) and trace preserving: the no-jump part is a sandwich by a matrix exponential, the recycling expansion has positive terms, and $L_l^*I=0$. The preceding upper bounds still hold with the same constants. The omitted thermal transitions had nonnegative increments, and the absolute drive estimate used one edge at a time.
+
+For a weight $W\ge I$, write $\norm{X}_W=\norm{W^{1/2}XW^{1/2}}_1$. An inequality $U^*W\le cW$ for a CP map implies $\norm{U}_{W\to W}\le c$. After conjugation by the weight, this is the ordinary trace-class assertion. Indeed, positivity of the $2\times2$ output block for the dyads of $v,w$ gives
+\[
+ \norm{U(\dy{v}{w})}_1^2\le \Tr U(\dy{v}{v})\,\Tr U(\dy{w}{w}).
+\]
+The off-diagonal block of a positive matrix factors as the two diagonal square roots with a contraction between them; Hilbert--Schmidt Cauchy--Schwarz gives the displayed inequality. Sum a singular value decomposition. In particular the finite flows are bounded locally uniformly in time on each $\T_j$.
+
+Fix a finite positive input and a time window $[0,T]$. For $l'>l$ embed the smaller solution in the larger space. Every summand of $(L_{l'}-L_l)S_t^{(l)}X$ has an input edge restriction on at least one side, with $M\ge l-4$. A word $A$ of length $d$ satisfies
+\[
+ \norm{V^{j/2} A V^{-(j+d)/2}}<\infty,
+\]
+by its finite shifts and the square-root factors of the ladder operators. The estimate also holds with interposed number cutoffs. For $Y\ge0$ use
+\[
+ \norm{A Y B^\dagger}_1\le(\Tr A^\dagger A Y)^{1/2}(\Tr B^\dagger B Y)^{1/2} .
+\]
+On the restricted side, $2r$ extra powers of $V$ in the trace give a factor $O((1+l)^{-r})$ after taking the square root. The finite moment bounds hold to every fixed order, so the difference is $O_{X,j,r,T}((1+l)^{-r})$ in $\T_j$, uniformly in $l'$ and $t\le T$. Duhamel's formula against the larger semigroup gives a uniformly Cauchy family.
+
+Finite positive matrices span $\F$. Density and the local bounds therefore give compatible limits $S_t$ on all $\T_j$, strongly continuous since convergence is uniform on compact time intervals. More explicitly, if $Y_l=E_lY_l E_l\to Y$ in $\T_j$, then
+\[
+ \sup_{0\le t\le T}\norm{S_t^{(l)}Y_l-S_tY}_{\T_j}\longrightarrow0:
+\]
+insert a fixed finite approximation of $Y$ in both evolutions, then use the uniform bound on the two errors. Taking $Y_l=S_s^{(l)}X$ proves the semigroup law. On $\T$ the limit is CP, trace preserving and contractive, by convergence also at every fixed matrix amplification. It commutes with $\PP$.
+
+For example, integrating the exponential estimate first in the finite space, testing against $E_m\e^{hM}$, and passing to the limit first in $l$, then in $m$, gives
+\[
+ \Tr\e^{hM}S_tY\le \e^{-c_ht}\Tr\e^{hM}Y+(C_h/c_h)\Tr Y,\qquad Y\ge0 .
+\]
+Approximation by $E_lYE_l$ extends the result from finite positive inputs. The polynomial upper bounds pass in the same way. The fractional \emph{lower} estimate will instead be used by differentiation on a common core.
+
+\subsection{A smooth core and a finite core}
+Set $\Sch=\bigcap_{j\in\mathbb N}\T_j$. It is dense and invariant. The word bound above makes the formal $L$ bounded from $\T_{j+4}$ to $\T_j$ (in particular from $\T_{j+8}$). This can be seen directly by placing the inverse high weights on the two multipliers. Alternatively, after weighting, take the Jordan decompositions of the self-adjoint real and imaginary parts and remove the weights: the sum of the four positive norms costs at most twice the original norm.
+
+For finite $X$, write
+\[
+ L_l S_s^{(l)}X-L S_s X=(L_l-L)S_s^{(l)}X+L(S_s^{(l)}X-S_s X).
+\]
+The first term tends to zero by the edge estimate, which also compares with the infinite polynomial, and the second by convergence in $\T_{j+4}$. Both limits are uniform on bounded windows. Passing to the integral equation and then approximating in the higher norm proves differentiability on $\Sch$ in every $\T_j$, with the indicated generator.
+
+For graph density choose $b_0$ above the growth bound. A continuous functional annihilating $(b_0-L)\Sch$ pairs constantly with $\e^{-b_0t}S_t X$, $X\in\Sch$, by differentiation. Letting $t\to\infty$ gives zero, hence the range is dense. Applying the bounded resolvent into the graph domain proves that $\Sch$ is a core. Since $E_l X E_l\to X$ in all higher norms for $X\in\Sch$, $\F$ is a core as well. In particular finite-block weak equations extend to the full generator domain: each tested block uses only finitely many neighboring blocks. The moment forms can be integrated on $\Sch$. Weyl displacements of finite Fock matrices belong to $\Sch$, since conjugation merely translates ladder operators by constants. We use $L^*$ on unbounded observables only for such forms and pairings, not as an assertion of a strong dual domain.
+
+\section[The spectrum at small decay]{The spectrum at small decay: two different mechanisms}
+Assume $p>0$ throughout this section. We first show that a first moment makes the spectrum near the imaginary axis discrete. That fact serves twice: it permits removal of a local absorbing term in the larger space, and it provides quantitative control of slow eigenvectors in the smaller space.
+
+\subsection{Finite-rank approximation after waiting or averaging}
+Let $R_0\ge\max(1,D/\nu)$ and $W=1+V/R_0$. Its norm is equivalent to that of $\T_1$ at fixed parameters. Equation (2.2) implies $S_t^*W\le\e^{-\nu t}W+2I$, so $\sup_t\norm{S_t}_W\le3$, using the same subscript for the induced operator norm. Define
+\[
+ T=\beta(\beta-L)^{-1}=\int_0^\infty\beta\e^{-\beta t} S_t\dd t,\qquad \beta>0 .
+\]
+For $U=T$ or $U=S_{t_0}$ we have $U^*W\le\theta W+2I$, with $\theta=\beta/(\beta+\nu)$ or $\theta=\e^{-\nu t_0}$, respectively. All powers have norm at most three by time convolution. Put $E=\id_{V\le A R_0}$, $\Pi X=EXE$. Then
+\begin{equation*}
+ \norm{U-U\Pi}_W\le2\sqrt{3(\theta+2/A)}.\tag{3.1}
+\end{equation*}
+Indeed, work after weight conjugation and split $X-EXE=(I-E)X+EX(I-E)$. For each rank-one input with unit factors, the diagonal output trace on the high side is at most $\theta+2/A$, and on the other side at most three. Apply the CP block inequality and sum. The same estimate works for any commuting cutoff outside which the weight is at least $A$.
+
+Choose $\theta$ small and $A$ large so that (3.1) is less than $1/8$. The rank of $U\Pi$ is at most $(\rank E)^2=O((1+AR_0)^4)$. This decomposition respects both reflection sectors. To invert $I-zU$ for $|z|<8$, first invert $I-zU(I-\Pi)$ by a Neumann series, then invert an identity minus a finite-rank operator by a finite matrix. Its determinant equals one at zero. Thus the exceptional points are isolated poles of finite algebraic multiplicity. In particular $L|_{\T_1}+r$ is invertible for every sufficiently small $r>0$, since
+\[
+ (L+r)(\beta-L)^{-1}=(1+r/\beta)T-I .
+\]
+For $S_{t_0}$ the spectrum of modulus at least $1/2$ is a finite set with finite-dimensional Riesz spaces. They are invariant under the whole semigroup by commutation. Its restriction to their sum has a matrix generator. On the complementary space the powers decay geometrically (use a circle of radius strictly between the spectral radius and one), and boundedness on $[0,t_0]$ gives exponential decay in continuous time. This proves discreteness in a strip, without postulating a full spectral mapping equality for arbitrary semigroups.
+
+\subsection{Peripheral rigidity on the full trace class}
+There is a stationary state: the Ces\`aro averages of an orbit starting at the vacuum are tight by (2.2). More explicitly, for a state $Y$ with $\Tr V^uY\le C$, $u>0$, the tail probability at $M>l$ is at most $C(1+l)^{-u}$. An off-diagonal block has trace norm at most the square root of that probability by Hilbert--Schmidt factorization. Finite low blocks then give trace-norm precompactness. A limiting average is stationary by the endpoint estimate. Moreover, \emph{every} stationary state $\sigma$ has a finite exponential moment: approximate it in trace norm by finite states, evolve each approximation long enough that its initial contribution to the exponential estimate of \S2 is below one, and use contractivity and lower semicontinuity.
+
+Suppose that a nonzero imaginary eigenvalue exists. After a scalar phase choice, the self-adjoint real part of its orbit gives a nonzero, traceless periodic trajectory $X_t$. A traceless self-adjoint fixed point can be treated as periodic too. Contractivity makes $\norm{X_t}_1$ constant. The two Jordan parts $Y_t^+,Y_t^-$ therefore evolve separately and remain orthogonal: the evolved positive decomposition still realizes the minimal sum of traces, which characterizes the Jordan decomposition. Both parts have nonzero constant trace. Their period averages, normalized to states, are stationary. Thus at almost every time both parts have finite exponential moments. Starting from such a time they are in $\Sch$ and differentiable in all polynomial moment norms.
+
+\lead{Orthogonality after arbitrary annihilations}
+A single differentiation at a vector in $\ker Y_t^+$ shows that the ranges of $a(Y_t^+)^{1/2}$ and $b(Y_t^+)^{1/2}$ are in the support of $Y_t^+$. Indeed the no-jump terms vanish in that vector and the recycling terms are nonnegative squares, with strictly positive coefficients for $a,b$. The products, including $H(Y_t^+)^{1/2}$, are Hilbert--Schmidt, so no polynomial domain is needed for the test vector. But a statement on this range alone cannot be iterated for unbounded operators. Instead consider, for annihilation words $A,B$ in $a,b$,
+\[
+ F_{A,B}(t)=\Tr\big[(A Y_t^+ A^\dagger)(B Y_t^- B^\dagger)\big]\ge0 .
+\]
+The map $Y\mapsto AYA^\dagger$ is continuous from $\T_{|A|}$ to $\T$ by the multiplier estimate. It therefore takes derivatives to derivatives here, as can also be seen by truncating both $Y_t^+$ and $LY_t^+$ in that norm. The same holds for $B$, so the trace product rule applies.
+
+Now $F_{I,I}\equiv0$. If $F_{A,B}\equiv0$, the two positive factors have orthogonal supports. In its derivative every no-jump term vanishes: one factor of its Hilbert--Schmidt product still has range in the old support. All remaining terms are nonnegative, including positive multiples of $F_{Aa,B},F_{Ab,B},F_{A,Ba},F_{A,Bb}$. They vanish individually. This proves the assertion by induction, using only nonnegativity of thermal recycling.
+
+At a later time with both exponential moments, choose unit eigenvectors $v_\pm$ of the two parts at positive eigenvalues. They have exponential number tails. Arbitrary $u=Av_+$ and $v=Bv_-$ retain exponential tails with a possibly smaller exponent and satisfy $\av{u,v}=0$. The function
+\[
+ z\longmapsto\av{u,z^{N_a+N_b}v}
+\]
+is analytic in a disk of radius greater than one. Its derivative of order $k$ at one is the sum of $\binom{k}{j}\av{a^jb^{k-j}u,a^jb^{k-j}v}$ over $0\le j\le k$, hence zero. Its value at zero must vanish. Yet $A,B$ can independently move a nonzero Fock coefficient of each vector to the vacuum, a contradiction. Thus there are no nonzero imaginary eigenvalues or nonzero traceless self-adjoint fixed points. This proves uniqueness of the stationary state and excludes odd fixed points by taking real and imaginary parts. The argument works at $n=0$.
+
+\subsection{Absorption, entrance from infinity and removal of absorption}
+\begin{tail}
+For every fixed finite parameter set of (1.1) with $p>0$, there is $r_*>0$ such that each $0<r<r_*$ admits a nonzero self-adjoint, traceless, reflection-even eigenvector of $L|_{\T}$ at $-r$ which is not in $\T_1$.
+\end{tail}
+\begin{proof}
+\textit{Absorb low energies.} For $d>0$ let $L_{\rm k}=L-\tfrac d2\{E_l,\cdot\}$. Choose $l$ so large that $D\le\nu V/2$ above it, then $d$ so large that $L_{\rm k}^*V\le-\eta V$ everywhere, $\eta=\nu/2$. This bounded perturbation generates a CP trace-nonincreasing flow $S_t^{\rm k}$, either by alternating the original flow with the sandwich by $\e^{-tdE_l/2}$ or by the construction of \S2. The same cores apply, and $\norm{S_t^{\rm k}}_{\T_1\to\T_1}\le\e^{-\eta t}$.
+
+\textit{Enter from high energy.} Take $r_*\le\eta$ within the invertibility interval of \S3.1. For $0<r<r_*$ choose $0<u\le1$ so small that $Cu<r/2$ in the fractional bound. For $\rho_j=\dy{j,0}{j,0}$ form the positive resolvent integral
+\[
+ X_j=\int_0^\infty\e^{rt} S_t^{\rm k}\rho_j\dd t\in\T_1,\qquad (L_{\rm k}+r)X_j=-\rho_j .
+\]
+For $Z_t=S_t^{\rm k}\rho_j$ the lower form bound passes from $E_m Z_t E_m$ to $Z_t$ by convergence in $\T_9$ and continuity of $L:\T_9\to\T_1$. Pair with $V^u$, subtract the absorber separately and integrate. The terminal term vanishes as $O_j(\e^{-(\eta-r)t})$, giving
+\begin{equation*}
+ (1+j)^u+(r-Cu)\Tr V^u X_j\le d\Tr E_l V^u X_j\le d(1+l)^u\Tr X_j .\tag{3.2}
+\end{equation*}
+Consequently $\Tr X_j\to\infty$, whereas the normalized states have uniformly bounded $u$th moment. By the compactness argument of \S3.2 a subsequence converges in trace norm to an even state $Y$. Closedness of the trace-class generator shows $Y\in D_{\T}(L_{\rm k})$ and $(L_{\rm k}+r)Y=0$. If $Y$ belonged to $\T_1$, compatibility would give $S_t^{\rm k}Y=\e^{-rt}Y$ there, contrary to the bound with exponent $\eta$.
+
+\textit{Regularize the finite columns.} Removal of the absorber requires $B_0=\tfrac d2\{E_l,Y\}\in\T_1$. Finite rank of $E_l$ alone does not give this. Write $Z=Y_{ij}$ for the rectangular block with left and right layers $M=i,j$, and set
+\[
+ \mathcal G=2qN_b+2p[(2n+1)N_a+n]\ge\nu M .
+\]
+In the block equation move to the left $\ii(H_{c,i}Z-ZH_{c,j})$, $(\mathcal G_i Z+Z\mathcal G_j)/2$, the nonnegative absorption and $-rZ$. The real Hilbert--Schmidt pairing with $Z$ kills the Hamiltonian part and leaves at least $[\nu(i+j)/2-r]\norm Z_2^2$. On the right the drive shifts one side by two, and recycling shifts both sides by one or two. At fixed $j$ the sum of multiplier norms costs at most $C_j\sqrt{1+i}$. For all sufficiently large $i$,
+\begin{equation*}
+ \norm{Y_{ij}}_2\le C_j(1+i)^{-1/2}\max_{|a|,|b|\le2}\norm{Y_{i+a,j+b}}_2,\tag{3.3}
+\end{equation*}
+where negative indices give zero. The block equations are legitimate by the core argument of \S2. Starting with $\norm{Y_{ij}}_2\le1$, induction gives, for each $m\ge0$, constants $K_{m,j}$ for all $j$ such that $\norm{Y_{ij}}_2\le K_{m,j}(1+i)^{-m/2}$. At each step only the preceding five neighboring right-layer constants, the finite shift ratios and finitely many small $i$ are needed; no uniformity in $j$ is asserted. Since $\norm{Y_{ij}}_1\le\sqrt{j+1}\norm{Y_{ij}}_2$, each fixed column is absolutely summable after any given polynomial weighting. Thus $YE_l$ and its adjoint have all moments.
+
+\textit{Undo the absorption.} Put $Z_0=(L|_{\T_1}+r)^{-1}B_0$. Compatibility puts $Z_0$ in the full trace-class domain as well. Since $(L+r)Y=B_0$, the difference $Y-Z_0$ is an eigenvector at $-r$. It is nonzero because only $Z_0$ is in $\T_1$. Evenness and self-adjointness are preserved throughout, and trace preservation forces the difference to be traceless.
+\end{proof}
+
+A useful comparison is the unit-rate single-mode pure-loss equation on diagonals. Its recurrence $(j+1)x_{j+1}=(j-r)x_j$ has generating function $(1-z)^r$. For $0<r<1$ the coefficients are absolutely summable but the absolute first moment diverges. Proposition T obtains an interval without such a diagonal reduction. Combined with \S3.2 it proves nonattainment on $\T$ for each fixed drive, not just in a limit of increasingly large cutoffs.
+
+\subsection{A lower bound by counting signal losses}
+\begin{countthm}
+Keep the buffer and the other parameters fixed, with $p>0$, and put $K_*=\lceil 2+\alpha^4\rceil$. For every eigenvalue $-r+\ii\omega$ of $L|_{\T_1^{\rm odd}}$,
+\begin{equation*}
+ r\ge c\exp[-C K_*\log K_*] .\tag{3.4}
+\end{equation*}
+Here $c,C>0$ are independent of $\alpha,\omega$. The result includes $n=0$ and $\chi=0$.
+\end{countthm}
+The idea is to compare distinguishability of a state and its reflection with parity in each loss-count channel. If the two outputs are nearly orthogonal, every channel has small parity. A joint time and count coefficient prevents all these parities from being arbitrarily small. We give the estimates because a small instantaneous dissipation form need not control an eigenvalue.
+
+\lead{Step 1: a quantitative exponential tail}
+Use $K=K_*$ temporarily. In the exponential drift of \S2, $h$ and $c_h$ can be chosen independently of $\alpha$: absorb $C\alpha^2\sqrt{1+m}\le c(1+m)/2+C'\alpha^4$ into the negative linear drift. Outside $m\le C K$ the drift is then uniformly negative, and inside this range $C_h\le\e^{C K}$ suffices. Choose $R_h\ge\max(1,C_h/c_h)$ with $\log R_h\le CK$, and set $W_h=1+\e^{hM}/R_h$. The map $U=S_{t_0}$ acts on both the $W$ and $W_h$ spaces: on the latter apply the positive bound first on finite matrices and extend by weighted density. Its trace-class embedding is still the same map. Take $R_0=\max(1,D/\nu)$ and $t_0$ a fixed sufficiently large number. For both weights $W_i$, $U^*W_i\le\theta W_i+2I$ with $\theta$ small. Both weights are at least $A$ outside a common cutoff $E=\id_{M\le C_0 K}$ for $C_0$ large. By (3.1), $S=U(I-\Pi)$ has norm below $1/8$ in both spaces.
+
+It suffices to treat $r\le(\log2)/t_0$. For an eigenvector $X$ put $\zeta=\e^{(-r+\ii\omega)t_0}$, so $|\zeta|\ge1/2$. Then
+\[
+ X=(\zeta-S)^{-1}U\Pi X,\qquad \norm X_{W_h}\le\e^{CK}\norm X_1.
+\]
+In fact the Neumann series on the right has the same terms in both spaces, and $\Pi X$ has exponential norm at most $\e^{CK}\norm X_1$. This proves, rather than assumes, exponential regularity of the slow eigenvector.
+
+\lead{Step 2: fix the phase at the endpoint}
+Put $T_0=K^{-4}$. Choose $\varphi$ so that $\norm{\Re(\e^{\ii(\varphi+\omega T_0)}X)}_1$ is maximal over phases, where $\Re$ is the self-adjoint real part. This maximum is at least $\norm X_1/2$ by the real--imaginary decomposition. Thus $Z=\Re(\e^{\ii\varphi}X)$ satisfies
+\[
+ \norm{S_{T_0}Z}_1\ge\e^{-rT_0}\norm Z_1,\qquad \norm Z_1\ge\e^{-rT_0}\norm X_1/2 .
+\]
+Reflection interchanges the Jordan parts of $Z$ by oddness. Normalize them to states $Y,PYP$. Contractivity up to the endpoint and the tail estimate give
+\[
+ \tfrac12\norm{S_t Y-P S_t Y P}_1\ge\e^{-rT_0}\quad(0\le t\le T_0),\qquad
+ \Tr\e^{hM/4}Y\le\e^{CK}.
+\]
+For the second assertion use, in a Fock basis indexed by $j$ with energy $m_j$,
+\[
+ \bra j |Z|\ket j\le\norm{|Z|\ket j}=\norm{Z\ket j}\le \e^{-hm_j/2}\e^{CK}\norm X_1 .
+\]
+The equality uses $|Z|^2=Z^\dagger Z$; the last inequality follows by removing the right exponential weight. The sum with $\e^{hm_j/4}$ converges, and $0\le Z_+\le |Z|$. No bound on $\omega$ is needed.
+
+\lead{Step 3: a factorial moment cannot vanish to excessive order}
+Let $G(z)=\Tr z^{N_a}Y$. It is bounded by $\e^{CK}$ on $|z|\le R=\e^{h/8}>1$, with $G(1)=1$. The map
+\[
+ \psi(w)=\frac{Rw-1}{1-w/R}
+\]
+sends the unit disk onto that disk, taking $0$ to $-1$ and $w_*=2R/(R^2+1)$ to $1$. The Taylor tail of $G\circ\psi$ at $w_*$ after degree $m=\lceil C_1 K\rceil$ is bounded by $\e^{CK}w_*^{m+1}/(1-w_*)<1/2$ for fixed $C_1$ large enough. One of its first $m+1$ coefficients therefore has modulus at least $1/(2m+2)$. They are combinations of $G^{(k)}(-1)/k!$ with entries $[w^j](\psi(w)+1)^k$ bounded by $\e^{Cm}$ by Cauchy's inequality at radius $1/2$. It follows that for some $0\le k\le m$,
+\begin{equation*}
+ \left|\frac{\Tr P a^kY a^{\dagger k}}{k!}\right|=\left|\frac{G^{(k)}(-1)}{k!}\right|\ge\e^{-CK}.\tag{3.5}
+\end{equation*}
+The identity follows by summing the diagonal entries, since loss of $k$ quanta changes the argument of the parity sign to $N_a-k$.
+
+\lead{Step 4: an upper bound for the marked output}
+In the finite space let $Y_l=E_lYE_l$, $a_l=E_laE_l$, and mark only the signal loss recycling term:
+\[
+ L_{l,w}=L_l+(w-1)\kappa_1(n+1)a_l(\cdot)a_l^\dagger,\qquad
+ \e^{tL_{l,w}}=\sum_{j\ge0}w^j U_{l,j}(t).
+\]
+All coefficients are CP by the Dyson expansion in the marked jump: the flow with that recycling removed is itself a positive iteration of the no-jump sandwich and the other recycling terms. At $w=1$ the sum preserves trace. On $|w|=1$ the marked map is a trace-norm contraction: use the CP block inequality for a rank-one input, Cauchy--Schwarz in $j$, and a singular value decomposition.
+
+For $A_j=U_{l,j}(t)Y_l$, write $t_j=\Tr A_j$, $p_j=\Tr P A_j$, and $d_j=\tfrac12\norm{A_j-PA_jP}_1$. For pure inputs to this last comparison, the two-vector trace-distance formula gives $d_j^2+p_j^2=t_j^2$; for arbitrary $A_j\ge0$ the inequality $d_j^2+p_j^2\le t_j^2$ follows by convexity of the unit disk and the trace triangle inequality. Consequently, for $|w|=1$,
+\begin{align*}
+ |f_l(t,w)|&:=|\Tr P\e^{tL_{l,w}}Y_l|\le\sum_j |p_j|
+ \le\sum_j\sqrt{(t_j-d_j)(t_j+d_j)}\\
+ &\le\sqrt{\big(\textstyle\sum_j t_j\big)^2-\big(\textstyle\sum_j d_j\big)^2},\\
+ |f_l(t,w)|^2&\le1-\tfrac14\norm{S_t^{(l)}Y_l-P S_t^{(l)}Y_lP}_1^2\le2rT_0+o_l(1).
+\end{align*}
+The middle inequality is Cauchy--Schwarz. For fixed $\alpha$ the last estimate is uniform on $[0,T_0]$, since $S_t^{(l)}Y_l\to S_tY$ there uniformly in trace norm by \S2.2. An infinite-dimensional tilted semigroup is unnecessary.
+
+\lead{Step 5: extract the joint coefficient}
+Truncate the time expansion of $f_l$ at degree $d=4m$. Its uniform remainder on this time interval and the unit $w$-circle is at most
+\[
+ E_d=\e^{CK}\frac{(C' K^2 T_0)^{d+1}}{(d+1)!},
+\]
+where $C'$ depends only on fixed parameters and $C_1$. To see this, split one application into 15 $M$-homogeneous left--right terms: two for the commutator with $H_c$, four for the two drive shifts on the two sides, three recycling terms and six no-jump terms. The compression projections preserve homogeneity. On a path starting in block $(i,j)$ each step costs at most $C(K+i+j+4d+4)^2$ in trace norm. This counts the \emph{combined} degrees on both sides: a quartic is one-sided, the drive costs at most $C\alpha^2\sqrt{1+i+j+4d+4}$, and recycling has total degree two. By positivity the input block has trace norm at most $\e^{CK}\e^{-h(i+j)/8}$. Reserve half of the exponential for summation; absorb the powers with $\sup_{x\ge0}x^b\e^{-hx/16}=(16b/(\e h))^b$, using $d=O(K)$. The $15^{d+1}$ paths fit in $C'$. Apply the marked contraction to the integral Taylor remainder.
+
+Take the $w^k$ coefficient of the truncated expression by a circle integral and set $t=T_0 x$. The resulting polynomial in $x$ has sup norm at most $\sqrt{2rT_0+o_l(1)}+E_d$ on $[0,1]$. Each monomial coefficient costs at most $2(d+1)7^d$ times that norm: expand in Chebyshev polynomials $T_j(2x-1)$, use the cosine integral for their coefficients and the recurrence to bound their monomial coefficient sums by $7^j$. The $x^k$ coefficient is exactly
+\[
+ [T_0\kappa_1(n+1)]^k\,\Tr P a_l^kY_l(a_l^\dagger)^k/k!,
+\]
+since all $k$ factors must be marked recyclings. Pass to the limit using the exponential tail for this fixed $k$. Equation (3.5) yields
+\[
+ \sqrt{2rT_0}+E_d\ge \e^{-CK}K^{-4m},\qquad E_d\le\e^{CK}K^{-2(d+1)}.
+\]
+For large $K$ the second bound absorbs the remainder into half the first lower bound. Squaring gives (3.4). On bounded parameter intervals in $\alpha$, reduce the prefactor of $T_0$ uniformly: the remainder has order $d+1>m$ while the extracted term has order at most $m$. This completes the proof. The loss of a fourth power of $\alpha$ comes from the global pump-energy scale, not an estimate of the distance between local branches.\hfill$\square$
+
+\section[Dark states and a conserved readout]{Dark states and an exact conserved readout}
+For a degenerate control let $L_0$ have $p=\chi=0$ and the same detuning. The coherent products $d_\pm=\ket{\pm\alpha,0}$ are smooth and satisfy $(a^2-\alpha^2)d_\pm=bd_\pm=0$. In particular $Hd_\pm=0$ in this model, and all four dyads $\dy{d_i}{d_j}$ are fixed. Even with Kerr, at $p=0$ parity commutes with the Hamiltonian and all active jumps. At $p>0$ only the conjugation symmetry remains; on the core,
+\[
+ L^* P=-2\kappa_1 P[(2n+1)N_a+n].
+\]
+In either case $\av{d_\pm,Pd_\pm}=\e^{-2\alpha^2}$ is the same for both signs. Parity is not the logical sign readout.
+
+Let $e,o$ be the normalized sum and difference of $d_+,d_-$, $C$ the projection onto their span and $X=\dy{e}{o}+\dy{o}{e}$. With $S_t^0$ the dark-model flow, choose a weak-star subsequential limit
+\[
+ Q=\mathop{\mathrm{w}^*\!\text{-}\lim}_{j\to\infty}\frac1{T_j}\int_0^{T_j} S_t^{0*}X\dd t,\qquad T_j\to\infty .
+\]
+The trace class is separable and the dual unit ball weak-star compact and metrizable. A time translation by $s$ changes the average by at most $2s/T_j$, so $S_s^{0*}Q=Q$. In particular $\Tr QL_0Y=0$ for $Y\in D(L_0)$, without a hypothesis of global attraction or convergence of unaveraged trajectories. We have $Q=Q^*$, $\norm Q\le1$, $PQP=-Q$ and $CQC=X$ by the four fixed dyads. Since $X$ acts unitarily on the code, equality in the contraction bound forces $(I-C)QC=0$; thus $Q$ reduces the code and has norm one. It distinguishes the signs exactly to the extent allowed by their overlap:
+\[
+ \av{d_\pm,Qd_\pm}=\pm\sqrt{1-\e^{-4\alpha^2}} .
+\]
+For $Y\in\Sch$ one can integrate $\Tr QLY=\Tr Q(L-L_0)Y$ along the full orbit. To see the limits of using this identity only at time zero, set $A=\alpha^2$, $t=\tanh A$, $u=\alpha/\sqrt t$, $v=\alpha\sqrt t$. In the order $e,o$,
+\[
+ CaC=\begin{pmatrix}0&u\\v&0\end{pmatrix},\qquad
+ C D[a]^*(Q)C=-d_A X,\qquad d_A=\frac{u^2+v^2}2-A=\frac{2A}{\e^{4A}-1} .
+\]
+Indeed $a$ preserves the code, $uv=A$, and $CN_a C=\diag(v^2,u^2)$. Creation need not preserve it. If $R=(I-C)a^\dagger C$, the same multiplication, now using $aa^\dagger=1+N_a$ before compression, gives
+\[
+ C D[a^\dagger]^*(Q)C=-(1+d_A)X+R^\dagger QR,\qquad
+ R^\dagger R=\diag(1+v^2-u^2,1+u^2-v^2).
+\]
+The modulus of the off-diagonal leakage entry is bounded by $\sqrt{1-(u^2-v^2)^2}$, which does not establish cancellation. The first Kerr commutator compresses to zero since $C a^{\dagger2}a^2 C=A^2 C$. Under pure one-photon loss the initial slope of the readout on a dark branch is $-\kappa_1d_A$ times its initial value. This is not a closed equation: already $N_a$ in the anticommutator need not map the code to itself. An exponentially small compressed slope is not an eigenvalue estimate for $L$.
+
+\section[True branches and exact displacement]{True branches, Bogoliubov stability and exact displacement}
+The normal-ordered drift, equivalently the instantaneous means on coherent products, is
+\[
+ \dot z=-pz-2\ii g\bar z w-2\ii\chi |z|^2 z,\qquad
+ \dot w=-(q+\ii\Delta)w-\ii g(z^2-\alpha^2).
+\]
+It is not a closed system for general quantum means. Thermal gain cancels stimulated loss in this drift, not in the noise. The signal residual at $(\pm\alpha,0)$ is $-(p+2\ii\chi\alpha^2)(\pm\alpha)$. Stability must be tested at the actual stationary branches.
+
+\subsection{Stationary amplitudes}
+Put $r_b=q+\ii\Delta$. The zero-signal branch $(0,\ii g\alpha^2/r_b)$ has roots $-q\pm\ii\Delta$ and $-p\pm2g^2\alpha^2/|r_b|$. Write a nonzero branch as $z=s\e^{\ii\phi}$, $w=\tau\e^{2\ii\phi}$, $x=s^2>0$. The two equations become
+\[
+ g\tau=-\chi x+\ii p/2,\qquad \alpha^2\e^{-2\ii\phi}=Ux+V_0,\qquad
+ U=1+\ii\chi r_b/g^2,\quad V_0=pr_b/(2g^2).
+\]
+Since $q>0$, $U\ne0$, and $\Re(\bar U V_0)=pq/(2g^2)$. Thus
+\[
+ |U|^2x^2+(pq/g^2)x+|V_0|^2=\alpha^4
+\]
+has a unique positive solution precisely for $\alpha^2>|V_0|$. The two signal phases differ by $\pi$ and have the same buffer. There is no fold. For $p>0$ the threshold has one zero root, and $s$ grows as the square root of the distance above threshold, giving a supercritical pitchfork with the stability below. At $p=\alpha=0$ this description is degenerate. For fixed parameters $s\sim\alpha/\sqrt{|U|}$; for $\chi=\Delta=0$ one has $s^2=\alpha^2-p/\kappa_2$, $\tau=\ii p/(2g)$.
+
+\subsection{The full linearization is Hurwitz}
+In the rotated order $(\delta a,\delta a^*,\delta b,\delta b^*)$ write $h=4\chi x$, $\Omega=2gs$, $B_0=-2\ii(g\tau+\chi x)$. The Bogoliubov matrix is
+\[
+ J=\begin{pmatrix}
+ -p-\ii h&B_0&-\ii\Omega&0\\
+ \bar B_0&-p+\ii h&0&\ii\Omega\\
+ -\ii\Omega&0&-q-\ii\Delta&0\\
+ 0&\ii\Omega&0&-q+\ii\Delta
+ \end{pmatrix} .
+\]
+At the bare point $B_0=-2\ii\chi\alpha^2$, but on the true branch $B_0=p$ exactly. For comparison with a polynomial test put $a_0=p+q$, $b_0=pq+\Omega^2-h\Delta$, $c_0=h+\Delta$, $e_0=p\Delta+qh$, $j_0=|B_0|^2$. Eliminating the buffer by a Schur complement and extending the polynomial identity gives
+\[
+ \det(zI-J)=(z^2+a_0z+b_0)^2+(c_0z+e_0)^2-j_0[(z+q)^2+\Delta^2].
+\]
+The coefficients after the leading one are $A_1=2a_0$, $A_2=a_0^2+2b_0+c_0^2-j_0$, $A_3=2(a_0b_0+c_0e_0-qj_0)$, $A_4=b_0^2+e_0^2-j_0(q^2+\Delta^2)$. The Hurwitz minors are
+\[
+ A_1,\qquad D_2=A_1A_2-A_3,\qquad D_3=A_3D_2-A_1^2A_4,\qquad A_4D_3.
+\]
+All must be positive for strict stability, and this suffices. A zero root requires $A_4=0$; a nonzero imaginary pair requires $D_3=0$ and $\omega^2=A_3/A_1>0$.
+
+There is a shorter global sign argument. In real quadratures $(\Re c,\Im c,\Re d,\Im d)$ on the true branch the symmetric part of the real matrix is $\diag(0,-2p,-q,-q)$. Hence there is no eigenvalue with positive real part. An imaginary-axis eigenvector must have zero buffer components, and the last two rows with $\Omega\ne0$ then force both signal components to vanish. This proves strict Hurwitz stability, even at $p=0$, for every existing nonzero branch and every finite real Kerr strength and detuning. Neither a Hopf nor a static loss of stability occurs there. The argument says nothing about remote nonlinear attractors or quantum switching.
+
+For $\chi=\Delta=0$ the polynomial factors as $[z(z+q)+\Omega^2][(z+2p)(z+q)+\Omega^2]$. At $p=0$, $\rho=1/8$ is a repeated-root transition to underdamping, not a Hopf point. The identities
+\begin{align*}
+ \frac{\Omega}{\kb}&=2\rho\frac{s}{\alpha},&
+ \frac h{\kb}&=16\frac{\chi}{\kappa_2}\rho^2\frac{x}{\alpha^2},&
+ \frac p{\kb}&=2\frac{\kappa_1}{\kappa_2}\frac{\rho^2}{\alpha^2},\\
+ U&=1-\frac{4\chi\Delta}{\kappa_2\kb}+\frac{2\ii\chi}{\kappa_2},&
+ V_0&=\frac p{\kappa_2}(1+2\ii\Delta/\kb),&
+ \kb&=\frac{\kappa_2\alpha^2}{4\rho^2}
+\end{align*}
+show why holding $\rho$ fixed is different from holding the buffer fixed.
+
+\subsection{Returning to the quantum generator}
+Make the exact change $a=\e^{\ii\phi}(s+c)$, $b=\e^{2\ii\phi}(\tau+d)$. The identity
+\[
+ D[l+z]=D[l]-\ii\big[\tfrac{\ii}2(\bar z l-zl^\dagger),\cdot\big]
+\]
+turns the classical stationary equations into cancellation of all linear terms. The jumps now use $c,c^\dagger,d$ at their original rates. Up to a scalar the Hamiltonian is
+\begin{equation*}
+\begin{aligned}
+ H'={}&4\chi s^2 c^\dagger c+2gs(c^\dagger d+d^\dagger c)+\Delta d^\dagger d
+       +\tfrac{\ii p}2(c^{\dagger2}-c^2)\\
+     &+g(c^2d^\dagger+c^{\dagger2}d)+2\chi s(c^{\dagger2}c+c^\dagger c^2)+\chi c^{\dagger2}c^2 .
+\end{aligned}\tag{5.1}
+\end{equation*}
+For example the coefficient of $c^{\dagger2}$ is $g\tau+\chi s^2=\ii p/2$. We retain the entire second line. By \S2 the identity holds on displaced finite matrices, which is sufficient for every local state embedded below.
+
+\section[Local exponential control]{Local exponential control by a reset flow}
+A state stationary for a hard cutoff has no reason to be nearly stationary for the original problem. We shall use two nested subspaces. A spatial cutoff makes functional calculus finite; a low spectral subspace of a second observable keeps the evolution away from that cutoff. A reset of the jumps leaking from the inner subspace supplies a trace-preserving comparison dynamics. Its error will be estimated in the original equation.
+
+\subsection{Hypotheses and conclusion}
+Write $\LL$ for the displaced generator, possibly divided by a polynomially bounded positive time scale, and $H'$ for the Hamiltonian in those units. Let $B\to\infty$, $0<\sigma\le1$, $\sigma^{-1}\le\poly(B)$, and put
+\[
+ y=\sigma d,\qquad R=c^\dagger c+y^\dagger y,\qquad F=\id_{R\le B} .
+\]
+Here and below $\poly(B)$ denotes a polynomial bound with fixed degree and bounded coefficients, not necessarily the same at each occurrence. The Hamiltonian is a symmetric polynomial of bounded degree and at most polynomially growing coefficients; jumps are scalar multiples of $c,c^\dagger,d$ with bounded rates. Work with words in $c,c^\dagger,y,y^\dagger$ \emph{without reordering}. A second-order controlled list is a sum of a bounded number of words of lengths $2\le k\le k_0$, with coefficients bounded by $C B^{1-k/2}$. A constant can be written with $cc^\dagger-c^\dagger c=I$.
+
+\begin{reset}
+Suppose a formally symmetric polynomial $K$ and $\ii[H',K]$ have second-order controlled lists and that, on $F\HH$,
+\begin{equation*}
+ aR-C\le K\le C(R+1),\qquad \LL^*K\le C-aR,\qquad a>0 .\tag{6.1}
+\end{equation*}
+These are compressions of the full polynomial forms, not commutators of compressed matrices. There is a state $\omega_B$ supported in $F$ with $\norm{\LL\omega_B}_1\le C'\e^{-bB}$ for some $b>0$. After undoing the displacement and time scaling one also has $\norm{L\omega_B^{\rm orig}}_W\le C'\e^{-bB}$, possibly reducing $b$, if the displacement and scaling cost at most a polynomial in $B$. The same comparison flow controls trajectories with a bounded initial local exponential moment.
+\end{reset}
+Only finite compressions of $K$ will undergo spectral calculus. No self-adjoint realization of the unbounded polynomial $K$ is needed. We prove the lemma and then specify constants retaining the dependence on the jump rates.
+
+\subsection{Exponential conjugation inside the box}
+Subscript $F$ denotes individual compression into the box. Put
+\[
+ G_F=-\ii H'_F-\tfrac12\sum_l l_F^\dagger l_F,\quad
+ \LL_F X=G_F X+XG_F^\dagger+\sum_l l_F Xl_F^\dagger,\quad
+ P_0=\id_{K_F\le\epsilon B},\quad 0<\epsilon<a/12.
+\]
+All inner projections act in $F\HH$. We have $\norm{K_F}\le CB$ and $\min\sigma(K_F)\in[-C,C]$ by (6.1) and the vacuum test, so $P_0\ne0$ for large $B$. The dimension is at most $(1+B)(1+B/\sigma^2)$.
+
+\lead{Separation from the edge}
+Every word in $K$ has fixed $R$-bandwidth at most $w$, which may be taken to be its maximal length. For $K_Fv=\lambda v$, $\norm v=1$, $\lambda\le\epsilon B$, put $Q_u=F\id_{R\ge u}$. For $B/3\le u\le B$ the restriction of $Q_u(K_F-\lambda)Q_u$ to its range is bounded below by $cB$ by (6.1). The cross block connects only to $[u-w,u)$ and has norm at most $CB$. Therefore
+\[
+ \norm{Q_u v}\le C_1\norm{(Q_{u-w}-Q_u)v},\qquad
+ \norm{Q_u v}\le\frac{C_1}{\sqrt{1+C_1^2}}\norm{Q_{u-w}v} .
+\]
+Iterate from $2B/3$ down to $B/3$ and sum over a polynomial number of orthogonal eigenvectors. This gives $\norm{Q_{2B/3}P_0}\le C\e^{-b_0 B}$ for a fixed $b_0>0$.
+
+\lead{Uniform Taylor remainder}
+For a box matrix $A$ write $A(t)=\e^{tK_F}A\e^{-tK_F}$ and $D_R(v)=\norm{(R+1)^{1/2}v}$. For jumps use $\xi_c=\xi_{c^\dagger}=1$, $\xi_d=\sigma$, with rates placed outside the estimates if desired. For $v\in P_0\HH$ and $|t|$ in a sufficiently small fixed interval,
+\begin{equation*}
+\begin{aligned}
+ |\av{v,(G_F(t)-G_F-t[K_F,G_F])v}|&\le Ct^2 D_R(v)^2,\\
+ \norm{(l_F(t)-l_F)v}&\le C|t|\xi_l D_R(v),\\
+ \norm{(l_F(t)-l_F-t[K_F,l_F])v}&\le Ct^2\xi_l D_R(v).
+\end{aligned}\tag{6.2}
+\end{equation*}
+Also $\norm{G_F(t)P_0}+\sum_l\norm{l_F(t)P_0}\le\poly(B)$. Three estimates justify this expansion uniformly as the dimension grows.
+
+\textit{Word algebra.} Before compression the commutator of lengths $k,r$ is a sum of at most $kr$ words of length $k+r-2$, each using exactly one scalar commutation relation, of modulus at most one. The powers of $B$ multiply correctly:
+\[
+ B^{1-k/2} B^{1-r/2}=B^{1-(k+r-2)/2}.
+\]
+In $[K,G]$ the Hamiltonian contribution is controlled by hypothesis. For $[K,d^\dagger d]$ the $\sigma^{-2}$ from $d^\dagger d$ is canceled by $[y,y^\dagger]=\sigma^2$. In $[K,l]$ we obtain first-order words of length $r\ge1$ with coefficients $O(\xi_l B^{(1-r)/2})$: a buffer jump leaves $\sigma$, not $\sigma^{-1}$. Further commutations preserve the respective orders. The length increases by at most a constant per step, so the sum of absolute coefficients, after removing their indicated powers, grows at most as $C^j j!$ at step $j$, by multiplication by $C(1+j)$ at each step.
+
+\textit{Low input and compressed paths.} Choose $\delta_0>0$ so that for $j\le\delta_0B$ the cumulative bandwidth of $j$ factors of $K$ and one of $G$ or $l$ is below $B/4$, including internal factors in $l^\dagger l$. On an input in $(I-Q_{2B/3})F$ the expansion of $\ad_{K_F}^j(A_F)$ thus agrees path by path with the uncompressed one. For $G$ this notation means the above $G_F$ made from the compressed jumps. For a first-order word reserve the rightmost letter for the estimate $D_R(v)$; for second-order forms reserve one letter on each side for $D_R(v)^2$. All intermediate letters cost at most $2\sqrt B$ each. This pays the powers of $B$ in the coefficients and introduces at most another exponential in $j$. For the second-order one-sided estimate, leaving just the rightmost letter costs at most an additional $C\sqrt B$. In a form estimate only the right input need be cut, which cannot increase $D_R$. On the remaining $Q_{2B/3}v$ use the compressed matrices directly: the binomial expansion costs at most $\poly(B)(CB)^j\e^{-b_0 B}\norm v$, by separation from the edge. This includes the error of compressing jumps before multiplication.
+
+\textit{Large orders.} For $j>\delta_0 B$ use $\poly(B)(CB)^j$ in the box. After multiplying by $|t|^j/j!$ the tail is exponentially small for $\e C |t|<\delta_0/2$. The early edge error sums to at most $\poly(B)\exp[-b_0B+C|t|B]$. To retain a genuine $t^2$ factor, use for $j\ge2$, $|t|\le t_0$,
+\[
+ \frac{|t|^j(CB)^j}{j!}\le t^2(CB)^2\frac{(t_0CB)^{j-2}}{(j-2)!}
+\]
+with $t_0$ strictly inside both bounds and $Ct_0<b_0/2$. Shifting the tail index by two does not affect exponential smallness; use one shift for the first-order bound. Polynomial losses including $\sigma^{-1}$ are absorbed. The low-input contributions now sum geometrically, proving (6.2) without an infinite-dimensional exponential series assumption.
+
+\lead{A drift for the exponential}
+Set $E_t=\e^{2tK_F}$. The exact identity
+\[
+ E_t^{-1/2}\LL_F^*(E_t)E_t^{-1/2}=G_F(t)^\dagger+G_F(t)+\sum_l l_F(t)^\dagger l_F(t)
+\]
+has value zero and derivative $2\LL_F^* K_F$ at zero. Since $\norm{l_F v}\le C\xi_l^{-1}D_R(v)$, (6.2) gives a second-order form remainder bounded by $Ct^2(R+1)$. The inverse factor for the buffer cancels. On $P_0$ the first-order term differs from its uncompressed form only by exponentially small edge contributions, by the same path argument. Use (6.1) and then $K_F\le C(R+1)$ to obtain, for fixed sufficiently small $t>0$,
+\begin{equation*}
+ E_t^{-1/2}\LL_F^*(E_t)E_t^{-1/2}\le t(C'-a'K_F)\quad\text{on }P_0,\qquad a'>0 .\tag{6.3}
+\end{equation*}
+No commutation of $K_F$ with $R$ has been used.
+
+\subsection{Resetting leaked jumps}
+Work now in $P_0\HH$, and let $\omega_0$ be a ground state of $K_F$. Use the map
+\begin{align*}
+ \LL_{\rm r}X&=P_0G_FP_0 X+X P_0G_F^\dagger P_0
+ +\sum_l P_0 l_F X l_F^\dagger P_0+\Tr(D_0 X)\omega_0,\\
+ D_0&=\sum_l P_0 l_F^\dagger(I-P_0)l_FP_0 .
+\end{align*}
+The last term is CP and restores exactly the lost trace. The finite CP trace-preserving flow has a stationary state $\omega_B$ by Ces\`aro averaging. A leaked jump had exponential weight at least $\e^{2t\epsilon B}$; its reset weight is the minimum. Since $P_0$ commutes with $E_t$, the no-jump terms produce no cross error in this comparison. Thus $\LL_{\rm r}^*(P_0E_tP_0)\le P_0\LL_F^*(E_t)P_0$. By (6.3) and stationarity,
+\[
+ 0\le\Tr[(C'-a'K_F)\e^{2tK_F}\omega_B],\qquad \Tr\e^{2tK_F}\omega_B\le C'' .
+\]
+For the second inequality split the spectral sum at $(C'+1)/a'$. In fact along any reset trajectory with bounded initial moment the same uniform bound follows from $(C'-a'k)\e^{2tk}\le C''-\e^{2tk}$ and the scalar differential inequality in the evolution time.
+
+For any such state $\omega$ and $A=G_F,l_F$,
+\[
+ \norm{(I-P_0)A\omega^{1/2}}_2\le\e^{-t\epsilon B}\norm{A(t)P_0}\,\norm{\e^{tK_F}\omega^{1/2}}_2 .
+\]
+All missing no-jump and recycling cross terms are bounded in trace norm by products of two Hilbert--Schmidt norms, one of which obeys this estimate. The reset trace itself is the sum of squared leakage norms. Restoring the full polynomial outside $F$ costs at most $\poly(B)\e^{-b_0B}$ by edge separation. Thus $\norm{(\LL-\LL_{\rm r})\omega}_1$ is exponentially small. The residual has both sides supported in $R\le B+O(1)$. On this span the original $W^{1/2}$ after displacement has polynomial norm, because $N_d\le(B+O(1))/\sigma^2$ and conjugation translates each ladder operator. Restoration of the physical time scale also costs only a polynomial. This proves the lemma.\hfill$\square$
+
+\subsection{An explicit choice of exponent}
+The dependence on temperature will enter once, through the sum of rates. For a second-order word list define
+\[
+ |A|_B=\sum_w |A_w|B^{|w|/2-1},\qquad
+ |A|_\#=\sum_w 2^{|w|}|A_w|B^{|w|/2-1} .
+\]
+For first-order lists change the exponent to $(|w|-1)/2$. These are bounds on a specified expansion, not infima over equivalent presentations. For intermediate products we extend the second-order definition to scalars and individual letters. A scalar used as a second-order term can always be expanded as a commutator of two letters.
+
+Suppose the lengths in $K$ and $\ii[H',K]$ are at most five and eight respectively, both $\#$ bounds are at most $L_0\ge16$, (6.1) holds with $a\ge1/L_0$, and the sum of the jump rates is at most $L_0\NN$, $\NN\ge1$. The additive drift constant may depend on the fixed temperature. For $B\le s^2/16$ a common choice for the lemma and \S8.2 is
+\begin{equation*}
+ \epsilon=(32L_0)^{-1},\qquad t=2^{-26}L_0^{-5}/\NN,\qquad
+ b=t\epsilon/2=2^{-32}L_0^{-6}/\NN .\tag{6.4}
+\end{equation*}
+The following bounds record the margins in this choice.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The letter bound $2\sqrt B$ gives $\norm{K_F}\le L_0 B$ and a form bound $L_0(R+1)$. The large-$B$ high-layer gap is at least $B/(6L_0)$, so one can take $w=5$, $C_1=6L_0^2$. The norm decreases by $(1+C_1^{-2})^{-1/2}$ at each of at least $B/16$ steps. Using $\log(1+x)\ge x/2$ on $[0,1]$ leaves $b_0=2^{-16}L_0^{-4}$ after absorbing the dimension. Cut the commutator sum at $B/64$; total bandwidth is below $B/4$ eventually. In the compressed estimates use $(2L_0B)^j$. Both $2L_0 t<b_0/2$ and $2\e L_0 t<1/128$ hold.
+\item Use unit-amplitude jumps and multiply by rates in the final sum. The first $[K,G]$ has $\#$ bound $4L_0^2\NN$ since a number commutator counts letters, also for $d^\dagger d$. The first $[K,l]$ has first-order bound $3L_0\xi_l$. Commuting a length-$r$ word again costs at most $5rL_0/4$, as two letters disappear. The length after step $j$ is at most $8j$. Dividing by $j!$ gives bounds $L_0\NN(16L_0)^j$ and $\xi_l(16L_0)^j$. The factors $2^{|w|}$ already pay for intermediate letters. With $a_t=16L_0t$, the sums from orders one and two cost at most $2a_t$ and $2a_t^2$ times the respective prefactors. In the sandwich, count $G$ and its adjoint, two cross terms with $l_F$ and one squared increment per jump. Including the arbitrarily small edge errors gives at most $2^{15}t^2 L_0^3\NN(R+1)$, below $t(R+1)/(2L_0)$, enough for (6.3).
+\item For initial states we shall use $\norm{K_F\id_{R\le m}F}\le32L_0(m+1)$: two letters cost at most $m+6$ together, the others at most $2\sqrt B$ each. Thus $5\cdot32L_0 t<1$ as required for the series in \S8.2. The factor two between $t\epsilon$ and $b$ leaves room for all fixed polynomial costs, as do the bounds for edge and quadrature tails.
+\end{enumerate}
+Finally,
+\begin{equation*}
+ 2p\big[(n+1)D[c]^*+nD[c^\dagger]^*\big]A
+ =2pD[c]^*A-2pn[c^\dagger,[c,A]] .\tag{6.5}
+\end{equation*}
+The double commutator lowers the length by two. Its contribution for a bounded second-order list is bounded in absolute form by $C n I$ on the box: all $k-2$ remaining letters can be estimated by $2\sqrt B$ against $B^{1-k/2}$. Thus it changes the additive constant, not the coefficient of $R$. The exponential-conjugation remainder used the rate sum linearly, not quadratically. These facts separate an $n$-dependent onset threshold from the $n$-dependence in the guaranteed exponent.
+
+\section[Local energies and resonance]{Local energies, uniform Kerr interpolation and resonance}
+In this section $p>0$ and $s\to\infty$. We first give three constructions to explain the choice of metric. Sections 7.4 and 7.5 then make the constants uniform in the stated parameter ranges. A small $\delta>0$ is chosen before taking $s$ large. Unless otherwise specified errors multiplying $R+1$ are two-sided form estimates on $F$. A word of length $k\ge2$ costs at most $C_k(B+1)^{(k-2)/2}(R+1)$ in this sense, by reserving its two ends as in \S6.
+
+\subsection{Zero Kerr at fixed buffer: averaging on the scale of the amplitude}
+Set $\chi=0$, $\sigma=1$, $B=\delta s$ and write
+\[
+ R=N_c+N_d,\quad J_0=c^\dagger d+d^\dagger c,\quad \omega=2gs,\quad V_3=c^2 d^\dagger+c^{\dagger2}d .
+\]
+Apart from the constant $2pn$, the drift is
+\[
+ F_*=\LL^*R-2pn=-2pN_c-2qN_d+p(c^{\dagger2}+c^2)+\ii g[V_3,R].
+\]
+Average under $\e^{\ii tJ_0}(\cdot)\e^{-\ii tJ_0}$ over $2\pi$ and denote this operation by $\mathcal A$. In the modes $(c\pm d)/\sqrt2$ the two frequencies are $\pm1$, so cubic words have no zero frequency. Directly,
+\[
+ \mathcal A F_*=-(p+q)R+\tfrac p2(c^{\dagger2}+c^2-d^{\dagger2}-d^2)\le-qR+p,
+\]
+by $\pm(c^{\dagger2}+c^2)\le2N_c+1$ and the analogous buffer inequality. Decompose $F_*=\sum_k F_k$, $[J_0,F_k]=k F_k$, and put
+\[
+ S=\sum_{k\ne0}\ii F_k/k=S^\dagger,\qquad \ii[J_0,S]=\mathcal A F_*-F_*,\qquad K=R+S/\omega .
+\]
+The correction is $O((1+\sqrt B)/s)(R+1)$. In the drift of $K$ the remainder beyond $2pn+\mathcal A F_*$ is $(\LL^*-\ii\omega[J_0,\cdot])S/\omega$. Its terms have length at most four and coefficients $O(1/s)$, giving $O((1+B)/s)(R+1)$. Choose $\delta$ small. The unsuppressed cubic in $\ii[H',K]$ itself has also canceled, and its remaining quartics have coefficients $O(1/s)=O(1/B)$. This verifies the reset hypotheses, without taking a small-$p$ limit.
+
+\lead{The resonant quartic}
+On a quadratic-size box this fourth-order error need not be small. The highest-degree classical symbols identify the obstruction. Use $u=(c+d)/\sqrt2$, $v=(c-d)/\sqrt2$ now as complex amplitudes, and define
+\[
+ J=|u|^2-|v|^2,\quad N=|u|^2+|v|^2,\quad T_2=uv+\bar u\bar v,\quad V_2=\ii(uv-\bar u\bar v).
+\]
+With $[f,g]_c=\sum_{z=u,v}(f_zg_{\bar z}-f_{\bar z}g_z)$, write the symbol of $2\sqrt2 V_3$ as $\sum W_k$ with $[J,W_k]_c=kW_k$. Expansion gives
+\begin{align*}
+ W_1&=\bar u(|u|^2-2|v|^2)+v(2|u|^2-|v|^2),\\
+ W_3&=\bar u v^2-\bar u^2 v,\qquad W_{-k}=\overline{W_k}\quad(k=1,3).
+\end{align*}
+Differentiating the two pairs yields
+\begin{equation*}
+ [W_1,W_{-1}]_c+\tfrac13[W_3,W_{-3}]_c=\tfrac43 J(N-5T_2).\tag{7.1}
+\end{equation*}
+More explicitly, the brackets for the first and third harmonics before weighting are $J(N-6T_2)$ and $J(N-2T_2)$, respectively. Pairing opposite frequencies in the half-commutator of the cubic with its homological inverse produces precisely the weights $1$ and $1/3$. The transport derivation in \S7.6 fixes the overall sign.
+
+After removing the cubic from $J+\varepsilon\sum W_k$, a formal conserved quantity starting with a quadratic and correct through degree four must have that quadratic commuting both with $J$ and with (7.1): the average of the bracket of $J$ with any fourth-order correction vanishes. The real quadratics commuting with $J$ are $Q_2=aN+bJ+cT_2+dV_2$. But
+\[
+ \ii[Q_2,J(N-5T_2)]_c=2J[(5a+c)V_2+d(5N-T_2)].
+\]
+Hence $d=0$ and $c=-5a$, precluding positivity on $|u|=|v|$ as the phase varies. This computation alone rules out only this formal conservation strategy. Section 7.6 replaces it by a statement about arbitrary uniformly equivalent matrices.
+
+\subsection{Fixed nonzero Kerr: an anisotropic energy}
+For fixed $\chi\ne0$ and fixed buffer let $B=\delta s^2$, $y=d/s$, $Y=y^\dagger y$, $R=N_c+Y$. Here the buffer displacement can itself be of order $s^2$. Write $h_s=H'/s^2$; this is an energy normalization, not a change of evolution time. Then
+\begin{align*}
+ h_2&=4\chi N_c+2g(c^\dagger y+y^\dagger c)+\Delta Y,\\
+ h_s&=h_2+\frac{2\chi}{s}(c^{\dagger2}c+c^\dagger c^2)+\frac g s(c^2y^\dagger+c^{\dagger2}y)
+        +\frac\chi{s^2}c^{\dagger2}c^2+\frac{\ii p}{2s^2}(c^{\dagger2}-c^2).
+\end{align*}
+Define
+\begin{align*}
+ \ell&=g/(2\chi),& f&=c+\ell y,& \mu&=1+\ell^2-\Delta/(4\chi),\\
+ z&=-\frac{(p-q)\ell+2\ii g\mu}{4\ii\chi},& Z&=z f^\dagger y+\bar z y^\dagger f,&
+ K&=\frac{h_s}{4\chi}+\mu Y+\frac Z{s^2} .
+\end{align*}
+The leading part $K_2=f^\dagger f+Y$ is comparable to $R$ by an invertible linear change. The rest is bounded by $C(\sqrt\delta+\delta+s^{-2})(R+1)$. Including the \emph{full} $h_s/(4\chi)$, rather than just its quadratic part, makes its Hamiltonian commutator zero. Thus
+\[
+ \ii[H',K]=\ii\mu s^2[h_s,Y]+\ii[h_s,Z] .
+\]
+Each commutation with $Y$ pays $[y,y^\dagger]=s^{-2}$, and the last commutator has no large prefactor. The list is second-order controlled. The order-one quadratic terms, with $\mathcal D$ denoting the dissipative part, are
+\begin{align*}
+ \mathcal D^*K_2&=-2p f^\dagger f-2qY+2pn+(p-q)\ell(f^\dagger y+y^\dagger f),\\
+ \ii\mu s^2[h_2,Y]&=2\ii g\mu(f^\dagger y-y^\dagger f),\\
+ \ii[h_2,Z]&=4\ii\chi(z f^\dagger y-\bar z y^\dagger f)+O(s^{-2})(R+1).
+\end{align*}
+Only slow commutations enter the last error. The choice of $z$ cancels both cross coefficients. The dissipators do not raise length, by $D[l]^*A=(l^\dagger[A,l]+[l^\dagger,A]l)/2$; for the buffer the scaling factors cancel. If put in normal order, $D[c^\dagger]^*$ on the pure signal cubic in $h_s$ also produces $(4\chi/s)(c^\dagger+c)$, multiplied by $2pn/(4\chi)$ in the drift of $K$. Its form costs $O_n(s^{-1})(R+1)$, harmless for fixed $\delta$ and large $s$. Thus (6.1) follows from $p,q>0$ and comparability of $K_2$ and $R$. In this box $N_d$ can be of order $s^4$, explaining the importance of $\xi_d$ in (6.2). The constants here deteriorate as $\chi\to0$.
+
+\subsection{A compact coupling-ratio window}
+Let $0<\rho_-\le\rho\le\rho_+<\infty$, $|\Delta|/\kb\le D_*$, with $\chi$ fixed. Now $\kb=\kappa_2\alpha^2/(4\rho^2)$, $s\asymp\alpha$ and $2gs/\kb$ stays away from zero. Divide the generator by $\kb$, set $\sigma=1$ and $B=\delta s^2$. In the annihilation column $v=(c,d)^T$ the leading passive drift is
+\[
+ A=-\frac{\ii}{\kb}\begin{pmatrix}4\chi s^2&2gs\\2gs&\Delta\end{pmatrix}-\diag(0,1/2).
+\]
+Its family has compact Hurwitz closure: an imaginary-axis eigenvector would have zero buffer component and hence zero signal component. Consequently
+\[
+ D=\int_0^\infty \e^{A^\dagger t}\e^{At}\dd t,\qquad A^\dagger D+DA=-I,
+ \qquad K=v^\dagger Dv
+\]
+gives a uniformly positive bounded matrix and a quadratic energy with leading drift $-R$. Uniformity follows also by continuity of the inverse Lyapunov map on this compact family. The other quadratic and thermal terms are $O_n(\kb^{-1})(R+1)$; cubics and quartics have coefficients $O(1/s)$ and $O(1/s^2)$ and cost $C(\sqrt\delta+\delta)(R+1)$. Restoring physical time costs only a polynomial. This construction does not extend uniformly to $\rho\to\infty$.
+
+\subsection{Explicit constants for the compact window}
+Write $d_*=\Delta/\kb$, $U_+=1+(4D_*+2)|\chi|/\kappa_2$ and $U_-=(1+4D_*^2)^{-1/2}$. Minimizing $|1-4d_*\chi/\kappa_2+2\ii\chi/\kappa_2|$ over real $\chi$ gives $U_-\le |U|\le U_+$. The branch equation with bounded $V_0$ implies, for sufficiently large $\alpha$,
+\begin{align*}
+ (2U_+)^{-1}&\le s^2/\alpha^2\le 2/U_-,&
+ |h|&=|4\chi s^2/\kb|\le h_+=32|\chi|\rho_+^2/(\kappa_2 U_-),\\
+ w_-&=2\rho_-/\sqrt{2U_+}\le w=2gs/\kb,&
+ w&\le w_+=2\rho_+\sqrt{2/U_-} .
+\end{align*}
+With $h=4\chi s^2/\kb$ now signed and dimensionless, direct substitution solves the equation above:
+\[
+ D=\begin{pmatrix}2+((h-d_*)^2+1/4)/w^2 &(h-d_*-\ii/2)/w\\
+ (h-d_*+\ii/2)/w &2\end{pmatrix},\qquad I\le D\le D_0 I,
+\]
+where $D_0=4+((h_++D_*)^2+1/4)/w_-^2$. Indeed $\det(D-I)=1$, and the trace bounds the top eigenvalue. Take
+\begin{equation*}
+ L_\rho=2^{12}D_0(1+h_++D_*+2w_+),\quad
+ B=s^2/L_\rho^2,\quad L_0=L_\rho,\quad\NN=1 .\tag{7.2}
+\end{equation*}
+For clarity, $|K|_\#\le16D_0$ and the passive Hamiltonian has $\#$ bound $4(h_++D_*+2w_+)$. The two nonlinear degrees together have bound $8(w_++h_+)\sqrt B/s+4h_+ B/s^2$ by (5.1) in these time units. A commutator costs at most the product of the two word lengths divided by four in the $\#$ estimates. Thus the nonlinear drift costs less than $(R+1)/4$ and the whole Hamiltonian commutator is within $L_\rho$. Since $p(2n+1)/\kb\to0$, the remaining drift costs less than $(R+1)/4$ eventually, and the rate sum is eventually below two. Formula (6.4) therefore gives an exponent independent of the fixed $n$. The onset may depend on $n$; no arbitrary joint growth in $n,\alpha$ is allowed here.
+
+\subsection{Uniform passage through zero Kerr strength at fixed buffer}
+Fix $p,q,g>0$, $\Delta$ and $\chi_m>0$. We now construct the energies that, with \S8, give
+\begin{equation*}
+ 0<\Gbit\le C\exp\!\left[-c_*\frac{\alpha+|\chi|\alpha^2}{2n+1}\right],\qquad |\chi|\le\chi_m .\tag{7.3}
+\end{equation*}
+The point of uniformity is that $\chi$ may pass through zero along the sequence of drives. We do not claim that the optimal suppression coefficient is linear in $|\chi|$. In the fixed frequency unit take
+\begin{align*}
+ P_*&=1+p+q+p^{-1}+q^{-1}+g+g^{-1}+|\Delta|+\chi_m,\\
+ D&=2P_*,\qquad A=D^{64},\qquad\sigma_0=D^{-8},\qquad L_0=A^2,\qquad\NN=2n+1 .
+\end{align*}
+Here $D$ is a scalar, $D\ge14$. Use physical time and choose
+\begin{equation*}
+ B=A^{-8}\begin{cases}
+ s,&2|\chi|s<g/\sigma_0\quad\text{(Zone I)},\\[2pt]
+ s^2/(1+G),\quad G=g^2/|\chi|,&2|\chi|s\ge g/\sigma_0\quad\text{(Zone II)}.
+ \end{cases}\tag{7.4}
+\end{equation*}
+Both choices are of order $s$ at the crossover. All small remainders below are uniform in the indicated zone, for fixed $n$.
+
+\lead{Zone I: keep the potentially resonant pair}
+Take $\sigma=1$. The fast quadratic is $s$ times the number form of the real symmetric matrix
+\[
+ \begin{pmatrix}4\chi s&2g\\2g&0\end{pmatrix}.
+\]
+Diagonalize by a real orthogonal change $c=\sum u_j x_j$, $d=\sum v_j x_j$, and denote the result by $sJ_f=s\sum\lambda_j N_j$, $N_j=x_j^\dagger x_j$. The two eigenvalues have opposite signs. The trace bound in this zone and determinant $-4g^2$ give $D^{-12}\le|\lambda_j|\le D^{10}$, and $2g u_j=\lambda_j v_j$ gives $|v_j|\ge D^{-12}$. In $\LL^*R-2pn$ retain just
+\[
+ F_{\rm keep}=-2\sum_j(pu_j^2+qv_j^2)N_j+2p u_1u_2(x_1x_2+x_1^\dagger x_2^\dagger)
+ \le p-2qD^{-24}R .
+\]
+Indeed use positivity of $(u_1x_1-u_2x_2^\dagger)^\dagger(u_1x_1-u_2x_2^\dagger)$ and its index interchange, so the additive cost is at most $2p\min(u_1^2,u_2^2)\le p$. The omitted quadratic terms consist of off-diagonal number terms and single-mode pairs. Every cubic has two creations and one annihilation or the reverse. Their frequencies under $J_f$ are single-mode frequencies or $2\lambda_i-\lambda_j$ ($i\ne j$), up to sign. All omitted frequencies have modulus at least $D^{-12}$. In particular we never divide by $\lambda_1+\lambda_2$.
+
+If $F_k$ are the omitted components with $[J_f,F_k]=kF_k$, take $S=\sum\ii F_k/k$ and $K=R+S/s$. Then $\ii[J_f,S]=F_{\rm keep}-(\LL^*R-2pn)$. Here and below the list estimates are for the canceled expressions; estimating two large terms independently before cancellation would fail.
+
+For the coefficient bounds, the cubic coefficients in (5.1) have absolute sum at most $D^{11}$, and the quartic at most $D^{10}/s$ by the zone inequality. The change of basis has row sums at most two. The frequency inverse costs at most $D^{12}$. In particular the absolute coefficient sum of $S$ in the $x$ variables is at most $D^{26}$ (bound the quadratic input by $4(p+q)$ and the cubic by $D^{11}$ before rotation). Returning $S/s$ to $(c,d)$ costs at most $2^3=8$ in $|\cdot|_B$; the same row-sum bound for a list of length at most five costs at most $2^5$ in $|\cdot|_\#$. In particular the length factor converting $|\cdot|_B$ to $|\cdot|_\#$ in all the remaining commutators is at most $2^5$. The returned bare sum for $S$ is at most $D^{27}$, and
+\[
+ |S/s|_B\le D^{27}(1+\sqrt B)/s=o(1).
+\]
+A commutator in $|\cdot|_B$ costs at most the product of the lengths. The cubic and quartic commutators with the correction therefore cost, respectively,
+\[
+ 9D^{38}(\sqrt B+B)/s,\qquad 12D^{37}B(1+\sqrt B)/s^2 .
+\]
+The slow quadratic commutator is $o(1)$. By $B/s=A^{-8}$ these bounds, even after the length factors, leave the negative $R$ coefficient above. In $\ii[H',K]$ the unsuppressed cubic cancels by the homological equation, leaving a bounded quadratic plus these remainders. The zero-temperature loss on a word of length $k$ costs at most $k(p+q)$ in the same list norm by the single-commutator formula of \S7.2. Apply (6.5) to the heat term. Thus the hypotheses of (6.4) hold in Zone I.
+
+\lead{Zone II: rotate fast and slow variables}
+In this construction alone use $W$ for the signed fast frequency, not the global trace weight. Put
+\[
+ W=4\chi s^2,\quad \sigma=\frac{g}{2|\chi|s}\le\sigma_0,\quad e=\sgn\chi,\quad
+ y=\sigma d,\quad d_0=\chi\Delta/g^2,\quad |W|\sigma^2=G .
+\]
+In $(c,d)$ the passive matrix divided by $W$ is
+$\left(\begin{smallmatrix}1&e\sigma\\e\sigma&d_0\sigma^2\end{smallmatrix}\right)$. A real rotation followed by scaling of the slow mode gives
+\[
+ h=Cc+S d,\quad z=\sigma(-S c+C d),\quad C^2+S^2=1,\quad C>0,\quad Y=z^\dagger z .
+\]
+The resulting number form is $U_0=\lambda h^\dagger h+\nu Y$, with
+\[
+ 9/10\le\lambda\le11/10,\qquad |S|\le2\sigma,\qquad\nu=(d_0-1)/\lambda .
+\]
+Indeed $|d_0|\le D^4$ and $\sigma\le D^{-8}$; the eigenvalue near one follows by a row-sum perturbation bound, the second row gives the bound on $S$, and the determinant gives $\nu$. Now $[h,h^\dagger]=1$, $[z,z^\dagger]=\sigma^2$ and the modes commute with each other. The transformations between $(c,y)$ and $(h,z)$ and their inverses have absolute row sums at most three, as $c=Ch-(S/\sigma)z$ and $y=\sigma S h+C z$.
+
+In this paragraph $U=H'/W$ and $V$ denotes its nonlinear part. Write
+\begin{align*}
+ U&=U_0+V+H_p/W,\qquad V=V_3/s+V_4/s^2,\qquad H_p=\tfrac{\ii p}2(c^{\dagger2}-c^2),\\
+ V_3&=\tfrac12(c^{\dagger2}c+c^\dagger c^2)+\tfrac e2(c^2 y^\dagger+c^{\dagger2}y),\qquad V_4=\tfrac14c^{\dagger2}c^2 .
+\end{align*}
+Start with $U+\mu Y$, $\mu=1-\nu$. The principal energy $K_2=\lambda h^\dagger h+Y$ is at least $R/32$ by the inverse change of variables. For $p_h=pC^2+qS^2$, $q_l=pS^2+qC^2$, $b_d=(q-p)CS/\sigma$, the zero-temperature dissipation on $K_2$ is
+\[
+ -2p_h\lambda h^\dagger h-2q_lY-b_d(\lambda+\sigma^2)(h^\dagger z+z^\dagger h).
+\]
+This follows by applying the loss drift $(-pc,-qd)$ to each factor of the normally ordered number form. Add
+\[
+ K_d=k h^\dagger z+\bar k z^\dagger h,\qquad
+ k=\frac{b_d(\lambda+\sigma^2)}{\ii W(\lambda-\nu\sigma^2)} .
+\]
+The denominator gap $|\lambda-\nu\sigma^2|$ stays above $1/2$; $\ii[WU_0,K_d]$ cancels the off-diagonal dissipation exactly.
+
+\lead{Why the cubic correction must contain the full energy}
+The term $\mu W[V_3,Y]/s$ still costs $O(G\sqrt B/s)$ in $|\cdot|_B$. This is not uniformly small in (7.4). If $G\le4(1+|\Delta|)$, estimate it directly and put $J_3=0$. Otherwise $|d_0|<1/4$ and $|\nu|\ge1/2$. Write $V_3$ normally ordered in $h,z$, first interchanging different-mode letters in $c,y$. For each word $v$ let $a_v,b_v$ count creations minus annihilations in the two modes and let $v_0$ be its coefficient. The bare correction is
+\begin{equation*}
+ J^0=\sum_v j_v v,\qquad j_v=\frac{\mu\sigma^2 b_v v_0}{s(\lambda a_v+\nu\sigma^2 b_v)},\qquad
+ [U_0,J^0]=-\mu[V_3,Y]/s .\tag{7.5}
+\end{equation*}
+For $a_v\ne0$ the frequency denominator in parentheses has modulus at least $1/2$. When $a_v=0$ necessarily $b_v\ne0$, but $j_v$ then loses the small $\sigma^2$ factor. A pure $z$ word is safe because a commutation through it must use the slow relation. The unsafe terms are $h^\dagger h z$ and $h^\dagger h z^\dagger$: an ensuing commutator with $WV$ could cost $|W|B/s^2$. Make just the following replacement in $J^0$:
+\begin{equation*}
+ h^\dagger h Z\quad\longmapsto\quad\frac{\{U-\nu Y,Z\}}{2\lambda},\qquad Z=z,\ z^\dagger .\tag{7.6}
+\end{equation*}
+Call the result $J_3$ and set $K=U+\mu Y+K_d+J_3$. Keeping the product order, $J_3$ is symmetric and of length at most five. At $U=U_0$ the replacement reduces to the old word. For the full $U$ one has
+\[
+ [U,\{U-\nu Y,Z\}]=-\nu\{[U,Y],Z\}+\{U-\nu Y,[U,Z]\} .
+\]
+Every commutator on the right pays $\sigma^2$. In particular the uncontrolled fast commutator has disappeared, with no assumption that $G\sigma^2$ tends to zero.
+
+\lead{Size of the Zone II errors}
+Set $x=\sqrt B/s=A^{-4}/\sqrt{1+G}$ and $w=|W|^{-1}=O(1/s)$. First estimate $|\cdot|_B$ in $(h,z)$. The raw coefficient sums of $V_3,V_4$ are at most $54,81/4$ by the row-sum bound. Hence
+\[
+ |V|_B\le80x,\quad |H_p|_B\le9p,\quad |K_d|_B\le20(p+q)w,\quad |U_0|_B+|\mu|\le8D^4 .
+\]
+When (7.5) is active $|\nu|\le2$, $|\mu|\le3$, so $|J^0|_B\le10^3 x$, with the additional factor $\sigma^2$ on the $a_v\ne0$ part. Direct multiplication of two lists costs at most $B$ times the product of their bounds, whereas the commutator costs at most the product of lengths instead of $B$. In the second-order convention $|Z|_B=B^{-1/2}$. These rules give
+\begin{align*}
+ |J_3-J^0|_B&\le D^{10}x(x+w),\\
+ |[U,J_3]-[U_0,J^0]|_B&\le D^{14}\sigma^2 x(x+w).
+\end{align*}
+Here are details of the second inequality. Put $E=U-U_0$, so $|E|_B\le80x+9pw$. The difference of the replaced word and its old value is $\{E,Z\}/(2\lambda)$. In the commutator identity subtract its value at $U_0$; the three resulting anticommutators, before the factor $1/(2\lambda)$, are
+\[
+ -\nu\{[E,Y],Z\},\qquad \{E,[U,Z]\},\qquad \{U_0-\nu Y,[E,Z]\} .
+\]
+Use $|[E,Z]|_B\le4\sigma^2 B^{-1/2}|E|_B$, $|[E,Y]|_B\le8\sigma^2|E|_B$, and the same single-letter estimate with $U$ in place of $E$. Multiply by $\sum|j_v|\le10^3/s$. Unreplaced words carry either a small coefficient or only slow letters. This proves both estimates without normal ordering any of the anticommutator products.
+
+Returning to $(c,y)$ costs at most three per letter and the $\#$ conversion another two. Thus $6^8$ covers even the length-seven commutators in $\ii[H',K]$ (a quartic against a quintic); $|K-K_2|_\#$ requires only $6^5$. Apart from the cancellation term $\ii[WU_0,K_d]$, the remaining Hamiltonian commutator has $\#$ bound
+\begin{equation*}
+ 10^4 p|\mu|\sigma^2+D^{28}\big[(1+G)x^2+x+w\big].\tag{7.7}
+\end{equation*}
+For the first term, $[c,z^\dagger]=-\sigma S$ gives directly
+\[
+ \ii\mu[H_p,Y]=p\mu\sigma^2S^2(c^{\dagger2}+c^2)-p\mu\sigma SC(cy+y^\dagger c^\dagger).
+\]
+In a quadrature expansion $c^{\dagger2}+c^2=(c+c^\dagger)^2-2cc^\dagger+I$, the length-zero term is $+p\mu\sigma^2 S^2 I$. Even counting it separately as $I=cc^\dagger-c^\dagger c$ costs at most $32p|\mu|\sigma^4$ in $|\cdot|_\#$, since $|S|\le2\sigma$. It cancels on normal ordering; it is not an extra scalar in the displayed two-letter expression.
+
+The other terms in (7.7) are the quartic $\mu W[V_4,Y]/s^2$, the commutator $[WV+H_p,K_d]$, and the error after (7.5) multiplied by $|W|$. Their respective sizes before fixed coefficient factors are $Gx^2$, $x+w$, and $Gx(x+w)$; use $Gw=\sigma^2$. If (7.5) is inactive the additional $Gx$ is bounded by $4(1+|\Delta|)x$. In particular the uncontrolled $Gx$ is replaced, when needed, by an error of order $Gx^2+\sigma^2x$. The list estimates give $|K-K_2|_\#\le D^{20}(x+w)$; the zero-temperature dissipative remainder is bounded by $5(p+q)D^{20}(x+w)$. Heat contributes only an additive form constant by (6.5).
+
+Since $D\ge14$, $|\mu|\le4D^4$, $\sigma\le D^{-8}$ and $(1+G)x^2=A^{-8}$, the sum of (7.7) and the zero-temperature dissipative error is eventually less than $\min(1,p,q)/64$. The diagonal drift is at most $-2\min(p,q)K_2$. Together with $K_2\ge R/32$ this proves (6.1) with the required margin. The two canceled cross terms separately have bounded quadratic lists well within $L_0$, as does $K_2$. Both zones meet (6.4), with uniformly polynomial bounds on $\sigma^{-1}$, the displacements and the change between $B$ and $\alpha$.
+
+\lead{Common exponents}
+In Zone I use $|\chi|s<g/(2\sigma_0)$; in Zone II use $B=A^{-8}|\chi|s^2/(|\chi|+g^2)$ and $|\chi|s\ge g/(2\sigma_0)$. In both cases
+\[
+ B\ge A^{-8}D^{-12}(s+|\chi|s^2),\qquad
+ s^2\ge\alpha^2/(2U_m),\qquad U_m=1+\chi_m|q+\ii\Delta|/g^2,
+\]
+where the second inequality follows from the branch equation for large $\alpha$. Inserting these estimates or (7.2) in the $\e^{-bB/4}$ bound proved in \S8.1 gives the choices
+\begin{equation*}
+ c_*=2^{-35}L_0^{-6}A^{-8}D^{-12}/U_m,\qquad
+ c_\rho=2^{-35}L_\rho^{-8}/U_+ .\tag{7.8}
+\end{equation*}
+Only the fixed-buffer exponent is divided by $2n+1$. The constants witness positivity, not a fitted action. For example, $|\chi|\asymp\alpha^{-\xi}$, $0<\xi<1$, gives power $2-\xi$ in the guaranteed exponent. It would be incorrect to infer this power at $\chi\equiv0$.
+
+\subsection{Transient amplification and the single-box obstruction}
+In this subsection the buffer is fixed, $\chi=0$, $R=N_c+N_d$, and $\LL$ is the unscaled displaced generator. We use positive coherent mixtures to test even a nonpolynomial choice of energy. Write $s\ll E\ll s^2$ to mean $s/E\to0$ and $E/s^2\to0$.
+
+\begin{amplify}
+For every such intermediate scale $E$ and every fixed $M_0>1$, there are initial mixed states supported in $R\le2E$ for which the probability of $R\ge M_0 E$ is $1-o(1)$ at a physical time $O_{M_0}(s/E)=o(1)$. The initial states are already far from the displaced vacuum. This is not a lower bound on the probability of reaching their annulus from a coherent branch.
+\end{amplify}
+
+\lead{Scaling the exact equation on mixtures}
+In the two modes of \S7.1 use complex amplitudes $z=(u,v)$ and let $P_E(z)$ be the normalized coherent projector at $\sqrt E\,z$. Define
+\[
+ \mathcal C_E(f)=\int_{\mathbb C^2} f(z)P_E(z)\dd^4 z,\qquad
+ W_c=\sum_{k=\pm1,\pm3}W_k,\qquad D_h f=-\ii[h,f]_c .
+\]
+The map is positive with $\norm{\mathcal C_E(f)}_1\le\norm f_{L^1}$. Set
+\[
+ \varepsilon=\frac{\sqrt E}{4\sqrt2\,s},\qquad \Lambda=2gs\varepsilon^2=\frac{gE}{16s},\qquad \tau=\Lambda t .
+\]
+The fast part of (5.1) has normal symbol $\Lambda E(\varepsilon^{-2}J+\varepsilon^{-1}W_c)$. For smooth densities with support in a fixed compact set and uniformly bounded derivatives,
+\begin{equation*}
+\begin{aligned}
+ \Lambda^{-1}\LL\mathcal C_E(f)&=\mathcal C_E\big((\varepsilon^{-2}D_J+\varepsilon^{-1}D_{W_c})f+r_E\big),\\
+ \norm{r_E}_{L^1}&\le C\big((E\varepsilon)^{-1}+\Lambda^{-1}\big)=o(1).
+\end{aligned}\tag{7.9}
+\end{equation*}
+Indeed, for a mode divided by $\sqrt E$, the left and right actions on the mixture density are
+\[
+ \begin{array}{c|cc}
+ &\text{left multiplication}&\text{right multiplication}\\\hline
+ \text{annihilation}&z_j&z_j-E^{-1}\partial_{\bar z_j}\\
+ \text{creation}&\bar z_j-E^{-1}\partial_{z_j}&\bar z_j
+ \end{array}
+\]
+by differentiating the normalized projector and integrating by parts. Right multiplication composes in reverse order. In a normally ordered commutator the zeroth-order terms cancel. At first order the derivatives on the coefficients cancel between the two sides and the derivatives on $f$ give $D_h f$ after multiplication by $-\ii E$. For $J$ there is no higher-order term. A cubic leaves a term with two powers of $E^{-1}$ before that multiplication, hence $O((E\varepsilon)^{-1})$ in (7.9). In the slow quadratic Hamiltonian and linear-jump dissipators the order-$E$ terms also cancel and the remaining differential operators have bounded coefficients on the given compact set, before division by $\Lambda$. The error is supported there. The projector depends smoothly on $z$ in every moment norm on compact sets, so integration, differentiation and application of the generator are justified by \S2.
+
+\lead{A positive transport approximation}
+The identity $[D_a,D_b]=D_{-\ii[a,b]_c}$ and the real polynomial $G_1=-\ii\sum_{k\ne0} W_k/k$ give $[D_J,D_{G_1}]=-D_{W_c}$. Conjugate the fast differential operator on the left by $\e^{-\varepsilon D_{G_1}}$ and on the right by its inverse. The order $\varepsilon^{-1}$ disappears; the order-one term is $[D_{W_c},D_{G_1}]/2$. Its Hamiltonian is $-\ii[W_c,G_1]_c/2$, whose average selects the opposite-frequency pairs. By (7.1) the average operator is $D_Q$ with
+\[
+ Q=\tfrac43 J(N-5T_2).
+\]
+Subtract $Q$ from the order-one Hamiltonian and use the same nonzero-frequency division on the difference to obtain $G_2$; the second conjugation uses $\varepsilon^2 D_{G_2}$. Thus, if $\partial_\tau f_0=D_Q f_0$ and $D_J f_0=0$, the density
+\begin{align*}
+ f_\varepsilon&=\e^{\varepsilon D_{G_1}}\e^{\varepsilon^2D_{G_2}}f_0,\\
+ \partial_\tau f_\varepsilon-(\varepsilon^{-2}D_J+\varepsilon^{-1}D_{W_c})f_\varepsilon&=O_{L^1}(\varepsilon)
+\end{align*}
+remains positive with the same mass. The exponentials here are transports by volume-preserving Hamiltonian flows. To make the computation local, first fix a bounded $\tau$ window and a compact set containing the transported supports and their $J$ rotations. Cut off $G_1,G_2$ smoothly outside a larger ball. The small transports stay where the cutoff is one. Taylor's formula for the first conjugation through second order on the $\varepsilon^{-2}$ term, through first order on the $\varepsilon^{-1}$ term, and through first order in $\varepsilon^2$ for the second conjugation gives the claimed error. Integral remainders are bounded by finitely many derivatives of the flows and densities on that ball. There is no assumption of convergence of a formal normal-form series.
+
+\lead{An expanding orbit of densities}
+The point flow corresponding to $D_Q$ has $\dot F=\ii[Q,F]_c$, with dot denoting $\tau$ differentiation. Writing $a_*=4/3$, one obtains
+\begin{align*}
+ \dot J&=0,& \dot N&=-10a_* J V_2,\\
+ \dot V_2&=2a_*J(T_2-5N),&\ddot N&=20a_*^2J^2(5N-T_2).
+\end{align*}
+Since $|T_2|,|V_2|\le N$ and $J$ is constant, finite-time trajectories are bounded. Choose a smooth probability density compactly supported in $1<N<3/2$, $J>1/2$, $V_2<0$, invariant under the rotations generated by $J$. Such densities exist by averaging a bump there, since all three conditions are invariant under these rotations. The transport by $Q$ preserves this invariance because $[J,Q]_c=0$. Initially $\dot N>0$ and $\ddot N\ge80a_*^2 J^2 N$, so the entire support reaches $N>2M_0$ at some fixed $\tau_0$. The two small transports change the coordinates by $O(\varepsilon)$ uniformly along this compact family.
+
+By (7.9), $\omega(\tau)=\mathcal C_E(f_\varepsilon(\tau))$ is a state satisfying
+\[
+ \partial_\tau\omega-\Lambda^{-1}\LL\omega=\mathcal C_E(g_E),\qquad
+ \sup_{0\le\tau\le\tau_0}\norm{g_E}_{L^1}=o(1)
+\]
+with the errors supported in a fixed compact set. Duhamel and trace contractivity give a uniform $o(1)$ trace-distance error from the exact evolution. On each coherent product the total-number distribution is Poisson with mean $EN$; its moment generating function is $\exp[EN(\e^t-1)]$. Thus the initial probability above $2E$ and the final probability below $M_0 E$ are exponentially small for the trial states. Cutting and renormalizing the initial state at $2E$ changes it by $o(1)$ in trace norm by the off-diagonal block bound. This proves the transient assertion at $t=\tau_0/\Lambda$.\hfill$\square$
+
+\lead{Proof of Theorem C}
+Suppose $B/s\to\infty$. There are no fixed $a,C>0$ and self-adjoint matrices $K_B$ on $R\le B$ satisfying
+\begin{equation*}
+ \begin{aligned}
+ aR-C&\le K_B\le C(R+1)&&\text{on }R\le B,\\
+ \LL^*K_B&\le C(R+1)&&\text{on }R\le B-10 .
+ \end{aligned}\tag{7.10}
+\end{equation*}
+Use zero extension for the second pairing. To see the order of quantifiers, given the putative uniform $a,C$, first fix $M_0>\max(1,4C/a)$. Next choose $\tau_0$ and a finite bound $R_{\max}$ for $N$ on the compact transport region including error supports. Only then let $s\to\infty$ with $s\ll E\ll\min(B,s^2)$, for example $E=\sqrt{s\min(B,s^2)}$.
+
+Put $F'=\id_{R\le B-10}$ and pair $F'\omega(\tau)F'$ with $K_B$. Replacing $F'\LL\omega F'$ by $\LL(F'\omega F')$ costs $\poly(B)\e^{-cB}$ in this pairing. Indeed the Poisson means are at most $R_{\max}E=o(B)$, and the same tail estimate with a polynomial prefactor holds after a bounded number of ladder operations. Also $s\le B$ eventually and $\norm{K_B}=O(B)$. The density error $\mathcal C_E(g_E)$ costs $o(E)$, not merely $o(B)$: for each projector the absolute pairing with $F'K_B F'$ is at most $C'(1+EN)$ by both form bounds. Using the second line of (7.10) and integrating, the increase of the pairing is at most $O(E/\Lambda)+o(E)=o(E)$. Its initial value is at most $2CE+O(1)$ and its final value at least $a M_0 E-O(1)$, a contradiction. The last estimates follow directly from the means on the initial and final supports and the exponentially small discarded tails.
+
+The obstruction includes higher-order and nonpolynomial energies and squeezed coordinates of uniformly bounded condition number. It does not rule out anisotropies of diverging condition number, multiple barriers or a construction not based on local number control. Most importantly it neither supplies the probability of entering the annulus nor determines the branch to which the state subsequently returns.
+
+\section[Slow spectrum and logical readout]{From long survival to a visible spectral cluster}
+An exponentially small residual places zero in a pseudospectrum. It does not, for an arbitrary nonnormal generator, force an eigenvalue nearby. The global moment bound supplies the missing information: the noncontracting part of one resolvent average factors through a space of only polynomial dimension. We first use that fact for powers, and then for an entire Riesz projection, without bounding individual eigenvector condition numbers.
+
+\subsection{A power estimate and the rightmost odd eigenvalue}
+Return to the global weight $W$ and operator $T$ of \S3.1. Use $B$ from (7.2) or (7.4) and $b$ from (6.4). Map a stationary reset state to the positive branch, denoting the result by $\omega_+$, and set $\omega_-=P\omega_+P$. Both have residual bounded by $C\e^{-bB}$ in $\norm{\cdot}_W$. For the signal quadrature
+\[
+ X_\phi=(\e^{-\ii\phi}a+\e^{\ii\phi}a^\dagger)/2
+\]
+the positive-branch second moment about $s$ is at most $B+1$, since $N_c\le B$ there. The reflected branch has the same bound about $-s$. Measuring the sign gives error probabilities at most $(B+1)/s^2$ on each branch, so $\norm{\omega_+-\omega_-}_1$ is bounded below by a positive constant. Normalize the difference in $\norm{\cdot}_W$ to $X_B$. It is odd and $\norm{LX_B}_W\le C\e^{-bB}$, since $W\ge I$.
+
+Choose $\beta>0$ fixed small enough for (3.1) uniformly: $\nu$ stays positive, and $R_0=\max(1,D/\nu)$ grows at most polynomially in $B$ since $g^2/q=\kappa_2/2$. On the odd space write
+\[
+ T=S+UV,\qquad S=T(I-\Pi),\quad \norm S_W<1/8 .
+\]
+Here $V$ sends a weighted matrix to the low block $EW^{1/2}XW^{1/2}E$ viewed in Hilbert--Schmidt norm, and $U$ removes its weights, embeds it and applies $T$. Let $d_{\rm even},d_{\rm odd}$ count basis vectors of $E\HH$ with even and odd signal occupation. Both dimensions include \emph{all allowed buffer occupations}; parity acts only on the signal. For large cutoffs each count is at least one. The odd matrix dimension satisfies
+\[
+ d_E=d_{\rm even}+d_{\rm odd}\le m=2d_{\rm even}d_{\rm odd}\le\poly(B),\quad
+ \norm V\le1,\qquad\norm U\le3\sqrt m
+\]
+by the trace to Hilbert--Schmidt norm comparison. The resolvent identity on the generator domain and telescoping, using the uniform power bound of \S3.1, give
+\begin{equation*}
+ \norm{(I-T)X_B}_W\le(3/\beta)\norm{LX_B}_W,\qquad
+ \norm{T^jX_B-X_B}_W\le Cj\e^{-bB}.\tag{8.1}
+\end{equation*}
+
+\lead{A determinant estimate with multiplicities}
+Let $R(z)=(I-zS)^{-1}$, $M(z)=I_m-zVR(z)U$, and $D(z)=\det M(z)$. For $|z|\le3$,
+\[
+ (I-zT)^{-1}=R(z)+zR(z)U M(z)^{-1}V R(z)
+\]
+whenever $D(z)\ne0$. Conversely if $M(z)y=0$ for $y\ne0$, then $R(z)Uy\ne0$ and $(I-zT)R(z)Uy=0$. Thus the determinant zeros are reciprocals of eigenvalues of $T$. We have $D(0)=1$ and $\log|D(z)|\le H=Cm\log(2+m)$ by the bounds on $U,V$ and $R(z)$. The same exponential bound, enlarging $C$ if necessary, holds for the adjugate since its norm is bounded by the product of the largest $m-1$ singular values.
+
+List the zeros $z_i$ in $|z|\le2$ with repetitions. Divide $D$ by their disk Blaschke factors
+\[
+ B_i(z)=\frac{3(z_i-z)}{9-\bar z_i z},\qquad F(z)=D(z)/\prod_i B_i(z).
+\]
+These have modulus one at $|z|=3$ and at most $2/3$ at zero. Thus $|F|\le\e^H$ by the maximum principle and $|F(0)|\ge(3/2)^N$, where $N$ is the number removed. In particular $N\le H/\log(3/2)$. The function $H-\log|F|$ is nonnegative harmonic in $|z|<2$ with value at zero at most $H$. The Poisson kernel bound (Harnack's inequality) gives a factor at most $(2+|z|)/(2-|z|)\le7$ for $|z|\le3/2$. There $\log|F|\ge-6H$. Since $|B_i(z)|\ge |z-z_i|/4$ in that disk, at distance at least $\eta\le1$ from every listed zero,
+\[
+ |D(z)|\ge\exp[-CH\log(C/\eta)],\qquad
+ \norm{(I-zT)^{-1}}_W\le\exp[CH\log(C/\eta)] .
+\]
+Only distances on the evaluation set matter. We shall also use this observation on contours with poles inside.
+
+\lead{Power versus persistence}
+Suppose $T$ has no odd eigenvalue of modulus at least $1-\gamma$, $0<\gamma<1/4$. Every listed zero is at least $\gamma/2$ away from $|z|\le1+\gamma/2$. Cauchy's coefficient formula for the inverse therefore gives
+\begin{equation*}
+ \norm{T^j}_W\le\exp\{CH\log(C/\gamma)-c j\gamma\}.\tag{8.2}
+\end{equation*}
+Choose $j=\lfloor\e^{bB/2}\rfloor$ and $\gamma=\e^{-bB/4}$. The right side tends to zero since $H$ is polynomially bounded; (8.1) instead forces a lower bound $1-o(1)$. Hence a nonzero eigenvalue $t$ of $T$ satisfies $|t|\ge1-\gamma$. Its eigenvector belongs to $D(L|_{\T_1})$ since it is in the range of $T$, and $\lambda=\beta(1-1/t)$ is a genuine odd generator eigenvalue. The trace-class embedding, contractivity and \S3.2 imply $\Re(1/t)>1$. Thus
+\[
+ 0<-\Re\lambda\le\beta[(1-\gamma)^{-1}-1],\qquad
+ |\lambda|^2\le\beta^2[(1-\gamma)^{-2}-1].
+\]
+The finite-dimensional strip of \S3.1 can be chosen with fixed width in these regimes by fixing $t_0$ sufficiently large. It now contains an eigenvalue, so the smallest odd decay rate is attained, allowing ties. Combining $\Gbit\le2\beta\e^{-bB/4}$ with (7.8) and (3.4) proves Theorem A. No truncated eigenpair has been used.
+
+\subsection{Coherent preparation, quadrature survival and a visible pole}
+Let $\rho_+$ be the density of $\ket{s\e^{\ii\phi},\tau\e^{2\ii\phi}}$ on the true branch. Set $\rho_-=P\rho_+P$, $X_0=(\rho_+-\rho_-)/2$ and $O=\sgn X_\phi$. The following holds for all physical times $u\ge0$:
+\begin{equation*}
+ 0\le1-\Tr O S_u X_0\le C(1+u)\e^{-bB}.\tag{8.3}
+\end{equation*}
+It also holds if one uses a coherent product of uniformly bounded amplitudes instead of the vacuum in the displaced coordinates and reflects it for the second branch. In particular at fixed buffer and $\chi=0$, one may use $\ket{\pm\alpha,0}$: on the branch near the positive real axis $s=\alpha+O(1/\alpha)$, $\phi=O(1/\alpha^2)$, $\tau=O(1)$. We make no such substitution at fixed nonzero Kerr.
+
+\lead{Initial moment}
+Let $\psi$ be the local coherent vector. We claim $\norm{\e^{tK_F}F\psi}\le C$ for $t$ as in (6.4). With bandwidth $w\le5$ (take $w\ge1$) and $C_0=32L_0$, the bound of \S6.4 implies
+\[
+ \norm{K_F^j\id_{R\le m}F}\le C_0^j\prod_{l=0}^{j-1}(m+1+lw) .
+\]
+For $m>B$ the one-step estimate still holds by $\norm{K_F}\le L_0B$. The exponential series sums to at most $(1-C_0wt)^{-(m+1)/w}$. Intersect $F$ with shells $m-1<R\le m$, $m=1,\ldots,\lceil B\rceil$, including $R=0$ separately. This covers fractional $R$ as well. The shell norms of $\psi$ decay faster than any fixed exponential in $m$ by the coherent exponential moments of $N_c+N_d\ge R$. Summing gives the claim. The norm outside $F$ is exponentially small, as is that in $F-P_0$ by the spectral threshold $\epsilon B$. The normalized projection to $P_0$ therefore has uniformly bounded $E_t$ moment.
+
+\lead{All-time comparison}
+Start the reset flow, not necessarily its stationary state, at this projected input. In its own time variable (6.3) gives the moment derivative bound $t(C''-\av{E_t})$, with $t$ the fixed exponential parameter. Thus the leakage estimates of \S6.3 apply at each time uniformly. Undoing the displacement and time scaling gives a residual at most a polynomial times $\e^{-t\epsilon B}$ plus the smaller edge error. Duhamel's formula and trace contractivity bound the distance to the exact trajectory by $C(1+u)\e^{-bB}$ including the initial projection error.
+
+\lead{Sign error inside the box}
+Write $X=(c+c^\dagger)/2$. For a unit vector $v$ in the box and $h>0$,
+\[
+ \Pr_v(X\le-s)\le \e^{-hs}\av{v,\e^{-hX}v}
+ =\e^{-hs+h^2/8}\norm{\e^{-hc/2}v}^2\le\e^{-hs+h^2/8+h\sqrt B} .
+\]
+The normal-order formula follows from the scalar commutator: on signal number at most $m$ the powers $X^j$ cost at most $\sqrt{(m+j)!/m!}$, so the matrix-element Taylor expansions are entire. Annihilation preserves the low subspace, which gives the final inequality. Taking $h=s$ and $B\le s^2/16$ gives $\e^{-5s^2/8}$. Convexity extends the bound to box states, and reflection handles the negative branch. This proves (8.3); its left inequality follows from contractivity.
+
+\lead{The scalar resolvent cannot lose all slow poles}
+For $f(z)=\Tr O(I-zT)^{-1}X_0$, convolution of the exponential waiting times has mean $j/\beta$ and gives
+\[
+ [z^j]f=\Tr O T^j X_0\ge1-C(1+j/\beta)\e^{-bB} .
+\]
+The function $D(z)f(z)$ is analytic on $|z|\le3$ with modulus bounded by $\e^{CH}\poly(B)$ by the adjugate formula and $\norm{X_0}_W\le\poly(B)$. Suppose $f$ had no pole on $|z|\le1+\gamma$. Divide the numerator and denominator by all Blaschke factors from zeros in this disk, with multiplicities. They cancel in both; the numerator bound does not grow on the outer disk by the maximum principle. The remaining denominator is $F$ times the undivided factors from \S8.1 and still has the lower bound there on $|z|\le1+\gamma/2$, since only the remaining zeros require separation. Cauchy's formula now gives the decay in (8.2), up to a polynomial prefactor, contradicting the coefficient bound at the same $j,\gamma$ as before. There is a nonremovable pole $z_0$ with $|z_0|\le1+\gamma$. The identity
+\[
+ (I-zT)^{-1}=I+z\beta[(1-z)\beta-L]^{-1}
+\]
+identifies a pole of the preparation-to-readout resolvent at $\lambda_0=(1-z_0)\beta$, with $0<-\Re\lambda_0\le\beta\gamma$. This need not be the rightmost eigenvalue and gives no uniform lower bound for an individual residue.
+
+\subsection{Riesz projections without a conditioning hypothesis}
+\begin{cluster}
+Let $\gamma=\e^{-bB/4}$ and $j=\lfloor\e^{bB/2}\rfloor$. For a radius $r\in[1+\gamma,1+2\gamma]$ the positive contour integral on $\T_1^{\rm odd}$
+\[
+ \Pi_s=\frac1{2\pi\ii}\oint_{|\lambda-\beta|=\beta r}(\lambda-L)^{-1}\dd\lambda
+\]
+is a finite-rank Riesz projection. All enclosed spectrum satisfies $0<-\Re\lambda\le2\beta\gamma$ and $|\lambda|\le3\beta\sqrt\gamma$. In ordinary trace norm and for the readout of \S8.2,
+\begin{equation*}
+ \boxed{\quad\norm{\Pi_s X_0}_1\ge1-C\e^{-bB/2},\qquad
+ |1-\Tr O T^j\Pi_s X_0|\le C\e^{-bB/2}.\quad}\tag{8.4}
+\end{equation*}
+For a circle centered at $\lambda=0$ one can impose $|\lambda|\le2\beta\gamma$ instead, at the cost of replacing the error by $C\e^{-bB/3}$ and the power by $\lfloor\e^{2bB/3}\rfloor$.
+\end{cluster}
+
+\begin{proof}
+Of the interval for $r$, remove radii within $\gamma/[4(N+1)]$ of any of the $N\le CH$ zero moduli from \S8.1. Less than half the length is removed. On the selected circle,
+\[
+ \sup_{|z|=r}\norm{(I-zT)^{-1}}_W\le\exp\{CH\log[C(N+1)/\gamma]\}.
+\]
+No assumption of a pole-free interior has been made. The affine change $\lambda=\beta(1-z)$ sends its interior to the stated disk, and the resolvent factorization in \S3.1 identifies all its spectrum away from $z=0$; $\lambda=\beta$ is regular. Each pole has $\Re z>1$ by \S3.2 and contractivity. Thus $|z-1|^2\le r^2-1$ and the real-part and modulus conclusions follow. Equivalently the right cap of this $z$-disk can be closed by the chord $\Re z=1$, which is pole free. The small cap contains exactly the same cluster.
+
+The useful identity, with positive orientation, is
+\begin{equation*}
+ T^j(I-\Pi_s)=\frac1{2\pi\ii}\oint_{|z|=r}z^{-j-1}(I-zT)^{-1}\dd z .\tag{8.5}
+\end{equation*}
+In fact $t=1/z$ turns the integrand into $-t^j(t-T)^{-1}\dd t$ and reverses the circle orientation, giving the power on $|t|<1/r$. The complementary generalized spectral blocks correspond precisely to $\Pi_s$ under $\lambda=\beta(1-1/t)$. To verify the identification directly, take a small positive $z$-loop $C_i$ about a nonzero pole, avoiding zero, and let $\Pi_i$ denote the projection for its image in the $\lambda$-plane. The affine resolvent identity gives
+\[
+ \Pi_i=-\frac{1}{2\pi\ii}\oint_{C_i}\frac{(I-zT)^{-1}-I}{z}\dd z
+ =\frac{1}{2\pi\ii}\oint_{1/C_i}(t-T)^{-1}\dd t .
+\]
+Here $1/C_i$ is the image of the loop under inversion. Unlike inversion of a circle surrounding zero, it winds positively about the image pole. This proves the identification on the whole generalized space; no diagonalization is required. The norm of the fast part is bounded by
+\[
+ \exp\{CH\log[C(N+1)/\gamma]-j\gamma/2\},
+\]
+which is smaller than $\e^{-dB}$ for every fixed $d>0$ eventually. Applying this to $X_0$ and using (8.3) averaged over the waiting times proves the scalar estimate in (8.4). Since $\norm{T^j}_{1\to1}\le1$ and $\norm O\le1$, it implies the vector estimate. For the normalized residual vector, (8.1) also gives $\norm{X_B-\Pi_s T^j X_B}_W\le C\e^{-bB/2}$.
+
+\lead{A disk centered at one in the resolvent variable}
+Choose $r_1\in[\gamma,2\gamma]$ and $r_0\in[1+\gamma^2/8,1+\gamma^2/4]$ by the same exclusion procedure, avoiding respectively $|z_i-1|$ and $|z_i|$ by at least the corresponding interval length divided by $4(N+1)$. Let $\Pi_{\rm slow}$ be the Riesz projection for $|\lambda|=\beta r_1$, equivalently the cluster selected by $|z-1|=r_1$. In (8.5) replace the path by
+\[
+ \Gamma=\partial\big(\{|z|\le r_0\}\cup\{|z-1|\le r_1\}\big)
+\]
+with positive orientation. For small $\gamma$, $1-r_1<1<r_0<1+r_1$ and $r_1<1$, so the circles meet transversely in two points and the outer boundary is a single simple closed curve. On \emph{all} of $\Gamma$ one has $|z|\ge r_0$, since the exposed arc of the second circle is outside the first open disk. A pole in the first disk satisfies
+\[
+ |z_i-1|^2\le r_0^2-1<\gamma^2,
+\]
+so it also lies in the second disk. The enclosed singularities of the integrand are exactly zero and the selected cluster. At zero the residue gives $T^j$; a small positive loop about a nonzero pole gives $-T^j\Pi_i$ by $t=1/z$ (a local orientation-preserving change). Thus the integral equals $T^j(I-\Pi_{\rm slow})$.
+
+The length is bounded, and the determinant estimate now costs only a replacement of $\gamma$ by $c\gamma^2$. With $j=\lfloor\e^{2bB/3}\rfloor$, the decay in the contour bound is at least $\exp(-cj\gamma^2)$, where $j\gamma^2\asymp\e^{bB/6}$ dominates every polynomial. Averaging (8.3) costs $C(1+j/\beta)\e^{-bB}\le C'\e^{-bB/3}$. This gives both estimates for the centered version, with $0<-\Re\lambda\le|\lambda|\le2\beta\gamma$.
+\end{proof}
+
+The projections are defined on the weighted odd space; only their outputs are embedded into ordinary trace class. In particular we do not draw a Riesz contour through the full-space tail spectrum. The first inequality in (8.4) controls an \emph{unfiltered vector}, the total Riesz component. The second controls a \emph{filtered scalar}, with the explicit Erlang waiting-time average, or equivalently the observable $(T^*)^jO$ of norm at most one. It does not assert that $\Tr O\Pi_s X_0$ itself is near one, that $\norm{\Pi_s}\le1$, or that a single root carries most of the response. Jordan chains and cancellations within the cluster are allowed.
+
+\subsection{Operational phase time and bias}
+For this comparison take the true coherent vectors $\psi_+=\ket{s\e^{\ii\phi},\tau\e^{2\ii\phi}}$, $\psi_-=P\psi_+$, and write $\rho=\dy{\psi_+}{\psi_+}$, $Y=\rho P$, $h=\e^{-2s^2}$. Let $C_\pm$ be the densities of $(\psi_+\pm\psi_-)/\sqrt{2(1\pm h)}$. Define
+\[
+ Z=(C_+-C_-)/2,\qquad \nu_\phi=2\kappa_1(2n+1)s^2 .
+\]
+For all physical times $t\ge0$ and $s\ge1$,
+\begin{equation*}
+ \norm{S_t Z-\e^{-\nu_\phi t}Z}_1\le C\left(\frac{n}{(2n+1)s}+\frac1{s^2}\right).\tag{8.6}
+\end{equation*}
+This is an absolute error with $C$ independent of $n,\kappa_1,\alpha$. To prove it, multiply by parity on the right. Only signal recycling changes sign, so
+\[
+ L(\rho P)=\big(L\rho-2\kappa_1[(n+1)a\rho a^\dagger+n a^\dagger\rho a]\big)P .
+\]
+On the displaced vacuum only the pair term of (5.1) and the thermal gain contribute, giving $\norm{L\rho}_1\le\sqrt2 p+4pn$. Also $a\rho a^\dagger=s^2\rho$ and $a^\dagger\psi_+$ equals the conjugate signal amplitude times $\psi_+$ plus an orthogonal unit vector. Thus $\norm{a^\dagger\rho a-s^2\rho}_1\le2s+1$, whence
+\[
+ \norm{(L+\nu_\phi)Y}_1\le\sqrt2 p+4pn+2\kappa_1 n(2s+1) .
+\]
+Duhamel against scalar decay bounds the integrated cost by this expression divided by $\nu_\phi$. Apply the same estimate to $Y^\dagger$ and use
+\[
+ Z=\frac{Y+Y^\dagger-h(\rho+P\rho P)}{2(1-h^2)} .
+\]
+Contractivity bounds the remaining overlap error by $O(h)$, proving (8.6).
+
+Now $\Tr PZ=\norm Z_1=1$, so both parity contrast $\Tr P S_tZ$ and optimal distinguishability $\norm{S_tZ}_1$ equal $\e^{-\nu_\phi t}$ up to that absolute error. Define $\Gph$ as the inverse first time when the latter reaches $\e^{-1}$. Write $\delta_s$ for the right side of (8.6). The trace distance decreases monotonically by contractivity, and for large $s$ one has $\delta_s<\e^{-1}$. By continuity the crossing exists and its time $t_{1/\e}$ satisfies
+\[
+ -\log(\e^{-1}+\delta_s)\le\nu_\phi t_{1/\e}\le-\log(\e^{-1}-\delta_s).
+\]
+It follows that $\Gph=\nu_\phi(1+O(1/s))$, improving to relative error $O(s^{-2})$ at $n=0$. For large drive, using $\Gbit\le2\beta\e^{-bB/4}$ yields
+\begin{equation*}
+ \frac{\Gph}{\Gbit}\ \ge\ \frac{\kappa_1(2n+1)s^2}{2\beta}\,\e^{bB/4} .\tag{8.7}
+\end{equation*}
+For two operational definitions one may replace the denominator by the inverse first $1/\e$ time of $\Tr O S_tX_0$ (zero if no crossing); by (8.3) this rate is at most $C\e^{-bB}$. Thus the bias grows at least as $c\alpha^2\e^{c'\alpha^2}$ for fixed nonzero Kerr or the compact coupling-ratio window, and at least as $c\alpha^2\e^{c'\alpha}$ at fixed buffer and zero Kerr. The phase rate is neither a rightmost even eigenvalue nor an extrapolated initial slope. A convention based on Pauli jump rates rather than exponential contrast rates would introduce a factor of two.
+
+\section[An adiabatic control]{A strong adiabatic limit with a vacuum buffer}
+Take $n=\chi=\Delta=0$. Fix $\alpha,\kappa_2,\kappa_1$ and put $k=\sqrt{\kb}$, $g=k\sqrt{\kappa_2}/2$, $F_a=a^2-\alpha^2$. Let $\iota X=X\otimes\dy00$ and $\mathbb P=\iota\Tr_b$. This is a different limit from any large-drive assertion in Theorem A.
+
+\begin{limitthm}
+For the two-mode generator $L_k$ under this scaling and the one-mode generator $L_{\rm eff}=\kappa_2 D[F_a]+\kappa_1 D[a]$, every finite signal matrix $X$ satisfies
+\begin{equation*}
+ \sup_{0\le t\le T}\norm{\e^{tL_k}\iota X-\iota\e^{tL_{\rm eff}}X}_1=O_{X,T}(k^{-1})\qquad (T<\infty).\tag{9.1}
+\end{equation*}
+All trace-class signal inputs have strong convergence on this window, without a claimed common rate.
+\end{limitthm}
+\begin{proof}
+Write
+\[
+ L_k=k^2 A+k B+C,\quad A=D[b],\quad
+ B=-\frac{\ii\sqrt{\kappa_2}}2[F_a b^\dagger+F_a^\dagger b,\cdot],\quad C=\kappa_1D[a] .
+\]
+The two buffer blocks $10,01$ of $B\iota$ have $A$ eigenvalue $-1/2$. Hence $R_1=2B\iota$ solves $AR_1+B\iota=0$. For clarity, denoting normalized buffer matrix units by $e_{ij}$ and leaving the tensor sign implicit,
+\begin{align*}
+ BR_1 X=-\frac{\kappa_2}2\big[&\{F_a^\dagger F_a,X\}e_{00}-2F_a X F_a^\dagger e_{11}\\
+ &+\sqrt2 F_a^2 X e_{20}+\sqrt2 X(F_a^\dagger)^2 e_{02}\big].
+\end{align*}
+The partial trace, not vacuum-block extraction, gives $\mathbb P B R_1=\iota\kappa_2D[F_a]$. The second corrector $R_2=(I-\mathbb P)BR_1$ lies in the three buffer directions $e_{20},e_{02},e_{11}-e_{00}$, so $AR_2=-R_2$. For $J_k=\iota+k^{-1}R_1+k^{-2}R_2$ all terms of nonnegative order in $k$ cancel:
+\[
+ L_k J_k-J_k L_{\rm eff}=k^{-1}(BR_2+CR_1-R_1L_{\rm eff})+k^{-2}(CR_2-R_2L_{\rm eff}).
+\]
+Here cancellation of the constant order uses $C\iota=\iota\kappa_1D[a]$.
+
+To justify these computations along the limiting flow, expand $D[F_a]$ into $D[a^2]$ plus the Hamiltonian commutator with $\ii\alpha^2(a^{\dagger2}-a^2)/2$. For $(1+N_a)^j$ the two-photon loss difference is nonpositive. The drive has bandwidth two and coefficients $O(1+N_a)$ multiplying weight differences, giving the same polynomial upper bounds as in \S2. The compression, high-moment approximation and core arguments there apply verbatim with this one-mode weight. Thus $\e^{tL_{\rm eff}}X$ keeps all moments on bounded windows for finite $X$. The lifted path $J_k\e^{tL_{\rm eff}}X$ belongs to $\Sch$ and is trace-norm differentiable. On each side of the input the remainder uses words of length at most eight, since $R_2$ and $L_{\rm eff}$ each cost at most four. It is $O(k^{-1})$ from the signal $\T_8$ space into two-mode trace class. More explicitly, writing $X_t=\e^{tL_{\rm eff}}X$ and $D_k=L_k J_k-J_k L_{\rm eff}$, differentiation of the lifted path gives
+\begin{align*}
+ \e^{tL_k}\iota X-\iota X_t
+ &=\e^{tL_k}(\iota-J_k)X+(J_k-\iota)X_t+\int_0^t\e^{(t-u)L_k}D_k X_u\dd u .
+\end{align*}
+All three terms are bounded by $C(1+T)k^{-1}\sup_{u\le T}\norm{X_u}_{\T_8}$ for $k\ge1$ by two-mode trace contractivity and the multiplier bounds. This proves (9.1). Density and contractivity give the general strong limit.
+\end{proof}
+The vacuum assumption concerns the buffer; the signal need not start in vacuum. Equation (9.1) is not convergence of spectra or an elimination error uniform on exponentially long time scales. Dividing $L_{\rm eff}$ by $\kappa_2$ gives the single-mode normalization with loss parameter $\kappa_1/\kappa_2$.
+
+\section[Finite diagnostics]{Algebraic checks and finite diagnostics}
+The accompanying \texttt{verify.py} separates checks of identities, tests of individual estimates and small finite-matrix calculations. It uses the Python standard library only. The proofs above do not assume that these computations certify unbounded domains, compactness, uniform inequalities or spectral convergence.
+
+\subsection{What is checked}
+\lead{Algebra and rational examples}
+The dark-state test uses polynomials times $\exp(\pm\alpha z)$ in the Bargmann representation without truncating a coherent state. Bath tests use the thermal geometric distribution, parity flux and exchange selection rules. A two-cat Gram matrix checks leakage by comparing contraction before and after inserting the code projection. Noncommuting left and right words and unnormalized buffer units give independent checks of both correctors in \S9. A 24-term determinant in an eight-variable integer polynomial ring checks the characteristic polynomial; a second check compares five spectral arguments for complex anomalous terms. The stationary equations, symmetric part and Hurwitz minors are tested on 540 rational parameter tuples.
+
+The pure-loss comparison checks 24 coefficient recurrences and the sign of absorber removal. Polynomial brackets check (7.1), the quadratic obstruction by rational row reduction, and the acceleration in \S7.6. Two-mode Weyl multiplication with formal inverse amplitude tests the fixed-Kerr commutators, the thermal contraction and the orders of the remaining terms. Further tests check the bidegrees of time and loss count (including high multiplicity at $-1$), the passive Lyapunov equation, the homological inverse and slow-commutator divisibility after (7.6), the scalar in the quadrature expansion of the pair commutator, and the right-parity twist in (8.6).
+
+\lead{Numerical controls only}
+A coherent-state sum checks the parity expectation. A nonnormal three-dimensional example with a Jordan block tests the Blaschke factors with multiplicity, the harmonic bound and the power estimate. Two rectangular block equations with $(i,j)=(18,2),(36,3)$ and synthetic nonzero neighbor forcing check (3.3); they do not represent a global eigenstate. For an oblique slow--fast decomposition, 160-point circle quadrature checks (8.5) and the negative slow-block residue at $j=0,1,7$. A separate integration over the two exposed arcs of the union in \S8.3 uses composite Simpson quadrature with 4096 subintervals per arc, at the same powers. In this test
+\[
+ T=\begin{pmatrix}.9&.17&-.2\\0&.9&.33\\0&0&.4\end{pmatrix},\qquad
+ \gamma=.15,\qquad r_0=1+\gamma^2/6,\quad r_1=.22 .
+\]
+The pole $1/.9$ is in the second disk but not the first, and $1/.4$ is outside both. The input is the third coordinate vector $e_3$. The independent target is $.4^j (T-.9I)^2e_3/(.4-.9)^2$: the polynomial kills the full size-two Jordan block and is one on the fast eigenvalue. This example detects a wrong arc or orientation even though the slow projection is not orthogonal.
+
+The unmodified checks run before fault injection. There are 90 computational mutations and four separate reporting guards. Each mutation changes one input or algebraic rule and must be rejected by its corresponding check; an exception or a surviving mutation fails the run. These are regression tests, not numerical evidence for the large-drive exponent.
+
+\subsection{One trial mode in each finite odd block}
+In Table 1 the two numbers specify \emph{retained dimensions} of signal and buffer, not maximal occupations. Compress both annihilators before forming the dissipators. In particular the top-level gain term differs from the infinite model. Set $\alpha=1$, $\kb=4$, $g=1$, $\kappa_2=1$, $\kappa_1=0.15$, $\Delta=0$. Each matrix column is checked for trace preservation of the flow, preservation of adjoints and reflection covariance. The odd blocks have dimensions $72$ and $288$ respectively. For example, if a compressed jump including its rate factor maps $\ket i$ to $u_i\ket{f(i)}$, its contribution to the column for $\dy i j$ is
+\[
+ u_i\bar u_j\dy{f(i)}{f(j)}-\tfrac12(|u_i|^2+|u_j|^2)\dy i j ,
+\]
+with the recycling term omitted for a missing image. This formula applies because each jump is a weighted shift with distinct nonzero images. It makes the change to the top-level gain anticommutator explicit.
+
+Shifted inverse iteration uses pivoted LU and starts with the symmetric $\dy{0,0}{1,0}+\dy{1,0}{0,0}$ seed. The first shift is $10^{-3}\ii$. At iterations 10, 19 and 37, if still running, the next shift is updated to the current trial value plus $10^{-9}\ii$. The iteration stops at a right residual below $10^{-11}$ or at 60 solves. For the resulting Euclidean unit vector $v$, the table records one trial value $\lambda_{\rm tr}=v^*L_{\rm odd}^{\rm fin}v$ and right residual $\norm{L_{\rm odd}^{\rm fin}v-\lambda_{\rm tr}v}_2$. All displayed trial values have $|\Im\lambda_{\rm tr}|<5\cdot10^{-13}$.
+\begin{center}
+\begin{minipage}{.90\linewidth}
+\captionof{table}{\textbf{Finite diagnostics only.} One converged trial mode per odd matrix. The residual is not an eigenvalue error bound for a nonnormal matrix.}
+\centering\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrrr@{}}
+\toprule
+Dimensions & $n$ & $\chi/\kappa_2$ & $\Re\lambda_{\rm tr}$ & Right residual\\
+\midrule
+$6\times2$&0&0&$-0.01729502368$&$1.66\cdot10^{-12}$\\
+$6\times2$&1&0&$-0.09694922515$&$1.24\cdot10^{-12}$\\
+$6\times2$&0&4&$-0.06431664380$&$1.71\cdot10^{-12}$\\
+\addlinespace
+$8\times3$&0&0&$-0.009765490041$&$4.97\cdot10^{-12}$\\
+$8\times3$&1&0&$-0.08135104752$&$5.06\cdot10^{-12}$\\
+$8\times3$&0&4&$-0.05934088133$&$3.05\cdot10^{-13}$\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+The thermal and Kerr trials are farther from the axis than the baseline in both small matrices. Yet even the baseline moves substantially with dimension. The iteration need not find the rightmost root of either finite matrix. No infinite-dimensional rate, critical coupling or saturation law is extrapolated from the table.
+
+\newpage
+\section[Discussion]{Discussion: what remains open}
+There are three questions behind the phrase ``slow logical mode.'' Is there a slowest nonstationary eigenvalue? Does a coherent branch difference excite the corresponding spectral subspace? Can a specified observable see it? On full trace class the first question already has a negative answer. An entrance law from large excitation produces true even eigenvectors arbitrarily close to zero, irrespective of the branch separation. In the odd first-moment space the answer to the first question is positive at large drive. For the other two questions the conclusion is about a cluster, not necessarily its rightmost element. The Riesz component carries nearly unit trace norm, and an explicit averaged sign observable detects it. Nothing requires a single large residue.
+
+At fixed buffer, the uniform bound excludes a positive limiting odd rate or decay only as a power of drive, even along bounded Kerr sequences. At a fixed nonzero Kerr strength it gives a quadratic exponent; the compact coupling-ratio window gives one even at zero Kerr. These are asymptotic statements in specified scalings. They neither estimate experimentally relevant crossover drives nor imply a universal dependence of the optimal exponent on temperature. In particular the very small explicit $c_*$ in (7.8) is only a qualitative existence guarantee.
+
+\lead{The fixed-buffer, zero-Kerr gap is open}
+For this case the rigorous bracket remains
+\[
+ c\,\e^{-C\alpha^4\log\alpha}\ \le\ \Gbit\ \le\ C\,\e^{-c_*\alpha/(2n+1)} .
+\]
+It does not distinguish quadratic-exponential suppression from a range of stretched exponentials. The lower bound uses a global pump estimate of order $\alpha^4$; a sharper argument would have to exploit more than that energy tail. Conversely, (7.10) shows why merely improving a uniformly comparable single-box energy cannot increase the proved scale past $s$. The amplifying mixtures start at $R\gg s$. To relate them to a logical switch one would need both an estimate for entry into that annulus from a branch and control of which branch is reached upon return. Neither follows from transient amplification or local Hurwitz stability. This leaves a concrete distinction between a limitation of the present localization method and a physical limit on protection.
+
+\section*{References}
+\begin{list}{}{\setlength{\leftmargin}{1.8em}\setlength{\labelwidth}{1.5em}\setlength{\labelsep}{.3em}\setlength{\itemsep}{4pt}}
+\item[\hypertarget{ref:LR}{[1]}] Ruikang Liang and R\'emi Robin, \emph{Exponential suppression of bit-flip errors in dissipative cat qubits}, arXiv:2611.01296 (2026).
+\item[\hypertarget{ref:FC}{[2]}] Filippo Ferrari, Joachim Cohen, Vincenzo Savona, and Fabrizio Minganti, \emph{Bit flips, saturation, and quantum chaos in dissipative cat qubits}, arXiv:2605.24100 (2026).
+\end{list}
+\end{document}

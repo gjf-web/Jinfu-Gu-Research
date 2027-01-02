@@ -1,0 +1,1335 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+% Fixed metadata: the same source and TeX installation give the same PDF.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfminorversion=5
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[a4paper,textwidth=164mm,textheight=245mm,top=26mm,headheight=15pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newpxtext,newpxmath}
+% The extension font uses nonstandard glyph names. Map its large operators
+% and delimiters so copying a formula does not insert control characters.
+\pdfgentounicode=1
+\newcommand{\mapdelim}[2]{%
+  \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+  \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+\mapdelim{parenleft}{0028}\mapdelim{parenright}{0029}
+\mapdelim{bracketleft}{005B}\mapdelim{bracketright}{005D}
+\mapdelim{braceleft}{007B}\mapdelim{braceright}{007D}
+\mapdelim{floorleft}{230A}\mapdelim{floorright}{230B}
+\mapdelim{ceilingleft}{2308}\mapdelim{ceilingright}{2309}
+\mapdelim{radical}{221A}\pdfglyphtounicode{dotacc}{0307}
+\pdfglyphtounicode{parenlefttpA}{239B}\pdfglyphtounicode{parenrighttpA}{239E}
+\pdfglyphtounicode{parenleftexA}{239C}\pdfglyphtounicode{parenrightexA}{239F}
+\pdfglyphtounicode{parenleftbtA}{239D}\pdfglyphtounicode{parenrightbtA}{23A0}
+\newcommand{\mapop}[2]{%
+  \pdfglyphtounicode{#1text}{#2}\pdfglyphtounicode{#1display}{#2}%
+  \pdfglyphtounicode{#1text.1}{#2}\pdfglyphtounicode{#1display.1}{#2}}
+\mapop{summation}{2211}\mapop{product}{220F}\mapop{circlemultiply}{2A02}
+\usepackage[scale=.97]{sourcesanspro}
+\usepackage[scaled=.97]{inconsolata}
+\usepackage{microtype,booktabs,array,enumitem,graphicx,fancyhdr,titlesec,caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric,plotmarks}
+\definecolor{ink}{HTML}{172F47}
+\definecolor{sea}{HTML}{006C68}
+\definecolor{rust}{HTML}{AE4325}
+\definecolor{blue}{HTML}{365D97}
+\definecolor{slate}{HTML}{4B5F70}
+\definecolor{rulec}{HTML}{BFCFD5}
+\definecolor{wash}{HTML}{EFF5F6}
+\definecolor{mint}{HTML}{DDF2EB}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=blue,bookmarksnumbered=true,pdfdisplaydoctitle=true,pdftitle={When Does Cold Arrive? Clock-Entropy Pricing, Multi-Stage Bounds, and Single-Lane Delivery Windows in Autonomous Quantum Absorption Refrigerators},pdfsubject={Quantum thermodynamics and marked delivery processes}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ink}WHEN DOES COLD ARRIVE?}
+\fancyhead[R]{\small\sffamily\color{slate}\nouppercase{\leftmark}}
+\fancyfoot[L]{\small\sffamily\color{slate}Quantum absorption refrigeration\enspace /\enspace Timing and delivery}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace /\enspace #1}{}}
+\titleformat{\section}{\LARGE\sffamily\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{.75em}{}
+\titleformat{\subsection}{\Large\sffamily\bfseries\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\section}{0pt}{1ex}{1.0ex}
+\titlespacing*{\subsection}{0pt}{1.3ex}{.8ex}
+\captionsetup{hypcap=false,font=small,labelfont={sf,bf,color=sea},labelsep=period,justification=raggedright,singlelinecheck=false,skip=6pt}
+\newtheoremstyle{result}{6pt}{5pt}{\normalfont}{}{\sffamily\bfseries\color{sea}}{.}{.55em}{}
+\theoremstyle{result}\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\renewcommand{\proofname}{\sffamily\bfseries\color{ink}Proof}
+\renewcommand{\qedsymbol}{\textcolor{sea}{\ensuremath{\blacksquare}}}
+\newcommand{\para}[1]{\par\smallskip\noindent\textsf{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\paraq}[1]{\par\smallskip\noindent\textsf{\bfseries\color{ink}#1}\enspace}
+\newcommand{\tagline}[1]{\par\noindent{\sffamily\small\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\hd}[1]{\textsf{\bfseries\color{ink}#1}}
+\newcommand{\method}[1]{\textsf{\color{rust}\bfseries #1}}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\figstart}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering}
+\newcommand{\figend}{\end{minipage}\par\medskip}
+\newcommand{\fnt}{\sffamily\fontsize{9.5}{11}\selectfont}
+\newcommand{\lab}{\sffamily\fontsize{8.5}{10}\selectfont}
+\tikzset{base/.style={font=\fnt,text=ink,line cap=round,line join=round,>=Stealth},axis/.style={slate,line width=.55pt},gridline/.style={rulec,line width=.35pt},flow/.style={->,line width=.9pt,ink},curve/.style={line width=1.35pt,line cap=round,line join=round}}
+\newcommand{\A}{\mathcal A}\newcommand{\D}{\mathcal D}\newcommand{\Lop}{\mathcal L}
+\newcommand{\one}{\mathbf 1}\newcommand{\tr}{\operatorname{tr}}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\diag}{\operatorname{diag}}\newcommand{\Var}{\operatorname{Var}}\newcommand{\E}{\mathbb E}
+\newcommand{\cost}{\Sigma_{\rm clk}}\newcommand{\ep}{B_{\rm EP}}\newcommand{\gr}{B_{\rm gross}}
+\newcommand{\mE}{m^*_{R,\mathrm{equal}}}\newcommand{\mW}{m^*_{R,\mathrm{wide}}}
+\newcommand{\kg}[1]{\lvert #1\rangle}\newcommand{\bg}[1]{\langle #1\rvert}
+\newcommand{\Id}{\mathsf I}\newcommand{\RR}{\mathbb R}
+\newcommand{\refp}[1]{\hyperref[#1]{\pageref*{#1}}}
+\newcommand{\leaf}{\par\newpage}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{2.1pt plus .2pt}
+\setlength{\emergencystretch}{1.4em}
+\setlist{leftmargin=1.55em,itemsep=3pt,topsep=3pt,parsep=1pt}
+\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{5.5pt}
+\raggedbottom\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\linespread{1.095}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\thispagestyle{empty}\pdfbookmark[0]{When Does Cold Arrive?}{start}
+\noindent{\sffamily\color{sea}\bfseries QUANTUM THERMODYNAMICS\hfill RESEARCH MONOGRAPH}\par
+\vspace{3pt}\hrule height 1.2pt\vspace{16pt}
+{\noindent\sffamily\bfseries\color{ink}\fontsize{35}{38}\selectfont When Does Cold Arrive?\par}
+\vspace{7pt}
+{\noindent\sffamily\fontsize{18}{21}\selectfont\color{slate}Clock-Entropy Pricing, Multi-Stage Bounds, and Single-Lane\\
+Delivery Windows in Autonomous Quantum\\
+Absorption Refrigerators\par}
+\vspace{15pt}
+\tagline{ABSTRACT}
+\noindent A refrigerator can remove the same heat in two runs and deliver different loads. We ask how much of the cooling survives until a fresh qubit replaces the old one. In a resonant three-qubit absorption refrigerator, reversing a real exchange profile preserves the drive heat but changes the time available for reheating. At a reference point the late profile $R$ delivers 12.36\% more than its early reflection $F$ in the periodic state. A uniform separation persists throughout the positive-temperature cooling chamber at fixed rates and period.
+
+We price autonomous timing by local detailed balance on labeled edges, counting replacements in both directions. Only the mean interval is fixed. In this ring family, approaching strict periodicity with a bounded number of lanes per clock costs unbounded entropy. The fanout needed to beat a Poisson port can diverge as the inverse square of the cooling bias. Against a free deterministic reference, a four-state clock wins only between two bias thresholds. In a separate equal-fuel comparison, surpassing the late pulse takes exactly 15 equal-rate serial stages at the reference point, and between 9 and 13 with unrestricted dwell splits. Other operating points require only 4, 3 or 2 equal-rate stages. A paid four-state exclusion of all serial pairs holds on a narrow six-axis box: just $\boldsymbol{\pm10^{-5}}$ in each occupation, $\pm10^{-4}$ on the other axes. In a finite bath with memory the ordering can reverse on one amplitude branch.
+
+\panel{\hd{Single-lane prediction and cost.} A paid two-state clock gives $n_R-n_F=+0.012609$ excitation per load. Only \textbf{1.62\%} of cooling reaches the load; \textbf{98.38\%} is continuous cold leakage. Five standard errors require about $\boldsymbol{2.73\times10^6}$ ideal shots per arm against unpaid Poisson delivery at equal gross budget, versus \textbf{44,877} against $F$ (0.357 s per arm). Including correlations and 3\% readout error gives 55,219 against $F$ (\textbf{0.439 s} per arm). These are mean-flow estimates. Engineered baths and an ideal replacement are assumed; finite SWAP time is uncalibrated. The $\sim22$ mK experimental reference is abstract-level only. We claim neither chip calibration nor quantum advantage in the total coefficient of performance (COP).}
+\vfill
+\tagline{READING GUIDE}
+\noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rlr@{}}
+\toprule
+\hd{Question} & \hd{Page} & \hd{Question} & \hd{Page}\\\midrule
+What is delivered? & \refp{sec:ports} & What changes with memory? & \refp{sec:memory}\\
+What does a tick cost? & \refp{sec:clock} & Can a single lane suffice? & \refp{sec:signal}\\
+How many stages suffice? & \refp{sec:stages} & How are the bounds certified? & \refp{sec:arithmetic}\\\bottomrule
+\end{tabular*}
+\leaf
+\section{The product is an outgoing qubit}\label{sec:ports}
+The coldest point of a transient need not be a good time to unload a refrigerator repeatedly. The hot degrees of freedom left behind determine what happens to the next load. There is also a second consumer of the cooling: a cold bath in continuous contact with the qubit. The bath can reheat the qubit before it leaves. We measure the deficit of excitations at departure and keep a separate account of the heat taken from that bath.
+
+\figstart
+\begin{tikzpicture}[base,x=1cm,y=1cm]
+\fill[wash,rounded corners=4pt] (0,0) rectangle (7.85,5.45);
+\fill[wash,rounded corners=4pt] (8.12,0) rectangle (16.25,5.45);
+\node[anchor=west,font=\fnt\bfseries] at (.18,5.07) {A\quad Prescribed contact};
+\node[anchor=west,font=\fnt\bfseries] at (8.30,5.07) {B\quad Autonomous contact};
+\foreach \y/\c/\s/\t in {3.25/sea/R/post-gate,1.48/rust/F/pre-gate}{
+ \node[anchor=west,text=\c,font=\fnt\bfseries] at (.22,\y+.76) {$\s$};
+ \node[anchor=west,text=\c,font=\lab] at (.22,\y+.29) {\t};
+ \draw[axis,->] (1.95,\y)--(7.56,\y);
+ \draw[axis,->] (1.95,\y)--++(0,1.32) node[left] {$g$};
+ \draw[slate,densely dashed] (7.15,\y-.04)--++(0,1.33);
+}
+\foreach \y/\u/\v/\cc in {3.25/3.25/.65/sea,1.48/.65/3.25/rust}{
+ \begin{scope}[shift={(1.95,\y)}]
+ \path[fill=\cc!13,draw=\cc,curve] (0,0)..controls (\u/3,0) and (2*\u/3,1.07).. (\u,1.07)-- (5.2-\v,1.07)..controls (5.2-2*\v/3,1.07) and (5.2-\v/3,0)..(5.2,0);
+ \end{scope}}
+\node[below] at (1.95,1.47) {$0$};\node[below] at (7.15,1.47) {$T$};
+\node[font=\lab] at (4,.51) {Fresh $c$ in\quad $\longrightarrow$\quad retain $w,h$\quad $\longrightarrow$\quad read old $c$};
+\node[anchor=west,font=\lab\bfseries] at (8.4,4.46) {Serial pair};
+\node[anchor=west,font=\lab\bfseries] at (8.4,2.80) {Labeled ring};
+\foreach \x/\y/\k in {11.45/4.37/1,14.7/4.37/2,11.45/2.06/1,14.7/2.06/2}{\node[circle,fill=white,draw=ink,line width=.7pt,minimum size=7mm,inner sep=0pt] at (\x,\y) {$\k$};}
+\draw[flow] (11.83,4.37)--node[above] {$1/t_1$}(14.32,4.37);
+\draw[flow,sea] (14.7,3.98)--(14.7,3.49)--node[fill=wash,inner sep=2pt] {replace $\cdot\ 1/t_2$}(11.45,3.49)--(11.45,3.98);
+\node[anchor=west,font=\lab] at (8.4,2.38) {two states};
+\draw[flow] (11.76,2.27) to[bend left=23] node[above,inner sep=1.7pt] {$a$} (14.39,2.27);
+\draw[flow] (14.33,2.12)-- node[above,inner sep=2pt,font=\lab] {$b$} (11.82,2.12);
+\draw[flow,sea] (14.33,1.97)-- node[below,inner sep=2pt,font=\lab] {$a$} (11.82,1.97);
+\draw[flow,sea] (11.76,1.82) to[bend right=23] node[below,inner sep=1.7pt] {$b$} (14.39,1.82);
+\node[text=sea,align=left,anchor=west,font=\lab] at (8.4,1.42) {Both marked\\directions replace};
+\node at (12.25,.48) {$\Sigma_{\rm clk}=m\xi\log(a/b)$\quad per gross tick};
+\end{tikzpicture}
+\captionof{figure}{\textbf{Two ways to place the exchange.} The post-gate profile $R$ puts the strong exchange later than $F$. A serial pair has one exit per cycle. The two-state ring has two physically distinct bonds; only the lower (teal) bond replaces the load. Labels $a,b$ multiply $2/T$. A discrete profile selects a coupling in each state, not a prescribed residence time.}\label{fig:architecture}
+\figend
+
+\para{Comparisons} The transient problem and its experimental motivation are exemplified by Refs.~\cite{Mitchison2015,Maslennikov2019}. We distinguish the interaction and bath models in refrigerator comparisons \cite{Nimmrichter2017,Mu2017} from the operational definition of a load here. A superconducting reset experiment \cite{Aamir2025} motivates the readout question. Clock dissipation \cite{Erker2017}, timing accuracy and resolution \cite{Meier2023}, elapsed-time inference \cite{Prech2025} and waiting-time statistics \cite{Hegde2025} enter at different steps. None supplies a universal entropy tariff for a given waveform.
+
+The memory question differs from scaling transient temperature and refrigeration time in a spin-star environment \cite{Mondkar2026}. Nor do we use correlated two-qubit inputs to cool a cavity \cite{Vashaee2025}. Every incoming load is independently thermal. Correlations between \emph{outgoing} loads arise because we retain the rest of the device.
+
+\para{Three experiments} First keep the controller and fuel fixed and reverse only the order of exchange strengths. Next let a competitor spend the entire clock saving on additional drive heat. Finally, to isolate timing capability, temporarily waive all clock fees and ask how many serial exponential stages can exceed a prescribed pulse at its own fuel. These comparisons have different winners. In particular a one-way chain can be an informative timing benchmark even when local detailed balance rules it out as a finite-price clock.
+
+\para{Evidence} Theorems below are model statements, including finite rational inequalities whose construction and witnesses are given here. Tables round displayed values. The memory calculations and correlated readout checks are numerical; hardware parameters are proposed inputs. Clock sharing is an explicit physical assumption, not an implication of the Markov equations.
+\leaf
+\subsection{Contact, inventory and the two entropy ledgers}\label{sec:ledger}
+Use $\hbar=k_B=1$ until converting to laboratory units. In order $c,w,h$ (load, drive, sink), put $A=110$, $B=001$, $V=\kg A\bg B+\kg B\bg A$, $n_i=\kg1\bg1_i$ and
+\begin{equation}\label{eq:gen}
+ H=\sum_i E_i n_i+g(s)V,\qquad \dot\rho=-i[H,\rho]+\sum_i r_i\big[(1-e_i)\D[\sigma_i^-]+e_i\D[\sigma_i^+]\big]\rho .
+\end{equation}
+Here $\D[L]\rho=L\rho L^\dagger-\{L^\dagger L,\rho\}/2$, $\sigma^-=\kg0\bg1$, $\sigma^+=(\sigma^-)^\dagger$, $e_i=(1+\exp L_i)^{-1}$ and $L_i=\beta_i E_i$ for inverse bath temperature $\beta_i$. These are local thermal collisions, with optional extra dephasing of the $AB$ coherence at rate $\gamma_\phi$. We use the available peak exchange angular frequency $\Omega$ as unit: $|g|\le1$, $r_i=r_i^{\rm phys}/\Omega$, $T=\Omega T_{\rm phys}$. The reference has gaps $(100,300,400+\delta)$, $e=(.25,.40,.05)$, common $r=1/4$, mean interval $T=2$, and $\delta=\gamma_\phi=0$ unless stated. Pricing is on resonance.
+
+At a departure replace $c$ by an independent Gibbs qubit of the same gap: $\mathcal P\rho=\tau_c\otimes\tr_c\rho$. This represents an ideal SWAP with a new load, not a reset of the machine. There is no feedback. Use event means at stationarity or values on the periodic orbit. Heat $Q_i$ is positive into the device per departure. Write
+\begin{equation}\label{eq:balance}
+ n=e_c-p_{\rm out},\qquad n+Q_c/E_c=N:=Q_w/E_w=-Q_h/E_h,\qquad \eta=n/N\quad(N>0).
+\end{equation}
+Indeed exchange preserves $n_c+n_h$ and $n_w+n_h$. Sum their balances over time, including same-gap storage modes in the corresponding inventories. Divide by the number of departures; the bounded stored amounts drop out, and replacements add $n$ to the first inventory. Load heat and power are $E_c n$ and $E_c n/T$. At resonance the thermal COP is $E_c/E_w$; the load-only COP is $\eta E_c/E_w$. Neither ratio includes clock costs. If the continuous cold contact is removed, $n=N$ and there is no allocation gain at fixed drive.
+
+\paraq{What is being bought?} For diagonal output let $D_L(n)$ be the binary relative entropy of $(1-e_c+n,e_c-n)$ with respect to $(1-e_c,e_c)$, i.e. $\sum p_i\log(p_i/q_i)$ for these vectors. Direct substitution gives the load entropy decrease $R_S=L_cn+D_L(n)$. With affinity $\A=L_h-L_w-L_c$ and clock fee $C$ per load per lane, in nats,
+\begin{align}
+ \gr&=\A N+C,\nonumber\\[-1pt]
+ \ep&=-R_S-L_c(N-n)+(L_h-L_w)N+C=\A N-D_L(n)+C.\label{eq:ledgers}
+\end{align}
+The gross account closes after reheating, or withholds credit for exported free energy. The second charges entropy production with the unreheated output marginal as product. Neither is the entropy rate of an entire correlated tape. At common $N,C$, higher positive $n$ strictly lowers $\ep$ because $D'_L=\log[(1-e_c+n)e_c/((e_c-n)(1-e_c))]>0$. Equal marginal costs therefore require a new calibration. At \emph{equal output}, the credit cancels exactly.
+
+\para{Information left in the output} For a block of $l$ loads with marginals $\rho_j$, the sum of marginal entropies exceeds the joint entropy by $D(\rho_{1:l}\Vert\bigotimes_j\rho_j)$, by expanding the logarithm of the product. A joint-output account would subtract that quantity divided by $l$ from the corresponding average marginal account, with endpoint inventory terms if the device is included. Likewise a thermal ancilla initially in $\tau$ obeys $\beta\Delta E=\Delta S+D(\rho'\Vert\tau)$. Under joint unitary evolution from a product, the sum of subsystem entropy changes is the final total correlation. For any fixed independent clock path, sum over fresh ancillas and outgoing loads. Subadditivity and $D\ge0$ give $\ep-C\ge0$ in the long run, since the machine entropy change is bounded. Pooling paths and departures only increases the output entropy by concavity.
+\leaf
+\subsection{From eight populations to two shape parameters}\label{sec:shape}
+Couple bit $i$ to a fresh same-gap Gibbs bit $a$ by the unitary $\exp[-i\sqrt{r_i\Delta s}(\sigma_i^+\sigma_a^-+\sigma_i^-\sigma_a^+)]$. Tracing out $a$ kills the linear term. The quadratic term divided by $\Delta s$ gives the dissipators in \eqref{eq:gen} with ancilla weights $e_i$ and $1-e_i$.
+
+It is convenient to complement the sink bit. Throughout the calculation
+\[
+ p=(p_c,p_w,p_h)=(e_c,e_w,1-e_h),\quad P_+=\prod_i p_i,\quad P_-=\prod_i(1-p_i),\quad d=P_+-P_- .
+\]
+Thus $p_h$ is the sink \emph{ground} probability, $\A=\log(P_+/P_-)$, and $d=29/400$, $\A=\log(38/9)$ at the reference. The cooling chamber means $0<p_c,p_w<1/2<p_h<1$ and $d>0$. Ordering the three $p_i$ alone does not suffice. Physical temperature order also depends on the gaps.
+
+\para{Projection} In complemented coordinates set $f=\mathbf e_{111}-\mathbf e_{000}$, $P_i=(1-p_i,p_i)^t(1,1)$. For a nonempty subset $S$ take the tensor projector $\Pi_S$ with factors $I-P_i$ on $S$ and $P_i$ elsewhere. The population column has thermal part $\bigotimes_i(1-p_i,p_i)^t$ and deviations $-\sum_S z_S\Pi_S f$. Each sector is one-dimensional. Its exchange source is $-j\Pi_S f$ and decay is $r_S=\sum_{i\in S}r_i$. With $\epsilon_S=(-1)^{|S|}$,
+\begin{equation}\label{eq:tensor}
+ k_S=f^t\Pi_S f=\left[\prod_S(1-p_i)-\epsilon_S\prod_S p_i\right]
+ \left[\prod_{S^c}p_i-\epsilon_S\prod_{S^c}(1-p_i)\right].
+\end{equation}
+Empty products are one. The three singles and the triple are positive. For pairs use $p_c+p_h>1$ and $p_w+p_h>1$, consequences of the odds product exceeding one, and $p_c+p_w<1$. Thus every projection is driven and has positive weight.
+
+With common $r$, combine the two retained singles, keep the retained pair, then take the cold single, the two cold pairs together and the triple. Equal rates and identical boundary conditions make the coordinates in a merged group identical in steady operation. Put
+\begin{align}
+ x&=1-2p_c,\quad y=1-2p_w,\quad z=2p_h-1,\quad b_0=x(z-y)/2,\quad h_0=(1-yz)/2,\nonumber\\
+ k&=(1-b_0,b_0,h_0,1-2h_0+b_0,h_0-b_0),\qquad r_s/r=(1,2,1,2,3).\label{eq:k}
+\end{align}
+This follows by summing \eqref{eq:tensor}; $0<b_0<h_0<1/2$. At the reference $1000k=(825,175,410,355,235)$. With $Y=2\operatorname{Im}\rho_{AB}$, $X=-2\operatorname{Re}\rho_{AB}$, $\Gamma=3r/2+\gamma_\phi$, the commutator in \eqref{eq:gen} now gives
+\begin{equation}\label{eq:ode}
+ \dot z_s=j-r_sz_s,\quad j=gY,\quad \dot Y=2g(d-k^tz)-\Gamma Y-\delta X,\quad \dot X=\delta Y-\Gamma X .
+\end{equation}
+Here $k^tz$ uses the five-vector, distinct from the scalar thermal coordinate $z$. Replacement zeros $z_{3:5},Y,X$ only. Thus $(N,n)=d(\mathcal F,\mathcal L)$ for fixed dynamics and shape. An equal-response orbit is obtained by setting $y=(1-2h_0)/z$, $x=2b_0/(z-y)$. As the thermal coordinate $z$ increases, all three $p_i$ increase, hence so do $d$ and $\A$. Normalized fuel and delivery transfer along this orbit; their prices do not.
+
+\para{Poisson benchmark} Let the independent replacement hazard be $\lambda=1/T$. Events sample the time mean $\bar z_3$, since their conditional probability in $\dd s$ is always $\lambda\dd s$. Cold balance gives $N/T=(r+\lambda)\bar z_3$ even with memory on the drive side. For direct baths on resonance and constant $0<q\le1$, stationarity of \eqref{eq:ode} gives
+\begin{equation}\label{eq:poisson}
+ \eta_P=\frac1{1+rT},\qquad N_P(q)=\frac{Td}{(\Gamma+\lambda)/(2q^2)+\sum_s k_s/(r_s+\lambda\one_{s\ge3})} .
+\end{equation}
+Indeed the hazard damps only the cleared coordinates. All positive fuel up to $N_{P,\max}=N_P(1)$ is attainable. A steady device without such a port exports no discrete loads.
+\leaf
+\subsection{Reversal preserves drive heat, not load heat}\label{sec:rev}
+For a deterministic contact integrate the work-qubit balance over a period and the cold single with zero initial condition. The result is
+\begin{equation}\label{eq:survive}
+ N=\int_0^T j(s)\dd s,\qquad n=z_3(T)=\int_0^T e^{-r(T-s)}j(s)\dd s .
+\end{equation}
+A unit transferred early is discounted more. The current can have either sign; in particular the argument below does not assume that reversing $g$ reverses the current trace.
+
+\begin{proposition}[Fuel reciprocity]\label{th:reverse}
+In the direct-bath model, real profiles $g_F(s)$ and $g_R(s)=g_F(T-s)$ have identical periodic fuel, including constant detuning and dephasing.
+\end{proposition}
+\begin{proof}
+Set $b=(\sqrt{2k_s}z_s,Y,X)$ with the first entry denoting five coordinates. Its equation is $\dot b=A_g b+2dg\mathbf e_Y$. The symmetric part of $A_g$ is diagonal and bounded above by $-rI$. Replacement is an orthogonal projection, so the one-period map is a strict contraction. This gives a unique periodic response, obtained by closing the two retained rows. In the underlying qubit model, positive-temperature up and down jumps also ensure mixing: their products in an arbitrarily short final time interval span the full matrix algebra, and no-jump propagation is invertible. Thus every positive input of nonzero trace gives a strictly positive output, also after tracing out the load. Compactness gives a uniform positive lower bound on normalized inputs and hence strict trace-distance contraction on differences.
+
+Let $S$ be the diagonal signature positive only on $Y$. Then $A_g^t=S A_g S$. For $a(s)=S b_R(T-s)$,
+\[
+ (a^tb_F)'=2dg_F(a_Y-b_{F,Y}).
+\]
+The retained boundary products agree by periodicity; each other product vanishes at both ends. Integration proves the assertion for $d\ne0$; the zero-source solution vanishes.\end{proof}
+
+\para{Example} Write $H_3(x)=3x^2-2x^3$. On the rising and falling pieces use $H_3(s/u)$ and $H_3((T-s)/v)$, with a unit plateau between them. For $F$ take $(u,v)=(1,5)T/8$; for $R$ interchange them. Both slopes vanish at the endpoints. The reference periodic solution satisfies $0.02691263354<N_0<0.02691263355$. The three deliveries are
+\[
+ n_F\simeq.02059827,\qquad n_{\rm flat}\simeq.02232607,\qquad n_R\simeq.02314468 .
+\]
+The flat deterministic comparator matches at $q\in(.6748979,.6748980)$. Section~\ref{sec:arithmetic} gives the time-series bounds. Starting instead with all three qubits thermal gives $z_3>.0451$ at the end of the first $R$ plateau, above the continuous full-on deficit $.04460966$. The first departure ($n\simeq.051135$) is not a sustainable promise.
+
+\para{Work check} For zero endpoint coupling, local collisions give $W_r=-\int\dot g X$ and $W_b=\Gamma\int gX$ from the interaction energy $-gX$. Integration by parts gives $W_r+W_b=\delta N$. Each vanishes on resonance. At $\delta=.1$ their numerical changes $R-F$ are $-1.35072\times10^{-5}$ and $+1.35072\times10^{-5}$; only their sum is reciprocal.
+
+\para{Classical check} A weak symmetric population exchange of rate $\varepsilon^2g^2$ gives $j=\varepsilon^2dg^2+O(\varepsilon^4)$ by the stable population equations. Its leading fuel is unchanged under reversal. On the second half of the contact $g_R^2-g_F^2$ is nonnegative and positive on a subinterval; on the first it is its negative reflection. Pairing times in \eqref{eq:survive} proves strictly larger late delivery. The timing effect alone does not diagnose coherence.
+
+\leaf
+\section{What does a tick cost?}\label{sec:clock}
+A degenerate classical clock has $m\ge2$ sites on a ring. With $t=T/m$, $a=(1+\xi)/2$, $b=(1-\xi)/2$ and $0\le\xi<1$, the rates along and against the orientation are $a/t,b/t$. Either crossing of the marked bond $m\leftrightarrow1$ replaces the load. A backward crossing uses a \emph{new} thermal qubit, not the previous output. For $m=2$ keep both bonds, even though they connect the same sites. The clock does not sense the machine. At resonance $X=0$ for real couplings, so instantaneous switching and removal do not change the mean interaction energy in this model.
+
+\para{Local detailed balance} The bias reservoir supplies log rate ratio $\log(a/b)$ on every bond. Resolve a marked jump $v\to u$ of the cold bit: the forward and conjugate backward Kraus rates are $(a/t)\tau_u$ and $(b/t)\tau_v$ for Gibbs weights $\tau$. Their log ratio is $\log(a/b)-L_c(u-v)$. The second part is the thermal exchange already accounted for in \eqref{eq:ledgers}. This is bare-energy collision accounting, not global detailed balance for the interacting Hamiltonian. Uniform clock occupancy gives fluxes $a/T,b/T$ per bond. Divide total net bias entropy flux by the gross marked rate $1/T$, not the net winding rate $\xi/T$:
+\begin{equation}\label{eq:bill}
+ \boxed{\cost=m\xi\log\frac{1+\xi}{1-\xi}},\qquad C=\cost/K .
+\end{equation}
+Aggregating the parallel edges first would give a spurious zero. Charging affinity on every jump with positive sign would overcharge. Conditional machine-state mixing is not a second withdrawal from the bias reservoir. We assume one clock can drive $K$ identical lanes synchronously without extra power or backaction. The comparator has the same total throughput $K/T$ and budget $K B$ per mean interval. A separate clock on each lane means $K=1$ in \eqref{eq:bill}.
+
+\para{Stationary response} Use dimensionless losses throughout. Let $B_s$ shift down by one, with wrap-around only for $s=1,2$. Define
+\begin{align}
+ L_s&=(1+r_st)I-aB_s-bB_s^t,\quad Z=\sum_s k_s L_s^{-1},\quad f^t=(a\mathbf e_m+b\mathbf e_1)^t L_3^{-1},\nonumber\\
+ L&=(1+\Gamma t)I-aB_3-bB_3^t,\qquad G=\diag(t g_i).\label{eq:loss}
+\end{align}
+Phase-conditional means satisfy $L_s z_s=GY$, since incoming jumps carry the previous state except for cleared entries at replacement. The coherence equation and event average are therefore
+\begin{equation}\label{eq:ring}
+ (L+2GZG)Y=2dG\one,\quad x=GY,\quad N=\one^tx,\quad n=f^tx .
+\end{equation}
+Each shift is a contraction. Thus each loss has strictly positive symmetric part; inversion preserves this by congruence, as does the sum in \eqref{eq:ring}. All inverses exist. Reflecting the order of the sites sends every loss to its transpose. The sandwich $2d\one^tG(L+2GZG)^{-1}G\one$ consequently gives \emph{identical fuel} for reversed real profiles on the same clock. The exit row $f^t$ has no such symmetry. Event sampling rather than phase occupancy is crucial even though all sites have the same probability.
+
+\para{Boundary check for parallel channels} At two sites the retained and cleared population losses respectively reduce to
+\[
+ \begin{pmatrix}1+r_s t&-1\\-1&1+r_s t\end{pmatrix},\qquad
+ \begin{pmatrix}1+r_s t&-b\\-a&1+r_s t\end{pmatrix} .
+\]
+The first includes both paths. In the second, a forward arrival into site 1 and a backward arrival into site 2 carry no depletion. The unmarked bond transfers the existing load. Even when the unlabeled clock has no bias dependence, both the delivered state and the physical bias current can depend on $\xi$.
+\leaf
+\subsection{Precision, elapsed time and strict periodicity}\label{sec:precision}
+Calling a device autonomous specifies where the timing comes from. It does not specify what is read out. The directions of all jumps, the number of net turns, and the sequence of actual loads are different records. We derive the distinctions for this ring, rather than turning a general timing bound \cite{Meier2023,Prech2025} into a price formula.
+
+\para{Marginal intervals} Let $\tau$ be the next interdeparture time starting just after a stationary departure. The post-event clock law is $p_0=a\mathbf e_1+b\mathbf e_m$. With $W=t(I-aB_3-bB_3^t)^{-1}$, the clock killed at its next marked crossing has survival $\one^t\exp(-uW^{-1})p_0$ at time $u$. Integration by parts gives
+\begin{equation}\label{eq:moments}
+ \E\tau^j=j!\one^t W^j p_0,\qquad \mathcal N=\frac{T^2}{\Var\tau} .
+\end{equation}
+The mean is $T$, also the inverse stationary intensity. At $m=8$, $\xi=.8$ insertion of the tridiagonal matrix gives $2.760<\mathcal N<2.761$. Adjacent intervals need not be independent. For any normalized interval density bounded by $\Lambda$, $\Pr(|\tau-T|\le u)\le 2\Lambda u$. Integrating $2u(1-2\Lambda u)$ from zero to $1/(2\Lambda)$ proves $\Var\tau\ge1/(12\Lambda^2)$. A bounded hazard suffices. This is an accuracy--resolution restriction, not an entropy bound.
+
+\para{Timestamp-free inference} In an observation of length $s$ the full jump count $J$ is Poisson with mean $ms/T$. Conditional on $J$, the path of states and directions carries no further dependence on $s$. The score $J/s-m/T$ has variance $m/(Ts)$. For a locally unbiased estimate the covariance with the score is one, so $\Var\widehat s/s\ge T/m$. In contrast, the forward-minus-backward count has mean $m\xi s/T$ and variance $ms/T$ by independent thinning. Its rescaled estimate has $\Var\widehat s/s=T/(m\xi^2)$ for $\xi>0$. Here \eqref{eq:bill} gives $\cost\ge2m\xi^2$ from the logarithm series. Neither count is the marked load stream.
+
+\begin{theorem}[No finite-price deterministic limit]\label{th:limit}
+At fixed $T>0$ and bounded fanout, if the marginal gross intervals of these rings converge in probability to $T$, their clock cost per lane diverges.
+\end{theorem}
+\begin{proof}
+The departure hazard is at most $m/T$. The bound on the mass in any interval forces $m\to\infty$. Immediate recrossing gives
+\[
+ \Pr(\tau<T/2)\ \ge\ 2ab(1-e^{-m/2}).
+\]
+Thus $b\to0$, so \eqref{eq:bill} diverges. Since $n\le p_c$, delivered energy per nat vanishes, and a fixed finite gross budget eventually becomes infeasible.\end{proof}
+This argument does not price an externally supplied phase, an arbitrary coherent clock or unbounded sharing. A strictly one-way serial edge has infinite affinity under this local detailed-balance convention; it will be used only as a timing benchmark.
+
+\para{A numerical control with backaction} Add a degenerate clock qubit with rotation $.7 X_K$ (Pauli $X_K$) and exchange $qV\otimes\diag(.5,1)$ or its reversed diagonal. The clock lowering and raising jumps, rates $s(1\pm.04)$, each carry all Kraus operators of $\mathcal P$. Solve the joint stationary equation at rate $1/2$ and gross cost $\A/50$; for clock population $p_1$ the actual fee is $2s[1.04p_1-.96(1-p_1)]\log(1.04/.96)$. The two fits $(s,q)\simeq(.500165,.486819),(.500165,.483797)$ yield $n=.01217041,.01214690$, both below $1/75$, despite clock coherences of magnitude $.01134,.01135$. This assumes no external pump charge for the static rotation. The two fees differ; the classical reflection proof does not apply.
+\leaf
+\subsection{The minimum fanout for a strict win}\label{sec:fanout}
+Fix a Poisson machine able to spend $B=\A N_P$ at interval $T$. Let $n_P=N_P/(1+rT)$. On the competing ring choose a shape $g^0$ and set $g=qg^0$, $0\le q\le1$. A \emph{branch} means a specified continuously calibrated range of amplitudes. The following result concerns that shape and branch, not the optimum over all possible controllers.
+
+\begin{theorem}[Price recovery]\label{th:fanout}
+Suppose $N$ is strictly increasing, $n$ crosses $n_P$ once from below at $q_*$, and the required fuel is attainable. Put $C_*=\A[N_P-N(q_*)]$. For $C_*>0$ the first strictly winning integer is
+\begin{equation}\label{eq:fanout}
+ \boxed{K_*(m,\xi)=1+\left\lfloor\frac{m\xi\log[(1+\xi)/(1-\xi)]}{C_*}\right\rfloor} .
+\end{equation}
+If $C_*\le0$, or $n\le n_P$ on the branch, no finite fanout wins.
+\end{theorem}
+\begin{proof}
+Gross matching fixes $N=N_P-C/\A$. To win requires $N>N(q_*)$, equivalently $C<C_*$. The inequality is strict even when the quotient is an integer. If capacity is limited, check $N_P-C/\A$ at this integer; larger $K$ need not be feasible. For a per-lane surcharge $c_e$, replace $C_*$ by $C_*-c_e$. At equal output the marginal credit cancels, but an entire fixed-$\ep$ comparison additionally requires monotonicity and range for that account.\end{proof}
+
+\para{Scaling} At $N_P=\nu d$, solve $\mathcal L(q_*)=\nu/(1+rT)$ and write $s_0=\nu-\mathcal F(q_*)$. Then
+\begin{equation}\label{eq:scaling}
+ C_*=d\log(1+d/P_-)s_0,\qquad K_*\sim\frac{\cost P_-^0}{s_0 d^2}\quad(d\downarrow0).
+\end{equation}
+The asymptotic relation holds on an equal-response orbit reaching $P_-^0>0$, with $s_0,\xi>0$ fixed and capacity as above. At fixed temperatures and nonzero bias, positive uniform upper and lower bounds on $s_0$ give linear order in $m$, not monotonicity. At weak bias, $\cost=2m\xi^2+O(m\xi^4)$; this does not force $s_0>0$.
+
+\para{Recovering the three polynomials} Put $s=q^2$, $v=tg^0$, $V_0=\diag(v)$, $M=L+2sV_0 ZV_0$. Let $D=\det M$. For $u=\one,f$, respectively, the bordered determinant
+\begin{equation}\label{eq:border}
+ \det\begin{pmatrix}M&2dv\\-s u^t V_0&0\end{pmatrix}=D\,s u^tV_0 M^{-1}(2dv)
+\end{equation}
+gives $F=ND$ and $G=nD$ by the Schur complement. All three have degree at most $m$, by the adjugate formula. Clear denominators row by row, retaining a common scale. Evaluate at $s=0,\ldots,m$ by fraction-free elimination, then use the Newton formula $\sum_{j=0}^m\binom{s}{j}\Delta^j p(0)$. No amplitude fit or floating determinant is involved.
+
+\paraq{Why calibrate at equal output first?} Algebraically the drive saving at a tie is known before any lane is purchased. Computing it avoids optimizing over an integer and a continuous variable simultaneously. The factor $d^2$ also has two distinct sources: one power from the falling transfer per load and one from the vanishing price of a drive quantum. At $d=0$ all steady currents vanish, so there is no delivery fraction to compare. A fixed nonzero absolute $N_P$ generally becomes unavailable before that limit, as is already apparent in \eqref{eq:poisson}. If the level has several roots, the price must instead be tested on each accessible branch. Section~\ref{sec:slow} gives an example where that qualification affects the sign of an actual comparison.
+\leaf
+\subsection{A small ring need not be the expensive choice}\label{sec:plot}
+At the reference occupations, $r=1/4,T=2$, take $B_0=\A/50=.02880723165\ldots$, so $n_P=1/75$. Sample the late pulse at $s_i=(i-1/2)/m$ by setting $g_i^0=H_3(\min\{1,8s_i/5,8(1-s_i)\})$. Denote the result by $R[m]$, its reflection by $F[m]$. The fee is for the clock, not the number of nonzero couplings.
+
+\figstart
+\begin{tikzpicture}[base,x=1cm,y=1cm]
+\node[anchor=west,font=\fnt\bfseries] at (0,5.7) {A\quad Minimum lanes $K_*$};
+\node[anchor=west,font=\fnt\bfseries] at (8.12,5.7) {B\quad Four states vs. free deterministic $R$};
+\begin{scope}[shift={(.88,.88)},x=.411cm,y=.412cm]
+\foreach \yy in {0,2,4,6,8,10}{\draw[gridline] (0,\yy)--(16,\yy);\node[left,font=\lab] at (0,\yy) {\yy\,k};}
+\draw[axis] (0,10)--(0,0)--(16.2,0);
+\foreach \xx in {2,4,8,12,16}{\draw[axis] (\xx,0)--++(0,-.15) node[below,font=\lab]{\xx};}
+\draw[curve,blue,dashed] plot[mark=square*,mark size=1.8pt] coordinates {(2,.600)(4,1.154)(8,3.118)(12,3.838)(16,4.493)};
+\draw[curve,sea] plot[mark=*,mark size=2.1pt] coordinates {(2,1.080)(4,1.572)(8,2.903)(12,4.076)(16,5.256)};
+\draw[curve,rust] plot[mark=triangle*,mark size=2.5pt] coordinates {(2,1.755)(4,2.605)(8,4.868)(12,6.979)(16,9.095)};
+\foreach \yy/\cc/\txt/\sym in {9.18/rust/.95/triangle*,8.1/sea/.80/*,7.02/blue/.50/square*}{\draw[\cc,line width=1pt] (.8,\yy)--(2.5,\yy);\draw[\cc] plot[mark=\sym,mark size=1.9pt] coordinates {(1.65,\yy)};\node[right,font=\lab] at (2.65,\yy) {$\xi=\txt$};}
+\node[font=\lab,anchor=north] at (8,-1.12) {clock states $m$};
+\end{scope}
+\begin{scope}[shift={(8.96,3.16)},x=.069cm,y=.281cm]
+\fill[mint] (44.233,-8) rectangle (99.546,6.55);
+\foreach \yy in {-8,-4,0,4}{\draw[gridline] (0,\yy)--(100,\yy);\node[left,font=\lab] at (0,\yy) {$\yy$};}
+\draw[axis] (0,6.55)--(0,-8)--(100,-8);\draw[axis] (0,0)--(100,0);
+\foreach \xx/\txt in {0/.90,20/.92,40/.94,60/.96,80/.98,100/1.00}{\draw[axis](\xx,-8)--++(0,-.22) node[below,font=\lab]{\txt};}
+\node[anchor=north,font=\lab] at (50,-9.70) {bias $z_{\rm clk}=\xi$};
+\node[anchor=west,font=\lab] at (1,5.5) {$-10^3 H$ (nat)};
+\draw[curve,sea] plot coordinates {(0,-7.716)(5,-6.757)(10,-5.819)(15,-4.902)(20,-4.006)(25,-3.133)(30,-2.283)(35,-1.457)(40,-.656)(44.233,0)(45,.117)(50,.86)(55,1.57)(60,2.243)(65,2.871)(70,3.445)(75,3.95)(80,4.361)(82.5,4.517)(85,4.629)(87.5,4.681)(90,4.648)(92.5,4.482)(95,4.077)(96,3.791)(97,3.376)(98,2.723)(99,1.494)(99.4,.535)(99.546,0)(99.8,-1.601)(99.9,-2.972)(99.95,-4.350)(99.99,-7.563)};
+\foreach \xx in {44.233,99.546}{\fill[sea] (\xx,0) circle[radius=2pt];}
+\node[anchor=east,font=\lab,text=sea] at (42,1.14) {.944233};
+\node[anchor=west,font=\lab] at (1,3.48) {$K=2{,}000$};
+\begin{scope}[shift={(50,-7.26)},x=.30cm,y=.21cm]
+\fill[white,draw=rulec] (-.7,-.4) rectangle (10.35,7.7);
+\draw[axis] (0,4)--(10,4);
+\draw[curve,rust] plot coordinates {(0,5.494)(2,5.079)(4,4.535)(5.46,4)(6,3.755)(7,3.195)(8,2.399)(8.5,1.832)(9,1.028)(9.3,.319)};
+\fill[rust] (5.46,4) circle[radius=1.8pt];
+\node[font=\lab,anchor=west] at (0,6.54) {edge: .999546};\node[font=\lab,anchor=west] at (0,1.13) {.999 to 1};
+\end{scope}\end{scope}
+\end{tikzpicture}
+\captionof{figure}{\textbf{Price and bias.} Left: exact integer thresholds; segments guide the eye. Right: in a different operating regime (Section~\ref{sec:twozeros}), positive savings $-H$ at equal output favor the paid ring. The inset expands the last .001 of bias. The curve ends at .99999; the endpoint 1 is singular.}\label{fig:fanout}
+\figend
+\noindent\begin{minipage}[c]{.52\linewidth}\centering\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$m$ & $.50$ & $.80$ & $.95$ & $C_*(.80)$\\\midrule
+2&600&1080&1755&.0032565882\\
+4&1154&1572&2605&.0044728434\\
+8&3118&2903&4868&.0048441745\\
+12&3838&4076&6979&.0051758312\\
+16&4493&5256&9095&.0053513644\\\bottomrule
+\end{tabular}\end{minipage}\hfill
+\begin{minipage}[c]{.45\linewidth}\small
+\hd{A no-solution region.} At $(m,\xi)=(4,.20)$ the surplus is about $-.00145541$ nat. No amount of sharing helps. Strict signs and continuity also exclude a neighborhood. At $.80$, four sites require about 46\% fewer lanes than eight.\end{minipage}
+
+\para{Integer certificate} For each entry and the negative example, the Bernstein test of Section~\ref{sec:arithmetic} gives $D>0$, $F'D-FD'>0$, $F(1)>D(1)/50$. It also gives $G'D-GD'>0$ except at $(16,.50)$, where this derivative numerator is negative at $1$. There, $(1+x)^{16}(G-D/75)(x/(1+x))$ has one coefficient sign change and opposite endpoint signs, hence exactly one positive root. In every case bisect $s$ 43 times using $G-D/75$ and enclose $N$ by its endpoint values. With outward log bounds this yields $(K_*-1)C_*<\cost<K_* C_*$ for each positive case.
+
+\para{Temperature dependence} On the orbit $(b_0,h_0)=(.175,.410)$ set $\nu=1/(50d_{\rm ref})$. At $z=.80,.90,.95,.99$ the eight-state $.80$ clock respectively requires $49{,}071$, $2{,}903$, $1{,}386$, $670$ lanes by rescaling $C_*$ with $d\A$. This is not a scan at constant absolute drive. The same orbit realizes \eqref{eq:scaling}: $d=-269/20400$ at $z=.75$ and $349/18400$ at $.80$. At the intervening zero, $P_->0$; approaching it from above preserves the positive normalized saving and capacity of the $.90$ example.
+
+\panel{\hd{An integer matters.} At $m=8,\xi=.80$ the exact tie has $q^2$ between .26511175875 and .26511175876. Recalibrating $F/D=N_P-\cost/(K\A)$ on either side gives $n-n_P\simeq-8.37\times10^{-7}$ at $K=2902$ and $+7.56\times10^{-8}$ at $K=2903$. Rounding the continuous fanout to the nearest integer is not a strict-win test.}
+\leaf
+\subsection{One active state and two ways of paying}\label{sec:one}
+For a two-state clock let $X=rt=rT/2$ and $D_X=(1+X)^2-ab$. If the interaction is active in just one state, the cold single solves
+\[
+ \begin{pmatrix}1+X&-b\\-a&1+X\end{pmatrix}z_3=x,\quad n=(b,a)z_3,\quad
+ f_R=\frac{a(1+X)+b^2}{D_X},\qquad f_F=\frac{b(1+X)+a^2}{D_X} .
+\]
+The late pair $(0,q)$ has $x=(0,N)^t$ and $\eta=f_R$; the early pair $(q,0)$ has $\eta=f_F$. These are \emph{not} the midpoint samples. This derivation allows arbitrary drive-side memory if the fuel can be matched, the idle current is zero, and the cold leak law and clock are unchanged. The difference $f_R-f_F=\xi X/D_X$ is positive for any $\xi,X>0$.
+
+Against unpaid Poisson at gross budget $B$, insert $N=(B-\cost/K)/\A$ into $N f_R> B/[\A(1+2X)]$. For $X>0$ the winning interval, subject to capacity, is $0<\xi<\xi_*$, where
+\begin{equation}\label{eq:weakprice}
+ 2\log\frac{1+\xi_*}{1-\xi_*}=KB\frac{X(X+a)}{(1+2X)[a(1+X)+b^2]}\bigg|_{\xi=\xi_*} .
+\end{equation}
+Indeed $(1+2X)[a(1+X)+b^2]-D_X=\xi X(X+a)$. Divide both sides of \eqref{eq:weakprice} by $\xi_*$: the left increases from 4 to infinity, whereas $(X+a)/\xi$ decreases and the bracket in the denominator increases. Expansion gives $\xi_*=KB X/(6+4X)+O((KB)^2)$.
+
+\para{The reference single lane} At $X=1/4$, $f_{R,F}=(14\pm2\xi+4\xi^2)/(21+4\xi^2)$. At $K=1,B=B_0$ the root lies in $(.0010293836,.0010293838)$, with fee between $4.23852$ and $4.23853$ in units of $10^{-6}$ nat. Check endpoint signs with the log series in Section~\ref{sec:arithmetic}. The budget forces $\xi<.09$ since $\cost\ge4\xi^2$. On this range \eqref{eq:ring} gives
+\[
+ N(q)=\frac{2dq^2}{1/(L^{-1})_{22}+2q^2 Z_{22}},\qquad N(1)>1/50:
+\]
+use $Z_{22}\le Z_{22}|_{\xi=0}$ from the inverse pairs, and $1/(L^{-1})_{22}\le 1+\Gamma-(1-.09^2)/[4(1+\Gamma)]$. Thus the positive window is real but narrow. At $\xi=.0005$ the late delivery is $.0133338232$; at $.002$ it is $.0133297403$, below $1/75$.
+
+\para{Different comparisons} Against its own reflection the late member still wins at $.002$. The loss to Poisson occurs before the whole budget is spent on timing. If $C\ge B$, a positive matched drive is infeasible, not an observed zero efficiency. On the marginal account the corresponding Poisson target costs $B'_0=B_0-D_L(1/75)=.02832735859\ldots$. At the same target the fee threshold is unchanged. In this small-output regime $\A-f_R D'_L>0$, so the cost can also be inverted locally.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$\xi$ & $C$ & $N$ & $(q,0)$ & flat pair & $(0,q)$\\\midrule
+.0005 & .00000100 & .01999931 & .01333192 & .01333287 & .01333382\\
+.0020 & .00001600 & .01998889 & .01332213 & .01332593 & .01332974\\
+.0800 & .02565482 & .00218862 & .00144332 & .00146032 & .00147662\\\bottomrule
+\end{tabular}\end{center}
+The last three columns are deliveries at $B_0$. The flat pair is separately calibrated from \eqref{eq:ring}. Although the same-clock ordering is unchanged, the last row spends almost 90\% of the gross budget on bias. Small bias can help because the time-allocation benefit starts linearly and the fee quadratically.
+\leaf
+\subsection{A matched budget is not always matched fuel}\label{sec:matched}
+For $m=8,\xi=.8$, the sampled late shape is $(.028,.216,.500,.784,.972,1,1,.5)$. The bill per tick is $6.4\log9=14.06223729\ldots$ nats. It exceeds $B_0$ by nearly three orders of magnitude. With sharing, the amplitude at which $n=1/75$ gives the following ties and strict integer thresholds.
+\begin{center}\small
+\begin{tabular*}{.91\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}\toprule
+Shape & $q_*$ & $C_*$ (nat per lane) & first winning $K$\\\midrule
+Late & .51489005 & .00484417455 & 2,903\\
+Flat & .35471127 & .00381166756 & 3,690\\
+Early & .59825495 & .00130996515 & 10,735\\\bottomrule
+\end{tabular*}\end{center}
+For all three shapes the degree-eight construction \eqref{eq:border}, using Bernstein coefficients after clearing denominators, gives $n',N'>0$, $5N'>n'$, $n<1/25$ on $0\le s\le1$. As $D'_L(n)<\log(79/63)<\A/5$, $\ep$ also increases strictly. The common late and early determinant and fuel polynomial agree, and $(G_R-G_F)/s$ has positive Bernstein controls. Thus at common positive amplitude there is no crossing on this bias slice. At a common marginal budget, the late member can spend more on drive. For the winning comparisons, the upper endpoint has sufficient marginal capacity as well: substitution at $s=1$ gives $\A N(1)-D_L(n(1))>B'_0$ for each shape.
+
+\para{An explicit calibration} At $K=10{,}000$ the charge per lane is $.00140622373$. In the table each entry is $(q,N,n)$, obtained by solving the indicated cost equation. The unpaid comparator provides $n_P=.01333333\ldots$ on both accounts.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+& $\gr=B_0$ & $\ep=B'_0$\\\midrule
+Early & $(.595760,.01902370,.01328787)$ & $(.595672,.01902134,.01328626)$\\
+Flat & $(.391570,.01902370,.01458505)$ & $(.393187,.01909249,.01463634)$\\
+Late & $(.595760,.01902370,.01520094)$ & $(.599700,.01912904,.01528274)$\\\bottomrule
+\end{tabular}\end{center}
+The late increase over early is 14.40\% at equal gross cost and 15.03\% at equal marginal cost. Only the first comparison uses exactly the same amplitude for both directions.
+
+\paraq{What if the deterministic clock were invoiced?} A hypothetical fixed fee $C_d$ that does not affect the waveform gives a different experiment. For the deterministic early, flat and late contacts, solve $n(q)=1/75$ on $.08\le q\le.80$. Subtract $\A N(q)$ from $B_0$ to obtain, respectively, $.00404470$, $.00596804$, $.00671980$ nat. The time-series bounds of Section~\ref{sec:arithmetic} give $N',n'>0$, $5N'>n'$ and $n<1/25$ on intervals of width $.005$ in $q$. At zero fee the matched outputs are $.01547992,.01677548,.01734980$. Against the paid late ring in the table the late deterministic tie price lies between $.00360295$ and $.00360298$; it follows by the same inversion at the table's output before rounding. These are conditional quotes, not measured dissipation of an external source.
+
+For example, if only the deterministic late profile pays, its allowable premium over the free deterministic early profile is $(.0031363696,.0031363697)$ nat. Against a free flat contact with periodic unloading the premium is only $(.0009651780,.0009651782)$ nat. Both numbers use $B_0$, not the higher fuel $N_0$ of the original full-amplitude contact. Changing either the comparison port or the accounting convention changes what one should be willing to pay.
+\leaf
+\subsection{Two crossings against a free deterministic reference}\label{sec:twozeros}
+Change to $p=(.20,.45,.99)$, $r=.5$, $T=17/4$, zero extra noise. The full deterministic late pulse gives $N_d\simeq.08975357417$, $n_d\simeq.03971358062$. Tune $R[4]$ on $.90\le\xi\le.99999$. In the equal-fuel experiment both clocks are free (or charged equally); in the paid experiment only the ring pays, with total budget per lane $\A N_d$.
+
+\begin{theorem}[A bounded winning window]\label{th:double}
+At equal fuel there is one crossing in $(.9112170,.9112171)$, above which the ring wins. At $K=2000$ against the free pulse it wins precisely between roots in
+\[
+ (.9442331,.9442332)\quad\text{and}\quad(.9995459,.9995460) .
+\]
+On the equal-response orbit $b_0=.264,h_0=.451$, $.978\le z\le.982$, the two paid roots remain within $(.94,.95)$ and $(.999,.9999)$ respectively.
+\end{theorem}
+\begin{proof}
+Put $y=1-\xi$. To interpolate across bias, first \emph{restore} the five eliminated determinants. Multiply the three minors in \eqref{eq:border} by $\prod_j\det L_j$, undoing any row scales. Equivalently normalize them so $D(0,y)=\det L\prod_j\det L_j$. Before elimination these are determinants of the $24$-variable population/coherence system, with a possible output border. Entries are affine in $y$ and the exit row adds at most one degree. Interpolate at $y=i/25$, $0\le i\le25$, recovering $D,F,G$ of degree at most 25 in $y$ and 4 in $s$. A constant positive scale is immaterial.
+
+Set $U=G-n_dD$. On each bias cell below, all coefficients of $D$, all positive-power coefficients of $U$, and $U(1)$ are positive. The coefficients of $a'D-aD'$ have strictly positive prefix sums for $a=F,G$ (primes in $s$). This proves positivity by writing the polynomial as $(1-s)\sum_{i<j}S_i s^i+S_j s^j$ with prefix sums $S_i$. Its degree-seven term cancels identically: $4a_4d_4-4a_4d_4=0$. Also $0<N_d-C/\A<F(1)/D(1)$. Thus $U=0$ has a unique root $s_*$ and the ring wins exactly when
+\begin{equation}\label{eq:implicit}
+ H=\A(F/D-N_d)+C<0,\quad s_*'=-U_y/U_s,\quad H'=\A[(F/D)_y+(F/D)_s s_*']+C_y,
+\end{equation}
+with quotients evaluated at $s_*$. For equal fees put $C=0$; otherwise $C=4(1-y)\log(2/y-1)/K$.
+
+Bisect $[10^{-5},.002],[.002,.02],[.02,.1]$ until the following signs hold. Enclose coefficients in $y$ by Horner's rule. Form $F-N_dD$ before division and differentiation; bound $s_*$ by 12 bisections of both coefficient envelopes on $[0,1]$ (33 at bracket endpoints). Equal fuel gives $H'>0$ throughout (24 cells). Paid gives $H'<0,H<0,H'>0$ respectively (36 cells); the displayed root brackets give opposite signs. On the orbit $d\A$ increases, its endpoint ratios to the center lie in $(.95,1.05)$, and scaling the thermal term is equivalent to $K\in[1900,2100]$. The same tests take 37 cells.\end{proof}
+
+\para{How the second crossing arises} At the center of the orbit, the following quantities are in $10^{-3}$ nat per lane. Evaluate the thermal saving at $s_*$, not at the amplitude that spends the whole budget.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+$\xi$&.90&.95&.99&.999&.9999\\\midrule
+$10^3\A(N_d-F/D)$ & $-2.416$ & 7.821 & 15.129 & 16.680 & 16.833\\
+$-10^3 H$ after bias & $-7.716$ & .860 & 4.648 & 1.494 & $-2.972$\\\bottomrule
+\end{tabular}\end{center}
+The thermal saving approaches a finite value while the charge diverges. At $.95$ on the entire orbit the ring wins despite the free deterministic reference. For this bias the cross-multiplied late-minus-early output numerator divided by $s$ also has positive Bernstein controls; the common fuel follows from reflection. Thus a paid win against a different clock coexists with a strict same-clock ordering at every nonzero amplitude.
+
+\leaf
+\section{Counting serial stages}\label{sec:stages}
+We now waive the cost of timing and hold the baths, $T$ and drive heat fixed. Define $m_F^*$ and $m_R^*$ as the least numbers of serial exponential stages that \emph{strictly exceed} the corresponding full deterministic delivery at its periodic fuel. The wide class permits arbitrary positive mean dwells $t_i$ with $\sum t_i=T$; the equal class fixes $t_i=T/m$. In both classes the hazard $1/t_i$ is independent of all internal states. Only the exit from the last stage replaces the load. One stage is a Poisson port. These are bounds on timing structure, not on Hilbert-space dimension.
+
+\begin{theorem}[Reference stage counts]\label{th:counts}
+At the reference point of Section~\ref{sec:ledger}, including the hidden controls and buffers specified below,
+\begin{equation}\label{eq:counts}
+ m_F^*=3\quad\text{in both classes},\qquad \mE=15,\qquad 9\le\mW\le13 .
+\end{equation}
+These results persist for $(b_0,h_0)=(.175,.410)$ and $.90\le z\le.99$ with the target fuel rescaled by $d/d_{\rm ref}$.
+\end{theorem}
+The proof occupies Sections~\ref{sec:weighted}--\ref{sec:graph}, with the orbit check in Section~\ref{sec:chamber}. The lower bound for the wide class covers a continuum of splits. The upper bound is a construction, not a decision about 9 through 12 stages.
+
+\para{Admissible registers} In each stage allow a finite hidden classical chain with invariant law $\pi_i$; the transition kernel at a stage boundary pushes this law to $\pi_{i+1}$. Use the stationary ensemble with these conditional laws. A controller may select a different interaction for each hidden state but receives no measurement of the machine. On a degenerate buffer of dimension $D_b$ allow the interaction
+\[
+ \kg A\bg B\otimes G+\kg B\bg A\otimes G^\dagger,\qquad \|G\|_{\rm op}\le1 .
+\]
+Allow computational-basis block-diagonal Hamiltonians and pure dephasing. Buffer noise is trace preserving and unital, with Hilbert--Schmidt symmetric part at most $-\kappa I$ on traceless blocks, $\kappa\ge1/2$. Transitions may include bistochastic buffer channels. Such noise need not erase the correlations between buffer and active qubits. None of the additional operations changes scalar populations directly. These assumptions exclude noiseless internal quantum storage and state-dependent dispatch.
+
+\para{Proof strategy} A stage current is bounded by a norm of its exchange coherence. The norm consumes a quadratic dissipation budget. For unknown dwells we certify a one-stage inequality with boundary terms that cancel on the actual path. For fixed dwells we maximize a concave relaxation instead. At stage 14 it is important that two population fluctuations share the \emph{same} current. Treating them as unrelated loses the bound. Finally a scalar construction suffices to show attainability, even though the exclusion covers operator-valued interactions.
+
+\panel{\hd{The separation to resolve.} At the reference $N_0$, the late target is $\eta_R\simeq .85999316$. The all-splits certificate stops at .85998 and the equal-rate 14-stage bound is even closer. Comparing either with a target rounded to .86 would not prove a separation. The lower bounds use the enclosed target, and each construction brackets a fuel root before comparing outputs. The apparatus is allowed to change stage durations and exchange strengths, but it cannot decide to dispatch a particularly cold item.}
+\leaf
+\subsection{A weighted dissipation lemma}\label{sec:weighted}
+Use stage-conditional means $z_{si}$, signed integrated currents $x_i=t_i j_i$ and incoming values $p_{si}=z_{s,i-1}$ with the appropriate wrap or zero. The letter $p_{si}$ here is a depletion, not a probability. At stationarity, outflow minus inflow in each stage gives
+\begin{equation}\label{eq:stage}
+ p_{si}=(1+r_s t_i)z_{si}-x_i,\quad U_i=d-k^tz_i,\quad\sum_i x_i=N,\quad n=z_{3m} .
+\end{equation}
+Indeed the occupancy of stage $i$ is $t_i/T$ and its incoming flux is $1/T$. Let $P$ denote the eight diagonal buffer blocks, $C$ the $AB$ block, and $Y_i=2\|C_i\|\ge0$. For a block use the real Frobenius inner product multiplied by $D_b$ and averaged over $\pi_i$. Then $|x_i|\le t_iY_i$ by Cauchy--Schwarz since $\|G\|_{\rm F}\le\sqrt{D_b}$. Put $Y_0=0$ and define
+\begin{align}
+ W_i&=Y_i[(1+\Gamma t_i)Y_i-Y_{i-1}]-2x_i U_i,\label{eq:Wi}\\
+ Q_{\rho,\chi}(A)&=\sum_i w_i[(1+\rho t_i)A_i^2-A_{i-1}A_i],\qquad A_0=\chi A_m .\label{eq:variance}
+\end{align}
+\begin{lemma}\label{lem:weighted}
+If $w_i\ge0$ and \eqref{eq:variance} is nonnegative for all nonnegative $A_i$ for $(\rho,\chi)=(r,1)$ and $(\rho_b,\chi_b)$, then $\sum_i w_iW_i\le0$. Here $\rho_b$ lower bounds effective traceless population damping and $\chi_b$ bounds its reset norm in a metric with exchange blocks of unit weight. One may use $(5/12,\sqrt{5/4})$ at the reference point.
+\end{lemma}
+\begin{proof}
+Write $S_P,S_C$ for exchange sources. Unitary invariance of the squared norm of the two coupled diagonal blocks and their off-diagonal pair gives $2\langle P,S_P\rangle+4\langle C,S_C\rangle=0$. All other populations have zero exchange source. Since $A,B$ differ at all three bits, local jumps only damp this coherence. Taking its stationary inner product and bounding the incoming norm gives
+\[
+ Y_i[(1+\Gamma t_i)Y_i-Y_{i-1}]\le -2t_i\langle P_i,S_{P,i}\rangle .
+\]
+The scalar part of $P$ is its trace times $I/D_b$ in each block. Its contribution on the right is $2x_iU_i-2t_i\sum_S k_S\E_{\pi_i}(\widetilde j\,\widetilde z_S)$, by \eqref{eq:tensor}, with tildes denoting centered conditional values. The remaining contribution is $-2t_i\langle P_i^\perp,S_{P,i}^\perp\rangle$ from the traceless part. We must bound both corrections \emph{after} summing with weights. In particular, the sign of a single $W_i$ need not be negative. An incoming correlation can feed coherence in a later stage. The split into traces and traceless blocks is orthogonal, since $\tr P^\perp=0$ block by block.
+
+For each $S$, multiply the centered balance by $\widetilde z_S$. The internal conditional semigroup is contractive in $L^2(\pi_i)$ by Jensen's inequality and invariance; the entrance conditional expectation is a contraction between the two laws for the same reason. Thus $t_i\E(\widetilde j\,\widetilde z_S)$ is at least $(1+r_S t_i)A_i^2-A_{i-1}A_i$ for $A_i=\|\widetilde z_{S,i}\|$. Cleared entries have zero input. The weights $k_S$ are positive. More explicitly, for an entrance contraction $T_i$ and a dissipative conditional generator $K_i$ the fluctuation equation is
+\[
+ t_i\widetilde j=(1+r_St_i)\widetilde z_i-T_i\widetilde z_{i-1}-t_i K_i\widetilde z_i .
+\]
+Replacing $\langle\widetilde z_i,T_i\widetilde z_{i-1}\rangle$ by its norm bound gives exactly the stated inequality, not an independence approximation. The identical inner-product argument for $P^\perp$ tests its exchange source against the entire traceless column, using the symmetric part of the local bath plus buffer generator. This gives the second form, with the damping and transfer constants calculated next.\end{proof}
+\leaf
+\subsection{Why the reset metric matters}\label{sec:metric}
+A trace-preserving unital buffer channel $\Phi$ contracts the Frobenius norm: the operator Schwarz inequality $\Phi(B)^\dagger\Phi(B)\le\Phi(B^\dagger B)$ follows by applying complete positivity to the two-by-two block Gram matrix of $B,I$ and taking the Schur complement. Trace both sides. Hamiltonian block rotations are isometries. In contrast, thermal replacement is not unital on the cold qubit. Acting on the two cold population blocks it is the rank-one map $(1-p_c,p_c)^t(1,1)$, of squared Euclidean norm $2[(1-p_c)^2+p_c^2]$, equal to $5/4$ at the reference.
+
+\para{Bath contribution} For weight ratio $u$ between the excited and ground blocks, conjugate the one-bit population generator by $\diag(1,\sqrt u)$. The symmetric part divided by the rate has diagonals $-e,-(1-e)$ and off-diagonal $(1-e+ue)/(2\sqrt u)$. Its upper eigenvalue times the rate is
+\begin{equation}\label{eq:metric}
+ \frac{r_i}{2}\left(\sqrt{(1-2e_i)^2+(1-e_i+u e_i)^2/u}-1\right).
+\end{equation}
+The sum of these bounds controls the three local generators on the block column. With unit ratios use $\sqrt{1+x}\le1+x/2$: the total is at most $\sum_i r_i(1-2e_i)^2/4<1/12$ at the reference. Subtracting this from $\kappa$ gives $\rho_b\ge5/12$, completing the constants of Lemma~\ref{lem:weighted}.
+
+\para{A contractive replacement} On the traceless populations only, instead use
+\begin{equation}\label{eq:orthogonal}
+ \|P^\perp\|_u^2=\sum_{c,w,h\in\{0,1\}} u_c^{\,c+h-1} D_b\tr|P^\perp_{cwh}|^2,\qquad u_c=(1-p_c)/p_c,
+\end{equation}
+with the physical, not complemented, sink bit and implicit hidden average. The weights of $A$ and $B$ are both one, so the exchange cancellation is intact. The cold reset is self-adjoint since $u_c p_c=1-p_c$; it is idempotent and hence orthogonal. For the reference ratios $(3,1,3)$ the roots in \eqref{eq:metric} are bounded by $1,1.03,1.11$. Thus $(\rho_b,\chi_b)=(5/12,1)$ is also valid. This stronger transfer bound is needed for arbitrarily frequent replacements and for the equal-rate endpoint.
+
+\para{Uniformity over temperatures} In the cooling chamber the sink excitation $e_h=1-p_h$ lies in $[0,p_c]$. At $u=u_c$ the radicand in \eqref{eq:metric} is convex in $e_h$ and takes values $1+1/u_c,1$ at the endpoints. The cold root equals one, and the drive root (unit ratio) is at most $\sqrt 2$. Hence throughout the chamber
+\begin{equation}\label{eq:uniformdamp}
+ \rho_b\ge\tfrac12-r(\sqrt 2-1)>\tfrac14\qquad (0<r\le1/2).
+\end{equation}
+For a faster bath this sufficient bound can be too loose. At individual points we instead test the two radicands $D_w,D_h$ directly using $\rho_b\ge1/2-r(D_w+D_h-2)/4$. The weight $u_c$ can become large near the edge of the chamber, but the proof is pointwise in this metric and does not assume uniform equivalence to the Euclidean norm.
+
+\para{Check with a noncommuting controller} As a numerical illustration, take a depolarizing buffer at rate $.5$ and two equal stages. Choose $G_1=q(I-.1\kg0\bg0)$, $G_2=I-.1\kg+\bg+$, with $\kg+$ uniform in a buffer basis containing $\kg0$. Solving the full block stationary equations at $N_0$ gives fractions $.74295504,.74415362$ for dimensions two and three. The Frobenius norms of the differences between the unnormalized final-stage blocks and their completely depolarized versions are $.00021229,.00016354$. These are not trace distances. The proof permits such correlations; it does not factor the buffer out at each jump.
+\leaf
+\subsection{All dwell splits through eight stages}\label{sec:store}
+\begin{proposition}\label{prop:store}
+At fuel $N_0$, every admissible serial controller with at most eight stages has $\eta\le.85998$, whereas $\eta_R>.85999$.
+\end{proposition}
+\begin{proof}
+Pad to eight with zero-duration identity stages immediately before the reload. Use $x_i=0$ and $Y_i=Y_{i-1}$ in a padded stage. This is algebraic padding, not an infinite physical rate. Divide $z,p,Y,x,d$ by $N_0$ throughout, writing $d'=d/N_0$. Now $\sum x_i=1$, $z_{3,8}=\eta$; $W_i$ is divided by $N_0^2$.
+
+On one stage write $t=t_i$, $s=\sum_{j<i}t_j$, $u=s+t$, $f=\sum_{j\le i}x_j$, and $o$ for the two retained coordinates on the period boundary. Drop the stage subscript on $z,p,x,Y$. Encode adjacent boundaries by
+\[
+ Q_-=(p,Y_{i-1},s,f-x,o,1),\qquad Q_+=(z,Y,u,f,o,1).
+\]
+Let $P_0=P_8=0$ and $P_1,\ldots,P_7$ be quadratic forms in eleven variables. The certificate on each dwell cell is the following inequality for \emph{all real vectors} after the substitutions on the next page:
+\begin{equation}\label{eq:storage}
+ \begin{split}
+ 0\le{}&P_{i-1}(Q_-)-P_i(Q_+)+\mu x+wW_i+\ell(x-tY)\\
+ &+U(x^2-t^2Y^2)+V s(u-2)+B_i .
+ \end{split}
+\end{equation}
+Here $w,\ell,U,V$ are nonnegative multipliers, and $U,V$ in this display are unrelated to the population difference or the interaction. All $B_i$ vanish except
+\begin{align*}
+ B_1&=.85998-\mu+\sum_{j=3}^5(p_j^2+c_jp_j),\\
+ B_8&=-z_3+\sum_{j=1}^2 d_j\left(\Delta_j-\frac{o_j}{1+2r_j}\right)
+                 \left(\Delta_j-\frac{o_j}{(1+2r_j/8)^8}\right),\qquad \Delta_j=z_j-z_{j+2} .
+\end{align*}
+On a real trajectory $p_{3:5}=0$ initially. Subtract two equal-rate balances in \eqref{eq:stage}: $\Delta_j=o_j/\prod_i(1+r_j t_i)$ at the end. The product is at least $1+2r_j$ by expansion and at most $(1+2r_j/8)^8$ by the arithmetic--geometric mean inequality. Each product of differences is nonpositive even when $o_j<0$, and $d_j\ge0$.
+
+To justify variable $w$ in Lemma~\ref{lem:weighted}, use a quadratic function $H_i$ of cumulative dwell at each boundary for each variance type. Verify for all real $a,b$ that
+\begin{equation}\label{eq:smallstore}
+ H_{i-1}(s)a^2+w[(1+\rho t)b^2-ab]-H_i(s+t)b^2\ge0 .
+\end{equation}
+Take $a=A_{i-1}, b=A_i$, $A_0=\chi A_8$ and $H_8(2)=\chi^2 H_0(0)$. Summing proves \eqref{eq:variance}. Now sum \eqref{eq:storage}. The $P_i$ cancel, $\sum w_i W_i\le0$, and the bound $|x|\le tY$ and time range make the remaining multiplier terms nonpositive. Thus $0\le.85998-\eta$. The finite checks below prove the two required families of inequalities.\end{proof}
+
+\paraq{Why include time in the potential?} The prefix $s$ and cumulative current $f$ record exactly the constraints $\sum t_i=2$ and $\sum x_i=1$. They do not assume the current has a fixed sign. The two origin coordinates enforce the retained boundary without putting a long-range product of transfer matrices in every local test. In particular, dropping $o$ or resetting the first two coordinates at each load would change the optimization problem, not merely simplify the same proof.
+\leaf
+\subsection{Finite matrix checks for a continuous simplex}\label{sec:bern}
+The integers in Appendix~\ref{sec:data} specify the following calculation. It is local in $t$; the method never grids a seven-dimensional simplex. Read the first stream in units of $10^{-10}$ in this order:
+\begin{enumerate}
+\item $\mu$; then seven lists of 66 coefficients of $P_i$, in the order $Q_aQ_b$ with $a=1,\ldots,11$ and $b=a,\ldots,11$ inside each $a$. Count off-diagonal monomials once, not twice.
+\item $c_3,c_4,c_5$; for $i=0,\ldots,7$ the triples (constant, linear, quadratic) of $H_i$ in order $(\rho,\chi^2)=(1/4,1),(5/12,5/4)$; then $d_1,d_2$.
+\item For each stage and then for each successive mesh interval, $(w_L,w_R,\ell_L,\ell_R,U,V)$. Use affine interpolation for $w,\ell$, constants for $U,V$. Independent endpoint witnesses on adjacent cells need not agree. The mesh is
+\[
+ (0,5,10,15,20,25,30,36,45,56,70,90,120,160,200)/100 .
+\]
+\end{enumerate}
+\para{Homogenization} Replace the constant 1 by $e$, so a linear term becomes its product with $e$ and a constant gets $e^2$. In \eqref{eq:storage} substitute $p_j=(1+r_jt)z_j-x$, with the following free coordinates and boundary identifications:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Stage & Free coordinates & Substitutions\\\midrule
+First & $z_{1:5},Y,x,e$ & $s=0,\ u=te,\ f=x,\ o=p_{1:2},\ Y_0=0$\\
+Interior & $z_{1:5},Y,x,e,h,f,o_1,o_2,Y_{i-1}$ & $s=h-te/2,\ u=h+te/2$\\
+Last & $z_{1:5},Y,x,e,Y_7$ & $s=(2-t)e,\ u=2e,\ f=e,\ o=z_{1:2}$\\\bottomrule
+\end{tabular}\end{center}
+Use $d'_0=d/.026912633545$ in $W_i$ and subtract $10^{-9}(x^2+e^2)$ from the tested form. Indeed $|d'-d'_0|<10^{-9}$ from the $N_0$ enclosure and $w<1$ on the mesh, so $2w|xe|$ pays at most this reserve in units of $10^{-9}$.
+
+\paraq{Why only three matrices?} After substitution the symmetric matrix is at most quadratic in $t$. If its endpoint and midpoint values are $A,B,C$, its Bernstein controls are $A,2B-(A+C)/2,C$. Their weights $(1-v)^2,2v(1-v),v^2$ for the fractional position $v$ are nonnegative and sum to one. All $8\cdot14\cdot3=336$ controls are positive definite. For \eqref{eq:smallstore} put $s=(2-t)\theta$. First take the same controls in $\theta$ on $[0,1/2]$ and $[1/2,1]$ (first and last stage use $0$ and $1$ alone), then in $t$. All $2\cdot14\cdot3(2+6\cdot5)=2688$ distinct two-by-two controls are positive definite. Section~\ref{sec:arithmetic} gives the exact pivot test. No definiteness of the potentials themselves is assumed.
+
+\para{A reproducible control} The first cell of stage one starts at $t=0$, $w=.0846417730$, with initial constants $H_0(0)=.0442703333,.0390324959$ for the two types. For a quadratic $H(x)=a+bx+cx^2$ the polarized value for arguments $l,h$ is $a+b(l+h)/2+clh$. On an interior stage take $(l,h)$ from $(0,0),(0,1/2),(1/2,1/2),(1/2,1),(1,1)$ times $2-t$. Insert this polarized value for $H_{i-1}$ and shift both arguments by $t$ for $H_i$. The resulting matrix has diagonal entries $H_{i-1}$ and $w(1+\rho t)-H_i$ and off-diagonal $-w/2$. This generates all five controls before interpolation in $t$. The common midpoint of the half intervals is counted once.
+\leaf
+\subsection{Fixed dwells and a common source at stage fourteen}\label{sec:equal}
+For a dwell vector define $L_s$ by diagonal $1+r_st_i$, subdiagonal $-1$ and corner $(1,m)$ equal to $-1$ for retained coordinates only. Use a cleared $L$ with rate $\Gamma$, $Z=\sum k_sL_s^{-1}$ and $f^t=\mathbf e_m^tL_3^{-1}$. Return to unscaled currents. Put $W=\diag(w_i)$, $h_i\ge0$, $c=f+2dw-h$, and $k'_i=t_i h_i$. Subtract $\sum w_i W_i\le0$ and $\sum h_i(x_i-t_iY_i)\le0$ from $f^tx$. This gives
+\[
+ n\le c^tx-2x^t WZx+(k')^tY-Y^t WLY .
+\]
+When the two symmetric curvatures are positive definite, let $A=(WZ+Z^tW)^{-1}$ and $B=(WL+L^tW)^{-1}$. Maximize over all vectors subject only to $\one^t x=N_0$. The stationary choices are $x=A(c-\mu\one)/2$, $Y=Bk'$, giving
+\begin{equation}\label{eq:dual}
+ n\le\mu N_0+\tfrac14(c-\mu\one)^t A(c-\mu\one)+\tfrac12(k')^t Bk',\quad
+ \mu=\frac{\one^tAc-2N_0}{\one^tA\one} .
+\end{equation}
+The multipliers are given below. For $m=9,\ldots,13$ check \eqref{eq:variance} with $\chi_b$ rounded up to $1.119$ (safe for nonnegative norms) and the two curvatures by leading minors. With $t_i=2/m$, the resulting strict bounds are
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+$m$ & 9 & 10 & 11 & 12 & 13 & 14\\\midrule
+Upper bound on $\eta$ & .844622 & .848602 & .852009 & .855043 & .857919 & .85998216\\\bottomrule
+\end{tabular}\end{center}
+\para{Why the last entry needs a different proof} In the direct sum of centered conditional $L^2$ spaces let $B_0=I-\mathsf T-t\mathsf K$ for cyclic entrance transfer $\mathsf T$, internal generator $\mathsf K$ and $t=2/14$. This local $B_0$ is an operator. Contraction and dissipativity give $\operatorname{Re}\langle v,B_0 v\rangle\ge0$. The two retained single modes see exactly the same current and have the same solution $a$; the retained pair has solution $b$:
+\[
+ (B_0+rtI)a=(B_0+2rtI)b=t\widetilde j,\qquad
+ \|a\|\le(1+rt\|(B_0+rtI)^{-1}\|)\|b\|\le2\|b\| .
+\]
+Indeed $a=b+rt(B_0+rtI)^{-1}b$ and accretivity gives the inverse norm bound $1/(rt)$. For the final multiplier row, the matrices of $Q_{r,1}+.0035I$ and $Q_{2r,1}-.085I$ are positive definite (here $I$ denotes the squared norm form). Thus the retained sum is nonnegative since $.175\cdot.085>4\cdot.825\cdot.0035$. The cleared $Q_{r,0}$ and the orthogonal-reset $Q_{5/12,1}$ are positive definite directly. The curvatures in \eqref{eq:dual} pass the same test. This proves the last entry including registers; $.85998216<.85999315<\eta_R$. Without the common-source step an unbuffered calculation would not suffice.
+
+\tagline{MULTIPLIERS FOR THE EQUAL-DWELL TEST}
+\noindent Each line gives $m$, then $10^4w$, then $10^4h$ after the bar, all in stage order. The last row is the common-source witness.
+\begingroup\fontsize{8.2}{10.6}\selectfont
+\begin{verbatim}
+ 9  37085 29821 24448 20833 20433 25665 28975 28812 21451 | 0 0 0 0 40 436 880 1436 2144
+10  39109 32042 26650 22672 20523 23465 27155 28991 27458 19537 | 0 0 0 0 0 240 605 1027 1546 2189
+11  40271 33736 28527 24455 21642 21546 25532 28184 28999 26601 18624 | 0 0 0 0 0 61 390 737 1142 1633 2230
+12  39987 34546 29899 26107 23253 21788 24676 27735 29625 29718 26792 19174 |
+    0 0 0 0 0 0 233 535 870 1262 1734 2304
+13  39780 35229 31068 27541 24734 22895 23696 27002 29399 30678 30202 26913 19747 |
+    0 0 0 0 0 0 96 372 660 984 1365 1819 2364
+14  41261 36666 32521 28958 26004 23771 22656 25464 27990 29696 30291 29184 25470 18335 |
+    0 0 0 0 0 0 0 231 489 765 1078 1440 1867 2371
+\end{verbatim}\endgroup
+\leaf
+\subsection{Constructive upper bounds and an exact pair boundary}\label{sec:construct}
+For signed real scalar couplings let $G=\diag(t_i g_i)$. The deterministic stage matrices of Section~\ref{sec:equal} give \eqref{eq:ring} with signed coherence $Y$, not its norm. Vary just one gate $q$; permute its index last, writing the matrix and right side as $\bigl(\begin{smallmatrix}A&u\\v^t&w\end{smallmatrix}\bigr)$ and $(b,c)^t$. The last coherence is $(c-v^t A^{-1}b)/(w-v^t A^{-1}u)$; the others are $A^{-1}(b-uY_{\rm last})$. This keeps all interval dependence in one row and column.
+
+\begin{center}\small
+\begin{tabular}{@{}cllr@{}}\toprule
+$m$ & Mean dwells & Couplings in order & Lower bound on $\eta$\\\midrule
+3 & all $2/3$ & $(q,1,1)$ & .78216\\
+13 & $(.344,.313,.193,.115^{[10]})$ & $(.085,.165,q,1^{[10]})$ & .8616584\\
+15 & all $2/15$ & $(.054,.073,.109,.170,.271,.439,q,1^{[8]})$ & .8612532\\\bottomrule
+\end{tabular}\end{center}
+The superscript $[j]$ means repetition. The respective rational brackets are
+\[
+ (.32272845,.32272846),\qquad (.4719228,.4719233),\qquad (.7170017,.7170022) .
+\]
+For each row, substitution gives a positive Schur pivot throughout, $\one^t x(q_L)<N_0<\one^t x(q_U)$, and the lower delivery bound throughout the interval. Hence a matching point exists by continuity. This proves the upper bounds of Theorem~\ref{th:counts}; no optimizer is needed.
+
+\para{An exact diagnostic for equal pairs} For $t_1=t_2=1$, $r=1/4$, put $a=1+\Gamma$ and invert the exit row $f^t=(.64,.8)$ at a trial $(N,n)$:
+\[
+ x=(.8N-n)/.16,\quad y=N-x,\quad (U,V)^t=d\one-Z(x,y)^t,\quad L_*=ay-2V .
+\]
+For weights $(w,1)$ with $1/4\le w\le1$, completing the first coherence square in Lemma~\ref{lem:weighted} gives $(a-1/(4wa))y^2\le2(wxU+yV)$. The variance forms hold by $4w(1+\rho)^2\ge(1+w\chi)^2$ at both endpoints, hence throughout by concavity. At $x,y,U>0$ the strongest weight has $w^2=y^2/(8axU)$. The boundary is therefore
+\begin{equation}\label{eq:pair}
+ L_*>0,\qquad aL_*^2=2xU .
+\end{equation}
+It is attained for $g_1=\sqrt{ax/(2U)}\le1$, $g_2=1$. At $N_0$ evaluate at $n/N_0=.7465910,.7465911$: $aL_*^2-2xU$ changes from negative to positive, $2U>ax$, and the weight is admissible. Beyond the upper trial, the left minus right of the fixed-weight inequality is convex in $y$ with positive slope there (Section~\ref{sec:noise}). Thus the equal-pair optimum lies strictly in this bracket. The next section excludes even nonserial pairs from reaching $F$.
+
+\para{Checking the boundary algebra} In this example
+\[
+ Z=\begin{pmatrix}4799/1750 & 241/150\\579799/275625 &4799/1750\end{pmatrix} .
+\]
+At the two endpoint trials $w^2\in(.17068,.17069)$, $L_*>.01578$, and $10^9(aL_*^2-2xU)$ lies in $(-.99,-.98)$ and $(1.24,1.25)$ respectively. For a direct construction on the feasible side take $Y_1=\sqrt{2xU/a}$ and solve $aY_2^2-Y_1Y_2-2yV=0$. If $L_*<Y_1$ the polynomial is negative at $y>0$ and has a root $Y_2>y$. Then $g_1=x/Y_1$, $g_2=y/Y_2$ are feasible and continuous near the target. At equality $Y_2=y$, so the second gate saturates. This supplies the primal side of the diagnostic rather than only a dual bound.
+
+\leaf
+\section{Two states beyond a serial pair}\label{sec:graph}
+Consider a homogeneous two-state marked arrival process independent of the machine. Jumps may run in either direction, use parallel channels and even replace a load without changing state. Keep the register assumptions of Section~\ref{sec:stages}, requiring every edge to push the conditional hidden distribution to that of its destination. We need neither independent intervals nor a common state after each event.
+
+\begin{proposition}\label{prop:graph}
+At the reference fuel and throughput no such process reaches $\eta=.76537$. In particular none matches the early pulse. Together with the three-stage construction this proves $m_F^*=3$ at the reference.
+\end{proposition}
+\begin{proof}
+Use occupations in time units per event $t,b=2-t$. Denote the marked fluxes out of the two states per load by $\alpha,\beta=1-\alpha$. Write $p,q$ for \emph{unmarked} fluxes $1\to2,2\to1$ and $J=p-q$. Flow balance gives $-\alpha\le J\le\beta$. States of zero occupancy reduce to the Poisson law. Normalize currents and depletions by the target $N$, so $x+y=1$ and $E=n/N$. Label the larger cold depletion $z_2$; equality of the two gives $E=2/3$.
+
+Assume $E\ge e_*>2/3$. From $E=\alpha z_1+\beta z_2$ and $1=E+r(tz_1+bz_2)$ at $r=1/4$, the cold equations imply
+\begin{align}
+ \ell&=t/2-\alpha>0,\qquad \Delta=z_2-z_1=(3E-2)/\ell,\nonumber\\
+ z_2&=E+\alpha\Delta,\qquad z_1=E-\beta\Delta,\qquad
+ y=(rb+\beta)z_2+qz_2-pz_1 .\label{eq:graph}
+\end{align}
+The unweighted version of Lemma~\ref{lem:weighted} applies by edge balance: bound each incoming inner product by half the sum of the two squared norms, then sum with edge fluxes. The reset is contractive by \eqref{eq:orthogonal}. This works even on a self-replacement edge. For coherence the remaining quadratic has diagonals $\Gamma t+\alpha+p,\Gamma b+\beta+q$ and mixed coefficient $-(p+q)$. Eliminate the first variable by completing the square. The second coefficient is at least
+\[
+ H=\Gamma b+\beta-\frac{\beta^2}{4(1+\Gamma t)} .
+\]
+Indeed $(p+q)^2/(\Gamma t+\alpha+p)$ increases with $p$ because $p-q\ge-\alpha$. Set $p=q+\beta$; the derivative of $q-(2q+\beta)^2/[4(1+\Gamma t+q)]$ is a square, so use $q=0$. Since $|y|\le bY_2$, a necessary condition is
+\begin{equation}\label{eq:necessary}
+ H(y/b)^2+2\sum_s k_s(xz_{s1}+yz_{s2})\le 2d/N .
+\end{equation}
+For a retained mode the parenthesis is at least $1/(2r_s)$: multiply the two balances by their state values, discard nonnegative edge dissipation, and apply Cauchy--Schwarz to $r_s(tz_{s1}+bz_{s2})=1$. It remains to bound cleared modes without cutting off large return fluxes.
+
+Put $a_s=r_st+\alpha$, $c_s=r_sb+\beta$, $D_s=a_s+c_s=1+2r_s$, $M_s=(a_sc_s+qa_s+pc_s)/D_s$. For a cleared mode the balance matrix has rows $(a_s+p,-q)$ and $(-p,c_s+q)$. Its inverse gives
+\begin{equation}\label{eq:correction}
+ x z_{s1}+y z_{s2}=\frac1{D_s}+\underbrace{\frac{(y-c_s/D_s)(y-(c_s-J)/D_s)}{M_s}}_{\mathcal C_s} .
+\end{equation}
+In fact $z_{s2}-z_{s1}=(y-(c_s-J)/D_s)/M_s$. Write the cold single index as $c$ in these formulas.
+\leaf
+\phantomsection\label{sec:fast}\tagline{ELIMINATING ARBITRARILY FAST RETURNS}
+Find a positive lower bound $L$ on $y$ as follows.
+\begin{itemize}
+\item If $J<0$, then $y\ge(rb+\beta)z_2$. The numerator in \eqref{eq:correction} is at least $-J^2/(4D_s^2)$. Since $M_s\ge a_s(c_s+|J|)/D_s$ and $|J|\le\alpha$, monotonicity of $J^2/(c_s+|J|)$ gives $\mathcal C_s\ge-\alpha/[4D_s(1+r_s b)]$.
+\item If $J\ge0$, use the lesser of $(rb+\beta)z_2$ and $rbE+\beta\Delta$, by the sign of $z_1$ in \eqref{eq:graph}. When $L>c_s/D_s$, $\mathcal C_s\ge0$. Otherwise $M_s\ge c_s(a_s+J)/D_s$; on the negative part set $v=c_s-D_sy\in[0,J]$. The magnitude is bounded by $v(J-v)/[D_sc_s(a_s+J)]$. Increase $J$ to $\beta$ and maximize over $v$ to get
+\[
+ \mathcal C_s\ge-\frac{u(\beta-u)}{D_sc_s(1+r_st)},\qquad u=\min\{\beta/2,[c_s-D_sL]_+\} .
+\]
+\end{itemize}
+For both signs keep the stronger cold correction $(L-c_c/D_c)\Delta$ when $L>c_c/D_c$. For the chamber test below, if $L>1$ use $M_s\le(r_s/r)^2D_cM_c/D_s$ by termwise comparison, $M_c\Delta\le y$, and $(c_s-J)/D_s\le1$. Thus the other corrections are at least
+\[
+ (L-c_s/D_s)(1-1/L)\Delta D_s/[(r_s/r)^2D_c].
+\]
+\para{Interval test} Set $v=2\alpha/t$ and start with $[0,2]\times[0,1]$ in $(t,v)$. For a cell $[l,h]\times[v_0,v_1]$ let $d_0=3e_*-2$. Bound $\Delta$ below by $D=2d_0/[h(1-v_0)]$ and $\beta\Delta$ by $B=d_0[1+(2-h)/(h(1-v_0))]$. Use $L$ from the lower endpoint of $(rb+\beta)e_*+rb\alpha D+\alpha B$, taking the minimum with $rb e_*+B$ in the second case. For the negative correction use upper endpoints of $\beta,c_s$ in the numerator; if $c_s$ touches zero the crude bound $-1$ suffices since $\beta\le c_s$. 
+
+\para{Closing the marked-graph test} Let $V$ be the interval lower estimate for the population sum including the factor two in \eqref{eq:necessary}, less $2d/N$. Discard a sign case when $HL^2+b^2V>0$ or $(\Gamma+3/8)L^2+bV>0$; the latter follows from $H\ge\Gamma b+3\beta/4$ and $\beta\ge b/2$. In the chamber test one may also discard if $L>1$ and $\Gamma(L-1)^2+tV>0$, by retaining just the bath cost $\Gamma tY_1^2$ and using $|x|\ge L-1$. If either sign survives bisect the longer side in $(t/2,v)$, choosing time on ties. At $e_*=.76537$, $N\ge.02691263354$, both cases are discarded on 549 closed cells. Vanishing dwell endpoints are limiting tests after clearing denominators. This completes Proposition~\ref{prop:graph}.\end{proof}
+
+\subsection{Hidden age is not a hidden exit stage}\label{sec:age}
+\para{A different relaxation} Keep two serial stages with constant hazards $1/t,1/(2-t)$ but drop the invariant entrance-law restriction. Exogenous controls can remember age and history. For example enter hidden state A, move A to B at rate 1, leave either A or B for C at rate 1, and from C reload to A at rate 1. Use gates $(.75,q,1)$. In occupancy units per load the masses are $(1/2,1/2,1)$; use losses
+\[
+ L_s=\begin{pmatrix}2+r_s&0&-\chi_s\\-1&1+r_s&0\\-1&-1&1+r_s\end{pmatrix},\quad \chi_s=\one_{s\le2} .
+\]
+Use the cleared coherence loss at $\Gamma$, replace $G$ by $\diag(.75,q,1)$ in \eqref{eq:ring}, and the source by $d(.75,q,2)^t$. The exit row is the last row of $L_3^{-1}$. Cramer's rule on $(.4079311,.4079312)$ brackets $N_0$ and gives $\eta>.7478$, beyond the invariant equal-pair bound. But such age control still cannot reach $F$.
+
+\leaf
+\subsection{Path certificates and the resource boundary}\label{sec:path}
+\begin{proposition}[Pathwise two-stage exclusion]\label{prop:age}
+Under the stated fixed hazards, without machine feedback, the reference fraction is at most $.76537$ even with age-dependent gates and the allowed buffers.
+\end{proposition}
+\begin{proof}
+Condition on the actual exogenous path. Normalize by $N_0$ as in Section~\ref{sec:store}. On stage $i$ take $S_i=P_i(z,1)+h_iY^2+2h_i\|P^\perp\|^2$ with $h_i>0$ and the unweighted buffer metric. By the block norm identity of Lemma~\ref{lem:weighted}, the last two terms together have derivative at most $4h_i j(d'-k^tz)-2h_i\Gamma Y^2-(5/3)h_i\|P^\perp\|^2$. With $B_1=I$ and $B_2$ the clearing map, certify
+\begin{equation}\label{eq:age}
+ S_i-S_{3-i}(B_i\cdot)-t_i\dot S_i+\mu t_i j+a_i+\one_{i=1}(.76537-\mu)-\one_{i=2}z_3\ge0,
+\end{equation}
+where $a_1=-a_2$. The traceless terms are nonnegative if $h_i(1+5t_i/6)>c_i h_{3-i}$, $c_1=1,c_2=5/4$. Hidden jumps only lower the norm terms. The remainder is affine in $j$ for $|j|\le Y$. At $j=y=\pm Y$ encode the derivative bound by $\dot y=2(d'-k^tz)-\Gamma y$, $\dot z_s=y-r_s z_s$. Both endpoints are covered by one real quadratic form.
+
+Use the path rows in Appendix~\ref{sec:data} for the two polynomials $P_i$, the constants $\mu,h_i$ and affine $a_1=-a_2$ on each cell.
+
+In coordinates $(z_1,\ldots,z_5,y,e)$ homogenize the scalar polynomial $P_i+h_i y^2$ as before and denote its matrix by $M_i$. Write $D$ for the matrix of the substitution
+\[
+ (z,y,e)\mapsto\big((y-r_s z_s)_{s=1}^5,\ 2(d'_0e-k^tz)-\Gamma y,\ 0\big).
+\]
+The tested form has matrix $M_i-B_i^tM_{3-i}B_i-t_i(M_iD+D^tM_i)$ plus the last four terms of \eqref{eq:age}, symmetrized. In these coordinates $B_2$ keeps only $z_1,z_2,e$. Subtract $2t_i h_i10^{-9}(y^2+e^2)$ for the source enclosure. At each endpoint of the 18 contiguous intervals from 0 to 2, the two seven-dimensional forms are positive definite and the indicated $h_i$ inequalities hold. All these tests are affine in $t$ on a cell, so endpoints suffice.
+
+Now take the conditional stationary expectation in each stage and sum. Residence fractions are $t_i/T$. Constant hazard makes the expected jumps out of stage $i$ contribute $T^{-1}\E_i[S_{3-i}(B_i\cdot)-S_i]$ to the change of storage per unit time. Continuous derivatives contribute $T^{-1}\sum_i t_i\E_i\dot S_i$. Extra contractive jumps can only lower the actual later storage. Thus the sum of the first three terms of the tested inequalities has expectation at most zero, by stationarity. Equivalently integrate over a long run: bounded endpoint terms divided by run length vanish. Since $\sum_i t_i\E_i j=1$ and $\E_2 z_3=\eta$, the remainder is $.76537-\eta$. No positivity of $S_i$ itself is used.\end{proof}
+
+\panel{\hd{What changes the answer?} If a hidden state can change the exit hazard, color the first two stages of the three-stage construction alike. The first color then has an Erlang residence, not an exponential one. This two-color device already beats $F$. Grouping the 13-stage construction into two colors also beats $R$. The number of displayed colors is not the number of independent exponential stages.}
+
+The two relaxations are separate. The marked-graph argument retains the edgewise hidden-law condition; the path argument retains constant serial hazards. Neither covers their unrestricted union or a detector that dispatches on the basis of the machine state.
+\leaf
+\section{Temperature and rate dependence}\label{sec:chamber}
+\begin{theorem}[Whole cooling chamber]\label{th:chamber}
+For all positive-temperature occupations with $d>0$, common $r=1/4$, $T=2$, resonance, zero extra noise and the full smooth pulses,
+\begin{equation}\label{eq:chamber}
+ .74<\eta_F<.79<.85<\eta_R<.88,\qquad 2.30<d/N<2.90-.80b_0 .
+\end{equation}
+Fuel is equal. No two-state marked graph of Section~\ref{sec:graph} reaches .85 at this fuel. No ordering between $p_c$ and $p_w$ is needed.
+\end{theorem}
+\begin{proof}
+Within one contact the difference of two equal-rate modes decays freely. With $\theta=h_0-b_0$, the population response kernel of \eqref{eq:ode} is
+\[
+ \sum_s k_s e^{-r_s t}=e^{-rt}+e^{-2rt}+\theta e^{-rt}(1-e^{-rt})^2 .
+\]
+Thus only the two retained input weights depend separately on $b_0$. Propagate three columns at auxiliary $d=b_0=1/4$, $\theta=(1+v)/4$, $-1\le v\le1$: the two retained units and the constant source column. For cleared outputs $z_3,z_4$ and fuel write these rows as $(a,b,c),(d_1,e,f),(g,h,l)$. Obtain free decays $E_1,E_2$ by subtracting each cleared row from the corresponding retained row in its own input column. To reproduce the physical input terms, feed the cleared outputs back into the auxiliary inputs with multipliers
+\[
+ u=\frac{1-b_0}{(3/4)(1-E_1)},\qquad w=\frac{b_0}{(1/4)(1-E_2)} .
+\]
+Indeed a retained periodic coordinate equals its cleared output divided by $1-E_j$; the remaining ratios correct the input weights. With $P=ae-bd_1$, $X=bf-ce$, $Y=cd_1-af$ the two-by-two feedback solve gives
+\begin{align*}
+ D_0&=1-ua-we+uwP,\qquad nD_0/(4d)=c+wX,\\
+ ND_0/(4d)&=l+u(gc-al)+w(hf-el)+uw(lP+gX+hY) .
+\end{align*}
+Use the order-40 propagation in Section~\ref{sec:arithmetic} and Horner enclosure on eight equal $v$ intervals times 128 equal $b_0$ intervals in $[0,1/2]$. For both orientations the $1024$ boxes give $D_0,N>0$ and \eqref{eq:chamber}. The auxiliary coefficients need not be physical; the series bound uses their norms. Equality of fuel follows from Proposition~\ref{th:reverse}.
+
+The metric \eqref{eq:uniformdamp} suffices for all these occupations. In \eqref{eq:necessary} use $e_*=.85$, $d/N\le2.90-.80b_0$. For each candidate the resulting necessary inequality is affine in $(b_0,h_0)$; the coherence lower estimates may be maximized independently of the vertex. Use the graph tests on page~\refp{sec:fast} at $(0,0),(0,1/2),(1/2,1/2)$, including the $L>1$ estimates. They close on 101, 33 and 37 cells. Strict violation at all vertices excludes the triangle.\end{proof}
+
+\para{Why the vertices can use different partitions} Fix the graph and the proposed normalized currents. The actual population expressions in \eqref{eq:correction} and the two norm costs do not depend on $k$ once those variables are fixed. At each vertex the test certifies a positive lower bound on the same affine residual, even if it uses a different relaxation or a different enclosing cell. The residual itself, not the piecewise interval estimate, can then be convexly combined. Neither the proof nor the conclusion requires a Poisson port to match the full-pulse fuel throughout the chamber.
+\leaf
+\subsection{Moving an exclusion from one point to a box}\label{sec:two}
+\para{The continuous orbit in Theorem~\ref{th:counts}} At fixed $(b_0,h_0)=(.175,.410)$, $.90\le z\le.99$, dividing currents and coordinates by their target $N$ leaves $d/N,k,\eta$ unchanged. Scale the weights $w$ in \eqref{eq:dual} inversely with $d$ and keep $h$ fixed. The two retained singles still share one source. The unweighted reset norm is at most $\sqrt{5/4}$ and the bath contribution at most $r(.25+.04+.99^2)/4<1/12$. For \eqref{eq:orthogonal}, $5/2\le u_c\le3$, with drive and sink roots in \eqref{eq:metric} at most $1.03,1.25$. This preserves $5/12$ damping. Thus the storage, coupled-fluctuation, marked and path tests all transfer, as do the matching scalar gates. This completes Theorem~\ref{th:counts}.
+
+\para{A general two-stage test} Let $N_b$ be available fuel, $n_b$ a positive target, $E=n_b/N_b>1/(1+rT)$, and $N=\lambda N_b$ with $0\le\lambda\le1$. Write the two mean times as $t,s=T-t$, and set $X=t x_1/N_b$, $Y=t x_2/N_b$ using the integrated currents, not the coherences. The cold exit is $n=[x_1+(1+rt)x_2]/[(1+rt)(1+rs)]$. Therefore $n\ge n_b$ requires
+\begin{equation}\label{eq:y0}
+ Y\ge Y_0=\frac{(1+rt)(1+rs)E-\lambda}{r}>0,\qquad X=t\lambda-Y .
+\end{equation}
+Take $w=1/2$, $(U,V)^t=t(d/N_b)\one-Z(X,Y)^t$. The two-stage $Z$ of Section~\ref{sec:equal} explicitly sums $k_j$ times
+\[
+ \frac{1}{(1+r_jt)(1+r_js)-\chi_j}
+ \begin{pmatrix}1+r_js&\chi_j\\1&1+r_jt\end{pmatrix},\qquad \chi_j=\one_{j\le2} .
+\]
+Eliminate the first coherence square with weights $(w,1)$, bound the second norm by $|x_2|/s$ from below, and multiply by $s^2t^2/N_b^2$. A necessary condition is
+\begin{equation}\label{eq:split}
+ F(Y)=\left(1+\Gamma s-\frac1{4w(1+\Gamma t)}\right)Y^2-2s^2(wXU+YV)\le0 .
+\end{equation}
+For $\rho=r,1/4$, the tests $4w(1+\rho T)>(1+w)^2$ ensure positive variance forms with unit wrap and damping at least the corresponding $\rho$. They follow by the two-by-two determinant test since $(1+\rho t)(1+\rho s)\ge1+\rho T$. Congruence by each inverse gives positivity of the weighted $Z$ form too, so $F$ is convex in $Y$. It suffices to show $F(Y_0),F'(Y_0)>0$. No sign is imposed on $x_1$. Time denominators have disappeared, so closed intervals up to both extreme splits can be used.
+
+\para{Sign and convexity details} The starting inequality is
+\[
+ w(1+\Gamma t)Y_1^2-Y_1Y_2+(1+\Gamma s)Y_2^2\le 2(w x_1 U_1+x_2 U_2)
+\]
+for the original stage norms and population differences. Its minimized left side has a positive coefficient on $Y_2^2$. The substitution $U=tU_1/N_b$, $V=tU_2/N_b$ then gives \eqref{eq:split} without dividing by the first current. In particular $X$ can be negative. To see the inverse congruence explicitly, with $W=\diag(w,1)$ each weighted population term satisfies
+\[
+ W L_j^{-1}+L_j^{-t}W=L_j^{-t}(L_j^t W+W L_j)L_j^{-1} .
+\]
+The positive sum on the right gives positive curvature along $(-1,1)^t$, the direction in which $Y$ varies at fixed $\lambda$. Finally $(1+rt)(1+rs)\ge1+rT$ proves the sign in \eqref{eq:y0}. There is no missing negative-fuel branch: the same weighted argument with both weights one gives $2dN\ge 2x^t Zx+\mathcal Y^t L\mathcal Y\ge0$ for $x=(x_1,x_2)^t$ and original norms $\mathcal Y$. At zero fuel strict curvature forces both currents to vanish.
+\leaf
+\subsection{A paid four-state clock against free pairs}\label{sec:paid}
+\begin{theorem}[Six independent tolerances]\label{th:paid}
+Let $R[4]$ use unit amplitude and $K=1000$, without additional dephasing. Consider the closed product centered at
+\[
+ (p_c,p_w,p_h;r,T,\xi)=(.20,.45,.99; .50,4.25,.95),
+\]
+with half-widths $10^{-5}$ in each of the first three coordinates and $10^{-4}$ in each of the last three. At each point, $R[4]$ beats its reflection at the same fuel and charge. It also beats the unpaid Poisson port and every admissible serial pair spending at most its gross budget, even if the pair is given a free clock.
+\end{theorem}
+\begin{proof}
+Use interval elimination in \eqref{eq:loss}--\eqref{eq:ring} with the four midpoint samples of Section~\ref{sec:plot}. The two orientations have the same fuel analytically. The outward enclosures on the entire box are
+\begin{align*}
+ .09128&<N<.09146,& .04102&<n_R<.04113,\\
+ .01391&<C<.01394,& .02550&<n_F<.02558 .
+\end{align*}
+Set $N_b=N+C/\A$, $n_b=n_R$. Then $N_{P,\max}>N_b$ but $n_P=N_b/(1+rT)<.03076$. The local thermal test from Section~\ref{sec:metric} gives $\rho_b>1/4$. For a pair grant the entire budget to drive heat. The target in \eqref{eq:y0} now varies with $\lambda$; the derivative of \eqref{eq:split} at that target is affine in $\lambda$, and its value is quadratic.
+
+Write $H=1+\Gamma s-1/[4w(1+\Gamma t)]$. At $i=0,1$ use $Y_i=Y_0(\lambda=i)$ and the corresponding $X_i,U_i,V_i$. Put $u=Z_{11}-Z_{12}$ and $v=Z_{21}-Z_{22}$. Bisect $t/T$ on $[0,1]$ when either of the following tests is inconclusive, retaining the entire six-axis box:
+\begin{align*}
+ HY_i&>s^2(V_i-wU_i+wX_i u+Y_i v),\qquad i=0,1,\\
+ HY_iY_j&>s^2[w(X_iU_j+X_jU_i)+Y_iV_j+Y_jV_i],\quad 0\le i\le j\le1 .
+\end{align*}
+The first row checks half the derivative. The second tests all three Bernstein controls by polarization, including the mixed coefficient. For the interval counts here and below, on a fraction cell $[l,h]$ set $t=T[l,h]$ and then $s=T-t$. In each term of $Z$ divide $k_j$ by $1-\chi_j+r_j(T+r_jts)$, not an interval product minus one. Multiply this fraction by each row applied to $(X_i,Y_i)^t$ or $(1,-1)^t$ before summing. The 169 accepted intervals give strict positivity for all $\lambda$. Thus \eqref{eq:split} cannot hold for any successful pair.\end{proof}
+
+\para{Scope of the box} This is the narrow certificate from Theorem~\ref{th:paid}. It is full dimensional, but $\pm10^{-5}$ in probabilities is not a demonstrated preparation tolerance. The result is neither an optimization of that box nor an exclusion of feedback dispatch. The benefit of allowing a continuum of fuel is conceptual: a competing free clock cannot evade the comparison by leaving some of its budget unused. A test only at $\lambda=1$ would not establish that statement.
+
+\para{Two four-state comparisons that should not be conflated} In Theorem~\ref{th:double}, a full deterministic contact specifies the budget and target; the sampled clock is adjusted to match. Here the sampled clock is full on its own scale and specifies the budget; the serial pair is free to adjust. A point can satisfy both theorems without being a solution of the same calibration equation. The first uses 2000 lanes, the second 1000. Neither supplies evidence that broadcasting to those numbers of lanes is lossless in a real device.
+\leaf
+\subsection{A phase diagram for four thermal settings}\label{sec:grid}
+The table gives the early and late fractions at the fuel of the full smooth pulses in \emph{each} cell. Let A, B, C, D denote the four rows, with $p_h$ a ground probability. They are four cooling settings, not four points at equal absolute power.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccc@{}}\toprule
+$p$\quad /\quad $(r,T)$ & $(.25,2)$ & $(1,3)$ & $(.5,4.25)$ & $(.5,5)$\\\midrule
+A\enspace $(.25,.40,.95)$ & .76538/.85999 & .19271/.39901 & .26587/.44338 & .21107/.37426\\
+B\enspace $(.20,.45,.99)$ & .76526/.85987 & .19260/.39866 & .26542/.44247 & .21089/.37378\\
+C\enspace $(.12,.40,.98)$ & .76523/.85985 & .19281/.39893 & .26596/.44309 & .21163/.37486\\
+D\enspace $(.30,.43,.96)$ & .76540/.86001 & .19259/.39887 & .26557/.44306 & .21064/.37364\\\bottomrule
+\end{tabular*}\end{center}
+\figstart
+\begin{tikzpicture}[base,x=1cm,y=1cm]
+\node[anchor=west,font=\fnt\bfseries] at (0,5.26) {Minimum stages for strict improvement};
+\foreach \xx/\shade/\txt in {7.05/rust/$m_F^*$,9.05/sea/$\mE$,12.25/blue/$\mW$}{\fill[\shade] (\xx,5.15) rectangle ++(.22,.22);\node[anchor=west] at (\xx+.28,5.26) {\txt};}
+\foreach \xx/\txt in {3.35/{$(.25,2)$},6.99/{$(1,3)$},10.63/{$(.5,4.25)$},14.27/{$(.5,5)$}}{\node[font=\fnt\bfseries] at (\xx,4.58) {\txt};}
+\node at (.60,4.58) {$(r,T)$};
+\foreach \yy/\labrow [count=\rowidx] in {3.75/A,2.83/B,1.91/C,.99/D}{
+ \node[font=\fnt\bfseries] at (.60,\yy) {\labrow};
+ \fill[rust!9,rounded corners=2pt] (1.76,\yy-.40) rectangle ++(1.02,.80);
+ \node[text=rust] at (2.27,\yy) {$3$};
+ \ifnum\rowidx>1\relax
+  \foreach \xx/\col in {3.35/sea,4.43/blue}{
+   \fill[\col!9,rounded corners=2pt] (\xx-.51,\yy-.40) rectangle ++(1.02,.80);
+   \node[text=\col] at (\xx,\yy) {$\ge3$};}
+ \fi
+ \foreach \xx/\ff/\ee/\ww in {6.99/1/4/{[3{,}4]},10.63/1/3/3,14.27/1/2/2}{
+  \foreach \dx/\col/\vv in {-1.08/rust/\ff,0/sea/\ee,1.08/blue/\ww}{
+   \fill[\col!9,rounded corners=2pt] (\xx+\dx-.51,\yy-.40) rectangle ++(1.02,.80);
+   \node[text=\col] at (\xx+\dx,\yy) {$\vv$};}
+ }}
+\foreach \xx/\col/\vv in {3.35/sea/15,4.43/blue/{[9{,}13]}}{\fill[\col,rounded corners=2pt] (\xx-.51,3.35) rectangle ++(1.02,.80);\node[text=white] at (\xx,3.75) {$\vv$};}
+\node[anchor=west,font=\lab,text=slate] at (.2,.21) {In each group: early target\quad /\quad late, equal rates\quad /\quad late, arbitrary split.\qquad Brackets are inclusive.};
+\end{tikzpicture}
+\captionof{figure}{\textbf{Stage thresholds, not clock prices.} The first column's 15 and $[9,13]$ are proved for A and its specified orbit only. A lower bound alone is marked $\ge$. Each of the three right columns applies to all four thermal settings.}\label{fig:grid}
+\figend
+\para{Lower bounds} In every cell \eqref{eq:poisson} has capacity above the target and $\eta_P<\eta_R$. In the last three columns $\eta_P>\eta_F$, so $m_F^*=1$. Use Section~\ref{sec:two} with $\lambda=1$ to exclude all pairs for the early target in column one and the late target in columns one to three. At $(1,3)$ also use \eqref{eq:dual} with $d w=(.071,.031,.137)$, $h=(0,0,.275)$ and unit dwells. In all rows \eqref{eq:metric} gives $\rho_b>1/4$; the $Q_{1/4,1}$ and both curvature matrices pass leading minors and give $\eta_3<.386$. This proves the equal-rate lower bound four, not a wide-class lower bound four.
+
+\para{Upper bounds} Use equal dwells and gates $(0,q,1,1),(q,1,1),(q,1)$ in the last three columns. Solve \eqref{eq:ring} with the serial matrices. The next page specifies integer brackets for the equal-fuel tests, including a separate check of the early target in column one.
+
+\para{Why the thresholds move} The one-stage survival fractions from left to right are $2/3,1/4,.32,2/7$. The early target crosses below this line, but the late target stays above it. For setting B the last three fuels are $.07633033,.08975357,.10017366$; the two-stage construction at $T=5$ is a genuine counterexample to a universal three-stage minimum, not a lower-throughput challenger to a $T=2$ target.
+\leaf
+\subsection{Reproducing the thresholds and varying the pulse}\label{sec:noise}
+Let $q\in[j,j+1]2^{-20}$. The following integers specify all the short serial constructions for Figure~\ref{fig:grid}. For the first column use $(q,1,1)$ and target $F$. For the others target $R$. The bottom row lists the pair-exclusion cell counts in thermal order, for the target in that column. A dash means no pair exclusion is needed.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ & $(.25,2)$ early & $(1,3)$ late & $(.5,4.25)$ late & $(.5,5)$ late\\\midrule
+A & 338405 & 656979 & 100702 & 336481\\
+B & 348203 & 655020 & 95590 & 333961\\
+C & 348156 & 651420 & 89316 & 332802\\
+D & 337944 & 659208 & 104541 & 337278\\
+\midrule
+Cells & 88, 86, 86, 88 & 47, 47, 47, 47 & 143, 164, 163, 144 & ---\\\bottomrule
+\end{tabular}\end{center}
+At each endpoint evaluate the fuel by positive-pivot elimination. The lower endpoint is below, the upper above the enclosed periodic target. On the entire bracket the exit row gives $n$ strictly greater than the targeted output. This proves the constructions by continuity without requiring global monotonicity. For late column one, \eqref{eq:split} closes on 26, 25, 25, 26 intervals. The reference row is further resolved by Theorem~\ref{th:counts}. On the continuous orbit of Theorem~\ref{th:double}, the normalized matrices in the third column of row B do not change; \eqref{eq:uniformdamp} applies. Thus both late minima there remain three.
+
+\para{A different threshold: when the early pulse loses} At the reference occupations vary either the fall duration $v$ with rise $1/4$ and period 2 fixed, or $\gamma_\phi$ with $v=5/4$. The comparison is to \emph{equal} serial pairs. In the notation of \eqref{eq:pair} put $P=aL_*^2-2xU$. For each point use the pulse's own $N,n$ and the competitor's $a$. A positive $L_*,P$ excludes matching when the weight is admissible and larger deliveries only increase the necessary quadratic. Its half-slope in $y$ at fixed $N,w$ is
+\[
+ (a-1/(4aw)+Z_{22}-Z_{21})y-V+w[U-x(Z_{11}-Z_{12})] .
+\]
+For the exclusion test bound $1/(4aw)\le1/a$ and verify both resulting summands positive. Convexity follows by weighted inverse congruence. On the other side $L_*<0$ or $P<0$ gives a strict improvement via the construction on page~\refp{sec:construct}, since $2U>ax>0$ and $y>0$. With the time-series test in Section~\ref{sec:arithmetic} the unique transitions are
+\begin{center}\small
+\begin{tabular}{@{}llrr@{}}\toprule
+Scan & Transition bracket & Cells & At $\Omega/(2\pi)=5$ MHz\\\midrule
+$v\in[1.05,1.75]$ & $(1.4364105,1.4364106)$ & 78 & 45.722 ns\\
+$\gamma_\phi\in[0,1.25]$, common & $(1.1861866,1.1861867)$ & 322 & 5.931 MHz\\
+Same, clean pair & $(.3182173,.3182174)$ & 105 & 1.591 MHz\\\bottomrule
+\end{tabular}\end{center}
+The rates are physical dephasing divided by $2\pi$. Below each threshold $F$ beats every equal pair; above it a pair beats $F$. This says nothing about a loss of refrigeration or about the late profile.
+
+\para{Details of the interval test} On each cell require $x,y>0$, $2U>ax$, $2N/3<n<N<1/4$ and $N$ below the unit-gate Poisson and equal-pair fuels at the competitor's noise. Use \eqref{eq:poisson} and \eqref{eq:ring} with two unit dwells and one-way transfer for the latter test. Accept $L_*,P>0$ with the slope and weight tests only left of the stated bracket, and $L_*<0$ or $P<0$ only to its right. Else require $L_*>0$ with the slope and weight tests and $P'<0$ for the scan derivative. Subdivide if none applies. This last case permits only a decreasing crossing; the bracket signs establish its existence.
+
+\leaf
+\section{Retaining a bath with memory}\label{sec:memory}
+\noindent\method{Numerical results.} Remove the direct $w$ bath. Couple $w$ by $3(\sigma_w^- b_1^\dagger+\mathrm{h.c.})$ to a same-gap reaction coordinate (RC). Use either a single oscillator truncated to $D=2,8,16,24,32,40$ levels or a chain of one to four hard-core sites with nearest-neighbor exchange of strength 1. The oscillator lowering entries are $\sqrt j$ from level $j$ to $j-1$, with raising zero at the top. Each site has residual generator $.6\D[b_i]+.4\D[b_i^\dagger]$, with adjacent thermal weight ratio $2/3$. Keep $c,h$ at rate $1/4$ and all reference occupations. A longer hard-core chain is not a higher oscillator cutoff.
+
+\para{Same bath, separate fuel matches} Let $\Lop_g$ be the enlarged generator. Retain $w,h$ and every bath coordinate when replacing $c$. With $T=2$, propagate the early and late smooth contacts to their respective fixed points. The work inventory is $n_w+\sum_i b_i^\dagger b_i$; integrate its residual-bath derivative, not a fitted interaction current. For a serial pair with real gates $q,h$ and means $t,b=2-t$ the conditional states solve
+\begin{equation}\label{eq:rcpair}
+ (I-t\Lop_q)\rho_1=\mathcal P\rho_2,\quad(I-b\Lop_h)\rho_2=\rho_1,\quad\tr\rho_1=1 .
+\end{equation}
+Read $n$ from $\rho_2$ and weight the two heat rows by $t,b$. At $h=1$ solve the fuel constraint for both signs of $q$, with equal dwells and with stationary constrained delivery in $t$. The table gives the strongest branches found, not global optima. The Poisson port reaches each fuel with $\eta_P=2/3$.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrrr@{}}\toprule
+Bath, pulse & $N/T$ & $n/T$ & Pulse $\eta$ & Equal pair & Split pair & $|\lambda_2|$\\\midrule
+RC 32, $F$ & .011559734 & .008631330 & .746672 & .756545 & .756560 & .811355\\
+RC 32, $R$ & .011559679 & .009848927 & .852007 & .756546 & .756561 & .811376\\
+RC 40, $F$ & .011559765 & .008631356 & .746672 & .756545 & .756561 & .811434\\
+RC 40, $R$ & .011559710 & .009848955 & .852007 & .756546 & .756562 & .811455\\
+Chain 3, $F$ & .010252822 & .007260832 & .708179 & .764472 & .765834 & .493971\\
+Chain 3, $R$ & .010252889 & .008484297 & .827503 & .764471 & .765832 & .493965\\
+Chain 4, $F$ & .010251101 & .007259490 & .708167 & .764551 & .765884 & .493938\\
+Chain 4, $R$ & .010251177 & .008482583 & .827474 & .764550 & .765882 & .493931\\\bottomrule
+\end{tabular*}\end{center}
+For the early target the best split found has $t=1.01305840$, $q=.57390288$ in RC 40. On chain 4 the values are $t=1.11385831$ and $q=-.56310151$. Ignoring the relative sign misses the latter. The pair beats $F$ in each bath, but both late deliveries beat the pairs found. In RC 40 the late-minus-early fuel rate is about $-5.5\times10^{-8}$; on chain 4 it is $+7.6\times10^{-8}$. Neither is an exact reversal identity.
+
+\para{Checks} Work in the equal-inventory operator sector, with a phase $i$ per excitation on alternating drive-chain sites starting with $w$. This makes resonant propagation real. A 32nd-order local time recurrence with doubled steps on the fixed input changes final states and heat integrals by less than $2\times10^{-10}$. The last column is the subdominant modulus in this sector, not the full spectrum. Trace, positivity of the states used and all heat balances are checked; cutoff drifts are not rigorous infinite-bath errors.
+
+For split pairs differentiate the trace-constrained linear system $M u=b$ as $u'=-M^{-1}M'u$. On the $h=1$ face the gradients of fuel and delivery in $(t,q)$ must be parallel at a regular interior constrained extremum. Both signs are tested, with negative tangent curvature and a loss on reducing $h$. Three further constrained searches and 45 trial points per early target at the largest sizes do not improve the reported candidates. This is numerical evidence for a branch, not a certificate like \eqref{eq:storage}.
+\leaf
+\subsection{Paid rings and a slow-coordinate counterexample}\label{sec:slow}
+\noindent\method{Numerical results.} For $\nu=m/T$ and either orientation solve, phase by phase,
+\begin{equation}\label{eq:rcring}
+ (\nu I-\Lop_{qg_i^0})\rho_i=\nu(a\mathcal P_+\rho_{i-1}+b\mathcal P_-\rho_{i+1}),\quad
+ n=p_c-\tr[n_c(a\rho_m+b\rho_1)] .
+\end{equation}
+The incoming operators are $\mathcal P$ only on the marked bond, identity otherwise. Normalize each conditional trace to 1. Use a rank-one trace constraint, symmetric-sector compression checked by intertwining, sparse elimination or GMRES preconditioned at uniform coupling .35. Original residuals are below $2\times10^{-11}$ and separately integrated heat rows close within $3\times10^{-10}$. No reciprocity assumption enters the root solves.
+
+Take $B=\A/100,T=2,\xi=.8,K=10{,}000$. The recalibrated Poisson output is $1/150$. Charges are $.00140622373$ for eight states and $.00035155593$ for two. The table reports the budget root and, separately, $C_{\rm tie}=B-\A N$ at $n=1/150$. The last column converts that local tie to $1+\lfloor\cost/C_{\rm tie}\rfloor$ when positive; these are numerical estimates, not global thresholds.
+\begin{center}\small
+\begin{tabular*}{.99\linewidth}{@{}ll@{\extracolsep{\fill}}rrrrr@{}}\toprule
+Bath & Shape & $q$ & $N$ & $n$ & $C_{\rm tie}$ & Lanes\\\midrule
+RC 40 & $R[8]$ & .55124159 & .00902370 & .00711345 & .00222516 & 6,320\\
+& flat, eight & .39943629 & .00902370 & .00664229 & .00135829 & 10,353\\
+& $F[8]$ & .55123676 & .00902370 & .00610520 & .00020637 & 68,141\\
+& $(0,q)$ & .63362707 & .00975593 & .00751985 & .00194586 & 1,807\\\midrule
+Chain 4 & $R[8]$ & .64291512 & .00902370 & .00695614 & .00194848 & 7,218\\
+& flat, eight & .48146986 & .00902370 & .00640130 & .00086718 & 16,217\\
+& $F[8]$ & .64291533 & .00902370 & .00587876 & $-.00033724$ & ---\\
+& $(0,q)$ & .69196045 & .00975593 & .00751985 & .00194586 & 1,807\\\bottomrule
+\end{tabular*}\end{center}
+Thus the paid pair beats late eight, then Poisson, flat eight and early eight follow. At the eight-state \emph{fuel}, however, the pair gives $.00695545026$ in both baths. Late eight leads by $.00015800$ and $6.90\times10^{-7}$. Saving clock cost buys extra fuel. This reversal is not $F$ beating $R$.
+
+\para{Without sharing} At the same $B$ but $K=1$, \eqref{eq:weakprice} puts the one-active-state threshold in $(.0005145534,.0005145535)$. At $\xi=.00025,.002$ the separately matched late pairs in both baths give $n_R-n_P\simeq+1.22\times10^{-7},-5.50\times10^{-6}$, respectively. The first gain is tiny.
+
+\para{A true order reversal} Instead use one hard-core RC of coupling $.15$, residual rate $.1$ and $r_c=r_h=.01$. Set $T=64$ and keep the eight-state bias and fanout. At each $N_b$ independently bracket both orientations in $[0,.2]$ and $[.55,1]$, cost $\A N_b+C$. The same-budget Poisson port is recalibrated in each row.
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+$N_b$ & $n_P$ & Weak $(n_R,n_F)$ & Strong $(n_R,n_F)$\\\midrule
+.0475 & .02955872 & (.03276063, .02740479) & (.03021137, \textbf{.03073420})\\
+.0500 & .03108311 & (.03422207, .02896796) & (\textbf{.03236512}, .03184030)\\\bottomrule
+\end{tabular}\end{center}
+At $.0475$ the strong roots are $.95156413,.95100060$. A local strong-branch crossing occurs at $.04891293152$ with opposite signs $10^{-6}$ to either side. Starting with $w=0$ versus 1, other sites thermal and clock uniform, tracing out clock and RC gives trace distances at times 12 and 21 of $.17868\to.38483$ for $R$ and $.17806\to.38006$ for $F$ with replacements running. This revival contradicts divisibility by completely positive trace-preserving maps. It does not prove that memory alone causes the reversal or that the best early branch beats the best late one.
+
+\leaf
+\section{The single-lane delivery window}\label{sec:signal}
+A large fanout is not essential. Instead increase the residence time so that each load supports many heat exchanges. A single clock then consumes a smaller share of the gross budget, at the cost of a large leak. This is a different operating point, not a higher-efficiency version of the short contact.
+
+\para{Two nonzero couplings} Set $t=T/2$, $X=rt$, $D_X=(1+X)^2-ab$, $s=\xi X/D_X$. Label $v=tg_1,w=tg_2$ in the late arm; the early arm reverses them. Let $l=L_{11}=L_{22}$ in \eqref{eq:loss} and write $M=L+2\diag(v,w)Z\diag(v,w)$, $J=M_{12}$, $H=M_{21}$. The two diagonal entries of $Z$ are equal. Reversal exchanges the diagonal entries of $M$ while leaving $J,H$ fixed. Thus explicitly
+\[
+ (x_1,x_2)=\frac{2d}{\det M}\left(v^2 M_{22}-vwJ,\ w^2 M_{11}-vwH\right).
+\]
+The exit row is $(f_F,f_R)$ of Section~\ref{sec:one}. Since $f_R-f_F=s$ and $(1+2X)(f_R+f_F)/2=1+\xi s/2$, substitution gives the cancellation-free differences
+\begin{align}
+ \Delta n&=n_R-n_F=\frac{2d\,s\,l(w^2-v^2)}{\det M},\label{eq:signal}\\
+ (1+2X)n_R-N&=(X+\tfrac12)\left[\Delta n+\frac{2d\,s\,vw(J-H)}{\det M}\right]+\frac{\xi sN}{2}.\label{eq:saving}
+\end{align}
+The first formula fixes the sign even for signed scalar gates. Equal magnitudes, unbiased motion or a zero source give no contrast. Without cold leakage there can be no contrast by \eqref{eq:balance}.
+
+\para{Proposed circuit-QED setting} Choose $R[2]=.9(.352,1)$, $F[2]=.9(1,.352)$, the actual midpoint samples. Use $K=1$ and $\Omega=2\pi\times2$ MHz. Temperatures are calculated with $T_i^{\rm bath}=hf_i/[k_B\log((1-e_i)/e_i)]$ using physical excitations.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}\toprule
+Design quantity & Center value, in order $c,w,h$ where applicable\\\midrule
+Frequencies and excitations & $(2.5,7.5,10)$ GHz; $(.20,.45,.01)$\\
+Effective temperatures & $(86.548,1793.701,104.442)$ mK\\
+$r=.75$, $\gamma_\phi=0$ & $9.425\ (\mu{\rm s})^{-1}$ per bath; relaxation time 106.1 ns\\
+$T=100$, $\xi=.50$ & $7.958\ \mu{\rm s}$ mean; labeled rates $.18850,.06283\ (\mu{\rm s})^{-1}$\\
+$\A=\log(20.25)$, $C=\log 3$ & $N=2.08324527$, $\gr=7.36533654$ nat per load\\
+Unpaid Poisson at this budget & $N_P=2.44845663<N_{P,\max}\simeq3.20744$\\
+Deliveries & $n_R=.03381246$, $n_F=.02120335$, $n_P=.03221653$\\\bottomrule
+\end{tabular*}\end{center}
+The output excitations $.16618754,.17879665$ correspond to $74.389,78.701$ mK. The predicted load-power difference $hf_c\Omega\Delta n/T$ is only $2.625\times10^{-21}$ W. Direct occupation readout avoids trying to resolve this tiny difference calorimetrically. Repeated reheating explains $N>1$: $Q_c/E_c=N-n_R\simeq2.04943$.
+
+\para{The comparison port} The unloaded drive qubit continues to see engineered noise even between marked crossings. There is no deterministic clock hidden in the interface. For example, an unmarked backward transition changes the coupling without changing the load. A marked backward transition changes both. Using only forward crossings would lengthen the mean interdeparture time by a factor $1/a$ and change the conditional dynamics. Both the charge and the output numbers above refer to the full labeled record.
+\leaf
+\subsection{Seven independent coordinates and one rate optimum}\label{sec:window}
+\begin{theorem}[Single-lane robustness]\label{th:window}
+With the center's two gate values fixed, throughout the following product at resonance one has $0<n_F<n_R<p_c$, $\Delta n>.0108289$, and $n_R>n_P$ at equal local gross budget:
+\begin{align*}
+ p_c&\in[.195,.205], &p_w&\in[.448,.452], &p_h&\in[.9895,.9905],\\
+ r&\in[.70,.80], &T&\in[99,101], &\xi&\in[.495,.505],\qquad \gamma_\phi\in[0,.02] .
+\end{align*}
+The Poisson port can match both the budget and, separately, the output. At equal delivery the saving exceeds $.01839$ nat per load.
+\end{theorem}
+\begin{proof}
+Bisect each occupation and $\xi$, split $r$ into eight and $T$ into four equal parts, and leave $\gamma_\phi$ intact. In each of the $512$ closed cells form $d,k,\A$ from \eqref{eq:k}, then $Z,L$ from \eqref{eq:loss} by positive interval pivots. Evaluate $\det M=(l+2v^2Z_{11})(l+2w^2Z_{11})-JH>0$ and \eqref{eq:signal}--\eqref{eq:saving} before subtracting any large nearly equal quantities. The lower endpoints over all cells satisfy
+\[
+ \Delta n>.01082897,\quad S:=\A[(1+rT)n_R-N]-\cost>.0183933 .
+\]
+Use \eqref{eq:ring} separately to test $p_c>n_R>\Delta n$ and \eqref{eq:poisson} to test $N_{P,\max}>\max\{N+\cost/\A,(1+rT)n_R\}$. Since $n_P=(N+\cost/\A)/(1+rT)$ the claims follow. The budget varies with the cell's operating point.\end{proof}
+
+\para{Two margins at the center} The equal-output saving at the fixed amplitude is $.36486$ nat. Instead hold the original budget fixed and adjust amplitude after adding a fee. The determinant test of Section~\ref{sec:fanout} gives increasing fuel and output; $n(q_*)=n_P$ at $.83429489<q_*<.83429490$. Bounding fuel by its endpoint values gives $1.45752643<C_*<1.45752650$. Hence $K_*=1$ with about $.359$ nat of additional adjustable fee available. These margins answer different questions.
+
+\paraq{Which rate minimizes ideal shots?} Hold all center parameters except $r$ fixed. Restore the full $12$-variable determinant as in Section~\ref{sec:twozeros}. The system is affine in $r$; the denominator $D$ and excitation numerators $a,b$ of the two outputs have degree at most 12. Interpolate at integers 1 through 13. With $V=a(D-a)+b(D-b)$, $G=b-a>0$ by \eqref{eq:signal}, the ideal five-standard-error count is $25V/G^2$. Form $V'G-2VG'$; in ascending order its nonzero coefficients change sign exactly once from negative to positive. Evaluation at $.746569,.746570$ gives opposite signs. Descartes' rule gives a unique positive minimum, inside the paid window. This optimizes neither COP nor correlated throughput. Across the whole window the ideal count is bounded by $\lceil50(.205)(.795)/.0108289^2\rceil=69{,}490$ per arm.
+
+\para{Laboratory interpretation} At $\Omega/(2\pi)=2$ MHz, the upper end of extra dephasing is 40 kHz when divided by $2\pi$. The cold input range corresponds to 84.62--88.53 mK. For comparison, the continuous pulse of Theorem~\ref{th:double} at this frequency scale takes 338.2 ns with a 42.28 ns short edge. It predicts $\Delta n=.01589120$ and 27,694 ideal shots per arm. A hypothetical source charge of .01 nat gives $B=.27999264$ and an attainable $n_P=.02978492<n_R=.03971358$. This would test time ordering, not autonomous clock operation. The longer marked experiment tests both ordering and pricing without a shared broadcast bus.
+\leaf
+\subsection{Marked-event readout, including correlations}\label{sec:event}
+\noindent\method{Numerical evaluation of an exact event formula.} Use the eight physical populations and $Y$ in each of the two phases. Let $A_g$ generate their contact by \eqref{eq:gen}, $\nu=2/T$, and let $B_j$ select the four populations with outgoing $c=j$, then insert a thermal $c$ with zero coherence. In this 18-dimensional representation the between-event loss and the integrated event kernels are
+\begin{equation}\label{eq:event}
+ L_0=\diag_i(\nu I-A_{g_i})-\nu\begin{pmatrix}0&b\\a&0\end{pmatrix}\otimes I,\qquad
+ P_j=\nu\left[\begin{pmatrix}0&a\\b&0\end{pmatrix}\otimes B_j\right]L_0^{-1} .
+\end{equation}
+Indeed integrating the no-departure propagator gives $L_0^{-1}$. For trace row $e^t$, let $P=P_0+P_1$, $P\pi=\pi$, $e^t\pi=1$. At the center both arms give $e^tP=e^t$, $e^tL_0^{-1}\pi=100$, subleading modulus below .99, and $N=.75(45-n_w^t L_0^{-1}\pi)$ using the excitation row on both phases. The event mean is $p_o=e^tP_1\pi$. At lag $j\ge1$ the joint one probability is $e^tP_1 P^{j-1}P_1\pi$. Summing the centered geometric series yields
+\begin{equation}\label{eq:cov}
+ V_\infty=p_o(1-p_o)+2e^tP_1(I-P+\pi e^t)^{-1}(P_1\pi-p_o\pi) .
+\end{equation}
+For independent symmetric error $\epsilon$ replace the read operator $P_1$ by $(1-\epsilon)P_1+\epsilon P_0$, recompute its mean, then divide the variance by $(1-2\epsilon)^2$ to correct the estimator. The propagation $P$ does not change.
+
+\figstart
+\begin{tikzpicture}[base,x=1cm,y=1cm]
+\node[anchor=west,font=\fnt\bfseries] at (.02,5.52) {A\quad Delivery at $K=1$};
+\node[anchor=west,font=\fnt\bfseries] at (8.23,5.52) {B\quad Five standard errors per arm};
+\begin{scope}[shift={(1,.87)},x=.57cm,y=.238cm]
+\fill[mint] (0,0) rectangle (10,17.6);
+\foreach \yy/\txt in {2/.020,6/.024,10/.028,14/.032,18/.036}{\draw[gridline] (0,\yy)--(10,\yy);\node[left,font=\lab] at (0,\yy){\txt};}
+\draw[axis] (0,18)--(0,0)--(10,0);
+\foreach \xx/\txt in {0/.70,2.5/.725,5/.75,7.5/.775,10/.80}{\draw[axis] (\xx,0)--++(0,-.23) node[below,font=\lab] {\txt};}
+\node[font=\lab] at (5,-2.55) {common bath rate $r$};
+\draw[curve,sea] plot coordinates {(0,17.1877)(1,16.9093)(2,16.6326)(3,16.3575)(4,16.0841)(5,15.8125)(6,15.5425)(7,15.2743)(8,15.0077)(9,14.7430)(10,14.4799)};
+\draw[curve,blue,dashed] plot coordinates {(0,15.9608)(1,15.6010)(2,15.2469)(3,14.8982)(4,14.5548)(5,14.2165)(6,13.8834)(7,13.5552)(8,13.2318)(9,12.9132)(10,12.5992)};
+\draw[curve,rust] plot coordinates {(0,4.6586)(1,4.3564)(2,4.0600)(3,3.7691)(4,3.4836)(5,3.2034)(6,2.9283)(7,2.6584)(8,2.3933)(9,2.1332)(10,1.8777)};
+\foreach \yy/\cc/\txt in {14.48/sea/R,12.60/blue/P,1.88/rust/F}{\node[right,text=\cc] at (10,\yy){$n_\txt$};}
+\draw[<->,ink,thin] (5,3.4)--(5,15.6);
+\foreach \yy/\cc in {15.8125/sea,14.2165/blue,3.2034/rust}{\fill[\cc] (5,\yy) circle[radius=2pt];}
+\node[fill=white,rounded corners=1pt,font=\lab] at (5,9.55) {$\Delta n=+0.012609$};
+\end{scope}
+\begin{scope}[shift={(8.4,.33)}]
+\foreach \yy/\l/\txt/\num/\cc in {4.44/1.32/{vs. $F$, ideal}/{44,877}/sea,3.83/1.32/{vs. $F$, correlated}/{44,862}/sea,3.22/1.50/{vs. $F$, 3\% error}/{55,219}/sea,2.61/4.94/{vs. $P$, ideal}/{2.73 M}/blue}{
+ \node[anchor=west,font=\lab] at (0,\yy){\txt};
+ \fill[\cc!80] (2.56,\yy-.072) rectangle ++(\l,.144);
+ \node[anchor=west,font=\lab,text=\cc] at ({min(2.53+\l,6.50)},\yy+.21){\num};}
+\node[anchor=east,font=\lab,text=slate] at (7.65,2.21) {log length from $10^4$ shots};
+\fill[wash,rounded corners=3pt] (.07,.00) rectangle (7.71,1.92);
+\node[anchor=west,font=\lab\bfseries] at (.25,1.62) {RC 40\quad late eight minus paid pair};
+\node[anchor=west,font=\lab] at (.25,1.08) {Equal budget};\node[anchor=west,font=\lab] at (.25,.51) {Equal fuel};
+\draw[axis] (5.53,.24)--(5.53,1.35);
+\fill[rust] (5.53,.98) rectangle ++(-1.97,.20);\fill[sea] (5.53,.41) rectangle ++(.77,.20);
+\node[left,text=rust,font=\lab] at (3.61,1.08) {$-.000406$};\node[right,text=sea,font=\lab] at (6.29,.51) {$+.000158$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{\textbf{Single-lane signal and sample size.} Left: center slice of the certified window; the Poisson arm uses the local gross budget. Right: bar length is logarithmic relative to $10^4$. The inset is a separate RC 40 calculation at $K=10{,}000$: the ordering changes when the cheaper clock may spend its saving.}\label{fig:shots}
+\figend
+For independent arms the asymptotic count is $\lceil25(V_R+V_F)/(n_R-n_F)^2\rceil$. The ideal Bernoulli variances are $.138569,.146828$; \eqref{eq:cov} gives $.138524,.146778$, or $.171457,.179711$ after 3\% error correction. The equal-budget Poisson gap is only $.001596$. Substitution of its ideal variance $p_{o,P}(1-p_{o,P})$ gives about $2.73\times10^6$ shots per arm, not the early-versus-late count.
+\begin{center}\small
+\begin{tabular*}{.93\linewidth}{@{}l@{\extracolsep{\fill}}rr@{}}\toprule
+Contrast and noise model & Shots per arm & Mean flow time per arm\\\midrule
+$R-F$, independent ideal & 44,877 & .3571 s\\
+$R-F$, correlated ideal & 44,862 & .3570 s\\
+$R-F$, correlated with 3\% misclassification & 55,219 & .4394 s\\
+$R-P$, independent ideal & 2,730,687 & 21.73 s\\\bottomrule
+\end{tabular*}\end{center}
+\leaf
+\section{Limitations and a falsifiable readout protocol}\label{sec:limits}
+\panel{\hd{The price of the large contrast.} The single-lane late design delivers only \textbf{1.62\%} of all cooling: \textbf{98.38\%} is continuous cold leakage. Against $F$, \textbf{44,877} ideal shots per arm take 0.357 s at the mean rate; correlations alone give 44,862. With 3\% independent symmetric readout error, 55,219 require \textbf{0.439 s} per arm. Against unpaid Poisson at equal gross budget the ideal requirement is $\boldsymbol{2.73\times10^6}$ shots per arm. These are five-standard-error planning values, not power guarantees. The separate four-state paid-box certificate (Theorem~\ref{th:paid}) has half-widths only $\boldsymbol{\pm10^{-5}}$ in the occupations and $\pm10^{-4}$ on the remaining axes. Neither certificate includes finite SWAP duration, measured engineered-bath spectra or a real-chip calibration. The $\sim22$ mK reference is abstract-level only. There is no claim of a total-COP quantum advantage.}
+
+\para{A temperature does not determine a clock} Multiplying all dynamical frequencies by the same factor at fixed thermal occupations leaves a stationary state unchanged. With the full-on reference contact the steady excitation is $.25-.04460966$. Calling it 22 mK would require $f_c\simeq.62019$ GHz; at 5 GHz it corresponds to 177.36 mK. The superconducting result of Ref.~\cite{Aamir2025} is motivation, not a set of frequencies, baths or pulse calibrations used here.
+
+As a distinct inverse design choose $(3,6,9)$ GHz, $\Omega/(2\pi)=5$ MHz, $r=.25$, $T=2$, $T_h^{\rm bath}=50$ mK and $p_w=.4$. Recompute $d,k$ as $p_c$ varies and solve
+\[
+ p_c-\frac{d}{r(\Gamma/2+\sum_s k_s/r_s)}=\frac1{1+\exp[h f_c/(.022 k_B)]} .
+\]
+This is \eqref{eq:ode} at full steady coupling without replacements. Numerically $p_c=.001844113$, $e_h=.000177097$. Reintegrating the smooth pulses yields $n_F=.000195191$, $n_R=.000219327$, $N=.000255119$: about $1.40\times10^8$ independent shots per arm. One cannot copy the high-occupation absolute contrast into a low-temperature proposal.
+
+\para{An experimental decision rule} First measure all transition frequencies, up/down rates, the exchange splitting, extra coherence decay and the on-device coupling waveform. The 1.79 K drive in the single-lane proposal is a transition-selective noise temperature, not the temperature of an entire multilevel circuit. Test sidebands, leakage, the timing and energetic cost of the SWAP, and the assumption that clock rates are independent of the machine. Freeze the model before unblinding.
+
+Randomize blocks, discard at least 100 departures after switching arms and check equilibration. Retain the hot machine, replace on \emph{both} marked directions, and read only separated loads. Verify \eqref{eq:balance} independently and require the two-sided 95\% interval for relative drive mismatch to lie inside $\pm.5\%$ for the reversed arms. Measure all labeled fluxes and any extra work. Failure of equivalence invalidates the equal-fuel comparison; conditional on equivalence, a corrected contrast incompatible with the frozen prediction rejects the implementation. Two arms in one second would require 110,438 effective reads/s against 125,664 mean arrivals/s. There is no minimum spacing: buffering, dead time, drift, calibration and lost events can preclude that rate.
+
+\para{Conclusion} Timing controls which object receives the cooling. That allocation remains observable after charging a concrete autonomous clock. It is conditional on the port, the budget and, in a bath with memory, the chosen fuel branch. The unresolved wide-class stages 9--12, feedback, joint tape entropy, continuum bath errors and the cost of physical distribution remain separate questions.
+
+\leaf
+\appendix
+\section{Arithmetic of the certificates}\label{sec:arithmetic}
+\para{Algebraic signs} Interpret terminating decimals as rationals. Use exact fractions or intervals rounded out to multiples of $10^{-22}$ after each operation (floor the smaller endpoint and ceil the larger). For products take the hull of the four endpoint products. Invert only intervals excluding zero. For a positive interval pivot divide the trailing row and subtract multiples from the other rows; apply this also to identity right sides to enclose inverses. For $x\ge1$ reduce by powers of two to $u\in[1,2]$, $a=(u-1)/(u+1)$. Bound $\log u$ below by $2\sum_{j=0}^{39}a^{2j+1}/(2j+1)$ and add $2a^{81}/[81(1-a^2)]$ for the upper bound. This follows by integrating the geometric series; use reciprocals below one.
+
+For a quadratic matrix $M$ symmetrize by $M+M^t$ and clear denominators by a positive common multiple. Starting with previous pivot $p=1$, for pivot $v=M_{ii}$ update all trailing entries by $(vM_{jk}-M_{ji}M_{ik})/p$, then set $p=v$. The determinant identity for adjacent bordered minors gives exact division and the leading principal minors as pivots. Strictly positive pivots certify positive definiteness. For $\sum_{j=0}^n a_j s^j$ the Bernstein controls on $[0,1]$ are $\sum_{j\le i}\binom ij a_j/\binom nj$ by binomial expansion. Require positive controls, bisecting at the midpoint by repeated adjacent averaging if necessary (depth at most ten for the ring tests). When using one change of coefficient sign, no general root-counting theorem is needed. Orient the signs from negative to positive and divide by $s^j$ for the first $j$ with positive coefficient. The negative terms now have negative exponents, the positive ones nonnegative exponents, so the quotient increases strictly on the positive axis.
+
+\para{Time-ordered transfer} On each piece put local time $u\in[0,1]$. Augment \eqref{eq:ode} by a constant 1 and accumulated $N$ with derivative $j$; at resonance omit $X$. Multiply the generator by the duration. Its normalized form is $\sum_{p=0}^3(A_{p0}+v A_{p1})u^p$, with optional outer parameter $|v|\le1$. Carry the two retained input columns and the constant. At each step initialize $E_0$ from the preceding endpoint, and use
+\[
+ (l+1)E_{l+1}=\sum_{p\le\min(3,l)}(A_{p0}+vA_{p1})E_{l-p} .
+\]
+Sum the coefficients at $u=1$ and close the two retained rows by solving $(I-E_{1:2,1:2})z=E_{1:2,3}$ of the final three-column transfer. Apply output rows to $(z,1)$. For the chamber use the feedback solve instead.
+
+\para{Remainders} Coefficientwise absolute majorization of the integral equation bounds the time series by $\exp S$, $S=\sum\|A_{pj}\|_\infty R^{p+1}/(p+1)$ summed over all pieces and both $j$. Use radius $R=2,3,3/2$ on the piece being truncated, respectively, and 1 on the others. Here $\|A\|_\infty=\max_i\sum_j|A_{ij}|$. Truncate at the first $l$ with $(k+1)(11/4)^{\lceil S\rceil}R^{-l}<10^{-21}$, for outer degree $k$. The factor $k+1$ covers a derivative of the retained outer polynomial. For fixed parameters $k=0$. For an affine parameter the integrated bounds $M_j=\sum_{\rm pieces}\sum_{i=0}^3\|\sum_{p\le i}\binom ip A_{pj}/\binom3p\|_\infty/4$ follow from the cubic Bernstein basis. For a direct check, compute these controls on each of the three normalized pieces before taking the norm.
+
+\para{Parameter tails}\label{sec:tails}
+For the chamber and duration or noise scans $M_0\le14,M_1\le7/2,k=40$; for amplitude scaling use $M_0\le14,M_1\le9/2,k=46$. Ordered integrals with $j$ parameter insertions are majorized by $e^{M_0}M_1^j/j!$: sum over insertions in the scalar exponential majorant. Including one derivative, the discarded tail is at most
+\[
+ (11/4)^{14}\frac{(k+2)M_1^{k+1}}{(k+1)![1-2M_1/(k+2)]}<10^{-19} .
+\]
+Here the ratio of successive tail terms, including the derivative multiplier, is at most $2M_1/(k+2)$. Thus this bound also applies uniformly at the two endpoints of the parameter interval.
+\leaf
+\section{Integer witnesses}\label{sec:data}
+\para{Transfer errors} The time recursion can be performed exactly after multiplication by $l!B^l$ for a common denominator $B$. Rounding coefficients down to a $10^{-75}$ grid between pieces contributes at most $2(47)^2(11/4)^{80}10^{-75}<10^{-34}$ per column including first derivatives, using $S<80$ on remaining pieces at unit radii. For fixed-point grids and the chamber use $10^{-90}$ with remaining $S<120,100$ respectively. Expand each transfer entry before solving by $10^{-19}$ for fixed points and $10^{-18}$ for the chamber, also enclosing the polynomial coefficients by outward rounding. These bounds apply to the open contact, not directly to an inverse.
+
+\noindent The following two pages and this block supply all coefficients needed beyond the formulas and the equal-rate rows on page~\refp{sec:equal}. Read in printed order; line breaks are immaterial. No semidefinite solver is required.
+
+\tagline{SERIAL STORAGE / FIRST 516 INTEGERS}
+\noindent\small The scale is $10^{-10}$. In order: $\mu$, seven potentials, three initial terms, sixteen variance triples and two terminal terms. Section~\ref{sec:bern} specifies the monomial order.\par
+\begingroup\linespread{1}\fontsize{7.1}{9.35}\selectfont\begin{verbatim}
+-17035825420 94424546296 -128447558573 4248094 -2667422842 -4906061547 405681819 31504679100 -59258167295 -131028938262 68540592522
+-59098013717 46465080223 135213472 1422740426 2494444989 -657818879 -20005180573 38363937113 94650791683 -55864447854 30646177985
+8167759824 -4003278762 -4375679296 134669652 1500872936 -6176344704 119873616 -5012687 5174635100 7306944398 -5717241706 217397078
+-751738105 -839044058 2820080512 -1239904752 -976639796 6787832312 264361229 -1262610967 2767723012 5080119348 -2303468566
+-857422595 751141405 -118173559 -435172882 -436897566 592035922 217835321 3024175239 -10893141453 -20018443782 8206732087
+-12750234278 12926078097 35911337739 -14805970795 2682376315 36598035590 -34753694605 59149172998 9374971016 -30532892388
+25463862972 59710536245 -82810874559 1212078488 -1460953604 -3331148564 -50303841 19323694030 -35941342153 -61292092093 22791411985
+-59613209473 30293525140 -729011644 548934679 1370612552 -64270449 -12976144885 24511936154 48797929974 -23372540947 30942099701
+7511804945 -4504037522 -4860908096 35269511 1601269618 -5168270618 -1094566927 849840493 5263422412 6816338955 -6541689924 91852145
+-754974302 -45371892 1586503500 -424020811 -777427465 6217941357 121187426 -1223189904 3452296083 3491652212 -1270481268 -646114167
+597829105 -58461181 -180443698 12643822 14280456 219409782 1670056029 -6107837181 -7812404975 1099991532 -12680704388 7124112562
+12511023127 -964934565 2874191536 1557670056 11200871781 59780644412 -6982177066 -30685196791 25172742102 38371588996 -56567015216
+1816593455 -1291633478 -3067152231 -259039154 10904843348 -19870153261 -18452336577 -3444393686 -59785501395 21707137377 -1212198002
+427053388 1417822922 130126581 -8242134249 15378354872 22481792010 -6090379547 30889867137 6785128959 -4513790594 -4578065503
+8431059 1633913792 -4324930462 -1688814634 1366701939 5266560331 6542107591 -6740871446 56872488 -778223517 364565615 1410456615
+-308650194 -723481545 5841878193 89285207 -1089989366 3501692416 3230839378 -1404057026 -567614399 535855957 -71564498 -80535564
+225069738 -160563674 207830988 692066435 -2613451884 655372013 -3608710173 -12723360027 3122553276 -3628150430 8076410158 3073078448
+-19957182618 37504721774 60025445704 -15706785604 -30548864557 24977929262 19840244546 -34416611299 2106270232 -1351782139
+-2803300646 -377371685 3332780613 -5122420556 18672925103 -25577388234 -59789106426 14613012477 -1430629445 475700195 1526963956
+240363171 -4116589976 7196951195 322789952 8210896237 30726969394 5912924223 -4329898965 -4034731692 13559816 1639130633 -3413414644
+-1961852604 1616352251 5254583157 6221914280 -6737148266 41324071 -804570225 666235485 1468267580 -336259042 -707795129 5417835842
+19372491 -872803886 3159548944 2964326887 -1594696878 -437063177 484599699 -81399947 -40102012 355069215 -277602179 219258105
+-236262208 719167045 8287792556 -7683299169 -12779033227 -554510753 -18434073559 16126254078 3267360646 -38564012028 59648435656
+60050411473 -22934959457 -30303249772 24810101141 533705082 -11367536924 2027527301 -1618770679 -2736024139 -583451571 -4373881020
+10520398322 57217269739 -48708881159 -59378762492 7164956756 -1314452567 653900909 1522774799 383732655 60233069 -1392311392
+-22669315026 23254656052 30372967746 4861408417 -3957226300 -3402896363 3289817 1624671858 -2374222421 -1843185094 1523436829
+5235358714 5711810690 -6473706679 29645887 -869907209 996143494 1724381977 -452759871 -695200208 5022924654 13069589 -758922412
+2813122367 2891307648 -1647177382 -415060799 432816364 -140059489 51738473 587515382 -421120776 190578813 -1197836394 4248488729
+16021841555 -11809655209 -12635475738 -4469200139 -34098400620 24602002725 3278738594 -57813521012 82726802699 59645160155
+-30552186638 -29907309407 24623162195 -25911583733 20691673030 1676785074 -1894573552 -2516984857 -780287131 -14520356110
+31355165381 109986872293 -81043667747 -58816430149 -3446897769 -1032628860 810311513 1361458265 504226513 5601055963 -12874457778
+-54662924148 44705377532 30070829378 3526403200 -3314918754 -2591224504 -18552713 1587882848 -1121931138 -1420008610 1224600553
+5200630146 4791558924 -5771660021 7050062 -924759461 1376583422 1968532271 -509336874 -647978459 4372497103 36241581 -652597214
+2310031590 2649077647 -1507053732 -391865535 343289609 -224193249 167392654 792351092 -524394697 229203646 -2408020098 8787590478
+26149363035 -17359865657 -12259796032 -9482303565 -54927550626 36063990308 3145644770 -84147793796 115001919040 59133275257
+-41408389907 -29580576440 24221351024 -87027744191 95318788330 1573204846 -2572522782 -1450986941 -830053728 -38144657288
+78838780795 232090335550 -156013839873 -58474792134 -28426173504 -856336955 1180061901 753654793 571882210 18579616099 -39141978213
+-129246185039 94877600542 30045838670 1731839832 -2149825916 -1512394517 -20091086 1644882241 170772144 -1202239678 990803023
+5102583967 3025531929 -4117102625 -16428761 -1022406568 1979904383 2591868910 -724745384 -567646647 3044664555 59780773 -391456902
+1360045975 1536089106 -883936745 -278417256 199341875 -341112384 219174836 832231206 -576214873 452130311 -5124545629 19033932591
+49720888636 -30409042550 -11509160179 -20208851729 -102399909241 62349931313 3102666445 -145150145900 189933667090 58926843173
+-66622284631 -29473119118 23185228743 5662006061 -335307863 -147065192 442703333 0 0 390324959 0 0 441238896 161034406 -2860113
+387427766 167560808 60944265 440751203 112441054 -41662042 380720230 127971469 8689348 439885429 82499256 -33397125 374263328
+113010138 -4076843 438425910 60702511 -23874795 359191128 116031441 -9688543 434656764 37549588 -12095442 333824084 130124623
+-14810382 415414039 23572203 -763643 276867568 167913373 -21428307 208418061 204735550 -39943941 147031534 250237273 -32775897
+812029570 700410817
+\end{verbatim}\endgroup
+\normalsize
+\leaf
+\subsection{Serial storage: interval multipliers}\label{sec:mult}
+\noindent These 672 integers finish the first stream. Each of eight groups covers one stage. A line contains two successive six-tuples $(w_L,w_R,\ell_L,\ell_R,U,V)$ in mesh order, again in $10^{-10}$ units. Reset the mesh at each blank line, not at the page break between the preceding potentials and this list.
+\begingroup\linespread{1}\fontsize{6.8}{9.1}\selectfont\begin{verbatim}
+846417730 922490631 41720493 28606449 33794736702 150862586407        911623892 967290958 51558447 43781695 10424397327 150862586407
+961783481 1004266978 47295424 42864827 5629561027 150862586407        999307030 1022482974 50340572 41610932 3171459796 150862586407
+1017354178 1041035956 47775353 46200692 1642117272 150862586407       1043753111 1028584134 55627648 42643070 774570548 150862586407
+1020110191 982559521 44522724 25813101 319890893 150862586407         974744791 931327429 23666580 13884687 97721361 150862586407
+926723746 884709832 11678308 10670496 40842765 150862586407           885207293 842141905 11905393 15309950 30799753 150862586407
+846634432 798817372 20516121 32279759 49241678 150862586407           803577471 764231182 36535709 67455635 87502036 150862586407
+765182862 738197784 78319803 113618672 71912948 150862586407          726614054 700646295 117755786 93477736 85685817 150862586407
+
+876705021 941347642 167088962 88520553 14417694267 10681274           932516149 982187194 203613159 148665846 4704063905 6842805
+977003810 1001028563 200960979 137377115 2617111323 2563624           983489415 920875143 194861265 71331549 1322973376 671117
+898779672 866281306 90594613 33008534 853350239 323813                860299322 846972628 43616715 18597501 698881972 181689
+843504033 836381259 24854176 12095423 605610127 116507                831682028 827742079 13028164 8797079 530733751 99810
+826966553 823454542 18453248 12929321 445446221 321702                824945417 824072713 32728414 24810437 364197974 1458011
+813222365 821318628 45038873 45322054 261801593 14874313              808590883 858427771 61223631 95984726 132286648 61042148
+858049698 994620233 86798134 159511183 60495065 267123050             976302047 1112134047 127881470 189562160 52205625 2096454977
+
+859769269 933637977 777947699 32784279 15580004066 3519611            921568825 970635944 349341349 142468735 5079376179 5247711
+966488261 991947583 300149907 149690228 2860790173 2522503            987326216 943626513 278675448 101900205 1805366222 552061
+920549902 905241885 148266098 33378446 1439398130 107236              903590975 898995693 95248061 10784552 1204051481 42956
+903910992 898085621 88586498 9660865 971750051 74507                  905608363 901949003 87046429 10644552 761025758 252656
+899727529 907997266 70809776 25892116 566880980 3660640               889039320 911328205 69028500 55414656 352345685 14838401
+891116831 936506356 82721110 101058700 162394396 33383448             908815988 992545372 92443942 139679537 81035125 81587997
+950589647 1084472471 102012042 167324051 58287812 303109731           1020244249 1174977814 113079051 176797525 47586569 2265827994
+
+897614170 951962651 2615749429 88581405 20772458394 1283591           944701072 982201842 909055640 188400645 6810160629 8926766
+985705760 1005707104 610671390 207784151 3720952080 5077675           1013883166 1007051437 490724781 216132179 2390443791 1416105
+994558516 979314850 368912287 167150858 1790994586 126402             976982827 968070676 283785326 123734161 1439447324 30482
+976775882 970629558 246273316 98054809 1142231701 252257              971101491 969409989 216347414 66484391 858449315 3138624
+946574447 956558516 178291111 84489314 540426563 16353160             929309410 952896427 154571985 109016672 282467018 35352958
+920942194 966662676 131009044 127208824 133159171 66107813            926690551 1006804645 115616174 146796049 81253154 137944325
+954808794 1074576855 116818279 170769650 58454242 404836120           1002000438 1143696146 117889104 176979334 45948132 2497679016
+
+908238384 923712437 3189117809 549658113 22346525899 635745           927673757 950006276 1354980423 454923127 6975829589 15216297
+966202373 978621018 945179289 396084299 3881254026 9548123            1000653984 993993414 750801394 377535700 2540186981 2530716
+997914137 973615907 606373824 347919761 1836301208 75603              985185608 969665084 493068711 280916120 1456198073 45332
+985706297 978085972 422205506 226764277 1146280819 769231             976439525 971012318 366033461 168594046 832191160 5994001
+947850463 949972711 287321252 148985949 529340532 21100262            913359683 928079286 225445332 138588439 288777051 48229978
+879303129 923145639 175542245 141425807 140117862 103504918           870442566 962094034 149217906 166230119 83205777 229041767
+904050204 1038083161 154896970 201667913 59003396 635549399           957947152 1095937724 159943002 207227509 45985945 3507036630
+
+940869240 905779606 3067905517 756659909 32036806470 2527818          917247067 913354341 1656136085 683873344 8219953924 16916360
+925400433 921206472 1198199575 572015467 4345891152 11849546          940769493 922009532 943249824 493401879 2888920328 4251793
+942684096 902001192 789277844 481342390 2038379411 205932             928421434 908411641 617353838 355060025 1674754381 86002
+936541821 935822603 528455295 272311122 1310207284 1888785            935562090 935861716 461333013 203854247 928172001 10164307
+915874650 912751367 356038016 161358944 601419585 25354270            857868697 852366399 258699660 106495144 350909047 60516124
+776863200 811720697 193611726 103541305 165423178 146688448           754909923 867714800 167834075 163497574 85905130 327486472
+817634168 977437829 195420127 235261157 59475189 881384137            899549382 1023743854 219144189 247701396 46093913 4765229537
+
+905012239 864597344 2999722654 810931554 35954273848 30834462         884891422 850382006 1946476969 969960233 8518675127 33291576
+863796547 832189200 1534454985 914260084 4224711385 25408682          843265343 808810682 1294901417 844307410 2705453909 15113879
+815808353 785382115 1124917666 778858721 1962594621 4527499           819390804 766311745 1010443354 756907224 1440082397 893797
+807930446 798318679 838155363 540676633 1229084369 2079793            827015605 846786619 756327736 436739009 833638213 17520307
+852294334 871931318 641798779 402981203 498078458 38775522            862127622 863855213 510005035 305610239 303742230 59217192
+791302420 733991727 343834028 126746097 178582584 123085968           622623698 657950642 207038688 79630738 95796373 327038715
+658480911 823015617 211802480 226927471 58775672 919759112            793949297 872385705 284420770 304130841 44270381 4995360397
+
+791207050 746431146 3032831827 2040251950 12333741878 150862586407    752978498 716695239 2032422651 1525955135 5268799336 150862586407
+719927433 688061027 1841130878 1498485767 2901091846 150862586407     690253658 661569448 1737129589 1484106720 1816504293 150862586407
+662965601 637154998 1666061989 1470563405 1211175075 150862586407     637995895 615879493 1618509814 1463957957 819039857 150862586407
+616613640 597037365 1646918759 1518949591 443286931 150862586407      605013882 592398750 1624949306 1486709074 212371431 150862586407
+641234485 672235467 1282037442 1061713823 231745261 150862586407      695523086 721238328 1066153880 920795285 150590736 150862586407
+738296937 751114776 923015380 829381960 99454817 150862586407         770814220 769591874 821385580 736247340 67619412 150862586407
+792697653 732146239 726803333 608373833 49785694 150862586407         761300411 530444437 603801422 393229207 41083207 150862586407
+\end{verbatim}\endgroup
+\leaf
+\subsection{Age-dependent controls: the path rows}\label{sec:pathrows}
+\noindent\small Read 18 records of four lines. Divide the first two entries of each by 128 for the endpoints of $t_1$; $t_2=2-t_1$. All other entries are in $10^{-10}$ units: $\mu$, two groups of 21, then endpoint values of $a_1$. Each group lists the coefficients of $z_jz_k$, $k=j,\ldots,5$, immediately followed by that of $z_j$, for each $j=1,\ldots,5$; the final entry is $h_i$. Constants of $P_i$ vanish. Only $a_1$ is interpolated.\par
+\begingroup\linespread{1}\fontsize{6.8}{8.12}\selectfont\begin{verbatim}
+0 64 5321199793 3383438675 -6511014445 58531038 -170955465 346846950 -8508875046 4059521549 41383507 138594596 -571438926 4870011657
+35481492112 -66038477841 -6731166836 5551763963 64348560000 -63499186912 809471074 38337501546 -617516200 317954906 2531955440 -4605223924
+-123363543 -290309658 560615170 -6999438694 2845126310 264912591 434835579 -1083054696 3509156286 2155190281 -9463067238 5671438544
+6805850359 13728197972 -18672152349 -42276028 7077325481 -202850285 231074747 -1188372717 -1018581421
+64 96 4827949477 656348278 -754266032 -299319809 -132660683 562578386 -3555721956 435418215 46445273 191361058 -431562519 490912528
+17718070402 -72962072037 38698903103 6697195698 82241030316 -92589846688 -214808309 27482353313 -731176688 229009881 555202142 -618609795
+63662190 -129716622 208313779 -3414075144 342645220 104458 191176076 -186263912 346447587 353547518 -1120399324 743360532 7047676920
+1652839188 -2158498270 -174816070 776993112 -369553202 266241724 -2377086382 -2208872461
+96 112 4068193500 262000678 13906319 -52020622 188648872 41797750 -3189908857 47199654 -5622389 615154 46840616 -336361795 2862017389
+-12388964901 7106971266 6121494422 15007600378 -17560030130 -635421337 5298553507 -254079750 224154251 251639806 -5151579 92825606
+35129982 79048696 -3381979408 51819026 4895151 66026170 -36489384 -362889210 169553211 -316934604 261631303 7112539288 530139143
+-647117061 -440584868 241054864 -299541500 348624247 -3149713224 -3043126252
+112 120 3934095387 399797828 -301292485 137015473 48130391 65833298 -3524780584 211501345 -120139979 278169028 -120220288 -38736225
+5413287107 -25696242888 15238908502 5839911730 32588935592 -39561953194 -661762470 12326314040 -131237294 228882442 400580651 -296637446
+139721670 -103183621 197670008 -3815166583 213697005 -34602308 249530256 -203435274 -113161191 435905234 -1858861115 1261249056 7179794445
+2704560441 -3576277659 -355841763 1263882809 -383791563 376918932 -3261658252 -3208317934
+120 124 3795970666 1044339468 -1506497040 737439845 -343493037 -208533300 -5027370810 813567125 -543602978 776953929 -184011265 1175649192
+6126781349 -26003604328 13952120366 5014274306 33454845655 -41011891555 -382371384 13828457988 499687275 234342828 1052680863 -1532523691
+199043625 -359555365 420062038 -5292801710 883926480 -104649263 619680591 -590096350 1014489745 1380817559 -6951640815 4503407325
+7183354114 9867054158 -13160776390 -198960892 4623748957 -473493537 397208518 -3275389333 -3246669513
+124 128 3778249143 951769071 -1309847679 713157941 -219552472 -320285214 -4856776928 698894827 -545069767 654054364 -24313417 1005533913
+4902072633 -21484718884 11916211258 5066213171 28297809095 -35256922883 -510945172 11957625679 558846540 234156087 974368756 -1361094823
+213293084 -345471528 379808717 -5160933800 773722114 -119700227 583822098 -504740762 875353241 1209416493 -6069566018 3956523241
+7218517137 8633382085 -11509712540 -202834060 4030450320 -466976591 401482156 -3285058416 -3256436519
+128 132 3798696080 867611607 -1127082449 686736853 -245946408 -296585915 -4671090861 580485533 -535794463 665363313 -3044834 876761396
+3618573514 -15762253383 8753005174 5126220194 21112608754 -26561002441 -485017616 9150321532 498169898 228284871 908434322 -1212563569
+222841803 -304498300 302348614 -5012801226 665049895 -142554205 516886008 -364645617 782272845 961407189 -4780057731 3148416856 7287970462
+6798053641 -9042062353 -242892643 3137598917 -427224328 397132790 -3265697654 -3237312197
+132 136 3786740247 848655930 -1089571327 701294510 -376900476 -180802826 -4640872924 561924310 -547232583 810611946 -139558695 836980668
+3542717987 -15388026441 8521271472 5116548453 20718793465 -26161573898 -390260387 9079983452 417803523 227517868 904256810 -1202456543
+260116487 -383361128 343431252 -5024076966 659548477 -179525217 595802090 -408628749 772007017 1063620957 -5345506558 3507474669
+7315635944 7589393612 -10083979031 -190542401 3492073196 -450354435 400880223 -3268791198 -3240231058
+136 140 3807728790 346254641 -207168260 314703443 -229976794 183232518 -3485161033 150770055 -223382489 549586081 -259059103 -116089204
+1980036488 -9404416272 5726034282 5572780285 12758360584 -16117299213 -393975661 5343917383 -229600978 228647706 383346050 -247222159
+168259087 -111697859 180116712 -3923549499 181080767 -60922509 263950632 -174778309 -168805979 441109395 -2003416939 1362082880 7415545945
+2898305373 -3826890030 -357299254 1339106629 -381977699 409627038 -3308483670 -3281640476
+140 144 3787160652 346658102 -209635861 371539840 -416554304 322936204 -3499817971 156864421 -287982817 766738651 -419017331 -127319109
+2229748398 -10797764321 6635585249 5519997917 14671988788 -18592922817 -243007045 6144243550 -350065218 231258405 384336341 -251567066
+201923905 -211015958 254562165 -3949330591 190746749 -96733702 385949640 -270663615 -181715340 565449335 -2686463950 1812955084 7431848704
+3884814497 -5166283682 -279244008 1806555518 -440150422 419625988 -3297840840 -3271764207
+144 148 3779037061 316713792 -157273667 406996867 -580316819 465238760 -3436183762 132876287 -338653185 964820114 -570609168 -192889743
+2204772039 -10932977756 6842165853 5498540249 14964664036 -19086091358 -108125026 6298042787 -490015066 233171081 351476274 -194280170
+219090221 -263544714 298015470 -3891376344 165964897 -113010046 448095820 -320315342 -253516755 576831843 -2765787671 1872456749
+7467226542 4027001480 -5376437402 -239483041 1884797190 -474289473 428637584 -3277226206 -3250693174
+148 152 3699566755 1101905923 -1523317684 1066701647 -1171134056 216914797 -5318007117 790188903 -840137684 1713789408 -758093445
+1248822930 4555339004 -19347604889 10393920362 4632585216 25975696336 -32775186708 296260350 11554673575 255414296 240129665 1216353641
+-1770269410 532333102 -1002428075 713335506 -5825769041 978896648 -470910047 1337598459 -911366466 1276270628 2061151566 -10598501360
+6896770701 7239861913 14903541487 -19894299464 373692039 6896722738 -757430480 444413381 -3228337506 -3201910722
+152 160 3729056556 321417049 -135875333 212050761 -148936872 204813045 -3518437995 123342136 -186454578 528515683 -287302411 -218930044
+1594734014 -7651905994 4817516709 5736033886 10648950422 -13705707928 -544635659 4600666146 -254046698 235739106 364413750 -187357692
+207103669 -209956472 250656452 -4004366682 158907093 -105715592 399551295 -273695213 -259438716 525685005 -2348493552 1621574993
+7590732744 3468143581 -4669986059 -293475775 1655294376 -432922873 444808953 -3243955226 -3189838227
+160 168 3688709579 1036573483 -1405369529 994250965 -1211599947 347993574 -5171027364 731265475 -993641363 1965791434 -854130684
+1111123976 3523658468 -16652470616 9996688861 4951154010 23075914871 -29920596180 137329730 10330565859 50282954 243087903 1180128248
+-1693892478 669507575 -1354600661 920044008 -5786684971 940137092 -618655378 1796882337 -1198638432 1175552133 1979371512 -10207702927
+6783072325 7261280268 14643771008 -19859502490 643039605 6970145272 -890482280 469451288 -3212610675 -3157752274
+168 176 3772857791 1052835157 -1435250573 1072277704 -1489962479 542182797 -5151207767 747145278 -1084642419 2309686163 -1114120081
+1146344170 3593031680 -17133991066 10342135824 4917899118 23917895119 -31173198155 310654205 10812165560 -43375858 241597870 1231112177
+-1793990738 767299582 -1573311679 1029798725 -5837346327 997017200 -752617382 2115250544 -1390305455 1276611815 2251008747 -11918908181
+8021935017 7329666054 17438062771 -23969041525 740693102 8491429721 -881926703 476430677 -3107657017 -3055757538
+176 192 3799425968 1302962567 -1930565347 940916418 -1804939514 996545753 -5607652389 1038570557 -1057937027 2754639441 -1666562216
+1519718781 4906659551 -24066803364 14789288780 5171721228 33437044355 -43505296216 457088986 14845801142 -377846637 246241659 1592946862
+-2558600777 1051524497 -2546915518 1856816910 -6500083980 1482686245 -1178967279 3635145251 -2748500955 1856165319 3183235032 -17348248940
+11917099408 7297260277 26196186218 -36989209682 1239607449 13530657589 -1284242808 492276948 -3088686458 -2984421221
+192 224 3976678432 2004598549 -3373843448 -61357285 19546739 250205555 -6933437462 1856946096 -275541768 1229240207 -1115207812 2841024753
+6083696055 -30273234858 18919680271 6428323352 42420645993 -55745838961 -1658793506 19093154331 558283597 255814524 2628411241 -4853077742
+166640737 -600582556 925294104 -8327092281 2911818699 -417400143 2570341990 -2596557809 3682222460 4492899164 -26002923740 18851040099
+8498968944 41938160135 -62191647338 -1416214720 23707516512 272366267 532460864 -3016179409 -2824852203
+224 256 4230492315 3463114277 -6619013443 653546315 -2759080703 2795015647 -10019100310 4063875898 -616266870 4001330753 -4533338693
+5487160062 7022379598 -32870406840 19356949332 5402110512 46582428769 -61555388965 1149869687 22363405724 -1158801098 317254994 4946742952
+-10896633167 882204365 -3733305433 4524472141 -12422703351 7623557743 -1149382240 6711697218 -8533759007 8037804013 6481522159
+-37287202406 26372542959 8409780302 63059789722 -97019477379 1412041298 40081138452 -1822317336 581973807 -2240672226 -2128840573
+\end{verbatim}\endgroup
+\normalsize
+\leaf
+\section{Reproduction notes}\label{sec:repro}
+\para{Continuous comparisons} In the scans on page~\refp{sec:noise}, map the stated interval affinely from $[-1,1]$. For the fall-duration scan, the changing plateau and changing falling segment have opposite duration slopes. For a common amplitude multiply the whole shape by $(1+v)/2$. The time orders for the two scaled profiles are $(124,68,239)$ and $(207,66,177)$, and for the flat contact 104. For the fall and noise scans they are $(133,76,279)$ and $(128,72,246)$.
+
+For each retained determinant and each Cramer output numerator there are at most six products of at most three entries. Bound each entry's coefficient norm $\sum(j+1)|a_j|$ by 10, including diagonal differences from one. Thus $10^{-18}$ input perturbations, final $10^{-22}$ grid rounding through degree 138 and removal of trailing coefficients of at most one grid unit fit in $10^{-14}$ for value and first derivative. On a cell of radius $h$, enlarge the approximant's midpoint derivative by $h\sum j(j-1)|a_j|$ plus this reserve; use the resulting absolute derivative bound times $h$ for the value enclosure, plus the value reserve. Use rationals for midpoint evaluation or allow 200 additional grid units for Horner rounding. Divide only after checking the retained determinant exceeds .1 in these scans.
+
+For the tests on page~\refp{sec:noise} start with the full scan interval and bisect. Check opposite endpoint signs separately in each displayed bracket, with $L_*>0$ and admissible weights. Every potential tie must occur in a region where $P$ decreases. For the flat contact split $[0,1]$ in 256 equal cells and require either positive fuel derivative or exclusion of $N_0$ from the fuel enclosure. The stated amplitude endpoints straddle $N_0$.
+
+\para{Numerical checks are separate} The direct-bath equations can also be propagated on all 64 qubit matrix units with heat and work rows. This tests the reduced equations independently. The finite-memory calculations instead check invariance of the chosen operator sector, physical states, residuals and flux identities. A small linear residual is not an error bound for truncating a reservoir. The accompanying verification program also checks 68 deliberately altered inputs, including a missing backward replacement, wrong price normalization and a negative multiplier.
+
+\clearpage
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\bibliographystyle{unsrt}
+\bibliography{citation}
+\endgroup
+
+\end{document}

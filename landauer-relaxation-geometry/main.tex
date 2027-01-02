@@ -1,0 +1,1181 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[a4paper,inner=26mm,outer=26mm,top=26mm,bottom=25mm,headheight=24pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newpxtext}
+\usepackage{newpxmath}
+\usepackage[scale=.96]{sourcesanspro}
+\usepackage{microtype}
+\usepackage{booktabs,array,tabularx}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{titlesec,fancyhdr,caption}
+\definecolor{ink}{HTML}{142E44}
+\definecolor{sea}{HTML}{006D69}
+\definecolor{rust}{HTML}{AB4325}
+\definecolor{slate}{HTML}{465D6F}
+\definecolor{ice}{HTML}{EBF3F5}
+\definecolor{mint}{HTML}{E5F3EF}
+\definecolor{sand}{HTML}{FCF0E7}
+\definecolor{line}{HTML}{BBCED4}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered=true,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+% Extend text extraction to the large delimiters and operators in the math fonts.
+\newcommand*{\delimunicode}[2]{%
+  \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+  \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+\delimunicode{parenleft}{0028}\delimunicode{parenright}{0029}
+\delimunicode{bracketleft}{005B}\delimunicode{bracketright}{005D}
+\delimunicode{braceleft}{007B}\delimunicode{braceright}{007D}
+\delimunicode{radical}{221A}\pdfglyphtounicode{barex}{007C}
+\pdfglyphtounicode{dotacc}{0307}\pdfglyphtounicode{hatwide}{0302}\pdfglyphtounicode{tildewide}{0303}
+\pdfglyphtounicode{summationtext}{2211}\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{producttext}{220F}\pdfglyphtounicode{productdisplay}{220F}
+\hypersetup{pdftitle={When Does Relaxation Geometry Suffice? Dynamical Obstructions, Resolvable Dark Modes, and Coherent Costs in Finite-Time Landauer Erasure},pdfsubject={Optimal work at fixed error and duration},pdfkeywords={Landauer erasure; detailed balance; thermodynamic length; optimal control}}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\LARGE}{\textcolor{sea}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{ink}\Large}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{ink}\large}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{11pt}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .4pt\hfill}}
+\fancyhead[L]{\small\sffamily\color{slate}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\sffamily\bfseries\color{sea}FINITE-TIME ERASURE}
+\fancyfoot[LE,RO]{\sffamily\bfseries\color{ink}\thepage}
+\fancyfoot[LO,RE]{\small\sffamily\color{slate}When does relaxation geometry suffice?}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace /\enspace #1}{}}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=sea},textfont={color=ink},labelsep=period,singlelinecheck=false,justification=raggedright,skip=6pt}
+\newtheoremstyle{result}{7pt}{5pt}{\normalfont}{}{\sffamily\bfseries\color{sea}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{\enspace (#3)}}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\renewcommand{\proofname}{\normalfont\sffamily\bfseries\color{slate}Proof}
+\renewcommand{\qedsymbol}{\textcolor{sea}{\ensuremath{\square}}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textsf{\textbf{\color{ink}#1}}\enspace}
+\newcommand{\noteBox}[2]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\sffamily\color{ink}\textbf{\color{sea}#1}\enspace #2}}\endgroup\par\smallskip}
+\newcommand{\sect}[2]{\section{#1}\label{#2}}
+\newcommand{\sub}[2]{\subsection{#1}\label{#2}}
+\newcommand{\secref}[1]{\S\,\ref{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\Ptwo}{\mathcal P_2}
+\newcommand{\Wh}{W_{\rm 2h}}
+\newcommand{\Wge}{W_{g,\mathrm{eq}}}
+\newcommand{\kbt}{k_{\rm B}T_{\rm b}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\KL}[2]{D(#1\Vert #2)}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\atanh}{\operatorname{atanh}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diaghead}[1]{\textsf{\bfseries\color{ink}#1}}
+\newcommand{\leaf}{\par\newpage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.7pt}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.14}
+\linespread{1.105}
+\raggedbottom\frenchspacing
+\widowpenalty=8000\clubpenalty=8000
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{When Does Relaxation Geometry Suffice?}{start}
+\noindent{\sffamily\bfseries\color{sea}\small STOCHASTIC THERMODYNAMICS\hfill OPTIMAL CONTROL}\par
+\noindent{\color{sea}\rule{\linewidth}{1.2pt}}\par\vspace{11pt}
+{\raggedright\color{ink}\bfseries\fontsize{28}{32}\selectfont
+\noindent When Does Relaxation\\Geometry Suffice?\par}
+\vspace{8pt}
+{\raggedright\sffamily\color{slate}\fontsize{16}{19}\selectfont
+\noindent Dynamical Obstructions, Resolvable Dark Modes, and\\Coherent Costs in Finite-Time Landauer Erasure\par}
+\vspace{16pt}
+\noindent{\large\sffamily\bfseries\color{sea}Abstract}\par\smallskip
+\noindent Can equilibrium measurements determine the least work $W_*$ needed to erase a bit in a given time? We fix the final error, include the rapid return to the neutral Hamiltonian, and distinguish recovery of the optimum from accuracy of a thermodynamic-length estimate $W_g$. For regular slow paths with matched conditional equilibria we prove a first-order length law with a remainder. On an invariant affine line, friction and the tangent relaxation rate determine the optimum at all speeds given the bit calibration, even when the length law fails. For finite reversible systems we characterize agreement of all pulse responses by products of spectral projections at different controls.
+
+Even identical Gibbs families, friction and gap need not determine optimal work. Two diffusion-minus-jump contrasts have opposite signs: $+0.033883$ on a smooth space and $-0.000284572\ldots$ for a star diffusion versus a 24-state chain, in units of $\kbt$. In an isospectral eight-state pair (B2), rotating a mode invisible to the force lowers the optimum by $0.406\,\kbt$ at ten percent error. The separation exceeds $0.179\,\kbt$ throughout the reachable part of a box of $\pm0.005$ error and $\pm0.5\%$ duration. A precessing qubit costs $0.052070\,\kbt$ more than a diagonal comparator with matched symmetric logarithmic derivative information, friction, gap and endpoint divergence. At the nominal targets the logical reachability boundary fixes the protocol.
+
+A scalar dual solves the amplitude-limited single-level dot. For a reflecting colloidal double well at two relaxation times and ten percent error, transport and parabolic residual bounds give $0.5048\le W_*/(\kbt)\le0.8714$ but \textbf{do not determine the sign of $W_*-W_g$}. Verification is \textbf{synthetic only}; no raw chip or optical-tweezer data were available. The proposed dark-mode contrast requires \textbf{eight-state readout}. At a million resets per channel the serial trap design takes about \textbf{15--26 days} per duration, versus \textbf{13--23 minutes per channel} for the dot.
+\vfill
+\noindent{\color{line}\rule{\linewidth}{.7pt}}\par\smallskip
+{\sffamily\small\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.22}
+\noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rlr@{}}
+\hyperref[problem]{1\quad The identification problem}&\pageref{problem}&\quad\hyperref[dot]{6\quad A constrained quantum dot}&\pageref{dot}\\
+\hyperref[ledgers]{2\quad Work, action and information}&\pageref{ledgers}&\quad\hyperref[trap]{7\quad A continuous double well}&\pageref{trap}\\
+\hyperref[positive]{3\quad When geometry suffices}&\pageref{positive}&\quad\hyperref[readout]{8\quad Readout and resolution}&\pageref{readout}\\
+\hyperref[jumps]{4\quad Static and dynamical contrasts}&\pageref{jumps}&\quad\hyperref[limits]{9\quad Inference and limitations}&\pageref{limits}\\
+\hyperref[dark]{5\quad Dark modes and coherence}&\pageref{dark}&\quad\hyperref[witness]{A\quad Reproducing the enclosures}&\pageref{witness}
+\end{tabular*}\par}
+\leaf
+
+\sect{The identification problem}{problem}
+\noindent A local response experiment perturbs a system at one equilibrium and watches a tangent to the equilibrium family decay. Erasure asks a different question: after a finite change in the control, how much of the \emph{old} state survives in the directions to which the return work is sensitive? A direction perpendicular to every local force at its own control can have a large projection on a state prepared elsewhere.
+
+Two claims must therefore be tested separately. \emph{Identification} means that any two admissible models with the specified data give the same minimum work. \emph{Prediction by length} asserts a particular formula for that minimum. The single-level dot satisfies the first claim with a known closure and violates the second at every finite attainable time. Figure~\ref{architecture} separates four mechanisms that defeat identification in larger classes.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,>=Stealth,
+ box/.style={rounded corners=2.5pt,minimum height=1.28cm,text width=6.25cm,align=left,inner xsep=9pt},
+ link/.style={draw=slate,line width=.8pt,-{Stealth[length=2mm]}}]
+\node[rounded corners=3pt,fill=ink,text=white,minimum width=9.6cm,minimum height=1.14cm,align=center] (c) at (0,0) {\bfseries Frozen relaxation geometry \ $(g(u),\gamma_1(u))$\\[-1pt]\footnotesize Given: logical calibration, control range and clock};
+\node[box,fill=mint] (a) at (-3.85,-1.95) {\textbf{\color{sea}Static chord}\quad \secref{chord}\\Same metric, different finite divergences};
+\node[box,fill=ice] (b) at (3.85,-1.95) {\textbf{\color{ink}Jump non-Gaussianity}\quad A1, A2\\Same Gibbs family, different propagation};
+\node[box,fill=ice] (d) at (-3.85,-3.57) {\textbf{\color{ink}Dark mode}\quad B2\\Equal rates, different hidden projections};
+\node[box,fill=sand] (f) at (3.85,-3.57) {\textbf{\color{rust}Coherent response}\quad B3\\SLD misses KMB weight; phase survives};
+\draw[link] (c.south -| a.north) -- (a.north);
+\draw[link] (c.south -| b.north) -- (b.north);
+\draw[link] (c.south) -- (0,-3.57) -- (d.east);
+\draw[link] (0,-3.57) -- (f.west);
+\fill[slate] (0,-3.57) circle (1.1pt);
+\end{tikzpicture}
+\captionof{figure}{Four ways in which frozen data can miss cyclic work. The branches distinguish mechanisms, not four nonnegative terms in a cost function. SLD and KMB denote two inequivalent quantum information metrics.}\label{architecture}
+\end{minipage}
+\end{center}
+\sub{Physical context and scope}{context}
+Experiments with colloidal memories by Jun, Gavrilov and Bechhoefer~\cite{Jun2014} and by B\'erut, Petrosyan and Ciliberto~\cite{Berut2015} motivate position-resolved work measurements. The quantum-dot setting of Scandi et al.~\cite{Scandi2022} motivates a separate occupancy experiment. For single-level optimization the baseline is Esposito et al.~\cite{Esposito2010}. Control sets and endpoint constraints matter in finite-time erasure~\cite{Proesmans2020}.
+
+Recurrent erasure~\cite{Gupta2025}, relaxation geometry~\cite{Wang2026Geom}, geometric complexity~\cite{GeomComp2026} and slow-mode selection~\cite{Chattopadhyay2026} raise distinct issues of preparation, response and observability. Finite steps under stochastic control as in McKeever, Miller and Nazir~\cite{McKeever2026} should not be confused with deterministic holds that retain their incoming state. We neither assume equilibration at each switch nor infer a transport optimum from a count of steps.
+
+\lead{How to compare optima.}
+A difference between two pulses of the same duration is inconclusive if either system could do better with a different pulse. Our main contrasts are instead designed so that the prescribed logical error is the lowest attainable in the allowed time. A positive response kernel then forces the same full drive on both sides. For the largest contrast we also bound the two infima separately on a finite neighborhood of this boundary.
+\leaf
+
+\sub{A cycle with a nonequilibrium endpoint}{cycle}
+Use natural logarithms and one bath at $T_{\rm b}$. From now on energies, works and heats are dimensionless in units of $\kbt$. Write $\pi_u=\ee^{-H_u}/Z_u$, $F_u=-\log Z_u$. The pairing $\ip{A}{p}$ is a sum, integral or trace with a column probability, density or density matrix. At neutral control $0$ start from $p_0=\pi_0$. The wrong-bit indicator or projection $P$ has neutral expectation $1/2$. Prescribe
+\[
+  e=\ip P{p_\tau}\in(0,1/2),\qquad \T=\gamma_1(0)\tau,
+  \qquad B(e)=\log 2+e\log e+(1-e)\log(1-e).
+\]
+The gap $\gamma_1$ is the smallest positive decay rate (real part), not an angular frequency or necessarily the slowest rate visible in the force. In normalized time multiply physical friction by $\gamma_1(0)$, preserving length squared divided by duration. We retain the control dependence of the rates.
+
+Controls are prescribed open loop, piecewise smooth or of bounded variation (BV), in a stated range, typically $|u|\le U$. At a switch the state does not jump; the work is $\ip{\Delta H}{p}$. Write $W_o=\int\ip{\dd H}{p}$ for work up to the last applied setting $u_f$ and $W=W_o+\ip{H_0-H_f}{p_\tau}$ for cyclic work. Read the bit at this rapid return, before any subsequent relaxation. Define $W_*(\tau,e)$ as the infimum of $W$ at the \emph{exact} error and time, $+\infty$ for an empty feasible set. A star on a model subscript has the same meaning. The Hamiltonian cycles; the state need not. In particular,
+\[
+ Q_{\rm bath}=W-\ip{H_0}{p_\tau-\pi_0},\qquad W-\log2=W-B(e)-h_2(e),
+\]
+where $h_2(e)=-e\log e-(1-e)\log(1-e)$ is the binary entropy. Thus an error-tolerant cost below $\log2$ need not be anomalous. Work includes all degrees of freedom tied to the common drive. There is no feedback, postselection or separate actuator for a hidden variable. Independent costs of changing mobilities, maintaining electronics or latching memory are outside this boundary.
+
+\sub{What is measured at equilibrium?}{metrics}
+The state evolves as $\dot p=L_{u(t)}p$. At fixed $u$ let $L\pi=0$, $A=-L$, inverted only on trace-zero perturbations. Assume a unique full-support Gibbs state and exponential mixing, with classical detailed balance ($\pi_i k_{ij}=\pi_j k_{ji}$ for rates from $i$ to $j$). For $V_\mu=\partial_\mu\pi$ define
+\begin{equation}\label{metric}
+\begin{aligned}
+ K_\pi X&=\int_0^1\pi^a X\pi^{1-a}\dd a, & (v,w)_\pi&=\operatorname{Re}\ip{K_\pi^{-1}v}{w},\\
+ G_{\mu\nu}&=(V_\mu,V_\nu)_\pi, & g_{\mu\nu}&=\sym_{\mu\nu}(V_\mu,A^{-1}V_\nu)_\pi .
+\end{aligned}
+\end{equation}
+Here $\sym$ averages a matrix with its transpose. Classically $K_\pi$ multiplies by $\pi$, $G$ is Fisher information, and $g$ is the integrated symmetric score correlation. Indeed $C_{\mu\nu}(t)=(V_\mu,\ee^{Lt}V_\nu)_\pi$ integrates to the unsymmetrized inverse pairing. For a self-adjoint $A$, each spectral component contributes its Gram matrix divided by its own rate. Only if all tangents lie in the gap eigenspace does $g=G/\gamma_1$ follow in general. A mode orthogonal to the equilibrium score $\partial_\mu\log\pi$ for every accessible drive direction will be called \emph{dark}. This is an observability statement about that probe, not an assumption that the mode never changes.
+
+\lead{Calibration convention.}
+The logical map $u\mapsto\ip P{\pi_u}$, the allowed drive coordinates and the energy and clock scales are given in every comparison. Without a logical calibration, even the endpoint of a length integral could not be inferred from the metric.
+\leaf
+
+\sect{Work, action and information}{ledgers}
+\sub{Two relative-entropy ledgers}{kl}
+Write $D(p\Vert q)=\ip{\log p-\log q}{p}$ for relative entropy (KL), $\sigma=-\ip{\log p-\log\pi_u}{L_up}$ and $\Sigma=\int_0^\tau\sigma\dd t$. In the quantum case require $[P,\pi_0]=0$ for the bit decomposition. Let $p_b$ denote the two final bit probabilities; let $p_{|b}$ and $\pi_{0|b}$ denote conditional states (diagonal blocks divided by their traces). Put $\Dcal p=PpP+(1-P)p(1-P)$ in the quantum case and $\Dcal p=p$ classically.
+\begin{proposition}At the specified readout time,
+\begin{equation}\label{ledger}
+\begin{aligned}
+ W_o-(F_f-F_0)&=\KL{p_\tau}{\pi_f}+\Sigma,\\
+ W&=\KL{p_\tau}{\pi_0}+\Sigma=B(e)+I_\tau+\Sigma,\\
+ I_\tau&=\KL{p_\tau}{\Dcal p_\tau}+\sum_{b=0,1}p_b\KL{p_{|b}}{\pi_{0|b}} .
+\end{aligned}
+\end{equation}
+\end{proposition}
+\begin{proof}
+In an instantaneous eigenbasis, $\dd\Tr(p\log p)=\Tr[(1+\log p)\dd p]$. Differentiating $D(p\Vert\pi_u)$ thus gives $-\sigma\dd t+\ip{\dd H}{p}-\dd F$. The same increment without entropy production holds exactly at a switch. Integration, first without and then with the return, proves the two balances. Off-diagonal blocks pair to zero with block-diagonal logarithms. Splitting each remaining logarithm into log weight and log conditional state gives the last line. Positivity follows even for noncommuting states: in separate eigenbases $i,j$, the KL is the classical KL of the tables $p_i|\langle i|j\rangle|^2$ and $q_j|\langle i|j\rangle|^2$. Apply $-\log x\ge1-x$ and take support limits when needed.
+\end{proof}
+The two terminal KL terms are alternatives, not summands. For a nonthermal start subtract $D(p_0\Vert\pi_0)$ in each balance. Integration by parts around the Hamiltonian cycle gives another useful identity, with $R_u=\log\pi_u-\log\pi_0$:
+\begin{equation}\label{work}
+ W=\int_0^\tau\ip{R_{u(t)}}{\dot p_t}\dd t .
+\end{equation}
+Indeed $-H_u+H_0$ differs from $R_u$ only by a scalar and $\Tr\dot p=0$.
+
+\sub{Positive flows and finite affinities}{flow}
+For a reflecting or decaying diffusion, write $\partial_t p=-\nabla\cdot j$ and $j=-pD_u\nabla\log(p/\pi_u)$, with $D_u$ symmetric positive definite. Integration by parts gives $\sigma=\int j^T(pD_u)^{-1}j\dd x$. On a graph, orient each undirected edge once, from $i$ to $j$, and write $x=p_i k_{ij}$, $y=p_j k_{ji}$ for its positive flows. Put $J=x-y$, $K=x+y$, $a=\tfrac12\log(x/y)$, and $\Lambda(x,y)=(x-y)/(\log x-\log y)$ with the continuous diagonal value. Detailed balance gives $x/y=(p_i/\pi_i)/(p_j/\pi_j)$, so the contribution to $\sigma$ is
+\begin{equation}\label{edge}
+ J\log(x/y)=\frac{J^2}{\Lambda(x,y)}=4\sqrt{xy}\,a\sinh a
+ =2J\atanh(J/K)=\frac{2J^2}{K}+\frac{2J^4}{3K^3}+\cdots .
+\end{equation}
+The series follows by integrating the geometric series for $(1-z^2)^{-1}$ at $|z|<1$. Its quartic term is positive at \emph{fixed traffic} $K$, not necessarily relative to an equilibrium metric.
+\leaf
+
+\sub{An exact comparison with a geometric reference}{reference}
+For a smooth equilibrium reference $\bar p=\pi_{\lambda(t)}$ from $0$ to $\ip P{\pi_{u_e}}=e$, set $\ell_g=\int_0^\tau |\dot\lambda|_g\dd t$, where $|v|_g^2=v^T g v$. Let $\Lcal_U$ be the infimum of this length over all paths to that logical surface under the amplitude restriction, and $\Lcal_\infty$ the corresponding unrestricted length. With a specified reference endpoint $u_e$, our two predictions are
+\begin{equation}\label{bench}
+ W_g=B(e)+\Lcal_U^2/\tau,\qquad \Wge=D(\pi_{u_e}\Vert\pi_0)+\Lcal_U^2/\tau .
+\end{equation}
+Neither is defined if the reference endpoint is absent. The actual terminal law need not be an equilibrium. The second prediction charges for the reference conditional states; it needs static information beyond the length.
+
+Let $\mathsf B$ be minus divergence or the incidence matrix (source $-1$, target $+1$). Denote actual mobility by $M=pD_u$ or $\Lambda(x,y)$ on each edge, and equilibrium reference mobility by $M_g$. On a connected common support assume the finite-energy Poisson equation $\mathsf B M_g\mathsf B^*\phi=\dot{\bar p}$ is solvable. The flow $j_g=M_g\mathsf B^*\phi$ minimizes the squared $M_g^{-1}$ norm among flows with this divergence: differences pair to zero with $\mathsf B^*\phi$. At equilibrium $A=\mathsf B M_g\mathsf B^*K_{\bar p}^{-1}$ by the flux equations: a density perturbation $v$ generates the current $-M_g\mathsf B^*(v/\bar p)$. We may thus take $\phi=K_{\bar p}^{-1}A^{-1}\dot{\bar p}$ up to a constant. It follows that
+\[
+ \norm{j_g}_{M_g^{-1}}^2=\ip\phi{\dot{\bar p}}=(\dot{\bar p},A^{-1}\dot{\bar p})_{\bar p}=|\dot\lambda|_g^2 .
+\]
+
+Write $r=j-j_g$. Changing mobility, expanding the square and separating the mean speed from its variance in \eqref{ledger} now gives the exact identity
+\begin{equation}\label{polar}
+\begin{aligned}
+ W-B(e)={}& I_\tau+\frac{\Lcal_\infty^2}{\tau}+\frac{\Lcal_U^2-\Lcal_\infty^2}{\tau}
+ +\frac{\ell_g^2-\Lcal_U^2}{\tau}+\int_0^\tau (|\dot\lambda|_g-\ell_g/\tau)^2\dd t\\
+ &+\int_0^\tau\!\big[2\ip{M_g^{-1}j_g}r+\norm r_{M_g^{-1}}^2+\ip j{(M^{-1}-M_g^{-1})j}\big]\dd t .
+\end{aligned}
+\end{equation}
+In general $\mathsf B r=\dot p-\dot{\bar p}\ne0$, so the cross term survives. On a graph $1/M-1/M_g=(1/M-2/K)+(2/K-1/M_g)$ isolates the series remainder in \eqref{edge}. Holding $\sqrt{xy}$ instead gives $2J\operatorname{asinh}(J/(2\sqrt{xy}))$ with a \emph{negative} quartic correction. The last line of \eqref{polar} is signed and depends on the reference. It cannot be estimated from length alone.
+
+\lead{A control restriction is not a detour in equilibrium space.}
+Let $C_U(\eta)$ minimize action in the sense of infima over physical controls ending at $\eta$; let $C_{\rm free}$ relax these constraints. Grouping \eqref{ledger} by reachable endpoints gives
+\[
+ W_*-B(e)=\inf_{\eta(P)=e,\ C_U(\eta)<\infty}
+ \{I(\eta)+C_{\rm free}(\eta)+[C_U(\eta)-C_{\rm free}(\eta)]\}.
+\]
+The bracket is nonnegative by inclusion. This is an alternative organization of the cost, not an extra term in \eqref{polar}. Even when $\Lcal_U=\Lcal_\infty$, a finite duration can make the physical constraint infeasible.
+\leaf
+
+\sub{Transport relaxations and a test-function bound}{transport}
+Define $W_2^2(\rho,\eta)$ by minimizing $\int_0^1\int |j|^2/p\dd x\dd s$ over probability paths from $\rho$ to $\eta$ with $\partial_s p=-\nabla\cdot j$ and no boundary flux. With constant scalar diffusivity $D$, relaxing to arbitrary such flows gives $C_{\rm free}=W_2^2/(D\tau)$ by time rescaling. If $D_u\preceq D_{\max}I$, the same expression with $D_{\max}$ is a lower bound. On a fixed graph with $c_{ij}=\pi_i k_{ij}=\pi_j k_{ji}$, the analogous unit-time distance squared uses
+\[
+ \inf_{\partial_s p=\mathsf B j}\int_0^1\sum_{i\to j}
+ \frac{j_{ij}^2}{c_{ij}\Lambda(p_i/\pi_i,p_j/\pi_j)}\dd s
+\]
+with the same endpoint constraint. This follows by homogeneity of $\Lambda$. It is not the line distance between the two bit labels. With control-dependent rates a fixed-graph relaxation requires a mobility dominating all admissible ones, not a graph frozen at a convenient setting.
+
+On a line let $X_s(z)$ be the quantile at mass $z$. Differentiating $\int_{-\infty}^{X_s(z)}p_s=z$ yields $\partial_s X_s=j_s/p_s$ at that point. Thus the action integrates squared quantile speeds. Cauchy--Schwarz bounds it below by $\int_0^1|X_1-X_0|^2\dd z$, attained by linearly interpolating the two nondecreasing quantiles. For nonsmooth paths on a compact interval, reflect the density evenly and current oddly at each end, and convolve in space with an even smoothing kernel. This preserves continuity and zero boundary flux; the integral action cannot increase by convexity of $j^2/p$ and reflection symmetry. Mix in a small stationary uniform density. The smooth positive argument applies, and as both regularizations vanish the endpoint quantiles converge at continuity points, hence in squared mean by boundedness. The endpoint quantiles paired at the same $z$ give a coupling. For an initial median zero and wrong region $x<0$, every quantile between $e$ and $1/2$ must cross zero. Consequently
+\begin{equation}\label{slice}
+ W\ge B(e)+I_\tau+\frac{1}{D_{\max}\tau}\int_e^{1/2}|X_0(z)|^2\dd z .
+\end{equation}
+For instance, starting uniformly on $[-1,1]$ gives $4(1/2-e)^3/3$ in the numerator. This displacement bound allows arbitrarily distorted conditional states; \secref{dualtrap} also prices that distortion.
+
+\lead{Retaining the amplitude.}
+For differentiable $\Phi(t,p)$, form the finite upper envelope
+\[
+ b_U(t)=\sup_{p,\,|u|\le U}\{\partial_t\Phi+d_p\Phi[L_up]-\sigma(p,u)\} .
+\]
+Integrate the defining inequality along any feasible solution, then use the cyclic ledger:
+\begin{equation}\label{dualtest}
+ W_*\ge\inf_{\eta(P)=e}\{D(\eta\Vert\pi_0)+\Phi(\tau,\eta)\}-\Phi(0,\pi_0)-\int_0^\tau b_U(t)\dd t .
+\end{equation}
+Only admissible states where the derivatives and action exist are needed in the supremum. This weak duality argument does not require attainment. For the dot we instead build a supporting inequality for the work rate itself; equality will supply the optimal protocol, including its saturated part.
+\leaf
+
+\sub{Quantum entropy production and the KMB--SLD difference}{kmb}
+Consider instantaneous thermal jump pairs $r\Dcal_V+r\ee^{-\omega}\Dcal_{V^\dagger}$ with $[H,V]=-\omega V$, where here $\Dcal_Vp=VpV^\dagger-\{V^\dagger V,p\}/2$. A commutator generated by a Hamiltonian commuting with $H$ contributes zero to $\sigma$ by cyclicity. In an eigenbasis of $p$, the term $-\Tr(\dot p\log p)$ from a pair is
+\[
+ r\sum_{ij}|V_{ij}|^2(p_j-\ee^{-\omega}p_i)\log(p_j/p_i).
+\]
+Since $V^\dagger HV=V^\dagger V(H-\omega)$ and $[H,V^\dagger V]=0$, the term $-\Tr H\dot p$ adds the same sum with $\omega$ replacing the logarithm. Thus each summand has the sign of $(x-y)\log(x/y)$ with $x=p_j$, $y=\ee^{-\omega}p_i$, proving $\sigma\ge0$ without assuming $[p,H]=0$. This argument is for thermal pairs, not arbitrary Lindblad generators.
+
+In an eigenbasis of $\pi$ with eigenvalues $p_i$, $K_\pi$ multiplies entry $ij$ by $\Lambda(p_i,p_j)$. Differentiation of
+\[
+ \log X=\int_0^\infty[(1+t)^{-1}I-(X+tI)^{-1}]\dd t
+\]
+gives the reciprocal multiplier for $d\log\pi$ by partial fractions. Indeed the divided difference is $\int_0^\infty[(p_i+t)(p_j+t)]^{-1}\dd t=1/\Lambda(p_i,p_j)$. The first variation of $D(\rho\Vert\pi)$ in a trace-zero direction $v$ is $\ip{\log\rho-\log\pi}{v}$. At $\rho=\pi$ it vanishes; the second variation is $(v,v)_\pi$. Thus $G$ in \eqref{metric} is the relative-entropy Hessian, the Kubo--Mori--Bogoliubov (KMB) metric. With $\Omega=U^\dagger dU$ for the moving basis, $d\pi_{ij}=(p_j-p_i)\Omega_{ij}$ off the diagonal, so
+\begin{equation}\label{kmbformula}
+ G=\sum_i\frac{dp_i^2}{p_i}+2\sum_{i<j}(p_i-p_j)\log(p_i/p_j)|\Omega_{ij}|^2 .
+\end{equation}
+The symmetric logarithmic derivative (SLD) solves $d\pi=(\pi S+S\pi)/2$; its information $\Tr\pi S^2$ uses the arithmetic in place of the logarithmic mean. Integrating $p_i^a p_j^{1-a}\le ap_i+(1-a)p_j$ shows SLD information is no larger, strictly smaller for rotation of unequal levels. Neither is the eigenvalue Fisher term alone. An independent coherence plane with damping $\Gamma$ and precession $\omega_c$ multiplies its KMB weight in $g$ by $\int_0^\infty\ee^{-\Gamma t}\cos(\omega_ct)\dd t=\Gamma/(\Gamma^2+\omega_c^2)$.
+
+\lead{A finite rotation.}
+Take $H=-d\,\mathbf n\cdot\boldsymbol\sigma/2$ with Pauli matrices $\boldsymbol\sigma$ and $m=\tanh(d/2)$. In the Bloch representation $p=(I+\mathbf r\cdot\boldsymbol\sigma)/2$, the identity $(\mathbf a\cdot\boldsymbol\sigma)(\mathbf b\cdot\boldsymbol\sigma)=(\mathbf a\cdot\mathbf b)I+i(\mathbf a\times\mathbf b)\cdot\boldsymbol\sigma$ gives $\ip{\boldsymbol\sigma}p=\mathbf r$. Exponentiating the field using $(\mathbf n\cdot\boldsymbol\sigma)^2=I$ gives the equilibrium vector $m\mathbf n$ for unit $\mathbf n$.
+
+Rotate the field from $\mathbf z$ to an axis $\mathbf n$ at angle $\theta$, hold and return. Under reset $\Gamma(\pi\Tr p-p)$ and precession the Bloch vector is $m[\mathbf n+\ee^{-\Gamma t}\mathsf R_{\mathbf n}(\omega_ct)(\mathbf z-\mathbf n)]$: subtract the stationary vector and solve the damped rotation. Dot its change with $d(\mathbf n-\mathbf z)/2$. The parallel and transverse squared lengths of $\mathbf z-\mathbf n$ are $(1-\cos\theta)^2$ and $\sin^2\theta$, giving
+\begin{equation}\label{quench}
+ W=\frac{dm}{2}\big\{2(1-\cos\theta)-\ee^{-\Gamma t}[(1-\cos\theta)^2+\sin^2\theta\cos(\omega_ct)]\big\}.
+\end{equation}
+This is work for one pulse. It becomes an optimum only after a reachability argument.
+\leaf
+
+\sect{When geometry suffices}{positive}
+\sub{A quantitative slow-driving statement}{slow}
+Use $s=t/\tau\in[0,1]$ and primes for $s$ derivatives. The smooth reference is now the actual outward control, with no initial quench. Write $\norm z_s^2=(z,z)_{\pi_s}$. On trace-zero vectors suppose
+\[
+ (z,A_s z)_{\pi_s}\ge\gamma\norm z_s^2,\qquad
+ |\partial_s(z,z)_{\pi_s}|\le b\norm z_s^2\quad\text{for fixed }z .
+\]
+Classically $b=\sup|\partial_s\log\pi_s|$ suffices. The first hypothesis is coercivity in the instantaneous norm, stronger than a spectral assertion for a nonnormal operator. Put
+\[
+ a=A_s^{-1}\pi_s',\quad a_0=\norm{a(0)}_0,\quad a_1=\sup_s\norm{a'}_s,\quad
+ P_1=\sup_s\norm{\pi_s'}_s,\quad \mu=\tau\gamma-b/2 .
+\]
+Assume finite constants and the differentiability needed below, in a common operator domain or for energy solutions if the state space is continuous.
+\begin{theorem}[Outward work]\label{slowthm}
+For $\mu>0$ and a thermal start,
+\begin{equation}\label{slowbound}
+ \left|W_o-\Delta F-\frac1\tau\int_0^1|\lambda'|_g^2\dd s\right|
+ \le\frac{P_1(a_0+a_1)}{\tau\mu} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Insert $p-\pi=-a/\tau+r$ into $p'=-\tau A_s(p-\pi)$ to get
+\[
+ r'=-\tau A_sr+a'/\tau,\qquad r(0)=a(0)/\tau .
+\]
+Differentiating $\norm r_s^2$ and using both hypotheses gives $\frac d{ds}\norm r_s\le-\mu\norm r_s+a_1/\tau$ (right upper derivative at zero). Integration yields $\norm r_s\le\ee^{-\mu s}a_0/\tau+a_1/(\tau\mu)$. In the Gibbs identity $\log\pi=-H+F I$, pair the derivative with $\pi$: $\ip{K_\pi^{-1}\pi'}\pi=\Tr\pi'=0$, hence $F'=\ip{H'}\pi$. Pairing instead with $p-\pi$ gives
+\[
+ W_o-\Delta F=-\int_0^1(p-\pi,\pi')_\pi\dd s
+ =\frac1\tau\int_0^1|\lambda'|_g^2\dd s-\int_0^1(r,\pi')_\pi\dd s .
+\]
+Apply Cauchy--Schwarz pointwise and integrate the initial exponential. In particular its contribution is of second order in inverse time, despite a first-order initial mismatch in the expansion.
+\end{proof}
+Subtracting the two ledgers gives the \emph{exact} cyclic version
+\begin{equation}\label{slowcycle}
+ W=B(e)+I_\tau+\frac1\tau\int_0^1|\lambda'|_g^2\dd s
+ -D(p_\tau\Vert\pi_f)-\int_0^1(r,\pi')_\pi\dd s .
+\end{equation}
+The lag KL is subtracted because the neutral endpoint KL has already been paid. A soft mode can invalidate the estimate through $\mu$ or through $a$ and $a'$. A change of conditional equilibrium at the endpoint can leave a nonzero $I_\tau$ even in the slow limit.
+\leaf
+
+\subsubsection*{Recovering an exactly matched bit}
+In a compact finite-dimensional full-rank family, suppose the terminal equilibrium has the neutral conditional states and no inter-bit coherence. Uniform boundedness of $a$ and the remainder give $p_\tau-\pi_f=O(\tau^{-1})$. Then $I_\tau$ and $D(p_\tau\Vert\pi_f)$ are $O(\tau^{-2})$: each is nonnegative, vanishes at $\pi_f$, and has bounded Hessian there. For $I_\tau$ this also follows by Taylor expansion of $D(p\Vert\pi_0)-B(\ip Pp)$.
+
+Suppose a smooth path family depending on a parameter $v$ has amplitude slack, and its equilibrium terminal error crosses the target transversally at $v_e$. At $v_e\pm C/\tau$ the equilibrium shifts dominate the uniform $O(\tau^{-1})$ state error for sufficiently large fixed $C$. Continuity of the evolution supplies a path giving precisely $e$, changing the energy integral by only $O(\tau^{-1})$. If the reference at $v_e$ is a constant-speed shortest path this gives $W\le W_g+O(\tau^{-2})$. Conversely, in any comparison class with the same uniform estimates and terminal equilibrium distance $O(\tau^{-1})$ to the target surface \emph{within the control set}, the triangle inequality gives $\ell_g\ge\Lcal_U-O(\tau^{-1})$. Since $\int_0^1|\lambda'|_g^2\dd s\ge\ell_g^2$, \eqref{slowcycle} proves the reverse bound to this order. The result concerns that regular class, not all BV controls.
+
+\sub{Exact reconstruction by affine closure}{affine}
+\begin{theorem}[Closure at arbitrary speed]\label{closure}
+On a star-shaped coordinate domain suppose $\pi_u=\pi_0+Vu$ with independent columns of $V$, and $L_uV=-VR(u)$ with $R(u)$ invertible. Assume unique evolution and a known bit readout on this affine space. Starting at $z=0$, let $H^{\rm resp}_{ij}=(V_i,A^{-1}V_j)_\pi$. Then
+\begin{equation}\label{aff}
+\begin{gathered}
+ p=\pi_0+Vz,\qquad \dot z=R(u)(u-z),\qquad H^{\rm resp}=G R^{-1},\\
+ g=\sym H^{\rm resp},\qquad W=\int_0^\tau\dot z^T\left[\int_0^1 G(au)u\dd a\right]\dd t .
+\end{gathered}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Stationarity gives $L_u(\pi_0+Vz)=L_uV(z-u)$. Uniqueness proves the state equation even if the affine state coordinate leaves the control domain. Applying $A^{-1}$ to $V$ gives $VR^{-1}$. Finally integrate $\partial_a\log\pi_{au}=K_{\pi_{au}}^{-1}Vu$ along the radial segment and pair with $V\dot z$ in \eqref{work}.
+\end{proof}
+In one dimension, when the measured mode is the tangent with rate $\gamma$, $G=\gamma g$. Given this coordinate and the logical calibration, $g$ and $\gamma$ recover all admissible responses and therefore the infimum. They do not assert that the infimum equals \eqref{bench}. In more dimensions a rate list need not specify $R$; an antisymmetric response is also lost upon symmetrizing. To recover heat one additionally needs $\ip{H_0}{V_i}$ for each column.
+
+\lead{Which data close the equations?}
+In the self-adjoint case $H^{\rm resp}=g$, so measuring $G$ and $g$ as matrices in the same coordinates gives $R=g^{-1}G$. Alternatively, measuring the full action of $R$ gives $G=gR$. This distinction matters even with two independent controls: a list of eigenvalues does not say which linear combination of controls excites the slower mode.
+\leaf
+
+\sub{An if and only if test for all finite pulse sequences}{words}
+For a finite reversible chain let $S_u(t)=\ee^{tL_u}=\sum_r\ee^{-rt}\Pi_{u,r}$, including $r=0$ and grouping equal rates into a single projection. This expansion follows by conjugating $L_u$ with the square root of the equilibrium weights to a real symmetric matrix. A prefix of $m$ holds produces $p=S_{u_m}(t_m)\cdots S_{u_1}(t_1)\pi_0$. Appending a hold $(u,t)$ changes the work, in both cases including return to neutral, by
+\begin{equation}\label{increment}
+  \ip{R_u}{(S_u(t)-I)p}
+  =\sum_{r>0}(\ee^{-rt}-1)\ip{R_u}{\Pi_{u,r}p} .
+\end{equation}
+This follows from \eqref{work}; the imagined intermediate return and immediate new switch cancel at fixed state.
+
+\begin{theorem}[Ordered projection test]\label{wordthm}
+Two finite reversible models with the same control labels agree on terminal bit and cyclic work for every finite pulse sequence of arbitrary positive durations if and only if the following numbers agree for all words and rate choices:
+\begin{equation}\label{ordered}
+ \ip P{D_m\pi_0},\qquad \ip{R_u}{\Pi_{u,r}D_m\pi_0}\quad(r>0),\qquad
+ D_m=\Pi_{u_m,r_m}\cdots\Pi_{u_1,r_1} .
+\end{equation}
+Use the union of the models' rates at each control, setting absent projections to zero. The empty word has $D_0=I$.
+\end{theorem}
+\begin{proof}
+For sufficiency expand every hold and add the increments \eqref{increment}. For necessity, equal bit outputs give equal finite sums of products of exponentials. In one variable, exponentials of distinct rates are independent: multiply by the exponential of the smallest rate and let the time tend to infinity, then remove its coefficient and repeat. Apply this successively in all prefix times. The bit coefficients in \eqref{ordered} must agree. Subtract prefix work from extended work. The functions $\ee^{-rt}-1$ for $r>0$ are independent by the same argument with a constant included. First separate the last duration, then all prefix durations. This recovers exactly the second set of coefficients.
+\end{proof}
+\lead{Why agreement at each setting is insufficient.}
+Take a bit and a hidden binary coordinate, initially uniform. At each of two settings reset the product distribution at rate one to means $(.28,.80)$ and $(.10,.68)$, respectively, using $0,1$ labels. Flipping the hidden label at both settings is a global permutation; every contraction in \eqref{ordered} is unchanged. Flip it only at the second. Each individual pulse still agrees because the initial law is invariant. After a first hold of length $a$, however, the hidden mean is $.5+.30(1-\ee^{-a})$. Changing the sign of the second log odds alters the two-pulse work by magnitude
+\[
+ .60(1-\ee^{-a})(1-\ee^{-b})\log(.68/.32)
+\]
+for second duration $b$, leaving the bit unchanged. The test concerns \emph{all} responses. It is sufficient, not necessary, for equality of a single optimized value. A list of rates contains no ordered products.
+\leaf
+
+\sect{Static chords and purely dynamical contrasts}{jumps}
+\noindent A useful way to compare infima is to choose a logical target on the reachable frontier. The constraint then identifies the control without variational assumptions. Throughout this section $s$ denotes the control, not rescaled time; $t$ is measured in units in which the visible leading rate is one.
+
+\sub{An exactly soluble reflecting double well}{diff}
+On $0\le y\le1$ put $\varphi=-\cos(\pi y)$, $p_s=1+s\varphi$, $|s|\le a\le1/4$. Choose reflecting diffusivity $p_s/\pi^2$ so the forward operator is
+\[
+ L_sf=\pi^{-2}\partial_y[p_s^2\partial_y(f/p_s)] .
+\]
+This is a smooth double well in the physical coordinate
+\[
+ x(y)=\int_{1/2}^y\frac{dv}{w(v)},\quad w(y)=1-\tfrac12\cos(4\pi y),\quad
+ \pi_s(x(y))=w(y)p_s(y),\quad D_s^x=\frac{p_s}{\pi^2 w^2} .
+\]
+Conservation of probability and flux gives the transformed coefficients. With $z=\cos\pi y$ the density is $(1/2+4z^2-4z^4)(1-sz)$. Its derivative in $z$ has signs $+,-,+,-$ at $-1,-1/2,1/2,1$. A polynomial of degree at most four with three sign changes has exactly one simple root in each of those intervals and no other interior root. Thus the potential has two minima. This variable mobility is not the constant diffusivity of \secref{trap}.
+
+\lead{Gap proof.}
+Direct substitution gives $L_s\varphi=-\varphi$. For any zero-mass $f=p_sh$ write $C(y)=\int_0^y f$ and $C_0=\sin\pi y$. Then $-(C_0'/p_s)'=\pi^2 C_0/p_s^2$. Expanding a square and integrating by parts gives
+\[
+ \int\frac{C'^2}{p_s}-\pi^2\int\frac{C^2}{p_s^2}
+ =\int\frac{C_0^2}{p_s}\left[(C/C_0)'\right]^2\ge0 .
+\]
+First use smooth compactly supported $C$. The left side is continuous in $H^1_0$ since $p_s$ is bounded above and away from zero, so the inequality extends by closure to our primitive, which has zero traces. Now $\int p_sh^2=-\int h'C\le(\int p_s^2h'^2\int C^2/p_s^2)^{1/2}$. Substitution yields $\int p_sh^2\le\pi^{-2}\int p_s^2 h'^2$, proving gap one by the energy inequality and the mode attaining equality.
+
+\lead{The measured data.}
+For wrong region $x<0$ one finds
+\begin{equation}\label{Fdef}
+ q(s)=\tfrac12-s/\pi,\qquad G=g=F(s)=\int_0^1\frac{\varphi^2}{p_s}\dd y
+ =\frac{1}{r(1+r)},\qquad r=\sqrt{1-s^2} .
+\end{equation}
+Indeed $v=\tan(\pi y/2)$ gives $\int_0^1p_s^{-1}\dd y=1/r$ and division gives \eqref{Fdef}. The kernel is $F(s)\ee^{-t}$. For every control the state stays $1+m\varphi$ with $\dot m=s-m$, by \secref{affine}.
+
+\lead{A check without closure.}
+On $n$ equal cells use face conductances $n p_s(i/n)^2/\pi^2$ and midpoint equilibrium masses $p_s((i-1/2)/n)/n$. Propagating all modes successively at $(s,t)=(.25,.82),(-.16,.31),(.22,1.2)$, the maximum of gap error, mass-vector one-norm error and bit error is $3.57\cdot10^{-4},8.92\cdot10^{-5},2.23\cdot10^{-5}$ at $n=48,96,192$. The refinement checks the flux equation independently of the exact mode.
+\leaf
+
+\sub{Matching the full score kernel with eight states}{eight}
+Take three signs $(X,H_1,H_2)$, with $X=1$ wrong, independent at equilibrium $P_s$. The error is $q=1/2-cs$; the hidden means are $\sin\theta_i$, where
+\[
+ c=1/\pi,\; b=\arctan3,\quad h(s)=\sqrt{\tfrac12\left(F(s)-\frac4{\pi^2-4s^2}\right)},\;
+ d(s)=\int_0^s h(v)\dd v,\quad \theta_{1,2}=\pm b+d(s).
+\]
+Explicitly $P_s(X,H_1,H_2)=\tfrac14[1/2+(q-1/2)X]\prod_{i=1}^2(1+H_i\sin\theta_i)$. Let $Z_i=(H_i-\sin\theta_i)/\cos\theta_i$, $E=(Z_1-Z_2)/\sqrt2$, $U_h=Z_1 Z_2$, and $A_\alpha=E\cos\alpha+U_h\sin\alpha$, $0\le\alpha\le\pi/2$. For a function $A$, $P_s A$ denotes entrywise multiplication. Define the column generator
+\begin{equation}\label{rankone}
+ L_{s,\alpha}p=P_s\one^Tp-p-\kappa(P_s A_\alpha)(A_\alpha^Tp),\qquad \kappa=1/5000 .
+\end{equation}
+To check positivity put $z=s^2$. On $[0,1/16]$ the derivative $F_z=(1+2r)/(2r^3(1+r)^2)$ lies in $[.375,.43]$, and $(4/(\pi^2-4z))_z\in[.16,.18]$. Thus $.21<h<.24$ by the endpoints and $0<h_z<1/3$. It follows that $|d|<.06$, $|Z_i|<8$, and $|A_\alpha|^2\le E^2+U_h^2\le128+4096<5000$. Off-diagonal rates $P_s(i)(1-\kappa A_i A_j)$ are positive and satisfy detailed balance.
+
+Independence makes $E,U_h$ orthonormal and centered, orthogonal to the bit and to the score
+\[
+ f_s=\partial_s\log P_s=-c\frac{\one_{X=1}-q}{q(1-q)}+h(s)(Z_1+Z_2) .
+\]
+Consequently column sums vanish, $L_{s,\alpha}P_s=0$, and the nonzero rates are $1$ six times and $1+\kappa$ once: on the zero-mass space the last outer product in \eqref{rankone} is an idempotent. The score is entirely in rate one. Its kernel is $[c^2/(q(1-q))+2h^2]\ee^{-t}=F(s)\ee^{-t}$ at \emph{every} $s$, and even away from equilibrium the error is $1/2-cm$ with the same $\dot m=s-m$ as for the diffusion. These matches do not identify the two microscopic Gibbs families.
+
+For example, the logical evolution follows just by multiplying \eqref{rankone} on the left by the wrong-state indicator. The perturbation drops out for \emph{any} incoming law, whereas the relaxation of an observable correlated with $A_\alpha$ depends on its incoming projection. This is why logical closure alone does not imply closure of the work. Taking energies $-\log P_s$ gives a bounded thermal drive, with no freedom to hold either hidden sign fixed.
+
+\begin{lemma}[Frontier uniqueness]\label{frontier}
+For $m(0)=0$, $\dot m=s-m$ and $s\le a$, the target $e_a=1/2-ca(1-\ee^{-t})$, $c>0$, forces $s=a$ almost everywhere.
+\end{lemma}
+\begin{proof}
+The shortfall $a(1-\ee^{-t})-m(t)=\int_0^t\ee^{v-t}(a-s(v))\dd v$ is the integral of a nonnegative function with strictly positive weight. It vanishes exactly at full amplitude almost everywhere.
+\end{proof}
+Hence rapid application, a constant hold, and rapid return minimize work, irrespective of any number of allowed switches. Changes at isolated instants do not change \eqref{work}.
+\leaf
+
+\sub{A fourth-order signal that is entirely static}{chord}
+Write $\J(p,q)=D(p\Vert q)+D(q\Vert p)$ for the Jeffreys divergence, the pairing of a finite state difference and its log difference. We call it the \emph{chord} to distinguish it from the local metric. For the target of Lemma~\ref{frontier}, \eqref{aff} gives
+\[
+ W_D^*=(1-\ee^{-t})a\int_0^a F(s)\dd s=(1-\ee^{-t})(1-\sqrt{1-a^2}).
+\]
+The factor after $1-\ee^{-t}$ is exactly $\J(p_a,p_0)$ by affinity. Take the jump model with $A=U_h$, called U. At the terminal setting $R=\log(P_a/P_0)$ is a sum of single-coordinate functions. Its projection on $P_aU_h$ is zero. The rank-one term therefore has no effect on the work \eqref{work}, so $W_U^*=(1-\ee^{-t})\J(P_a,P_0)$.
+
+\begin{proposition}For $0<a\le1/4$, $t>0$, $W_U^*>W_D^*$, and
+\begin{equation}\label{fourth}
+ W_U^*-W_D^*=(1-\ee^{-t})\left[\tfrac32 h(0)^4 a^4+O(a^6)\right].
+\end{equation}
+\end{proposition}
+\begin{proof}
+The logical contribution to the jump chord is $a\int_0^a c^2/[q(1-q)]\dd s$ since $q$ is affine. After subtracting it, each hidden sign contributes, with $d=d(a)$,
+\[
+ J_\pm=\int_0^d f(x)\dd x\int_0^d\frac{dx}{f(x)},\qquad f(x)=\cos(\pm b+x).
+\]
+This is the change of the mean times the change of its inverse hyperbolic tangent. The corresponding diffusion contribution per sign is $a\int_0^a h^2$. Symmetrize both products over the triangle $x<y$:
+\begin{align*}
+ J_\pm-d^2&=2\int_{0<x<y<d}\![\cosh(\log f(x)-\log f(y))-1]\dd x\dd y
+ \ge 2.4^2 d^4/12,\\
+ a\int_0^a h^2-d^2&=\int_{0<x<y<a}\![h(y)-h(x)]^2\dd x\dd y\le \tfrac19\,\tfrac4{45}a^6 .
+\end{align*}
+For the first bound $|(\log f)'|\ge\tan(b-.06)>2.4$ with fixed sign; for the second use $|h(y)-h(x)|\le(y^2-x^2)/3$. Since $d>.21a$ and $2.4^2(.21)^4/12>4/(45\cdot9\cdot16)$ the difference is positive. Taylor expansion gives $\tan^2 b\,d^4/12$ for the leading term of each first integral. Their sum is even by reflection, and $d=h(0)a+O(a^3)$.
+\end{proof}
+For $t=1,a=.25$, the two costs are $.020072459544$ and $.020080131772$. Their difference is exactly the chord mismatch times $1-\ee^{-t}$, not evidence of a jump penalty. Nor is fourth order universal: for $P_{s+v}=P_s(1+y)$ expand $(2+y)\log(1+y)$ and use $\E_s y=0$. The forward-minus-reverse KL, with $P_{s+v}$ first in the forward KL, is $v^3\E_s f_s^3/6+O(v^4)$.
+
+\lead{What must change in a dynamical example?}
+For an affine family along a line, the chord between $0$ and $a$ is fixed by $a\int_0^a G(s)\dd s$ as in \eqref{aff}. If the full difference of states relaxes at one common rate as well, the single-hold cost cannot split. We keep the bit response simple but arrange that a finite state displacement has components outside the tangent tested by the force.
+\leaf
+
+\sub{A1: smooth common space, different jump sizes}{circle}
+Use $[0,1]\times S^1$, $0\le s\le1$, independent component generators and additive energies. In the first coordinate use $p_{s/4}$ of \secref{diff}: D diffuses, J redraws from this marginal at rate one. Both obey $\dot m=s/4-m$. In the second, with base measure $dx/(2\pi)$ and $b=.6s$, freeze the coordinate change
+\[
+ \ee^{iy}=\frac{\ee^{ix}+b}{1+b\ee^{ix}},\qquad \pi_b(x)=\frac{dy}{dx}=\frac{1-b^2}{1+2b\cos x+b^2} .
+\]
+D uses $\partial_y^2$ in the frozen coordinate (diffusivity $\pi_b^{-2}$ in $x$). J uses Poisson events of rate $(1-\ee^{-h})^{-1}$, each drawing a new angle from the heat kernel $\exp(h\partial_y^2)$, $h>0$. That kernel is a centered Gaussian increment of variance $2h$ wrapped around the circle, hence positive and symmetric. J is pure jump. The state does not move when the coordinate chart changes; all work is computed at fixed physical $x$.
+
+The Gibbs densities and hence \emph{all} chords coincide. Acting on Fourier harmonics gives rates $d_n=n^2$ and $j_n=(1-\ee^{-hn^2})/(1-\ee^{-h})$. Both gaps are one. Differentiating at fixed $x$ gives $\partial_b\log\pi_b=-2\cos y/(1-b^2)$, entirely first harmonic. Thus both score kernels are $G(s)\ee^{-t}$, with
+\[
+ g=G=F(s/4)/16+2(.6)^2/(1-b^2)^2 .
+\]
+The target $e=1/2-(1-\ee^{-t})/(4\pi)$ forces $s=1$ almost everywhere. The first-coordinate law, including its response to the return, agrees because the two generators coincide on the affine span of the initial state and its tangent. Invert the circle map as $\ee^{ix}=(\ee^{iy}-b)/(1-b\ee^{iy})$. In the \emph{new} angular coordinate the old-to-new density ratio is $dx/dy$. By the geometric and logarithmic series,
+\[
+ r=\frac{1-b^2}{1-2b\cos y+b^2}=1+2\sum_{n\ge1}b^n\cos(ny),\qquad
+ \log r=\text{const}+2\sum_{n\ge1}\frac{b^n}{n}\cos(ny) .
+\]
+During a hold each harmonic decays separately. Pairing $r-S_t r$ with $\log r$ gives $2\sum_{n\ge1}b^{2n}(1-\ee^{-v_nt})/n$ at rates $v_n$. Subtracting yields
+\begin{equation*}\tag{A1}\label{aone}
+ \boxed{W_D^*-W_J^*=2\sum_{n\ge2}\frac{b^{2n}}n(\ee^{-j_nt}-\ee^{-n^2t})>0 .}
+\end{equation*}
+Indeed $j_n=\sum_{k=0}^{n^2-1}\ee^{-hk}<n^2$ for $n\ge2$. Both angular chords are $-2\log(1-b^2)$. At $h=t=1$ the angular works are $.625323461$ and $.591440733$, plus the common $.020072460$ from the bit coordinate. The difference is $+.033882729$; it tends to zero as $h\downarrow0$ by summable domination with static data, friction and gap fixed. For a direct numerical check, stopping either work sum after harmonic $N$ loses at most
+\[
+ 2\sum_{n>N}b^{2n}/n\le \frac{2b^{2N+2}}{(N+1)(1-b^2)}<7.2\cdot10^{-11}\quad(N=20).
+\]
+\leaf
+
+\subsubsection*{The jump moment behind A1}
+Let $\nu(dz)$ be the symmetric angular increment rate in $y$. Then $\int(1-\cos z)\dd\nu=1$. The double-angle identity yields
+\[
+ 4-j_2=2\int (1-\cos z)^2\dd\nu .
+\]
+This is half the fourth moment rate of the Euclidean chord length on the unit circle. It controls the first changed harmonic: \eqref{aone} starts with $b^4(\ee^{-j_2t}-\ee^{-4t})$. At the instant after the quench one can also compare the actions directly. Put $r_+=r(y+z)$, $a=\tfrac12\log(r/r_+)$ and $dM=dy\,\nu(dz)/(2\pi)$. Then
+\begin{align*}
+ \sigma_D&=\int\frac{(\partial_y r)^2}{r}\frac{dy}{2\pi}=\frac{2b^2}{(1-b^2)^2}
+ =\tfrac14\int(r-r_+)^2(1/r+1/r_+)\dd M,\\
+ \sigma_J&=\int(r-r_+)a\dd M=2\int\sqrt{rr_+}\,a\sinh a\dd M .
+\end{align*}
+For the first equality integrate by parts against $\log r$ and sum $2\sum n b^{2n}$. To verify the finite-increment representation, multiply the Fourier series to obtain $\langle r^2\rangle=(1+b^2)/(1-b^2)$ and $\langle r^2\cos y\rangle=2b/(1-b^2)$, averaging over uniform $y$. Thus $\langle r^2/r_+\rangle=1+4b^2(1-\cos z)/(1-b^2)^2$; symmetrize and use the first-rate normalization. The jump formula counts each oriented pair with weight one half. It follows that
+\[
+ \sigma_D-\sigma_J=\tfrac12\int(r-r_+)[\sinh(2a)-2a]\dd M>0 .
+\]
+This is the initial slope of the angular work difference, not a quantity to multiply by the hold time. Equation~\eqref{aone} supplied the finite-time result.
+
+\sub{A2: continuous paths versus a 24-state chain}{star}
+A nonatomic space cannot be put in pointwise probability-preserving bijection with a finite set. We instead give a control-independent uniform lift of a chain whose equilibrium is \emph{exactly} that of a diffusion on a metric star. There is no small-cell approximation. This continuous-path model has a vertex, unlike the smooth model in A1.
+
+Take eight unit rays $l=(X,i)$ with $X=0,1$ ($1$ wrong), $i=0,1,2,3$, radial coordinate $z\in[0,1]$. At $s\in[0,1]$ set
+\begin{equation}\label{rays}
+ \begin{gathered}
+ B_i=(-4,8,-5,1)_i,\quad d_i=s+(1-s)2^i,\quad q_s=1/2+(q_1-1/2)s,\\
+ p_s(l)=q_s^X(1-q_s)^{1-X}\frac{|B_i|d_i^2}{\sum_j|B_j|d_j^2} .
+ \end{gathered}
+\end{equation}
+The equilibrium is $p_s(l)\dd z$, the energy $-\log p_s(l)$. We will choose $q_1$ once, simultaneously with the chain's three radial weights.
+\leaf
+
+\subsubsection*{Survival of the initial ray and a three-rate match}
+The backward generator on each ray is $(4/\pi^2)\partial_z^2$ with reflection at $1$, continuous test functions at the center, and $\sum_l p_s(l) f_l'(0)=0$. Integration by parts gives the symmetric energy $(4/\pi^2)\sum_l p_s(l)\int |f_l'|^2$. One realization takes reflecting Brownian radius, marking each excursion from zero independently with law $p_s$ at its departure. A change of ray occurs only through the common center. The uniform radius remains uniform. Equivalently, forward ray densities sum to one and solve the heat equation with center values $p_{s(t)}(l)$, as follows by integrating the backward equation by parts.
+
+Common radial modes are Neumann at both ends, with rates $4n^2$. Ray contrasts vanish at the center, with Neumann outer condition. Their orthonormal radial modes are $\sqrt2\sin((2n+1)\pi z/2)$, rates $r_n=(2n+1)^2$. For completeness the mixed modes follow by odd reflection at $0$ and even reflection at $1$: the resulting period-four extension has only odd sine harmonics. They span that symmetry sector since the averages of Fourier partial sums converge in squared mean. Indeed the averaging kernel in angle coordinates is $|\sum_{k=0}^{N-1}\ee^{ikx}|^2/N$; it has unit normalized mass and vanishing mass outside each neighborhood of zero by the geometric sum. Approximation by continuous functions gives the squared-mean assertion. Expanding the constant radial profile gives its mean survival
+\[
+ H(v)=\sum_{n\ge0}\frac{8}{\pi^2r_n}\ee^{-r_n v},\qquad
+ \int_0^\infty H(v)\dd v=\pi^2/12 .
+\]
+Indeed the coefficients are squared integrals of the modes; integrating the killed heat equation in time gives $-4m''/\pi^2=1$, $m(0)=m'(1)=0$, whose solution averages to $\pi^2/12$. The gap is one, the force kernel $G(s)H(v)$, where $G=\sum_l(p_s')^2/p_s$. Under general driving the label law at $t$ is
+\[
+ H(t)p_0+\int_0^t[-H'(t-v)]p_{s(v)}\dd v .
+\]
+For a step the new boundary value propagates into the mean with factor $1-H$. Superpose steps and integrate by parts to get the formula; the positive kernel is integrable with total mass $1-H(t)$, so bounded step approximation extends it to BV controls.
+
+Fix $t=\log10$, $q_1=(.1-H(t)/2)/(1-H(t))=.064717314\ldots$ and $\rho=(1,9,81)$. Choose positive weights $w_n$, $n=1,2,3$, by
+\begin{equation}\label{weights}
+ \sum w_n=1,\qquad \sum w_n/\rho_n=\pi^2/12,\qquad \sum w_n\ee^{-\rho_nt}=H(t).
+\end{equation}
+They are approximately $(.81056947,.09678402,.09264651)$. For explicit bounds eliminate $w_3$; the last two rows become $(80w_1+8w_2)=81\pi^2/12-1$ and $(.1-10^{-81})w_1+(10^{-9}-10^{-81})w_2=H(t)-10^{-81}$. The first two terms of $H(t)$ have remainder at most $10^{-25}$ since the weights sum to one. Substitution with $3.14159265<\pi<3.14159266$ bounds the weights in $(.810,.811),(.096,.097),(.092,.093)$.
+
+Partition each ray into lengths $w_n$. The chain equilibrium $w_np_s(l)$ lifted uniformly within each cell is the common equilibrium. All likelihood ratios are constant within a ray; the chain energy adds only a fixed $-\log w_n$, invisible to cyclic work.
+\leaf
+
+\subsubsection*{A perturbation invisible to the score}
+At rate one redraw both indices from equilibrium and, at rate $\rho_n-1$, keep $n$ but redraw $l$ from $p_s$. To the first block alone add $-\kappa(p_s A)A^T$, with $A_l=\sgn(B_i)/d_i$ and $\kappa=1/2$. Explicitly, for a state column with blocks $a_n$, masses $m_n=\one^Ta_n$, and total mass $m=\sum m_n$, the generator is
+\[
+ (L_s a)_n=w_np_s m-a_n+(\rho_n-1)(p_s m_n-a_n)
+ -\one_{n=1}\kappa(p_s A)(A^Ta_n) .
+\]
+Write $P_B(x)=\sum B_ix^i=(x-1)(x-2)^2$. The identities $P_B(1)=P_B(2)=0$ imply $\sum p_s A=0$ and $\sum p_s' A=0$ by summing $B_i d_i$ and $B_i d_i'$ respectively. The bit is also orthogonal. Since $|A|\le1$ and $w_1>\kappa$, off-diagonal rates stay positive. The block preserves column sums and detailed balance. Block masses relax at rate one; centered label modes in each block decay at $\rho_n$, except for the first-block direction $p_s A$, whose rate increases by $\kappa\E_{p_s} A^2$. The gap stays one. The force kernel is $G(s)\sum w_n\ee^{-\rho_n v}$, matching the diffusion in integral by \eqref{weights}, not at all delays.
+
+Summing over a block gives $\dot m_n=w_n m-m_n$. Starting at neutrality, block masses therefore stay $w_n$. Pairing the displayed generator with the wrong-bit indicator and dividing by $w_n$ gives the conditional errors $\dot e_n=\rho_n(q_s-e_n)$. Each convolution is strictly positive in the input weights, as is $-H'$ for D. By \eqref{weights}, both models attain $.1$ at the chosen duration under $s=1$, and no other control up to null sets can do so. If desired, the lifted chain lands uniformly in the destination cell and refreshes within the present cell at rate one. Functions of zero cell mean decay at one plus the cell exit rate, changing neither gap nor work.
+
+\lead{The cost at fixed error.}
+At the terminal control put $p=p_1$, $r_l=p_0(l)/p(l)$, $L_l=\log r_l$ and $v=pA$. Since $A^2=1$ there, the label transition matrices averaged over an initially uniform radius or over the old block masses are
+\[
+ K_D=H(t)I+(1-H(t))p\one^T,\qquad K_J=K_D-\delta vA^T,
+ \quad\delta=w_1(\ee^{-t}-\ee^{-(1+\kappa)t}) .
+\]
+Indeed without the perturbation each centered block gets its own exponential, averaging to $H(t)$. Exponentiating the perturbed one-dimensional projection changes only the indicated coefficient. Work is $L^T(I-K)p_0$. Hence $W_D^*=(1-H(t))\J(p_0,p)$, and
+\begin{equation*}\tag{A2}\label{atwo}
+ \boxed{W_D^*-W_J^*=-\delta(v^Tr)(v^TL)=-\delta\,\frac1{15}\frac{\log4}{18}<0 .}
+\end{equation*}
+To evaluate the factors, let $b_s(X)=q_s^X(1-q_s)^{1-X}$. The hidden normalizers in \eqref{rays} are $180$ and $18$, so $r_{X,i}=[b_0(X)/b_1(X)]4^i/10$ and $v_{X,i}=b_1(X) B_i/18$. Summing over $X$ gives $v^Tr=P_B(4)/180$. In $v^TL$ all hidden-index independent terms vanish by $P_B(1)=0$, leaving $P_B'(1)\log4/18$.
+
+The common chord is $2.502646271$; the works are $2.299789405$ and $2.300073977$. In the D-minus-J convention the difference is $-0.000284572806$, opposite to A1. Removing only the discrete perturbation removes the entire difference.
+\leaf
+
+\subsubsection*{Exact cancellation of the quadratic affinity contribution}
+To identify the part of the edge action responsible for \eqref{atwo}, index full ray labels by $i,j$. Write $a_{ij}=(L_i-L_j)/2$ and
+\[
+ \Delta c_{ij}=[(K_J-K_D)\diag p]_{ij}=-\delta v_i v_j .
+\]
+Both weighted kernels are symmetric. Pairing opposite edges in $L^T(I-K)p_0$ gives the edge factor $(r_i-r_j)(L_i-L_j)=4\sqrt{r_ir_j}\,a_{ij}\sinh a_{ij}$. Now set $b_i=v_i\sqrt{r_i}$. Within each logical sector $b_i$ is proportional to $B_i2^i$, with $i$ here restricted to the four hidden labels, and $L_i$ is affine in that hidden index. Therefore $\sum b_i=\sum b_iL_i=0$ by $P_B(2)=P_B'(2)=0$. Expanding the square gives
+\[
+ \sum_{i<j}b_i b_j(L_i-L_j)^2=\left(\sum b_i\right)\left(\sum b_iL_i^2\right)-\left(\sum b_iL_i\right)^2=0 .
+\]
+Consequently the quadratic part cancels \emph{exactly}:
+\begin{equation}\label{nonquad}
+ W_J^*-W_D^*=\sum_{i<j}4\Delta c_{ij}\sqrt{r_ir_j}\,a_{ij}(\sinh a_{ij}-a_{ij}) .
+\end{equation}
+This is also a microscopic statement. On the changed first-block edges the actual generator conductance increment is $-w_1\kappa v_i v_j$. With the old equilibrium as input, \eqref{edge} gives precisely \eqref{nonquad} after multiplying the initial entropy production \emph{difference from the unperturbed chain} by $\delta/(w_1\kappa)$. No identification of a system's total work with an instantaneous rate is needed. The expansion here uses geometric-mean flow weights and signed conductance increments, not a fixed-traffic comparison.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.045cm,y=1.31cm,font=\small\sffamily]
+\node[anchor=west,text=slate] at (0,3.45) {\bfseries Contrast of optima\quad\normalfont\sffamily\small (units of $\kbt$)};
+\foreach \x/\v in {4.55/0,7.55/.02,10.55/.04,13.55/.06}{\draw[line,line width=.45pt] (\x,.38)--(\x,3.03);\node[text=slate,below] at (\x,.38) {\v};}
+\draw[ink,line width=.8pt] (4.55,.38)--(4.55,3.03);
+\foreach \y/\n/\m in {2.59/A1/{$W_D^*-W_J^*$},1.7/A2/{$W_D^*-W_J^*$},.81/B3/{$W_Q^*-W_C^*$}}{\node[anchor=west,text=ink] at (0,\y) {\bfseries\n\quad \m};}
+\fill[sea] (4.55,2.39) rectangle (9.6324,2.79);
+\node[right,text=sea,fill=white] at (9.68,2.59) {\bfseries $+0.033883$};
+\fill[rust] (4.50731,1.5) rectangle (4.55,1.9);
+\draw[rust,thick] (4.50731,1.5)--(4.50731,1.9);
+\node[right,text=rust] at (4.8,1.7) {\bfseries $-0.000284572\ldots$};
+\draw[rust,thin] (8.7,1.7)--(9.15,1.7);
+\node[anchor=west,text=rust,fill=white,font=\sffamily\footnotesize] at (9.2,1.7) {negative, 24 states};
+\fill[ink] (4.55,.61) rectangle (12.3605,1.01);
+\node[right,text=ink,fill=white] at (12.39,.81) {\bfseries $+0.052070$};
+\end{tikzpicture}
+\captionof{figure}{Signed work differences on a common linear scale. A2 lies just left of zero, without magnification. A1 and A2 hold all static chords fixed within each pair. B3 (\secref{coherent}) holds the tested endpoint chord fixed but compares a rotating and a diagonal internal state. The pairs need not have the same duration or error as one another.}\label{contrastfig}
+\end{minipage}
+\end{center}
+\lead{What the opposite signs exclude.}
+The signs in Figure~\ref{contrastfig} rule out a universal positive correction for replacing continuous paths by jumps. In A1 the first harmonic is fixed while higher harmonics of the finite jump decay more slowly. In A2 the changed ray direction decays faster and the signed conductances cancel the quadratic contribution. The nonnegative edge action of each model is consistent with either ordering of their optimal works.
+\leaf
+
+\sect{Dark modes and coherent costs}{dark}
+\sub{Moving a projector without moving a rate}{direction}
+The eight-state model \eqref{rankone} permits a stronger comparison than the static mismatch. Compare E ($\alpha=0$) and U ($\alpha=\pi/2$) at fixed $\kappa$. Both have the same \emph{entire} Gibbs family, all static force moments, all relaxation rates with multiplicities, the same force kernel and the same logical response for any drive. The distinction is the direction carrying one rate.
+
+Write $P_*=P_a$ at the terminal setting, $A=A_\alpha(a)$, $R=\log(P_*/P_0)$. On a saturated hold the state is
+\[
+ P_*+\ee^{-t}(P_0-P_*)+[\ee^{-(1+\kappa)t}-\ee^{-t}](P_* A)(P_0^T A),
+\]
+by exponentiating the idempotent. Therefore
+\begin{equation}\label{projector}
+ W_\alpha^*=W_U^*+[\ee^{-(1+\kappa)t}-\ee^{-t}](P_0^TA) R^T(P_*A).
+\end{equation}
+For E the two scalar factors are the differences at $+b,-b$, divided by $\sqrt2$, of the functions
+\[
+ d_0(\theta)=(\cos d-1)\tan(\theta+d)-\sin d,\qquad
+ l_0(\theta)=\int_0^d\frac{\cos(\theta+d)}{\cos(\theta+x)}\dd x .
+\]
+Indeed, $d_0$ is the old expectation of the new standardized sign, and $l_0$ pairs that sign with the log ratio under the new law. For $d>0$, $d_0$ decreases strictly. The logarithmic derivative of the integrand in $l_0$ is $\tan(\theta+x)-\tan(\theta+d)<0$ for $x<d$. Thus both factors are negative and the product is strictly positive: any admissible $\kappa\ne0$ separates the optima.
+
+\lead{A larger logical change.}
+Keep \eqref{rankone} but use $|s|\le1$, $c=4/9$, $b=.6$, $d(s)=.30s$ and $\kappa=\pm.01$, comparing directions only within each sign. Now $|Z_i|<3$, $|A|^2\le18+81<100$ and $g=c^2/[q(1-q)]+.18$. At $t=\log10$ full amplitude reaches $.1$. For negative $\kappa$ the dark rate is $.99$, so $\T=.99\log10$ rather than $\log10$.
+
+\lead{Heat can have the opposite ordering.}
+During the hold $Q=(p_t-P_0)^T\log P_*$, so in \eqref{projector} replace $R$ by $\log P_*$. The U projection still vanishes. For E the new second factor is
+\[
+ \big[\cos\theta_1\atanh(\sin\theta_1)-\cos\theta_2\atanh(\sin\theta_2)\big]/\sqrt2>0
+\]
+because $0<d<b$ and $b+d<\pi/2$. The two work projections both start at $-d^2\tan b/\sqrt2+O(d^3)$ by expansion, while this heat projection has a positive limit. Thus heat splits at second order, work at fourth, with opposite signs. This statement concerns this family, not all dark modes.
+
+Entropy production also distinguishes the two directions. At $t=0^+$, substituting $P_0$ in $\sigma$ gives $(\Sigma_E-\Sigma_U)'=-\kappa(P_0^TE)R^T(P_*E)\ne0$. At $t=\log10$ in the deeper positive-$\kappa$ example, $Q_U,Q_E$ are $1.2669361,1.2670116$, while $\Sigma_U,\Sigma_E$ are $.85495446,.85495339$. These follow by taking the KL drop during the constant hold; the two instantaneous changes produce no bath heat.
+\leaf
+
+\sub{Stability just inside the reachable frontier}{interior}
+Fix time and let $z=a(1-\ee^{-t})-m(t)\ge0$. The convolution in Lemma~\ref{frontier} gives $\int_0^t|a-s(v)|\dd v\le\ee^t z$. The control $a-z/(1-\ee^{-t})$ realizes the nearby interior target. Suppose $L_s$ is Lipschitz with constant $L$ in induced column one-norm. The state difference from the full hold solves a forced linear equation, with source $(L_s-L_a)p^{\rm full}$. Integration using the stochastic propagator, of norm one, yields
+\[
+ \sup_{v\le t}\norm{p_v-p_v^{\rm full}}_1\le L\ee^t z .
+\]
+Let $C,B_p$ be Lipschitz constants of $R_s^TL_s p$ in $s,p$, respectively. Equation~\eqref{work} then gives, without counting switches,
+\begin{equation}\label{stability}
+ |W-W^{\rm full}|\le \ee^t(C+t B_p L)z .
+\end{equation}
+Thus strictly separated frontier costs imply disjoint intervals for \emph{all} feasible costs at sufficiently close interior targets. For the deeper example one may take $\norm{R_s}_\infty<8$, $\norm{\partial_s\log P_s}_\infty\le10$, $|A|,|A'|\le10$. Indeed each mass exceeds $.0006$, and $Z_i'=.30[-1+Z_i\tan\theta_i]$ has magnitude below $1.5$. The rank-one formula gives $\norm{L_s}_1\le3$, $L\le10+.01(10\cdot100+200)=22$, $B_p=24$, $C=206$. The coefficient in \eqref{stability} is below $15000$ at $t=\log10$. At $z=10^{-10}$ the two intervals for $\kappa=-.01$ are disjoint. This is not a useful experimental tolerance yet.
+
+\sub{One extra observable in a specified family}{probe}
+If $\kappa\ne0$, the equilibrium family and hidden coordinates are known, and the sole unknown is a fixed $\alpha\in[0,\pi/2]$, one equilibrium correlation at any $v>0$ suffices:
+\[
+ \E_{P_s}[E(0)E(v)]=\ee^{-v}+[\ee^{-(1+\kappa)v}-\ee^{-v}]\cos^2\alpha .
+\]
+The fraction of $E$ in the exceptional eigenspace is $\cos^2\alpha$, so this map is injective. Zero extra measurements cannot suffice by \eqref{projector}. The inference becomes ill-conditioned as $\kappa\to0$; it fails for an unknown angle function, for an ambiguous sign of the mixing or if the instrument sees only $X$.
+
+\sub{Size of the small contrasts}{small}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\diaghead{Paired designs}& $e$ & $W_U^*$ & $W_E^*$\\\midrule
+$a=.25,\ t=1,\ \kappa=1/5000$ & .449697444 & .020080131772 & .020080128469\\
+$a=1,\ t=\log10,\ \kappa=+.01$ & .100000000 & 1.295971175378 & 1.295966187209\\
+$a=1,\ t=\log10,\ \kappa=-.01$ & .100000000 & 1.295971175378 & 1.295976279737\\\bottomrule
+\end{tabular*}
+\par\smallskip\noindent The signs follow analytically. The decimals come from the full matrix exponential. They motivate a design that enlarges the projection, not just the lifetime of a weakly excited mode.
+\leaf
+
+\sub{B2: a high-contrast dark direction}{high}
+Keep the eight states and rank-one generator, with $s\in[0,1]$, $c=4/9$ and $q_s=1/2-cs$. Replace the hidden means by $h=.8(1-s)^2$, $j=.3(1-s)$. Standardize as $Z_1=(H_1-h)/\sqrt{1-h^2}$ and similarly for $Z_2$. Set
+\[
+ d=\frac{1.6(1-s)}{\sqrt{1-h^2}},\qquad l=\frac{.3}{\sqrt{1-j^2}},\qquad
+ E_s=\frac{lZ_1-dZ_2}{\sqrt{d^2+l^2}},\qquad U_s=Z_1 Z_2,
+\]
+\[
+ \kappa_s=\frac{-.75}{\max(\norm{E_s}_\infty^2,\norm{U_s}_\infty^2)} .
+\]
+The two models use $A=E_s$ and $A=U_s$ with this \emph{same} $\kappa_s$. The hidden score is $-dZ_1-lZ_2$. Both candidate directions are orthogonal to it and to the bit, centered, and of unit variance. Every off-diagonal rate is at least one quarter of the destination mass. The nonzero rates are $1+\kappa_s$ and six copies of $1$. Thus the pair agrees on every equilibrium statistic, all decay rates, all logical traces, and the complete score kernel $g(s)\ee^{-v}$, where $g=c^2/[q_s(1-q_s)]+d^2+l^2$ in visible-rate units.
+
+At $t=\log10$, the common normalized time is $(1+\kappa_0)\log10=2.199263967\ldots$. The target $.1$ forces $s=1$ by Lemma~\ref{frontier}. At that setting $E_1=H_1$, $U_1=H_1H_2$, $\kappa_1=-.75$. The first hidden mean has zero local derivative but its incoming displacement is $.8$. Its new-law projection on $R=\log(P_1/P_0)$ is $-\atanh(.8)$; the product projection is zero. With
+\[
+ J_1=c\log17+.3\atanh(.3),\qquad J_2=.8\atanh(.8),
+\]
+we obtain $W_U^*=.9(J_1+J_2)\simeq2.007856479$, $W_E^*\simeq1.601509389$ and
+\begin{equation*}\tag{B2}\label{btwo}
+ \boxed{W_E^*-W_U^*=-.8\atanh(.8)(10^{-1/4}-.1)=-.406347089\ldots .}
+\end{equation*}
+The slow mode aligned with $H_1$ retains more of the old occupancy for the return. For a full hold of any length $v$, \eqref{projector} gives $W_U(v)=(J_1+J_2)(1-\ee^{-v})$ but $W_E(v)=J_1(1-\ee^{-v})+J_2(1-\ee^{-v/4})$. Here the final hidden energies are degenerate, so the heats agree despite the work contrast. Thus even adding the complete rate list and all static data to $g$ cannot identify $W_*$ in this class.
+
+\subsubsection*{A finite tolerance box, not just a continuity argument}
+Restrict to reachable $(t,e)$ in $|t/\log10-1|\le.005$, $|e-.1|\le.005$. Write $x(v)=1-s(v)$, $q_1=1/18$. In U, pairing a single-coordinate observable with $P_s U_s$ always gives zero, regardless of whether the evolving law factorizes. Therefore
+\[
+ z_1=\frac{\Pr(X=1)-q_1}{c}=\frac{\E H_2}{.3},\qquad z_2=\frac{\E H_1}{.8},\qquad
+ \dot z_i=x^i-z_i,\quad z_i(0)=1 .
+\]
+Thus $z_2\le z_1\le1$, $z_1(t)\le.11125$, $t<2.315$, and the available input satisfies $\int_0^t\ee^v x(v)\dd v=\ee^t z_1(t)-1<.127$.
+\leaf
+
+\subsubsection*{B2$'$: a bound valid for every U waveform}
+Define the increasing functions
+\[
+ A(x)=c\log\frac{17(1+8x)}{17-8x}+.3\atanh(.3x),\qquad B_2(x)=.8\atanh(.8x^2) .
+\]
+In \eqref{work} the bit log odds and the two hidden inverse hyperbolic tangents pair with the marginal derivatives. Indeed $q_s=(1+8x)/18$, so the bit contributes $c\log[(1+8x)/(17-8x)]\dot z_1$. The signs contribute $.3[\atanh(.3x)-\atanh(.3)]\dot z_1$ and $.8[\atanh(.8x^2)-\atanh(.8)]\dot z_2$. Subtracting full-amplitude values gives
+\[
+ W_U=\sum_{i=1}^2 J_i(1-z_i(t))-\int_0^t[A(x)(z_1-x)+B_2(x)(z_2-x^2)]\dd v .
+\]
+The first term is at least $.88875(J_1+J_2)$. Put $f(v)=1+v+v^2/2+v^3/6\le\ee^v$ and $k(v)=\min(1,1.127/f(v))$. The input bound and the convolution formula imply $z_i(v)\le k(v)$. Subtract and add $.8\int\ee^vx\dd v$. The loss integral is at most
+\begin{equation}\label{loss}
+ .8(.127)+\int_0^{2.315}\max_{0\le x\le1}\{A(x)(k-x)_++B_2(x)(k-x^2)_+-.8 f x\}\dd v .
+\end{equation}
+The extension is valid because $x=0$ gives zero. Divide both axes into 256 equal cells. Use the left time endpoint for $f,k$, the right $x$ endpoint for $A,B_2$, and the left $x$ endpoint elsewhere. Monotonicity makes this an upper bound on the entire rectangle. Maximize across each row and sum with time width $2.315/256$. Outward arithmetic (Appendix~\ref{witness}) gives at most $.196408$, hence $W_U^*\ge1.786350$. For E, wait at neutral and drive at full amplitude for $-\log[(e-q_1)/c]\le t$ by reachability. Its cost is at most $J_1(1-\ee^{-2.315})+J_2(1-\ee^{-2.315/4})\le1.604710$. In particular
+\begin{equation*}\tag{B2$'$}\label{tube}
+ W_U^*>1.785,\qquad W_E^*<1.605,\qquad W_U^*-W_E^*>.179 .
+\end{equation*}
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1.18cm,font=\sffamily\footnotesize,>=Stealth]
+\node[anchor=west,text=ink] at (0,3.95) {\bfseries Reachable part of the box};
+\fill[ice] (.62,.65) rectangle (5.1,3.52);
+\fill[mint] (.62,3.52)--(.62,2.233)--(2.86,2.085)--(5.1,1.939)--(5.1,3.52)--cycle;
+\draw[line] (.62,.65) rectangle (5.1,3.52);
+\draw[sea,thick] (.62,2.233)--(2.86,2.085)--(5.1,1.939);
+\fill[ink] (2.86,2.085) circle (2pt);
+\node[text=sea] at (2.86,2.95) {feasible};\node[text=slate] at (2.86,1.2) {unreachable};
+\foreach \y/\v in {.65/.095,2.085/.100,3.52/.105}{\node[left] at (.62,\y) {$\v$};}
+\foreach \x/\v in {.62/{-.5\%},2.86/0,5.1/{+.5\%}}{\node[below] at (\x,.65) {$\v$};}
+\node at (2.86,-.08) {relative time shift};\node at (-.36,2.085) {$e$};
+\draw[line] (5.92,0)--(5.92,4.12);
+\node[anchor=west,text=ink] at (6.32,3.95) {\bfseries Uniform bounds on optimal work};
+\fill[ice] (7.72,3.03) rectangle (15.06,3.52);\fill[mint] (7.72,.65) rectangle (15.06,1.14);
+\draw[ink,very thick] (7.72,3.03)--(15.06,3.03);\draw[sea,very thick] (7.72,1.14)--(15.06,1.14);
+\node[left,text=ink] at (7.72,3.03) {$1.785$};\node[left,text=sea] at (7.72,1.14) {$1.605$};
+\node[above,text=ink] at (11.4,3.03) {U: lower bound};\node[below,text=sea] at (11.4,1.14) {E: upper bound};
+\draw[<->,rust,thick] (8.12,1.16)--(8.12,3.01);
+\node[align=center,text=rust] at (11.63,2.08) {$0.179>2(s_{\Delta W}+b_{\Delta W})$\\[2pt]$2(.022698+.050)=.145396$};
+\node[text=slate] at (11.4,.19) {same bounds at every feasible pair};
+\end{tikzpicture}
+\captionof{figure}{B2$'$. The frontier $q_1+c\exp(-t)$ passes through the nominal dot; the plotted line interpolates three values. The right panel shows uniform inequalities, not estimated optimal curves. The uncertainty comparison uses the eight-state protocol of \secref{budget}.}\label{tubefig}
+\end{minipage}
+\end{center}
+\leaf
+
+\sub{B3: matched SLD information, friction, gap and chord}{coherent}
+Each system consists of a logical bit and one internal two-level system driven by the same $s\in[0,1]$. Energies and local generators add. The logical bit resets at rate one to $q_s=1/2-4s/9$; the error projection is its occupation times the internal identity. For each local state use $H=-\log\pi$ up to a scalar. Thermal reset $\mathcal R_\pi\rho=\pi\Tr\rho-\rho$ is realized by the jumps $\sqrt{p_i}|i\rangle\langle j|$ for all $i,j$ in the equilibrium basis: the gain is $\pi\Tr\rho$, the loss is $\rho$, and reverse rates have the thermal ratio. The initial product stays a product under local evolution. Time $t=\T=\log10$ and $e=.1$ force $s=1$ by Lemma~\ref{frontier}; both logical works are $.4\log17$.
+
+\lead{Rotating model Q.}
+Let $m=.8$, $\mathbf n_s=(\sin s,0,\cos s)$, $\pi_s^Q=(I+m\mathbf n_s\cdot\boldsymbol\sigma)/2$. Add $i\omega[\mathbf n_s\cdot\boldsymbol\sigma,\rho]/2$ to reset, choosing the ratio of coherent and dissipative rates as
+\[
+ k=m\atanh m\simeq.878889831,\qquad \omega=\sqrt{k/m^2-1}\simeq.610954467 .
+\]
+Energies commute with their instantaneous precession generator, not with one another at distinct settings. The two eigenvalues are $(1\pm m)/2$; in the local basis the magnitude of the off-diagonal tangent is $m/2$. By \eqref{kmbformula} and the SLD definition the internal eigenvalue information, SLD information, KMB weight and friction are respectively $0,m^2,k,k/(1+\omega^2)=m^2$.
+
+\lead{Diagonal model C.}
+Let $\pi_s^C=(I+\sin(\beta+ms)\sigma_z)/2$ and use reset alone. All four quantities equal $m^2$ by the binary Fisher formula $(z')^2/(1-z^2)$ for sign mean $z$. The logical contribution is common and adds because cross pairings with a centered independent score vanish. The full gaps are one, but the two internal kernels are $k\ee^{-v}\cos(\omega v)$ and $m^2\ee^{-v}$, respectively. Their integrals, not their frequency spectra, agree.
+
+\lead{Matching the finite endpoint.}
+Set $x=\sin\beta$, $y=\sin(\beta+m)$ and choose $\beta$ to solve
+\[
+ (y-x)(\atanh y-\atanh x)=J=2k(1-\cos1) .
+\]
+These are the two internal chords, from the log odds in C and the rotated field in Q. At $\beta=-.4$ the left side is below $.641$ and at $.76$ above $1.36$, while $.808<J<.809$ (alternating trigonometric series and $2\atanh x=\log[(1+x)/(1-x)]$ suffice). Continuity gives a full-rank solution $\beta\simeq.644123405$. C pays $(1-\ee^{-t})J$. Equation~\eqref{quench} with $d=2\atanh m$ yields
+\begin{equation*}\tag{B3}\label{bthree}
+ \boxed{W_Q^*-W_C^*=k\ee^{-t}\sin^2(1)[1-\cos(\omega t)]\simeq+.052070187 .}
+\end{equation*}
+The sign is strict since $0<\omega t<\pi$. The totals are $1.912598056$ and $1.860527869$. The static KMB--SLD difference $.238889831$ is not this finite-time cost. Without precession the matched-chord pulse difference would vanish, and friction would cease to match.
+
+\lead{Where the coherence occurs.}
+In the final energy basis the initial Bloch vector has transverse length $m\sin1$. Its transverse length at any finite hold time $v$ is $m\ee^{-v}\sin1>0$, whereas the diagonal comparator has none. Thus the phase in \eqref{bthree} multiplies an actual off-diagonal component. It cannot be inferred from the equilibrium eigenvalues, which never change in Q. Matching both KMB and SLD with the same classical Fisher information would be impossible here by the strict inequality in \secref{kmb}.
+\leaf
+
+\sect{A quantum dot with an amplitude ceiling}{dot}
+\sub{Choosing physical scales before testing the predictions}{design}
+The following working points specify simulations and the inputs a physical test would need. They are not parameters extracted from experimental traces. Separate neutral preparation, equilibrium and decay measurements, and instrument calibration from the target runs. Freeze the model, amplitudes, timing and tolerances using the first three blocks only.
+
+\begin{center}\begin{minipage}{\linewidth}
+\captionof{table}{Proposed working points. The dot is spin resolved, weakly coupled to one reservoir; the trap uses a sphere of radius $200$ nm in water of viscosity $.89$ mPa s.}\label{scales}
+\small\sffamily\raggedright
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\diaghead{Quantity}&\diaghead{Single-level dot}&\diaghead{Colloidal double well}\\\midrule
+Thermal scale & $.120$ K; $\kbt=10.3408\,\mu$eV & $300$ K; $\kbt=4.141947\cdot10^{-21}$ J\\
+Drive & $u=(E_d-\mu)/(\kbt)$, $|u|\le4$; $41.36\,\mu$eV ceiling & $y=x/\ell$, $\ell=150$ nm; tilt $-uy$, $|u|\le3$; $82.84$ fN ceiling\\
+Dynamics & $\Gamma=10^4\,{\rm s}^{-1}$; neutral rates $5$ kHz each & $D=\kbt/(6\pi\eta r)=1.23448\,\mu{\rm m}^2/{\rm s}$\\
+Neutral relaxation & $100\,\mu$s & $54.33$ ms, approximately\\
+Sensor & $20$ kHz bandwidth; isolated charge latch & $20$ kSa/s; $2$ kHz digital pole; separate threshold channel\\
+$\T=2,4,8$ & $.2,.4,.8$ ms & $108.66,217.31,434.63$ ms\\\bottomrule
+\end{tabularx}
+\end{minipage}\end{center}
+Check the lever arm, degeneracy, both tunneling rates and temperature independently. Strong coupling, cotunneling, heating or barrier cross-talk can invalidate the dot model. For the trap check pixel scale, static histograms, short-time diffusivity and frozen kernels at each tilt. Near-wall hydrodynamics, exposure, feedback delay and tail truncation require independent bounds. A measured work residual must not be used to retune these inputs.
+
+\sub{Reachability and the global control dual}{dotdual}
+In units of $\Gamma^{-1}$ the occupied probability $p$ obeys
+\[
+ f(u)=\frac1{1+\ee^u},\qquad \dot p=f(u)-p,\qquad W=-\int u\dd p .
+\]
+Indeed the in and out rates are $\Gamma f,\Gamma(1-f)$ and $H_u=uX$, where $X=1$ means occupied and wrong. This is the one-dimensional closure of \secref{affine} in equilibrium occupancy coordinates. The score is $f-X$ and $g=f(1-f)$. Integration to $f=e$ gives $\Lcal=\pi/2-2\arcsin\sqrt e$. For $b=f(U)$ the positive relaxation kernel makes $e\le b$ impossible in finite time; otherwise
+\begin{equation}\label{mintime}
+ \T_{\min}=\log\frac{1/2-b}{e-b},\qquad W_*(\T_{\min},e)=U(1/2-e).
+\end{equation}
+Equality forces full amplitude. Longer times allow a neutral wait. At $U=4,e=.1$, $b=.01798621$ and $\T_{\min}=1.77108532$. In particular an equilibrium endpoint within the amplitude range does not ensure finite-time reachability.
+\leaf
+
+\subsubsection*{Unconstrained control and the clipped optimum}
+The unconstrained single-level problem has the classical baseline of Esposito et al.~\cite{Esposito2010}. Here the terminal occupancy is fixed, the cycle includes the rapid return, and a global inequality handles both an amplitude ceiling and reversals. Put $u(q)=\log[(1-q)/q]$ and $v=-\dot p$.
+\begin{theorem}\label{dotthm}
+For $e>b$ and $\T>\T_{\min}$ set
+\[
+ v_c(p)=\min\left\{p-b,\frac{\sqrt{c^2+4cp(1-p)}+c(2p-1)}{2(1+c)}\right\},
+ \qquad \int_e^{1/2}\frac{dp}{v_c(p)}=\T .
+\]
+There is a unique $c>0$ solving this equation. The optimal work is
+\begin{equation}\label{dotsol}
+ \boxed{W_*(\T,e)=\int_e^{1/2}u(p-v_c(p))\dd p .}
+\end{equation}
+The unlimited-amplitude solution uses $b=0$ and $\T>\log[(1/2)/e]$.
+\end{theorem}
+\begin{proof}
+Minimize $u(p-v)+c/v$ over $0<v\le p-b$, excluding $v=p$ when $b=0$. The derivative has the sign of $v^2-c(p-v)(1-p+v)$, a quadratic with exactly one positive root. Clipping that root yields $v_c$. It increases strictly with $c$ until clipped, since the polynomial crosses zero with positive slope. The time integral is continuous and decreases from infinity to $\T_{\min}$, strictly while any open interval is unclipped. Write $A_c(p)$ for the minimized value. On the whole accessible interval $b<p<1-b$,
+\[
+ vu(p-v)+c\ge v A_c(p) .
+\]
+For $v>0$ this is the minimum property. For $v<0$, $u(p-v)\le u(p)<A_c(p)$; for zero it is immediate. The right side integrates by a primitive even with reversals, giving $W\ge\int_e^{1/2} A_c(p)\dd p-c\T$. The solution $\dot p=-v_c(p)$ attains equality and respects the allowed amplitudes.
+\end{proof}
+\lead{Recovering the drive.}
+Use $u=u(p-v_c)$ along the minimizing path, including the initial switch and return. Substituting $v=p-b$ in the quadratic locates the clipped part at $p\le b+\sqrt{cb(1-b)}$. For $\T=2,4,8$ at $.1$ error the multipliers are $.91979838,.07859025,.01567628$. Only the first solution reaches the ceiling, at $p\simeq.14545$. For $b=0$ the limiting minimum time is unattainable at any finite drive since $f(u)>0$.
+
+\lead{The first finite-speed correction.}
+On the optimal path $D_p=p(1-p)$ gives $u(p-v)-u(p)=\int_{p-v}^p dq/D_q>v/D_p$. Since $\int_e^{1/2}u(p)\dd p=B(e)$ and $(\int v/D_p\dd p)(\int dp/v)\ge\Lcal^2$, we have $W_*>W_g$ even at the finite-cap frontier. For fixed $b<e$ slow paths are unclipped. With $x=\sqrt c$ expand uniformly:
+\[
+ v_c=x\sqrt{D_p}+x^2(2p-1)/2+O(x^3),\quad
+ \T=\Lcal/x+C+O(x),\quad C=\tfrac12\log\tfrac{1/4}{e(1-e)} .
+\]
+The constant is the integral of $(1-2p)/(2D_p)$. In $u(p-v)-u(p)=v/D_p+(1-2p)v^2/(2D_p^2)+O(v^3)$ the $x^2$ terms cancel. Thus $W_*-B=x\Lcal+O(x^3)$ and inversion gives $W_*-W_g=C\Lcal^2/\T^2+O(\T^{-3})$, with coefficient $.439247$ at $e=.1$.
+\leaf
+
+\sect{A continuous colloidal double well}{trap}
+\sub{A reflecting model and its reachable set}{modeltrap}
+Take $y\in[-1.8,1.8]$ with no flux at the endpoints, $V_0=2.5(y^2-1)^2$, $V_u=V_0-uy$, $|u|\le3$, and $y<0$ wrong. The window is a model boundary, not an assertion about physical walls. Since $3<20/(3\sqrt3)$ the tilted quartic still has two minima. At zero tilt the separation is $300$ nm, the barrier $2.5\,\kbt$ and the local stiffness $20\kbt/\ell^2$. In diffusion units $\ell^2/D$,
+\begin{equation}\label{fp}
+ \partial_t p=\partial_y[p_y+(V_0'-u)p],\qquad \pi_u\propto\ee^{-V_0+uy} .
+\end{equation}
+Let $\lambda$ be the continuous neutral gap in these units. The physical rate is $D\lambda/\ell^2$. By the one-dimensional tangent flux in \secref{reference}, the normalized friction is
+\[
+ g_{\rm norm}(u)=\lambda\int_{-1.8}^{1.8}\frac{\left[\int_{-1.8}^y\pi_u(z)(z-\E_{\pi_u}z)\dd z\right]^2}{\pi_u(y)}\dd y .
+\]
+Indeed $\partial_u\pi_u=\pi_u(y-\E_{\pi_u}y)$ and the no-flux condition fixes the integration constant. Finite holds, in contrast, generally require many relaxation modes.
+
+\lead{Comparison principle.}
+The cumulative distribution $C$ satisfies $C_t=C_{yy}+(V_0'-u)C_y$ with boundary values zero and one. For two drives with $u_h\ge u_l$ and identical starts the difference $C_h-C_l$ has zero boundary values and source $-(u_h-u_l)p_l\le0$ in the equation with drift $V_0'-u_h$. A positive maximum cannot first occur in the interior: subtract $\epsilon t$ to make the inequality strict and let $\epsilon\downarrow0$. For strictly higher constant tilt in the last hold the source is strictly negative in the interior since the density is positive. An interior zero maximum at positive time is then impossible as well. Thus terminal error decreases strictly with final tilt and the terminal mean increases. Full amplitude minimizes error; constant controls interpolate continuously up to the neutral value. For fixed full drive, comparing any positive-time start to neutrality and evolving both further also shows that error cannot increase with duration.
+
+To see the required continuity, multiply \eqref{fp} by $p$ and integrate by parts. The boundary term vanishes; absorbing the drift by $2ab\le a^2+b^2$ gives $d\norm p_2^2/dt\le C\norm p_2^2$ for a uniform constant. For two drives the difference $r=p-\tilde p$ has the extra flux $(\tilde u-u)\tilde p$. The same estimate gives $d\norm r_2^2/dt\le C'(\norm r_2^2+|u-\tilde u|^2)$ on any fixed time interval. An integrating factor shows that bounded controls converging in $L^1$ give uniform $L^2$ convergence of the states and hence of bit probabilities and means.
+
+\lead{A common two-hold restriction.}
+Let $\Ptwo$ use equal durations, $u_1\in\{jU/6:-6\le j\le6,\ j\in\mathbb Z\}$ (a 13-level converter, or DAC) and continuous $u_2\in[-U,U]$, then return. Denote its optimum by $\Wh$. For each $u_1$ solve for the unique admissible $u_2$, if it exists, and minimize over that finite list. In the dot $r=\ee^{-\T/2}$, $p_1=f(u_1)+(1/2-f(u_1))r$ and $f(u_2)=(e-rp_1)/(1-r)$. Summing switch work gives the two estimators, with $m_i=\E y$ after hold $i$ and $m_0=0$:
+\begin{equation}\label{snap}
+ W_{\rm dot}=u_1(1/2-p_1)+u_2(p_1-p_2),\qquad W_{\rm trap}=(u_1-u_2)m_1+u_2m_2 .
+\end{equation}
+Use the actual final $p_2$ in data, never the prescribed error in its place.
+\leaf
+
+\sub{Frozen predictions at ten percent error}{summary}
+Discretize the window by $n=320$ cell centers, $h=3.6/n$, with nearest-neighbor rates $h^{-2}\exp[-(V_j-V_i)/2]$ and no outward jumps. The equilibrium edge conductance $\sqrt{\pi_i\pi_j}/h^2$ gives a centered flux difference for \eqref{fp}. For a cumulative mass at any cut, right jumps increase and left jumps decrease with $u$. The cumulative equations have nonnegative off-diagonal entries, hence a positive propagator by shifting the diagonal and expanding the exponential. The ordering used in the two-hold search therefore holds on the grid too.
+
+Conjugate $-L$ to $-\Pi^{-1/2}L\Pi^{1/2}$, $\Pi=\diag\pi$. Keep equilibrium and 14 decaying modes. Orthogonality and Cauchy--Schwarz bound one hold's omitted mass one-norm by $\exp(-\lambda_{15}t)\norm{\Pi^{-1/2}(p-\pi)}_2$ in diffusion units. The largest evaluated bound in the design and 160-cell comparison was $1.66\cdot10^{-14}$; it excludes spatial, roundoff and calibration errors. The 320-cell model gives $\lambda_{320}=.335485185$, $u_e=1.242113032$, $D(\pi_{u_e}\Vert\pi_0)=.423008351$, $\Lcal^2=.804081645$. At neutrality $G=.87136$ but $g_{\rm norm}=.83474$. For the dot $\Lcal^2=.859876421$; for both $B(.1)=.368064207$.
+
+\medskip\noindent\begin{minipage}{\linewidth}
+\captionof{table}{Controls frozen before the synthetic comparison. Values in $\kbt$ use unrounded controls. Brackets bound the infimum without a step limit but with the same amplitude ceiling.}\label{designresults}
+\centering\begingroup\small\sffamily\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrrrrrr@{}}
+\toprule
+\diaghead{Model}&$\T$&$(u_1,u_2)$&$W_g$&$\Wge$&$\Wh$&$W_*$&$\Wh-W_g$\\\midrule
+Dot&2&$(2.666667,3.575141)$&.798002&.798002&1.180233&1.116369&.382231\\
+&4&$(1.333333,2.486239)$&.583033&.583033&.704014&.623381&.120981\\
+&8&$(1.333333,2.221072)$&.475549&.475549&.634487&.483735&.158938\\\addlinespace
+Trap&2&$(1,1.467118)$&.770105&.825049&.946016&[.5048,.8714]&.175911\\
+&4&$(.5,1.306097)$&.569085&.624029&.757591&[.4361,.6450]&.188506\\
+&8&$(.5,1.244864)$&.468574&.523519&.697284&[.4008,.5351]&.228709\\\bottomrule
+\end{tabular*}\endgroup
+\noteBox{Two clocks in the trap rows.}{The $W_g$, $\Wge$, $\Wh$ and control columns use the \textbf{320-cell grid and its neutral gap}. The $W_*$ brackets use the \textbf{continuous neutral gap} and the reflecting PDE. They do not certify the grid reference or determine the sign of $W_*-W_g$.}
+\end{minipage}
+
+\lead{Independent propagation.}
+The 160-, 320- and 640-cell neutral rates are $18.41194$, $18.40663$ and $18.40530\,{\rm s}^{-1}$. The first two grids select the same first levels. At the frozen physical times and tilts, advance 640 cells by two backward Euler half steps on the first frame of each hold, then Crank--Nicolson. Align the switches by rounding the number of frames per hold at 20 kSa/s to the nearest integer. The deviations $(\delta W,\delta e)$ from the design are approximately $(-6.47,5.32),(.062,2.44),(.748,.368)$ in units of $10^{-6}$. No control was refitted. At full tilt the 320-cell prediction reaches $.1$ at $\T\simeq.412199$. At $\T=1$ it gives error $.01309$; replacing the trap by one neutral-rate mode with the same stationary error $.00553$ gives $.00553+(.5-.00553)\ee^{-1}\simeq.18744$ instead.
+
+At $\T=2$ the trap design gives $D(p_\tau\Vert\pi_0)=.437912$, $\Sigma=.508103$, lag KL $.006537$ and $\Delta U_0=-.037431$; hence heat is $.983447$, not $.946016$.
+
+For the dot at $\T=2$, the residual splits as $.063864$ for restricting the protocol, $.004473$ for the amplitude ceiling and $.313894$ for unrestricted nonlinear response above length ($W_{*,\infty}=1.111896$). At $\T=8$ the ceiling is inactive, and $.150752$ of $.158938$ comes from the two-hold restriction alone.
+\leaf
+
+\sub{A Kantorovich--Gibbs lower bound}{dualtrap}
+Return to the continuous equation with duration $\T/\lambda$ in diffusion units. Set $I_-=\{y<0\}$, $I_+=\{y\ge0\}$ within the window and $p_-=e$, $p_+=1-e$. For any $0\le c\le\lambda/\T$ and any pair $\phi(x)+\psi(y)\le(x-y)^2$ on the entire square,
+\begin{equation*}\tag{C1}\label{Cdual}
+ \boxed{W_*\ge c\int\phi\dd\pi_0+\sum_{b=\pm}p_b\log\frac{p_b}{\int_{I_b}\exp(-c\psi)\dd\pi_0} .}
+\end{equation*}
+\begin{proof}
+The ledger and the arbitrary-flow relaxation give the infimum, over terminal laws $\eta$ with the specified error, of $D(\eta\Vert\pi_0)+cW_2^2(\pi_0,\eta)$ as a lower bound. Integrate the potential inequality against the coupling of corresponding quantiles from \secref{transport}. To minimize $D(\eta\Vert\pi_0)+c\int\psi\dd\eta$, normalize $\exp(-c\psi)\pi_0$ separately on each side. With normalizers $Z_b$ and conditional tilted laws $\xi_b$, the expression becomes
+\[
+ \sum_b p_b\log(p_b/Z_b)+\sum_b p_bD(\eta_{|b}\Vert\xi_b).
+\]
+The second sum is nonnegative and can be dropped. There is no additional $B(e)$ to add. The construction preserves a tradeoff between transport and within-well distortion without assuming the relaxed flow can be generated by a single tilt.
+\end{proof}
+\lead{A reproducible feasible pair.}
+Use $c=.33545/\T$ (the gap is enclosed below). Split the source into cells of width $.001$ and the target into cells of width $.025$, both starting at $-1.8$. Interpolate the following knots linearly at each target midpoint. The coordinates in the first row are multiplied by $1000$ and the values in the second by $100$.
+\begin{center}\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrrrr@{}}
+\toprule
+$10^3 y$&$-1800$&$-1100$&$-900$&$-600$&0&350&600&800&900&1000&1100&1300&1800\\
+$10^2\psi$&$-420$&$-400$&$-391$&$-368$&$-272$&$-177$&$-103$&$-42$&$-16$&$-10$&$-7$&$-4$&0\\\bottomrule
+\end{tabular*}
+\end{center}
+Floor the interpolant to a multiple of $10^{-6}$ and extend this value $\psi_j\le0$ over the \emph{whole} target cell $J_j$. On source cell $I_i$ take $\phi_i=\min_j\{\operatorname{dist}(I_i,J_j)^2-\psi_j\}\ge0$. This certifies pointwise feasibility even at cell boundaries, using either adjoining value. If source and target left endpoints in thousandths are $x,y$, the squared distance in millionths is $\max(0,x-y-25,y-x-1)^2$.
+
+The only critical points of $V_0$ are grid boundaries $-1,0,1$. Enclose each unnormalized cell mass using both endpoint extrema, and sum to bracket the partition function. For $\int\phi\dd\pi_0$ use a lower numerator and upper denominator. For each $Z_b$ take upper masses, an upper exponential and a lower partition function. Outward evaluation of \eqref{Cdual} gives $.504879,.436168,.400871$ rounded down at $\T=2,4,8$. The bound relaxes the drive set; equality is not claimed.
+
+\lead{Why not simply search a finer control grid?}
+With a fixed variation bound $M$ (including endpoint switches), minimize on finer time and tilt grids with variation $\le M+\delta$ and terminal error within $\delta$ of $e$. Take the grid limit inferior, then $\delta\downarrow0$. Sampling cannot increase variation; any fixed staircase can be rounded with arbitrarily small slack. Conversely, bounded variation gives an $L^1$ convergent subsequence: split into positive and negative variations, extract on a countable dense set and use monotonicity at continuity points. Variation is lower semicontinuous by finite partitions. Means converge uniformly by \secref{modeltrap}. Extend the controls by zero: their derivative measures converge on smooth tests by parts, then on continuous tests by approximation and bounded variation. Hence $-\int\E[y]\dd u$ converges, proving both inequalities for the constrained infimum. Our enclosures need no common $M$.
+\leaf
+
+\sub{Feasible staircases and the cost of two holds}{brackets}
+For $K=2,4,8,16$ use $K$ equal holds, with the first $K-1$ tilts fixed in Appendix~\ref{witness}. The last tilt is continuous. At both ends of a small interval about a trial last tilt enclose the true final cumulative probability at zero. The lower tilt gives strictly more than $.1$, the higher strictly less. By comparison and continuity there is a unique exact root; its mean lies between the two endpoint means. For each step take all rectangular corners of $u_i(m_i-m_{i-1})$ and sum the lower and upper extrema separately. This is the switch work by parts; no approximate error has been accepted as the target.
+
+\medskip\noindent\begin{minipage}{\linewidth}
+\captionof{table}{Continuous-model enclosures in $\kbt$. Each $K$ column is an upper bound from one feasible witness, not the optimum for that $K$. The last column subtracts the 16-hold upper bound from the lower end of the certified DAC optimum.}\label{continuous}
+\centering\small\sffamily
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrrrrcr@{}}
+\toprule
+$\T$&\diaghead{Dual}&$K=2$&$K=4$&$K=8$&$K=16$&\diaghead{Continuous $\Wh$}&\diaghead{Excess floor}\\\midrule
+2&.5048&.9320&.8936&.8817&.8714&$[.9459,.9461]$&.0745\\
+4&.4361&.7424&.6704&.6521&.6450&$[.7574,.7578]$&.1124\\
+8&.4008&.6922&.5783&.5446&.5351&$[.6971,.6975]$&.1620\\\bottomrule
+\end{tabular*}
+\end{minipage}
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize\sffamily]
+\node[anchor=west,text=slate] at (-.52,5.78) {\bfseries Work in $\kbt$};
+\draw[sea,very thick] (3.16,5.78)--(3.73,5.78);\fill[sea] (3.44,5.78) circle (2pt);\node[right] at (3.8,5.78) {feasible upper};
+\draw[rust,thick] (7.05,5.78)--(7.62,5.78);\node[right] at (7.65,5.78) {Kantorovich--Gibbs};
+\draw[slate,dashed,thick] (11.86,5.78)--(12.43,5.78);\node[right] at (12.49,5.78) {$B(.1)$};
+\foreach \tick in {.4,.6,.8,1.0}{\node[left,text=slate] at (.29,{7*(\tick-.30)}) {$\tick$};}
+\foreach \x/\t/\d/\a/\b/\c/\f/\l in {.42/2/.9461/.9320/.8936/.8817/.8714/.5048,5.44/4/.7578/.7424/.6704/.6521/.6450/.4361,10.46/8/.6975/.6922/.5783/.5446/.5351/.4008}{
+\begin{scope}[shift={(\x,0)}]
+\node[text=ink] at (2.18,5.25) {\bfseries $\T=\t$};
+\fill[mint] (1.09,{7*(\l-.30)})--(1.09,{7*(\a-.30)})--(2.08,{7*(\b-.30)})--(3.07,{7*(\c-.30)})--(4.06,{7*(\f-.30)})--(4.06,{7*(\l-.30)})--cycle;
+\foreach \tick in {.4,.6,.8,1.0}{\draw[line,thin] (0,{7*(\tick-.30)})--(4.37,{7*(\tick-.30)});}
+\draw[slate,densely dashed,thick] (0,.47645)--(4.37,.47645);
+\draw[rust,thick] (0,{7*(\l-.30)})--(4.37,{7*(\l-.30)});
+\draw[sea,line width=1.1pt] (1.09,{7*(\a-.30)})--(2.08,{7*(\b-.30)})--(3.07,{7*(\c-.30)})--(4.06,{7*(\f-.30)});
+\foreach \xx/\yy/\k in {1.09/\a/2,2.08/\b/4,3.07/\c/8,4.06/\f/16}{\fill[sea] (\xx,{7*(\yy-.30)}) circle(2pt);\node[text=slate] at (\xx,.10) {\k};}
+\fill[ink] (.16,{7*(\d-.30)-.071}) rectangle (.302,{7*(\d-.30)+.071});
+\node[text=ink] at (.23,.10) {$\Ptwo$};
+\node[above left,text=sea,inner sep=1pt] at (4.22,{7*(\f-.30)+.19}) {$\f$};
+\end{scope}}
+\end{tikzpicture}
+\captionof{figure}{Narrowing the bracket on $W_*$, not extrapolating a limit. Squares show the DAC upper endpoints. Circles allow continuous first tilts, including at $K=2$. Shading spans the dual and feasible bounds; lines between the four discrete counts guide the eye. The bit-only bound lies below each dual.}\label{trapfig}
+\end{minipage}\end{center}
+The DAC result in Table~\ref{continuous} uses all 13 competitors. The descending witnesses in Figure~\ref{trapfig} do not prove convergence to the unrestricted optimum. For a rigorous enclosure $[L,U]$ of that optimum and a fixed reference one has
+\[
+ \Wh-W_g=(\Wh-W_*)+(W_*-W_g),\qquad W_*-W_g\in[L-W_g,U-W_g].
+\]
+Against the numerical references in Table~\ref{designresults} the latter intervals are approximately $[-.2653,.1013]$, $[-.1330,.0759]$, $[-.0678,.0666]$. A strictly positive protocol cost does not settle the sign of the physical discrepancy.
+\leaf
+
+\sub{Why the enclosures apply to the continuous equation}{certificate}
+Set $x=y/1.8$. On a constant hold the cumulative equation becomes
+\[
+ C_t=\mathcal A_u C,\qquad \mathcal A_u=\tfrac{25}{81}\partial_{xx}+(32.4x^3-10x-5u/9)\partial_x .
+\]
+\lead{Isolating the clock.}
+In $y$, $\mathcal A_0=w^{-1}\partial_y w\partial_y$ with $w=\ee^{V_0}$. Integrating a zero-mass reflecting density eigenmode gives a Dirichlet cumulative mode; differentiating back recovers it. The Dirichlet energy is $\int w|h'|^2$. For clarity, its normalized minimizers, taken successively orthogonal in $L^2(w)$ to the preceding ones, exist by compactness: a bounded energy controls the sup norm and $1/2$-H\"older modulus by integrating from an endpoint. Uniform subsequential convergence and lower semicontinuity of the derivative norm give the minimum. First variation gives the eigen-equation. Eigenvalues tend to infinity, since an infinite bounded-energy orthonormal sequence would contradict compactness. Subtracting the first $n$ projections from any finite-energy function leaves squared norm at most its energy divided by the next eigenvalue. Density therefore gives a complete eigenbasis.
+
+Impose also $h(0)=0$ and split at $-1,0,1$. On each piece integrate from the zero-trace end toward the minimum of $V_0$, so the weight is nonincreasing. Cauchy--Schwarz gives $w(y)h(y)^2\le |y-y_0|\int_{\rm piece}w|h'|^2$. Integrating gives a factor at most $1/2$. A nonzero combination of the first two modes satisfies the extra constraint, so the second eigenvalue is at least $2$. For a trial rate $v$ and zero-end polynomial $h$, spectral expansion bounds the distance to the spectrum by
+\[
+ \frac{\norm{(\mathcal A_0+v)h}_{L^2(w)}}{\norm h_{L^2(w)}}
+ \le\frac{2200\norm{(\mathcal A_0+v)h}_\infty}{|\int h\dd y|},
+\]
+since $1\le w<3\cdot10^5$ on length $3.6$. The resulting interval (Appendix~\ref{witness}) lies below the second eigenvalue and gives
+\[
+ .335452915\le \lambda\le .335452936 .
+\]
+For a stationary neutral trial $E$ with exact endpoints, $C_0-E$ vanishes at both ends and its derivative vanishes at some interior point. Integrating $(w(C_0-E)')'=-w\mathcal A_0 E$ twice bounds its sup error by $4\cdot10^6\norm{\mathcal A_0 E}_\infty$.
+
+\lead{Propagation without a spectral-tail assumption.}
+Use $\widetilde C(v)=E+\sum_{j=1}^{24} h_j\ee^{-r_j v}$, $r_j>0$, with $E$ having endpoints $0,1$ and $h_j$ zero endpoints. Let $N$ be the absolute Chebyshev coefficient sum, bounding the sup norm. From incoming polynomial $P$ of error $b$, a hold of duration $d=\T/(K\lambda)$ has final error at most
+\begin{equation*}\tag{C2}\label{cprop}
+ b+N(\widetilde C(0)-P)+d N(\mathcal A_u E)+\sum_j N((\mathcal A_u+r_j)h_j)/r_j .
+\end{equation*}
+Subtract the time integral of the residual bound as a barrier, apply the maximum principle to both signs, and integrate each exponential to at most $1/r_j$. The initial mismatch already includes any omitted modes. Exponential uncertainty and rounding are added separately. This argument controls the PDE, not merely a matrix discretization.
+\leaf
+
+\sect{Readout, matching and resolution}{readout}
+\sub{Two instruments, two inverse problems}{inversion}
+\lead{Charge and delayed report.}
+Let $X$ be the true occupation and $Y$ the reported bit. When they disagree the reporter copies $X$ at rate $\delta=2\pi f_{\rm BW}$ without back-action. Write $x=\E X$, $y=\E Y$. On a constant physical-time hold, $\dot y=\delta(x-y)$ and $x=f+(x_0-f)\ee^{-\Gamma t}$. Integrating gives
+\[
+ y(t)=\ee^{-\delta t}y_0+(1-\ee^{-\delta t})f+(x_0-f)\frac{\delta(\ee^{-\Gamma t}-\ee^{-\delta t})}{\delta-\Gamma} .
+\]
+For equal rates the fraction becomes $\delta t\ee^{-\delta t}$. At stationarity $x=y=f$, and the joint generator gives $0=\Gamma(f^2-\E XY)+\delta(f-\E XY)$. Thus the pooled report flip rate and its inverse are
+\[
+ m=\delta\E(X-Y)^2=2\Gamma f(1-f)\frac{\delta}{\Gamma+\delta},\qquad
+ \Gamma=\frac{m\delta}{2f(1-f)\delta-m} .
+\]
+The missed fraction here is $.0737117$. A single visit ends before a waiting detector responds with probability $k_{\rm exit}/(k_{\rm exit}+\delta)$ by competing exponentials. Neither factor corrects the stationary occupation. Stop rate inference near a singular denominator.
+
+\lead{Leaky latch with classification errors.}
+Use independent cohorts stopped at midpoint or end. Read immediately and again after $h=3/\delta\simeq23.87\,\mu{\rm s}$. Suppose the latched occupation relaxes toward $f_L$ at rate $\lambda_L$. With $\alpha=\ee^{-\delta h}$, insert $x(v)=f_L+(x-f_L)\ee^{-\lambda_Lv}$ into the report equation to obtain
+\begin{equation}\label{latch}
+ C_L=\frac{\ee^{-\lambda_L h}-\alpha}{1-\lambda_L/\delta},\qquad
+ x=f_L+\frac{y_{\rm post}-\alpha y_{\rm pre}-(1-\alpha)f_L}{C_L} .
+\end{equation}
+At equal rates $C_L=\delta h\alpha$; the ideal latch has $C_L=1-\alpha$. False-positive and false-negative probabilities $r_+,r_-$ act on report columns by
+\[
+ M=\begin{pmatrix}1-r_+&r_-\\r_+&1-r_-\end{pmatrix} .
+\]
+First invert each measured mean $z$ as $y=(z-r_+)/(1-r_+-r_-)$. The single-shot range width in \eqref{latch} is $(1+\alpha)/[C_L(1-r_+-r_-)]$ for positive determinant. The two reads need not be independent. Small transmission or determinant requires a new measurement, not clipping the estimator. With ideal latching but using uncorrected pre-latch reads the dot biases $(\delta W,\delta e)$ at $\T=2$ are $(-.009917,+.006290)$, outside the error tolerance below.
+
+\lead{Sampled position and bit.}
+For a one-pole sampled sensor $Y_j=\rho Y_{j-1}+(1-\rho)X_j$ with $\rho=\exp(-2\pi f_{\rm BW}\Delta t)$, invert by $(Y_j-\rho Y_{j-1})/(1-\rho)$. Apply separately to position and a bit thresholded \emph{before} filtering. The sign of a blurred position is not the blurred bit. Exposure averaging needs a separately calibrated observation kernel; Brownian crossings are not Poisson detector counts. At $\T=2$ the simulated trap biases before inversion are $(-3.58\cdot10^{-5},+5.57\cdot10^{-5})$ for work and error. They are small for these long holds, not a guarantee for shorter protocols.
+
+The charge example illustrates another hazard. At $\T=8$ the two raw snapshots nearly cancel in work (bias $+1.4\cdot10^{-6}$) while the error is biased by $+.000184$. Agreement of work alone cannot validate a detector or an error match.
+\leaf
+
+\sub{An error budget fixed before collecting work}{budget}
+For $M$ snapshot means with independent resets across repetitions in each channel, let $R_j$ bound the width of a corrected single shot. At family failure probability $\alpha_0$ take
+\[
+ s_j=R_j\sqrt{\frac{\log(2M/\alpha_0)}{2N_j}} .
+\]
+To prove coverage, the log moment generating function of a centered bounded variable has second derivative equal to its variance under exponential tilt. This is at most $R_j^2/4$ by comparison to the interval midpoint. Integrate twice from zero, multiply independent moment bounds and minimize the exponential Markov inequality over the tilt. The two tails sum to at most $2\exp(-2N_js_j^2/R_j^2)$. A union bound proves simultaneous coverage without independence \emph{between} channels. For linear work estimates sum the $s_j$ weighted by absolute coefficients. Correlated resets require a separate argument or independent blocks.
+
+\lead{Match first.}
+Propagate independent calibration ranges for temperature, drive, gap, time, readout, preparation, numerical error and reference variation to worst-case biases $b$. Add any calibration coverage failure probability to $\alpha_0$. At $e_0=.1$ require both
+\[
+ |\hat e-e_0|+s_e+b_e\le.005,\qquad
+ |\widehat\T-\T_0|+s_t+b_t\le.005\T_0 .
+\]
+Otherwise report a mismatch without selection or retuning. Both matching inequalities include equality. For a matched run reject a specified prediction $H$ only if
+\begin{equation}\label{decision}
+ \boxed{|\widehat W-W_H(\T_0,e_0)|>s_W+b_W .}
+\end{equation}
+Variation of $H$ over the box must be budgeted once, or treated by directly comparing intervals. Failure to reject does not prove equality. In particular, rejection for a two-hold protocol is not a test of the infimum over all controls. If that is the target, either certify optimization error or compare to an interval that applies to the entire class.
+
+For $M=16$, $\alpha_0=.01$ and $N_j=10^6$ the unit-width radius is $.00200884$. For the ideal dot the range is below $1.2$. At $\T=2$ the absolute coefficient sum in \eqref{snap} is below $4.5$, so $s_e\le.002411$ and $s_W\le.01085$. The geometric prediction decreases with both variables: $\partial_e W_g=\log[e/(1-e)]-2\Lcal/(\T\sqrt{e(1-e)})$. Its largest corner displacement in the box is below $.030$. With $b_e=.001$ and total $b_W=.050$, the nominal $.382231$ protocol residual would be resolved. These are calibration requirements, not measured errors.
+
+\lead{Trap noise and time.}
+At nominal sampling $\rho=.533488$. Bounded output noise of magnitude $\nu$ is amplified by at most $A=(1+\rho)/(1-\rho)=3.287136$ (opposite signs attain it), whereas independent equal-variance noise has standard deviation gain $\sqrt{1+\rho^2}/(1-\rho)=2.429533$. For centered digital noise of magnitudes $.002$ in position and $.00025$ in the bit, the widths are $3.6+.004 A$ and $1+.0005 A$. At $\T=2$ this gives $s_W=.014039$, $s_e=.002012$; the nominal two-hold contrast clears the budget with $b_e=.001$, $b_W=.060$. Localization, drift and exposure are not included in that digital noise. Three times with two dot and three trap channels use 15 of the 16 means. A dark-mode experiment is a separate family unless significance is reallocated.
+\leaf
+
+\subsubsection*{Independent cycles, not independent frames}
+Allow five relaxation times for preparation plus overhead. A dot cycle lasts $(\T+5)/10^4+.0001$ seconds, a trap cycle $(\T+5)/18.40663+.050$ seconds. Multiplying by $10^6$ per channel gives the following continuous-operation budgets, excluding maintenance.
+
+\medskip\noindent\begin{minipage}{\linewidth}
+\captionof{table}{Wall time by duration. Three trap channels are midpoint and final position and final bit. Noninvasive simultaneous acquisition could share cycles.}\label{wall}
+\centering\small\sffamily
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrrrr@{}}
+\toprule
+$\T$&\diaghead{Dot cycle}&\diaghead{Dot/channel}&\diaghead{Trap cycle}&\diaghead{Trap/channel}&\diaghead{Trap, serial}\\\midrule
+2&.80 ms&13.33 min&.4303 s&4.98 days&14.94 days\\
+4&1.00 ms&16.67 min&.5390 s&6.24 days&18.71 days\\
+8&1.40 ms&23.33 min&.7563 s&8.75 days&26.26 days\\\bottomrule
+\end{tabular*}\end{minipage}
+
+\medskip\noindent Five time constants alone do not establish independence or accuracy: a neutral two-state reset retains $.4\ee^{-5}=.00270$ of an initial $.4$ offset. Validate preparation, increase waits or work with independent blocks and recompute the budget.
+
+\lead{Differential resolution for B2.}
+At the full-amplitude frontier, equal initial laws cancel from the difference of terminal means of $R=\log(P_1/P_0)$. This estimator requires all eight states. The three single-variable spans add to $\log(17\cdot9\cdot13/7)=5.649477$. With $10^6$ resets per arm, $s_{\Delta W}=.022698$ and each $s_e=.002009$. Require $b_e\le.001$ per arm and $b_{\Delta W}\le.050$ in total. A uniform $.010$ error in $R$ costs at most $.020$ across two means; total variation $.001$ per arm costs at most $.01130$ by the span bound. This leaves $.01870$ for initial mismatch, clock, pulse imperfections and drift. Replacing $10^{-1/4}-.1$ in \eqref{btwo} by $\exp(-t/4)-\exp(-t)$ gives less than $.002$ shift for a common $\pm.5\%$ time change. Thus $2(s_{\Delta W}+b_{\Delta W})<.179$, as shown in Figure~\ref{tubefig}. The uniform separation \eqref{tube} concerns optima. For interior controls the terminal-only estimator and optimality would both need rechecking.
+
+\sub{Seeded Monte Carlo pressure tests}{mc}
+Use a single NumPy PCG64 stream seeded at $26083$. Draw independent multinomial counts, not rounded expected counts. Unless stated otherwise each stopped cohort has a million shots. At $\T=2$ propagate the four states $(X,Y)$ from masses $(.5,0,0,.5)$ in binary order by the charge and report rates of \secref{inversion}. At either stop with law $p$, let $B$ select the report marginal and $L_L$ be the joint generator under the latch. Draw the post-by-pre table from
+\[
+ M B\exp(hL_L)\diag(p) B^T M^T .
+\]
+Flatten each table row by row, midpoint first and terminal second. This preserves correlations with independent classification errors. With $\lambda_L=.01\delta$, $f_L=.5$, $r_+=.012$, $r_-=.018$, the transmission is $.929958$ and width $1.16377$. The corrected final value is $.0999697$. Omitting leakage or classification correction alone gives respective expectations $.1085265$ and $.1089347$, both outside the matching box.
+
+For an additional 4096 blocks of 1024 shots from the same final table, a single-channel two-sided failure allowance $.05$ gives empirical coverage $1.000$; reducing the prescribed half-width by eight gives $.4260$. The block means fluctuate. Conservative coverage does not imply exact $95\%$ calibration.
+\leaf
+
+\lead{Trap and eight-state samples.}
+For the filter test draw two arrays of 150,000 independent uniform errors in $[-.002,.002]$, then equal-length arrays of positions uniform on the window and prior reports normal with mean zero and standard deviation $.5$. The largest sample amplification is $3.2750$, the standard deviation ratio $2.4293$. For trap snapshots draw 320-cell counts for midpoint position, final position and final bit, independently in that order. Add digital noise per channel: two fresh million-sample uniform means at the amplitudes in \secref{budget}, combined as (second minus $\rho$ times first) divided by $1-\rho$. This gives $\widehat W=.9445370$, $\hat e=.0998687$, within the designated radii. Finally sample U then E from their eight-state terminal laws at $\log10$, using lexicographic sign order with $-1$ first. The simulated difference is $-.4031560$; the largest bit offset is $.000384$. Both matching and differential tests pass under the stated budgets.
+
+\sect{Inference and limitations}{limits}
+\noindent There are three distinct questions an experiment can answer. Does a frozen model predict a particular waveform's work? Is that waveform optimal in a stated control class? Does the optimum equal a geometric expression? The first question needs no claim about optimality. For the second, one needs a reachability argument, an attaining dual or a certified search. Only then can a residual be assigned to the third question.
+
+\noteBox{Limits of the evidence.}{Verification is \textbf{synthetic only}. No raw chip or optical-tweezer data were available. The sign of $W_*-W_g$ in the colloidal double well remains \textbf{undetermined}. The serial trap budget is about \textbf{15--26 days} per duration versus \textbf{13--23 minutes per channel} for the dot. The $0.406\,\kbt$ B2 contrast requires \textbf{eight-state readout} for the proposed estimator; a logical occupancy trace contains none of this signal.}
+
+\lead{What to measure next.}
+Compare work to the specified protocol first. Check the temperature and energy scale, use several detector bandwidths, and test preparations independently. A value below a rigorous lower bound calls for rechecking the energy boundary, feedback and bath assumptions. If the protocol model survives, separate the reference conditional KL, the enabled amplitude and the count of holds. Ordered pulses test the projection products; a delay scan tests whether a hidden mode is excited; a rotation or dephasing control probes phase. A single scalar residual cannot distinguish these explanations.
+
+\lead{Scope of the counterexamples.}
+A1 is a smooth-space event process, whereas A2 uses a metric star and a fixed conditional lift. They show that higher dynamical response can have either sign with common statics. B2 preserves even rate multiplicities, but does not preserve all propagator projections. B3 preserves SLD information and integrated friction, not the KMB metric or the whole frequency spectrum. Removing the shared drive constraint would change all these optimization problems. None establishes a universal price for jumps or coherence.
+
+The 150 numerical checks included 39 negative controls. Matrix and grid comparisons test implementations, integer enclosures bound model quantities, and seeded samples test readout. Only the last involve sampling variability; none measures apparatus drift.
+
+The strongest positive conclusion at finite speed is structural: a known invariant response space can turn local measurements into a complete control model. Without it, the relevant object is how states prepared at one setting propagate and are read at another.
+\leaf
+
+\appendix
+\sect{Reproducing the continuous enclosures}{witness}
+\sub{All trial controls and endpoint intervals}{inputs}
+The following integers suffice to reconstruct the proposed pulses independently of an optimizer. Each row lists $10^5$ times the first $K-1$ tilts and $10^6$ times the center of the final-tilt interval. The half-width is $.0001$. The exact tilt is the unique root of $C(0)=.1$ in that interval, not necessarily its center.
+
+\medskip\noindent\begin{minipage}{\linewidth}
+\captionof{table}{Continuous-first-tilt witnesses for Table~\ref{continuous}. A continued line belongs to the same hold sequence.}\label{prefixes}
+\centering\begingroup\small\sffamily\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crlr@{}}
+\toprule
+$\T$&$K$&\diaghead{Prefix in units of $10^{-5}$}&\diaghead{Center}\\\midrule
+2&2&85784&1513941\\
+&4&66099, 97609, 132617&1621073\\
+&8&56329, 73695, 88873, 105006, 122798, 142718, 162882&1598025\\
+&16&49361, 61976, 69767, 77071, 84501, 92181, 100175, 108547,&1441666\\
+&&117376, 126749, 136778, 147555, 158998, 169994, 174449&\\\addlinespace
+4&2&63558&1293553\\
+&4&41185, 69723, 102117&1370463\\
+&8&32157, 46389, 60458, 75374, 91585, 109638, 129633&1404652\\
+&16&27510, 35740, 42598, 49467, 56483, 63696, 71153, 78907,&1349715\\
+&&87021, 95569, 104645, 114357, 124816, 135911, 145422&\\\addlinespace
+8&2&57777&1244475\\
+&4&30630, 58609, 89968&1265957\\
+&8&20175, 33493, 47120, 61467, 76887, 93846, 112876&1300310\\
+&16&15817, 22698, 29290, 35962, 42763, 49729, 56903, 64330,&1298105\\
+&&72067, 80178, 88740, 97849, 107623, 118169, 128968&\\\bottomrule
+\end{tabular*}\endgroup
+\end{minipage}
+
+\medskip\noindent For the DAC, each row below follows first tilts $-3,-2.5,\ldots,3$ in order. Centers are again in millionths. Use half-width $.0005$ for the first two entries at $\T=2$, $.0001$ for all others.
+\begin{center}\small\sffamily
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cl@{}}
+\toprule
+$\T$&\diaghead{Last-tilt centers in units of $10^{-6}$, all DAC competitors}\\\midrule
+2&2149365, 2135578, 2109725, 2065863, 1998595, 1904001, 1780460,\\
+ &1630866, 1467117, 1312318, 1191267, 1114323, 1074255\\\addlinespace
+4&1467400, 1465161, 1460510, 1450539, 1431073, 1398822, 1354755,\\
+ &1306097, 1263767, 1235277, 1220243, 1213596, 1210821\\\addlinespace
+8&1254906, 1254760, 1254480, 1253904, 1252736, 1250654, 1247763,\\
+ &1244865, 1242781, 1241638, 1241102, 1240863, 1240756\\\bottomrule
+\end{tabular*}\end{center}
+With these rounded centers the smallest certified endpoint margin over both sides of all 51 intervals exceeds $1.6\cdot10^{-6}$ in probability. The winning first tilts are $1,.5,.5$; the smallest competing work lower bounds exceed $1.0255,.8413,.8266$ respectively. Even after outward rounding as in Table~\ref{continuous}, these exceed the upper bounds of the winners. Higher-precision centers from a 640-cell shooting calculation give the same reported enclosures. The PDE calculation, not that shooting grid, certifies the strict inequalities.
+\leaf
+
+\sub{Constructing and checking the polynomial witnesses}{polynomials}
+Use $T_j(\cos\theta)=\cos(j\theta)$ on $[-1,1]$. The following recipe distinguishes a floating-point proposal from a rational acceptance test. Other proposals passing the same inequalities work equally well.
+
+\lead{Propose.}
+Use degrees $0$ through $108$. Let $D$ be differentiation in $y$ and $X$ multiplication by $y=1.8x$, truncating after each multiplication \emph{only for proposals}. Form $A=(D+10(X^3-X)-uI)D$. Let $B$ have columns $T_j-T_{j\bmod 2}$, $2\le j\le108$, and let $P$ drop the last two coefficient rows. Put $p=(T_0+T_1)/2$. Solve $PABz=-PAp$ for $E=p+Bz$. Select the 24 smallest real parts from $-PABv=rPBv$, taking real parts of vectors and rates. Fit the incoming polynomial minus $E$ by ordinary Euclidean least squares on the columns $Bv_j$; scale each column by its fitted coefficient to obtain $h_j$. For the gap take the first neutral vector and apply two Newton corrections to $P(A+rI)Bv=0$, with $v^T\Delta v=0$. A trial rate $.335452925127$ has residual radius below $10^{-9}$ by \secref{certificate}; the neutral stationary error radius is about $1.08\cdot10^{-7}$.
+
+\lead{Check.}
+Pack coefficients in units $1/S=10^{-24}$ and rates and controls in units $10^{-12}$. Correct coefficients 0 and 1 so the even and odd sums both equal $1/2$ for $E$, zero for each $h_j$. For coefficients $a_j$ compute derivative coefficients descending by $b_k=b_{k+2}+2(k+1)a_{k+1}$ starting from zeros, halving $b_0$ last. Use $2xT_j=T_{j+1}+T_{j-1}$ for $j>0$, $xT_0=T_1$. These follow by differentiating the cosine identity and by angle addition. Keep all degrees of the cubic drift. Evaluate \eqref{cprop} rounding upward. Enclose every $\ee^{-r_jd}$ using the two gap endpoints; use the interval midpoint rounded down in the next polynomial, adding its greater endpoint distance times $N(h_j)$ and $109/S$ per mode for coefficient rounding. For $C(0)$ sum alternating even coefficients; for $\E y=1.8-\int C\dd y$ use $\int_{-1}^1T_{2j}=2/(1-4j^2)$ by $x=\cos\theta$. The two error radii are $b$ and $3.6b$ plus any integration rounding.
+
+\lead{Elementary intervals.}
+For $-100\le x\le1$ put $z=x/2^{40}$. Enclose $\exp z$ by $[1+z,1/(1-z)]$ and square outward 40 times. Below $-100$ use $[0,1/S]$. For $a=(x-1)/(x+1)$, $x>0$, sum $2\sum_{k=1,3,\ldots,101}a^k/k$ rounding downward and subtract $2|a|^{103}/[103(1-a^2)]$ rounded up. This bounds $\log x$ below by the integrated geometric series; negate the bound at $1/x$ for the upper value. Apply the same rules in \eqref{loss} and \eqref{Cdual}. These are numerical enclosures under the stated model, not device uncertainty estimates.
+
+\begingroup
+\small\sffamily
+\pdfbookmark[1]{References}{refs}
+\bibliographystyle{unsrt}
+{\def\markboth#1#2{}\bibliography{citation}}
+\endgroup
+\end{document}

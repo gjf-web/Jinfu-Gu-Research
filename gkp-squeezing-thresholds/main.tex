@@ -1,0 +1,1154 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype,booktabs,enumitem,mathtools}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{titlesec,fancyhdr,caption,needspace}
+\usepackage[colorlinks=true,linktoc=all,bookmarksnumbered=true]{hyperref}
+\definecolor{Ink}{HTML}{162F47}
+\definecolor{Sea}{HTML}{006D69}
+\definecolor{Rust}{HTML}{AC4426}
+\definecolor{Slate}{HTML}{496078}
+\definecolor{Wash}{HTML}{EEF4F7}
+\definecolor{Mint}{HTML}{E5F4EF}
+\definecolor{Peach}{HTML}{FCF0E8}
+\hypersetup{linkcolor=Ink,citecolor=Sea,urlcolor=Sea,
+ pdftitle={Deterministic squeezing thresholds for GKP universal computation and single-vacuum magic},
+ pdfsubject={Gaussian displacement noise, logical interfaces and energy limits}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\titleformat{\section}{\sffamily\Large\bfseries\color{Ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{Sea}}{\thesubsection}{.65em}{}
+\titleformat{\paragraph}[runin]{\bfseries\color{Ink}}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{3.2ex plus .5ex minus .3ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{2.3ex plus .4ex minus .2ex}{.9ex}
+\titlespacing*{\paragraph}{0pt}{1.5ex plus .2ex minus .2ex}{.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{Sea}Deterministic squeezing thresholds}
+\fancyhead[R]{\small\sffamily\color{Slate}GKP computation and single-vacuum magic}
+\fancyfoot[R]{\sffamily\bfseries\color{Ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\captionsetup{font=small,labelfont={sf,bf,color=Sea},labelsep=period,skip=7pt,hypcap=false}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\textfloatsep}{16pt plus 2pt minus 3pt}
+\setlength{\intextsep}{15pt plus 2pt minus 3pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=5pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\linespread{1.045}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheoremstyle{finding}{9pt}{7pt}{\normalfont}{}{\sffamily\bfseries\color{Ink}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{\enspace\textcolor{Sea}{#3}}}
+\theoremstyle{finding}
+\newtheorem{claim}{Theorem}
+\newtheorem{support}[claim]{Lemma}
+\newenvironment{theorem}[2]{\renewcommand{\theclaim}{#1}\begin{claim}[#2]}{\end{claim}}
+\newenvironment{lemma}[2]{\renewcommand{\theclaim}{#1}\begin{support}[#2]}{\end{support}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\I}{\mathbb I}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\op}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\db}{\,\mathrm{dB}}
+\newcommand{\Smod}{\mathsf S}
+\newcommand{\Gmod}{\mathsf G}
+\newcommand{\CZ}{\mathrm{CZ}}
+\newcommand{\SUM}{\mathrm{SUM}}
+\newcommand{\FT}{s^*_{\mathrm{FT},\Gmod,\mathrm{det}}}
+\newcommand{\magic}{s^*_{\mathrm{magic}}}
+\newcommand{\round}{\operatorname{round}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\TV}{TV}
+\newcommand{\ssref}[1]{\S\ref{#1}}
+\newcommand{\lbl}[1]{\textsf{\bfseries\color{Sea}#1}}
+\tikzset{diagram/.style={font=\small\sffamily,text=Ink,>=Latex},
+ flow/.style={-{Latex[length=2mm]},draw=Ink,line width=.8pt},
+ box/.style={rounded corners=2pt,inner sep=3pt,align=center,fill=Wash,draw=Slate!55,line width=.5pt},
+ axis/.style={draw=Slate,line width=.6pt},guide/.style={draw=Slate!34,line width=.45pt}}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[1]{Overview}{overview}
+\noindent{\color{Sea}\sffamily\bfseries QUANTUM INFORMATION\enspace /\enspace CONTINUOUS VARIABLES}\par
+\vspace{6mm}
+\noindent\begin{minipage}{\linewidth}
+\raggedright\sffamily\bfseries\color{Ink}\fontsize{25}{29}\selectfont
+Deterministic squeezing thresholds for\\
+GKP universal computation and\\
+single-vacuum magic
+\end{minipage}
+\par\vspace{3mm}\noindent{\color{Sea}\rule{\linewidth}{1.1pt}}\par\vspace{3mm}
+\noindent\lbl{Abstract.} How much squeezing suffices to run a quantum circuit if every homodyne record must produce an output? We give a constructive answer for ideal Gottesman--Kitaev--Preskill (GKP) combs with independent Gaussian displacement noise, free vacuum inputs and otherwise ideal operations. For variance at most $1/280$ per quadrature, a distance-five CSS-17 construction simulates Clifford+$T$ circuits with arbitrarily small unconditional logical error. Neither end of the simulation needs a clean grid state or a noiseless syndrome instrument. A joint Gaussian bound follows the continuous residuals through successive Bell measurements. Feedback acts on one live wire, and a $15\to1$ protocol corrects rather than rejects nonzero syndromes.
+
+The resulting $21.4613\db$ upper bound on the required squeezing is conservative. A different task, producing one qubit outside the stabilizer octahedron with one vacuum, already succeeds above $5.2016\db$. The improvement comes from the sign of the logical $Y$ component. We prove optimality within a specified feedback family and a $0.0524\db$ necessary bound for a larger class of linear Bell sources. We also distinguish two orders of the energy and copy limits, and give two global tests at the zero-decibel Wigner boundary. Neither test presumes spatial separation.
+\par\vfill
+\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{Wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\centering\color{Ink}
+$\displaystyle \FT\le 10\log_{10}140\db <21.4613\db$\par\smallskip
+$\displaystyle 0.0524\db<\magic(\mathcal L)\le s_{\diamond}<5.2016\db$
+\par\smallskip\small\sffamily $\mathcal L$: unconditional linear Bell sources without preparation side information
+\end{minipage}}\endgroup
+\par\vfill
+\begin{center}
+\begin{tikzpicture}[diagram,x=0.61cm,y=1cm]
+ \fill[Wash,rounded corners=2pt] (10.46,-.23) rectangle (13.94,2.61);
+ \draw[axis,-{Latex}] (0,0) -- (23.15,0);
+ \foreach \x in {0,5,10,15,20}{\draw[axis] (\x,0)--++(0,-.09) node[below=2pt,font=\footnotesize\sffamily]{\x};}
+ \node[anchor=north east,text=Slate,font=\footnotesize\sffamily] at (23.18,-.12) {dB};
+ \draw[Rust,very thick] (.0524,.03)--(.0524,2.34)--(.55,2.34);
+ \node[anchor=west,align=left,text=Rust] at (.54,2.34) {\textbf{0.0524}\\linear Bell floor};
+ \draw[Sea,very thick] (5.2016,.03)--(5.2016,.83);
+ \node[anchor=south,align=center,text=Sea] at (5.2016,.81) {\textbf{5.2016}\\one vacuum};
+ \draw[Slate,line width=1pt] (10.46,.44)--(10.46,.62)--(13.94,.62)--(13.94,.44);
+ \node[align=center,text=Slate] at (12.2,1.64) {\textbf{10.46--13.94}\\numerical\\benchmarks};
+ \draw[Ink,very thick] (21.4613,.03)--(21.4613,1.88)--(21.02,1.88);
+ \node[anchor=east,align=right] at (21.02,1.88) {\textbf{21.4613}\\universal circuit\\zero post-selection};
+ \foreach \x/\col in {.0524/Rust,5.2016/Sea,21.4613/Ink}{\fill[\col] (\x,0) circle[radius=2.5pt];}
+\end{tikzpicture}
+\captionof{figure}{\textbf{Three tasks on one input scale.} Larger values mean less displacement noise. The first two marks bound one-vacuum magic in specified classes. The band spans selected circuit benchmarks; the rightmost mark is an analytic sufficient value, not a prediction of a critical point.}\label{fig:scale}
+\end{center}
+\clearpage
+\pdfbookmark[1]{Contents}{contents}
+{\small\tableofcontents}
+\clearpage
+\section{Inputs, logical outputs and the squeezing scale}\label{sec:model}
+\subsection{Resource accounting and the meaning of a threshold}\label{sec:ports}
+The distinction between a vacuum as a unit and a vacuum as a state changes the answer even at zero noise. Throughout, put
+\[
+ a=\sqrt\pi,\qquad v=\sigma^2,\qquad s(v)=-10\log_{10}(2v)\db .
+\]
+The vacuum covariance is $I/2$. With $R=(q_1,p_1,\ldots)^T$, $[R_j,R_k]=\ii\Omega_{jk}$ and $\Omega=\bigoplus_j\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$, write
+\[
+ W(z)=\ee^{\ii z^TR},\quad W(z)W(w)=\ee^{-\ii z^T\Omega w/2}W(z+w),\quad
+ \chi(z)=\langle W(z)\rangle .
+\]
+All lattices of continuous variables below are in \emph{Weyl frequency} coordinates. Under $R\mapsto SR+d$, $S\Omega S^T=\Omega$, the characteristic function becomes $\ee^{\ii z^Td}\chi(S^Tz)$. A classical random displacement of covariance $V$ is carried to covariance $SVS^T$; if centered Gaussian it contributes the factor $\exp(-z^TVz/2)$ before the transformation. A displacement covariance is not the second moment of a comb.
+
+The square GKP qubit has stabilizers $\ee^{2\ii aq},\ee^{2\ii ap}$ and logical $Z=\ee^{\ii aq}$, $X=\ee^{-\ii ap}$ in the positive stabilizer sector. Its formal basis combs $\ket{b_L}$ occupy $q=(2j+b)a$, $b=0,1$. Equivalently one embeds any logical density matrix by setting moments off the stabilizer commutant to zero and evaluating the remaining Weyl monomials as logical Paulis with their ordering phases. Positivity follows by grouping frequencies in cosets of the commutant and using matrix positivity within each coset, as in Lemma~1. This prescription also applies with a reference. In particular $\ket{\Phi^+_L}=(\ket{0_L,0_L}+\ket{1_L,1_L})/\sqrt2$ denotes the encoded Bell state.
+
+The formal wavefunction of $\ket{+_L}$ is $\sum_j\delta(q-ja)$. Its stabilizers $\ee^{2\ii aq},\ee^{\ii ap}$ force vanishing expectation for frequencies that do not commute with both. On the remaining lattice, Weyl multiplication fixes the sign. Independent white displacement gives
+\begin{equation}\label{eq:comb}
+ \chi_v(z)=\begin{cases}(-1)^{mn}\exp(-v\norm z^2/2),&z=(2ma,na),\quad m,n\in\Z,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+For every finite $v$ this is discontinuous at zero. A trace-class oscillator state has continuous characteristic function: use strong continuity on finite-rank operators and uniform approximation in trace norm. Adding white displacement to a distributional grid does not supply its missing energy envelope.
+
+\paragraph{Two inventories}
+In the \emph{strict} model $\Smod$, all input modes are independent copies of \eqref{eq:comb}. There are no extra vacuum, squeezed, thermal or heterodyne ports. Allowed operations are real affine symplectic transformations, destructive homodyne, discarding and measurable classical feedback. We specify ideal measurements by their Weyl moments in \ssref{sec:closure}; a separate ordinary real-line limit is treated in \ssref{sec:limit}. The \emph{Gaussian-augmented} model $\Gmod$ also supplies independent pure vacua. A Gaussian unitary can squeeze such a mode but cannot create a mode out of no input. Unless explicitly varied, only the comb inputs are noisy: there is no loss, gate noise, extra storage noise, detector inefficiency, finite envelope or wiring restriction. Idle wires keep their displacement.
+
+\paragraph{Quantum task}
+Use trace distance $D(\rho,\tau)=\norm{\rho-\tau}_1/2$; for a pure target write $F_\psi=\bra\psi\rho\ket\psi$ for its overlap probability. The target is an arbitrarily accurate simulation of finite Clifford+$T$ circuits from stabilizer preparations, including logical quantum output and destructive measurements. Logical errors are evaluated in a stabilizer interface, possibly a multimode GKP lattice followed by an arbitrary Pauli stabilizer code, with analog syndrome and record-dependent frames (\ssref{sec:coset}). An ideal decoder defines the comparison, not a physical input to the next operation. We require correctness on entangled wires, not merely sampling of classical answers. In particular one must be able to prepare the $+1$ eigenstate $\ket H$ of $(X+Z)/\sqrt2$, Clifford-equivalent to $\ket T=(\ket0+\ee^{\ii\pi/4}\ket1)/\sqrt2$. The Pauli convention is $ZX=\ii Y$.
+
+A protocol is \emph{deterministic} if the overall channel is trace preserving with a fixed worst-case budget; it never rejects a record or restarts the experiment. The bound is unconditional, not a worst-case fidelity over individual records. For a specified task let $s^*$ denote the infimum of feasible input dB values, with $\inf\varnothing=+\infty$. Thus $s\ge s(v_0)$ is a sufficient input condition and $s^*\le s(v_0)$ is an upper bound on the requirement. These inequalities point in opposite directions. Write $\FT$ for the deterministic computation threshold in $\Gmod$. The one-vacuum threshold $\magic$ allows one pure vacuum in addition to strict ports and asks only for one unconditional logical qubit with $|X|+|Y|+|Z|>1$, using the axis letters also for their expectations. The complement in the Bloch ball is the convex hull of the six Pauli eigenstates. A logical witness alone does not give a reusable qubit.
+
+\subsection{Why single-channel landmarks do not decide the circuit problem}
+Let $\mathcal A_w$ add independent isotropic variance $w$ to a single mode. Three useful reference points have distinct operational meanings:
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Property & $w$ & $s$ for $w=v$ & $s$ for $w=2v$\\
+\midrule
+Entanglement breaking begins & $1$ & $-3.01030$ & $0$\\
+Broadcast extension suffices for zero capacity & $1/2$ & $0$ & $3.01030$\\
+High-energy thermal coherent information vanishes & $1/\mathrm e$ & $1.33264$ & $4.34294$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The two right columns are in dB. The last one describes a scalar replacement, not a controlled-phase circuit.
+
+\paragraph{Entanglement breaking}
+Measure $q+q_b,p-p_b$ with $b$ in vacuum and prepare a coherent state centered at the readings. Measurement and preparation each contribute $\ee^{-\norm z^2/4}$, giving $\mathcal A_1$. Further noise preserves this property. Conversely, separability implies
+$\Var(q_1-q_2)+\Var(p_1+p_2)\ge2$ by single-mode uncertainty for products and the additional variance of the means for mixtures. A two-mode squeezed vacuum has each of these variances $\ee^{-2r}$. With one arm noisy the sum is $2(\ee^{-2r}+w)$, below two for some finite $r$ whenever $w<1$.
+
+\paragraph{Broadcasting}
+A gain-two amplifier followed by a balanced splitter gives outputs $a_{\rm in}+(b^\dagger\pm c)/\sqrt2$ in annihilation-operator notation, with $b,c$ independent vacua. Each noise pair commutes and has component variance $1/2$; the two output modes commute with each other. Add independent noise for $w>1/2$. Reliable unassisted quantum transmission would allow both receivers to decode half of the same Bell pair. Projecting the first pair onto its Bell target would disturb the joint state by vanishing trace distance (project a purification), leaving that pair independent of the rest. The second Bell overlap could then approach only $1/4$. This proves a zero-capacity region, not its sharpness.
+
+\paragraph{Coherent information}
+Purify a thermal input of quadrature variance $A$ by a second mode of the same variance and cross block $C\diag(1,-1)$, $C^2=A^2-1/4$. Adding $w$ on the first mode and removing the cross block by a two-mode squeeze with $\tanh 2r=2C/(2A+w)$ gives symplectic eigenvalues
+\[
+ \nu_\pm=\tfrac12(\sqrt{1+4Aw+w^2}\pm w).
+\]
+A thermal mode of variance $x+1/2$ has probabilities $x^j/(1+x)^{j+1}$, by integrating the photon statistics of a circular Gaussian coherent-state mixture. Its entropy is \mbox{$g(x)=(x+1)\log_2(x+1)-x\log_2 x$}. Thus the output entropy minus the joint entropy is
+\[
+ g(A+w-1/2)-\sum_{\pm}g(\nu_\pm-1/2)\longrightarrow-\log_2(\mathrm e w)
+\]
+for fixed $w>0$, since $g(x)=\log_2(\mathrm e x)+o(1)$ and $\nu_+\nu_-=Aw+1/4$. The zero of this expression is not a capacity converse.
+
+\paragraph{A covariance counterexample}
+For $\CZ$, $p_1\mapsto p_1+q_2$, $p_2\mapsto p_2+q_1$ with both $q$'s unchanged. The displacement covariance is
+\[
+ v\begin{pmatrix}1&0&0&1\\0&2&1&0\\0&1&1&0\\1&0&0&2\end{pmatrix}.
+\]
+The one-site symplectic eigenvalue is $\sqrt2 v$, not $2v$; both joint eigenvalues are $v$. Whitening a marginal does not remove its correlations with the other mode. In particular the $3.01\db$ broadcast calculation for $2vI$ is not a converse for computation.
+
+\subsection{Relation to earlier work}\label{sec:literature}
+A Clifford unitary permutes the Pauli operators up to signs under conjugation. On the square grid, Fourier rotation exchanges $X,Z$; $\exp(\ii q^2/2)$ gives phases $1,\ii$ on even and odd sites. The position addition $q_2\mapsto q_2+q_1$ with back action $p_1\mapsto p_1-p_2$ implements CNOT, and homodyne parity reads a Pauli. Arbitrary real symplectic transformations need not preserve this particular code. Work on simulation of GKP circuits and the role of vacuum inputs \cite{cff22,cff23,crff24} motivates separating simulation complexity from impossibility of a logical output. Gaussian-assisted universality and projection of Gaussian states into a GKP code are established themes \cite{baragiola,ymk}. We use the balanced Bell source of Walshe et al.\ \cite{walshe}; the extremum in \ssref{sec:optimal} concerns its displacement cost, not priority for that optical circuit.
+
+Yamasaki et al.\ \cite{yamasaki} report $7.8\db$ in a concatenated Steane setting with post-selected preparation and compare with $8.3\db$. These benchmarks must be distinguished from a deterministic protocol; neither is used as a zero-post-selection guarantee here. Renault et al.\ \cite{renault} give $11.5\db$ for RHG cluster squeezing, and Du et al.\ \cite{du} report $11.5\db$ for a three-dimensional cluster configuration. The circuit-level benchmarks of Yao et al.\ \cite{yao} include $10.46\db$ (BB) and $13.94\db$ (tricycle). Figure~\ref{fig:scale} uses the latter range for orientation: numerical or heuristic thresholds around $10.5$--$13.9\db$ are not analytic bounds for a common noise model. The higher number proved here pays for explicit joint error bounds and a fixed worst-case schedule. Communication results of Lin and Noh \cite{lin} and Zheng and Jiang \cite{zheng} concern channel coding and coherent information, not the resource-preparation task. No threshold from these comparisons enters a proof below.
+\section{A strict-port obstruction at every squeezing}\label{sec:closure}
+\subsection{An ideal homodyne kernel and commuting support}
+In the ideal model the Weyl group carries the discrete parameter topology. Its commuting one-parameter subgroups have spectral records that are characters, not necessarily ordinary real numbers. This convention specifies a model; it is not a claim that every finite-energy approximation implements the same conditional laws.
+
+\Needspace{6\baselineskip}
+\begin{lemma}{1}{Commuting support}
+Refine the classical history to include the unknown initial displacements. In $\Smod$, on each such fine history the nonzero frequencies form an additive subgroup $L$ on which
+\[
+ z^T\Omega w\in2\pi\Z,\qquad |\chi(z)|=1,\qquad
+ \chi(z)\chi(w)=\ee^{-\ii z^T\Omega w/2}\chi(z+w).
+\]
+This description is closed under the ideal homodyne kernel below and under arbitrary adaptive real Gaussian unitaries.
+\end{lemma}
+\begin{proof}
+These prescriptions define positive states: in $\langle A^\dagger A\rangle$ for $A=\sum c_jW(z_j)$, group terms by $z_j+L$. Different groups have no cross terms. Factoring out a common Weyl operator on the left in each group leaves a squared modulus by the twisted product law. The identity has expectation one. A displaced ideal comb satisfies the conditions. Products, real symplectic maps and multiplication by displacement characters preserve them. Discarding a mode takes the zero-frequency slice there.
+
+Absorb the local oscillator angles into the preceding Gaussian unitary. Let $H_m$ be the measured frequency space, isotropic over $\R$, and $z$ an unmeasured frequency. Set
+\[
+ D_m=\{h\in H_m:(0,h)\in L\},\qquad L'=\{z:\exists h\in H_m,\ (z,h)\in L\}.
+\]
+A record $y$ is a unit-modulus homomorphism on $H_m$; $y(h)=\exp(\ii h\cdot x)$ is the ordinary real-record case. The compact character group is the closed subset of a product of circles cut out by the multiplication laws. Give the coset $y(d)=\chi(0,d)$ for $d\in D_m$ its translated Haar measure. Indeed a character on a subgroup extends: on adjoining a generator, take a prescribed root if a least positive multiple is already present, and an arbitrary phase otherwise, then take a maximal extension. By the same argument characters separate nonzero elements of the quotient. Translation invariance therefore kills every moment outside $D_m$. Character polynomials are dense among continuous functions, so the moments determine the record law. It is not a uniform probability on the real line.
+
+For each $z\in L'$ choose a lift $(z,h_z)\in L$ and put
+\begin{equation}\label{eq:kernel}
+ \chi_y(z)=\chi(z,h_z)/y(h_z)\quad(z\in L'),\qquad \chi_y(z)=0\quad(z\notin L').
+\end{equation}
+Two lifts differ by $D_m$, giving the same value. Integrating $y(h)\chi_y(z)$ gives $\chi(z,h)$, since only $h-h_z\in D_m$ survives. The symplectic product of two lifts is exactly the product of their unmeasured parts. Hence the commutation condition and twisted multiplication law descend, and positivity follows as before. This is a specified pointwise conditional kernel, not an inference of simultaneous uniqueness from uncountably many almost-everywhere statements. For mixtures we keep the hidden history until the final average. Feedback can even multiply by a character such as $y(F^Tz)$ for a real gain matrix $F$. Induction applies to any choices for which the kernels, control and final averages are measurable and defined.
+\end{proof}
+
+On an ideal Bell pair a $q$ measurement can leave a $Z$ component. The line $q+\sqrt2 p$ on the measured mode meets the integer lattice only at zero, so it cannot create a coherent combination of $X$ and $Z$ on the other mode. In contrast the vacuum characteristic function $\exp(-\norm z^2/4)$ has full support, outside the hypothesis of Lemma~1.
+
+\subsection{The stabilizer interface}\label{sec:coset}
+Take a full-rank stabilizer frequency lattice $K$ on finitely many modes with $K^T\Omega K\subseteq 2\pi\Z$ (a statement about every pair of vectors). The joint eigenphases of a basis of stabilizers are the syndrome. Fixed signs may be absorbed into their phase origins. Write
+\[
+ \Lambda=K^\perp_{2\pi}=\{u:u^T\Omega K\subseteq2\pi\Z\}.
+\]
+The finite quotient $\Lambda/K$ labels logical Weyl classes; representatives differ, within each syndrome, by known phases. For a logical qubit use involutory Pauli classes with phases chosen to be self-adjoint in each sector. Two anticommuting axes have symplectic product an odd multiple of $\pi$ for \emph{all} representatives. This includes adding generators for any outer Pauli stabilizer code to single-mode grids, a global symplectic change of basis and tracing out other logical degrees of freedom. A record can choose the lattice, and the syndrome can choose a Pauli or Clifford frame. No nonstabilizer quantum decoder is supplied.
+
+\begin{theorem}{2}{Strict-port gap}
+Every such single-qubit output of a finite $\Smod$ circuit satisfies
+\begin{equation}\label{eq:gap}
+ |\langle X\rangle|+|\langle Y\rangle|+|\langle Z\rangle|\le1,\qquad
+ D(\rho_{\rm log},\op H)\ge\tfrac12(1-1/\sqrt2)>0.1464 .
+\end{equation}
+Consequently $s^*_{\rm strict}=+\infty$, even with unlimited classical computation.
+\end{theorem}
+\begin{proof}
+On a fine history let $E(\dd y)$ be the syndrome spectral measure. All Fourier coefficients of $\langle W(u)E(\dd y)\rangle$ are $\chi(u+k)$ times known phases, $k\in K$, by expanding products of the generators. If $(u+K)\cap L$ is empty this measure vanishes. No two anticommuting classes can both hit $L$. There are only finitely many classes, so a common null set suffices even if axes are chosen after reading the syndrome. At most one of the three components can be nonzero, and its modulus is at most one. Convexity gives the octahedral bound after mixing. Test trace distance with the norm-one operator $(X+Z)/\sqrt2$ to obtain the second inequality. Nothing in this argument requires preservation of a specified code at intermediate times.
+\end{proof}
+
+\section{A uniform real-line limit for normal inputs}\label{sec:limit}
+Pointwise convergence to \eqref{eq:comb} need not commute with a fast feedback rule or a changing measurement basis. Here all inputs are ordinary trace-class states and all homodynes are destructive, real-valued measurements.
+
+\begin{theorem}{3}{Uniform spectral exclusion}
+Fix $v>0$. Normalize the wavefunction
+\[
+ \psi_t(q)\propto\sum_{j\in\Z}\exp[-t(ja)^2/2-(q-ja)^2/(2t)]
+\]
+and then add white displacement of variance $v$. For at most $N=N(t)$ independent copies and no other ports, if
+\begin{equation}\label{eq:order}
+ t\downarrow0,\qquad N\sqrt t\,\log(\mathrm e N/t)\longrightarrow0,
+\end{equation}
+then $\langle X+Z\rangle\le1+o(1)$ uniformly over finite adaptive Gaussian circuits and the interfaces of \ssref{sec:coset}. In particular the distance bound in \eqref{eq:gap} holds up to $o(1)$.
+\end{theorem}
+\begin{proof}
+All choices can depend measurably on the past and on $t$, with no condition-number restriction. There are at most $N$ destructive measurements per path; between them a finite string of affine Gaussian maps composes to one.
+
+\paragraph{Spectral peaks}
+Write $z=(u,w)$ and $\lambda=(2ma,na)$. In $\int\overline{\psi_t(q-w/2)}\psi_t(q+w/2)\ee^{\ii uq}\dd q$ the difference of the comb indices is $n$ and the midpoint is $(j+n/2)a$. Periodize the midpoint Gaussian and integrate its Fourier coefficients. Its half-integer shift gives $(-1)^{mn}$, yielding
+\begin{equation}\label{eq:peaks}
+ \chi_{t,v}(z)=Z_t^{-1}\sum_{m,n}(-1)^{mn}
+ \exp\!\left[-\frac{\norm{z-\lambda}^2}{4t}-\frac{t(u^2+\lambda_p^2)}4-\frac{v}{2}\norm z^2\right].
+\end{equation}
+Here $Z_t$ is the numerator at zero, tending to one by the Gaussian tail of the nonzero lattice points. Set $d_q=1+t(t+2v)$, $d_p=1+2tv$, $b_j=\lambda_j/d_j$, $D_t=\diag(d_q,d_p)/(2t)$. Completing both squares writes each unsigned term as $c_\lambda\exp[-(z-b)^TD_t(z-b)/2]$, where
+\[
+ c_\lambda=\exp\!\left[-\tfrac14\big((t+2v)\lambda_q^2/d_q+(t+2v/d_p)\lambda_p^2\big)\right]
+ \le\ee^{-c_v\norm\lambda^2}
+\]
+with $c_v>0$ uniform for small $t$. This also shows pointwise convergence to \eqref{eq:comb}.
+
+\paragraph{Cutting off in trace norm}
+Let $G_{D_t}$ be the centered Gaussian state with the displayed large covariance. Its shifted peak is the characteristic function of $W(-b/2)G_{D_t}W(-b/2)$, with the \emph{same} sign on the two sides, so the Weyl phases cancel and the trace norm stays one. Dropping $\norm\lambda>R$ costs at most $C_v\ee^{-c'_vR^2}$ in trace norm, by summing half the Gaussian exponent.
+
+In the centered coordinates of each remaining peak multiply each axis by $h(z_j/r)$ for an even smooth cutoff between zero and one, equal to one for arguments of magnitude at most $1/2$ and zero beyond one. The cost per peak is $O(\ee^{-cr^2/t})$ for large $r/\sqrt t$. To see this, factor out the vacuum characteristic function. The remainder is a classical Gaussian displacement transform with scales $s_j=\sqrt{(D_t)_{jj}-1/2}\asymp t^{-1/2}$. After rescaling, the one-dimensional difference is $f(x)=\ee^{-x^2/2}(1-h(x/(s_jr)))$. Both $\norm f_1$ and $\norm{f''}_1$ are $O(\ee^{-c(s_jr)^2})$ by Gaussian polynomial tails on $|x|\ge s_jr/2$. Bound the inverse transform on $|y|\le1$ by $\norm f_1$ up to normalization, elsewhere by $\norm{f''}_1/y^2$ using two integrations by parts. Its $L^1$ norm has the same bound, invariant under the scale change. Telescope the product over two axes. Mixing displaced vacua with a signed density costs at most its $L^1$ norm in trace norm. Shift the peaks back and use $\sum c_\lambda=O_v(1)$.
+
+With $L_0=\log(\mathrm e N/t)$ choose $R=C_v\sqrt{L_0}$ and $r=C_v\sqrt{tL_0}$ with sufficiently large constants. The cutoff operator $B_t$ is self-adjoint by paired peaks, not necessarily positive. The single-copy error $\epsilon_t\le C_v\ee^{-3L_0}$ gives
+\begin{equation}\label{eq:tracecut}
+ \norm{\rho_{t,v}^{\otimes N}-B_t^{\otimes N}}_1
+ \le N\epsilon_t(1+\epsilon_t)^{N-1}=o(1).
+\end{equation}
+Unused ports may always be discarded.
+
+\paragraph{No pair of anticommuting lifts}
+In each mode every retained frequency is within $\delta=2r+t(t+2v)R$ of an original lattice point of norm at most $R$. The symplectic product of any two joint frequencies deviates from $2\pi\Z$ by at most $N(2R\delta+\delta^2)=o(1)$, eventually strictly less than $\pi$. A symplectic map preserves the product and discarding takes a slice. At each actual record the unnormalized conditional characteristic function after homodyne is a partial inverse Fourier transform in the measured frequencies. Each nonzero value therefore admits a lift to the preceding support. The lifts preserve symplectic products because measured frequencies are isotropic. These operations preserve smooth compact frequency support for each fixed record. Partial Fourier inversion and linear coordinate changes give Schwartz kernels, hence trace-class operators: their Hermite matrix elements decay faster than any power in both indices. The argument follows each path separately and allows early termination.
+
+\paragraph{No division by rare record probabilities}
+For each terminal record the Fourier-measure argument of Theorem~2 shows that the signed operator has only mutually commuting nonzero logical classes. Select a missing axis among $X,Z$ after the frame choice; one can test the countably many lattice coefficients of each of finitely many classes before choosing. Its integrated expectation is zero on the signed input. On the true input it differs by at most \eqref{eq:tracecut}, since this adaptive test is a measurement with a score in $[-1,1]$, pulled back to an operator of norm at most one. The complementary chosen axis contributes at most one on the true input. This proves the claim without assigning conditional probabilities to $B_t$.
+\end{proof}
+
+Condition \eqref{eq:order} is sufficient, not a critical energy law. In particular it says nothing about $N\to\infty$ at fixed $t>0$, or a coupled limit with $v\to0$. The order of limits will matter in \ssref{sec:energy}.
+
+\Needspace{8\baselineskip}
+\section{Displacement covariance and optimal linear Bell preparation}\label{sec:bell}
+\subsection{Symplectic invariants and a refined observation}
+\begin{lemma}{4}{Joint and conditional noise}
+For $V=vSS^T$ with $S$ symplectic, $V\Omega V=v^2\Omega$, all symplectic eigenvalues equal $v$ and $\det V=v^{2N}$ on $N$ modes. Suppose one observes the exact classical noise $H\xi$ and keeps $K\xi$, $\xi\sim\mathcal N(0,vI)$, where $H$ has independent rows and
+\[
+ H\Omega H^T=0,\qquad K\Omega H^T=0,\qquad K\Omega K^T=\Omega_{\rm out}.
+\]
+Then, with $P=I-H^T(HH^T)^{-1}H$, the conditional covariance satisfies
+\[
+ V_c=vKPK^T,\qquad V_c+\ii v\Omega_{\rm out}\succeq0.
+\]
+In particular every retained canonical pair has determinant at least $v^2$.
+\end{lemma}
+\begin{proof}
+The first identity follows by multiplication, giving $(\Omega V)^2=-v^2 I$. Orthogonal decomposition of a white Gaussian gives the projection $P$. The three row relations yield $KP\Omega PK^T=\Omega_{\rm out}$, so use $I+\ii\Omega\succeq0$ and take a two-row principal minor. If every other mode is measured in one quadrature and none is discarded, the rows of $KP$ lie in $\ker H\cap\ker(H\Omega)$, an $\Omega$-invariant space of the output dimension. Choosing orthonormal pairs there by successive unit vectors and their $\Omega$ partners makes the restricted map square symplectic, giving equality of all conditional symplectic eigenvalues to $v$.
+\end{proof}
+
+The joint additive-noise channel is white noise conjugated by inverse Gaussian changes of basis. A marginal need not share that equivalence. For example after $\CZ$ and Fourier rotation of the right arm, revealing the left momentum noise gives right covariance $v\diag(2,1/2)$: a single quadrature can improve. The refined observation is not an actual alias-free syndrome. Passive mixing alone can entangle oppositely squeezed modes at unit operator norm. A nontrivial cost arises here from specifying the target lattice.
+
+\subsection{A sharp cost for the standard Bell lattice}\label{sec:optimal}
+\begin{theorem}{5}{Linear Bell sources}
+Use any number of strict ports, optionally with independent normal Gaussian auxiliaries of finite covariance, a fixed Gaussian network, homodyne, affine displacement feedback on raw readings and discarding. Assume that ideal combs yield $b\ge1$ standard square-grid $\ket{\Phi^+_L}$ pairs exactly and unconditionally. If $K$ maps input comb displacements to the retained quadratures, then
+\begin{equation}\label{eq:bellbound}
+ \tr(vKK^T)\ge5bv,\qquad \lambda_{\max}(vKK^T)\ge2v .
+\end{equation}
+Each unnormalized Einstein--Podolsky--Rosen (EPR) row $q_R-q_L,p_L+p_R$ has variance at least $v$. If all these row minima are attained for $v>0$, the EPR displacement variables are mutually independent. All bounds are simultaneously attainable.
+\end{theorem}
+\begin{proof}
+Pulling a final Weyl observable back through affine feedback inserts an exponential of a measured row, which spectral integration replaces by the corresponding Weyl operator. It commutes with the retained rows at that step. Iteration gives the input characteristic functions at $K^Tz$ and $J^Tz$ for combs and auxiliaries respectively, times a fixed phase, with $K\Omega K^T+J\Omega J^T=\Omega_{\rm out}$. The normal Gaussian factor has modulus strictly less than one at nonzero frequency. Modulus one on a full-rank target stabilizer lattice forces $J=0$.
+
+Use quadrature names for coefficient rows in frequency units $a$. Per pair a basis of the Bell stabilizer lattice is
+\[
+ r_1=q_R-q_L,\quad r_2=p_L+p_R,\quad r_3=q_L+q_R,\quad r_4=p_L-p_R .
+\]
+They have squared norm two, are orthogonal, and the conjugate pairs $(r_1,r_4),(r_3,r_2)$ have absolute symplectic product two. Each $r_iK$ is a nonzero integer row with even position entries by \eqref{eq:comb}. Its squared norm is at least one, and in each conjugate pair at least one row has a nonzero position entry, hence squared norm at least four. In the orthonormal basis $r_i/\sqrt2$ the trace contribution is at least $(1+4+1+4)/2$, with a diagonal entry at least two. A row of squared norm one is a signed momentum coordinate. Full row rank precludes repeated such coordinates, proving independence for white Gaussian input.
+
+In particular use the balanced source $T_b$ given by
+\begin{equation}\label{eq:T}
+ \begin{aligned}
+ q_L&=q_1-p_2/2,& p_L&=p_1/2+q_2,\\
+ q_R&=q_1+p_2/2,& p_R&=p_1/2-q_2 .
+ \end{aligned}
+\end{equation}
+It is symplectic, $T_b^TT_b=\diag(2,1/2,2,1/2)$, and the four rows pull back to $p_2,p_1,2q_1,2q_2$ with positive stabilizer phases, generating the full input lattice. Direct sums give any $b$. The marginal blocks are $5vI/4$ and the cross block is $3v\diag(1,-1)/4$.
+\end{proof}
+
+At minimum trace, each conjugate pair must consist of a signed unit momentum and twice the corresponding position up to sign: the first realizes length one, the second must pair with it and has length exactly two. Different pairs use distinct input modes. This equality condition will be essential for the one-vacuum optimization.
+
+Optically, squeeze both inputs to $(\sqrt2q,p/\sqrt2)$ (unit-cell or qunaught states), rotate the second to $(p/\sqrt2,-\sqrt2q)$, then take the difference and sum divided by $\sqrt2$ \cite{walshe}. A passive unitary with discarding alone has orthonormal retained rows and cannot achieve the target. Passive optics with active electronic gains need not have such rows, but still obey \eqref{eq:bellbound}. Nonlinear modular corrections or changes of symplectic matrix based on the record are outside the theorem. For an integer symmetric graph $A$, the same nonzero-row argument bounds the variance of $p_i-\sum_j A_{ij}q_j$ by $v$ from below. The shear $p\mapsto p+Aq$ attains it, although the bare $p_i$ variance is $v(1+\sum_j A_{ij}^2)$.
+
+\paragraph{Why sphere packing is insufficient}
+In units of $a$, the two-input product lattice has covolume four and minimum squared length one. The Bell lattice requires matching position parities and matching momentum parities. It has covolume four and eight shortest vectors of squared length two. The even-sum lattice $D_4$ has covolume two and 24 vectors of squared length two (any two entries $\pm1$). Their physical squared packing radii are $\pi/4,\pi/2,\pi/2$, respectively. Scaling $D_4$ by $2^{1/4}$ fixes the volume but multiplies every nonzero integral symplectic pairing by $\sqrt2$, violating commutation in these coordinates. The comparison does not rule out changing orientation or encoding; it rules out inferring symplectic implementability from these Euclidean data alone.
+\section{What a single vacuum contributes}\label{sec:vac}
+\subsection{The full projection instrument and noiseless feedback}\label{sec:projection}
+Prepare \eqref{eq:T}. Mix a data mode $D$ with the left arm on a balanced splitter and measure $x=q_D-q_L$, $y=p_D+p_L$ by two homodynes, restoring the factor $\sqrt2$ electronically. These observables commute. Reduce the pair modulo $2a$. For an ideal Bell resource and vacuum wavefunction $\psi(u)=\pi^{-1/4}\ee^{-u^2/2}$, the right-arm logical column $A$ and record density on $[0,2a)^2$ are
+\begin{equation}\label{eq:inject}
+ A_b(x,y)=\sum_{j\equiv b\ (2)}\psi(x+ja)\ee^{-\ii y(x+ja)},\qquad
+ p(x,y)=\frac{|A_0|^2+|A_1|^2}{4a}.
+\end{equation}
+The state is proportional to $AA^\dagger$. To verify the instrument, test $AA^\dagger/(4a)$ with $Z^dX^e$ and multiply by $\exp(\ii a(rx+sy))$ for integers $r,s$. The $y$ integral fixes the index difference to $s$, so $s\equiv e\pmod2$. Substituting $u=x+ja$, the two coverings add only if $r\equiv d\pmod2$. The remaining integral is $\int\overline{\psi(u)}\ee^{\ii aru}\psi(u+sa)\dd u$. This is exactly the ordered input moment of $\ee^{\ii arq_D}\ee^{\ii asp_D}$ times the Bell moment of $Z_L^{-r}X_L^sZ_R^dX_R^e$; ordering phases on the measured modes cancel. The identity moment gives normalization, and all moments together specify the instrument. The same calculation works for a squeezed input. For a displaced pair the readings are translated and the right-arm displacement is retained.
+
+At $(0,0)$ both amplitudes are positive and Fourier summation gives $A_b=\sum_c(-1)^{bc}A_c/\sqrt2$, the $H$ eigenvector. This particular record has probability zero. To see explicitly how all records can be used, first consider $v=0$.
+
+\paragraph{Coverage of the Bloch sphere}
+Up to a common nonzero factor, the projective column is
+\[
+ [F(z):\ee^{-\pi/2-az}F(z+a)],\qquad z=x+\ii y,\qquad F(z)=\sum_k\ee^{-2\pi k^2-2akz}.
+\]
+The series is locally uniformly convergent, $F(z+\ii a)=F(z)$ and $F(z+2a)=\ee^{2az+2\pi}F(z)$. On a translated $2a$ by $\ii a$ rectangle avoiding boundary zeros, the integral of $F'/F$ is $2a\cdot\ii a=2\pi\ii$: the horizontal sides cancel. There is one zero counting multiplicity, so $F(z)$ and $F(z+a)$ have no common zero. The ratio defines a nonconstant holomorphic map from the torus of periods $2a,2\ii a$ to the sphere. Its image is open and compact, hence the whole sphere. Compactness bounds the density away from zero and gives a finite Lipschitz constant in pure-state trace distance. A disk about any preimage now shows that every ball of radius $0<\eta\le1$ receives probability at least $c\eta^2$, uniformly in its center.
+
+\paragraph{One wire, fixed horizon}
+Start a known live qubit at $\ket+$ and track its pure state from the records. Within $\eta$ of $\ket T$, idle for the rest of the budget. Otherwise use a Clifford to move the smallest absolute Bloch component to $Z$. The live amplitudes $\alpha,\beta$ now have squared magnitudes at least $d=(1-1/\sqrt3)/2$. Use the qubit as CNOT control with a fresh \eqref{eq:inject} target $(u,w)$, and measure the target in $Z$. The live amplitudes, before normalization, are
+\[
+ (\alpha u,\beta w)\quad\text{or}\quad(\alpha w,\beta u).
+\]
+Both outcomes continue on the same wire. The first occurs with probability at least $d$ for every target and gives a surjective projective map with uniformly bounded Lipschitz constant: the diagonal map before normalization has smallest singular value at least $\sqrt d$. Thus at each active step there is probability at least $c'\eta^2$ of reaching the desired ball. After $k$ steps the unconditional distance is at most $\eta+(1-c'\eta^2)^k$, including paths that never reached it. There is no pool of candidates and no restart.
+
+This construction need not assume exact real arithmetic. Bin the torus at mesh $\delta=\eta^2/k$. At each cell center approximate the amplitudes by complex dyadic rationals before normalization. The Gaussian tail requires $O(1+\sqrt{\log(1/\delta)})$ terms and Taylor expansions of order $O(1+\log(1/\delta))$ suffice for the exponentials on those terms. Smoothness and the positive norm minimum give uniform $O(\delta)$ pure-state error. In a comparison process keep the true cell probabilities but use those approximate states. The preceding hit argument with a ball of half the radius survives, by the uniform Lipschitz bound. Track unnormalized amplitudes by multiplication and Clifford maps; comparisons with the target require only rational arithmetic and $\sqrt2$, with polynomial bit growth in the horizon and precision. Running exactly this classical control on the true states costs $O(k\delta)$ additional trace distance: telescope replacements of the $k$ labeled auxiliaries before the feedback channel. This avoids assuming that a long normalized trajectory is numerically stable.
+
+\paragraph{Using the resource}
+With $\ket T$ as target, data-controlled CNOT and target $Z$ measurement implement $T=\diag(1,\ee^{\ii\pi/4})$ on outcome zero and $T^\dagger$ up to phase on outcome one. Correct the latter with $S=\diag(1,\ii)$. An imperfect auxiliary costs at most its trace distance by contractivity, even with a reference. Telescoping over uses proves noiseless universality with $O(\eta^{-2}\log(1/\eta))$ steps per $O(\eta)$-accurate resource. Positive noise will require a different feedback estimate and encoded correction.
+
+\subsection{A baseline that erases the third component}\label{sec:symmetric}
+Define the even square wave $B(x)=\sgn\cos(ax)$ and $F_d(x)=\E B(x+\sqrt d\,G)$ for standard normal $G$. The nearest-grid logical $Z,X$ tests are $B(q),B(p)$: translating by an odd multiple of $a$ reverses the sign, and only odd harmonics occur. They are anticommuting involutions, equivalently the parities after correcting to the nearest grid in each syndrome sector. Boundaries below have zero probability. Use $Y=-\ii ZX$ in this interface.
+
+\begin{theorem}{6}{Hadamard-symmetrized crossing}
+With \eqref{eq:T} and one vacuum, displace the right arm by $a(\round(x/a),\round(y/a))$, then apply identity or logical Hadamard with equal probability. In nearest-grid evaluation the unconditional qubit is outside the octahedron exactly for $v<v_M$, where $v_M$ is the unique root of
+\begin{equation}\label{eq:M}
+ M(v)=2\E[B(U)B(V)]=1,\qquad
+ \Cov\binom UV=\begin{pmatrix}1/2+5v/4&3v/4\\3v/4&5v/4\end{pmatrix}.
+\end{equation}
+Here $(U,V)$ is centered normal. The crossing is approximately $8.2977\db$.
+\end{theorem}
+\begin{proof}
+For $Z$ ignore the commuting $y$ reading and the momentum correction. In the ideal Bell state the left and right positions have equal grid parity. After rounding those parities cancel, leaving $B(q_D-\xi_{q_L})B(\xi_{q_R})$. For $X$ the analogous product is $B(p_D+\xi_{p_L})B(\xi_{p_R})$. These are separate marginal calculations, not a joint vacuum measurement. By evenness and \eqref{eq:T}, each expectation is $M/2$. The equal mixture interchanges $X,Z$ and erases $Y$; a fresh comb position parity is an exact fair bit since its distribution modulo $2a$ is invariant under a shift by $a$.
+
+For the sign and monotonicity, split off a common normal $C$ of variance $3v/4$:
+\begin{equation}\label{eq:heat}
+ M(v)/2=\E[F_{1/2+v/2}(C)F_{v/2}(C)].
+\end{equation}
+Inside $(-a/2,a/2)$, $F_d(x)$ is the survival probability up to time $d$ of variance-rate-one Brownian motion started at $x$ and killed at either endpoint. The expected contribution after the first hit vanishes by antisymmetry about the boundary. Survival is positive and strictly decreases with time, since escape in any further positive interval has positive probability. It is even and nonincreasing in $|x|$: couple starting points $0\le x<y<a/2$ by reflecting the paths about $(x+y)/2$ until meeting and then synchronizing. Survival of the outer path implies survival of the inner one.
+
+Both factors are antiperiodic under $a$; their product is nonnegative, even, $a$-periodic and decreasing from its central maximum on a half-cell. It decreases strictly in $v$ in the interior. Additional common heat averaging cannot increase its value at zero: the derivative of an even unimodal periodic function under heat evolution has zero endpoint values on the half-cell and stays nonpositive by the maximum principle. Apply this first to smooth positive times and take the limit at zero. Hence $M$ is positive, strictly decreasing to zero, and continuous at zero with
+\[
+ M(0)=\frac8\pi\sum_{j\ge0}\frac{(-1)^j}{2j+1}\ee^{-\pi(2j+1)^2/4}>1
+\]
+by the first two terms. The numerical enclosure in \ssref{sec:cert} completes the crossing calculation.
+\end{proof}
+
+The logical test has not separated a faultless qubit from its continuous residual. In \ssref{sec:ft} we explicitly keep the residual. In \ssref{sec:magic} we instead improve this one-output test by retaining the sign of $Y$.
+
+\section{A solvable Bell--CSS experiment and its endpoints}\label{sec:css}
+\subsection{Two labels, two correlated arms}
+For an odd integer gain $g$, apply a controlled phase and then rotate the right mode:
+\[
+ (q_L,p_L,q_R,p_R)=(q_1,p_1+gq_2,p_2+gq_1,-q_2).
+\]
+The four Bell stabilizers pull back to $p_2+(g-1)q_1,p_1+(g-1)q_2,p_2+(g+1)q_1,p_1+(g+1)q_2$, all positive stabilizers with unchanged lattice covolume. Even $g$ fails the parity condition. Simultaneous measurement of $q_R-q_L,p_L+p_R$ gives displacement contributions
+\begin{equation}\label{eq:gnoise}
+ \xi_{p_2}+(g-1)\xi_{q_1},\qquad \xi_{p_1}+(g-1)\xi_{q_2}.
+\end{equation}
+They are independent, with variance $t=c_gv$, $c_g=1+(g-1)^2$. Here $t$ denotes link variance, not an envelope. Removing the interarm covariance would predict $(2+g^2)v$: the same $3v$ for $g=1$ and $-1$ instead of $v$ and $5v$. This error has no consistent direction.
+
+Arrange independent pairs in $m$ rows of length $n$. Unknown right-arm Pauli shifts $a x_{ij},a z_{ij}$ encode two bits $x,z$ by
+\[
+ x_{ij}=u_i,\qquad \bigoplus_i u_i=x,\qquad \bigoplus_j z_{ij}=z\quad\text{for every }i .
+\]
+Choose masks independently and uniformly subject to the constraints. These are normalizer cosets of a rectangular Shor code of Calderbank--Shor--Steane (CSS) type, with separate checks on the two Pauli components: $X$ stabilizers flip an even number of entire rows, $Z$ stabilizers have even weight in every row. They commute, have combined rank $m-1+m(n-1)=mn-1$, and nontrivial complementary logical representatives overlap oddly. The only observations are the two shifted EPR readings modulo $2a$, or just their nearest parities for hard decisions. The task is to recover both labels with probability tending to one along some sequence of rectangles. No ideal quantum data input has been assumed.
+
+\subsection{The critical test including equality}\label{sec:critical}
+For a symmetric binary experiment with conditional densities $f_0,f_1$ interchanged by an involution, put
+\begin{equation}\label{eq:UV}
+ f=\tfrac12(f_0+f_1),\qquad b=\frac{f_0-f_1}{f_0+f_1},\qquad
+ U=\int\sqrt{f_0f_1}=\E_f\sqrt{1-b^2},\qquad V=\E_f b^2 .
+\end{equation}
+Use counting measure in the discrete case. Assume distinct positive laws with bounded log likelihood ratio, as for a wrapped Gaussian of fixed positive finite variance and its half-period translate. The two axes may have different experiments.
+
+\begin{theorem}{7}{Rectangular reliability}
+Under optimal decoding the double-label task is achievable if and only if
+\begin{equation}\label{eq:critical}
+ U_X\le V_Z.
+\end{equation}
+For a given sequence the conditions are $me_n\to0$ and $mV_Z^n\to\infty$, where $e_n$ is the equal-prior error for $n$ repetitions of the $X$ experiment.
+\end{theorem}
+\begin{proof}
+With uniform labels the $X$ row bits are independent and fair. The posterior bias of their parity is the product of the row biases, whose mean absolute values are $1-2e_n$. Thus the optimal $X$ error is $[1-(1-2e_n)^m]/2$. Its vanishing requires $n\to\infty$ and is equivalent to $me_n\to0$.
+
+The $Z$ density in one row given $z$ is $\prod_j f(y_j)[1+(-1)^z\prod_j b(y_j)]$, by expanding the parity constraint. The affinity $A_n$ between the two row hypotheses satisfies
+\[
+ 1-V_Z^n\le A_n=\E\sqrt{1-\prod_j b_j^2}\le1-V_Z^n/2
+\]
+using $1-x\le\sqrt{1-x}\le1-x/2$. The total affinity is $A_n^m$. For probability densities of affinity $A$, $1-A\le\TV\le\sqrt{1-A^2}$ by $\min(p,q)\le\sqrt{pq}$ and Cauchy--Schwarz on the difference of roots times their sum. The optimal error $(1-\TV)/2$ vanishes precisely when $A_n^m\to0$, equivalently $mV_Z^n\to\infty$ by these bounds and $\log(1-x)\ge-2x$ near zero. The axes are independent, so neither marginal can be improved by joint inference and the union bound suffices for success.
+
+It remains to resolve equality of the exponents. Under density $\sqrt{f_0 f_1}/U_X$, $L=\log(f_0/f_1)$ is symmetric, bounded and nonconstant. Integrating the lesser likelihood gives
+\[
+ e_n=\tfrac12 U_X^n\E\exp(-|L_1+\cdots+L_n|/2).
+\]
+Chebyshev gives $e_n\ge cU_X^n\exp(-C\sqrt n)$. For the upper bound choose $d>0$ with $p=\Pr(|L|\ge d)>0$. With exception probability $O(1/n)$ at least $np/2$ terms meet this threshold. Condition on their magnitudes and all remaining terms. The $k$ large signs are independent and fair. Sign sums in a given half-open interval of length $d$ correspond to an antichain of positive-sign sets: strict inclusion adds at least $2d$. A random permutation's prefix chain meets the antichain at most once, so its size is at most $\binom{k}{\lfloor k/2\rfloor}$. Dividing by $2^k$ gives $O(k^{-1/2})$, for even $k$ by the product $\prod_{j\le k/2}(1-1/(2j))$ and for odd $k$ by comparison. Summing interval bounds with exponential weights yields $e_n\le C'U_X^n/\sqrt n$. If $U_X>V_Z$, the lower bound contradicts both sequence conditions holding together. Otherwise take $m=\lceil n^{1/4}V_Z^{-n}\rceil$, which also works at equality.
+\end{proof}
+
+The decoder sums row log likelihood ratios on $X$ before taking parity. On $Z$ it sums $\log[(1+\prod b_j)/(1-\prod b_j)]$ across rows. This takes $O(mn)$ real operations. At fixed efficiently computable variance, a symmetric mesh of order $(mn)^{-3}$ and rational density tables of comparable absolute error change joint $L^1$ distance by $o(1)$, by bounded derivatives on the circle and telescoping. Gaussian tails are exponentially small, and exact products and comparisons of rational likelihoods have polynomial bit cost in physical length. An even number of bins preserves half-period symmetry. Translating by any mask in the normalizer just permutes the hypotheses or leaves them unchanged. Fair ties thus equalize risk, and a fixed tie rule costs at most twice that risk in the worst case. The converse for the average also rules out worst-case success. The aspect ratio can be exponential; the complexity is in block size.
+
+\subsection{Analog and hard thresholds}\label{sec:analog}
+For a wrapped Gaussian and its shift by $a$, increasing variance adds a strictly positive circular convolution. The new $b$ is the conditional expectation of the old one. Strict Jensen inequalities for $\sqrt{1-b^2}$ and $b^2$ make $U(t)$ strictly increasing and $V(t)$ strictly decreasing, since the first harmonic is nonzero. At zero noise the two masses are distinguishable, and at infinite noise the nonconstant harmonics vanish. Continuity gives a unique $t_A$ with $U=V$. In fact, differentiating the heat equations for $f,fb$ and integrating by parts gives $V'=-\int f(b')^2<0$ in physical coordinates. Thus on a compact positive bracket the slope of $U-V$ is bounded below by a positive constant. Uniform quadrature and bisection to inverse-polynomial accuracy there also suffice for the critical-variance decoder.
+
+Hard error $p(t)=(1-F_t(0))/2$ increases strictly to $1/2$ by the survival argument. Here $U=2\sqrt{p(1-p)}$, $V=(1-2p)^2$; the unique critical probability is
+\[
+ p(t_H)=\frac{1-\sqrt{(\sqrt5-1)/2}}2\in(0.106924,0.106925).
+\]
+Section~\ref{sec:cert} gives $0.3578<t_A<0.3579$ and $0.3021<t_H<0.3023$. For variance $cv$ the critical input level is $s(t_{A,H}/c)$, with the equality point achievable.
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Preparation or replacement & $c$ & Analog dB & Hard dB\\
+\midrule
+$g=1$ or \eqref{eq:T} & 1 & $(1.4520,1.4534)$ & $(2.1853,2.1882)$\\
+Covariance deleted (incorrect) & 3 & $(6.2232,6.2246)$ & ---\\
+$g=-1$ & 5 & $(8.4417,8.4431)$ & $(9.1750,9.1779)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent These are thresholds for a particular record and coset family, not universal necessary bounds on quantum communication or computation.
+
+\subsection{A one-hop comparison with ideal endpoints}\label{sec:endpoints}
+Change the experiment \emph{only in this subsection}. Supply ideal encoded, possibly entangled, unknown Shor--GKP data, and allow a complete noiseless terminal GKP and outer-code syndrome. All intermediate Bell pairs still use the noisy combs. Two variants expose exactly where this extra information enters.
+
+\begin{theorem}{7a}{Forgetting the Bell readings}
+Teleport once per mode with unit gain, displacing by the actual $x,y$ modulo $2a$ without rounding. If the EPR contributions are independent, centered Gaussian with variance $t$ on both axes and across pairs, then after discarding the teleportation records the ideal-endpoint entanglement fidelity can tend to one in the rectangular family exactly for $t\le t_A$.
+\end{theorem}
+\begin{proof}
+On ideal data the two measured parities implement $Z_DZ_L,X_DX_L$. Contracting $\sum_i\alpha_i\ket i\otimes\sum_h\ket{h,h}/\sqrt2$ against $\sum_i(-1)^{ki}\ket{i,i\oplus j}/\sqrt2$ on the first two qubits gives $X^jZ^k\ket\psi/2$, also for vector-valued amplitudes in a reference. The actual readings are $aj-\xi_{q_L},ak+\xi_{p_L}$ modulo $2a$. The displacement cancels the Bell frame and leaves $r=(\xi_{q_R}-\xi_{q_L},\xi_{p_R}+\xi_{p_L})$, independent of the ideal parities.
+
+Write $r=s_0+ak_0$ on the whole block, with centered remainder $s_0$ in $[-a/2,a/2)$ componentwise and binary $e=k_0\bmod2$. Let $D_0$ be the binary stabilizer space and $D_0^\perp$ its symplectic orthogonal. The terminal information is $s_0$ and the syndrome of $e$. In the label experiment the uniform mask $h\in D_0^\perp$ gives the equivalent record $(s_0,b_0=e+h)$. Given $e$, $b_0$ is uniform in its syndrome coset, hence supplies no information about $e$ beyond that syndrome. Given $b_0$, guessing $h+D_0$ is equivalent to guessing $e+D_0$.
+
+After removing a fixed syndrome representative the channel is a logical Pauli mixture with posterior probabilities $p_P$. A subsequent trace-preserving recovery with Kraus operators $K_i$ has entanglement fidelity $\sum_P p_P\sum_i|\tr(K_iP)|^2/4$. The four weights of $p_P$ are nonnegative and sum to $\sum_i\tr(K_i^\dagger K_i)/2=1$ by Pauli orthogonality. Thus the best recovery corrects the most probable Pauli. Reading orthogonal syndrome sectors does not disturb their mixture. Theorem~7 gives the result.
+\end{proof}
+
+\begin{theorem}{7b}{Keeping the same readings}
+There are fixed linear multimode Bell sources attaining independent minimum EPR variances $v$ for which retaining the teleportation records permits reliable one-hop recovery for every fixed finite $v>0$ with the ideal endpoints above. No record is rejected.
+\end{theorem}
+\begin{proof}
+Let $l=mn$, and order input modes within each pair as $2,1$. Let $Q,P$ collect their position and momentum displacements in this order, independent $2l$-component white vectors. Apply a shear in that ordering, for a symmetric integer matrix $M$:
+\begin{equation}\label{eq:shear}
+ \hat q\longmapsto\hat q+M\hat p/2+a\,\diag(M)/2,\qquad \hat p\longmapsto\hat p .
+\end{equation}
+Here $\diag(M)$ denotes the diagonal column. Symmetry gives symplecticity. The $\exp(\ii a\hat p_i)$ stabilizers stay fixed; in pulling back $\exp(2\ii a\hat q_i)$ the Weyl ordering sign $(-1)^{M_{ii}}$ is canceled by the constant shift. The ideal product comb is unchanged but the position noise becomes $Q+MP/2$. Follow by \eqref{eq:T} on each pair. For $J=\bigoplus_{i=1}^l\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ and $u=(\xi_{p_L},\xi_{q_L},\ldots)^T$,
+\begin{equation}\label{eq:left}
+ r=P,\qquad 2u=2Q+(M+J)P.
+\end{equation}
+Thus $\Cov(2u,r)=v(M+J)$ and $\Cov(2u)=v[4I+(M+J)(M+J)^T]$. The total displacement trace is $v(5l+\norm M_F^2/2)$, by adding the squares of the two arms. It need not be minimal.
+
+Ideal input makes $(y,-x)\bmod a$ reveal $u\bmod a$. With the noiseless terminal $s_0=P\bmod a$ this gives, writing brackets for modular reduction,
+\begin{equation}\label{eq:alias}
+ [2u-(M+J)s_0]_{2a}=[2Q+aBe]_{2a},\qquad B=(M+J)\bmod2 .
+\end{equation}
+The $2u$ in this formula is centered noise. If the explicit affine offset is included in raw coordinates, subtract $a\,\diag(M)$ once from the doubled coordinate; do not subtract twice when the compensated comb is already the origin.
+
+Since $J$ is symmetric modulo two, choose $M$ as a symmetric binary lift of $B-J$ for any symmetric binary $B$. Take $B_{ij}=1$ exactly for indices of equal parity. Equation~\eqref{eq:alias} gives $l$ independent copies per axis of the total error parity in wrapped noise of variance $4v$. They are independent of the errors before adding the parity signal. Majority error per axis is at most $1/[4l(1/2-p(4v))^2]$, tending to zero by strict $p(4v)<1/2$. With odd $m,n$, the all-site $X$ and $Z$ are complementary logical representatives. Total parities give their commutation signs, so errors agreeing on the syndrome and both signs differ by a stabilizer. Binary elimination finds a recovery. Odd dimensions are also possible in Theorem~7 by rounding $m$ up to the next odd integer along odd $n$.
+
+Each row has absolute coefficient sum $O(l)$. Mesh $O(l^{-4})$ gives circular error $O(l^{-3})$; bounded wrapped densities and a union bound control all rounding and remainder-branch boundaries. The computation is polynomial in the block length.
+\end{proof}
+
+The no-record experiment sees only $P$. The record-assisted experiment uses a dense correlation with $P$ but requires two unavailable endpoints. Substituting a noisy terminal estimate into \eqref{eq:alias} would multiply its error by $M+J$. Neither theorem serves as an input-output primitive for the fault-tolerant construction.
+\section{The Wigner boundary and a local test}\label{sec:wigner}
+\begin{theorem}{8}{Positivity at zero decibels}
+White displacement of variance $v\ge1/2$ on every mode makes the Wigner function of any normal input nonnegative. For the ideal comb the periodic Wigner density becomes nonnegative exactly at $v=1/2$. With positive Wigner resources and local Gaussian processing after distribution, two separated receivers with independent choices and no subsequent communication cannot violate the Clauser--Horne--Shimony--Holt (CHSH) inequality.
+\end{theorem}
+\begin{proof}
+Use the Wigner convention whose Fourier transform is $\chi$. For a normal state, convolution with the vacuum Wigner density at variance $1/2$ gives the coherent-state projection density. Indeed the position-kernel definition is
+\[
+ W_\rho(q,p)=(2\pi)^{-n}\int \ee^{-\ii p\cdot y}\langle q+y/2|\rho|q-y/2\rangle\dd y .
+\]
+Fourier inversion in $p$ gives $\tr(\rho\tau)=(2\pi)^n\int W_\rho W_\tau$ and the vacuum density is the centered Gaussian of covariance $I/2$. Further convolution preserves positivity.
+
+For \eqref{eq:comb} use the smooth periodic function of cell mean one, for $v>0$,
+\[
+ P_v(q,p)=\sum_{m,n\in\Z}(-1)^{mn}\ee^{-\pi v(4m^2+n^2)/2}\ee^{\ii a(2mq+np)}.
+\]
+At $v=1/2$ it is proportional to $|\sum_j \ee^{-(q-ja)^2/2}\ee^{\ii jap}|^2$: expand the square at index difference $n$ and Fourier-expand the periodic midpoint Gaussian. At $(a/2,a)$ the terms $j,1-j$ cancel. If $P_v$ had been nonnegative for a smaller positive $v$, convolution by the strictly positive periodic heat kernel to $1/2$ would make the value there strictly positive. This proves sharpness for this comb. A periodic density is not a probability density on the full real plane.
+
+For normal states with nonnegative Wigner functions, sample the initial phase-space point. A Gaussian unitary acts by its affine symplectic map. A homodyne reads the corresponding coordinate and the other variables have the conditional marginal law: integrating out the measured conjugate variable in the kernel formula gives precisely this rule. The same procedure works adaptively. Freeze all shared and local randomness, including pre-distribution records. For binary answers and two possible settings on each side, $A_0(B_0+B_1)+A_1(B_0-B_1)=\pm2$. Averaging proves the claim. A Bell state with axes $X,Z$ against $(X\pm Z)/\sqrt2$ in the corresponding order gives $2\sqrt2$, incompatible even with errors tending to zero.
+\end{proof}
+
+For an interface demanding such local readout, $v<1/2$ is necessary and the threshold infimum is at least $0\db$. This does not turn Wigner positivity into a theorem about arbitrary mathematical decoding of a quantum output. Section~\ref{sec:global} gives two nonlocal alternatives, with different hypotheses.
+
+\section{Numerical enclosures and proof dependencies}\label{sec:cert}
+\subsection{Certified series and integration}
+All numerical inequalities used in the constructions can be checked by the accompanying \texttt{verify.py}. The analytic error estimates are given here so the statements do not depend on a floating-point tolerance. The program uses integers and rational fractions only. A test marked \texttt{MUT} rejects an intentionally incorrect assertion; tests on finite examples are not proofs for unbounded block length.
+
+\paragraph{Elementary bounds}
+Tangent addition in the first quadrant gives $\pi=16\arctan(1/5)-4\arctan(1/239)$. Twenty-four alternating terms plus the next term enclose it between adjacent multiples of $10^{-26}$. For $x\ge1$ expand $\log x=2\operatorname{atanh}((x-1)/(x+1))$ through power 199, bounding the rest by the first omitted term times the geometric factor $1/(1-u^2)$ for $u=(x-1)/(x+1)$. Use inversion below one and $140=2^7(35/32)$ for the computational bound. For $\ee^{-x}$ first divide $x$ by $2^{10}$; on $[0,1/4]$ the degree 16 and 17 Taylor sums bracket it. Square ten times with directed integer rounding. For $x\ge80$ the upper bound $10^{-26}$ follows from $\mathrm e>8/3$. Integer square roots and the next grid point bracket radicals.
+
+\paragraph{The two-axis square wave}
+Let $A=1/2+5v/4$, $D=5v/4$, $C=3v/4$. The odd cosine series of $B$ and the joint normal characteristic function give
+\[
+ M(v)=\frac{16}{\pi^2}\sum_{\substack{n,m\ge1\\ n,m\ {\rm odd}}}
+ \frac{(-1)^{(n+m-2)/2}}{nm}\sum_{\pm}\exp[-\pi(n^2A+m^2D\pm2nmC)/2].
+\]
+One can heat-smooth the waves first and take the limit by absolute convergence for $v>0$. The quadratic form is at least $(v/2)(n^2+m^2)$. For the checks with $v\ge0.07$ the negative exponent has magnitude at least $0.05(n^2+m^2)$. Keep odd indices through 23. Each full positive-index sum is bounded by $\sum_{j\ge1}\ee^{-0.05j}<20$; starting at 25 the tail ratio is below $1/2$. The two tail directions and both signs cost at most $320\ee^{-31.25}$. At zero use the single alternating sum of Theorem~6. The resulting enclosures include
+\[
+ \begin{gathered}
+ 1.16031<M(0)<1.16032,\qquad 1.0087<M(0.07)<1.0088,\\
+ M(0.0739953)>1>M(0.0739954),\qquad 8.29765<s(v_M)/\mathrm{dB}<8.29767 .
+ \end{gathered}
+\]
+In particular at $v=0.07399$ the true witness exceeds one whereas setting $C=0$ would put it below one. The derivative bounds for optimizing the one-vacuum protocol appear in \ssref{sec:fold}.
+
+\paragraph{Wrapped Gaussian quadrature}
+In coordinates divided by $a$, let $x\in[0,1/2]$, $\lambda=\pi/(2t)$ and
+\[
+ F=\sum_{j\ {\rm even}}\ee^{-\lambda(x-j)^2},\quad G=\sum_{j\ {\rm odd}}\ee^{-\lambda(x-j)^2},\quad S=F+G,\quad D=F-G .
+\]
+Write an overline for the half-interval \emph{average}. Reflection, translation and normalization give $\overline S=\sqrt{2t}$, $\sqrt{2t}(U-V)=\overline{2\sqrt{FG}-D^2/S}$ and $p=\overline G/\overline S$. For $0.30\le t\le0.36$, $4<\lambda<6$. Dropping $|j|>3$ costs at most $2\ee^{-49}/(1-\ee^{-32})<10^{-19}$ per sum.
+
+Here are explicit derivative bounds. Summing by distance from a nearest integer gives $S\le3$. In either parity sum $J$ normalize the terms as weights. The weighted mean squared distance is at most four: a closest site is at distance at most one, distances below $1.5$ contribute at most $2.25$, and shells $[1.5+k,2.5+k)$ give a relative tail at most $2(1.5)^2\ee^{-5}/(1-3\ee^{-16})<1/4$ by monotonicity of $r^2\ee^{-4(r^2-1)}$ there. Consequently $|J'|\le24J$ and $|J''|\le588J$. Differentiating $2\sqrt{FG}$ via its logarithm bounds the second derivative by $(588+2\cdot24^2)S=1740S$. The quotient rule for $D^2/S$ gives $[2(24^2+588)+6\cdot24^2+588]S=6372S$. Use $25000$ for the difference and $1800$ for $G,S$. With $J_0=2048$ equal cells, midpoint averaging costs at most $\sup|f''|/(96J_0^2)$ by integrating the second-order remainder on each cell. Including tails and rounding gives the following intervals in units of $10^{-8}$:
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Quantity & $t$ & Lower endpoint & Upper endpoint\\
+\midrule
+$\sqrt{2t}(U-V)$ & 0.3578 & $-18157$ & $-5738$\\
+$\sqrt{2t}(U-V)$ & 0.3579 & $7903$ & $20321$\\
+$p$ & 0.3021 & $10686982$ & $10688256$\\
+$p$ & 0.3023 & $10698587$ & $10699861$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Needspace{10\baselineskip}
+\subsection{Which results depend on which experiments?}
+The remaining proofs use four different reductions. Their separation matters because extra side information can change a threshold even when the marginal noise is identical.
+\begin{enumerate}[label=\textcolor{Sea}{\bfseries\arabic*.}]
+\item The computation proof uses the Bell transformation \eqref{eq:T}, the projection moments \eqref{eq:inject} and the elementary Bell contraction. It derives a joint bound on the actual circuit. It uses neither noiseless endpoint from \ssref{sec:endpoints} nor a supply of decoded outputs from Theorem~6.
+\item The single-vacuum proof uses the odd--odd Weyl phase in \eqref{eq:inject}. Its converse uses the integer rows of Theorem~5 and the binary reliability $V$ from \eqref{eq:UV}, not a communication threshold.
+\item The fixed-energy limit uses the positive input wavefunction for extraction and Lemma~4 for a converse with white noise. It does not follow by reversing \eqref{eq:order}.
+\item The global tests use Theorem~8 and either a family of unknown probes or a constraint on the frame lattice. Neither assumes a spatial division into laboratories.
+\end{enumerate}
+\Needspace{13\baselineskip}
+\section{Deterministic fault-tolerant computation}\label{sec:ft}
+\begin{theorem}{9}{A composable sufficient squeezing level}
+In $\Gmod$ with independent comb inputs \eqref{eq:comb}, ideal Gaussian unitaries, noiseless waiting and routing, destructive homodyne and classical feedback, suppose
+\begin{equation}\label{eq:ft}
+ v\le v_0=\frac1{280},\qquad s\ge s(v_0)=10\log_{10}140\db\in(21.46128,21.46129)\db .
+\end{equation}
+Every size-$L$ Clifford+$T$ circuit, including stabilizer inputs and quantum outputs or actual destructive readouts, can be simulated with unconditional logical trace distance at most $\epsilon$ using $O(L\,\mathrm{polylog}(L/\epsilon))$ locations. The bound respects references on the simulated wires and composition within the simulation. There is no post-selection and there are no noiseless GKP endpoints, ideal syndrome instruments, bare qubit operations or supplied magic states. In particular $\FT<21.4613\db$.
+\end{theorem}
+
+This is an upper bound on the \emph{required} squeezing in a displacement-noise-only model. It is not a sharp threshold estimate or a promise to import a single arbitrary physical input without error. For $v<v_0$, independent vacuum homodyne readings scaled to variance $v_0-v$ can supply the missing displacement, so prove the claim at equality. The proof occupies the next four subsections. We first bound faults on sets of physical locations, then prove a concatenation rule for disjoint rectangles. The last two steps construct noisy encoded magic states and turn their error bound into a circuit bound. All ideal replacements occur in the comparison argument only.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[diagram]
+ \fill[Wash,rounded corners=3pt] (0,2.47) rectangle (15.05,5.27);
+ \node[anchor=west,text=Slate,font=\footnotesize\sffamily\bfseries] at (.14,4.77) {A\quad BELL UPDATE};
+ \node[box,fill=Mint,draw=Sea,minimum width=1.10cm] (left) at (4.56,4.75) {$l$};
+ \node[box,fill=Mint,draw=Sea,minimum width=1.10cm] (right) at (8.39,4.75) {$r$};
+ \draw[Sea,thick] (left)--node[fill=Wash,font=\small] {$3vI/4$} (right);
+ \node[text=Sea,anchor=west,font=\footnotesize\sffamily] at (9.33,4.75) {one pair, correlated arms};
+ \node (d) at (.50,3.23) {$d$};
+ \node[box,fill=white,minimum width=1.12cm,minimum height=.72cm] (g) at (1.81,3.23) {$G$};
+ \node[box,fill=white,minimum width=3.13cm,minimum height=.72cm] (w) at (4.56,3.23) {$w=Gd-l$};
+ \node[box,fill=white,minimum width=1.65cm,minimum height=.72cm] (r) at (8.39,3.23) {$d'=r$};
+ \node[box,fill=white,minimum width=1.03cm,minimum height=.72cm] (f) at (10.37,3.23) {$F$};
+ \node[box,fill=white,minimum width=3.22cm,minimum height=.72cm] (v) at (12.97,3.23) {$w_+=Fr-l_+$};
+ \draw[flow] (d)--(g); \draw[flow] (g)--(w); \draw[flow,Sea] (left)--(w);
+ \draw[flow,Sea] (right)--(r); \draw[flow] (r)--(f); \draw[flow] (f)--(v);
+ \draw[flow,dashed,Rust] (w)--node[above,font=\scriptsize\sffamily,text=Rust]{frame} (r);
+ \node[anchor=west,text=Slate,font=\footnotesize\sffamily\bfseries] at (.14,1.98) {B\quad FROM A SINGLE LIVE WIRE TO AN ENCODED OPERATION};
+ \node[box,minimum height=1.10cm,minimum width=2.75cm,fill=Mint,draw=Sea] (live) at (1.49,.84) {Live wire\\$H/I$, CNOT, $Z$};
+ \node[box,minimum height=1.10cm,minimum width=1.90cm] (final) at (4.43,.84) {Fixed $I$\\one pair};
+ \node[box,minimum height=1.10cm,minimum width=2.63cm] (css) at (7.30,.84) {CSS-17 lift\\distance 5};
+ \node[box,minimum height=1.10cm,minimum width=2.60cm,fill=Mint,draw=Sea] (rm) at (10.53,.84) {$15\to1$\\no rejection};
+ \node[box,minimum height=1.10cm,minimum width=2.33cm] (algo) at (13.67,.84) {Inject $T$\\continue};
+ \draw[flow] (live)--(final); \draw[flow] (final)--(css); \draw[flow] (css)--(rm); \draw[flow] (rm)--(algo);
+\end{tikzpicture}
+\caption{\textbf{The displacement survives the correction.} The dashed path changes the Pauli frame, not the right-arm noise. The next decision shares that arm with the present one. Below, independent factories feed the leaves of correction trees; every path has an output.}\label{fig:arch}
+\end{figure}
+
+\subsection{The physical instrument and a joint Gaussian tail}\label{sec:joint}
+Represent each wire by an ideal grid embedding of a logical state, possibly entangled with other wires and a reference, followed by a displacement $d$. The displacement is a hidden variable, not a control input. Prepare $+$ with a comb and $0$ by Fourier rotation. Implement $H,S^{\pm1},I,\SUM,\CZ$ by the integer symplectic transformations already described, and Pauli updates by grid shifts or frames. After each such non-Pauli operation, including an explicit refresh $I$, teleport each output through an independent \eqref{eq:T} pair and round both Bell readings to the nearest multiple of $a$ for the Pauli correction. Direct $X$ or $Z$ measurement instead reads nearest parity. A wait performs no refresh.
+
+\Needspace{6\baselineskip}
+Use $l=(\xi_{q_L},-\xi_{p_L})$ and $r=(\xi_{q_R},\xi_{p_R})$, stacking independent pairs when needed. For gate matrix $G$ the one-step kernel is
+\begin{equation}\label{eq:update}
+ \Cov\binom lr=v\begin{pmatrix}5I/4&3I/4\\3I/4&5I/4\end{pmatrix},\quad
+ w=Gd-l,\quad e=\round(w/a)\bmod2,\quad d'=r .
+\end{equation}
+Indeed the readings modulo $2a$ are $a(j,k)+w$ for the Bell parities $j,k$. The contraction in Theorem~7a holds for each fixed old displacement after commuting it through $G$. Rounding cancels the ideal frame and leaves precisely a Pauli of binary components $e$ and the untouched $r$. Direct measurement uses the corresponding row of $d$. Integer frame shifts do not change that residual. Equivalently, draw $l\sim\mathcal N(0,5vI/4)$ and $r=(3/5)l+\zeta$ with independent $\zeta\sim\mathcal N(0,4vI/5)$. Conditioning on a modular remainder would require mixing all aliases. We never draw an independent $r$ from its marginal after observing $w$.
+
+For two fixed successive layers $G,F$ with teleported inputs and a matching wiring, the prior covariances are
+\[
+ \Cov(w)=\tfrac{5v}4(GG^T+I),\quad \Cov(w,r)=-\tfrac{3v}4 I,\quad
+ \Cov(w_{+},w)=-\tfrac{3v}4 F .
+\]
+In particular $\CZ$ retains both crossed entries of \ssref{sec:model}, scaled by $5/4$. For other wiring take the shared subblocks and use variance $v$ for fresh preparations. The posterior after decisions is generally not Gaussian. Equation~\eqref{eq:update} and Figure~\ref{fig:arch} describe the generating variables, not an independence approximation.
+
+\paragraph{Marking locations}
+First fix the physical circuit graph, including all gate choices other than Pauli frames. Mark a location if any decision row has magnitude at least $a/2$. This may overcount errors. For each quantum output compile a final identity rectangle. At its last single-wire teleportations mark also $|r_j|\ge a/2$ in the same location, thereby charging the possible alias in terminal nearest-grid \emph{evaluation}. Such a terminal arm feeds no other location. For a circuit extension omit this evaluation and use the actual $r$ as input to the continuation. Measurement locations are marked by their own parity decision.
+
+Fix $m$ distinct locations and choose one failing row and sign per location. In their signed sum the squared coefficient norm on the old right arms and initial noises is at most $2m$: each input goes to only one successor, and one row of any allowed symplectic matrix has at most two unit entries, including the two phase shears. Terminal $r$ rows also occur only once on this side. The new left-arm norm squared is at most $m$. The two coefficient lists can use opposite halves of the same source. Using the cross block of \eqref{eq:update} and Cauchy--Schwarz, the sum has variance at most
+\[
+ vm\left(\frac{15}4+\frac{3\sqrt2}2\right)<vm\kappa,\qquad \kappa=47/8 .
+\]
+The specified signed failures force the sum to exceed or equal $ma/2$. For a centered normal of variance $V$, minimizing $\exp(-\lambda x+\lambda^2V/2)$ over $\lambda>0$ gives $\exp(-x^2/(2V))$. There are at most four rows and two signs per location, even at the single-wire terminal test. Thus the marked set $\mathcal B_0$ satisfies, for every specified set $U$,
+\begin{equation}\label{eq:stoch}
+ \Pr(U\subseteq\mathcal B_0)\le p_0^{|U|},\qquad
+ p_0=8\ee^{-\pi/(47v_0)}<5.96\cdot10^{-8} .
+\end{equation}
+For one location the old inputs and new left arms come from different sources and a row has variance at most $15v/4$. Hence $p_{\rm one}=8\ee^{-\pi/(30v_0)}<1.48\cdot10^{-12}$ is a better marginal bound. Multiplying such marginal estimates would be invalid. Both bounds are prior probabilities, not conditional bounds uniform over rare observations. Pauli frames leave the graph fixed; we deal separately with feedback in the factory and with optional top-level operations.
+
+\subsection{Disjoint Clifford rectangles on CSS-17}\label{sec:rect}
+\paragraph{The code and decoder}
+Let $C\subset\F_2^{17}$ be spanned by these hexadecimal rows, least significant site first:
+\[
+ \mathtt{078}\quad\mathtt{198}\quad\mathtt{618}\quad\mathtt{1818}\quad
+ \mathtt{6003}\quad\mathtt{a005}\quad\mathtt{12006}\quad\mathtt{0aaf} .
+\]
+Use each row as both an $X$ and a $Z$ check. Taking all 256 binary sums gives dimension eight, self-orthogonality and weights in $\{0,4,8,12\}$ with maximum 12. For an explicit enumeration, start with the list $[0]$ and append a copy XORed with each successive row; test each entry's dot product with the eight rows and count its bits. Thus $C^\perp=C\sqcup(\one+C)$ with minimum weight five in the nontrivial coset. The uniform superpositions on these cosets encode $0,1$; the all-ones vector represents both logical Paulis. Weights are $0,1$ modulo four respectively, so the transversal phase is $S$, not $S^{-1}$. Binary Fourier orthogonality gives transversal $H$; coset addition gives CNOT and the binary inner product gives $\CZ$. This is a $[[17,1,5]]$ code.
+
+Recover the two components separately by minimum-weight representatives of their syndromes with fixed ties. If the true component has weight at most two, its difference from the chosen representative is in $C^\perp$ and of weight at most four, hence in $C$. Degeneracy is harmless. One site may carry $Y$. A fault at the immediately lower level may insert an arbitrary output Pauli on one or both wires of a location, a preparation error or a measurement flip. Frames inside a rectangle cost no noisy locations.
+
+\paragraph{A check without accepting or rejecting a cat}
+For a weight-$w$ check, fan out $+$ to $w-1$ zeros by CNOTs to make $(\ket{0^w}+\ket{1^w})/\sqrt2$. Measure adjacent $ZZ$ twice in fixed sweeps. Each edge uses a fresh zero target, two CNOTs and a $Z$ readout. If the two difference vectors agree, solve for the cat $X$ pattern modulo a global complement and correct it; if they disagree, leave the cat unchanged. In either case use the cat once. Each cat bit controls $X$ or $Z$ on its own data site, using native controlled phase for $Z$. Measure all cat bits in $X$ and multiply the signs.
+
+A single preparation or fanout fault can produce many cat $X$ errors, but both verification sweeps are then exact. A fault in verification can add at most one cat $X$: target $X$ does not propagate backward and target $Z$ propagates only phase. The intact sweep is true either before or after the fault. Agreement permits a correction leaving at most one $X$ modulo complement, while disagreement leaves at most the one introduced. A complement propagates the measured stabilizer, scalar on the projected sector. Phase can flip the check result. One fault at coupling or readout affects at most one data site. Old data faults propagate back to the cat only as phases and cannot spread to other data sites.
+
+For arbitrary many Pauli faults the check still acts as an ideal check projection up to a Pauli and a classical sign flip. Indeed the cat after fanout and verification has form $\ket b\pm\ket{\bar b}$ up to normalization; any fixed verification flips give deterministic adjacent differences. After moving faults through the controlled layer, the two data operations in the cat superposition differ by the full check. Contracting with the $X$ readout gives one data Pauli times the sum or difference of identity and the check. Only the product of the cat signs is used. This observation rules out a hidden coherent error at a bad check.
+
+\paragraph{Error correction and rectangles}
+One error correction (EC) consists of three sweeps of all 16 checks, $Z$ checks first. For syndrome vectors $s_1,s_2,s_3$, take $s_2$ if $s_2=s_3$ and $s_1$ otherwise. With a single child fault, one sweep may be arbitrary, but the chosen vector is a true syndrome before or after that fault: if the first sweep is spoiled the last two agree, if the second is spoiled a match with the third is true, and if the last is spoiled the first two are true. With an arbitrary fixed input sector the correction therefore leaves at most one site of residual error, possibly with a logical Pauli. If the input already had at most one site in error, the selected syndrome belongs to an error of weight at most two, so the logical state is correct. With no fault an arbitrary sector is returned to the code space.
+
+A unitary rectangle first performs EC independently on each input block and then the transversal operation. A measurement rectangle performs EC, reads every site in the appropriate basis, corrects the classical word by its checks and uses total parity. Even from a fixed nonzero sector this gives the desired logical instrument up to a deterministic bit flip: words come from one of the two logical cosets translated by a fixed error, so the classical syndrome is fixed and parity changes by a fixed amount. This also proves the statement on a reference by grouping the basis-word measurement operators for each parity.
+
+Prepare $0$ by starting 17 zeros and doing one EC. The first ideal $X$ projections produce a common random $X$-check syndrome $s_{\rm rand}$; the ideal $Z$ syndrome is zero. For $X$-check outcomes use a fixed \emph{linear} right inverse $r_0$ of the binary syndrome map for the $Z$ recovery (lift the eight unit vectors by elimination). Keep minimum weight for $X$ recovery. The ideal projected state is $Z^{r_0(s_{\rm rand})}\ket{0_L}$: translating the equal-weight check superposition by that phase realizes the prescribed signs. A different inverse can add only a stabilizer or logical $Z$, harmless on $0_L$.
+
+Even in a bad preparation with many faults, pushing the Paulis past the projections merely translates all three reported $X$ syndromes by the same $s_{\rm rand}$, preserving equality tests. If the selected offset is $t$, the common shift cancels since
+\[
+ r_0(s_{\rm rand}+t)+r_0(s_{\rm rand})=r_0(t).
+\]
+Thus the residual Pauli is independent of the random projection label. With one fault at most one site remains, by the pre/post argument; the possible extra logical $Z$ is still immaterial even after commuting it through a fixed Pauli. Exchange axes for $+$ preparation.
+
+\paragraph{Composition with damaged input blocks}
+We give the induction explicitly because rectangles in this construction do not share EC steps. At level zero separate the continuous displacement by \eqref{eq:update}. At every higher level use the chosen minimum-weight correction as an \emph{analysis coordinate}: in a definite syndrome sector a state is represented by the representative Pauli times a code state, whose qubit may be entangled with everything else. Recurse on the children. No decoder is applied to a working wire. Conditional on the noise pattern, fixed Clifford routines have definite syndromes in these coordinates, as the following induction shows.
+
+Call a level-zero wire regular. A higher block is \emph{regular} if at most one child is irregular and, in child analysis coordinates, the block is a fixed logical state up to a one-site error modulo stabilizers, even after an arbitrary additional Pauli at the irregular child. With no irregular child require just the present one-site condition. The logical state must be the same under all these changes. Call a level-$j+1$ rectangle bad if at least two of its disjoint level-$j$ locations are bad, starting with the marks in \eqref{eq:stoch}.
+
+For each level we prove both statements below. They concern fixed faults and incoming syndrome sectors, not independent error samples.
+\begin{enumerate}[label=\textbf{\roman*.}]
+\item Any rectangle acts in analysis coordinates as the desired operation up to output Paulis or a readout flip. Outgoing syndromes and these extra errors can depend on the input syndromes and faults but not on logical amplitudes or the ideal logical measurement randomness.
+\item A good rectangle gives regular outputs. Its action is the desired one up to Paulis applied \emph{before} it on irregular input blocks only. In particular it acts correctly on regular inputs.
+\end{enumerate}
+At level zero the instrument proves both assertions. For the step replace each child operation by its lower-level description. A good child operation may introduce an input Pauli on an irregular wire. Move this to the exit of the immediately preceding producer on that wire, across any intervening frames. An internal irregular wire must have a bad producer, since good outputs are regular. The Pauli thus merges with the arbitrary output error already charged there. On external wires charge it to the corresponding incoming child instead. Bad child operations already admit arbitrary output Paulis. This accounting is possible one wire at a time: on fixed sectors the added Paulis are determined, and the preparation shift, cat differences and readout parity have removed dependence on irrelevant measurement randomness. The resulting ordinary Pauli-fault circuit obeys assertion (i) even for multiple faults by the projection, preparation and readout descriptions above.
+
+For (ii), any changes charged to external irregular children of a regular input still leave at most one error and the same parent logical state. An arbitrary irregular input is reduced by its leading EC to at most one site plus a possible logical Pauli on that input. If the unique bad child is inside EC, only one input block can have a residual site after EC. Transversality spreads it to at most one site per output block, and all last child operations are good. If the fault is transversal, clean EC has removed every input syndrome; the only potentially irregular output child of each block is at the faulty site itself. Changing its Pauli arbitrarily does not affect the parent logical state.
+
+For preparation, which has no final transversal layer, an irregular data child can survive only when its last contact is bad. With a unique such fault, the only possible residual data error is then at that site: a bad cat preparation or verification does not output data, and the faulty controlled operation touches just one data site. An irregular initial preparation followed by a good contact becomes regular. For measurement the final classical distance handles the possible residual or a single faulty readout. These cases prove (ii). In particular a badly damaged incoming block was never assumed correctable to its original state.
+
+\paragraph{Costs and contraction}
+A check costs $w+(w-1)+8(w-1)+w+w=12w-9$ child locations. The 16 checks have total weight 72, so EC costs 2160 and the largest rectangle has $A=2\cdot2160+17=4337$ locations. For each of any specified disjoint bad rectangles choose two bad children. Union-bound all the choices and iterate \eqref{eq:stoch} on disjoint witness sets, obtaining the same set bound at level $j$ with parameter
+\begin{equation}\label{eq:rec}
+ D_A=\binom A2,\qquad p_{j+1}=D_Ap_j^2,\qquad
+ p_j=D_A^{-1}(D_Ap_0)^{2^j},\qquad D_Ap_0<0.56 .
+\end{equation}
+This is a bound, not an independence assertion. It would not be valid to start this recursion with $p_{\rm one}$.
+
+As a finite check, \texttt{check\_faults} propagates Pauli differences through each preparation, fanout, verification, controlled layer and readout. It inserts every nonidentity Pauli after each preparation or unitary and flips each readout in turn. The routine \texttt{test\_ec} translates checks after the affected one by the induced data syndrome and tests all three sweeps and 52 input patterns (identity or any single-site Pauli). The 938496 cases reduce to 122304 after identifying identical check effects. It verifies the residual support modulo stabilizers, including the last-contact condition. Removing the cat repair fails this test. The induction, rather than finite enumeration, supplies the arbitrary-level conclusion.
+
+\subsection{A bounded feedback protocol on one live wire}\label{sec:live}
+The purpose of this step is to obtain a raw $H$ state with infidelity below the deterministic distillation threshold after encoding. The circuit does not select a promising ancilla from a collection. It updates the same logical wire and always delivers that wire.
+
+\paragraph{A two-valued observation}
+First compare with a process in which physical Clifford decision errors are set to zero but the vacuum projection retains its left-arm noise. For each new auxiliary use \eqref{eq:T}, vacuum, \eqref{eq:inject} and integer frame correction. Let $f=1$ if both noisy readings reduced modulo $a$ lie within $a/10$ of zero, and $f=0$ otherwise. Both kinds are used. The right arm $r$ remains in the physical process; no grid test is applied to it at this step. After the rounded Pauli update the controller uses only the flag, so averaging the unused record inside each flag gives the exact logical auxiliary for this comparison. It is not the physical posterior of $r$.
+
+Set $d_0=1/2+5v_0/4$, $t_n=\exp(-\pi d_0n^2/2)\sinc(\pi n/10)$ with $\sinc x=\sin(x)/x$ and $\sinc0=1$. Over positive and negative integers and zero where appropriate define
+\[
+ E=\sum_{n\ {\rm even}}t_n,\qquad J=\sum_{n\ {\rm even}}(-1)^{n/2}t_n,\qquad O=\sum_{n\ {\rm odd}}t_n .
+\]
+For the conditional comparison state $\rho_1$ and the unconditional mean,
+\begin{equation}\label{eq:flag}
+ \begin{gathered}
+ \Pr(f=1)=E^2/25>0.046,\qquad X_1=Z_1=OJ/E^2,\\
+ 1-F_H(\rho_1)<0.0006,\qquad Z_{\rm avg}=F_{d_0}(0)>0.57 .
+ \end{gathered}
+\end{equation}
+Indeed at frequencies $a(r,s)$ in \eqref{eq:inject} the trace uses even--even indices, $Z$ uses odd--even with sign $(-1)^{s/2}$ and $X$ exchanges the axes. The sign is the ordered Weyl factor $\exp(-\ii\pi rs/2)$. Left noise changes the Gaussian factor to $\exp[-\pi d_0(r^2+s^2)/2]$. On folding to the central cell, the integer frame cancels the translation sign of the odd harmonics. Integration over a centered interval of relative width $1/5$ gives the sinc factor and $1/5$ per axis. Reflection kills $Y$ for either flag. Full averaging for $Z$ gives the single square-wave expectation since we have not tested $r$.
+
+The probability and $Z_1$ lie respectively in $[.04653689,.04653690]$ and $[.70647536,.70647537]$. Keep $|n|\le5$ with tail at most $4\ee^{-18\pi d_0}<10^{-11}$ and use alternating Taylor bounds for sinc, checking $E,J,O>0$ before dividing. For the unconditional square wave use the odd alternating sum through five and seven for upper and lower bounds. Subtracting the central contribution and dividing by $1-\Pr(f=1)$ gives the other conditional component.
+
+\paragraph{A finite classical controller}
+In a second comparison keep the flag probabilities but replace each conditional state by a rational Bloch vector $(z_i,0,z_i)$ with
+\[
+ z_1=.7064753610,\qquad z_0=.5697602620 .
+\]
+The unrounded enclosures just described put each component error below $10^{-10}$. Both vectors are strictly inside the ball and retain the strict margins in \eqref{eq:flag}. Each labeled resource changes by less than $10^{-10}$ in trace distance. For a horizon $K$ the total replacement cost is at most $K10^{-10}$ by telescoping before the feedback channel. The actual apparatus uses only the rational \emph{predictions}, never the substitute quantum states.
+
+Start the live wire at noisy $+$ with budget $K=8\cdot65536$. At each active step:
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item Apply $H$ with probability $1/8$, otherwise $I$. Three independent fair bits, for example signs from independent vacuum homodynes, give exactly $1/8$ by taking $H$ only on $000$.
+\item Use the live wire as CNOT control into the new auxiliary and measure the target in $Z$. For flag $i$ and target outcome $o$, update the predicted live matrix by entrywise multiplication with $X^o\rho_i^{\rm rat}X^o$ and normalize, after the chosen $H$ or $I$. This follows by contracting the target computational index in the CNOT. Use both outcomes and both flags.
+\item Compute the best Pauli frame for overlap with $\ket H$. Freeze if the predicted infidelity is at most $.003$, continue if above $.0035$, and fix either convention in the gap. A frozen wire waits. Apply the final frame only at the end, delivering the wire even if it never froze.
+\end{enumerate}
+Unnormalized real matrices suffice: Hadamard conjugation and the entrywise product use rational arithmetic, and the threshold comparison additionally uses $\sqrt2$. Bit lengths grow at most linearly in the number of steps. All entries of the two predicted auxiliary matrices are nonzero. The unnormalized entrywise update for each observed pair is invertible as a linear map, as is the preceding conjugation. The live wire is not erased and replaced by a new candidate.
+
+\paragraph{A uniform chance of freezing}
+In the rational comparison, imagine running eight consecutive steps without freezing. Let $b$ index the larger current diagonal entry. Require $I$ and target result $b$ in each of the first seven steps, leaving those flags unrestricted. The probability is at least $(7/8)^7(.785)^7/2$: the diagonal evolution is a nondemolition observation of a fixed basis bit, whose matching probability is $(1+Z_{\rm avg})/2\ge.785$. Conditioned on this event the average opposite population is at most $(.215/.785)^7$, since its prior odds were at most one.
+
+Require $H$ and flag one at the eighth step, counting both target results $o$. Try the frame $Z^bX^o$. If the pre-Hadamard opposite population is $\delta$, summing the two corrected subnormalized outputs gives exactly
+\[
+ (1-\delta)\rho_1^{\rm rat}+\delta Z\rho_1^{\rm rat} Z .
+\]
+Indeed $X^o$ puts the target diagonals back, while the off-diagonals acquire twice the real coherence of the Hadamard-transformed live wire, with sign corrected by $Z^b$. That factor is $1-2\delta$ even on a mixed input. The average infidelity of the best frame on the fine records is therefore at most $\eta=.0006+(43/157)^7$. By Markov's inequality the probability of reaching the mandatory freeze region in eight steps is at least
+\begin{equation}\label{eq:hit}
+ (7/8)^7\,(1/8)\,(.785)^7\,(.046)\,(1-\eta/.003)/2>1/7000 .
+\end{equation}
+An earlier freeze already counts. This event is used only to lower-bound a probability; it is not an acceptance condition. Iterating the bound on successive groups gives miss probability at most $\exp(-65536/7000)<.0001$. Even assigning unit infidelity on a miss gives total at most $.0035+.0001$ in the rational comparison.
+
+\paragraph{Returning to the physical kernel}
+Each $H/I$ uses one teleportation, then CNOT uses one per output, followed by target $Z$ readout. Preassign independent sources for all time slots. At the end, route whichever live output $s\in\{0,\ldots,K\}$ is being held, with zero denoting the initial wire, into a \emph{single fixed final $I$ Bell pair}. Its outgoing right arm has the same source index for every freeze time. This avoids a $K+1$ multiplicative blowup in all subsequent bounds; only this last input decision has to cover $K+1$ possible predecessors.
+
+For each active slot one may precompute candidate failure events for both $H/I$ choices, the CNOT and the measurement on the fixed source graph. The $H/I$ output arm is the same for either choice. Including the possible last predecessors, at most $6K+4$ single-location events suffice. Their unconditional union costs at most $(6K+4)p_{\rm one}$. The physical process and the exact first comparison, run with the same rational controller, have identical logical instruments until the first such decision error. Thereafter charge unit loss. In particular a small conditional probability for some flag was never used to justify an unconditional Gaussian law for its right arm.
+\subsection{Encoding, correction-mode distillation and the circuit bound}\label{sec:distill}
+\paragraph{Lifting a raw wire}
+To supply level $k$, apply a sequence of Clifford encoders at levels $j=0,\ldots,k-1$. In a binary invertible $17\times17$ matrix take the data column to be $\one$, the next eight columns to be the transposed check generators of $C$ and complete to a basis. The eight associated inputs are $+$ and the rest zero. The reversible map sends a computational data bit to the uniform superposition on its coset. Reverse Gaussian elimination implements it with at most $17\cdot16+3\cdot17+16<400$ child locations including preparations (three additions per swap).
+
+A fault-free encoder is exact. With faults the output is still an encoded state times a Pauli, not necessarily of low weight. If all the encoder locations are good, the regularity induction applies at every lift: the input and new preparations are regular, every child output is regular, and the new parent has the exact intended logical state. End the factory with a level-$k$ identity rectangle. When good, it regularizes even a damaged input, but does not promise to undo an earlier logical error. In the comparison circuit use the factory's logical marginal in analysis coordinates at this interface, filling a bad interface with an arbitrary local state if necessary. Do this separately per factory, never conditioning on joint success. Factories share neither quantum inputs nor random variables. Their comparison outputs are independent even though each factory's state and its own physical residuals can be correlated.
+
+Combining \eqref{eq:stoch}--\eqref{eq:hit}, a single comparison output has $H$ infidelity bounded by
+\begin{equation}\label{eq:factory}
+ .0035+.0001+K10^{-10}+(6K+4)p_{\rm one}
+       +400\sum_{j<k}p_j+p_k < .005 .
+\end{equation}
+Indeed the last two terms together are at most $400p_0/(1-.56)$ by \eqref{eq:rec}. We used unconditional location bounds for the entire lift. The interface is also charged to the final comparison if bad; the conservative double charge causes no problem. The physical right arms still pass forward according to \eqref{eq:update}.
+
+\paragraph{Correct every syndrome}
+At the top level, a Clifford rotation about $X$ takes the $H$ direction $(X+Z)/\sqrt2$ to the $T$ direction $(X+Y)/\sqrt2$. Apply with equal probabilities identity or the Clifford half-turn interchanging $X,Y$ and negating $Z$. This dephases in the $T$ basis without rejecting any outcome. In the comparison circuit the independent states are now mixtures of $\ket T$ and $Z\ket T$ with error probabilities at most $p=.005$.
+
+For a $15\to1$ step form the four-row binary matrix whose columns are the 15 distinct nonzero four-bit strings. Let $D$ be its row space. Nonzero elements have weight eight since a nonzero linear functional on four bits is balanced and vanishes at zero. Uniform states on $D$ and $\one+D$ define a logical basis. Use the four rows as $X$ checks and a basis of $\langle D,\one\rangle^\perp$ as $Z$ checks. These have total rank $4+10=14$. Prepare encoded $+$ by the same basis-completion construction. The two cosets have weights $0\pmod8$ and $7\pmod8$, respectively, so transversal $T^\dagger$ implements logical $T$.
+
+Each physical $T^\dagger$ of this 15-qubit circuit is implemented by the $T$ injection of \ssref{sec:projection} followed by $S^\dagger$. A $Z$ fault on the auxiliary leaves just $Z$ on the data by CNOT propagation, for either outcome. Read the four $X$ checks and for each nonzero syndrome apply $Z$ to the uniquely corresponding column. For zero syndrome do nothing. Decode in every case. Up to one $Z$ is corrected exactly; with several faults the remaining $Z$ pattern is in $D^\perp$ and is logical precisely when its total parity is odd. In particular the failure bit for an input pattern $e$ is $|e|+\one_{\{\mathrm{syn}(e)\ne0\}}\bmod2$. Exhausting all $2^{15}$ patterns gives zero failures at weights zero and one and 105 at weight two. A pair union bound in the independent comparison trees gives
+\begin{equation}\label{eq:RM}
+ p'\le\binom{15}{2}p^2=105p^2,\qquad
+ p^{(h)}\le (105\cdot.005)^{2^h}/105 .
+\end{equation}
+This quadratic contraction uses correction, not the conditional error of a zero-syndrome detection scheme. No independence of the noisy top-level Clifford operations is asserted. A finished state is injected into an algorithm wire with the two-outcome rule already proved.
+
+\paragraph{Comparison of channels}
+Schedule the distillation, interface identities, algorithm, and quantum exit identities or actual readouts at level $k$. If there are $L_T$ uses of $T$, the top-level count satisfies $L'\le cL(1+15^h)$ for a constant $c$. Compile conditional $S$ versus $I$ using identical EC and output teleportation slots. Decompose other fixed or optional Clifford rotations into fixed slots with at most two alternatives (a prescribed one-wire Clifford generator or identity). Phase frames do not change displacements. The circuit to be simulated is a fixed Clifford+$T$ circuit; optional instructions arise from injection, corrections and randomization.
+
+Give each slot fixed incoming arm indices and fresh sources, using the same last outgoing arms regardless of the chosen operation. At every concatenation level a unitary ends in a transversal layer with fixed output wires. Thus a candidate top-level rectangle of either type has a fixed internal graph up to Pauli frames. Its bad event can be defined on the original source sample, including its fixed incoming arms, even when a different option is actually taken. Apply \eqref{eq:stoch} and \eqref{eq:rec} to each candidate separately and union-bound the two. This deals with correlations between the choice and previous measurements without ever conditioning a tail bound on the observed history.
+
+Couple the real computation and the comparison circuit on the same source variables and the same measurement instruments while their logical actions agree. In the absence of a bad top-level location, all interface outputs are regular and the induction proves identical subsequent logical evolution, including entangled data and readout. If there is a bad location, bound the entire discrepancy by one. Equivalently, decompose the common input ensemble into good and exceptional samples before discarding the internal classical records; no high-probability event is used to renormalize a resource ensemble. Replacing the distilled comparison states by perfect $T$ resources then costs at most the sum of their distances. The resulting channel bound is
+\begin{equation}\label{eq:overall}
+ D_{\rm out}\le 2L'p_k+L_Tp^{(h)} .
+\end{equation}
+The first term includes the terminal $r$ aliases if quantum outputs are evaluated, or actual readout errors otherwise. First choose $h$ and then $k$ to put the terms below $\epsilon/2$ each. Both are $O(1+\log\log((L+2)/\epsilon))$ for $0<\epsilon<1/2$. Each rectangle expands by at most $A^k$ and the lifts and fixed feedback horizon obey the same polylogarithmic overhead in $L/\epsilon$. Nearest decisions and flags use fixed modular bins. If quantized inputs to the controller are desired, each candidate prior wrapped density at $v_0$ is bounded; shrinking the boundary strips inversely polynomially in total size and error and taking a union bound makes any additional error arbitrarily small.
+
+Every zero, plus, cat, Bell source and magic resource and every physical readout has been accounted for. To continue a quantum wire one removes the terminal evaluation mark, not the residual, and extends the same circuit graph. There is no use of the noiseless $s_0$ from \eqref{eq:alias}. Every path has a finite budget and produces output. This completes the proof of Theorem~9.\hfill$\square$
+
+\paragraph{Size of the margin}
+The sufficient input level exceeds $11.5\db$ by about $9.96\db$ and the BB and tricycle benchmarks by about $11.00$ and $7.52\db$, respectively. The signed-row union bound, charging every pair of faults in a large rectangle, and a very long fixed feedback horizon are deliberately conservative. The result gives no lower bound close to $21.4613\db$ and no ordering of implementations with different physical noise sources.
+\section{One-vacuum magic without erasing the sign}\label{sec:magic}
+\subsection{Folding the third Bloch component}\label{sec:fold}
+The fair Hadamard mixture in Theorem~6 discards a useful bit already present in the homodyne record. Replace that randomization by the following deterministic rule. Keep the two rounded corrections. Put $S_0(w)=\sgn\sin(aw)$ and apply a physical Fourier rotation to the right arm precisely when
+\[
+ B(x)B(y)S_0(x)S_0(y)=-1.
+\]
+Otherwise leave it unchanged. The Fourier operation is orthogonal symplectic; it exchanges the decoded $X,Z$ and negates $Y$, rotating the actual right-arm displacement as well. No extra coin or output selection is needed.
+
+\begin{theorem}{10a}{Sharp boundary in the specified feedback family}
+For \eqref{eq:T} and an unsqueezed vacuum with balanced readout, the unconditional nearest-grid qubit obeys
+\begin{equation}\label{eq:fold}
+ X+Z=2c,\qquad Y=+c^2,\qquad c=M(v)/2,\qquad 2c+c^2>1\iff c>\sqrt2-1 .
+\end{equation}
+The unique critical variance $v_\diamond$ lies in $(.150943,.150944)$, with
+$5.20154\db<s_\diamond=s(v_\diamond)<5.20158\db$.
+The same dB infimum is optimal for this rounding and sign rule over centered axis-aligned pure squeezing, all nondegenerate real beam-splitter ratios for the conjugate readouts, and all minimum-trace single-pair sources of Theorem~5. Equality is on the octahedron, not outside it.
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[diagram,x=1.26cm,y=5.55cm]
+ \fill[Mint] (2,1) rectangle (12,1.42);
+ \foreach \y in {0.6,0.8,1.2,1.4}{\draw[guide] (2,\y)--(12,\y);}
+ \draw[axis] (2,1.42)--(2,.5)--(12,.5);
+ \foreach \y in {0.6,0.8,1.0,1.2,1.4}{\draw[axis] (2,\y)--(1.94,\y) node[left=1pt,font=\footnotesize\sffamily]{\y};}
+ \foreach \x in {2,4,6,8,10,12}{\draw[axis] (\x,.5)--(\x,.482) node[below=1pt,font=\footnotesize\sffamily]{\x};}
+ \node[anchor=west,font=\footnotesize\sffamily\bfseries,text=Slate] at (2,1.49) {OUTPUT BLOCH ONE-NORM};
+ \node[anchor=east,text=Slate,font=\footnotesize\sffamily] at (12,.316) {Input squeezing (dB)};
+ \draw[Ink,densely dashed,line width=.75pt] (2,1)--(12,1);
+ \node[anchor=west,text=Ink,font=\footnotesize\sffamily] at (2.15,1.055) {octahedron boundary};
+ \draw[Sea,densely dotted,thick] (5.20156,.5)--(5.20156,1);
+ \draw[Rust,densely dotted,thick] (8.29766,.5)--(8.29766,1);
+ \draw[Sea,line width=1.45pt,line join=round] plot[smooth] coordinates {
+ (2,.622311) (2.5,.682500) (3,.743487) (3.5,.804436) (4,.864474) (4.5,.922739) (5,.978434) (5.20156,1) (5.5,1.030880) (6,1.079553) (6.5,1.124118) (7,1.164433) (7.5,1.200544) (8,1.232655) (8.5,1.261086) (9,1.286226) (9.5,1.308481) (10,1.328240) (10.5,1.345848) (11,1.361592) (11.5,1.375706) (12,1.388378)};
+ \draw[Rust,line width=1.25pt,line join=round] plot[smooth] coordinates {
+ (2,.547399) (2.5,.594225) (3,.640823) (3.5,.686586) (4,.730915) (4.5,.773257) (5,.813136) (5.5,.850179) (6,.884131) (6.5,.914871) (7,.942403) (7.5,.966846) (8,.988415) (8.29766,1) (8.5,1.007382) (9,1.024054) (9.5,1.038737) (10,1.051714) (10.5,1.063232) (11,1.073494) (11.5,1.082665) (12,1.090876)};
+ \foreach \x/\lab/\col in {5.20156/5.2016/Sea,8.29766/8.2977/Rust}{
+  \fill[\col] (\x,1) circle[radius=2.8pt];
+  \node[fill=white,text=\col,inner sep=2pt,font=\small\sffamily\bfseries] at (\x,.607) {\lab};}
+ \node[anchor=west,text=Sea,align=left] at (2.2,1.295) {\textbf{Sign preserved}\\$Y=+c_v(u)c_v(u')$};
+ \node[anchor=east,align=right,text=Rust,fill=white,inner sep=2pt] at (11.92,.704) {\textbf{$H$-symmetrized}\\$Y=0$};
+\end{tikzpicture}
+\caption{\textbf{Same source and readings, different use of the record.} For the balanced vacuum the lower curve is $M(v)$ and the upper curve $M(v)+M(v)^2/4$. Shading indicates magic. Curves interpolate samples of the Gaussian series; the two intersections are bounded separately by interval arithmetic.}\label{fig:fold}
+\end{figure}
+
+\begin{proof}
+After normalizing each of the two conjugate measurements by the absolute value of its left-arm coefficient, a real splitter of nonzero transmission and reflection gives $gq_D-q_L,g^{-1}p_D+p_L$ up to signs. For example splitting with amplitudes $t,r$ gives the ratio $g=t/r$ and its reciprocal from the orthogonal output. Input squeezing multiplies these gains reciprocally; signs can be placed in the frames. Thus the effective centered pure input variances are $u=g^2/2$ and $u'=1/(4u)$ for an effective $g>0$. Denote the single expectation in \eqref{eq:M} with $1/2$ replaced by $u$ by $c_v(u)$. The two single-axis calculations of Theorem~6 apply before the conditional Fourier step.
+
+\paragraph{The odd--odd phase}
+Fix all Bell displacements. Write $x=x_0-\xi_{q_L}$ and $y=y_0+\xi_{p_L}$ for observed versus ideal readings. Before rounding, for odd integers $n,m$ of either sign the ideal right logical observable satisfies
+\[
+ \begin{aligned}
+ \E[\ee^{\ii a(nx_0+my_0)}Y_R]
+ &=-\ii\ee^{-\ii\pi nm/2}\ee^{-\pi(n^2u+m^2u')/2}\\
+ &=-\chi_4(n)\chi_4(m)\ee^{-\pi(n^2u+m^2u')/2},\qquad
+ \chi_4(n)=(-1)^{(n-1)/2} .
+ \end{aligned}
+\]
+Indeed the left-arm Weyl ordering gives $\ee^{-\ii\pi nm/2} Z_L^{-n}X_L^m$, $ZX=\ii Y$ and $\langle Y_LY_R\rangle_{\Phi^+}=-1$. The even-index alternatives do not contribute to $Y$. Nearest-grid evaluation of the right displacement contributes $B(\xi_{q_R})B(\xi_{p_R})$. Rounding contributes $B(x)B(y)$, so after the conditional Fourier rotation the net record multiplier for $Y$ is $S_0(x)S_0(y)$.
+
+The complex coefficient of $S_0$ at odd $n$ is $2/(\ii\pi n)$. Multiplying two such coefficients by $-\chi_4(n)\chi_4(m)$ produces exactly the product of the coefficients $2\chi_4(n)/(\pi n)$ of $B$. The two displacement-axis groups are independent. Averaging, or first heat-smoothing and then taking the limit, gives the \emph{positive} product $c_v(u)c_v(u')$. No joint classical reading of the vacuum's two conjugate quadratures has been used.
+
+\paragraph{The other two components}
+The sum $X+Z$ is unchanged by the conditional swap. Its difference is multiplied by $\sgn[\sin(2ax)\sin(2ay)]$, an odd function under reflection of either coordinate. Before the swap, the signed record densities for rounded $X,Z$ are even in each coordinate. For instance $Z$ uses odd--even harmonics with real coefficients even under either index reflection, and the same holds with the roles exchanged for $X$. Reflecting the left and right displacement of the corresponding axis together preserves the Gaussian law and the even right-arm wave. Hence the new difference averages to zero. At minimum trace the equality characterization of Theorem~5 gives two independent axis groups, marginal variances $5v/4$ and cross entries of magnitude $3v/4$. Their signs cannot change the two even-wave averages. We have proved
+\begin{equation}\label{eq:cv}
+ \begin{gathered}
+ X=Z=\tfrac12(c_v(u)+c_v(u')),\qquad Y=+c_v(u)c_v(u'),\\
+ 1+\norm{\mathbf r_{\rm Bloch}}_1=(1+c_v(u))(1+c_v(u')) .
+ \end{gathered}
+\end{equation}
+The survival proof of \eqref{eq:heat}, replacing $1/2$ by $u$, gives positivity, strict decrease in $v$ and nonincrease in $u$, including the continuous endpoint $u=0$ for positive $v$. At $u=u'=1/2$ this proves \eqref{eq:fold}. The series of \ssref{sec:cert} brackets $M+M^2/4$ at $.150943$ and $.150944$ respectively in $[1.00000137,1.00000138]$ and $[.99999833,.99999834]$. Strict monotonicity proves existence and uniqueness of the stated crossing (Figure~\ref{fig:fold}).
+
+\paragraph{Optimization over the whole positive half-line}
+It suffices to prove the product in \eqref{eq:cv} is at most two at $v_\diamond$, uniquely maximized at $u=1/2$. We give an interval proof uniform in the closed root bracket for the derivative and outer-region inequalities. For odd $1\le n\le23$ set
+\[
+ \alpha_n(v)=\frac8{\pi^2}\sum_{\substack{1\le m\le23\\m\ {\rm odd}}}
+ \frac{(-1)^{(n+m-2)/2}}{nm}\sum_{\pm}
+ \exp\!\left[-\pi v\frac{5(n^2+m^2)\pm6nm}{8}\right].
+\]
+Write $\lambda_n=\pi n^2u/2$. For $1/3\le u\le3/4$ enclose
+\[
+ (c,d,e)=\sum_n\alpha_n(v)\ee^{-\lambda_n}(1,-\lambda_n,\lambda_n^2)
+\]
+with a separate additive interval $[-10^{-14},10^{-14}]$ in each component. With the tails included these enclose $c_v(u)$, its first derivative in $\log u$, and the term which added to that derivative gives its second derivative. Indeed the exponent magnitude is at least $.11(n^2+m^2)$; the weights through second order are bounded by $4n^4\le20000\exp(.02 n^2)$ (maximize $x^2\exp(-.02x)$). The two tail directions as in \ssref{sec:cert} cost less than $8\cdot10^6\exp(-.09\cdot625)<10^{-14}$. For the outer region only the zeroth-order estimate is used, valid even at $u=0$.
+
+For clarity, the following are the full finite tests. For each exponential use the upper argument for the lower bound and conversely, and for products use the minimum and maximum of the four endpoint products. Write $\operatorname{up}$ for the resulting upper endpoint.
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item On every $[i/600,(i+1)/600]$, $i=200,\ldots,449$, the upper endpoint of $(1+c)(d+e)-d^2$ is negative. This is the numerator of the second derivative of $\log(1+c_v(u))$ in $\log u$. The midpoint of $\log u,\log u'$ is $\log(1/2)$, so strict concavity proves the desired comparison when both variances are in the central range.
+\item Let $u$ be the larger variance. For each $i=60,\ldots,239$ the product of the upper endpoints of $1+c_v(i/80)$ and $1+c_v(20/(i+1))$ is less than two. By monotonicity these endpoints bound the whole interval $i/80\le u\le(i+1)/80$. For $u\ge3$ use the corresponding arguments $3,0$, again obtaining strictly less than two.
+\end{enumerate}
+These tests, implemented by \texttt{curvature} and \texttt{up}, cover intervals rather than just sample points. At the exact balanced root the central maximum is two, and at every higher variance the product strictly decreases. This proves the stated optimality of the effective balance, not uniqueness of the physical squeezing and splitter separately.
+\end{proof}
+
+\subsection{A necessary bound with arbitrarily many source modes}\label{sec:linear}
+Let $\mathcal L$ consist of one unconditional standard Bell source as in Theorem~5, using arbitrarily many $\Smod$ ports and a fixed real active network with affine feedback, but transmitting no preparation side information. In the second stage allow an arbitrary measurement on the left arm and one vacuum to steer the right arm. On the latter allow record-dependent lattice Cliffords, displacements, nearest-grid decoding and Clifford frames. We can even reveal both arm remainders and allow a single-qubit Clifford in the corresponding logical sector. Every branch must deliver that right arm; no reset or replacement is allowed.
+
+\begin{theorem}{10b}{Four hidden aliases}
+For $v\ge.494$ no procedure in $\mathcal L$ yields unconditional magic. In particular
+\begin{equation}\label{eq:range}
+ 0.05243\db<-10\log_{10}(.988)\db\le\magic(\mathcal L)
+ \le s_\diamond<5.20158\db .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The key point is to isolate four half-period bits even if the source has arbitrarily many input modes. We then average their posterior biases without conditioning on a rare event.
+
+\paragraph{An integral symplectic minor}
+Stack the four pullbacks $r_iK$ from Theorem~5 and divide every position column by two, giving an integer matrix $C$. Then $C\Omega C^T$ is the original row pairing matrix divided by two: up to permutation it consists of two alternating pairs of magnitude one. Its Pfaffian is $\pm1$. With $c_{q_i},c_{p_i}$ denoting columns, expand the square of the two-form $\sum_i c_{q_i}\wedge c_{p_i}$ and divide by two over the integers. Its top coefficient is
+\[
+ \operatorname{Pf}(C\Omega C^T)=\sum_{i<j}\det[c_{q_i},c_{p_i},c_{q_j},c_{p_j}] .
+\]
+Thus one minor on two \emph{entire modes} is odd, hence invertible over $\F_2$. The integer expansion before reduction avoids division by two in characteristic two.
+
+\paragraph{What even a better-informed observer cannot see}
+Reveal every other displacement and the centered remainders modulo $a$ of $(2\xi_q,\xi_p)$ on the selected two modes. Conditional on this information four independent parity aliases $h_i$ remain. Their conditional biases $b_i$ have mean squares $V(4v),V(v)$ twice each, where $V$ is from \eqref{eq:UV}. To see the identity, an independent fair shift by $a$ on a circle of length $2a$ masks the original cell parity; given the remainder, the two possible parity probabilities are the two wrapped densities normalized by their sum. Changing the half-cell only reverses the bias, so its square averages to $V$.
+
+Let $d_i=[r_iK\xi]_{2a}$. The four unknown half-period bits in $d$ are an affine bijection of $h$ by the odd minor. In displacement coordinates $2q_{R,L}=d_3\pm d_1$ and $2p_{L,R}=d_2\pm d_4$ modulo $2a$. Up to known carry bits, the XORs of half-period bits $(1,3)$ and $(2,4)$ therefore give all extra arm remainder information, two bits denoted $s$. The bits of $d_1,d_2$ then give the two Bell Pauli labels $z$ up to known translations. This is a bijection $h\leftrightarrow(s,z)$; carries in going from a remainder to a standard frame are determined once $s$ is known.
+
+Given those remainders, every possible Bell label gives the same maximally mixed left marginal. An arbitrary left measurement, even aided by vacuum, supplies no further information about $z$. Equivalently place all label Paulis on the right arm before steering. The output for a given left outcome is then a Bloch vector of length at most one acted upon by a Pauli mixture. Its three component multipliers are the three nontrivial posterior characters of $z$ up to permutation. Cauchy--Schwarz bounds its one-norm by the Euclidean norm of these multipliers. A Clifford is a signed permutation, and a displacement in a known sector changes the grid frame by a known Pauli. Neither can enlarge this bound.
+
+\paragraph{Subnormalized Parseval bound}
+Conditional on the initially revealed information, write $p_{sz}$ for the rearranged four-bit probabilities and $w_{su}=\sum_z(-1)^{u\cdot z}p_{sz}$. In averaging over $s$ the normalization cancels. The attainable mean one-norm is at most
+\[
+ \begin{aligned}
+ \sum_s\sqrt{\sum_{u\ne0}w_{su}^2}
+ &\le\sqrt{4\sum_{s,u\ne0}w_{su}^2}
+ \le\sqrt{16\sum_{s,z}p_{sz}^2-1}\\
+ &=\sqrt{\prod_{i=1}^4(1+b_i^2)-1} .
+ \end{aligned}
+\]
+Here Parseval gives $\sum_u w_{su}^2=4\sum_z p_{sz}^2$ and $\sum_s w_{s0}^2\ge1/4$. The last equality uses the product law before the bijection. Jensen's inequality and independence of the original remainders now bound the unconditional norm by
+\[
+ \sqrt{(1+V(v))^2(1+V(4v))^2-1} .
+\]
+
+\paragraph{A short analytic tail bound}
+For variance $w$ put $r=\exp(-\pi w)$. Relative to uniform measure write the even and odd Fourier sums of the wrapped Gaussian as $1+h$ and $d$, with coefficients $r^{n^2/2}$. Then $V(w)=\overline{d^2/(1+h)}$, with the bar now denoting a full-circle average. Geometric summation and retention of the two same-sign first-harmonic products give
+\[
+ |h|\le H=\frac{2r^2}{1-r^6},\qquad \overline{d^2}\le\frac{2r}{1-r^8},\qquad \overline{d^2h}\ge2r^3 .
+\]
+Use $(1+h)^{-1}=1-h+h^2/(1+h)$. For $H<1$ an upper bound is $[2r/(1-r^8)][1+H^2/(1-H)]-2r^3$. At $.494$ and $1.976$ this gives $V<.40842$ and $V<.00403$, respectively. The unrounded upper endpoints give $(1+V(v))^2(1+V(4v))^2<2$ at $.494$. Monotonicity from \ssref{sec:analog} covers all larger variances. Theorem~10a supplies the other side of \eqref{eq:range}.
+\end{proof}
+
+Since the construction uses just two combs and a single vacuum, the unrestricted infimum satisfies $\magic\le s_\diamond<5.2016\db$. The $0.0524\db$ necessary bound is for $\mathcal L$, not for every circuit with one vacuum. Rotated squeezing is outside the sharp optimization in Theorem~10a, as are other feedback rules. The optimum for general multimode $\Smod$-port processing, in particular nonlinear preparation with retained side information or several jointly processed output arms, remains open. Arbitrarily many source inputs in Theorem~10b do not remove its single-pair, unconditional-output restriction.
+\section{Fixed energy and an increasing number of copies}\label{sec:energy}
+Return to ordinary oscillator states. Hold the envelope parameter $t>0$ fixed as $N\to\infty$. A pure comb with a finite envelope can supply a vacuum by a deterministic collective measurement. An independent white displacement on \emph{every} input mode changes this conclusion for all block lengths. Figure~\ref{fig:limits} contrasts this physical-state question with a logical-output test.
+
+\subsection{Extracting a collective vacuum at a fixed output}
+\begin{theorem}{11a}{Pure envelopes}
+Fix $0<\Delta<\infty$. From $N$ normalized copies of $\exp(-\Delta^2\hat n)\ket{+_L}$, passive interference, $N-1$ position homodynes, one record-dependent displacement and a fixed squeeze produce vacuum on a predetermined output with $D\le C_\Delta/\sqrt N$. The same conclusion holds for the pure wavefunction of Theorem~3 at each fixed $t>0$, with its own constant. One can jointly extract $m=o(\sqrt N)$ vacua with vanishing trace distance.
+\end{theorem}
+\begin{proof}
+Use $\hat n=(-\partial_q^2+q^2-1)/2$. For $\tau=\Delta^2$, the Mehler kernel of $\exp(-\tau\hat n)$ is
+\[
+ K_\tau(q,x)=\frac{\ee^{\tau/2}}{\sqrt{2\pi\sinh\tau}}
+ \exp\!\left[-\frac{(q^2+x^2)\cosh\tau-2qx}{2\sinh\tau}\right].
+\]
+One can check it by differentiating $\partial_\tau K=-\hat n K$ and taking the small-$\tau$ identity kernel. Put $t=\tanh\tau$ and $\kappa=\operatorname{sech}\tau$. Summing over the original peaks gives the real positive wavefunction
+\begin{equation}\label{eq:mehler}
+ \psi(q)\propto\sum_{j\in\Z}\exp[-(q-\kappa ja)^2/(2t)-t(ja)^2/2] .
+\end{equation}
+The peak spacing is contracted, unlike that in Theorem~3. Since $t^2+\kappa^2=1$, completing the square instead in $ja$ gives $\exp(-tq^2/2)\sum_j\exp[-(ja-\kappa q)^2/(2t)]$. The uncontracted version of Theorem~3 similarly has a Gaussian factor $\exp[-tq^2/(2(1+t^2))]$ times a smooth positive periodic sum in $q/(1+t^2)$. Such periodic sums have positive minima and bounded derivatives of every fixed order.
+
+Let $X$ have density $\psi^2$ and put $f=(\log\psi)'$. Then $X$ is centered with finite fourth moment, $f$ has at most linear growth, and $f',f''$ are bounded. For $I=\E f(X)^2>0$, integration by parts gives $\E f'(X)=-2I$. This factor two uses the derivative of the wavefunction rather than of its squared modulus.
+
+Apply the same real orthogonal transformation to $q$ and $p$, with first row $\one/\sqrt N$. In the position representation let $Q=\sum_i X_i/\sqrt N$. From the remaining $N-1$ measured coordinates one can reconstruct $y_i=X_i-Q/\sqrt N$ by applying the inverse transform with the first position set to zero. This does not measure $Q$. For this record the unnormalized conditional wavefunction on the first mode is $\phi_y(Q)=\prod_i\psi(y_i+Q/\sqrt N)$; the measure on records is in the original orthogonal contrast coordinates.
+
+Set $b(y)=N^{-1/2}\sum_i f(y_i)$ and $A_y=\partial_Q+2IQ-b(y)$. Its normalized null vector is the pure Gaussian of frequency $2I$ centered at $b(y)/(2I)$. Expanding $f(y_i)$ at $X_i=y_i+Q/\sqrt N$ yields
+\begin{equation}\label{eq:score}
+ \frac{A_y\phi_y}{\phi_y}=Q\left(\frac1N\sum_i f'(X_i)+2I\right)+R,
+ \qquad |R|\le\frac{\norm{f''}_\infty Q^2}{2\sqrt N} .
+\end{equation}
+Integrate the squared norm of $A_y\phi_y$ over all records. Orthogonality of the transformation makes this the second moment of the right side under independent $X_i$. With $g=f'(X)+2I$ and $m(U)=\E U^4+3(\E U^2)^2$, expanding fourth moments of centered sums leaves only four-equal and two-pair contributions. Thus $\E Q^4\le m(X)$ and $\E(N^{-1}\sum g_i)^4\le m(g)/N^2$. Cauchy--Schwarz and $(x+y)^2\le2x^2+2y^2$ bound the integrated squared norm by $[2\sqrt{m(X)m(g)}+\norm{f''}_\infty^2 m(X)/2]/N$.
+
+Translation and rescaling identify $A_y^\dagger A_y$ with $4I\hat n$, so the spectral gap above its Gaussian ground state is $4I$. The mean infidelity is at most $C_\Delta^2/N$, where one may take
+\[
+ C_\Delta^2=\frac{2\sqrt{m(X)m(g)}+\norm{f''}_\infty^2m(X)/2}{4I} .
+\]
+Subtract the known center and squeeze the frequency to one. By convexity of trace distance, the pure-state formula $D=\sqrt{1-F}$ and Jensen's inequality, the unconditional distance to vacuum is at most $C_\Delta/\sqrt N$. No claim of a uniform error on every individual record is needed.
+
+Divide the copies into $m$ disjoint groups of size $\lfloor N/m\rfloor$, ignoring the remainder. The product overlap with the joint vacuum is at least $1-mC_\Delta^2/\lfloor N/m\rfloor$. Taking the square root of the infidelity bounds the distance by $C_\Delta\sqrt{m/\lfloor N/m\rfloor}$, which vanishes when $m=o(\sqrt N)$. The constants need not be uniform as $\Delta\downarrow0$.
+\end{proof}
+
+\paragraph{A consequence for one-shot magic}
+Nearest-grid evaluation on vacuum gives $X+Z=M(0)>1.16031$. Since $\norm{X+Z}=\sqrt2$, this remains strictly above one for sufficiently large finite $N$ in Theorem~11a. For each fixed pure envelope first choose such an $N$. Adding a sufficiently small positive displacement variance still preserves this strict margin: the single-mode distance is bounded by $\sqrt{v\langle q^2+p^2\rangle}$ using $|\ee^{\ii x}-1|\le|x|$ on the displacement generator and averaging, and the joint perturbation is at most $N$ times this. This is a fixed-accuracy observation. It neither supplies perfect copies of \eqref{eq:comb} nor implies that a fixed positive noise can be removed asymptotically.
+
+\subsection{A noise floor independent of block size}\label{sec:thermal}
+\begin{theorem}{11b}{White displacement on every port}
+Let any normal joint base state, possibly correlated, have independent white displacement of variance $v>0$ added to each mode before the network. With no clean ports, arbitrary adaptive Gaussian unitaries, destructive real homodyne, discarding and feedback give single-mode overlap with any pure Gaussian target at most $1/(1+v)$. In particular $D(\rho_{\rm out},\op{\mathrm{vac}})\ge v/(1+v)$ for every $N$.
+\end{theorem}
+\begin{proof}
+Refine each record for analysis by separating the true displacement contribution from the base-state reading. Given earlier refined records, the unmeasured state is a displaced base state and the unknown part of the original white vector is an independent Gaussian projection onto the unobserved subspace. Indeed the next homodyne is a base-state reading plus a selected linear projection of the displacement. The conditional base-state law is independent of the remaining white vector. Recording both parts separately updates the base state by the first and the Gaussian projection by the second. This proves the assertion inductively even for adaptively chosen rows: the controller still sees only the actual sums, and we do not replace a posterior by an unconditional Gaussian.
+
+On a fixed refined history the cumulative measured rows $H$ and final retained rows $K$ satisfy the three commutation conditions of Lemma~4. Previously measured rows commute with all later unmeasured coordinates; chosen feedback constants can be absorbed in the center. Remove redundant observations if necessary. The output is some state displaced by Gaussian noise $V_c$ with $\det V_c\ge v^2$. Move the displacement average from the state to the pure Gaussian test projection of covariance $V_*$, $\sqrt{\det V_*}=1/2$. The resulting Gaussian test state has covariance $V_*+V_c$. A determinant-one change of coordinates whitens a positive two-by-two covariance to $\sqrt{\det(V_*+V_c)}I$ and is symplectic. The largest eigenvalue is the thermal ground-state probability
+\[
+ \frac{1}{\sqrt{\det(V_*+V_c)}+1/2}\le\frac{1}{1+v} .
+\]
+Indeed for the eigenvalues $\lambda_1,\lambda_2$ of $V_*^{-1/2}V_cV_*^{-1/2}$ one has $\sqrt{(1+\lambda_1)(1+\lambda_2)}\ge1+\sqrt{\lambda_1\lambda_2}$ by arithmetic--geometric mean. Thus $\sqrt{\det(V_*+V_c)}\ge1/2+v$. No base state can exceed the test's operator norm, and averaging refined records preserves the bound. Testing the target projector gives $D\ge1-F$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[diagram]
+ \node[anchor=west,text=Slate,font=\footnotesize\sffamily\bfseries] at (0,5.20) {A\quad FIXED ENVELOPE, $N\to\infty$};
+ \node[anchor=west,text=Slate,font=\footnotesize\sffamily\bfseries] at (8.0,5.20) {B\quad UNSIGNED FRAME LATTICE, $0$ dB};
+ \draw[guide] (7.56,.12)--(7.56,5.37);
+ \node[box,draw=Sea,fill=Mint,minimum width=6.90cm,minimum height=1.85cm] at (3.60,3.76)
+ {\textbf{Pure input, fixed $t>0$}\\[2pt] Collective mode and measured contrasts\\[2pt] $D_{\rm vac}\le C_t/\sqrt N,\quad m=o(\sqrt N)$};
+ \node[box,draw=Rust,fill=Peach,minimum width=6.90cm,minimum height=1.85cm] at (3.60,1.26)
+ {\textbf{White noise on every mode}\\[2pt] Thermal test of the retained state\\[2pt] $D_{\rm vac}\ge v/(1+v)$ for every $N$};
+ \draw[Sea,line width=1.25pt] (8.35,4.62)--(9,4.62);
+ \node[anchor=west,font=\footnotesize] at (9.06,4.62) {$\sqrt2(1-2D)$};
+ \draw[Rust,line width=1.25pt,dashed] (11.78,4.62)--(12.43,4.62);
+ \node[anchor=west,font=\footnotesize] at (12.49,4.62) {$1+2\sqrt D$};
+ \begin{scope}[shift={(8.96,1.05)},x=1.12cm,y=5.55cm]
+  \fill[Peach] (0,0) rectangle (2,.5);
+  \foreach \y/\val in {0/1.0,.2/1.2,.4/1.4}{\draw[guide] (0,\y)--(5,\y);\node[anchor=east,font=\footnotesize\sffamily] at (-.04,\y) {\val};}
+  \draw[axis] (0,.5)--(0,0)--(5,0);
+  \foreach \x/\val in {0/0,2/.02,4/.04,5/.05}{\draw[axis] (\x,0)--(\x,-.016) node[below=1pt,font=\footnotesize\sffamily]{\val};}
+  \draw[Sea,line width=1.25pt] (0,.414214)--(5,.272792);
+  \draw[Rust,line width=1.2pt,dashed] plot[domain=0:2.23607,samples=55,variable=\t] ({\t*\t},{.2*\t});
+  \node[font=\scriptsize\sffamily\bfseries,text=Rust] at (1.14,.089) {excluded};
+  \node[font=\footnotesize\sffamily,text=Slate] at (2.5,-.145) {Logical trace distance $D$};
+ \end{scope}
+\end{tikzpicture}
+\caption{\textbf{Two different error metrics.} Left: the physical distance to vacuum at fixed energy, with a joint extraction rate in the pure case. Right: Theorem~12b requires the solid line not to exceed the dashed curve. The shaded interval $D\le.02$ fails that test. The right panel concerns an encoded $H$ state, not vacuum extraction.}\label{fig:limits}
+\end{figure}
+\section{Two global tests at zero decibels}\label{sec:global}
+Theorem~8 used local choices after distribution. We now allow all modes to be processed together, with unrestricted classical communication. The first test demands actual measurements on unknown inputs. The second involves no unknown probes but restricts the lattice used by the virtual decoder.
+
+For normal states the positive phase-space representation is the one proved in \ssref{sec:wigner}. For ideal \eqref{eq:comb} at $v\ge1/2$, use the compact dual of the discrete frequency space. Sample the character restricted to the comb lattice using the positive cell density $P_v$ and extend along the kernel by Haar measure, which kills every other frequency. Vacuum uses the image of its ordinary Gaussian law. Symplectic maps pull back characters and measured commuting coordinates give their joint records. Conditional unmeasured moments then follow by taking the corresponding joint moments. We use this positive phase-space conditional kernel for the ideal positivity statements, with measurable feedback. The tests also apply to limits of the indicated normal-state statistics; no uniqueness for other regularizations is inferred from separate frequency-wise almost-everywhere identities.
+
+\subsection{Four global readouts on a common input interface}\label{sec:four}
+\begin{theorem}{12a}{A four-axis measurement obstruction}
+Fix a finite-mode full-rank stabilizer lattice, any outer stabilizers and any syndrome-dependent global Clifford frame. Let $A,B$ be the physical pullbacks of the decoded qubit's $X,Z$, defined on all syndrome sectors. Suppose the interface must actually measure, on unknown inputs across those sectors, any chosen one of
+\begin{equation}\label{eq:axes}
+ A,\qquad B,\qquad (A+B)/\sqrt2,\qquad (A-B)/\sqrt2 .
+\end{equation}
+At $v\ge1/2$ there are four pairs of equal-prior normal probes for which the ideal average success tends to one but any such $\Gmod$ implementation has average success at most $(1+\cos(\pi/8))/2+o(1)<.962+o(1)$. The setting may be public in advance and the four global networks and decoders may be unrelated.
+\end{theorem}
+\begin{proof}
+We first derive a bound in the normalized trace geometry of the lattice. A thermal approximation then realizes the required probes on the ordinary oscillator Hilbert space.
+
+\paragraph{Periodic symbols}
+On the periodic algebra of \ssref{sec:coset} use the normalized trace $\tau$ given by Haar averaging the syndrome and taking the normalized logical trace in each sector. On Weyl polynomials of frequencies $\Lambda=K^\perp_{2\pi}$ this selects the zero coefficient. Indeed a nonidentity logical class has zero trace by conjugation with a noncommuting class, and a nonconstant central monomial integrates to zero over the syndrome. Thus $\tau(W(z)^\dagger W(w))=\one_{z=w}$. Each bounded logical observable is a finite sum of class representatives times measurable syndrome functions, so Fourier expansion in the latter gives the trace-$L^2$ completion.
+
+Let $\mu$ denote normalized Haar measure on the frequency-dual torus (real phase space modulo the period lattice dual to $\Lambda$). The linear assignment $W(z)\mapsto\exp(\ii z^Tx)$ sends this trace space isometrically to $L^2(\mu)$ by orthogonality. It respects adjoints but is \emph{not} a multiplicative symbol map: Weyl phases cannot be discarded. The real symbols $f,g$ of $A,B$ have mean zero and squared integral one. This does not require continuity of the frame. Each operator $P$ in \eqref{eq:axes} is an involution, since $A,B$ anticommute.
+
+\paragraph{Bounded responses}
+In the normalized trace description the two probes $1\pm P$ have unit mass and live on the two eigenspaces of $P$. Their half-difference has symbol $f_P$. With positive Wigner auxiliary states, the conditional mean of a final binary answer given an initial phase-space point lies in $[-1,1]$. This follows by evolving that point, sampling the positive auxiliaries, reading measured coordinates and taking the final classical score. The same bounded response integrates linearly against an integrable \emph{signed} input Wigner function: apply the unnormalized marginal identity at each measurement rather than conditioning a signed probability. Thus the absolute discrimination bias, twice success minus one for equal priors, is at most $\int|f_P|\dd\mu$ in the periodic description. Below we realize this bound as a limit for normal probes.
+
+The four responses need not be the same. Pointwise,
+\[
+ \begin{aligned}
+ |f|+|g|+\frac{|f+g|+|f-g|}{\sqrt2}
+ &=(1+\sqrt2)\max(|f|,|g|)+\min(|f|,|g|)\\
+ &\le\sqrt{4+2\sqrt2}\sqrt{f^2+g^2} .
+ \end{aligned}
+\]
+Integrate, use $\int(f^2+g^2)\dd\mu=2$, and divide by four. The mean bias is at most $\sqrt{8+4\sqrt2}/4=\cos(\pi/8)$. This calculation needs neither separate laboratories nor a common choice of response for compatible observables.
+
+\paragraph{Trace-class probes}
+Let $\gamma_W$ be a product thermal state of variance $WI$ with $W\to\infty$. Use the positive trace-class operators $\sqrt{\gamma_W}(1\pm P)\sqrt{\gamma_W}$ normalized by their traces. For a lattice frequency $z$ the Wigner function of the sandwiched Weyl operator $\sqrt{\gamma_W}W(z)\sqrt{\gamma_W}$ is
+\begin{equation}\label{eq:sandwich}
+ G_W(x)\exp[-\norm z^2/(8W)]\exp\!\left[\ii\sqrt{1-1/(4W^2)}\,z^Tx\right],
+\end{equation}
+where $G_W$ is the centered normal density of covariance $WI$. To derive it, use the thermal purification from \ssref{sec:model}. In its Schmidt basis, the expectation of $U\otimes V^T$ is $\tr(\sqrt\gamma U\sqrt\gamma V)$ by expansion. Transposing a Weyl operator negates the momentum coefficient, turning the purification cross block into $\sqrt{W^2-1/4}\,I$. At test frequency $u$ the characteristic function is therefore
+\[
+ \exp[-W(\norm u^2+\norm z^2)/2-\sqrt{W^2-1/4}\,u^Tz].
+\]
+Complete the square in $u$ and invert to obtain \eqref{eq:sandwich}. For any finite polynomial the scaled broad Gaussian modulo the period lattice tends uniformly to Haar measure: its nonzero Fourier coefficients have summable Gaussian majorants and tend to zero. Hence the normalizing traces tend to one for traceless $P$, the Wigner half-difference has $L^1$ norm tending to $\int |f_P|\dd\mu$, and $\tr(\sqrt{\gamma_W}P\sqrt{\gamma_W}P)\to\tau(P^2)$ by frequency orthogonality in the limit.
+
+\paragraph{Measurable frames}
+For bounded self-adjoint $P$, take Fej\'er averages of its displacement conjugates on the torus. These finite polynomials are bounded by $\norm P$ and converge in trace $L^2$: in lattice coordinates the Fourier multipliers are products of $(1-|j|/(n+1))_+$ tending to one, and the averaging kernels are normalized nonnegative squared geometric sums. The thermal functional on the periodic algebra has density relative to $\tau$ with constant term one and remainder of norm at most $\sum_{0\ne z\in\Lambda}\exp(-W\norm z^2/2)=o(1)$. This follows on each Weyl monomial from its thermal moment and then by normality from the absolutely convergent series. In particular $\tr(\gamma_W E^2)\le(1+o(1))\tau(E^2)$ for a self-adjoint approximation error $E$.
+
+For clarity, in an eigenbasis of $\gamma=\gamma_W$ with probabilities $p_j$, the scalar inequality $\sqrt{p_jp_k}\le(p_j+p_k)/2$ yields
+\[
+ \tr(\gamma^{1/2}E\gamma^{1/2}E)
+ =\sum_{j,k}\sqrt{p_jp_k}|E_{jk}|^2
+ \le\sum_{j,k}\tfrac{p_j+p_k}{2}|E_{jk}|^2=\tr(\gamma E^2).
+\]
+Cauchy--Schwarz in this sandwich pairing therefore controls the trace error uniformly for large $W$. On the symbol side \eqref{eq:sandwich} multiplies Fourier coefficients by a heat factor and evaluates at a scaled argument. Heat is an $L^2$ contraction, and the scaled Gaussian reduced to the torus has uniformly bounded density for large $W$. Cauchy--Schwarz again bounds the $G_W$-weighted $L^1$ error by a constant times the symbol $L^2$ error. The identity extends to the limit by testing Fourier moments, since the sandwiched polynomials also converge in trace norm by $\norm{\sqrt\gamma E\sqrt\gamma}_1\le\sqrt{\tr(\gamma E^2)}$. This proves both limits for the actual $P$. Normalizing the two states changes the Wigner bound by $o(1)$ because their unnormalized $L^1$ norms stay bounded.
+
+Now $\tau(P^2)=1$ and $\tr(\gamma_W P)\to0$, so ideal sign discrimination of each pair tends to certainty. The bounded-response inequality and the four-symbol estimate give the stated physical ceiling. For each code size one may take $W$ separately sufficiently large but finite.
+\end{proof}
+
+The promise about \emph{unknown inputs in all syndrome sectors} is essential. A circuit required to act correctly only on the distribution it prepares itself, such as Theorem~9, has not promised to measure these probes. Conversely, in this test there is no restriction to a local, noncontextual or efficiently computable measurement rule.
+
+\subsection{A global output test with an unsigned frame lattice}\label{sec:unsigned}
+\begin{theorem}{12b}{A total-variation inequality}
+After the actual circuit record has been obtained, fix anticommuting logical representatives $u,w$ and a stabilizer sublattice $K_0$ for choosing the frame. Suppose
+\[
+ 2u,2w\in K_0,\qquad k^T\Omega k'\in4\pi\Z\quad(k,k'\in K_0).
+\]
+Allow arbitrary global Pauli frames and $X,Z$ exchanges depending on the entire $K_0$ syndrome. The real circuit record itself may select the axes and the lattice. At $v\ge1/2$ the distance $D$ of the unconditional logical output to $\ket H$ satisfies
+\begin{equation}\label{eq:tv}
+ \sqrt2(1-2D)\le 1+2\sqrt D .
+\end{equation}
+In particular $D\le.02$ is impossible. This includes multimode square-grid Pauli strings with all single-mode remainders used jointly and any common real symplectic change of basis.
+\end{theorem}
+\begin{proof}
+Condition first on the physical record. Positivity provides a classical joint law of the relevant phase-space characters. On $K_0$ the Weyl product has no sign, so its quantum syndrome law is exactly the classical character restriction law, up to a fixed choice of origins. Given that restriction, the squares of the characters at $u,w$ are known. After removing measurable known phases these characters are signs $S,T$. Their conditional means satisfy
+\[
+ |\E S|+|\E T|\le1+|\E ST|,
+\]
+where the expectations here are conditional. Indeed choose signs to make both means positive and use $s+t\le1+st$ for each pair of signs. The product character corresponds to $u+w$ up to a known phase.
+
+The conditional quantum components need not equal these classical means at the same syndrome. To compare them, for $h=u,w,u+w$ take the complex quantum measure $\langle W(h)E(\dd y)\rangle$. Its $k$th moment for $k\in K_0$ differs from that of the classical measure weighted by the character at $h$ by the multiplier $\exp(-\ii h^T\Omega k/2)$, from Weyl ordering. This multiplier is itself a character of $K_0$: it only translates the weighted measure on the dual group. Translation preserves its total variation norm. Making the logical axis self-adjoint multiplies by a syndrome-dependent unit phase, also preserving this norm. The norm is the integral of the absolute conditional component against the syndrome law, without a factor $1/2$.
+
+Integrate the classical sign inequality before applying this invariance separately to the three terms. The quantum conditional Bloch components consequently obey $\E(|X|+|Z|)\le1+\E|Y|$. This form survives all the allowed sign choices and the exchange, and averaging over the physical record. In each conditional qubit, $|Y|\le2\sqrt{1-F_H}$ follows from the Bloch ball with $H$ axis orthogonal to $Y$. Target projection gives $1-\E F_H\le D$, so Jensen bounds the right side by $1+2\sqrt D$. The norm-one $H$ observable gives the lower bound $\E(X+Z)\ge\sqrt2(1-2D)$. This proves \eqref{eq:tv}. Its left side decreases and right side increases; at $.02$, $\sqrt{.02}<.142$ and $2(.96)^2>(1+2\cdot.142)^2$, giving the exclusion shown in Figure~\ref{fig:limits}.
+\end{proof}
+
+\paragraph{Scope of the converses}
+At an odd multiple of $2\pi$, stabilizers commute but their Weyl product carries a minus sign. The classical restriction argument then fails. Changing the omitted axis with the hidden syndrome can also invalidate the variation bound. Theorem~12a allows global frames but requires actual full-sector readout; Theorem~12b needs no probes but requires an unsigned sublattice. Arbitrary nonlocal virtual decoding of a circuit's own outputs with odd $2\pi$ pairings remains open. Neither test implies a $3.01\db$ computation converse.
+
+\section*{Conclusions}\phantomsection\addcontentsline{toc}{section}{Conclusions}
+With only ideal comb ports, the stabilizer obstruction persists even without noise. Adding vacua permits a deterministic circuit proof at $10\log_{10}140\db$ that propagates continuous residuals across rounds. The exact computational threshold remains unknown. For a single logical output, retaining the sign of $Y$ moves the balanced crossing from $8.2977$ to $5.2016\db$, still far from the $0.0524\db$ necessary bound for linear Bell sources.
+
+At fixed energy the collective mode approaches vacuum for a pure envelope, whereas independent white noise on every port imposes a uniform error floor. These are physical extraction results, not a finite-energy fault-tolerance threshold.
+
+\bibliographystyle{unsrt}
+\phantomsection\addcontentsline{toc}{section}{References}
+{\small\let\oldthebibliography\thebibliography\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}\bibliography{citation}}
+\end{document}

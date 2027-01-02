@@ -1,0 +1,1219 @@
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfgentounicode=1
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=25mm,headheight=23pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{newtxtext}
+\usepackage[scaled=.97]{sourcesanspro}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype}
+\usepackage{booktabs,array,caption,fancyhdr,titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006F70}
+\definecolor{rust}{HTML}{B64929}
+\definecolor{slate}{HTML}{466278}
+\definecolor{rulecolor}{HTML}{C6D5DF}
+\definecolor{mist}{HTML}{EFF5F6}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Fast dispersive QND readout at fixed bare coupling},pdfsubject={Identifiability, control bounds and forward predictions for superconducting circuits}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}DISPERSIVE READOUT}
+\fancyhead[R]{\sffamily\small\color{slate}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\small\color{slate}Superconducting circuits\enspace /\enspace Fixed bare coupling}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{19}{21}\selectfont}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.1ex}{1.1ex}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{teal}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{1.8ex}{.55ex}
+\setlength{\parindent}{1.18em}\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\linespread{1.075}\raggedbottom\frenchspacing
+\widowpenalty=9000\clubpenalty=9000
+\captionsetup{hypcap=false,font={small},labelfont={sf,bf,color=teal},labelsep=period,justification=raggedright,singlelinecheck=false,skip=5pt}
+\newcommand{\lead}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{ink}#1}\enspace\ignorespaces}
+\newcommand{\pred}{\par\noindent{\small\sffamily\bfseries\color{teal}[MODEL PREDICTION ON PUBLISHED PARAMETERS]}\par\smallskip}
+\newcommand{\ngiven}{\textsf{\bfseries NOT GIVEN}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eL}{\epsilon_L}\newcommand{\eQ}{\epsilon_Q}
+\newcommand{\Rreq}{R_{\rm req}}\newcommand{\nres}{n_{\rm res}}
+\newcommand{\gb}{g_{\rm bare}}\newcommand{\fq}{f_{01}}
+\newcommand{\Ufive}{\mathcal U_5}\newcommand{\us}{\,\mu\mathrm{s}}
+\newcommand{\ns}{\,\mathrm{ns}}\newcommand{\MHz}{\,\mathrm{MHz}}\newcommand{\GHz}{\,\mathrm{GHz}}
+\newenvironment{data}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}\captionof{table}{#1}\label{#2}\centering\small\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.11}}{\end{minipage}\par\medskip}
+\newenvironment{chart}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\medskip}
+\tikzset{plot/.style={x=1cm,y=1cm,draw=ink,text=ink,font=\sffamily\small,line cap=round,line join=round,>=Latex},
+ panel/.style={anchor=west,font=\sffamily\bfseries\small,inner sep=0pt},
+ tick/.style={font=\sffamily\footnotesize,text=slate,fill=white,inner sep=2pt},
+ guide/.style={draw=rulecolor,line width=.5pt},dot/.style={circle,inner sep=0pt,minimum size=5.5pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\leaf}{\clearpage}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\small\color{teal}SUPERCONDUCTING CIRCUITS\quad /\quad THEORY AND COMPUTATION}\par
+\vspace{7pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{31}{33}\selectfont Fast dispersive QND readout\\at fixed bare coupling\par}
+\vspace{6pt}
+\noindent{\sffamily\large\color{slate}What low-energy spectroscopy can and cannot predict}\par
+\noindent{\color{teal}\rule{\linewidth}{1.1pt}}\par
+\lead{Abstract.} Do equal low-energy spectra guarantee equally fast quantum nondemolition (QND) readout? No. In a finite multilevel charge model we hold the bare coupling, the logical dipole, two transition frequencies and the second-order cavity pull fixed. Even at exactly zero offset charge one can move a bright three-photon resonance without changing these data. A uniform weak-drive expansion converts this freedom into different asymptotic readout times. A separate calculation at practical signal-to-noise ratios excludes a continuous set of durations, complex amplitudes and phases, not just a list of trial pulses.
+
+For $R\ge3$ and leakage at most $10^{-3}$ in the closed model, impose a 5 MHz Fourier basis on the pointer difference. One synthetic device admits a 200 ns pulse, while the other requires at least 240 ns and admits a 400 ns pulse. With the basis imposed on the drive instead, a decaying transient permits a 239 ns counterexample at a loose leakage budget. Quantizing the cavity in a second, specified model changes the assessment of the 400 ns pulse: less than 6.68 parts per million (ppm) of coherent error in the prescribed-field calculation coexists with at least 3,950 ppm of leakage in the quantum model.
+
+\begin{chart}
+\begin{tikzpicture}[plot]
+\node[panel] at (0,3.62) {A\quad Necessary times and feasible pulses};
+\node[panel] at (8.40,3.62) {B\quad Periodic drive, empty start};
+\foreach \xx/\lab in {1.65/100,3.59/200,4.366/240,5.53/300,7.47/400}{
+ \draw[guide] (\xx,.58)--(\xx,3.15);\node[tick,below] at (\xx,.52) {\lab};}
+\foreach \yy/\lab in {2.88/Record,2.04/Device F,1.20/Device H}{\node[anchor=west,inner sep=0pt] at (0,\yy) {\lab};}
+\draw[slate,line width=1.3pt,->] (1.757,2.88)--(7.62,2.88);
+\fill[slate] (1.757,2.88) circle (2.6pt);
+\node[tick,above right] at (1.82,2.93) {105.54 ns information floor};
+\draw[teal,line width=1.3pt,->] (3.59,2.04)--(7.62,2.04);
+\node[dot,fill=teal] at (3.59,2.04) {};
+\node[tick,above right] at (3.68,2.09) {first admissible harmonic};
+\draw[rust,line width=3pt] (3.59,1.20)--(4.366,1.20);
+\draw[teal,dashed,line width=1.15pt] (4.366,1.20)--(7.47,1.20);
+\node[dot,fill=teal] at (7.47,1.20) {};
+\node[tick,above] at (5.92,1.25) {first time bracketed};
+\node[tick] at (4.50,-.10) {Duration (ns)};
+\draw[guide] (8.00,-.17)--(8.00,3.82);
+\begin{scope}[shift={(9.21,.58)}]
+\foreach \yy/\lab in {0/0,1.15/0.07,2.30/0.14}{\draw[guide] (0,\yy)--(6,\yy);\node[tick,left] at (-.03,\yy){\lab};}
+\foreach \xx/\lab in {0/0,2.008/80,4.017/160,6/239}{\node[tick,below] at (\xx,-.06){\lab};}
+\draw[teal,densely dashed,line width=1pt] (0,2.30)--(6,2.30);
+\node[tick,above] at (3.5,2.33) {Endpoint of periodic solution};
+\draw[rust,line width=1.45pt,domain=0:6,samples=70] plot (\x,{2.30*exp(-1.00112*\x)});
+\node[tick,anchor=west] at (1.75,1.47) {Correction $0.14\,e^{-\lambda t}$};
+\draw[slate,->] (2.01,1.26)--(1.33,.68);
+\node[tick,anchor=east] at (6,.56) {Final photons: 0.01970};
+\node[tick] at (3,-.68) {Time within pulse (ns)};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{\textbf{Two different restrictions on the same nominal bandwidth.} A: At $R=3$, exact reset and $K=0$, the record alone gives the first marker (without a drive cap). The red segment is excluded for H by leakage; filled teal circles are witnesses, not a claim of feasibility at all later times. B: Magnitude of the homogeneous correction for the 239 ns drive. It cancels the periodic solution at the start but not at the end. This pulse passes $R\ge2.95$, $L\le0.1$; no additional total-error test is imposed.}\label{fig:time}
+\end{chart}
+
+\lead{Forward predictions.} We use five published parameter sets without refitting or accessing raw shots. Two fits of F\'echant device B produce nearly the same $-2.50$ MHz cavity spacing yet differ by orders of magnitude in endpoint leakage. The Kurilovich 320 ns duration is compatible with the information bound, while the closed carrier predicts less than 1 ppm of leakage against $180\pm20$ ppm reported. This discrepancy survives time-step refinement. The final section specifies a blind experimental test; no such test is claimed here.
+
+\lead{Scope of the evidence.} Sections~\ref{sec:info}--\ref{sec:asym} give analytical results under stated assumptions. The finite-time exclusions include analytical remainder bounds but not directed rounding of floating-point operations. The published cases are conditional forward calculations, including two paper simulation settings, not a new sample of measured devices.
+
+\leaf
+\section{What is identified by the spectrum?}\label{sec:objects}
+The relevant time $T$ begins with an empty resonator and ends after acquisition, return and depletion. It excludes preparation and independent state classification. A pulse must separate the two output records \emph{and} preserve the two input states. These are different tasks even if the detector never makes a classification mistake.
+
+\subsection{Terminal events and the first feasible time}
+For initial label $s\in\{0,1\}$ let $P_s$ project onto that label, and $P=P_0+P_1$. All projectors act as the identity on the cavity. For the final density matrix $\rho_s$ define
+\begin{equation}\label{eq:lq}
+ L_s=1-\Tr(P\rho_s),\qquad D_s=\Tr[(P-P_s)\rho_s],\qquad
+ Q_s=1-F_{\rm QND,s}=L_s+D_s .
+\end{equation}
+Leakage $L_s$ and a wrong logical label $D_s$ are disjoint. Write $L=\max_s L_s$ and $Q=\max_s Q_s$; one generally cannot add maxima taken on different inputs. We use $W_s$ for $Q_s$ before any terminal relaxation channel. The signal-to-noise ratio (SNR) $R$ is half the separation of record means in units of the common single-state standard deviation. It is not a state survival probability.
+
+For fixed dynamics and admissible controls define $t_{\min}$ as the infimum of durations with $R\ge\Rreq$, $L\le\eL$, $Q\le\eQ$ and all control constraints satisfied. An unused error budget equals one and $\inf\varnothing=\infty$. A necessary time is a lower bound; a feasible pulse, called a witness, gives an upper bound. A first success on a grid has neither the meaning nor the proof of a continuous minimum.
+
+\lead{Identifiability criterion.} Let $D(\theta)$ be the independently measured quantities of a device $\theta$. For each strict deadline $t$, form the union $\mathcal A_\theta(t)$ of budget triples covered by legal pulses of duration $T<t$. All first-time infima are determined by $D$ if and only if $\mathcal A_\theta(t)$ is constant on each set of devices with equal $D$, for every $t$. Indeed, membership means precisely $t_{\min}<t$; distinct infima can be separated by a strict deadline. If one must commit to a common pulse, intersect over devices \emph{for each pulse} before taking the union over pulses. The opposite order allows device-specific controls.
+
+\subsection{Charge Hamiltonian and the observable tuple}
+Frequencies are in GHz (cycles/ns), times in ns unless indicated. Energies written as frequencies are divided by Planck's constant $h$. Angular generators carry $2\pi$. For $n=-26,\ldots,26$, let $Q_c=\hat n-n_g$ and
+\begin{equation}\label{eq:hq}
+ H_q/h=4E_C Q_c^2-E_{J1}\sum_{k=1}^4 h_k\cos k\phi,\qquad h_1=1,\quad h_k=E_{Jk}/E_{J1} .
+\end{equation}
+Each cosine has entries $1/2$ on diagonals $\pm k$. Diagonalize, subtract the ground energy and retain 14 states with energies $E_j$. Set $q=|(Q_c)_{01}|$, $X=Q_c/q$ in that basis and $g=g_{01}=\gb q$. The bare coefficient multiplies $Q_c(a+a^\dagger)$; holding it fixed does not freeze an entire capacitance matrix. For carrier frequency $f$ define
+\begin{equation}\label{eq:pull}
+ d_j=g^2\sum_l |X_{jl}|^2\left(\frac1{E_j-E_l-f}+\frac1{E_j-E_l+f}\right),\qquad
+ \chi=-\pi(d_1-d_0).
+\end{equation}
+The two denominators come from the virtual photon sectors $n+1$ and $n-1$ upon differencing adjacent photon energies. The common pull is absorbed into the center. Our matched data are $(n_g,f,\gb,q,\fq,f_{12},\chi,\kappa)$ with $f_{jk}=E_k-E_j$. Equality of this tuple is stronger than matching the two low lines alone, but is not equality of all orders of the cavity spectrum.
+
+\leaf
+\section{Information, reset and power}\label{sec:info}
+\subsection{Which record is being timed?}
+For the synthetic examples take $\kappa=2\pi(0.008)$, $\lambda=\kappa/2$, $\chi=2\pi(0.002)$ and $\eta=0.45$. Starting at $a_s(0)=0$, the intracavity amplitudes obey
+\begin{equation}\label{eq:pointer}
+ \dot a_s=(-\lambda+\ii\sigma_s\chi-\ii K|a_s|^2)a_s+u,\qquad \sigma_s=2s-1 .
+\end{equation}
+Where imposed, the caps are $|a_s|^2\le N=10$, $|u|\le U=0.25\sqrt{\mathrm{photon}}/\mathrm{ns}$ and $|a_s(T)|^2\le\nres$. The Kerr test uses $K/(2\pi)=11.8$ kHz, a shift of 118 kHz at ten photons. Set $d=a_1-a_0$, $I=\int_0^T |d|^2\dd t$, $J=\int_0^T d^2\dd t$. A whitened homodyne record has drift $2\sqrt{\eta\kappa}\,\Re(e^{-\ii\theta}a_s)$ and noise variance $\dd t$. For any real filter the squared half-separation divided by the variance is bounded by the squared norm of the drift half-difference, by Cauchy--Schwarz. In fact, with $m(t)=\sqrt{\eta\kappa}\,\Re(e^{-\ii\theta}d(t))$ and filter $w_f(t)$, the matched-filter statement is
+\[
+ R^2=\frac{(\int_0^T w_f m\dd t)^2}{\int_0^T w_f^2\dd t}\le\int_0^T m^2\dd t,
+ \qquad w_f\propto m\ \text{at equality}.
+\]
+Optimizing the phase or summing independent matched channels gives
+\begin{equation}\label{eq:records}
+ R_{\rm dyn}^2=\eta\kappa I,\qquad R_{\rm fix}^2=\eta\kappa(I+|J|)/2,\qquad R_{\rm dual}^2=(\eta/2)\kappa I .
+\end{equation}
+The first local oscillator (LO) follows $\arg d$. The second chooses one optimal angle, since $(\Re z)^2=(|z|^2+\Re z^2)/2$; for a specified angle replace $|J|$ by $\Re(e^{-2\ii\theta}J)$. In the third case two independent whitened quadratures each carry half the signal power. This phase-preserving convention puts $\eta$ \emph{before} the 3 dB cost. Never halve a measured efficiency again if it already includes the added noise. Write $\eta_*=\eta,\eta\xi,\eta/2$ respectively, $\xi=(1+|J|/I)/2$. For an unknown fixed-LO template use $\eta$ as an upper bound.
+
+\subsection{An energy inequality with a free terminal value}
+Put $b=d/(2\ii\chi)$, $c_0=(a_1+a_0)/2$, $n_s=|a_s|^2$, $\bar n=(n_1+n_0)/2$ and $\delta n=(n_1-n_0)/2$. Subtraction gives
+\[
+ \dot b+(\lambda+\ii K\bar n)b=(1-K\delta n/\chi)c_0,\qquad \bar n=|c_0|^2+\chi^2|b|^2 .
+\]
+For $w=b\exp(\ii K\int_0^t\bar n\dd t')$ and $Z_K=(1+|K|N/(2|\chi|))^2$, we have $|\dot w+\lambda w|^2\le Z_K|c_0|^2$ since $|\delta n|\le N/2$. Write $w=\sin(kt)y$ with $0<kT<\pi$. Integration by parts gives the exact boundary term
+\[
+ \int_0^T (|\dot w|^2-k^2|w|^2)\dd t
+ =\int_0^T\sin^2(kt)|\dot y|^2\dd t+k\cot(kT)|w(T)|^2.
+\]
+For smooth $w$ with $w(0)=0$ the lower term vanishes; the inequality extends by $H^1$ approximation. The cross term in $|\dot w+\lambda w|^2$ contributes $+\lambda|w(T)|^2$. Since $|w(T)|^2\le\nres/\chi^2$, any fluence bound $\mathcal E\ge\int_0^T\bar n\dd t$ gives, with $[a]_+=\max(a,0)$,
+\begin{equation}\label{eq:a1}
+ \boxed{ R^2\le 4\eta_*\kappa\chi^2\,\frac{Z_K\mathcal E+[-\lambda-k\cot(kT)]_+\,\nres/\chi^2}
+ {\lambda^2+Z_K\chi^2+k^2}. }
+\end{equation}
+With $\nres=0$ take $kT\uparrow\pi$. For nonzero residual photons the same Dirichlet constant fails: at $T=80$, $K=0$ take $b=A\sin^2(\pi t/(2T))$, $A^2=\nres/(\lambda^2+\chi^2)$. Its derivative energy plus $\lambda|b(T)|^2$ equals $A^2[\pi^2/(8T)+\lambda]$, less than $3A^2\pi^2/(8T)$, the claimed Dirichlet value.
+
+\leaf
+\subsection{Fluence and exclusion of every shorter duration}\label{sec:mono}
+The real radial equation gives $-U\le \dot r+\lambda r\le U$ for $r=|a_s|$ (one-sided limits at zeros). Propagation from each endpoint, with $v=U/\lambda$ and $b_T=\sqrt{\nres}$, yields
+\begin{equation}\label{eq:fluence}
+ \mathcal E=\int_0^T\min\{\sqrt N,\ v(1-e^{-\lambda t}),\ (v+b_T)e^{\lambda(T-t)}-v\}^2\dd t .
+\end{equation}
+If the end layers are disjoint, their lengths are $x=-\log(1-\sqrt N/v)/\lambda$ and $y=\log[(v+\sqrt N)/(v+b_T)]/\lambda$. Integrate each square using
+\[
+ \int_0^l(A+B e^{kt})^2\dd t=A^2l+2AB(e^{kl}-1)/k+B^2(e^{2kl}-1)/(2k)
+\]
+and add $N(T-x-y)$. The explicit check \texttt{assert x + y < 35} holds: $x+y=26.21$ or $25.64$ ns for $\nres=0$ or $0.02$, respectively. Thus the fluence slope is exactly $N$ on the entire search interval $T\ge35$ ns. Without the drive cap use $NT$.
+
+\begin{data}{Necessary durations at $R=3$ from Eq.~\eqref{eq:a1}, in ns. Common means dynamic homodyne or a necessary condition for any fixed angle. These are roots of an inequality, not attainable optima.}{tab:info}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrcrr@{}}
+\toprule
+$\nres$ & $K/(2\pi)$ (kHz) & Drive cap & Common & Phase preserving \\
+\midrule
+0 & 0 & No  &105.544998&152.757119\\
+0 & 0 & Yes &114.433729&163.313309\\
+.02 & 0 & No &102.148612&149.450981\\
+.02 & 0 & Yes &110.764691&159.744294\\
+.02 & 11.8 & Yes &108.133811&155.256204\\
+\bottomrule
+\end{tabular*}
+\end{data}
+
+\lead{Why a root excludes a whole prefix.} In the first row the unique positive root $A_1$ satisfies
+\begin{equation}\label{eq:root}
+ 4\eta_*\kappa\chi^2NT=\Rreq^2(\lambda^2+\chi^2+\pi^2/T^2).
+\end{equation}
+The left side increases and the right side decreases. The dual-channel time penalty is 44.73\%, not a factor of two. For nonzero $\nres$, minimize the right side of Eq.~\eqref{eq:a1} over $kT$ at the candidate root. A global minimizer is unnecessary for exclusion: \emph{freeze} that angle $x_*=kT_*$ and use $k=x_*/T$ at every shorter time. All active values $-x_*\cot x_*$ are below 35 (maximum 34.60189). The numerator slope, away from its harmless kink, is at least
+\[
+ Z_K N-35\nres/(\chi^2 T^2)>0\qquad (T\ge35\ns).
+\]
+The minimum at 35 ns is $6.3813863\ldots$, or \textbf{6.38139}. The denominator decreases. At zero residual use the limit, never the singular cotangent. For $T\le35$ the integrating factor gives $|w(t)|\le\sqrt{Z_KN}\,t$; hence $R^2\le4\eta_*\kappa\chi^2 Z_KN\,35^3/3<2.16421<9$. These angle, slope and short-time tests cover all ten entries. The relaxed Kerr bound is a larger upper bound on available information, not evidence that Kerr speeds up the readout.
+
+\lead{Delivering the linear pulse without recalibration.} The reconstruction in Eq.~\eqref{eq:invert} below designs a linear-cavity drive. Substituting that very drive into Eq.~\eqref{eq:pointer} with Kerr gives peak 9.910, terminal photons $4.57\times10^{-5}$ and dynamic $R=2.999546$ for the 200 ns sine-squared design at 3. For the complex derivative template at 320 ns the terminal value is $2.73\times10^{-6}$ and the dynamic and fixed ratios are 2.98448 and 2.93547. A 400 ns sine-squared design at 3.05 retains 3.04978. Designing exactly at a linear threshold leaves no margin for this change of model.
+
+\leaf
+\subsection{Radial comparison for a linear, exactly emptied cavity}\label{sec:radial}
+At $K=0$ one can reconstruct both pointers and their common drive from a single complex function:
+\begin{equation}\label{eq:invert}
+ a_s=\dot b+(\lambda+\ii\sigma_s\chi)b,\qquad
+ u=\ddot b+2\lambda\dot b+(\lambda^2+\chi^2)b .
+\end{equation}
+Assume $b=\dot b=0$ at both ends. Put $c=|\chi|$, $Z=\lambda^2+c^2$ and $r=|b|/\sqrt N$. A pointwise photon cap implies $|\dot b+\lambda b|^2+c^2|b|^2\le N$. Project onto the radial direction to bound the forward slope by $\sqrt{1-c^2r^2}-\lambda r$ and the backward slope by $\sqrt{1-c^2r^2}+\lambda r$. The scalar solutions starting from zero at opposite ends dominate the real trajectory up to their first meeting: at a first attempted crossing the admissible outward slope is no larger. Equivalently, integrate the reciprocal slope up to each attained radius.
+
+The smaller envelope rises and then falls. At meeting radius $r_*$ the two travel times together have density $2\sqrt{1-c^2r^2}/(1-Zr^2)$ in $r$. Set $\theta=\arcsin(cr_*)=\arctan[(c/\lambda)\tanh v]$. Integration of the density and its second moment gives
+\begin{equation}\label{eq:radial}
+ S(v)=\frac{2(c\theta+\lambda v)}{Z},\qquad
+ I_*(S)=\frac{S-(\theta+\sin\theta\cos\theta)/c}{Z}\ \ge\int_0^S r^2\dd t .
+\end{equation}
+Indeed the zeroth moment minus $Z$ times the second reduces to $2\int_0^{r_*}\sqrt{1-c^2r^2}\dd r$. Both moments increase strictly with $v>0$. This comparison need not realize the cusp with a finite drive.
+
+\lead{Additional drive constraint.} Put $t_0=\sqrt N/U$. When $A_1>2t_0$, the two end intervals cannot overlap at a feasible time. The impulse response in Eq.~\eqref{eq:invert} is $e^{-\lambda t}\sin(ct)/c$; reversing time changes the damping sign. At distance $t\le t_0$ from either end, $r\le t_0^{-1}\int_0^t y e^{\pm\lambda y}\dd y$, with $+$ for the final end. Denote these upper values at $t_0$ by $b_\pm$ and set
+\[
+ d_\pm=t_0-\int_0^{b_\pm}\frac{\dd r}{\sqrt{1-c^2r^2}\pm\lambda r},\qquad
+ E_{\rm end}=\frac{t_0^3}{20}(1+e^{2\lambda t_0}).
+\]
+For each application we check $b_\pm<Z^{-1/2}$ and $d_\pm\ge0$. Delay the corresponding comparison solution by $d_\pm$: it still dominates at $t_0$. Bound the interior by the full delayed envelope of length $S=T-d_+-d_-$. On the two omitted end layers integrate the square of $e^{[\pm\lambda]_+t_0}t^2/(2t_0)$. This proves
+\begin{equation}\label{eq:bu}
+ R^2\le 4\eta_*\kappa c^2 N\{I_*(T-d_+-d_-)+E_{\rm end}\}.
+\end{equation}
+Write $B_U$ for the time root at the required SNR, using $d_\pm=E_{\rm end}=0$ if $U=\infty$. Direct quadrature of both travel moments checks the substitution independently. A mean-only cap suffices for Eq.~\eqref{eq:root} but not for this stronger comparison; nonzero end values or Kerr require a different argument.
+
+\lead{A phase penalty is template dependent.} With $x=t/T$, $p=\sin^2(\pi x)$ and primes denoting $x$ derivatives, real $b\propto p$ makes the two homodyne results equal. For $b\propto p^2-.04\ii(p^2)'$ the real and imaginary parts are orthogonal with squared norms $35/128$ and $.04^2\,5\pi^2/8$. Dynamic $R=3$ becomes 2.947281 fixed or 2.121320 dual. Replacing $\eta$ by $\eta\xi$ gives 107.387 ns; using also the exact derivative quotient $23.973705/T^2$ instead of $\pi^2/T^2$ gives 133.928, 136.056 and 186.399 ns (dynamic, fixed, dual; no drive cap).
+
+\leaf
+\section{A resonance invisible to the matched data}\label{sec:analytic}
+Let the reference junction A have $(E_C,E_{J1},n_g)=(.25,15,0)$ and only the first harmonic. Take $f=(E_6^A-E_1^A)/3=6.819337009\GHz$; $f_{01}=5.214163573\GHz$ and $f_{12}=4.931228143\GHz$. We first prove existence near this point without using any fitted floating-point root. The finite-time numerical pair in Section~\ref{sec:finite} is a separate construction.
+
+\begin{theorem}[Fixed bare coupling and fixed offset]\label{thm:rank}
+In every neighborhood of A, within $z=n_g=0$, there are two charge Hamiltonians with the same $(z,f,\gb,q,\fq,f_{12},\chi,\kappa)$, one with an isolated, bright $1\to6$ three-photon resonance and the other detuned. The common $f$ can be chosen arbitrarily close to the reference frequency. Here isolated means that neither initial label has any other nontrivial integer-photon coincidence in the retained spectrum. Bright means that the third-order coupling in Eq.~\eqref{eq:bright} does not vanish.
+\end{theorem}
+
+\subsection{The rank test and why the symmetry plane needs its own proof}
+Write $p=4E_C$, $t_k=-E_{Jk}/2$, and temporarily use absolute eigenvalues (differences are unchanged). At \emph{fixed} $z,f$ consider the five outputs of the five variables $(p,t_1,\ldots,t_4)$:
+\begin{equation}\label{eq:five}
+ (E_1-E_0,\ E_2-E_0,\ E_6-E_1,\ |Q_{01}|^2,\ C_Q),\qquad
+ C_Q=\frac{d_1-d_0}{2\gb^2},\quad Q_{01}=(Q_c)_{01}.
+\end{equation}
+Only \emph{after differentiation} substitute $f=(E_6-E_1)/3$. Full rank permits displacement of just the third output. Brightness requires, in the retained energy basis,
+\begin{equation}\label{eq:bright}
+ V=\bra{6}Q_c R_2 Q_c R_1 Q_c\ket{1}\ne0,\qquad R_l=(E_1+lf-H_q/h)^{-1} .
+\end{equation}
+At an isolated resonance these intermediate resolvents exist. Clearing their denominators makes this a local analytic nonvanishing test.
+
+\lead{A useful off-plane check.} At $p=1,z=1/4,t_k=-\tau$, $\tau\downarrow0$, the low charges in energy order are $0,1,-1,2,-2,3,-3$. Write $a=1$, $b=-3$, $f\to10/3$, $\Delta_{ij}=(i-z)^2-(j-z)^2$. For $j=i\pm k$ define the sums
+\[
+ q_{ik}=\sum_{j=i\pm k}\frac1{\Delta_{ij}},\qquad
+ c_{ik}=\sum_{j=i\pm k}\frac{k^2}{\Delta_{ij}^2}\left(\frac1{\Delta_{ij}+f}+\frac1{\Delta_{ij}-f}\right).
+\]
+A neighboring component of an eigenvector is $t_k/\Delta_{ij}$ to first order. Substitution gives the second-order shift $\sum_k t_k^2 q_{ik}$ and the charge matrix element of magnitude $k|t_k/\Delta_{ij}|$ to first order. With columns $(p,t_1^2,\ldots,t_4^2)$, differentiated cubic remainders are $O(\tau)$. Thus the first three limiting rows are $(\Delta_{ij},(q_{ik}-q_{jk})_k)$ for $(i,j)=(a,0),(-1,0),(b,a)$; the last two are $(0,4,0,0,0)$ and $(0,((c_{ak}-c_{0k})/2)_k)$. Direct rational evaluation gives
+\[
+ \det J_{1/4}\longrightarrow
+ \frac{13190423684096185132157763584}{19198944662167462986496828125}\ne0 .
+\]
+This determinant uses unnormalized charge, so no derivative of a singular $1/q$ enters at weak hopping. At regular points with $q>0$, equality of $|Q_{01}|^2$ is equivalent to equality of the positive dipole $q$. Fixing $\gb$ then also fixes $g_{01}$, whereas fixing only the latter would allow different charge coefficients.
+
+This test does not settle $z=0$: a nonzero analytic function of several variables can vanish on an entire hyperplane. The degenerate charge doublets also make the squared-hopping coordinates unsuitable there.
+
+\leaf
+\subsection{Resolving the parity seam at exactly zero charge}\label{sec:seam}
+Throughout this construction $z=0$. Use $\ket{i,\pm}=(\ket i\pm\ket{-i})/\sqrt2$ for $i>0$, with charge zero in the even block. Each block separately has simple spectrum at the origin. Choose $p=1$ and $(t_1,t_2,t_3,t_4)=\tau(-1,1,-1,1)$ for small $\tau>0$. This is a point of evaluation for a full Jacobian, not the only direction of differentiation.
+
+\begin{chart}
+\begin{tikzpicture}[plot]
+\node[panel] at (0,3.72) {A\quad Reflection blocks on $z=0$};
+\node[panel] at (8.1,3.72) {B\quad A local slice of the observable map};
+\draw[guide] (7.67,-.10)--(7.67,3.94);
+\node[tick] at (1.31,3.14) {Charge pair};
+\node[tick] at (3.85,3.14) {Odd};\node[tick] at (6.28,3.14) {Even};
+\foreach \i/\y/\a/\b in {3/2.47/5/6,2/1.53/3/4,1/.59/1/2}{
+ \draw[slate,line width=.85pt] (.55,\y)--(2.07,\y);
+ \node[tick,above,fill=none] at (1.31,\y+.015) {$\pm\i$};
+ \draw[guide,densely dashed] (2.07,\y)--(3.10,\y-.15);
+ \draw[guide,densely dashed] (2.07,\y)--(3.10,\y+.15)--(5.5,\y+.15);
+ \draw[rust,line width=1.5pt] (3.10,\y-.15)--(4.60,\y-.15);
+ \draw[teal,line width=1.5pt] (5.5,\y+.15)--(7.0,\y+.15);
+ \node[tick,below,fill=none] at (3.85,\y-.17) {level \a};\node[tick,below,fill=none] at (6.25,\y+.13) {level \b};}
+\begin{scope}[shift={(8.22,.12)}]
+\fill[mist] (0,.45)--(5.27,.45)--(7,2.72)--(1.73,2.72)--cycle;
+\foreach \j in {0.2,0.5,0.8}{\draw[guide] (1.73*\j,.45+2.27*\j)--(5.27+1.73*\j,.45+2.27*\j);}
+\draw[teal,line width=1.6pt,->] (1.35,.63)--(4.65,2.55);
+\draw[rust,line width=1.2pt,densely dashed] (1.08,2.48)--(5.86,.60);
+\node[dot,fill=rust,draw=white,line width=.7pt] at (3.138,1.670) {};
+\node[dot,fill=teal,draw=white,line width=.7pt] at (4.16,2.265) {};
+\node[tick,anchor=west] at (4.81,2.27) {Detuned};
+\node[tick,anchor=west] at (3.92,1.56) {Bright root};
+\node[tick] at (2.02,3.05) {Four outputs fixed};
+\node[tick] at (3.59,.05) {Dashed locus: $E_6-E_1=3f$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{\textbf{The proof stays on the reflection hyperplane.} A: Schematic ordering for the weak-hopping ray. The doublets are not drawn to scale; the third splits only at second order. B: Full rank gives a curve on which only $E_6-E_1$ changes. Its intersection with the resonance locus is transverse. Neither axis represents a change of offset or bare coupling.}\label{fig:seam}
+\end{chart}
+
+Eliminate the rows outside $\pm i$. The leading effective off-diagonal is a sum over shortest paths of length $\lceil2i/4\rceil$. Each step is inward along the path from $i$ to $-i$: a zero or reversed step would leave too few steps to cover the distance. All intermediate denominators $i^2-l^2$ are positive and the products have positive sign because the total distance is even. The diagonal entries agree by reflection. The odd partner is therefore lower, so $a=1^-$, $c=1^+$ and $b=3^+$ denote levels 1, 2 and 6. The 14-state list includes both partners through $6^\pm$ and then $7^-$. Now $f\to f_0=8/3$.
+
+Set $t_k=0$ outside $1\le k\le4$, $T_{ij}^\pm=t_{|i-j|}\pm t_{i+j}$. The diagonal linear shifts for $i>0$ are $\pm t_{2i}$. Within each simple block the quadratic energy corrections are
+\begin{equation}\label{eq:blocks}
+ u_0=-\sum_{j=1}^4\frac{2t_j^2}{j^2},\qquad
+ u_i^\pm=\mathbf 1_{\{+\}}\frac{2t_i^2}{i^2}
+ +\sum_{j>0,\ j\ne i}\frac{(T_{ij}^\pm)^2}{i^2-j^2}.
+\end{equation}
+The factor of two is the even-state matrix element squared to charge zero. Set $M=(E_a+E_c)/2$, $A_0=M-E_0$ and $B=(E_c-E_a)/2$. Apply an invertible linear row change to Eq.~\eqref{eq:five} at fixed $f$, to give
+\[
+ (A_0,\ B,\ E_b-9M+8E_0,\ |Q_{01}|^2,\ C_Q-2B/f^2).
+\]
+In column order $(p,t_2,t_1,t_3,t_4)$ the first two rows begin with the identity and the last three have no linear terms. This exposes the minor that must be evaluated on the hyperplane.
+
+\lead{Why subtract the splitting?} At zero hopping the charge operator exchanges the two partners of a doublet. The $1^-\leftrightarrow1^+$ matrix element is therefore already of order one. Its small energy denominator in the static spectrum does not produce a singular cavity response: the two virtual photon terms have opposite signs at zero splitting. Their sum starts at first order in $B$. Subtracting that known multiple of the second row leaves the contribution that can distinguish higher harmonics. Likewise the coefficient 9 in the third row removes the free-charge kinetic energy of the $i=3$ pair. Neither subtraction changes which physical quantities are held fixed.
+
+\leaf
+\subsection{A nonzero minor, a bright vertex and an isolated pair}
+Write $H_f(d)=d/(d^2-f^2)$ and $H=H_{f_0}$. At $p=1$ the three quadratic forms just isolated are
+\begin{align*}
+ U_1&=u_3^+-\tfrac92(u_1^++u_1^-)+8u_0,\qquad U_2=2t_1^2,\\
+ U_3&=2t_1^2 H(1)+\sum_{j=2}^5\left(\frac{jT^-_{1j}-T^+_{1j}}{1-j^2}\right)^2 H(1-j^2)
+ -\sum_{j=1}^4\frac{2t_j^2}{j^2}H(-j^2).
+\end{align*}
+Indeed $Q_c\ket{j,\pm}=j\ket{j,\mp}$. The $a,c$ term is $(1+O(\tau^2))H_f(-2B)=2B/f^2+O(\tau^3)$ and cancels. First-order corrections at the two ends of each remaining charge element give the displayed difference of hoppings. Energies use the full charge truncation; all neighbors needed for the pull are in the retained spectrum. In quadratic coefficients replacing the fixed evaluation frequency by $f_0$ affects only higher orders.
+
+At $(-1,1,-1,1)$ the columns $\partial_{t_1},\partial_{t_3},\partial_{t_4}$ of $(U_1,U_2,U_3)$, obtained exactly by centered unit differences on quadratics, are
+\[
+ \begin{pmatrix}1536/35&-542/135&29/20\\-4&0&0\\564/935&45868302/22169105&-3/140\end{pmatrix}.
+ \qquad \det J'=-\frac{11628322396}{997609725}\tau^3+O(\tau^4).
+\]
+For the vertex in Eq.~\eqref{eq:bright}, a single hop from charge $a'$ to $b'$ may enter the initial vector, either resolvent, or the final vector. Expanding $R=R^0+R^0\delta H R^0+\cdots$ with energies in frequency units gives the four-position coefficient
+\[
+ \sum_{l=0}^3\frac{(a'-z)^l(b'-z)^{3-l}}{\prod_{j=1}^{l}(jf)\prod_{j=l}^{2}((j-3)f)}
+ =\frac{(a'-b')^3}{6f^3}.
+\]
+It gives $V/t_4\to36/125$ in the off-plane check. Here apply it to $1\to\pm3$ and their reflections; odd input and even output make reflected contributions add. Up to basis sign,
+\begin{equation}\label{eq:vzero}
+ V=\frac{(1-3)^3 t_2+(1+3)^3 t_4}{6 f_0^3}+O(\tau^2)=\frac{63}{128}\tau+O(\tau^2).
+\end{equation}
+Thus both tests succeed at sufficiently small positive $\tau$, not at the degenerate origin.
+
+\lead{Isolation.} Since $f=(8+\tau+O(\tau^2))/3$, the only other ground-state candidate at zeroth order is charge magnitude 4; its slope disagrees. Relative to $a$, the odd magnitudes $1,3,5,7$ are candidates. The $1^+$ partner splits at first order; for 5 and 7 the slope $1$ differs from the required $m/3$ at photon order $m$. The $3^-$ partner is separated by the positive second-order paths.
+
+\lead{Continuation and inversion.} Spectral projectors are analytic by integrating the resolvent around each simple root and expanding a uniformly convergent geometric series. Connect to pure $t_1<0$ near the origin within the separate blocks, tracking parity labels even if two blocks cross. Along the pure tridiagonal path to A the first component determines an eigenvector, hence all eigenvalues are simple. The order agrees at the two ends. After clearing spectral denominators, the rank, brightness and unwanted-coincidence tests are analytic and nontrivial by the weak-hopping construction. They cannot vanish on an open ball by continuation along overlapping balls. Near A, $f$ is bounded away from zero so only finitely many photon orders matter. Avoid their bad sets simultaneously. Freeze $z,f,\gb$ there. The inverse function theorem now varies only output three. Equivalently $x\mapsto x+J^{-1}(y-F(x))$ is a contraction in a small ball about the regular point for close target $y$ and map $F$ in Eq.~\eqref{eq:five}. This proves Theorem~\ref{thm:rank}.\hfill$\square$
+
+\leaf
+\section{From resonance to a separation of times}\label{sec:asym}
+For each input we now prescribe its classical field and propagate a closed, multilevel quantum system:
+\begin{equation}\label{eq:carrier}
+ \ii\dot\psi_s=2\pi\big[\operatorname{diag}E+g X(a_s e^{-2\pi\ii ft}+a_s^* e^{2\pi\ii ft})\big]\psi_s,
+ \qquad \psi_s(0)=\ket s .
+\end{equation}
+No quantized field, jump feedback or lifetime is part of this equation. The following result needs a restricted, continuous control class. It isolates the mechanism without taking a limit along a time grid.
+
+\begin{theorem}[Uniform long-pulse separation]\label{thm:asym}
+Use the pair of Theorem~\ref{thm:rank}, linear pointers and $x=t/T$, $\rho=T^{-1/2}$. Allow
+\[
+ b=\frac{\rho r F(x)}{2\chi\sqrt{\eta\kappa}},\qquad r\in[\Rreq,r_+],\quad 0<r_-\le\Rreq\le r_+ ,
+\]
+where $F$ is a real nonnegative trigonometric polynomial of degree at most a fixed $m_0\ge1$, $\int_0^1 F^2\dd x=1$, with $F=F'=0$ at both ends. Require $|k|/T\le B$ on its support. For sufficiently small fixed $r_+$ and then sufficiently small fixed $B>0$, as $\eL\downarrow0$ the resonant first time is $\Omega(\eL^{-1})$, the detuned one $O(\eL^{-1/2})$, uniformly in the threshold. Here $\eQ=1$.
+\end{theorem}
+
+\begin{proof}
+Normalization bounds all fixed-order derivatives uniformly at fixed degree. Equation~\eqref{eq:invert} gives $a_s=\rho c_r[(\lambda+\ii\sigma_s\chi)F+\rho^2F']$, $c_r=r/(2\chi\sqrt{\eta\kappa})$. Lift to carrier copies $e^{-2\pi\ii mft}$ relative to $E_s$. The angular generator is $K_0+\rho V_1+\rho^3 V_3$, where $K_0$ has entries $2\pi(E_j-E_s-mf)$ and each $V_i$ shifts $m$ by one in either direction. Let $P_0$ embed the zero columns: $(1,0),(6,3)$ for the resonant excited input, otherwise just $(s,0)$. Let $S$ invert $K_0$ on the complement and vanish on those columns.
+
+For $W=P_0+\sum_{j=1}^3\rho^j W_j$, match $KW-\ii\rho^2W'=W(\rho^2B_2+\rho^3 B_3)+O(\rho^4)$ by
+\begin{align*}
+ W_1&=-SV_1P_0,\quad B_2=P_0^\dagger V_1W_1,\quad W_2=-SV_1W_1,\\
+ D&=V_1W_2+V_3P_0-\ii W_1'-W_1B_2,\quad B_3=P_0^\dagger D,\quad W_3=-SD .
+\end{align*}
+Two steps cannot bridge three copies, so $B_2$ is real diagonal. The third-order bridge is a nonzero constant times $r^3F^3$ by Eq.~\eqref{eq:bright}; $P_0^\dagger V_iP_0=P_0^\dagger W_1'=0$. Only finitely many copies occur at these orders and nonzero denominators are separated from zero. The endpoint corrections are $O(\rho^3)$. Summing the copies back into physical amplitudes and integrating the defect over $T$ costs $O(\rho^2)$ by unitarity. In $\ii y'=(B_2+\rho B_3)y$, remove the diagonal phases and iterate once, with uniform second-order remainder. The leading resonant amplitude has modulus
+\[
+ \rho c_3 r^3\left|\int_0^1 F(x)^3\exp\left(\ii c_2 r^2\int_0^x F(u)^2\dd u\right)\dd x\right|,\qquad c_3>0 .
+\]
+Choose $|c_2|r_+^2<\pi/2$. Rotate to the arc midpoint; the real part is at least $\cos(|c_2|r_+^2/2)\int F^3$ and $\int F^3\ge1$. Beyond a uniform $T_0$ leakage is at least $c'/T$ on resonance and at most $C/T^2$ off resonance. Fix $B\le1/T_0$ once: every nonzero pulse needs $T\ge1/B$. A normalized $\sin^2(\pi x)$ eventually meets both power caps and either leakage target. This proves the asserted first-time orders.
+\end{proof}
+
+\lead{Limits of the statement.} Nonnegativity and the small phase arc prevent cancellation of the leading amplitude, while the fixed bandwidth removes a possibly exceptional short-time interval. Neither argument says that $R=3$ is asymptotic. A finite lifetime would also invalidate the arbitrarily long witnesses. We therefore turn to a distinct finite-duration problem and allow arbitrary overdrive there.
+
+\leaf
+\section{A continuous exclusion at practical SNR}\label{sec:finite}
+\subsection{Matched Hamiltonians and legal controls}
+Fix $\gb=113.0081394\MHz$ and $q=1.141512034$ at their reference values, so that $g_{01}=129.000151\MHz$. Hold $n_g=0$, $f$, $\kappa$ and $\chi$ as above. At each prescribed $h_2$ solve for $E_C,E_{J1},h_3,h_4$ by matching $E_1-E_0,E_2-E_0,q,\chi$. Neither loss nor readout time enters these equations. For reproducibility, compute the reference $C_Q$ by Eq.~\eqref{eq:five} and take $\gb=\sqrt{-.002/C_Q}$ in GHz, not the rounded printed coefficient. Start the nonlinear solve at $(.25,15,-.5h_2,.14h_2)$ and scale the angular pull residual by $10^3$. The numerical roots reproduce the low energies to $10^{-10}\GHz$ and $g_{01},\chi$ to $10^{-12}$ in GHz and rad/ns, respectively. The printed values are rounded, not exact solutions.
+
+\begin{data}{Synthetic fixed-bare pair. Junction energies in GHz; $\Delta_3=E_6-E_1-3f$ in MHz. H is closer to the three-photon resonance, but neither of these two numerical roots lies exactly on it.}{tab:pair}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & $E_C$ & $E_{J1}$ & $h_2$ & $h_3$ & $h_4$ & $\Delta_3$\\
+\midrule
+H & .250000000263&15.021227897&$-.001$& .00050615924&$-.00013900028$& $+20.563901$\\
+F & .249999995160&14.750162389&$.012$&$-.00608469162$& .00167447991& $-253.003588$\\
+\bottomrule
+\end{tabular*}
+\end{data}
+
+\lead{A finite-interval bandwidth.} Define $\Ufive$ by imposing Eq.~\eqref{eq:invert}, $N=10$, $U=.25$, an empty start and
+\begin{equation}\label{eq:class}
+ b(t)=\sum_{|k|\le\lfloor .005T\rfloor} c_k\,e^{2\pi\ii kt/T},\qquad c_k\in\mathbb C .
+\end{equation}
+This is a 5 MHz periodic basis on the pulse interval. No claim is made that a zero extension is both strictly time and band limited. The two initial emptiness conditions force $b(0)=\dot b(0)=0$ and periodicity gives exact final reset. Below 200 ns only zero is possible. For $200\le T<400$ the same two conditions force $c_1=c_{-1}$, $c_0=-2c_1$. Thus the \emph{whole} complex control class in this interval consists of a sine-squared shape with arbitrary amplitude and global phase. At 400 ns a second harmonic becomes available.
+
+\lead{Witnesses.} Put $p(x)=\sin^2(\pi x)$, $F_\alpha=p(1+\alpha\cos 2\pi x)$, $M_\alpha=3/8-\alpha/2+7\alpha^2/32=\int_0^1 F_\alpha^2\dd x$ and
+\begin{equation}\label{eq:shape}
+ b=\frac{r e^{\ii\varphi}F_\alpha(t/T)}{2\chi\sqrt{\eta\kappa T M_\alpha}} .
+\end{equation}
+Here $r$ is the actual SNR, not its lower threshold. For this collinear difference, fixed optimal and dynamic LO agree. At $T=400$ a local constrained search over $(r,\alpha)$ using a reduced-branch leakage target of 5 ppm suggested $(3.29624,.22016)$. We use $(3.29,.22)$ and check it independently. F uses $(200,3.01,0)$ in $(T,r,\alpha)$ order. Neither the search nor the reduced model enters the lower-bound proof. For both pointers sample 8,192 midpoints and add half a grid spacing times the derivative bound. In Eq.~\eqref{eq:invert} use $|F_\alpha^{(l)}|\le(1+5|\alpha|)(2\pi)^l/2$ for $l=1,2,3$, directly from the two harmonics. This checks continuous rather than sampled caps.
+
+\lead{Numerical result.} For $\Rreq\in[2.95,3.01]$ and $\eL\in[10^{-5},.1]$, with no other error test, the 14-state closed carrier gives $t_{\min}^{\rm F}=200\ns$ and $240\ns\le t_{\min}^{\rm H}\le400\ns$. We give the exclusion argument next, including the numerical margins on which this claim depends.
+
+\leaf
+\subsection{An error bound over the full time--amplitude rectangle}\label{sec:defect}
+For a piecewise smooth trial vector $z$ and an exact solution of $\ii\dot\psi=H\psi$, multiplication by the inverse unitary propagator and integration over each piece gives
+\begin{equation}\label{eq:defect}
+ \norm{\psi(T)-z(T)}\le\norm{\psi(0)-z(0)}+\sum_{\rm cuts}\norm{[z]}+\int_0^T\norm{(\ii\partial_t-H)z}\dd t.
+\end{equation}
+Orthogonal projection cannot increase this error. The essential step is to apply Eq.~\eqref{eq:defect} \emph{after} reconstructing physical amplitudes. A small residual inside a selected set of Fourier copies alone is insufficient.
+
+\lead{Parameter domain.} Use $x=t/T$, $z=\sqrt{T/200}$ (now a scalar parameter) and $r=R$. Cover $T\in[200,240]$, $r\in[2.95,3.5]$. At $x=.38$ the sine-squared shape and its derivative are positive; by Eq.~\eqref{eq:invert} the magnitude increases with $r$ and decreases with $T$. Even $(240,3.5)$ exceeds $\sqrt N$ there. This excludes every larger amplitude. A global phase multiplies copy $m$ by $e^{\ii m\varphi}$; the bounds below are uniform in that phase.
+
+\lead{Path construction.} For $m=-6,\ldots,11$ take the seven levels with reflection parity $\pi_j+m=\pi_s\pmod 2$ (even $=0$). Let $D_{jm}=2\pi(E_j-E_s-mf)$ denote the diagonal and $V_{jm,kl}=2\pi g X_{jk}\mathbf1_{m=l+1}$. Write $H_{\rm lift}=D+a_sV+a_s^* V^\mathsf T$. At time nodes designate $|D_{jm}|<.35$ as slow columns $P$, the rest $Q$. Solve the fast equation $y_Q=H_{QQ}^{-1}(\ii\dot y_Q-H_{QP}y_P)$ with the previous fast derivative, insert into slow collocation and pass the slow endpoint to the next segment. Repeat 38 times for the rectangle. This produces a trial path only. We do not assume convergence, exact fast initial data or continuity.
+
+On each of nine equal time segments interpolate degree 18 at Lobatto nodes. Interpolate in $(z,r)$ at Chebyshev degrees $(8,15)$ on the mapped rectangle. These $9\times16$ paths define a particular polynomial $Y(x,z,r)$, not a minimum over 144 trials. At zero global phase reconstruct
+\[
+ \psi^{\rm app}_j=e^{-2\pi\ii E_s t}\sum_m Y_{jm} e^{-2\pi\ii mft},\qquad
+ D_*=z\{\ii\partial_xY-T[D+a_s V+a_s^* V^\mathsf T]Y\} .
+\]
+The physical defect integrated in $x$ is the coherent sum of $D_*/z$ including its phases. Include \emph{both} missing sidebands $m=-7,12$ as residual rows. Because $zT=200z^3$ and $zTa_s$ is proportional to $r[F_0'+200z^2(\lambda+\ii\sigma_s\chi)F_0]$, the parameter degrees are at most $(11,16)$. Evaluate on the enlarged degree grid before transforming to coefficients; the original path nodes would alias the defect.
+
+\lead{Time dependence.} On each of $n$ pieces write its local coordinate as $u\in[-1,1]$. Expand $e^{\ii\pi u/n}$ through order ten with error $\delta=(\pi/n)^{11}/11!$. The real-axis integral remainder gives this bound without an exponential prefactor. For path degree $p$ the squared polynomial defect has degree at most $2(p+10)$; $p+11$ Gauss--Legendre nodes integrate it exactly. The only time approximation left in the defect integral is the explicitly bounded trigonometric tail.
+
+\lead{Reconstruction details.} On a degree-$p$ time piece let $u_i=-\cos(i\pi/p)$, $w_i=(-1)^i$ with the two endpoint weights halved. The off-diagonal differentiation entries are $w_j/[w_i(u_i-u_j)]$; choose each diagonal to make its row sum zero. Multiply by $2n/T$ for the physical derivative. For a parameter of degree $a_*$ use mapped nodes $\cos(i\pi/a_*)$ and invert the matrix $\cos(ij\pi/a_*)$ to recover coefficients. A constant parameter needs no transform. The verification differentiates the resulting polynomial, independently of the iteration used to propose it. Even a path with an inaccurately propagated fast component remains a valid trial; it merely pays for the discrepancy in Eq.~\eqref{eq:defect}.
+
+\leaf
+\subsection{From polynomial coefficients to probabilities}\label{sec:rectangle}
+Let $D_{abm}$ denote the parameter Chebyshev coefficients of the polynomialized $D_*$ at copy $m$, and $Y_{ab}$ those of the full path. Use $\norm{\cdot}_{L^2_x}$ for the time norm on $[0,1]$ with Euclidean vector values and $C=(2\chi\sqrt{\eta\kappa M_\alpha})^{-1}$. The integrated defect contribution to Eq.~\eqref{eq:defect} is at most
+\begin{align}\label{eq:resbound}
+ &\frac{1}{z_{\min}}\sum_{abm}\norm{D_{abm}}_{L^2_x}
+ +2\norm{2\pi gX}_2\sqrt{18}\,C r_{\max}\sqrt{T_{\max}}
+ \left(\frac{\pi}{T_{\min}}+\frac{|\lambda+\ii\chi|}{2}\right)\delta_\alpha\sum_{ab}\norm{Y_{ab}}_{L^2_x} .
+\end{align}
+Here $\delta_\alpha=\delta[1+|\alpha|(1+2^{11})]$ also covers the two-harmonic witnesses, by expanding $F_\alpha=(1-\cos 2\pi x)/2+\alpha(\cos(2\pi x)/2-1/4-\cos(4\pi x)/4)$ and its derivative. The first term uses $|T_a(\cos\theta)|=|\cos a\theta|\le1$ for each Chebyshev polynomial and Cauchy--Schwarz in $x$. The second uses the $\sqrt{18}$ norm bound for summing copies, two field directions and the Taylor error. Add the coefficient norm sums over $a,b,m$ of the initial mismatch and every interface jump. This estimates amplitudes; summing copy probabilities instead would lose interference.
+
+\lead{Lower bound on H.} Take just the excited-input final coefficient of $(6,3)$, with parameter coefficients $g_{ab}$. Divide the two Chebyshev angle intervals $[0,\pi]$ into $512$ parts each. Subtract $\pi\sum_{ab}(a+b)|g_{ab}|/1024$ from the smallest center modulus, since $|\partial_\theta\cos(a\theta)|\le a$. Remove a cell only if even its largest $T$ and smallest $r$ violate the cap at $x=.38$. Subtract all other $j=6$ coefficient moduli and all path errors; square the positive part.
+
+\begin{data}{Contributions to the H lower bound. Entries above the last line are amplitude quantities. The numerical enclosure includes interpolation defects, not floating-point interval rounding.}{tab:rect}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Smallest retained center modulus & .355986311\\
+Within-cell allowance / other copies & .014678440 / .000000270\\
+Initial mismatch and jumps & .000839498\\
+Integrated polynomial defect / tail & .001708050 / $3.64\times10^{-8}$\\
+\midrule
+Lower bound on $L_1$ after subtraction and squaring & $>.11475$\\
+\bottomrule
+\end{tabular*}
+\end{data}
+
+\lead{Upper bounds.} For a single pulse no parameter interpolation is needed. Use degree 20 over 12 pieces for F and 20 for H. Sum all endpoint moduli with $j\ne s$, add the amplitude error, then square; the bound includes logical flips. For example the excited H branch at 400 ns has endpoint sum .00238394, initial and jump cost .00019850, integrated defect $4.43\times10^{-7}$ and tail below $4.49\times10^{-10}$. The two $W_s$ bounds in ppm are $(.542,2.149)$ for F at 200 ns and $(.041,6.672)$ for H at 400 ns. Independent direct-carrier estimates of the maxima are .543 and 4.752 ppm; H at $(220,3.2,0)$ has $L\simeq.202$. The rectangle and witnesses imply the stated gap. A point prediction from the common data alone must err by at least 20 ns on one device.
+
+At $\Rreq=3.30$, use F at $(225,3.30,0)$ and H at $(400,3.30,.22)$. The same bounds are below 1.437 and 7.169 ppm. Feasible sets shrink with increasing threshold. Thus for \emph{every} $\Rreq\in[2.95,3.30]$ and $\eL\in[10^{-5},.1]$ the respective brackets are $[200,225]$ and $[240,400]$ ns, a gap of at least 15 ns. This is not a claim about arbitrary laboratory controls.
+
+\leaf
+\subsection{The 239 ns counterexample: which waveform is periodic?}\label{sec:239}
+Relaxing only the terminal cap to $\nres\le.02$ leaves Eq.~\eqref{eq:class} unchanged as a feasible set: periodic $b,\dot b$ and the empty start already force both pointers to vanish at $T$. The situation changes if the same 5 MHz basis is imposed directly on the \emph{drive} $u$. A periodic forcing has a periodic particular solution, but the physical solution must also start from an empty cavity. The required homogeneous correction need not be periodic.
+
+Take H at $T=239\ns$, $\omega=2\pi/T$, $A=67.8$ and
+\[
+ B=\frac{.140\,e^{3\pi\ii/8}}{\ii\chi},\qquad C=-\lambda B/\omega,\qquad z_s=\lambda+\ii\sigma_s\chi .
+\]
+Define the particular solution, the physical input and the two pointers by
+\begin{align}
+ b_p(t)&=A\sin^2(\pi t/T)+B+C\sin\omega t,\nonumber\\
+ u(t)&=\ddot b_p+2\lambda\dot b_p+(\lambda^2+\chi^2)b_p,\label{eq:escape}\\
+ a_s(t)&=\dot b_p+z_s b_p-(\omega C+z_s B)e^{-z_s^* t}.\nonumber
+\end{align}
+Substitution in Eq.~\eqref{eq:pointer} with $K=0$ verifies both empty starts and the common input. Only DC and $\pm4.1841\MHz$ occur in $u$. Since $\omega C+z_s B=\ii\sigma_s\chi B$, its modulus is .140 for either label. Figure~\ref{fig:time} shows why a residual photon population just below .02 can remain. The actual difference variable $b$ is not $b_p$.
+
+\lead{Record and power.} For derivatives with respect to $x=t/T$, set $h_*=A/2+|C|$. Uniform bounds are
+\[
+ D_a=2\pi(\omega+|z_s|)h_*+T|z_s(\omega C+z_s B)|,\qquad
+ D_u=2\pi h_*(\omega^2+2\lambda\omega+|z_s|^2).
+\]
+At $M=65{,}536$ midpoints add $D_a/(2M)$ or $D_u/(2M)$ for the caps. The final maximum photon number is .019696, the peak is below 6.72 and $|u|<.082$. Dynamic and optimal fixed SNRs on the grid are 2.95946 and 2.95382. Use the sampled optimal angle as a single fixed angle. Each pointer can move by at most $D_a/(2M)$ within its cell, so the $L^2$ triangle inequality subtracts at most $\sqrt{\eta\kappa T}D_a/M$ from the sampled norm. The continuous fixed-angle value exceeds 2.9532.
+
+\lead{Carrier leakage.} Use 14 pieces of degree 20 and include the order-ten expansion of the decaying term. The field remainder is bounded by
+\[
+ \frac{(\omega+|z_s|) h_*(\pi/14)^{11}
+       +|\omega C+z_s B|(|z_s|T/28)^{11}}{11!} .
+\]
+The negative real part of the exponent bounds its modulus along each expansion interval by one. Multiply by $2T\norm{2\pi gX}_2\sqrt{18}\norm{Y}_{L^2_x}$ for the defect. Sum sideband moduli within each physical level, then take the Euclidean norm over $j\ge2$. On the excited branch this norm is .29412247; the initial and jump cost is .00029675, the integrated defect .00000690 and the tail below $4.5\times10^{-11}$. Thus $L_0\le8.95\times10^{-8}$ and $L_1\le.08669$.
+
+This is a counterexample to transferring the 240 ns exclusion to the drive-periodic class at $\Rreq=2.95$, $\eL=.1$, $\eQ=1$. It neither closes the true gap between devices nor establishes a pulse with $Q\le.0025$. The distinction concerns the admissible functions, not the numerical resolution of the time search.
+
+\leaf
+\section{From leakage to state survival}\label{sec:lifetime}
+\subsection{A lifetime is an upper limit on useful time}
+A readout can be too fast to resolve the state or too slow to preserve it. To quantify the latter in a specified synthetic circuit, take a single-pole bandpass centered on $f$, power width $B_f=.250\GHz$, with $J(\nu)/J(f)=[1+4(\nu-f)^2/B_f^2]^{-1}$. For $\Delta=f-\fq$ let
+\begin{equation}\label{eq:purcell}
+ \Gamma_{P0}=\kappa(g/\Delta)^2,\qquad S_P=J(\fq)/J(f),\qquad
+ \gamma=S_P\Gamma_{P0}+(250{,}000\ns)^{-1} .
+\end{equation}
+At A, $\Gamma_{P0}/(2\pi)=51.66858$ kHz and $1/\Gamma_{P0}=3.08030\us$: 3,040 ns would lose 62.7275\% to this channel alone. $S_P=.006027682766$ is a \emph{power} ratio and is not squared again. It gives $T_P=511.026\us$, or $1/\gamma=167.874\us$ with the independent $250\us$ intrinsic lifetime. The ratio is exact for this spectrum; the Purcell formula is weak-coupling dispersive. We use a local Markov pole near readout and do not model filter group delay. Never add this estimate to a measured total rate that already includes the port.
+
+\lead{Sequential model.} Follow the coherent evolution by amplitude damping of the surviving excited label. Let $p_{10}$ be the coherent $1\to0$ probability, so $W_1=L_1+p_{10}$. The disjoint events give
+\begin{equation}\label{eq:budget}
+ p_{\rm decay}=(1-W_1)(1-e^{-\gamma T}),\qquad Q_1=W_1+p_{\rm decay}=1-(1-W_1)e^{-\gamma T} .
+\end{equation}
+For input zero one may conservatively keep $Q_0\le W_0$, without crediting recovery. Replacing $W_1$ by a leakage bound alone assumes no flips. Simply adding the full idle loss is only a union bound. The F and H witnesses at 200 and 400 ns give $Q\le.001193,.002387$; even the 3.30 witnesses are below .0025. Hence the time separation persists for $\eQ\ge.0025$ in this sequential model.
+
+\lead{A long-pulse check.} For A, take real constant drives in bins of lengths $T-80,40,40$ ns. With $z=\lambda-\ii\chi$, fix the first amplitude to one and solve the two real equations $\sum_j u_j[e^{-z(T-t_{j+1})}-e^{-z(T-t_j)}]/z=0$ at bin edges $t_j$. The bin edges are $0,T-80,T-40,T$; the other branch is conjugate. Integrate each exponential segment and rescale to $R=3$. The two-label branch diagnostic below, with no flips, gives:
+
+\begin{data}{Selected durations from a 200--3,400 ns sweep in 40 ns steps. Errors are in ppm.}{tab:long}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+$T$ (ns)& Pure leakage & Disjoint decay & Total error \\
+\midrule
+200&550.474&1190.004&1740.479\\
+320&1596.615&1901.335&3497.949\\
+800&600.056&4751.288&5351.344\\
+1640&213.493&9719.589&9933.081\\
+3000&101.021&17710.019&17811.040\\
+3040&99.469&17944.049&18043.518\\
+3400&87.381&20047.806&20135.187\\
+\bottomrule
+\end{tabular*}
+\end{data}
+
+The first 100 ppm leakage success is not a 100 ppm QND result. Even $W_1=0$ requires $T\le-\log(1-10^{-3})/\gamma\simeq167.96\ns$ for a total budget of $10^{-3}$. This ceiling must be intersected with the information floor, not added to it.
+
+\leaf
+\subsection{How to test a reduced crossing model}\label{sec:branches}
+We use two auxiliary junctions X and Y for diagnostics. Set $h_4=0$, $h_2=.001,-.008$ respectively. Holding $g_{01}$ rather than $\gb$ fixed, solve for $(E_C,E_{J1},h_3)$ to match $E_1,E_2$ relative to ground and $\chi$ at A. The approximate triples are $(.24863729,15.03572156,-.00010409)$ and $(.26159612,14.69680434,.00084703)$. These are \emph{not} the fixed-bare counterexample.
+
+For static real amplitude $r$ lift the carrier into copies, in frequency units:
+\begin{equation}\label{eq:band}
+ K_{jm,kl}=(E_j-E_s-mf)\delta_{jk}\delta_{ml}+grX_{jk}\mathbf 1_{|m-l|=1} .
+\end{equation}
+At $n_g=0$ diagonalize the reflection blocks before sorting and use actual parity combined with $m$. The parity order of levels 11 and 12 reverses in F, where $|Q_{11,13}|\simeq.568$. An index-alternation rule would discard a real coupling. This is why the parity labels in the continuous exclusion come from the reflection eigenvectors. Away from symmetry keep both blocks.
+
+\lead{Selection.} For each initial sector start with $(s,0)$ and, for the excited sector, $(6,3)$. Use $m=-4,\ldots,10$ and 49 amplitudes from 0 to 3.4. In a $\pm1.6$ GHz window, select as many eigenvectors $V$ as anchors, maximizing total weight on the anchor rows. Let $Z$ be the orthogonal polar factor of that square submatrix, and $W=VZ^\mathsf T$. Track the minimum external separation and the smallest singular value (not its square). At separation below 60 MHz, or at singular value below .80 with external anchor weight above .01, add the dominant unselected bare label of the offending vector and rescan. In a $\pm3.4$ GHz window additionally include direct dipoles with $|m|=1$, $|E_j-E_s-mf|<2.02\GHz$, $|X_{sj}|>.1$ and repeat. Reject unresolved rank, window-edge proximity or adjacent frame changes above .15 in Frobenius norm. This sampled construction can detect omissions but cannot prove completeness.
+
+\lead{Propagation.} Let $M$ and $m$ denote the diagonal anchor and full copy indices. For $a_s=r e^{\ii\varphi}$, differentiating $e^{\ii m\varphi}W e^{-\ii M\varphi}$ in the projected equation gives the angular generator
+\[
+ G=e^{\ii M\varphi}\big[2\pi W^\mathsf T KW+\dot\varphi(W^\mathsf T m W-M)-\ii\dot r W^\mathsf T\partial_rW\big]e^{-\ii M\varphi} .
+\]
+Spline differentiate, retain the antisymmetric derivative connection and multiply ordered midpoint exponentials. Equal physical labels must be combined coherently at return. Independently propagate Eq.~\eqref{eq:carrier} by midpoint Strang splitting in the eigenbasis of $X$; the two outer free half-steps change only initial and final phases for the populations considered here.
+
+\lead{A false indication of safety.} For Y at 280 ns and $R=3$ take $b$ proportional to $[1-\cos(\pi\min(1,x/a,(1-x)/a))]/2$, $a=5/32$. The original separation is 21.012960 MHz, the singular value .734927. Adding $(10,5)$ raises the latter to .904175 but changes the predicted leakage only from .005534 to .138011 ppm. Both pass a 1 ppm test. Adding $(0,-1),(2,1)$ gives 10.5135 and 10.5674 ppm at 16,384 and 32,768 steps. The direct carrier extrapolation $(4P_{288}-P_{144})/3$ (steps/ns) gives 10.9577 ppm, of which 10.8198 is level 2 and only .1271 is level 10. The ground-input leakage is .000162 ppm. Enlarging to 18 levels and $m=-6,\ldots,13$ shifts the guarded prediction by less than .02 ppm, yet a .39 ppm carrier difference remains. With 3.205 ppm of flips and 1,666.50 ppm of disjoint decay, $Q_1=1{,}680.67$ ppm.
+
+\leaf
+\subsection{Interference, charge and the record chain}
+For a traceless two-state block $\left(\begin{smallmatrix}d&v^*\\v&-d\end{smallmatrix}\right)$, put $A(t)=\int_0^t|v|\dd t'$ and $I=|\int_0^T v(t)e^{-2\ii\int_0^t d(u)\dd u}\dd t|$. Remove the diagonal phases. Starting at $(1,0)$, integration gives $|y(t)|\le A(t)$, then $|x(t)-1|\le A(t)^2/2$. Substituting back bounds the difference between $|y(T)|$ and $I$ by $A(T)^3/6$. Replacing $d$ by $s(t-t_0)$ and $v$ by $v_0$ locally costs at most
+\[
+ \int\sqrt{[d-s(t-t_0)]^2+|v-v_0|^2}\dd t
+\]
+by unitary variation of constants. Neither bound licenses summing probabilities at successive passages.
+
+\lead{A coherent double passage.} On X at 420 ns take the sine-squared pulse at $R=4.76$. It resets both pointers, with peak 8.8495 and $\max|u|=.08683$. Including the moving frame, $d$ changes sign near 118.69 and 240.86 ns. Adding the two local Landau--Zener infinite-sweep expressions $1-e^{-\pi|v|^2/|\dot d|}$ gives $.06011+.06078=.12089$. Even inserting complete dephasing between the two roots and multiplying the exact half-pulse probability matrices gives .24498. The coherent full-pulse result is only .000055099. Independent carrier propagation gives .000055100 with $(64P_{1152}-20P_{576}+P_{288})/45$; including flips and terminal decay gives $Q=.00255374$. A small final error here depends on phase, not a uniformly small local coupling.
+
+To see the distinction, split the ordered product into $U_R U_L$ at an intermediate time. The coherent probability contains the cross term between $(U_R)_{21}(U_L)_{11}$ and $(U_R)_{22}(U_L)_{21}$. Replacing the intermediate density by its diagonal removes exactly this term. A change in the measured observable, such as monitoring the intermediate population, would therefore change what this example tests.
+
+\lead{A separate synthetic perturbation test.} Fix X's junction parameters, now with $\gb$ of Table~\ref{tab:pair}; the new reference $g_{01}$ is 129.353176 MHz. Remove one harmonic or move $n_g$ without compensating any other parameter. Recompute the spectrum, pull, filter loss and pulse amplitude. Use 200 to 840 ns in steps of 40, $R\ge3$, $L\le.001$ and sequential $Q\le.005$ with the leakage-only branch convention. The sine-squared amplitudes correspond to homodyne designs at 3 and $3\sqrt2$ for the single and dual records. Recheck each first candidate with the direct-dipole expansion at 8,192 steps.
+
+\begin{data}{Fixed-junction sensitivity. $\Delta_3$ and $\chi/(2\pi)$ in MHz, $T_P$ in $\mu$s. Paired columns are single/dual; first times are branch-model grid results, not global exclusions.}{tab:sense}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Change & $\Delta_3$ & $\chi/(2\pi)$ & $T_P$ & $A_1$ (ns) & First (ns) & $Q$ (ppm)\\
+\midrule
+None &19.6713&2.010961&508.24&105.04 / 151.91&440 / 720&2828 / 4595\\
+No $h_2$&19.0668&1.975566&519.36&106.70 / 154.70&440 / 760&3110 / 4782\\
+No $h_3$&19.0452&2.019799&506.67&104.64 / 151.23&440 / 720&2932 / 4839\\
+$n_g=.03$&24.9481&2.010959&508.24&105.04 / 151.91&360 / 560&2363 / 4027\\
+$n_g=.25$&350.3124&2.010803&508.24&105.05 / 151.92&200 / 320&1193 / 1908\\
+$n_g=.50$&833.9783&2.010645&508.24&105.05 / 151.93&200 / 320&1193 / 1908\\
+\bottomrule
+\end{tabular*}
+\end{data}
+
+From $n_g=0$ to .50 the logical line moves only 1.72 kHz but the three-photon detuning changes by 814 MHz. Removing the filter makes every power-admissible grid point fail the total budget. Moving instead to 20 GHz with the same bare coupling and 24 levels gives $\chi/(2\pi)\simeq49.85$ kHz and information roots 64.06 and 128.12 $\mu$s. Raising the carrier while silently holding the pull fixed would hide this cost. This test says nothing against a separately engineered high-frequency port.
+
+\leaf
+\subsection{A fixed port near and far from a plasma line}\label{sec:fluxcontrol}
+At half flux use a non-Duffing oscillator basis for fluxonium:
+\begin{equation}\label{eq:flux}
+ H_F/h=4E_C\hat n^2+E_L\phi^2/2+E_J\cos\phi,\qquad
+ \phi=p_\phi(b+b^\dagger),\quad \hat n=\frac{b-b^\dagger}{2\ii p_\phi},\quad p_\phi=(2E_C/E_L)^{1/4} .
+\end{equation}
+Here $b$ is an oscillator annihilator. For $(E_C,E_J,E_L)=(1,6,.6)\GHz$ the 96-state basis, compared to 116, gives $f_{01}\simeq.09665$ and $f_{03}\simeq6.50122\GHz$. Rotate odd-state phases to make $X=\hat n/|n_{03}|$ real. Couple a two-level system (TLS) of frequency $f+\delta$ only by a 2 MHz exchange between $\ket{3,g_t}$ and $\ket{0,e_t}$. Diagonalize that block, transform the charge matrix and recompute the pull. This is a synthetic defect model, not the measured-parameter TLS model in Section~\ref{sec:bista}.
+
+Across all twelve settings keep $g_{03}=31.800\MHz$. The logical matrix element gives $g_{01}\simeq1.822\MHz$ for Eq.~\eqref{eq:purcell}. The anchors continue $\ket{s,g_t;0}$ and $\ket{s,e_t;1}$; an unreset defect counts as leakage. At $f=6.720\GHz$ use eight atomic levels times the TLS, a sine-squared drive at $R=3$ and 200--800 ns in 40 ns steps. Table~\ref{tab:tlscontrol} displays the first branch prediction at $L\le.002$.
+
+\begin{data}{Near the plasma line at fixed port coupling. The three error columns use the sequential no-flip convention in ppm.}{tab:tlscontrol}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$\delta$ (MHz)& $\chi/(2\pi)$ (MHz)& $T$ (ns)& $L$ & $p_{\rm decay}$ & $Q$\\
+\midrule
+$-20$&2.00388&200&1.63&799.68&801.31\\
+$-10$&2.00600&200&643.51&799.17&1442.67\\
+$-5$&2.01025&360&89.73&1438.84&1528.57\\
+$+5$&1.99334&360&334.24&1438.48&1772.72\\
+$+10$&1.99755&200&1219.23&798.71&2017.93\\
+$+20$&1.99965&200&3.55&799.68&803.23\\
+\bottomrule
+\end{tabular*}
+\end{data}
+
+At $+5\MHz$ and 200 ns the branch and carrier results are .105923 and .105954. Turning off the exchange reduces the targeted defect branch below $10^{-12}$, not necessarily every leakage channel. At $+10\MHz$ the first leakage success misses an equal total-error budget. Although $f/f_{01}\simeq69.5$ at 6.720 GHz, the drive is not far from the 03 transition. At $f=20\GHz$ use 18 levels times the TLS, checked with 22 at $+20\MHz$. Now $\chi/(2\pi)$ ranges from $-1.182$ to $-1.177$ \emph{kHz}. Equation~\eqref{eq:root} gives $R<.00786$ at 800 ns and about 114--115 \emph{ms} to reach 3. Absence of detectable leakage cannot establish fast readout when the record carries so little information.
+
+\lead{A scale ambiguity.} Even with perfect dimensionless outputs one cannot infer a pulse length from frequency ratios. Multiply all frequencies, rates and drive amplitudes by $a>0$ and divide time by $a$. The trajectories, $\kappa\int|d|^2\dd t$ and final probabilities are unchanged in rescaled time. For example, if $L=.00018$ and $Q<.0007$ referred to the same excited branch without flips, Eq.~\eqref{eq:budget} would imply only $T/T_1<-\log(.9993/.99982)\simeq.00052023$. Both 100 ns with $250\us$ and 400 ns with 1 ms are compatible. This is a consistency check using outputs, not a method of estimating missing inputs.
+
+\leaf
+\section{Testing the prescribed-field approximation}\label{sec:open}
+\subsection{Continuous relaxation with the original field}
+First add only a jump $\sqrt\gamma\ket0\bra1$ to Eq.~\eqref{eq:carrier}. The no-jump amplitude evolves with an additional $-\gamma P_1/2$ in the time derivative. Its propagator is contractive, so variation of constants bounds the amplitude change by $\gamma T/2$. The full density minus the no-jump density is positive, since its expansion in positive jump histories contains only positive terms. On the excluded H rectangle we still have
+\[
+ L\ge(\sqrt{.11475}-240\gamma/2)^2>.1 .
+\]
+Conversely $\norm{\gamma\mathcal D[\ket0\bra1]\rho}_1\le2\gamma$ on a closed trajectory, where $\mathcal D[c]\rho=c\rho c^\dagger-\{c^\dagger c,\rho\}/2$. Trace contraction, proved below, gives at most $\gamma T$ added probability for any final error. For all four witnesses in Section~\ref{sec:rectangle} the resulting $Q$ upper bounds are below .0025. The gap therefore survives for $\eL\in[.0025,.1]$, $\eQ\ge.0025$, with the \emph{same prescribed field and SNR}. This does not allow a jump to change the cavity field.
+
+\subsection{A quantized dispersive multiphoton model}
+Instead of substituting a mean photon number into two energies, allow the cavity and atomic label to evolve together. Use atomic labels $j=(0,1,6,10)$ and carrier indices $m_j=(0,0,3,5)$. State 0 is a relaxation sink with independent phase. Let
+\begin{align*}
+ \zeta/(2\pi)&=(0,0,E_6-E_1-3f,E_{10}-E_1-5f),\qquad D_j=2\pi[d_j-(d_0+d_1)/2],\\
+ C(v)&=\sum_{kl}\frac{X_{6k}X_{kl}X_{l1}}{(v+2f-E_k)(v+f-E_l)},\qquad
+ w_3=\pi g^3[C(E_1)+C(E_6-3f)],\\
+ w_2&=\pi g^2\sum_l X_{10,l}X_{l6}\left(\frac1{E_6+f-E_l}+\frac1{E_{10}-f-E_l}\right).
+\end{align*}
+This symmetric choice of virtual paths is part of the model definition. Denominators use the 14-level static spectrum; for X, $|w_3|=.0003210$, $|w_2|=.0477232$ rad/ns. In the rotating cavity frame apply the same $\ii(ua^\dagger-u^*a)$ drive and displace along $\dot\alpha=u-(\lambda+\ii D_1)\alpha$, $\alpha(0)=0$. Set $A=b+\alpha$ with $b$ the displaced annihilator, truncated \emph{after} displacement to $0,\ldots,F_c-1$. Then
+\begin{align}
+ H_D/\hbar={}&\sum_j P_j(\zeta_j+D_j A^\dagger A)+\tfrac K2(A^\dagger)^2 A^2-D_1(\alpha b^\dagger+\alpha^*b)\nonumber\\
+ &+\big[w_3\ket6\bra1 A^3+w_2\ket{10}\bra6 A^2+\mathrm{h.c.}\big],\label{eq:displaced}\\
+ \dot\rho={}&-\ii[H_D/\hbar,\rho]+\kappa\mathcal D[b]\rho+\gamma\mathcal D[\ket0\bra1]\rho .\label{eq:master}
+\end{align}
+The displacement derivative and the loss cross term leave $\ii(u-\dot\alpha-\lambda\alpha)=-D_1\alpha$ up to a scalar Hamiltonian. Use $\ket{1,0_b}$ initially; the ground sector cannot leave label 0. In displaced vacuum the variance of $A^\dagger A$ is $|\alpha|^2$ for $F_c\ge2$. After a transition both the frequency and the field can change. Even $\alpha(T)=0$ need not imply zero residual photons. Cavity damping acts on dispersive labels; the logical Purcell rate is counted only in $\gamma$.
+
+This is an effective, normally ordered model. No bound below covers the reduction from a microscopic circuit, additional high-level baths, filter memory or the distribution of measured trajectories.
+
+\leaf
+\subsection{A physical trace-norm residual and Fock spill}\label{sec:trace}
+Let $Z$ be a piecewise differentiable Hermitian approximation in physical space. For a finite Lindblad generator $\mathcal L$ and propagator $\Phi$ put
+\begin{equation}\label{eq:trace}
+ E_{\rm res}=\norm{Z(0)-\rho(0)}_1+\sum_{\rm cuts}\norm{[Z]}_1+
+ \int_0^T\norm{\dot Z-\mathcal L Z}_1\dd t .
+\end{equation}
+\begin{lemma}[Effect error]
+For every $0\le P\le I$, $|\Tr P(Z(T)-\rho(T))|\le (E_{\rm res}+|\Tr Z(T)-1|)/2$.
+\end{lemma}
+\begin{proof}
+For a short step the Kraus operators $\sqrt{\dd t}\,L_j$ and $e^{-\ii H\dd t}\sqrt{I-\dd t\sum L_j^\dagger L_j}$ in angular units define a positive trace-preserving map with the specified first-order generator. In finite dimensions the product limit preserves both properties. For Hermitian $B=B_+-B_-$ they imply $\norm{\Phi B}_1\le\Tr(B_++B_-)$. Integrate the derivative of $\Phi(T,t)Z(t)$ piecewise and add the jumps to bound the final trace norm by $E_{\rm res}$. Test against $P-I/2$, whose operator norm is at most $1/2$, and restore the trace term. The path itself need not be positive.
+\end{proof}
+
+\lead{Physical reconstruction.} In a general carrier lift the density is $Z_{jk}=\sum_{ml} Z_{jm,kl}e^{-2\pi\ii(m-l)ft}$, not the sum of diagonal copies. Here there is only one $m_j$ per label and $Z=U Z_D U^\dagger$, $U=\operatorname{diag}(e^{-2\pi\ii m_jft})\otimes I$. The physical generator conjugates the jumps and adds $\ii\dot U U^\dagger$ to its angular Hamiltonian. Differentiation cancels this term, so the physical defect is unitarily equivalent to $\dot Z_D-\mathcal L_D Z_D$. This shortcut does not apply to Section~\ref{sec:defect}.
+
+\lead{Computing the integral.} Use an adaptive eighth-order solver only to supply nodes. Every .5 ns interpolate a continuous polynomial of degree ten through 11 Chebyshev--Lobatto values. In the local coordinate $y\in[-1,1]$ the half-length is $h=.25\ns$. The Fourier support of $H_D/\hbar=\sum_l H_l e^{\ii\nu_l t}$ is at most four harmonics for the sine-squared shape and eight for the two-harmonic shape. Extract coefficients by a 32-point transform and expand the exponentials to degree five per piece. A uniform operator remainder is $b_H=\sum_l\norm{H_l}_F|h\nu_l|^6/6!$. With $\norm{M}_{2,F}^2=\int_{-1}^1\norm{M(y)}_F^2\dd y$, the polynomial defect $D_p$ costs per segment at most
+\[
+ h\sqrt{2d}\,[\norm{D_p}_{2,F}+2b_H\norm{Z_D}_{2,F}],\qquad d=4F_c .
+\]
+This uses $\norm{B}_1\le\sqrt d\norm B_F$, the two commutator terms and Cauchy--Schwarz. Degree at most 15 makes 16-point Gauss--Legendre integration exact for the squared norm. Integrator tolerances are not error bars.
+
+\lead{Any larger finite cutoff.} Pad the path by zero. Normal ordering leaves the compressed inner Hamiltonian unchanged. The jump $b$ lowers and $b^\dagger b$ is diagonal. Only $H_{\rm out,in}Z_D$ and its adjoint are missing, with angular Hamiltonian block $H_{\rm out,in}$. At most three additional Fock levels are reached; rank is at most 12. Add
+\[
+ 2h\sqrt{24}\,[\norm{H_{\rm out,in}^{(5)}Z_D}_{2,F}+b_{\rm out}\norm{Z_D}_{2,F}]
+\]
+per piece, using the corresponding external-block Taylor bound. This is a residual bound, not a difference of two cutoff estimates. It makes no assertion about an unbounded-operator limit.
+
+\leaf
+\subsection{The size of model disagreement}\label{sec:modelgap}
+\begin{data}{Quantum-cavity predictions for the specified pulses. $p_0$ is the final sink population. $E$ includes the inner trace defect and terminal trace correction; the separate spill term is added before halving. The final intervals apply at every larger finite displaced cutoff.}{tab:open}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Pulse $(T,r)$ & $F_c$ & $L$ & $p_0$ & $Q$ & $\langle n(T)\rangle$ & $L$ interval\\
+\midrule
+X $(200,3)$ &1&.218746&.001039&.219785&0&$[0,1]$\\
+X $(200,3)$ &10&.147075&.001085&.148160&.04490&$[.13576,.15839]$\\
+F $(200,3.01)$ &14&$1.109\times10^{-7}$&.001191&.001191&.000094&$[0,.000311]$\\
+H $(400,3.29)$ &10&.005377&.002372&.007749&.000161&$[.00395,.00680]$\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& X, $F_c=1$ & X, $F_c=10$ & F, $F_c=14$ & H, $F_c=10$\\
+\midrule
+$E$ (approx.)& $1.610\times10^{-9}$&$1.428\times10^{-8}$&$2.362\times10^{-8}$&$3.812\times10^{-8}$\\
+Spill (approx.)&11.031&.022619&.00062028&.00283789\\
+\bottomrule
+\end{tabular*}
+\end{data}
+
+For F and H, conservative rounded upper values for $E$ are $2.37\times10^{-8}$ and $3.82\times10^{-8}$, respectively; the displayed short approximations are not rounded-up bounds. At X, $F_c=12$ gives $Q=.148159$. Excellent inner accuracy at $F_c=1$ is useless once spill is included. The ten-level X estimate also leaves more than .02 photons. The effect bound is for probabilities; it is not a uniform error bar on an unbounded number observable.
+
+At a common cutoff of at least 14 and $\eL=.001$, F passes and H fails for the indicated pulses. The F upper end for $Q$ is about .001502; the H lower end is about .00633. In particular H had $W<6.68$ ppm in the closed carrier, yet $L\ge3{,}950$ ppm here. Numerical truncation of the specified generators cannot explain away this discrepancy at the reported precision. A lower error bound above budget rules out a pulse; a surviving candidate need not pass a different generator. Neither all shorter quantum pulses nor their record statistics have been bounded, so there is no quantum-cavity minimum-time claim.
+
+\subsection{A sharp frequency tolerance at fixed time}\label{sec:precision}
+\begin{theorem}[One uncertain spectral line]\label{thm:spec}
+Fix the initial state, time, control, test effect and all baths. Let the only difference in angular Hamiltonians be $2\pi\Delta f P$ for a projection $P$. With nominal leakage at most $L_0\le\epsilon<1$, the largest universally sufficient half-width based on these data alone is
+\begin{equation}\label{eq:precision}
+ \delta f_{\rm spec}=\frac{\arcsin\sqrt\epsilon-\arcsin\sqrt{L_0}}{\pi T} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Back-propagate the terminal effect by the nominal adjoint to $0\le M(t)\le I$. With true state $\rho'(t)$, $p(t)=\Tr M(t)\rho'(t)$ interpolates between nominal and actual probability. The common generator cancels. Centering both operators and applying state Cauchy--Schwarz gives
+$|\langle[P,M]\rangle|\le2\sqrt{\operatorname{Var}(P)\operatorname{Var}(M)}\le\sqrt{p(1-p)}$ since $M^2\le M$. Hence $|(\arcsin\sqrt p)'|\le\pi|\Delta f|$; regularize with $(1-2a)M+aI$, $a\downarrow0$, at endpoints. Integrate for each input. A balanced Ramsey interferometer with one shifted arm gives $\sin^2(\arcsin\sqrt{L_0}+\pi\Delta f T)$ in the destructive port. The adverse direction saturates the bound with ideal instantaneous splitters, a limit of unrestricted controls.
+\end{proof}
+
+\lead{Scale and limits.} At zero baseline the tolerance is asymptotic to $\sqrt\epsilon/(\pi T)$; at an exhausted budget it is zero. At 200, 320, 400 and 3,040 ns the half-widths for $\epsilon=10^{-4}$ are 15.92, 9.947, 7.958 and 1.047 kHz. Independent shifts $\pm\delta$ on several diagonal lines can have twice the spectral diameter, halving the safe width. A dark line needs no such precision; unknown dipoles or baths preclude a positive frequency-only guarantee based on $\epsilon$ alone.
+
+\leaf
+\section{Forward calculations on published parameters}\label{sec:published}
+\pred
+All results from here through Section~\ref{sec:detune} use five sources: F\'echant et al.~\cite{fechant}, Kurilovich et al.~\cite{kurilovich}, Bista et al.~\cite{bista}, Willsch et al.~\cite{willsch} and Dumas et al.~\cite{dumas}. We accessed \textbf{zero raw shot records}. The published fits are inputs, not new independent measurements. There is no refit to a frequency, reported leakage, readout duration or QND fidelity. Reported settings may specify a trial, never a calibration target. The two Dumas cases are \textbf{paper simulation settings, not extra physical chips}. The quantities needed to repeat each comparison are given here.
+
+\subsection{Input conventions and missing quantities}
+In the transmon cases we use Eq.~\eqref{eq:hq} on charges $-32,\ldots,32$. Table~\ref{tab:inputs} gives the junction and port inputs. A single cosine when harmonics are unspecified is a conditional model, not a measurement of zero coefficients. The F\'echant B labels mean multiharmonic (BM), conventional (BC) and effective series inductance (BS). KS/K4 denote KIT cooldown 2, IS/I4 IBM Hanoi Q0, each Standard versus $E_{J4}$. FA and KU denote F\'echant A and Kurilovich. The fluxonium inputs are given separately in Section~\ref{sec:bista}.
+
+\begin{data}{Transmon inputs in GHz except the linewidth (MHz). $G$ multiplies charge; the dagger instead indicates a supplied $g_{01}$. Zero in the harmonic column specifies the model used. The asterisk marks a missing linewidth. KU uses 9.227 GHz for the carrier.}{tab:inputs}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrcrrr@{}}
+\toprule
+ & $E_C$ & $E_{J1}$ & $(h_2,h_3,h_4)$ & $G$ or $g_{01}^{\dagger}$ & $f_r$ & $\kappa/(2\pi)$\\
+\midrule
+FA & .365&6.71&0&.013&6.12&.38\\
+BM & .2166&8.718&$(-.00768,.000398,0)$&.1865&7.04767&.92\\
+BC & .2056&8.948&0&.1819&7.04765&.92\\
+BS & .2174&8.694&$(-.00765,.000117,0)$&.1807&7.04805&.92\\
+KU & .036&2.195&0&$.515^\dagger$&9.2233&1.80\\
+KS & .206&22.704&0&.086&7.4615&4.09\\
+K4 & .242&20.383&$(-.010,-.003,.001)$&.093&7.4615&4.09\\
+IS & .302&11.925&0&.133&7.167&$*$\\
+I4 & .300&14.672&$(-.141,.083,-.027)$&.133&7.167&$*$\\
+D$-$ & .220&24.2&0&$.120^\dagger$&7.5&7.95\\
+D$+$ & .220&24.2&0&$.120^\dagger$&5.3&11.98\\
+\bottomrule
+\end{tabular*}
+\end{data}
+
+\lead{\ngiven\ in the parameter sets.} Missing is relative to the available inputs, not a claim about what might exist in other experimental records.
+
+\noindent\textbf{F\'echant:} $\eta$, Purcell $T_P$, standalone $F_{\rm QND},L$, and the external/internal linewidth split. A cutoff is not a conductance spectrum. The quoted measurement window is not a first feasible time.
+
+\noindent\textbf{Kurilovich:} $E_{J2\ldots4}$, $f_{12}$, external/internal split and TLS. Pulse samples, bath operator, circuit counterterms and state aggregation are not fixed by the scalar inputs.
+
+\noindent\textbf{Bista:} $\eta$, Purcell filter, standalone scalar $F_{\rm QND},L$ and external/internal split. B/C measured $f_{01}$, the defect operator normalization and pulse edges are not specified here.
+
+\noindent\textbf{Willsch:} Purcell filter, $\eta,T_{\rm ro},\bar n,F_{\rm QND},L$ and TLS. IBM also lacks $\kappa$ and lifetimes. KIT quotes generic, not cooldown-specific, coherence times.
+
+\noindent\textbf{Dumas:} $E_{J2\ldots4}$, Purcell filter, $T_1,T_2,\eta,T_{\rm ro},F_{\rm QND},L$. We use the main simulation pair only, not the separate comparison settings. Unknown lifetimes enter as requirements, never as synthetic-device defaults.
+
+\leaf
+\subsection{Separating low-power spectroscopy from driven leakage}\label{sec:tensor}
+For the static weak probe, diagonalize the tensor product including counter-rotating terms:
+\begin{equation}\label{eq:tensor}
+ H/h=H_q/h+f_r a^\dagger a+G Q_c(a+a^\dagger) .
+\end{equation}
+For dagger entries in Table~\ref{tab:inputs}, set $G=g_{01}/|Q_{01}|$. Use the listed $f_r$ as model bare frequency; only KU supplies distinct bare and working values. Identify four different dressed states by maximum overlap with $\ket{s,n}$, $s,n=0,1$. With energies $\mathcal E_{sn}$, define
+\[
+ r_s=\mathcal E_{s1}-\mathcal E_{s0},\quad f_{01}^{d}=\mathcal E_{10}-\mathcal E_{00},\quad
+ h_r=(r_1-r_0)/2,\quad \chi=-2\pi h_r .
+\]
+The signed full spacing is $2h_r$, the half spacing $h_r$. We report both; a reported ``pull'' need not use a common convention. The main dynamics always use the calculated half spacing, never whichever column is closer to a reported value. In the linear pointer equation the working carrier is taken as the common center; no computed common shift is added again. This neglects any residual center detuning if a quoted frequency is instead a branch frequency.
+
+\begin{data}{Weak-probe spectra. Frequencies $f_{01}$ in GHz; coupling and all spacings in MHz. PT is the second-order half spacing $(d_1-d_0)/2$; ED is tensor diagonalization. Offset is zero except KU at .25. A dash means no comparison value is supplied.}{tab:weak}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+& $g_{01}$ & Isolated & $f_{01}^{d}$ & PT half & ED half & ED full & Reported\\
+\midrule
+FA&10.777&4.026341&4.026275&$-.01783$&$-.01783$&$-.03566$&---\\
+BM&190.484&3.617284&3.603611&$-1.26605$&$-1.25063$&$-2.50126$&$-2.5$\\
+BC&190.705&3.617807&3.604102&$-1.26619$&$-1.25080$&$-2.50160$&$-2.5$\\
+BS&184.202&3.616573&3.603788&$-1.18019$&$-1.16672$&$-2.33345$&$-2.5$\\
+KU&515&.757221&.699464&$-.47806$&$-.43859$&$-.87718$&$-.90$\\
+KS&115.083&5.903239&5.893834&$-1.33568$&$-1.31056$&$-2.62112$&$-2.6\pm.1$\\
+K4&114.807&5.901801&5.892449&$-1.34088$&$-1.31585$&$-2.63169$&$-2.6\pm.1$\\
+IS&135.862&5.045419&5.035362&$-1.73428$&$-1.70997$&$-3.41994$&---\\
+I4&136.452&5.055901&5.045719&$-1.80838$&$-1.78280$&$-3.56560$&---\\
+D$-$&120&6.298088&6.285220&$-2.35619$&$-2.27989$&$-4.55977$&---\\
+D$+$&120&6.298088&6.311120&$-3.81333$&$-3.53894$&$-7.07788$&---\\
+\bottomrule
+\end{tabular*}
+\end{data}
+
+In Table~\ref{tab:weak} the smallest selected bare weight exceeds .92. Enlarging 18 atomic levels and six cavity states to $26\times8$ changes $f_{01}^{d}$ and $h_r$ by less than .0002 MHz. This tests a truncation, not the Hamiltonian. KU also uses a $32\times9$ probe below. Offsets not supplied by a source are scan coordinates, not asserted measured biases.
+
+\lead{A different calculation for strong pulses.} The prescribed-field dynamics solve Eq.~\eqref{eq:carrier}, replacing $gX$ by $GQ_c$, rather than driving Eq.~\eqref{eq:tensor} as a quantum cavity. For most transmon trials use 18 levels and both inputs, at 96 and 192 Strang steps/ns, checking the constraints at each resolution. Selected difficult points use 22 levels and 384 steps/ns. The reported order of magnitude or binary classification is more reliable than final digits at sensitive points. Agreement of step sizes is not an analytic remainder bound like Eq.~\eqref{eq:resbound}.
+
+No synthetic Kerr coefficient, filter, intrinsic lifetime or quantum normal form is imported into these predictions. When only total linewidth is known it determines the pointer dynamics. Efficiency includes collection: a quoted downstream efficiency alone would give $\eta=\eta_{\rm chain}\kappa_{\rm out}/\kappa$ before any separate quadrature penalty.
+
+\leaf
+\subsection{Where the driven spectrum warns of trouble}
+We label a channel $s\to j;m$ by its initial and final atomic labels and net photon order. In Eq.~\eqref{eq:band}, set $r=\sqrt n$ and use the two anchors $(s,0),(j,m)$. Within a $\pm2\GHz$ window choose the two eigenvectors of largest combined anchor weight and transform them back by the polar factor described in Section~\ref{sec:branches}. Find a zero of the resulting \emph{diagonal difference}. The gap at this point is the actual eigenvalue separation, not the diagonal difference itself.
+
+For the smaller problem use 16 levels and $m=-4,\ldots,10$ as the copy range. Repeat the root search with 20 levels and copies $-7,\ldots,13$. The selected roots move by less than .004 photons. This test is channel specific: no claim is made that it finds all resonances or that a missing sign change rules out an avoided crossing.
+
+\begin{data}{Selected Floquet diagnostics. $\Delta_m=E_j-E_s-mf_d$ and the true gap are in MHz; $n_*$ denotes a projected crossing and $\sigma$ the smallest anchor singular value. A dash in the last three columns means no reversal on the integer photon nodes 0 through 10. The D$-$ root was sought separately beyond the cap.}{tab:cross}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrcrrrr@{}}
+\toprule
+Case&$n_g$&Channel&$\Delta_m$&$n_*$& Gap & $\sigma$\\
+\midrule
+BM &0&$0\to7;3$&224.41&7.082&.4265&.838\\
+BC &0&$0\to7;3$&$-110.14$&---&---&---\\
+BS &0&$0\to7;3$&242.75&8.506&.5111&.829\\
+\addlinespace
+BM &.50&$1\to8;3$&135.84&4.536&1.5126&.878\\
+BC &.50&$1\to8;3$&$-401.19$&---&---&---\\
+BS &.50&$1\to8;3$&169.74&6.073&2.1365&.849\\
+\addlinespace
+KS &0&$1\to7;4$&133.52&8.760&.05306&.924\\
+K4 &0&$1\to7;4$&$-268.55$&---&---&---\\
+IS &0&$0\to5;3$&53.17&2.372&.08187&.979\\
+I4 &0&$0\to5;3$&913.63&---&---&---\\
+\addlinespace
+D$-$ &.25&$1\to5;3$&102.23&12.886&.00136&.859\\
+D$+$ &.25&$1\to7;6$&131.64&4.574&7.807&.578\\
+\bottomrule
+\end{tabular*}
+\end{data}
+
+The D$+$ location is stable to .0027 photon on enlargement, yet $\sigma=.578$ falls well below .80. Stability of a crossing coordinate does not validate a two-level reduction. In particular, a pulse may cross twice with substantial interference, or its edges may populate a far-detuned direct dipole. These are the two distinct failure modes seen in the synthetic examples.
+
+\lead{How the diagnostics are used.} The zero-bias BM and BS crossings suggest trying a lower maximum photon number, whereas the BC scan does not show the same passage. That suggestion affects the choice of a witness, not the device parameters, the common constraints or the proof of any lower bound. At half charge the risky branch changes from the ground to the excited input. Both must be propagated even if a weak-probe measurement is concentrated on just one transition.
+
+For each direct calculation with populations $P_{sj}=|\langle j|\psi_s(T)\rangle|^2$ we retain $\sum_{j\ge2}P_{sj}$ and $\sum_{j\ne s}P_{sj}$ separately. In particular the entries in Table~\ref{tab:cross} never supply the terminal leakage used to accept a pulse.
+
+\leaf
+\subsection{Time and efficiency envelopes}\label{sec:envelopes}
+The common comparison assumes linear pointers, exact dual reset, $R\ge3$, $N=10$, $U=.25$ and $L\le.001$. We do \emph{not} impose $\Ufive$ here. Use a real sine-squared $b$ with amplitude $3/(2|\chi|\sqrt{3\eta_*\kappa T/8})$ and the local ED half spacing. Bound continuous caps with 4,096 midpoints plus derivative allowances. Round a continuous cap threshold up to a 20 ns multiple for trial durations, allowing further delay if leakage fails. For unknown amplifier mode assume an aligned single quadrature, not a noise penalty inferred from a trade name. The sensitivity range $\eta\in[.25,.70]$ is a declared scenario, not a confidence interval.
+
+\lead{Conditional QND timing.} Given $W_0\le q_*$ and $W_1<q_*$, Eq.~\eqref{eq:budget} shows that a sufficient lifetime for a pulse of duration $T$ is
+\begin{equation}\label{eq:tmin}
+ T_1\ge \frac{T}{-\log[(1-q_*)/(1-W_1)]} .
+\end{equation}
+Use the larger error at the two resolutions for each input. Where a lifetime is missing, no unconditional total-error claim follows. Failure of this test for a particular pulse does not exclude every other pulse.
+
+\begin{data}{Zero-offset timing. Each triple gives $A_1/B_U/T_w$ in ns: fluence root, radial root including $U$, and a direct-carrier leakage witness. The last column gives required $T_1$ in $\mu$s in the same efficiency order for $q_*=.005$. Asterisks use an assumed 4.09 MHz linewidth, not an IBM measurement.}{tab:time}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & $\eta=.25$ & $\eta=.45$ & $\eta=.70$ & $T_{1,\min}$\\
+\midrule
+BM&364.3 / 384.0 / 860&277.6 / 297.2 / 560&230.5 / 250.7 / 440&171.6 / 111.7 / 87.8\\
+BC&364.3 / 384.0 / 580&277.6 / 297.2 / 420&230.4 / 250.6 / 340&115.7 / 83.8 / 67.8\\
+BS&379.0 / 399.7 / 880&289.5 / 310.0 / 580&240.6 / 261.6 / 460&175.6 / 115.7 / 91.8\\
+\addlinespace
+KS&222.9 / 253.2 / 440&167.6 / 192.2 / 300&138.2 / 160.2 / 240&89.8 / 60.5 / 48.5\\
+K4&222.1 / 252.3 / 440&167.1 / 191.6 / 300&137.8 / 159.8 / 240&87.8 / 59.9 / 47.9\\
+IS$^*$&178.8 / 203.2 / 340&136.5 / 157.5 / 240&113.5 / 132.9 / 200&67.8 / 47.9 / 39.9\\
+I4$^*$&173.1 / 196.7 / 320&132.4 / 152.9 / 240&110.1 / 129.3 / 200&63.8 / 47.9 / 39.9\\
+\addlinespace
+D$-$&126.7 / 150.0 / 260&94.4 / 113.9 / 180&77.5 / 95.4 / 140&51.9 / 35.9 / 28.0\\
+D$+$&81.8 / 100.6 / 180&61.1 / 77.5 / 140&50.3 / 65.4 / 120&36.1 / 28.0 / 24.1\\
+\bottomrule
+\end{tabular*}
+\end{data}
+
+\lead{A continuous envelope without fitting a curve.} For any efficiency in the range set $e_0=\max\{e\in\{.25,.45,.70\}:e\le\eta\}$. Keep the \emph{physical drive} designed at $e_0$ unchanged. Then $R=3\sqrt{\eta/e_0}$, with unchanged $L_s,W_s$. Hence the model bracket is $[B_U(\eta),T_w(e_0)]$ for the leakage test, and for the joint test if the same witness meets Eq.~\eqref{eq:tmin}. The .25 design provides a common upper candidate if the efficiency is unknown within the whole range. No monotonicity of leakage under amplitude rescaling is assumed. For a phase-preserving record replace the efficiency by its whitened value and recompute; do not extrapolate these particular witnesses below .25.
+
+\lead{Deliberate control choice.} In this table the BM and BS witnesses use a photon cap of \textbf{6}, versus \textbf{10 for BC}. This is a choice of pulse, not a difference in hardware. The lower bounds use the common cap of 10 for all three. Different witness durations therefore do not prove different optimal times. The following stress comparison instead uses the same cap of 10 throughout.
+
+\leaf
+\section{Charge endpoints and high-frequency readout}\label{sec:charge}
+\pred
+\subsection{F\'echant: almost equal cavity spacings, different loss}
+F\'echant et al.~\cite{fechant} give three models for device B in their Table S.1. For each, scan $n_g=0,.025,\ldots,.5$, using a trapezoidal average for the dressed 01 line. The comparison targets are 3.604 GHz, about 50 kHz of charge dispersion and a quoted $-2.5\MHz$ pull. The multiharmonic and conventional models give zero-offset full spacings of $-2.50126$ and $-2.50160\MHz$. The conventional fit gives only half the reported charge dispersion; the series model misses the quoted full-spacing magnitude by .167 MHz. None would reproduce $-2.5\MHz$ as a half spacing.
+
+\begin{data}{Device B. Means and ranges use the 21 sampled charges, not certified continuous extrema. Stress pulses use $\eta=.45$, $N=10$, local spectra and the same $R=3$ template. The three leakage columns are ppm, at 384 steps/ns where refined and 192 otherwise.}{tab:fechant}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrcrrrr@{}}
+\toprule
+ & Mean GHz & Span kHz & Full spacing (MHz) & ns & $L(0)$ & $L(.25)$ & $L(.50)$\\
+\midrule
+BM &3.603586&48.92&$[-2.5013,-2.4789]$&420&3082&.055&250698\\
+BC &3.604090&24.58&$[-2.5016,-2.4885]$&420&.57&.015&.0057\\
+BS &3.603762&51.68&$[-2.3334,-2.3115]$&440&577&.013&26866\\
+\bottomrule
+\end{tabular*}
+\end{data}
+
+The large contrast at half charge is not a measurement of the true leakage ratio. At 192 steps/ns the BM and BS probabilities are .2600 and .0227, respectively, so high precision would be misleading. Lower-power pulses at the same bias, BM 760 ns with cap 3.8 and BS 660 ns with cap 5, give $L<1$ ppm but sequential $Q\simeq.01509,.01311$. At zero bias the three efficiency settings of Table~\ref{tab:time} give $Q\simeq(.01705,.01114,.00876)$ for BM, $(.01153,.00836,.00678)$ for BC and $(.01745,.01153,.00916)$ for BS. These pass a separate .020 budget, not .005.
+
+\lead{A narrow lifetime conflict.} Taking $T_1=50\us$ literally gives the zero-error ceiling $-T_1\log(.995)=250.62709\ns$. Even at $\eta=.70$ the minimum $B_U$ over the 21 nodes is 250.65324, 250.63224 and 261.58139 ns for BM, BC and BS. Thus the two necessary conditions do not intersect on these nodes under the nominal sequential model. For BM and BC the gaps are only 26 and 5 ps; the critical lifetimes are 50.0052 and 50.0010 $\mu$s. A reported \emph{approximate} $50\us$ cannot support that exclusion in hardware. The $2\us$ measurement window and .2--25 $\mu$s pulse range do not certify 99.5\% survival. The listed $T_2=14\us$ is not a driven relaxation time. Nor do a 6 GHz waveguide cutoff and a JPA specify the bath or efficiency. The coupling to a .78 GHz spurious mode modulo the drive is unknown. Offset precision below 5\% does not fix the exact endpoint.
+
+\lead{Independent series-element check.} For BS, eliminate a massless intermediate phase with $E_L=284.2\GHz$ by solving $\theta=\phi-(8.694/E_L)\sin\theta$. A 4,096-point Fourier transform of $E_L(\phi-\theta)^2/2-8.694\cos\theta$ gives first harmonic 8.69298 GHz and ratios $-.0076463,+.00011693,-.00000238$. The calculation uses the published effective coefficients directly. Adding the same inductor again would double count it; this check supplies neither a stray capacitance nor an extra mode.
+
+\leaf
+\subsection{Device A: an offset pole is not a speedup}
+For F\'echant A at zero external flux the dressed average is 4.021521 GHz, 22.32 MHz above the quoted 3.9992 GHz, despite a calculated dispersion of 9.490 MHz close to the reported $\sim9\MHz$. At zero offset, $A_1=15.84$--$43.34\us$ for $\eta=.70$ down to .25. This exceeds both the $2\us$ reported window and the .005 ceiling of $.1504\us$ for $T_1\simeq30\us$. The quoted $T_2\le20\us$ does not specify an additional population decay process. The roots over all 21 nodes span 7.11--122.73 $\mu$s, not a continuous-charge bound.
+
+The $1\to3;1$ bare line crosses at $n_g=.396234$. The projected crossing moves to .396233 at one photon and .396219 at ten, with gaps 1.247 and 3.946 MHz. At the .40 node the full spacing has already reversed sign to $+.0563\MHz$. With charge noise of .02 in units of $2e$ and quoted precision of 2\%, extrapolating a dispersive formula through the pole is unjustified. We make no claim of fast dispersive readout in this region.
+
+\subsection{Kurilovich: the role of the counter-rotating terms}\label{sec:ku}
+Kurilovich et al.~\cite{kurilovich} report a 320 ns measurement at $n_g=1/4$, with $\bar n=92$, $\eta_m=.45$, $\omega_q/(2\pi)=.757\GHz$, $T_1=388\us$ and echo $T_2=24\us$. For the $32\times9$ weak probe, the conventional angular ratio is $g/\omega_q=.680$ (that is, $2\pi g_{01}/\omega_q$ in our frequency notation), while $g_{01}/|f_d-\fq|\simeq.061$. Detuning from the one-photon resonance does not suppress the counter-rotating contribution relative to the rotating term.
+
+The single cosine predicts $f_{12}=.716533\GHz$. The isolated $f_{01}=.757221\GHz$ is close to the quoted value, but the same coupled Hamiltonian gives $f_{01}^{d}=.699464\GHz$, low by 57.54 MHz. The cavity lines are 9.228094 and 9.227217 GHz, full spacing $-.87718\MHz$. Interpreting .515 GHz as the bare coefficient instead gives .680191 GHz and $-1.11848\MHz$. We do not restore agreement by changing a bare energy, capacitance counterterm or coupling.
+
+To define the rotating comparison unambiguously, retain the photon-removing term on an upward atomic transition and the photon-adding term on a downward transition. In frequency units this gives
+\[
+ d_s^{\rm rot}=G^2\sum_{j\ne s}\frac{|(Q_c)_{sj}|^2}{E_s-E_j+\operatorname{sgn}(j-s)f_r} .
+\]
+The rotating second-order virtual paths alone give $+31.367$ and $+27.816\MHz$ for the two branches, a difference of $-3.552\MHz$ before rounding. With counter-rotating paths the difference is $-.95613\MHz$. As a separate finite-field check propagate one period under $2G\sqrt n Q_c\cos(2\pi f_dt)$ in frequency units, $f_d=9.227\GHz$. At $n=92$ the two logical quasifrequencies are .41217 and 1.08148 GHz. Centered differences at $92\pm.05$ give an 01 slope of $-.9574\MHz$ per photon. The familiar two-level $n_{\rm crit}=(\Delta/2g)^2=67.62$ is already exceeded, but is not an ionization threshold. This classical slope does not replace the weak-probe spacing in our pulse calculation.
+
+\lead{No Purcell filter.} The conventional $1/[\kappa(g/\Delta)^2]=23.92\us$ is too short to combine as a positive independent channel with the reported total lifetime. Rather than inserting an unreported filter, specify what the bath sees. For port $O$ with unit bare single-photon matrix element, use
+\begin{equation}\label{eq:port}
+ \Gamma_P=\kappa\,|\langle\widetilde{00}|O|\widetilde{10}\rangle|^2\,J(f_{01}^{d})/J(f_r) .
+\end{equation}
+The tildes denote the same dressed eigenstates as in the probe. The interaction commutes with $a+a^\dagger$. Taking the matrix element of its commutator with the total Hamiltonian thus gives a momentum-to-position port magnitude ratio exactly $f_{01}^d/f_r$. This small ratio is squared in the decay rate.
+
+\leaf
+\subsection{Unfiltered ports and a 320 ns information test}
+\begin{data}{Three port counterexamples for one unfiltered Hamiltonian. The final column is the largest spectral ratio $J(f_{01}^d)/J(f_r)$ consistent with a total lifetime of 388 $\mu$s and nonnegative other rates.}{tab:port}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+$O$ & Dressed modulus & Flat-bath $T_P$ ($\mu$s) & Ratio ceiling\\
+\midrule
+$a$ (local loss) & .06306&22.24&.0573\\
+$a+a^\dagger$ &.11723&6.43&.0166\\
+$\ii(a^\dagger-a)$ &.00889&1118.73&2.883\\
+\bottomrule
+\end{tabular*}
+\end{data}
+
+An Ohmic spectrum for the last port gives $T_P=14.75$ ms. These are examples of distinct port and bath models, not three measured lifetimes. No filter does not imply a frequency-independent local $a$ jump. The linewidth alone cannot select one of these answers. We use only the measured $388\us$ for the sequential comparison, with no second Purcell charge.
+
+\lead{Phase-sensitive readout.} The SNAIL parametric amplifier is phase sensitive (PS) for readout; its phase-preserving use for a separate leakage check does not halve the readout efficiency. At $R=3$ and exact dual reset the hypothesis $\int\bar n\dd t\le92T$ suffices for $A_1$. To use $B_U$ one needs an instantaneous cap of 92 as well; here $U=\infty$ because no synthetic drive cap is imposed. A quoted plateau alone implies neither bound.
+
+\begin{data}{Information roots in ns, and achieved SNRs for two normalizations of a 320 ns sine-squared difference. Only the first row supplies fields to the leakage prediction. IQ is a hypothetical extra 3 dB cost.}{tab:kuinfo}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Spacing convention & $A_1$ (PS)& $A_1$ (IQ)& $B_U$ (PS) & $R$ at peak / mean 92\\
+\midrule
+ED half magnitude .43859 MHz &192.89&249.97&206.16&3.138 / 5.204\\
+$-.90$ MHz as full spacing &189.40&245.28&202.39&3.219 / 5.333\\
+$-.90$ MHz as half spacing &117.34&150.38&124.73&6.251 / 9.979\\
+\bottomrule
+\end{tabular*}
+\end{data}
+
+The reported 320 ns therefore \textbf{does not violate the information lower bound}. No measured waveform is reconstructed. Take $b=A\sin^2(\pi t/T)$ and use the identity
+\[
+ \langle|a_s|^2\rangle/A^2=\pi^2/(2T^2)+3(\lambda^2+\chi^2)/8 .
+\]
+Setting the peak to 92 gives a mean of 33.47; setting the mean to 92 gives a peak of 252.92 and thus does \emph{not} satisfy a 92-photon pointwise cap. The respective Gaussian assignment tails $\Phi(-R)$ are 849 and .098 ppm. Neither tail is a QND error term.
+
+\lead{Survival accounting.} The published $F_{\rm QND}=99.931\pm.003\%$ corresponds to $Q=690\pm30$ ppm, with leakage $.018\pm.002\%=180\pm20$ ppm. The excited idle loss at 320 ns alone is 824.40 ppm and its equal-prior contribution is 412.20 ppm. As a retrospective check only, assigning the reported 180 ppm leakage equally to each input and assuming no flips would predict 1,004.25 ppm for input one or 592.13 ppm averaged. That exercise uses an output and is not the forward calculation. We compare both possible aggregations rather than infer one from their proximity to a reported scalar.
+
+\leaf
+\subsection{A quantitative miss despite adequate information}\label{sec:kumiss}
+\pred
+The following calculation uses the ED field in Table~\ref{tab:kuinfo} unchanged for both input states, adds no leakage mechanism and retains coherent flips. For survival we assign $Q_0=W_0$ conservatively and $Q_1=1-(1-W_1)e^{-T/T_1}$. We report both the larger error and the equally weighted mean; neither is identified as the experimental aggregation.
+
+\begin{data}{Kurilovich forward prediction at 1,152 steps/ns. $L_0,L_1$ and signed differences from the published central errors are in ppm. Paired entries use worst input / equal priors. Fidelity is in percent.}{tab:kures}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Normalization & $L_0$ & $L_1$ & $F_{\rm QND}$ (\%) & $\Delta Q$ & $\Delta L$\\
+\midrule
+Peak 92 &.00018&.389&99.91750 / 99.95874&$+135/-277$&$-179.61/-179.81$\\
+Mean 92 &.00010&.706&99.91743 / 99.95869&$+136/-277$&$-179.29/-179.65$\\
+\bottomrule
+\end{tabular*}
+\end{data}
+
+\lead{Resolution test.} At peak 92, $L_1$ changes from .388 to .389 ppm on doubling the resolution. At \textbf{mean 92} the sequence is
+\[
+ \begin{array}{c|rrr}
+ \text{Strang steps/ns} &576&1152&2304\\ \hline
+ L_1\ (\mathrm{ppm}) &0.648&0.706&0.7204
+ \end{array}
+\]
+The successive changes shrink by about four, as expected for second-order splitting. These are raw discretizations, not an extrapolated measurement. Even the finest value is \textbf{below 1 ppm}, more than a factor of 240 below the \emph{central} 180 ppm ($180/.7204\simeq250$). This ratio is not a lower confidence bound on the experimental discrepancy.
+
+\begin{chart}
+\begin{tikzpicture}[plot]
+\node[panel] at (.05,4.43) {Leakage in parts per million};
+\node[tick,anchor=east] at (15.45,4.43) {Logarithmic axis};
+\foreach \p in {-3,-2,-1,0,1,2,3,4,5,6}{
+ \pgfmathsetmacro{\xx}{3.10+1.08*(\p+3)}
+ \draw[guide] (\xx,.38)--(\xx,4.02);
+ \node[tick,below] at (\xx,.31) {$10^{\p}$};}
+\foreach \name/\y/\xx/\val in {BM/3.70/12.171/{250,698},BC/3.06/3.916/{0.0057},BS/2.42/11.124/{26,866},KU mean/1.40/6.186/{0.7204}}{
+ \node[anchor=west] at (0,\y) {\name};
+ \draw[teal,line width=1pt] (3.10,\y)--(\xx,\y);
+ \node[dot,fill=teal] at (\xx,\y) {};
+ \node[anchor=east,text=teal] at (15.45,\y) {\val};}
+\draw[guide] (0,1.91)--(15.45,1.91);
+\node[anchor=west] at (0,.70) {KU reported};
+\draw[rust,line width=1.15pt] (8.720,.70)--(8.825,.70);
+\draw[rust,line width=1.15pt] (8.720,.58)--(8.720,.82) (8.825,.58)--(8.825,.82);
+\fill[rust] (8.776,.70) circle (1.18pt);
+\node[anchor=east,text=rust] at (15.45,.70) {$180\pm20$};
+\end{tikzpicture}
+\captionof{figure}{\textbf{Two distinct comparisons on one probability scale.} Top: predicted worst-input leakage at $n_g=.5$ for F\'echant B, with 420 ns for BM/BC and 440 ns for BS. Bottom: Kurilovich mean-92 prediction for input one at 2,304 steps/ns and the published scalar with its quoted uncertainty. The red mark is the only experimental error summary in the plot.}\label{fig:log}
+\end{chart}
+
+The closed carrier misses both reported intervals under both aggregations. Unknown pulse history, driven dissipation, photon fluctuations, other modes, preparation and classification can all affect this comparison. An echo $T_2$ is not a specification of those channels. The mismatch establishes the inadequacy of this zero-refit prediction for the reported scalars, not a violation of a lifetime law by the experiment.
+
+\leaf
+\section{Fluxonium with an explicit two-level defect}\label{sec:bista}
+\pred
+For the three devices of Bista et al.~\cite{bista}, use Eq.~\eqref{eq:flux} at half flux (specified for A, a conditional comparison for B and C). Treat the TLS as a full two-dimensional quantum degree of freedom, not an extra rate. Interpret the reported $\Delta_{\rm TLS}/(2\pi)$ as the splitting $\nu$, not an offset from the readout carrier, and $g_{\rm TLS}/(2\pi)=v$ as coupling per unit charge:
+\begin{equation}\label{eq:tls}
+ H_{FT}/h=H_F/h+\nu\ket{e_t}\bra{e_t}+v\hat n\,\sigma_x^{(t)},\qquad
+ H_{\rm int}/h=G\hat n(a+a^\dagger).
+\end{equation}
+The TLS is diagonalized jointly with the truncated atom, without an exchange-only approximation. To test normalization, also use $v/|n_{01}|$ as the coefficient if the listed coupling is a ge matrix element, and set $v=0$ for a control.
+
+\begin{data}{Fluxonium inputs. The first five frequencies are in GHz, the last three in MHz. Lifetimes and pulse settings are kept separate from this Hamiltonian.}{tab:fluxin}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ & $E_J$ & $E_C$ & $E_L$ & $G$ & $f_r$ & $\kappa/(2\pi)$ & $\nu$ & $v$\\
+\midrule
+A&2.68&1.09&.32&.203&7.440&.6&411&1.3\\
+B&2.49&1.06&.32&.215&7.047&.6&430.5&1.5\\
+C&2.25&1.08&.32&.250&7.826&1.4&524.5&2.25\\
+\bottomrule
+\end{tabular*}
+\end{data}
+
+\noindent Use 144 oscillator functions, 24 atomic states times the TLS and six cavity states for the weak probe. Comparison to 112 functions, 20 states times the TLS and five cavity states moves $f_{01}^{d},h_r$ by less than .0001 MHz. The three logical frequencies below correspond to the isolated atom, the joint system and the dressed cavity probe.
+
+\begin{data}{Weak probe in MHz. The last column gives ED half spacings for the ge convention and the no-TLS control. The reported numbers are not used to choose the coupling convention.}{tab:fluxweak}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+ & $f_{01}$: atom / TLS / cavity & PT half & ED half / full & Reported & ge / off\\
+\midrule
+A&402.250 / 402.247 / 401.539&.86884&.84421 / 1.68843&.9&.82575 / .84449\\
+B&428.488 / 428.470 / 427.598&1.86494&1.79343 / 3.58686&1.8&1.15544 / 1.76105\\
+C&508.710 / 508.703 / 507.536&.34521&.34419 / .68837&.1&.33790 / .34432\\
+\bottomrule
+\end{tabular*}
+\end{data}
+
+A's dressed 01 is .039 MHz above 401.5 MHz. A and B favor a half-spacing comparison, with residuals $-.05579$ and $-.00657\MHz$. C remains $+.24419\MHz$ high, a factor 3.44, even on that convention. For B the ge normalization alone changes the answer substantially. A local warning, using the unmixed atomic PT half spacing $h_{\rm PT}^{(0)}$, is $|f_{01}+2h_{\rm PT}^{(0)}n-\nu|\le2v|n_{01}|$. Centers and half-widths are $5.034\pm.175$, $.535\pm.101$ and $22.86\pm.93$ photons for A, B and C. This rule does not replace the joint dynamics.
+
+\lead{Phase-preserving TWPA.} Use $\eta_*=\eta/2$ for a traveling-wave parametric amplifier when $\eta$ precedes the added-noise penalty. A calibrated whitened efficiency would enter directly. To ask an information question at $R=3$ and exact reset, conditionally take the reported $\bar n_+^r$ as a common fluence-per-time bound. A single plus-branch setting does not establish this for the other branch. The resulting times are given next, separately from the leakage calculation.
+
+\leaf
+\subsection{Information versus a specified intracavity window}
+\begin{data}{Phase-preserving information roots in $\mu$s for $\eta=.70$ down to .25. The last column uses the reported pull as a half spacing instead of the main calculation.}{tab:twpa}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Device, photons& Listed lengths ($\mu$s)& ED $A_1$ & Reported-pull $A_1$\\
+\midrule
+A, 2.8&5 / 10&.932--2.061&.906--2.023\\
+A, 4.1&5 / 10&.737--1.495&.714--1.462\\
+B, 2.4&10&.814--2.081&.813--2.080\\
+C, .3&10 / 20&12.545--35.046&121.806--341.048\\
+\bottomrule
+\end{tabular*}
+\end{data}
+
+C at $10\us$ fails even the main information bound; $20\us$ depends on efficiency. With the reported pull neither length suffices. Leakage experiments need not be $R=3$ dual-reset measurements.
+
+For a separate coherent test prescribe the field $2G\sqrt n\,\hat n\cos(2\pi f_rt)$ in frequency units. For A use the Cartesian product of photon numbers and durations; their pairing is unspecified. A hard edge means a constant amplitude over the full window. Soft edges use a staircase of complete carrier periods with $\sin^2$ amplitude ramps over the first and last 5\% and a central plateau. These are \emph{intracavity} fields, not finite-drive reset witnesses. Start in the joint eigenstates continuing $\ket{0,g_t}$ and $\ket{1,g_t}$. At switch-off classify eigenstates by dominant bare label. $L_{\rm high}$ counts atom levels $j\ge2$, $L_{\rm joint}$ also counts an unreset defect, each maximized over inputs. The swap $S$ is specifically $1g_t\to0e_t$, a logical loss without high atomic excitation.
+
+\begin{data}{Joint propagation. All probabilities here are \textbf{percent}, not ppm. Gap is the plateau quasienergy separation of the pair selected by maximum combined doublet weight. The last column changes only the TLS convention.}{tab:edges}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Case&$\mu$s&Gap MHz& Hard $L_{\rm high}$&Hard $L_{\rm joint}$&Hard $S$&Soft $L_{\rm joint}$& ge hard $S$\\
+\midrule
+A 2.8&5&4.081&2.851&2.999&.1473&.00214&3.493\\
+A 2.8&10&4.081&6.540&6.591&.0511&.00446&7.706\\
+A 4.1&5&2.038&.996&1.411&.4149&.6108&30.779\\
+A 4.1&10&2.038&3.054&4.195&1.1413&.1360&10.517\\
+B 2.4&10&6.321&16.503&18.615&2.1127&.3196&10.411\\
+C .3&10&15.596&.02231&.02231&$4.37\times10^{-7}$&$<10^{-8}$&.00104\\
+C .3&20&15.596&.04039&.04039&$1.81\times10^{-6}$&$<10^{-8}$&.00088\\
+\bottomrule
+\end{tabular*}
+\end{data}
+
+By cosine symmetry and real symmetric instantaneous Hamiltonians, the second half-period propagator is the transpose of the first. Compute midpoint Strang periods and take the unitary polar factor of $(U_{64}-20U_{128}+64U_{256})/45$, indexed by steps per cycle. Hard windows use integer powers; 24 to 28 levels and doubled steps change probabilities by less than $3\times10^{-5}$. Soft windows interpolate the whole period operator in amplitude at Chebyshev degree 12 and compose in order. Three off-node checks and a 20-level degree-ten comparison give final probability changes below $3\times10^{-6}$. Soft $L_{\rm high}<10^{-8}$ in probability; the remaining joint loss is mainly exchange. With the TLS off, hard $S<10^{-18}$ while high-state loss remains. Tiny numbers are diagnostics, not absolute accuracy guarantees.
+
+\lead{Idle lifetimes are not parallel hazards.} In $ge,ef,gh,ei$ order the three $T_1$ tuples are $(70,25,63,10)$, $(84,14,65,17)$ and $(200,23,227,51)$ $\mu$s. The ge idle losses alone are 6.89/13.31\% for A, 11.22\% for B and 4.88/9.52\% for C in the listed time order. Do not sum the four inverse lifetimes for one initial state. Driven relaxation, TLS baths and photon noise could change both edge results; they are not hardware confidence limits.
+
+\leaf
+\section{Harmonic fits and detuning sign}\label{sec:detune}
+\pred
+\subsection{Willsch: compare complete fits, not a single perturbation}
+For KIT cooldown 2 of Willsch et al.~\cite{willsch}, combine the external and internal linewidths $3.90+.190=4.090\MHz$. A DJJAA amplifier label does not determine the LO mode or the total efficiency. Both Standard and $E_{J4}$ full spacings lie within $-2.6\pm.1\MHz$, while neither half spacing does. Yet the $1\to7;4$ bare detuning changes sign, from $+133.52$ to $-268.55\MHz$. The Standard calculation has a projected crossing at 8.760 photons. A 300 ns pulse at $\eta=.45$ gives about 55.5 ppm of leakage for KS but .146 ppm for K4, even though $A_1$ changes by just .54 ns.
+
+As a lifetime sensitivity check, the generic KIT $T_1=8.7\pm.3\us$ implies a .005 sequential ceiling of just 42.1--45.1 ns, below even the most optimistic information time in Table~\ref{tab:time}. This is not a cooldown-specific lifetime measurement. The generic $T_2^*=12\pm.5\us$ cannot fix the driven bath.
+
+\lead{IBM Hanoi Q0: $\kappa$ is \ngiven.} There is no unique prediction in ns from the IBM inputs alone. In the I4 fit the ratios $(-.141,.083,-.027)$ are not a tiny correction. The $0\to5;3$ bare detuning moves from 53.17 to 913.63 MHz. For the explicit $4.09\MHz$ comparison slice, at 240 ns and $\eta=.45$ the IS and I4 models give 103.5 and .145 ppm. At $\eta=.25$ the witnesses last 340 and 320 ns. Neither is a claim about the actual IBM port. In fact, even at a fixed nonzero $c=|\chi|$, the unknown width cannot be discarded as a small normalization uncertainty. Dropping the positive $\pi^2/T^2$ term in Eq.~\eqref{eq:root} already forces
+\[
+ T\ge\frac{\Rreq^2}{4\eta_* N}\left(\frac1\kappa+\frac{\kappa}{4c^2}\right).
+\]
+This necessary time diverges at either extreme of the linewidth. A bare frequency and a computed pull by themselves therefore provide no finite upper time for all possible ports.
+
+\begin{data}{IBM linewidth sensitivity. Every starred linewidth is borrowed solely for comparison. Entries are $A_1$ in ns from $\eta=.70$ to .25. For other $\kappa>0$, use Eq.~\eqref{eq:root} rather than interpolating these slices.}{tab:ibm}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+$\kappa/(2\pi)$ (MHz)&$.92^*$&$4.09^*$&$7.95^*$\\
+\midrule
+IS&190.6--307.6&113.5--178.8&98.2--169.2\\
+I4&185.9--301.1&110.1--173.1&94.8--161.8\\
+\bottomrule
+\end{tabular*}
+\end{data}
+
+Here $E_C,E_{J1}$ also change between the fits. Neither the KIT nor the IBM contrast identifies the causal effect of changing just $h_2$. The defensible conclusion is that two plausible complete fits can assign very different risks to nominally similar low-power readout configurations.
+
+\subsection{Dumas: an information advantage can reverse}
+D$-$ and D$+$ are the main \textbf{paper simulation settings, not additional physical chips}, of Dumas et al.~\cite{dumas}. The single-cosine model takes $E_C=.220\GHz$, $E_J/E_C=110$ and $g_{01}=.120\GHz$. It gives isolated 6.298088 GHz and anharmonicity $-239.836\MHz$, consistent with the quoted 6.298 GHz and $-240\MHz$. Using $f_{01}-f_r$, the 7.5 and 5.3 GHz resonators give detunings $-1.201912$ and $+.998088\GHz$. The widths are 7.95 and 11.98 MHz: the change is not a pure sign flip. At $\eta=.45$ the larger half-spacing magnitude and wider positive-detuning port decrease $A_1$ from 94.43 to 61.14 ns. The ordering of the leakage-constrained times still depends on charge.
+
+\leaf
+\subsection{A first time on a specified grid}
+Use $n_g=0,.25,.30$ and the same sine-squared family at $\eta=.45$, $R=3$, $N=10$, $U=.25$, $L\le.001$ in 20 ns increments. To rule out a shorter power-limited grid point, exhibit a sampled photon-cap violation; failure of a sufficient upper enclosure alone would not suffice. For each earlier point that passes the power tests, propagate both atomic inputs and test the endpoint leakage separately.
+
+\begin{data}{Dumas simulation settings. First times in ns, with leakage in ppm at the first hit. The D$+$ 120 ns column is instead a probability. Last column: required lifetime for $Q\le.005$ at the D$+$ witness, not a supplied lifetime.}{tab:dumas}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$n_g$ & D$-$ ns / ppm & D$+$ $L(120)$ & D$+$ ns / ppm & $T_+-T_-$ (ns)& $T_{1,\min}$ ($\mu$s)\\
+\midrule
+0&180 / 1.20&.01525&140 / 4.48&$-40$&28.0\\
+.25&180 / 1.20&.85159&280 / 596&$+100$&64.5\\
+.30&180 / 1.20&.04076&160 / 23.3&$-20$&32.1\\
+\bottomrule
+\end{tabular*}
+\end{data}
+
+At .25 the positive-detuning pulse initially gets \emph{worse} on lengthening from 140 to 160 ns. The complete admissible prefix through the first hit is instructive:
+\begin{data}{D$+$ at $n_g=.25$. Maximum leakage probabilities by duration at 192 steps/ns. The 96-step sequence gives the same classifications. Values through 260 ns exceed .001.}{tab:prefix}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+$T$ (ns)&120&140&160&180&200&220&240&260&280\\
+\midrule
+$L$&.8516&.2026&.9743&.4233&.1096&.02542&.00620&.00173&.000596\\
+\bottomrule
+\end{tabular*}
+\end{data}
+
+\noindent The 22-level, 384-step/ns calculation gives .8541 and .000579 at 120 and 280 ns, respectively, compared with the 192-step values in Table~\ref{tab:dumas}. The narrow D$-$ gap at this offset lies outside the photon cap. The D$+$ strong mixing lies within it, but as Table~\ref{tab:cross} shows, a two-state probability there would be poorly supported.
+
+\begin{chart}
+\begin{tikzpicture}[plot]
+\node[panel] at (0,4.62) {A\quad Bista: joint leakage at 10 $\mu$s};
+\node[panel] at (8.05,4.62) {B\quad Dumas: first grid time};
+\draw[guide] (7.63,-.23)--(7.63,4.86);
+\foreach \x/\l in {1.52/.001,2.62/.01,3.72/.1,4.82/1,5.92/10,7.02/100}{
+ \draw[guide] (\x,.62)--(\x,3.68);\node[tick,below] at (\x,.55){\l};}
+\foreach \name/\yy/\soft/\hard in {A 2.8/3.16/2.234/5.721,A 4.1/2.14/3.867/5.505,B 2.4/1.12/4.275/6.217}{
+ \node[anchor=west,inner sep=0pt] at (0,\yy){\name};
+ \draw[slate,line width=.85pt] (\soft,\yy)--(\hard,\yy);
+ \node[dot,fill=teal] at (\soft,\yy) {};\fill[rust] (\hard-.085,\yy-.085) rectangle (\hard+.085,\yy+.085);}
+\node[dot,fill=teal] at (1.93,4.03) {};\node[tick,right] at (2.12,4.03){Soft edge};
+\fill[rust] (4.585,3.945) rectangle (4.755,4.115);\node[tick,right] at (4.87,4.03){Hard edge};
+\node[tick] at (4.27,-.12) {$L_{\rm joint}$ (\%, logarithmic)};
+\foreach \x/\l in {9.34/0,11.24/100,13.14/200,15.04/300}{\draw[guide] (\x,.62)--(\x,3.68);\node[tick,below] at (\x,.55){\l};}
+\foreach \lab/\yy/\tp in {0/3.16/140,.25/2.14/280,.30/1.12/160}{
+ \node[tick,anchor=west] at (7.92,\yy){$n_g=\lab$};
+ \fill[teal] (9.34,\yy+.035) rectangle (12.76,\yy+.245);
+ \fill[rust] (9.34,\yy-.245) rectangle ({9.34+.019*\tp},\yy-.035);
+ \node[tick,right] at (12.82,\yy+.17){180};
+ \node[tick,right] at ({9.4+.019*\tp},\yy-.18){\tp};}
+\fill[teal] (9.34,3.93) rectangle (9.71,4.13);\node[tick,right] at (9.80,4.03){D$-$};
+\fill[rust] (12.08,3.93) rectangle (12.45,4.13);\node[tick,right] at (12.54,4.03){D$+$};
+\node[tick] at (12.19,-.12) {Duration (ns)};
+\end{tikzpicture}
+\captionof{figure}{\textbf{Two consequences of strong driving.} A: Changing the edge at fixed plateau and length changes the joint error; a soft edge can still leave a TLS swap. B: In the paper simulations at $n_g=.25$, the positive-detuning setting first passes at 280 ns rather than 180 ns, despite its lower information floor. Both panels show calculations, not measured time traces.}\label{fig:edges}
+\end{chart}
+
+The 100 ns reversal is a statement about the specified grid and family. It does not order the optimal controls of the two simulation settings. Without independent lifetimes, bath spectra and delivered waveforms it also cannot order any experimental QND fidelities. Together with the fluxonium comparison, it shows why the pulse and the measured event must be specified before comparing a reported leakage threshold to a model.
+
+\leaf
+\section{A blind experimental test}\label{sec:protocol}
+\noindent\textbf{Prospective preregistration protocol; no experiment has been run here.} The first nominal operating point is near X. H and F distinguish mechanisms in simulation; no physical sample need coincide with either numerical root. Before unblinding, freeze the following choices and record which predictions are conditional, which are guaranteed by the target model and which are withheld.
+
+\lead{1. Independent spectroscopy and masking.} For each device log source version, table or figure, identifier, frequency units, coupling convention and uncertainties. Separate measured, derived, assumed and missing inputs. Mask terminal readout outcomes. Use weak-field 01 and 12, sequential lines through level 6, accessible higher levels, Rabi slopes and anticrossings to constrain dipoles and relative signs. Interleave parity records at $n_g=0,.01,.03,.05,.10,.25,.50$. Scan $\pm30\MHz$ about the resonator and plasma features. Do not assess joint reset if defects are unobservable. Retain the full set compatible with independent spectra; never select a member by the target leakage.
+
+\lead{2. Port and lifetime calibration.} At $\bar n\le.1$ measure both conditional poles, external coupling and internal loss. Use $\kappa_{\rm out}$ in the record gain unless collection already enters $\eta$. Target a 250 MHz bandpass, but evaluate $S_P$ from the de-embedded real admittance ratio. Require a lower bound of $100\us$ on $T_P$. Calibrate idle and driven lifetimes separately. Freeze the transfer function, group delay, amplitude limits, compression and sample clock. Determine the sign and magnitude of Kerr independently by Stark and ring-down sweeps, never by readout losses.
+
+\lead{3. Register each receiver and waveform.} Store the dynamic LO phase function, the single fixed JPA angle and the phase-preserving IQ noise covariance as distinct predictions. Use vacuum gain and image-band calibration to decide whether an additional 3 dB applies. Lock I/Q samples, implementation and hashes before randomized release of device codes. The primary requirements for both inputs are
+\[
+ R\ge3,\qquad L\le10^{-3},\qquad Q\le.005,\qquad N\le10,\qquad U\le.25,\qquad |a_s(T)|^2\le.02 .
+\]
+For a quantum-cavity target use its residual photon expectation. Do not switch to a leakage-only outcome. Independently measure residual photons by Ramsey diagnostics. Use repeated readout and multilevel shelving to report leakage, flips, thermal excitation, confusion and unclassified tails separately. Distinguish a design at 3 from one with positive margin. Insufficient SNR is a failure, not a short successful readout.
+
+\lead{4. Issue predictions before observing outcomes.} Propagate joint spectral, receiver and control uncertainties and numerical residuals for each candidate. Use Theorem~\ref{thm:spec} only for a single uncertain shift; cover multiple lines, unknown dipoles and baths jointly or abstain. Test 200--840 ns in 40 ns steps, including all shorter candidates, plus Y at 280 ns, the X double passage and the H/F witnesses as stress cases. Report the first possible and first sure times under optimistic and pessimistic endpoints. Right-censor if none is sure. Disagreement between generators is unresolved unless the registered target model rejects the candidate.
+
+\lead{5. Control false declarations.} Inspect at $5\times10^4$, $2\times10^6$ and $10^7$ shots per state and point. Divide a familywise error budget .05 over all prespecified points, inputs, metrics and looks, splitting two-sided allocations between tails. Invert exact independent binomial tails; give simultaneous intervals to each column of the classification matrix and propagate the worst case. Stop using independent-shot intervals under block dependence or excessive drift. Use simultaneous mean and variance bounds for $R$ only after checking the whitened Gaussian model. Declare success only when every conservative endpoint passes, failure if any optimistic endpoint fails, otherwise undecided. Undecided is not a hit.
+
+Report false-safe counts, censoring conflicts, interval coverage and timing errors on decidable cases. A single simultaneously excluded guaranteed-safe point withdraws that guarantee. Neither dropping devices nor retuning $g,h_k,\eta$ or $K$ after seeing outcomes is permitted.
+
+\leaf
+\section*{Conclusions and reproducibility}
+\markboth{Conclusions and reproducibility}{}
+\noindent The matched spectrum fixes the small-signal separation of the pointers in the synthetic model. It does not fix the amplitude for a path through the upper ladder. At zero offset, parity eliminates many such paths but leaves a nonzero third-order vertex whose detuning can change independently. The weak-drive theorem exploits that fact without a time grid. The finite-time calculation adds a different ingredient: an exclusion uniform over every legal short pulse, together with explicit longer witnesses. The 239 ns example shows exactly which endpoint condition prevents transferring that exclusion to another bandwidth convention.
+
+The distinction between a necessary information time and a feasible QND time matters in both directions. For nominal F\'echant B lifetimes, picoseconds separate some calculated lower and upper limits; approximate experimental inputs cannot resolve that inequality. For Kurilovich, the timing has ample information margin, yet the predicted leakage is two orders of magnitude too small. For Bista, a TLS swap can remain after high atomic excitation has nearly disappeared. The KIT, IBM and Dumas comparisons explain why the sign of a low-power shift is not enough to order leakage-limited pulses.
+
+\lead{Numerical record.} The accompanying deterministic calculation requires only Python, NumPy and SciPy. Run \texttt{python3 -B verify.py} beside the supplied parameter record. The 193 checks cover exact rational minors, pulse constraints, time and parameter defects, independent carrier propagation, Fock spill, spectral cutoffs, receiver conventions and deliberately retained discrepancies. Success means that the calculations and negative controls reproduce, not that the published output probabilities agree. The 2,304-step/ns refinement in Section~\ref{sec:kumiss} is a separate run of the same propagator with the same mean-92 normalization.
+
+\lead{What remains unknown.} We have not bounded floating-point rounding by interval arithmetic, derived the effective quantum generator with a microscopic remainder, inferred missing port spectra, solved the unrestricted waveform optimization, or modeled non-Gaussian output records. A blind test needs the actual waveforms and state-resolved counts. None of these missing steps can be replaced by a match to the observed duration alone.
+
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\bibliographystyle{unsrt}
+{\def\markboth#1#2{}\bibliography{citation}}
+\endgroup
+\end{document}
