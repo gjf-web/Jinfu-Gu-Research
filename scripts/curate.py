@@ -46,7 +46,8 @@ selected={
         'critical-peps':'Sharp bond-dimension dichotomy for periodic critical PEPS under logarithmic area laws: exponential at error 1/L versus polynomial at error 1/sqrt(L).',
         'gibbs-peps-mixtures':'Negative construction showing bounded-strength square-lattice qubit Gibbs states force super-polynomial PEPS bond-dimension growth in side length.',
         'peps-heralded-recovery':'Product lower bound on local Gram matrices controlling boundary influence by site percolation for exact heralded erasure recovery in PEPS.',
-        'effective-interaction-divergence':'Explicit bounded finite-range square-lattice counterexample with divergent unweighted effective-interaction norm along a sequence of temperatures tending to infinity.'
+        'effective-interaction-divergence':'Explicit bounded finite-range square-lattice counterexample with divergent unweighted effective-interaction norm along a sequence of temperatures tending to infinity.',
+        'gkls-tur-rank-dichotomy':'Establishes a rank-weighted port-cycle dichotomy for thermodynamic uncertainty in finite-dimensional paired-jump GKLS transport, proving C_port controls dimension-independent bounds while real nearest-neighbor chains achieve Q = O_A(d^{-4/3} log d) even with C_site <= A, plus global Gibbs- and KMS-preserving nonsecular completions.'
     },
     'Tomography, metrology, self-testing and hypothesis testing':{
         'gaussian-block-threshold':'Exact copy-block threshold k* = 2m - 1 + e and optimal finite-block sample complexity Theta((m^2/eps^2)(1 + m/sqrt(k))) for energy-uniform Gaussian state tomography (no cubic term at k*), plus Theta_{m,k,eps}(log log E) subcritical scaling.',
