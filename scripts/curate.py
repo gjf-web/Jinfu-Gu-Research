@@ -24,7 +24,8 @@ selected={
         'weak-magic-conversion':'Optimal asymptotic conversion rate from weak magic states to fixed pure qubit targets, with CS/CCZ additivity and integer staircase structure.',
         'fermionic-formation':'Determines the exact regularized Gaussian formation rate G(sigma_t) for all thermal fermion pairs 0 < t < 1 via orthogonal complex-structure compression and necessary-and-sufficient boundary conditions.',
         'equipartition-remainder':'Sharp remainder bounds and common-test constructions for quantum equipartition across all scales.',
-        'non-phase-covariant-gaussian-norms':'Resolves ordinary Schatten p-to-q norms and heterogeneous tensor multiplicativity for finite-mode square non-phase-covariant bosonic Gaussian channels.'
+        'non-phase-covariant-gaussian-norms':'Resolves ordinary Schatten p-to-q norms and heterogeneous tensor multiplicativity for finite-mode square non-phase-covariant bosonic Gaussian channels.',
+        'cayley-zero-error-capacity-gaps':'Constructs a connected alternating-group Cayley graph separating Shannon capacity by >256x from Lovasz/Schrijver numbers, clique covers, and all-field fractional Haemers bounds simultaneously, plus all-power Las_l^+/SA_s matching pairs.'
     },
     'Quantum computing, complexity, games and algorithms':{
         'three-player-repetition':'Exponential parallel repetition for connected-support three-player entangled games in commuting-operator and finite-dimensional models.',
