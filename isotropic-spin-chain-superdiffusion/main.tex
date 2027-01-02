@@ -1,0 +1,1119 @@
+\documentclass[11pt,a4paper]{article}
+% The numbering is explicit: a clean first run and the next run have identical output.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{/Title (Superdiffusion lower bounds for isotropic quantum spin chains)
+  /Subject (Current spectra, operator words and spin transport in one dimension)}
+\nofiles
+\usepackage[T1]{fontenc}
+\usepackage[margin=28mm,top=27mm,bottom=28mm,headheight=22pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,enumitem,needspace,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\definecolor{ink}{HTML}{17334E}
+\definecolor{ocean}{HTML}{006D70}
+\definecolor{clay}{HTML}{A14720}
+\definecolor{slate}{HTML}{506172}
+\definecolor{pale}{HTML}{EAF4F3}
+\definecolor{mist}{HTML}{EFF3F7}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{ink}ISOTROPIC QUANTUM SPIN CHAINS}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyfoot[C]{\color{ink}\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink!30}\leaders\hrule height\headrulewidth\hfill}}
+\setlist{leftmargin=1.6em,itemsep=.32em,topsep=.38em}
+\setcounter{secnumdepth}{2}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\jot}{4pt}
+\raggedbottom
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=6000
+\renewcommand{\topfraction}{.94}\renewcommand{\bottomfraction}{.88}
+\renewcommand{\textfraction}{.06}\renewcommand{\floatpagefraction}{.75}
+\newcommand{\bookmark}[2]{\Needspace{7\baselineskip}\pdfdest name{#1} xyz\pdfoutline goto name{#1}{#2}}
+\newcommand{\jump}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]} goto name{#1}{\color{ocean}#2}\pdfendlink}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{\color{ink}#1}\enspace}
+\newcommand{\claim}[1]{\par\medskip\noindent{\sffamily\bfseries\color{ocean}#1}\enspace}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}\newcommand{\Prob}{\mathbb P}
+\newcommand{\id}{\mathbf 1}\newcommand{\ii}{\mathrm i}
+\newcommand{\cH}{\mathcal H}\newcommand{\cL}{\mathcal L}\newcommand{\cE}{\mathcal E}
+\newcommand{\cU}{\mathcal U}\newcommand{\cC}{\mathcal C}\newcommand{\cD}{\mathcal D}
+\newcommand{\Svec}{\mathbf S}\newcommand{\jvec}{\mathbf j}
+\newcommand{\Dbox}{D_{\mathrm{box}}}\newcommand{\Dr}{D_{\mathrm{Drude}}}
+\newcommand{\av}[1]{\langle #1\rangle}\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\op}{\mathrm{op}}\newcommand{\aux}{\mathrm a}
+\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Herm}{Herm}\DeclareMathOperator{\Dom}{Dom}
+\DeclareMathOperator{\End}{End}\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\sinc}{sinc}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\eps}{\varepsilon}
+\newcommand{\SU}{\mathrm{SU}}\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\spin}{S^z}\newcommand{\cur}{j^z}
+\begin{document}
+\thispagestyle{plain}
+\bookmark{overview}{Results and scope}
+\begin{center}
+{\color{ocean}\rule{.16\linewidth}{1.15pt}}\par\vspace{8pt}
+{\fontsize{23}{26}\selectfont\bfseries\color{ink}Superdiffusion lower bounds for\\[3pt] isotropic quantum spin chains\par}
+\vspace{9pt}
+{\large\itshape Operator words, conserved charges and the time dependence of spin spreading\par}
+\end{center}
+\vspace{5pt}
+\begin{quote}\small
+\textbf{Abstract.} We study the unnormalized second spatial moment $V(t)$ of the spin correlation at infinite temperature in one dimension. For the spin-$1/2$ Heisenberg chain we prove $V(T)\ge cT\log T$ at every sufficiently large time. Independently, we prove a $T^{6/5}$ lower bound on the time average, a matching bound on a negative moment of order $5/4$, and a subsequence exponent $3-\sqrt3$. These power bounds hold also for fundamental unitary permutation chains, rational orthogonal vector chains and harmonic Babujian--Takhtajan chains of every spin. The main estimate comes from attaching a spin to the actual boundary of each operator word. An independent derivation controls the momentum dependence of the integrated current. The pointwise logarithm instead comes from closing a family of auxiliary-spin charges on periodic rings. We give a general field-comparison principle and identify obstructions to replacing averages by endpoints or Abel weights by a sharp time cutoff. The arguments use no thermodynamic Bethe ansatz or hydrodynamic closure.
+\end{quote}
+\vspace{3pt}
+\section*{Results and scope}\markboth{Results and scope}{}
+On the infinite line let $S^a=\sigma^a/2$ for the three Pauli matrices and take
+\[
+ H=J\sum_{x\in\Z}\Svec_x\cdot\Svec_{x+1},\qquad
+ V(t)=\sum_{x\in\Z}x^2\av{\spin_x(t)\spin_0}_0 .
+\]
+The subscript $0$ denotes the normalized product trace. We do not divide by the static susceptibility $\chi=1/4$. We use $|J|=1$ as the time unit, retaining $J$ in local identities. For any nonzero $J$, replace $T$ by $|J|T$ in the zero-field moment bounds. Let $K_0$ be the total-current correlation per site, $\mu_0$ its positive frequency measure, and set
+\[
+ a(t)=\sqrt{V(t)},\quad B(T)=\max_{0\le t\le T}a(t),\quad
+ m(T)=\mu_0([-1/T,1/T]),\quad \Dbox(T)=\int_0^T K_0(t)\dd t .
+\]
+The identity making the square root real is proved in (2). Constants in $\lesssim$, $\gtrsim$ and $\asymp$ may depend on the fixed chain and the measured component, not on the large scales. All large-time statements concern real times, not just integers.
+
+\claim{Main theorem B2+ (power bounds).} For the XXX chain, and for every chain and generator specified in the universality theorem below, one has for all sufficiently large $T$
+\[
+ \frac1T\int_0^T V(t)\dd t\gtrsim T^{6/5},\qquad
+ \frac1T\int_T^{2T} V(t)^{-5/4}\dd t\lesssim T^{-3/2},\qquad
+ \int_0^\infty e^{-t/T}K_0(t)\dd t\gtrsim T^{1/5}.
+\]
+On $[T,2T]$ the fraction of times with $V(t)\le\eta T^{6/5}$ is $O(\eta^{5/4})$, uniformly in $\eta>0$. In particular, for every $\eps>0$, the inequality $V(t)\ge t^{6/5-\eps}$ holds on a set of natural density one. Furthermore,
+\[
+ \limsup_{T\to\infty}\frac{V(T)}{T^{3-\sqrt3}}>0,\quad
+ \limsup_{T\to\infty}\frac{\Dbox(T)}{T^{2-\sqrt3}}>0,\quad
+ \limsup_{T\to\infty}T^{\sqrt3-1}m(T)>0 .
+\]
+\noindent If, \emph{in addition}, $B(t)\lesssim t^p$ for $p_2=(3-\sqrt3)/2\le p<3/4$, then (44) gives an all-large-time power bound. This hypothesis is not part of the unconditional conclusions.
+
+\claim{Universality theorem (a single-bond test).} The same B2+ statements hold for each nonzero real generator in the following representations, with the spin in $V$ replaced by that generator. Write $P$ for exchange, $K=\sum_{ij}|ii\rangle\langle jj|$, $\Pi_l$ for the two-spin projection onto spin $l$ and $H_l=\sum_{j=1}^l j^{-1}$, with $H_0=0$.
+\begin{center}\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Representation & Bond & Range & $\kappa$ in (48)\\\midrule
+Fundamental $\SU(N)$ & $P$ & $N\ge2$ & $1$\\
+Spin $s$, Babujian--Takhtajan & $\sum_{l=0}^{2s} H_l\Pi_l$ & $2s\in\Z_{\ge1}$ & $1/2$\\
+Vector $\SO(N)$ & $P-2K/(N-2)$ & $N\ge3$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The constants need not be uniform in $s$ or $N$. Rotation symmetry alone is insufficient for the test. Section 5.6 also gives the boundary of the argument for XXZ chains.
+
+\claim{Theorem A (XXX endpoints and field response).} In the spin-$1/2$ XXX chain,
+\[
+ V(T)\gtrsim T\log T,\qquad m(T)\gtrsim T^{-1},\qquad
+ \Dr(h)\gtrsim h^2\log(1/|h|) .
+\]
+The first two inequalities hold for every sufficiently large $T$, the last for every sufficiently small nonzero real $h$. Here $\Dr(h)=\mu_h(\{0\})$ in the stationary product tilt by $e^{hM}$, $M=\sum_x\spin_x$. The field changes the state, not the dynamics. Theorem A is not needed for B2+.
+
+\claim{Theorem B1 (field comparison).} In a translation-invariant finite-range chain with a conserved on-site $U(1)$ charge as in Section 2,
+\[
+ 1+\frac1T\int_0^T V(t)\dd t\gtrsim T^2\Dr(1/\sqrt T) .
+\]
+This implication needs no auxiliary charges. Applied to Theorem A it recovers an averaged logarithmic enhancement, but it does not recover the endpoint estimate.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,>=Stealth]
+\node[anchor=west,font=\small\bfseries\sffamily,text=ink] at (0,5.55) {Moment growth};
+\node[anchor=west,font=\small\bfseries\sffamily,text=ink] at (9.42,5.55) {Conditional endpoint};
+\draw[ink!25] (9.1,-.12)--(9.1,5.75);
+\foreach \x/\t in {3.34/1,4.48/1.1,5.62/1.2,6.76/1.3}{
+ \draw[ink!13] (\x,.32)--(\x,4.92);
+ \node[below,text=slate] at (\x,.31) {$\t$};}
+\draw[->,slate] (3.1,.32)--(7.65,.32) node[right] {$\gamma$};
+\foreach \y/\x/\lab/\v/\col in {
+ .75/3.34/{Diffusion}/{$1$}/slate,
+ 1.4/3.34/{A: XXX pointwise}/{$T\log T$}/ink,
+ 2.05/4.969/{Coarse, average}/{$8/7$}/slate,
+ 2.70/5.839/{Coarse, limsup}/{$(9-\sqrt{17})/4$}/slate,
+ 3.35/5.62/{Average, density one}/{$6/5$}/ocean,
+ 4.00/6.395/{B2+, limsup}/{$3-\sqrt3\simeq1.268$}/ocean,
+ 4.65/7.14/{KPZ, $z=3/2$ (open)}/{$4/3$}/clay}{
+ \node[anchor=west,text=\col,inner sep=1pt] at (.05,\y) {\lab};
+ \draw[\col!65,line width=.7pt] (3.12,\y)--(\x,\y);
+ \fill[\col] (\x,\y) circle (2pt);
+ \node[right=2.5pt,inner xsep=1.6pt,fill=white,text=\col] at (\x,\y) {\v};}
+\begin{scope}[shift={(10.26,.64)}]
+ \draw[->,slate] (0,-.12)--(0,4.17) node[above] {$\gamma$};
+ \draw[->,slate] (-.06,0)--(4.35,0) node[right] {$p$};
+ \foreach \y/\v in {0/1,1.3/1.1,2.6/1.2,3.9/1.3}{
+  \draw[ink!15] (0,\y)--(4,\y);
+  \node[left=1pt,text=slate] at (0,\y) {$\v$};}
+ \draw[slate,densely dashed] (1.1269,0)--(1.1269,2.6)--(0,2.6);
+ \draw[very thick,ocean] plot[domain=0:4,samples=52] (\x,{13*(1-2*(.6339746+.02900635*\x)/(3-2*(.6339746+.02900635*\x)))});
+ \fill[ocean] (0,3.48334) circle (2pt);
+ \fill[ocean] (1.1269,2.6) circle (2pt);
+ \draw[clay,fill=white,thick] (4,0) circle (2.4pt);
+ \foreach \x/\v in {0/{p_2},1.1269/{2/3},4/{3/4}}{\node[below=2pt,text=slate] at (\x,0) {$\v$};}
+ \node[anchor=east,text=ink,fill=white] at (4.18,3.5) {$2-\dfrac{2p}{3-2p}$};
+ \node[anchor=west,text=ocean] at (1.32,2.75) {$6/5$};
+\end{scope}
+\end{tikzpicture}
+\caption{Exponents $\gamma$ for $V$ on the scale $T^\gamma$. The coarse estimates use (31); the power estimates use (40). Density one at $6/5$ means a loss of arbitrarily small exponent, or the quantitative exceptional-set bound (42c). Right: (44) assumes $B(t)\lesssim t^p$; the open circle marks the excluded threshold.}
+\end{figure}
+
+\lead{Why the exponents differ.} Both power-bound proofs give the same constraint, valid at every large integer length $R$:
+\[
+ 1\lesssim \frac{a(T)\sqrt R}{T}+\frac{B(T)B(R)}{R^{3/2}} .
+\]
+The first term measures the current integrated up to the specified time, while the second measures how far the test vector can drift. Bounding $a(T)$ and $B(R)$ by $B(T)$ for $R\le T$ controls a time average. Retaining $B(R)$ improves the subsequence bound. Retaining $a(T)$ instead controls the duration of low values.
+
+\Needspace{11\baselineskip}
+\lead{What the bounds do not say.} We use superdiffusion here to mean growth beyond the diffusive second-moment scale, in the senses specified above. The bounds alone need not exclude ballistic transport. We do not establish $\Dr(0)=0$ for XXX. If that fact is supplied independently, (1) gives $V(T)=o(T^2)$. Three questions remain open in this analysis:
+\begin{enumerate}[label=\textbf{T\arabic*.}]
+ \item Does $\Dbox(T)\to+\infty$ with an ordinary sharp cutoff? For XXX, (2) and Theorem A force its Ces\`aro mean to diverge and exclude any finite ordinary limit.
+ \item Is there an $\eps>0$ with $V(T)\gtrsim T^{1+\eps}$ for \emph{every} large $T$? A set of density one may miss a prescribed sequence of endpoints.
+ \item Is the dynamical exponent $z=3/2$, and is there Kardar--Parisi--Zhang (KPZ) scaling? We establish neither a matching upper bound nor a scaling function.
+\end{enumerate}
+Even a single-width profile of fixed total weight and finite nonzero central height in rescaled coordinates would give a center of order $t^{-2/3}$ for width $t^{2/3}$, not a lower bound of order $t^{-\gamma}$ with $\gamma<1/2$. A quantum spin correlation need not be nonnegative at each site. We make no substitution of the central value for the spatial moment.
+
+\lead{Context and reading guide.} Ilievski and Prosen [1] studied thermodynamic Drude bounds using almost-conserved quantities. Our comparison uses fixed-time locality and exactly conserved ring operators, with an explicit bound on closing the auxiliary trace. The connection between field curvature and superdiffusion in [2] motivates B1. The comparison across symmetries in [3] motivates the question of which local algebra suffices for a common lower bound. We use none of their model-dependent transport formulas, and make no priority claim. In particular, no Bethe completeness, string hypothesis or generalized hydrodynamic equation enters the proofs.
+
+For the shortest power-bound argument, read \jump{framework}{Section 1}, (6), \jump{bilocal}{Section 4.1}, \jump{attach}{Sections 4.7--4.9} and \jump{frequency}{Section 5.1}. The second proof is in Sections 4.2--4.6. For the logarithm go directly from Section 1 to \jump{lax}{Section 3}. The \jump{bond}{single-bond argument} and the \jump{map}{proof diagram} specify the dependencies of the extensions.
+
+\bookmark{framework}{1. Thermodynamic framework}
+\section{Fixed time before infinite volume}\sectionmark{Thermodynamic framework}
+\subsection{Currents, translation classes and the spectrum}
+Let $\tau_t$ denote Heisenberg evolution, with derivative $\ii[H,\cdot]$, and $\theta_x$ translation to the right by $x$. In the XXX chain,
+\[
+ \jvec_x=J\Svec_x\times\Svec_{x+1},\qquad
+ \dot{\Svec}_x=\jvec_{x-1}-\jvec_x,\qquad I_L=\sum_{x\in\Z/L\Z}\cur_x .
+\]
+These signs follow from $[S^a,S^b]=\ii\epsilon_{abc}S^c$. On a periodic ring put $\rho_h=e^{hM}/Z_h$, $Z_h=(2\cosh(h/2))^L$. Its local restrictions give the same product state on the line. The state is stationary, $\av{\cur_x}_h=0$, and $[M,I_L]=0$.
+
+For local densities $a_*,b_*$ define the sesquilinear form
+\[
+ (a_*,b_*)_{h,k}=\sum_{n\in\Z} e^{\ii kn}\av{a_*^\dagger\theta_n b_*}_{h,c},\qquad -\pi\le k\le\pi ,
+\]
+where $c$ subtracts the product of the means. The form is positive semidefinite: form the centered plane-wave sums with coefficients $e^{\ii kx}$ on a segment, divide their inner product by its length, and let the length increase. Each summand then has weight tending to one apart from its phase, and only overlapping supports contribute. Quotient by null vectors and complete to $\cH_{h,k}$. Set $\cH=\cH_{0,0}$; omitted subscripts denote this fiber. We use a density and its formal translation sum interchangeably at $k=0$, never the norm of an infinite extensive operator. Write $\norm{o}_{2,h}^2=\av{o^\dagger o}_h$ for a local or finite-volume norm, distinct from $\norm{o}_{h,k}^2=(o,o)_{h,k}$.
+
+For an interval of length $m$, at most $2m-1$ translates overlap, so $\norm{o}_{h,k}\le\sqrt{2m-1}\norm{o}_{2,h}$. The localization estimates below allow summable shells in this inequality. Thus stationarity and translation covariance extend $\tau_t$ to an isometric group on each fiber, strongly continuous first on local vectors and then by density. We write $\cL$ for its skew-adjoint generator on $\cH$.
+
+Write $j=\cur_0$ and $K_h^L(t)=L^{-1}\av{I_L(t)I_L}_h$. The spectral measure of the current vector for the self-adjoint generator $-\ii\cL$ at zero field, and its counterpart on $\cH_{h,0}$ at general field, have the following normalizations:
+\begin{equation}\tag{1}
+\begin{aligned}
+ K_h(t)&=\lim_{L\to\infty} K_h^L(t)=\sum_x\av{\cur_x(t)\cur_0}_h
+ =\int_{\R}\cos(t\omega)\dd\mu_h(\omega),\\
+ A_t&=\int_0^t\tau_s j\dd s,\qquad a_h(t)=\norm{A_t}_{h,0},\qquad
+ B_h(T)=\max_{0\le t\le T}a_h(t),\\
+ a_h(t)^2&=2\int_0^t(t-s)K_h(s)\dd s
+ =\int_{\R}\frac{4\sin^2(\omega t/2)}{\omega^2}\dd\mu_h(\omega),\\
+ \Dr(h)&=\mu_h(\{0\})=\lim_{t\to\infty}\frac{a_h(t)^2}{t^2},\qquad
+ a_h(t)^2\ge t^2\Dr(h).
+\end{aligned}
+\end{equation}
+At $\omega=0$ the kernel is defined by continuity. The finite-volume measure is even: in an energy and magnetization basis a nonzero current matrix element connects equal magnetizations, so interchanging the states does not change their weights. This passes to the limit by the correlation identity. The total mass is $K_h(0)=J^2(1-\tanh^2(h/2))/8$, by a two-site trace and vanishing transverse one-point functions. The last line of (1) uses bounded convergence, not a presumption of decay. At zero field write $a=a_0$ and $B=B_0$; in particular $B(T)\le T\norm{j}$.
+
+Put $k_x(t)=\av{\cur_x(t)\cur_0}_0$ and $C(x,t)=\av{\spin_x(t)\spin_0}_0$. Moving one time derivative to the second factor by stationarity gives
+\[
+ \partial_t^2 C(x,t)=k_{x-1}(t)-2k_x(t)+k_{x+1}(t).
+\]
+The second difference of $x^2$ is 2. Also $V(0)=V'(0)=0$ by the product trace and $\Tr([H,\spin_x]\spin_0)=\Tr(H[\spin_x,\spin_0])=0$ in any large box. Hence
+\begin{equation}\tag{2}
+ V(t)=a(t)^2,\qquad V''(t)=2K_0(t),\qquad V'(t)=2\Dbox(t),\qquad
+ \frac1T\int_0^T\Dbox(t)\dd t=\frac{V(T)}{2T} .
+\end{equation}
+In particular $V''(0)=J^2/4$. Nonnegativity comes from the integrated-current norm.
+
+\subsection{Uniform localization and the ring comparison}
+Here are details of the finite-range Lieb--Robinson estimate used throughout. Consider bounded interaction terms $h_X$ of uniformly bounded diameter, with a bounded number meeting each site. Work first in finite volume. For $B_*$ supported on $Y$, let $C_{B_*}(X,t)$ be the supremum of $\norm{[\tau_t A,B_*]}_{\op}/\norm A_{\op}$ over nonzero $A$ supported in $X$. In the derivative of this commutator only bonds $Z$ meeting $X$ enter $[H,A]$. The Jacobi identity splits off the commutator of $[\tau_t A,B_*]$ with $\ii\sum_{Z\cap X\ne\varnothing}\tau_t h_Z$. The corresponding homogeneous evolution is conjugation by a unitary. Variation of constants therefore bounds $C_{B_*}(X,t)$ by
+\[
+ 2\norm{B_*}_{\op}\id_{X\cap Y\ne\varnothing}
+ +2\sum_{Z\cap X\ne\varnothing}\norm{h_Z}_{\op}
+ \int_0^{|t|}C_{B_*}(Z,\operatorname{sgn}(t)s)\dd s .
+\]
+After iteration, paths of $n$ overlapping interactions have total weight at most $C|X|C_1^n$, including the factors of 2. Time ordering supplies $|t|^n/n!$. To meet $Y$ requires $n$ times the range at least $\operatorname{dist}(X,Y)$. Multiplying each term by the exponential of this allowed excess distance bounds the sum by $C|X|\norm{B_*}_{\op}e^{-c(\operatorname{dist}(X,Y)-v|t|)}$. The tail of the iteration vanishes by the same factorial bound. The constants are independent of box and state.
+
+For fixed local $o$, remove the finitely many interactions crossing the two cuts at radius $r$. With $\tau^{\rm cut}$ the resulting dynamics, Duhamel's formula gives
+\[
+ \norm{\tau_t o-\tau_t^{\rm cut} o}_{\op}
+ \le\sum_{Z\ {\rm cut}}\int_0^{|t|}
+ \norm{[h_Z,\tau_{\operatorname{sgn}(t)s}^{\rm cut}o]}_{\op}\dd s
+ \le C_o e^{-c(r-v|t|)} .
+\]
+This proves convergence on the line by comparison to a common interval. A trace-preserving conditional expectation onto that interval gives the same error up to a factor two. Successive differences form local shells whose fiber norms cost at most an extra $C\sqrt{1+r}$ for fixed $o$. The argument also applies to the first two local derivatives. Connected correlations in a product state vanish on disjoint supports, so all the spatial sums and differentiations in (1)--(2), even after multiplication by $x^2$, converge uniformly on compact time intervals.
+
+For distances on the ring greater than $L/4$, localize both currents at radius $\lfloor L/10\rfloor$; the connected term then vanishes. For smaller distances put both currents in the same unwrapped interval, with cuts a fixed fraction of $L$ away. Compare to the line by the preceding bound, summing the remaining line tail geometrically. For $L\ge C_0(1+T)$ with $C_0$ sufficiently large, uniformly in real $h$ and $|t|\le T$,
+\begin{equation}\tag{3}
+\begin{aligned}
+ |K_h^L(t)-K_h(t)|&\le CL e^{-cL},\\
+ \left|\frac1L\left\langle\left(\int_0^t I_L(s)\dd s\right)^2\right\rangle_h-a_h(t)^2\right|
+ &\le CT^2L e^{-cL} .
+\end{aligned}
+\end{equation}
+The second line integrates the first over a square, using stationarity to obtain the difference of the two times. Volume is sent to infinity at fixed time in defining the observables. A later choice $L\asymp T$ uses (3) only as a comparison, not an interchange of long-time and volume limits.
+
+\bookmark{bridge}{2. Symmetry and the field comparison}
+\section{Symmetry and the field comparison}\sectionmark{The field comparison}
+\subsection{What a spin flip can eliminate}
+For even $L$ the multiplicity of spin $S$ is $\binom L{L/2-S}-\binom L{L/2-S-1}$, by subtracting successive weight multiplicities. In a basis $|S,m,\alpha\rangle$ of energy multiplets, $I_L$ is the zero component of a vector. The Wigner--Eckart reduction here uses only multiplicity one in $S\otimes 1$. For the spin-$S$ copy the vector operator is proportional to the spin generators, so the squared zero-component coefficient is $m^2/[S(S+1)]$ for $S>0$. In the top copy of spin $S+1$, lowering the product highest weight $S+1-m$ times gives a squared overlap with $|S,m\rangle\otimes|1,0\rangle$ of
+\[
+ \frac{2\binom{2S}{S-m}}{\binom{2S+2}{S+1-m}}
+ =\frac{(S+1)^2-m^2}{(S+1)(2S+1)} .
+\]
+This follows by expanding the total lowering power and selecting exactly one lowering on the spin-one factor. Subtraction from unity leaves $(S^2-m^2)/[S(2S+1)]$ in the lower copy when present. For $S=0$ only the top copy occurs. Absorb all $m$-independent factors into $R_{S\alpha,S'\beta}$. Then
+\begin{equation}\tag{4}
+\begin{aligned}
+ \dd\mu_h^L&=\frac{1}{L(2\cosh(h/2))^L}
+ \sum_{S,S',\alpha,\beta}|R_{S\alpha,S'\beta}|^2
+ \left(\sum_{|m|\le\min(S,S')}e^{hm}w_{SS'}(m)\right)
+ \delta_{E_{S'\beta}-E_{S\alpha}},\\
+ w_{SS'}(m)&=\begin{cases}
+ m^2&S=S'\ne0,\\
+ \max(S,S')^2-m^2&|S-S'|=1,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\end{aligned}
+\end{equation}
+Here $\delta_x$ denotes unit mass at $x$. The product trace has $\av{S(S+1)}_0=3L/4$, $\av{M^2}_0=L/4$, whereas $\av{M}_h=L\tanh(h/2)/2$. Neither a fixed $m=0$ sector nor a fixed nonzero magnetization density represents the zero-field trace. A rotation by $\pi$ about the $x$ axis makes $I_L$ odd. It kills $\av{I_L Q}_0$ for an even $Q$, but leaves the autocorrelation even and allows overlaps with odd charges such as $MQ$. Nor does $[H,\Svec_{\rm tot}^2]=0$ imply $[I_L,\Svec_{\rm tot}^2]=0$. Formula (4) imposes no useful small-gap bound on the reduced matrix elements. The free XX control in Section 5.6 has the same flip symmetry and a positive zero-field Drude weight.
+
+\subsection{The recursive positive-operator H\"older bound}
+\lead{Range of B1.} Let the local space be finite dimensional, with a translation-invariant finite-range interaction and self-adjoint single-site generator $Q$. Assume $[h_X,\sum_{y\in X}Q_y]=0$. A globally $U(1)$-invariant interaction sum can also be written this way by averaging its terms over the symmetry. Across the cut after $x$ use the local current
+\[
+ j_x=-\ii\sum_{X\text{ crossing }x}\left[h_X,\sum_{y\in X,\ y\le x}Q_y\right].
+\]
+Differences telescope to $\dot Q_x=j_{x-1}-j_x$. These currents preserve total charge and have mean zero in the product tilt, by cyclicity and commutation of the local weight with $h_X$. Their static fiber norms are bounded uniformly in $h$. Thus (1)--(3) hold with centered $Q_x$ in $V$ and $M=\sum Q_x$. No further symmetry is assumed.
+
+Put $R_h(T)=1+B_h(T)^2$. For each fixed $b<\infty$ we claim
+\begin{equation}\tag{5}
+ R_h(T)\le C_b R_0(T)\qquad (T\ge1,\quad |h|\sqrt T\le b).
+\end{equation}
+Take $L=\lceil C_0(1+T)\rceil$. For $X\ge0$, its diagonal block traces in the eigenspaces of $M$ are nonnegative. Cauchy--Schwarz with weights $1,e^{2hm}$ gives
+\[
+ \av X_h\le \frac{\sqrt{Z_0Z_{2h}}}{Z_h}\sqrt{\av X_0\av X_{2h}},\qquad
+ \frac{\sqrt{Z_0Z_{2h}}}{Z_h}\le e^{CLh^2} .
+\]
+The second derivative of the one-site log partition function is a bounded variance. Apply the inequality to $X=\id+L^{-1}(\int_0^t I_L(s)\dd s)^2$ and take the supremum over $0\le t\le T$. By (3) the additive 1 absorbs the comparison errors, giving $R_h(T)\le C_b\sqrt{R_0(T)R_{2h}(T)}$. The cocycle $A_{u+v}=A_u+\tau_u A_v$ gives $a_h(t)\le4a_h(t/4)$. Therefore, with $r_h=R_h/R_0$ and using monotonicity of $R_0$,
+\[
+ r_h(T)\le 4C_b\sqrt{r_{2h}(T/4)} .
+\]
+The rescaling preserves $|h|\sqrt T$. Stop at the first $T/4^n\le1$; the last ratio is bounded by the static norm bound. The sum of exponents of the prefactor is less than two. This proves (5) without paying the cost of a one-step comparison to a highly tilted state.
+
+Choose $s\in[0,T]$ with $a(s)=B(T)$. Since $\norm{A_s-A_t}=a(|s-t|)$, one has $B(T)\le a(t)+a(|t-s|)$. Square, integrate and note that $|t-s|$ has multiplicity at most two. Thus
+\begin{equation}\tag{6}
+ \frac{B(T)^2}{6}\le\frac1T\int_0^T V(t)\dd t\le B(T)^2 .
+\end{equation}
+Now $T^2\Dr(1/\sqrt T)\le R_{1/\sqrt T}(T)\lesssim 1+B(T)^2$. This proves B1. In particular, if $\Dr(h)/h^2\to\infty$ then $T^{-2}\int_0^T V(t)\dd t\to\infty$, which excludes a finite ordinary Green--Kubo limit by (2). This proof supplies no lower bound on the curvature itself.
+
+\bookmark{lax}{3. XXX: auxiliary spins and the pointwise logarithm}
+\section{Route A: the pointwise logarithm on the XXX chain}\sectionmark{XXX: the pointwise logarithm}
+The problem at zero field is parity. We construct even conserved operators $Q_{d,L}$ with a current overlap linear in the field, and turn that slope into a zero-field overlap by multiplying by $M$. A useful family must have both controlled closure on a ring and a manageable Gram matrix across scales. A first-passage calculation supplies both estimates. None of the operators in this section is used in the power-bound proof.
+
+\subsection{An exactly conserved periodic Lax insertion}
+Take an auxiliary spin $s$ of dimension $d=2s+1\ge2$, generators $T_a$, and write
+\[
+ c_s=s(s+1)=(d^2-1)/4,\qquad D=\lambda^2+d^2/4,\qquad B_j=\sum_a\sigma_j^a T_a.
+\]
+The subscript on $B_j$ distinguishes this insertion from the running maximum $B(t)$. For real $\lambda$ define, with an \emph{ordinary} auxiliary trace and $\Herm X=(X+X^\dagger)/2$,
+\begin{equation}\tag{7}
+\begin{aligned}
+ U_j&=\frac{\lambda+\ii(1/2+B_j)}{\lambda+\ii d/2},\qquad
+ t_d=\Tr_{\aux}(U_L\cdots U_1),\\
+ Q_{d,L}&=c_s^{-1/2}\Herm\bigl(\ii D t_d^\dagger\partial_\lambda t_d+sL\,t_d^\dagger t_d\bigr).
+\end{aligned}
+\end{equation}
+The Pauli product and $[T_a,T_b]=\ii\epsilon_{abc}T_c$ give $B_j^2=c_s-B_j$, so $(1/2+B_j)^2=d^2/4$ and $U_j$ is unitary. Differentiating gives $\ii D U_j^\dagger U_j'+s=B_j$. There is a compensation $s$ for \emph{each} derivative insertion, explaining $sL$ in (7).
+
+For the physical transposition $P_{12}=(1+\boldsymbol\sigma_1\cdot\boldsymbol\sigma_2)/2$ the local relation is
+\begin{equation}\tag{8}
+ \ii[P_{12},U_2U_1]=U_2'U_1-U_2U_1' .
+\end{equation}
+Indeed for $L_j=\lambda+\ii(1/2+B_j)$ the terms linear in $B_1+B_2$ commute with exchange, and $\ii[P_{12},L_2L_1]=\ii[B_2,B_1]P_{12}=\ii(B_1-B_2)=L_1-L_2$, by the Pauli multiplication rule. Derivatives of the scalar denominator cancel. Since $H$ equals $J\sum P_{x,x+1}/2$ plus a constant, summing (8) telescopes after the auxiliary trace; a cyclic shift across the cut is allowed because entries at distinct physical sites commute. Thus $[H,t_d]=[H,t_d']=0$. Joint spin invariance and the auxiliary trace give $[\Svec_{\rm tot},Q_{d,L}]=0$. In particular $Q_{d,L}$ and $MQ_{d,L}$ are Hermitian and exactly conserved. We never identify the adjoint of a transfer matrix with an inverse.
+
+\subsection{A rank process for squared norms}
+Let $\cE=\End(\C^d)$ with inner product from $\tr_{\aux}=\Tr_{\aux}/d$. At each step use the normalized physical trace and expand
+\[
+ \cU_j(X)=U_j^\dagger XU_j=\sum_{a=0}^3\sigma_j^a E_a(X),\qquad \sigma^0=\id .
+\]
+This is an isometry into the tensor product, fixing the auxiliary identity. On $\cE$ put $L_aX=T_aX$, $R_aX=XT_a$, $A_a=L_a-R_a$, $N_a=L_a+R_a$, $\cC=\sum_a A_a^2$. In this subsection $A_a$ is an auxiliary operator, not a time integral. Direct expansion gives
+\begin{equation}\tag{9}
+ E_0=1-\frac{\cC}{2D},\qquad
+ D E_a=-\ii\lambda A_a+\frac{N_a}{2}-\frac{[\cC,N_a]}4\quad (1\le a\le3).
+\end{equation}
+For the scalar use $\sum L_aR_a=c_s-\cC/2$; for the vector the product of the two Pauli terms contributes $\ii\sum_{ij}\epsilon_{ija}L_iR_j=-[\cC,N_a]/4$.
+
+The conjugation representation on $\cE$ contains ranks $\ell=0,\ldots,d-1$ once each, with projections $P_\ell$ and Casimir $\ell(\ell+1)$. For each output rank, $\sum_{a=0}^3 E_a^\dagger P_{\ell'}E_a$ is invariant, hence scalar on each input rank and zero between distinct ranks. This is why different inputs do not interfere in the squared mass of an output rank, even with spectator tensor factors. The masses evolve by a stochastic matrix, a bookkeeping device for Hilbert--Schmidt norms only.
+
+The vector $N$ connects rank $\ell$ only to ranks $\ell$ and $\ell\pm1$. Within a positive rank its vector part would be proportional to $A$, by multiplicity one; $\sum A_aN_a=0$ forces the coefficient to vanish. The rank-zero diagonal also vanishes. For a unit vector $X$ of rank $\ell$ set $k_\ell^\pm=\sum_a\norm{P_{\ell\pm1}N_a X}^2$. Since $\sum N_a^2=4c_s-\cC$ and the $N_a$ are self-adjoint,
+\[
+ k_\ell^-+k_\ell^+=4c_s-\ell(\ell+1),\qquad
+ (2\ell+1)k_\ell^+=(2\ell+3)k_{\ell+1}^- .
+\]
+The second identity traces the same rectangular block in the two orders. Starting at $k_0^-=0$ gives
+\[
+ k_\ell^-=\frac{\ell(d^2-\ell^2)}{2\ell+1},\qquad
+ k_\ell^+=\frac{(\ell+1)(d^2-(\ell+1)^2)}{2\ell+1} .
+\]
+In (9) the downward and upward coefficients of $N$ are $(\ell+1)/(2D)$ and $-\ell/(2D)$ respectively. Consequently the transition probabilities are
+\begin{equation}\tag{10}
+ p_\ell^-=\frac{(\ell+1)^2\ell(d^2-\ell^2)}{4D^2(2\ell+1)},\quad
+ p_\ell^+=\frac{\ell^2(\ell+1)(d^2-(\ell+1)^2)}{4D^2(2\ell+1)},\quad
+ p_\ell^0=1-p_\ell^--p_\ell^+ .
+\end{equation}
+State 0 is absorbing. Every positive rank has a path down, so the first hitting time $\eta$ of 0 has finite mean for each fixed $d,\lambda$ (restart in blocks of $d$ steps). Its means solve $m_0=0$ and $p_\ell^-(m_\ell-m_{\ell-1})-p_\ell^+(m_{\ell+1}-m_\ell)=1$, omitting the upward term at the top. Substitution, or backward solution for the increments, yields
+\begin{equation}\tag{11}
+ \E_\ell\eta=\frac{4D^2}{d^2}\sum_{j=1}^\ell\frac1j .
+\end{equation}
+Henceforth our main choice is $\lambda=d/2$, so $D=d^2/2$ and $\E_1\eta=d^2$. The worst mean is at most $d^2(1+\log d)$. Markov's inequality on blocks of twice this length rounded up, restarted conditionally on survival, gives
+\begin{equation}\tag{12}
+ \delta_d(n):=\max_\ell\Prob_\ell(\eta>n)^{1/2}
+ \le C\exp\!\left(-\frac{cn}{d^2(1+\log d)}\right).
+\end{equation}
+
+\subsection{Opening the trace and bounding winding terms}
+Start at a right endpoint $j$ and trace the auxiliary output after $n$ steps to the left:
+\begin{equation}\tag{13}
+ q_{d,j}^{[n]}=\tr_{\aux}\cU_{j-n}\cdots\cU_{j-1}(B_j/\sqrt{c_s}) .
+\end{equation}
+These are Hermitian, rotationally scalar and traceless, with a nonidentity letter at $j$. Unitarity and the two eigenvalues $s,-s-1$ of $B_j$ give $\norm{q_{d,j}^{[n]}}_{\op}\le(s+1)/\sqrt{c_s}\le\sqrt3$. Since $\tr_{\aux}E_0=\tr_{\aux}$, tracing out the new physical site recovers the preceding term. Once an auxiliary scalar is reached only identities can be added. In the increment at step $r$, the leftmost nonidentity is therefore exactly at $j-r$. The initial vector, including its output at $j$, is a unit vector of rank one. Orthogonality and (10) yield
+\begin{equation}\tag{14}
+ \norm{q_{d,j}^{[n]}}_{2,0}^2=\Prob_1(\eta\le n),\qquad
+ \norm{q_{d,j}^{[r]}-q_{d,j}^{[r-1]}}_{2,0}^2=\Prob_1(\eta=r).
+\end{equation}
+There is a trace two-norm limit $q_{d,j}$. Distinct right endpoints are orthogonal, so the per-site norm of its density is one. The exponential tail here is in trace two-norm, not asserted in operator norm.
+
+For the ring, combine the derivative at $j$ in (7) with its share of the compensation before taking the Hermitian part. The result is an ordinary matrix trace over the $d^2$-dimensional space $\cE$:
+\begin{equation}\tag{15}
+ \Tr_{\cE}\big(\cU_{j+1}\cdots\cU_{j-1}F_j\big),\qquad
+ F_j(X)=\cU_j(X)B_j/\sqrt{c_s} .
+\end{equation}
+The indices of the $\cU$ factors are written from left to right in increasing order modulo $L$. The maps act from right to left: after $F_j$ the sites are visited in \emph{decreasing} order, starting with $j-1$. This trace is not normalized. Indeed $X\mapsto AXB$ has matrix trace $\Tr A\Tr B$; expand in physical entries, commuting distinct sites and preserving the same-site order $U_j^\dagger XU_j'$. The insertion identity after (7) gives exactly (15).
+
+Take an orthonormal basis $\id,e_1,\ldots,e_{d^2-1}$ for the normalized auxiliary inner product. The first diagonal element of (15) is $q_{d,j}^{[L-1]}$. For all the others $\norm{F_j(e_b)}_{2,0}\le\sqrt3$ in the joint normalized norm. A return to $e_b$ requires positive rank after $L-1$ more steps. By (10) the positive-rank norm is at most $\sqrt3\,\delta_d(L-1)$, since already emitted letters are spectators. The Hermitian part contracts the trace two-norm and fixes the open term. Summing diagonal errors, using (14) for the truncation and then summing over sites gives for $0\le n<L$
+\begin{equation}\tag{16}
+ \left\|Q_{d,L}-\sum_j q_{d,j}^{[n]}\right\|_{2,0}
+ \le CL\big[d^2\delta_d(L-1)+\delta_d(n)\big].
+\end{equation}
+For $n=L-1$ the second term can be omitted. For $d\le L^{1/16}$ and $n=\lfloor L^{1/4}\rfloor$ the bound is smaller than every inverse power of $L$, uniformly. It remains so after polynomial losses. No gap estimate for a mixed auxiliary-spin transfer matrix is needed.
+
+\subsection{A Gram estimate and a common field slope}
+Let $G_{de}=\av{q_{d,0}^\dagger q_{e,0}}_0$, the limiting same-endpoint trace, equivalently the per-site inner product. Its diagonal is one. Suppose $d\le e$. Split the orthogonal increments of (14) at $r=de$, and use Cauchy--Schwarz on each side:
+\begin{equation}\tag{17}
+ |G_{de}|\le\sqrt{\Prob_1^{(e)}(\eta\le de)}+\sqrt{\Prob_1^{(d)}(\eta>de)}
+ \le (2/\sqrt3+1)\sqrt{d/e} .
+\end{equation}
+The first probability is at most $de$ times $p_1^-=4(e^2-1)/(3e^4)$, since absorption must use that edge. The second is at most $d/e$ by (11). Absolute row sums on $d=2,4,8,\ldots$ are bounded by a geometric series. Thus a sum of $N$ such densities costs at most $CN$ in squared norm, without orthogonality or inversion of an infinite matrix.
+
+Define the slope $b_d=\lim_{L\to\infty}L^{-1}\av{I_L M Q_{d,L}}_0$. The finite-volume expression is the derivative at $h=0$ of $L^{-1}\av{I_L Q_{d,L}}_h$. We calculate it by opening the charge. For the moment allow general real $\lambda$, and put $p=1-1/D$. Formula (9) gives
+\[
+ E_0(T_b)=pT_b,\qquad P_1E_a(T_b)=(\lambda/D)\sum_c\epsilon_{abc}T_c,\qquad
+ \tr_{\aux} E_a(T_b)=\frac{2c_s}{3D}\delta_{ab} .
+\]
+Read a three-letter Pauli word from left to right, with labels $a,b,c$ and a total of $g$ intervening identities. The rightmost letter fixes the endpoint, the middle letter must retain rank one (rank two could not reach zero at the last letter), and the leftmost removes it. The coefficient is
+\begin{equation}\tag{18}
+ \frac{2\sqrt{c_s}\lambda}{3D^2}\epsilon_{abc}\,p^g .
+\end{equation}
+On the current bond $(\spin_x+\spin_{x+1})\cur_x=0$. The extra $\spin$ can be to the left or to the right, with the same cyclic sign. Each side has two transverse terms of magnitude $|J|/4$, and the magnetization supplies $1/2$. Summing $\sum_{g\ge0}p^g=D$ gives
+\begin{equation}\tag{19}
+ b_d=\frac{J\sqrt{c_s}\lambda}{3D}=\frac{J\sqrt{c_s}}{3d}\quad\text{at }\lambda=d/2 .
+\end{equation}
+For truncation at $n\ge2$ multiply by $1-p^{n-1}$. The ring limit follows from (16), with (11) supplying the corresponding decay scale at other fixed $\lambda$. For the chosen parameters all slopes have one sign and are uniformly separated from zero. At $\lambda=0$ this channel vanishes. It is the slope of the \emph{overlap}, not a first derivative of an even Drude weight, that enters the projection.
+
+\subsection{Quadratic dressing and the all-time endpoint estimate}
+Take $n=\lfloor L^{1/4}\rfloor$ and $\cD_L=\{2^k:k\ge1,\ 2^k\le L^{1/16}\}$. Write $N=|\cD_L|\asymp\log L$ and $Q=\sum_{d\in\cD_L}Q_{d,L}$. The bounds (16), (19) show that
+\begin{equation}\tag{20}
+ |\av{I_L M Q}_0|\ge c LN .
+\end{equation}
+The operator norm of $M$ would lose a power of $L$ in the denominator. Instead, for each $d,e$ replace both charges by their truncated sums and expand the four labeled factors
+\[
+ \spin_x,\quad \spin_y,\quad q_{d,j}^{[n]},\quad q_{e,k}^{[n]} .
+\]
+The replacements in the quadratic form cost $O(L^{-m})$ for every fixed $m$, by (16), Cauchy--Schwarz, $\norm M_{\op}\le L/2$ and the $O(L)$ norm of the truncated sums. Join labels with intersecting supports. Isolated vertices give zero, and a magnetization paired to a scalar charge gives zero by a spin flip. Subtract the product of the magnetization pair trace and the charge pair trace for \emph{all} positions. On every disconnected graph the difference vanishes. There are at most $CL(n+1)^3$ connected configurations: locate one label and follow a spanning tree, with $O(n+1)$ choices per new label. Each difference is bounded by a constant by (13). For $L>4(n+1)$ overlapping pairs unwrap on the line, and different right endpoints are orthogonal. The full subtracted pairing is therefore $\chi L^2$ times the truncated Gram entry. Its tail is controlled by (12), giving
+\begin{equation}\tag{21}
+ \av{M^2Q_{d,L}Q_{e,L}}_0=\chi L^2G_{de}+O\big(L(n+1)^3\big)+O(L^{-m}) .
+\end{equation}
+Sum using (17). Since $N^2 L(n+1)^3=o(L^2N)$, the result is $\av{(MQ)^2}_0\le CL^2N$. Conservation of $MQ$ now gives, at \emph{every} time, the Cauchy projection
+\begin{equation}\tag{22}
+ \frac1L\left\|\int_0^T I_L(t)\dd t\right\|_{2,0}^2
+ \ge\frac{T^2}{L}\frac{|\av{I_L M Q}_0|^2}{\av{(MQ)^2}_0}
+ \ge c\frac{T^2\log L}{L} .
+\end{equation}
+Only now take $L=\lceil C_0(1+T)\rceil$. By (3), $V(T)\ge cT\log T$ for all large $T$. The positive quantity projected here is the squared norm of an integral, not the signed integral of a one-sided correlation. The static version of this projection will yield (45).
+
+\subsection{Small fields: uniform control before projection}
+Fix a small nonzero $h$, let $X=|h|^{-1}$, choose dyadic $d\le X^{1/16}$ and $n=\lfloor X^{1/4}\rfloor$. In this paragraph the ring tends to infinity with $h$ \emph{fixed}. A local operator on $r$ sites satisfies $\norm O_{2,h}\le e^{|h|r/2}\norm O_{2,0}$ by bounding the density ratio. Use this with $r=L$ only for the winding error, and with the actual support length for each open increment. Indeed, let $\mathring O=O-\av O_h$ and $\gamma_d=c/[d^2(1+\log d)]$ with $c$ decreased if needed. For any cutoff $l$,
+\[
+ \limsup_{L\to\infty}\frac1{\sqrt L}
+ \left\|\mathring Q_{d,L}-\sum_{j=1}^L\mathring q_{d,j}^{[l]}\right\|_{2,h}
+ \le C\sum_{r>l}\sqrt{r+1}\,e^{|h|(r+1)/2-\gamma_d(r-1)}=:e_d(l).
+\]
+To see this, first use (16) up to $L-1$ without its second term. After multiplying the winding bound by $e^{|h|L/2}/\sqrt L$ it tends to zero since $|h|=o(\gamma_d)$ uniformly in our range as $X$ grows. Then apply (14) increment by increment. A centered translation sum divided by $\sqrt L$ costs at most $C\sqrt{r+1}$ times the local two-norm, also for long supports on the ring since the number of overlaps is at most $\min(L,2r+1)$. This proves the bound.
+
+The same series bounds the distance in $\cH_{h,0}$ between any two open truncations beyond $l$. At fixed cutoff all ring inner products per site eventually equal those on the line. Thus the centered ring inner products converge to the connected open ones: for instance the limsup error in $L^{-1}\av{I_L\mathring Q_{d,L}}_h$ relative to $(j,q_d^{[l]})_{h,0}$ is at most $\sqrt{K_h(0)}e_d(l)$, and two applications of Cauchy--Schwarz treat the Gram matrix. Only at $l=n$ do we use $e_d(n)=O(X^{-m})$ for every fixed $m$, since $n\gamma_d\gtrsim X^{1/8}/(1+\log X)$.
+
+For bounded operators on $O(n)$ sites the first and second field derivatives of their expectations cost at most $Cn$ and $Cn^2$ times their operator norm, by differentiating the product state. Only $O(n)$ relative translates overlap after truncation. Taylor expansion, (13), (17)--(19) and centering give uniformly
+\begin{equation}\tag{23}
+\begin{aligned}
+ (j,q_d)_{h,0}&=h b_d+O(h^2n^3)+O(X^{-m}),\\
+ (q_d,q_e)_{h,0}&=G_{de}+O(|h|n^2)+O(X^{-m}).
+\end{aligned}
+\end{equation}
+Here $q_d$ denotes the density with right endpoint 0. The first error is $o(|h|)$, the second is $o(1/\log X)$. Use a Mazur projection of the integrated ring current onto the sum of the centered conserved charges. In the volume limit the absolute overlap per site with the current is at least $c|h|N$ and the variance per site at most $CN$, now with $N\asymp\log X$. Passing to the line for each fixed observation time by (3) and only then taking the time limit in (1) gives
+\begin{equation}\tag{24}
+ \boxed{\Dr(h)\ge c h^2\log(1/|h|)\qquad(0<|h|\le h_0<1).}
+\end{equation}
+This lower bound is neither a claim of exact asymptotics nor one of twice differentiability. The auxiliary cutoff depends on the field; no infinite-spin and zero-field limits have been exchanged.
+
+\subsection{A finite-field single-charge formula}
+For an independent check at fixed finite $d,\lambda,h$, omit the division by $\sqrt{c_s}$ in the insertion. This changes neither a one-vector projection ratio nor the conclusions above. Put $r=e^h$, $u=(r-1)/(r+1)$, $m_k=k-s$ and $\pi_k=r^k/\sum_{l=0}^{d-1}r^l$. The one-step physical average $PX=\tr_{\rm phys,h}U^\dagger XU$ preserves auxiliary diagonals. In the spin weight basis the off-diagonal amplitudes of $B$ are the ladder coefficients of $T_\pm$. Squaring them and averaging the physical input gives
+\[
+ P_{k,k+1}=\frac{r(d-1-k)(k+1)}{(1+r)D},\qquad
+ P_{k,k-1}=\frac{k(d-k)}{(1+r)D},\qquad
+ P_{kk}=1-P_{k,k+1}-P_{k,k-1} .
+\]
+This finite birth-and-death kernel has detailed balance for $\pi$, is irreducible and has a self-loop at an endpoint.
+
+\lead{Why one auxiliary copy suffices.} The product weight $W=\pi\otimes\rho_{h,1}$ commutes with $U$ and $B$ by conservation of joint magnetization. Thus $\cU$ is an isometry also in the weighted norm and auxiliary scalars stay scalar. The orthogonal remainder after projecting onto scalars contracts strictly in some fixed number of steps. Otherwise, by finite-dimensional compactness and monotonicity of the remainder norm there is a unit input $X$ with no scalar output at any length. For every physical Pauli word $w$ this implies $\tr_\pi E_w X=0$, with $E_w$ the ordered product of (9); vanishing is independent of the chosen physical basis. Append arbitrarily many identities on the left. Since $0<\ell(\ell+1)<4D$ on positive ranks, $E_0^n\to\id\tr_{\aux}$. We would have $\tr_{\aux} E_w X=0$ for every word, contradicting eventual absorption in (10). Restarting the strict contraction, also with spectator output factors, proves exponential decay for these fixed parameters.
+
+In (15) we may use a weighted orthonormal basis beginning with $\id$. The sum of the other diagonal terms is exponentially small in $L$ per insertion. The map $F_j$ is bounded at fixed parameters and intertwines joint rotations about $z$: on the joint space $F_j(WX)=WF_j(X)$ and $F_j(XW)=F_j(X)W$. Its scalar input, the subsequent neutral insertion and the closed diagonal \emph{sum} commute with the corresponding product weights. On such neutral operators the norms of $X$ and $X^\dagger$ coincide by cyclicity, so Hermitian projection after summation is contractive. We need not assert contractivity on an individual nonneutral output. Replacing the open auxiliary boundary by $\tr_\pi$ is legitimate because both trace functionals agree on scalars and their difference is bounded on the exponentially small remainder. The shell cost $O(\sqrt{n+1})$ remains summable.
+
+Extend two insertions to a common left endpoint before taking either auxiliary trace. Their common conjugations cancel in the joint product trace, which they preserve. The weighted scalar projections approximate both full outputs in two-norm, so Cauchy--Schwarz identifies the limiting product trace with the physical inner product of the projected outputs. At separation $l\ge1$ the far physical average gives $u m$, intermediate sites give $P^{l-1}$, and $[U,B]=0$ at the near insertion allows its conjugation to cancel under the trace. Its average is again $u m$. The connected trace is therefore $u^2\av{\wt m,P^{l-1}\wt m}_\pi$, with $\wt m=m-\pi m$ and $\av{f,g}_\pi=\sum_k\pi_k\overline{f_k}g_k$.
+
+Write $b=u\pi m$ and solve $(1-P)g=\wt m$, up to a constant. The kernel converges geometrically on centered functions by finite reversible irreducibility and aperiodicity. Using $B^2=c_s-B$ at separation zero and summing both directions yields the variance per site $K_Q$. For the overlap $b_Q$, insertions left of the second current site vanish by a transverse trace, the nearest gives the first term below, and all more distant sites sum to the Poisson solution. Constants are killed by the current trace. Explicitly,
+\begin{equation}\tag{25}
+\begin{aligned}
+ K_Q&=c_s-b-b^2+2u^2\av{\wt m,g}_\pi,\\
+ b_Q&=\av{j^z_{12} U_1^\dagger B_2 U_1}_{\pi,h,h}
+ +u\av{j^z_{12} U_1^\dagger U_2^\dagger g U_2 U_1}_{\pi,h,h} .
+\end{aligned}
+\end{equation}
+Here $j^z_{12}$ is the current on the pair and $g$ acts diagonally on the auxiliary spin. In particular $M_d(h)=|b_Q|^2/K_Q$ has $M_d(h)/h^2\to J^2(d^2-1)/(36d^2)$ for fixed $d$ at $\lambda=d/2$ by (19). One cannot sum the single-charge ratios without controlling correlations.
+
+For $d=2,\lambda=1$ one has $B_i=P_{\aux i}-1/2$, $U_i=(1+\ii P_{\aux i})/(1+\ii)$, $P\wt m=\wt m/2$, $g=2\wt m$, $b=u^2/2$ and $\av{\wt m,\wt m}_\pi=(1-u^2)/4$. Expanding the swaps, only the two opposite-spin current entries contribute; the two terms in $b_Q$ each give $Ju(1-u^2)/8$. Thus
+\[
+ K_Q=\frac{(1-u^2)(3+5u^2)}4,\qquad
+ M_2(h)=\frac{J^2u^2(1-u^2)}{4(3+5u^2)}>0\qquad(0<|h|<\infty).
+\]
+This also permits a smaller constant in (24) away from zero on any fixed compact subinterval of $0<|h|<1$.
+
+\bookmark{bilocal}{4. The bilocal charge and two power-bound proofs}
+\section{Two proofs of the power bounds}\sectionmark{The bilocal charge}
+The key is to construct, in the zero-field translation space, a vector with nonvanishing current overlap, norm $O(\sqrt R)$ and derivative norm $O(B(R)R^{-3/2})$. We give two constructions. The \emph{primary proof} in Section 4.7 attaches a spin beyond a word's actual support. It proceeds directly from Section 4.1, without a Fourier estimate, a short-time average of a product, or a separation hypothesis. The \emph{second proof} in Sections 4.2--4.6 averages an ordinary bilocal operator. We develop it in stages to isolate the cost of treating the two moving ends separately. The two proofs join only at the common estimate in Section 4.8. Neither uses Section 3 or a field tilt.
+
+\subsection{The contact term and the operator-word space}
+Choose a smooth real function $0\le f\le1$ equal to 1 on $[0,1]$ and 0 on $[2,\infty)$. Write $f_r=f(r/R)$ for a large positive integer $R$. At zero momentum, consider the following tapered version of the bilocal Yangian spin sum. We do not assume that the truncated sum is conserved:
+\begin{equation}\tag{26}
+ Y_R=\sum_x\sum_{r\ge1}f_r(\Svec_x\times\Svec_{x+r})^z,\qquad
+ \norm{Y_R}^2=\frac18\sum_{r\ge1}f_r^2\le CR,\qquad (j,Y_R)=J/8 .
+\end{equation}
+These identities follow by orthogonality of Pauli words. Apply the continuity equation at the two ends. A current on the left can come from the incoming bond with weight $f_{r-1}$ or from the outgoing bond with weight $-f_r$; at the right end the weights are $f_{r+1},-f_r$. The exceptional adjacent-bond derivative is
+\[
+ (\Svec_x\times\jvec_x-\jvec_x\times\Svec_{x+1})^z
+ =\ii[J\Svec_x\cdot\Svec_{x+1},(\Svec_x\times\Svec_{x+1})^z]
+ =\frac J2(\spin_x-\spin_{x+1}).
+\]
+For the last equality use $\Svec_x\cdot\Svec_{x+1}=P/2-1/4$ and $P^2=1$. This term is not zero on the bond, but its translation sum is zero in $\cH$. The exact remainder is
+\begin{equation}\tag{27}
+\begin{aligned}
+ \cL Y_R={}&\sum_x\sum_{r\ge2}(f_{r-1}-f_r)(\jvec_x\times\Svec_{x+r})^z\\
+ &+\sum_x\sum_{r\ge1}(f_{r+1}-f_r)(\Svec_x\times\jvec_{x+r})^z .
+\end{aligned}
+\end{equation}
+Put $w_q=f_q-f_{q+1}$ for $q\ge1$, extended by zero elsewhere. Its support is contained in $[R,2R-1]$. With $\nabla$ a one-step difference, smoothness gives $\norm{w}_1\le C$ and $\norm{\nabla^l w}_2\le C_l R^{-1/2-l}$ for $l=0,1,2$, by pointwise differences and counting sites. Signs and shifts of this weight satisfy the same bounds.
+
+\lead{Anchored words.} At each site choose an orthonormal matrix basis for normalized trace consisting of $\id$ and traceless letters. A word is a nonempty finite set of nonidentity letters on the line, with identities elsewhere; gaps are allowed. At zero field the words with their leftmost letter at 0 form an orthonormal basis in each $\cH_{0,k}$. Indeed a nonzero trace pairing requires exact matching under a unique relative translation. Translating a representative by $x$ multiplies it by $e^{-\ii kx}$ in our convention. All fibers thus identify isometrically with one coefficient $\ell^2$ space. The rightmost letter can instead be used as anchor if that convention is kept fixed. For nearest-neighbor Hamiltonians the derivative of a word moves its anchor by at most one site. A commutator on a pair cannot erase both letters and leave the identity on that pair, because its two-site trace is zero. This observation applies even if the next occupied site is arbitrarily far away.
+
+\lead{A common core.} The finite span of words is a core for each generator $\cL(k)$, where $\cL(0)=\cL$. The local integral equation with derivative $\ii[H,o]$ holds in the fiber by the shells of Section 1.2, so local vectors belong to the domain. For fixed $t$ expand $\tau_t o$ as successive local conditional-expectation differences. The fiber norm of the derivative of a shell of radius $l$ is at most $C_o(1+l)^{3/2}$ times its operator norm: there are $O(1+l)$ intersecting bonds and the overlap bound costs $O(\sqrt{1+l})$. Exponential tails give graph-norm convergence by closedness of the generator. Hence all time translates of local vectors are in the graph closure of the finite span. For local $o$ the resolvent
+\[
+ (1-\cL(k))^{-1}o=\int_0^\infty e^{-t}\tau_t o\dd t
+\]
+is approximable by graph-norm Riemann sums of these translates, since the translated derivative has constant norm. The resolvent maps a dense set onto a graph-dense subset of the domain, proving the assertion. In particular, identities proved on finite words with bounded error operators will extend to the full domain.
+
+\lead{A weak endpoint needed later.} For $|s|\le\epsilon_0R$ with fixed small $\epsilon_0>0$, differentiate $(j,\tau_sY_R)$ and move the evolution onto $j$ at time $-s$. In (27) the two ends are centered and separated by $R-O(1)$. Truncating the evolved current at radius $R/8$ leaves one end untouched in every translate, giving zero by trace factorization. The shell error is exponentially small by Section 1.2, even after the sum over translates, weights and the time integral. Thus $(j,\tau_sY_R)=J/8+O(e^{-cR})$ on this window, in either time direction. For $R=\lceil C(1+t)\rceil$ with $C$ large, integrate $(\tau_s j,Y_R)$ from 0 to $t$ and divide by $\norm{Y_R}$. This proves $a(t)\gtrsim\sqrt t$ for large $t$ without Theorem A. It uses only the separation in the \emph{derivative} of the original charge.
+
+\subsection{Second proof: a short average and separated products}\sectionmark{Short-time separation}
+Fix $1\le u\le\epsilon_0R$ and form the ordinary time average
+\begin{equation}\tag{28}
+ Z=\frac1u\int_0^u\tau_tY_R\dd t,\qquad
+ \norm Z\le C\sqrt R,\qquad |(j,Z)-J/8|\le Ce^{-cR} .
+\end{equation}
+The estimate just proved and isometry give (28), and the integral difference quotient gives $\cL Z=(\tau_uY_R-Y_R)/u$.
+
+For centered single-site or bond densities $a_*,b_*$, their time translates in this window, or normalized averages of such translates, set
+\[
+ P_w(a_*,b_*)=\sum_{x,r}w_r\,(\theta_x a_*)(\theta_{x+r} b_*),\qquad
+ F_{a_*}(k)=\norm{a_*}_{0,k}^2,\qquad \widehat w(k)=\sum_r w_r e^{\ii kr} .
+\]
+We use real weights as in (27), including bounded shifts and differences. Then
+\begin{equation}\tag{29}
+ \norm{P_w(a_*,b_*)}^2=
+ \int_{-\pi}^{\pi}|\widehat w(k)|^2 F_{a_*}(k)F_{b_*}(-k)\,\frac{\mathrm dk}{2\pi}
+ +O(e^{-cR}) .
+\end{equation}
+\begin{proof}
+Cut both ends at radius $\lfloor R/20\rfloor$ by trace-preserving conditional expectations. Within each product the intervals are disjoint. In the squared norm each of the four intervals can meet at most one interval from the other pair. An isolated interval has zero trace, and the positive ordering of the two ends excludes reversed pairing. The remaining left-left and right-right pairs factor exactly. With $c_a(y)=\av{a_*^\dagger\theta_y a_*}_0$ the cut expression is
+\[
+ \sum_{r,r',y}\overline{w_r}w_{r'}c_a(y)c_b(y+r'-r),
+\]
+which gives (29) by Fourier inversion for the truncated ends.
+
+For $l\ge\lfloor R/20\rfloor$ and sufficiently small $\epsilon_0$, the operator-norm shells of either end are bounded by $Ce^{-cl}$ uniformly throughout the window. A product with another shell at $l'$ costs at most a further $C\sqrt{R+l+l'+1}$ in the per-site norm. The sums converge with exponentially small tails since $\norm w_1=O(1)$. On the Fourier side the single-end shell bounds are also uniform in $k$. This removes both cuts, including for the connected norm if an uncut product has a small mean. No independence at times beyond the separation window was assumed.
+\end{proof}
+
+\subsection{A first estimate of the cost of a moving spin}
+For any component $a$ set $j^a=j_0^a$, $A_t^a=\int_0^t\tau_s j^a\dd s$ and $\bar j_u^a=A_u^a/u$. Rotation invariance gives $\norm{A_t^a}=a(t)$ for each $a$. First we record a coarser estimate to compare with the sharp one:
+\begin{equation}\tag{30}
+ F_{\bar j_u^a}(k)\le a(u)^2/u^2+Cu^2|1-e^{\ii k}|^2 .
+\end{equation}
+Indeed the function is real and even by Hermiticity and trace cyclicity, and bounded by the constant $F_{j^a}(k)=J^2/8$ by fiber isometry. The Fourier coefficients beyond $|y|>C_1u$ decay as $Ce^{-c|y|}$ by localization, for $C_1$ large. The polynomial cut at $n=\lceil C_1u\rceil$ has bounded supremum and second derivative $O(n^2)$. For the latter, multiply the Laurent polynomial by $z^n$ and apply the maximum principle inside and, to the reversed polynomial, outside the unit circle. The Laurent polynomial is then bounded by a fixed constant in the annulus $||z|-1|\le1/(2n)$; Cauchy's estimate on circles of radius $1/(2n)$ gives the claim. The tail's second derivative is bounded absolutely. Taylor expansion at 0 and $|k|\le C|1-e^{\ii k}|$ on this interval prove (30).
+
+In each term of (27) replace the evolved spin by its initial value plus the integral of its current difference. In the initial-spin term only the other end is time averaged. By (29), (30) and Parseval this part costs at most
+\[
+ C\bigl(\norm w_2 a(u)/u+u\norm{\nabla w}_2\bigr)+Ce^{-cR} .
+\]
+In the remainder the spatial difference moves onto $w$ by summation by parts (translate the summation origin when it is the left end). Before any time integration the ends are currents at times $s,t$. Their individual structure factors are constant by isometry. Applying (29) gives a norm at most $C\norm{\nabla w}_2+Ce^{-cR}$. All these products are norm-continuous on the time square, by uniform convergence of the localized products in the proof of (29); their Bochner integrals are therefore legitimate. With $u^{-1}\int_0^u\dd t\int_0^t\dd s=u/2$ we obtain
+\begin{equation}\tag{31}
+ \norm{\cL Z}\le C\left(\frac{a(u)}{u\sqrt R}+\frac{u}{R^{3/2}}+e^{-cR}\right) .
+\end{equation}
+The second term pays for integrating the norm of a bare current. The improvement will be to keep the norm of its integral.
+
+\subsection{What the coarser estimate gives}
+Differentiating $(A_t,\tau_tZ)$ gives $(j,Z)+(A_t,\tau_t\cL Z)$. Integrating to any time $T$, using (28) and (31), yields
+\begin{equation}\tag{32}
+ 1\lesssim \frac{a(T)\sqrt R}{T}
+ + B(T)\left(\frac{a(u)}{u\sqrt R}+\frac{u}{R^{3/2}}+e^{-cR}\right) .
+\end{equation}
+There is no restriction on $T$ relative to the separation; only $u$ was short. With $R=\lceil T^{6/7}\rceil$ and $u=T^{5/7}$ the right side is at most $C(x+x^2)+o(1)$, $x=B(T)T^{-4/7}$. Thus $B(T)\gtrsim T^{4/7}$. Equation (6) and two integrations by parts using (2), $V(t)\le Ct^2$ and $|V'(t)|\le Ct$, give
+\begin{equation}\tag{33}
+ \frac1T\int_0^T V(t)\dd t\gtrsim T^{8/7},\qquad
+ \int_0^\infty e^{-t/T}K_0(t)\dd t
+ =\frac1{2T^2}\int_0^\infty e^{-t/T}V(t)\dd t\gtrsim T^{1/7} .
+\end{equation}
+The Abel kernel on the current spectrum is $T/(1+T^2\omega^2)$, which is positive.
+
+For a subsequence let $p_*=(9-\sqrt{17})/8$, $r_*=2(1-p_*)$ and $v_*=r_* /(2-p_*)$. If $a(t)=o(t^{p_*})$ then $B(t)=o(t^{p_*})$ by separating a bounded initial interval. Take $R=\lceil T^{r_*}\rceil$ and $u=T^{v_*}$ in (32). The three exponents
+\[
+ p_*-1+r_*/2,\qquad p_*+(p_*-1)v_*-r_*/2,\qquad p_*+v_*-3r_*/2
+\]
+vanish by $4p_*^2-9p_*+4=0$, and $0<v_*<r_*<1$. Each term is then $o(1)$, a contradiction. This gives $\limsup V(T)/T^{(9-\sqrt{17})/4}>0$.
+
+Conditionally, if $B(t)\lesssim t^p$ with $p_*\le p<(7-\sqrt{17})/4$, set $u=R^{1/(2-p)}$. The last terms in (32) cost $O(T^pR^{-1/2-(1-p)/(2-p)})$ plus an exponentially small error. Taking $R$ to be a sufficiently large multiple of $T^{2p(2-p)/(4-3p)}$ rounded up absorbs them and gives
+\begin{equation}\tag{34}
+ V(T)\gtrsim T^{\,2-2p(2-p)/(4-3p)} .
+\end{equation}
+For $p=2/3$ this only gives $10/9$ in the exponent. We next sharpen both moving ends.
+
+\bookmark{momentum}{4.5. Momentum as a bounded perturbation}
+\subsection{Momentum as a bounded perturbation}\sectionmark{Bounded momentum perturbations}
+Work in the common left-anchored word basis. On finite words split the physical local commutator according to the change $\delta=-1,0,1$ of the left endpoint, then re-anchor each output and call the blocks $D_-,D_0,D_+$. Only the bond $(-1,0)$ can add a site to the left; only $(0,1)$ can remove 0 without adding a site to the left. The two-site trace argument in Section 4.1 excludes larger shifts. The Fourier phase therefore gives, for the bond Hamiltonian $h_{01}$,
+\begin{equation}\tag{35}
+\begin{aligned}
+ \cL(k)&=\cL(0)+E(k),\qquad \Dom(\cL(k))=\Dom(\cL(0)),\\
+ E(k)&=(e^{\ii k}-1)D_-+(e^{-\ii k}-1)D_+,\qquad
+ \norm{D_\pm}\le2\norm{h_{01}}_{\op} .
+\end{aligned}
+\end{equation}
+The inequality is an \emph{operator} bound, not a column estimate. Embed a whole finite vector isometrically as words with left endpoint 0 in the ordinary local trace space. Apply one bond commutator, project orthogonally onto words with endpoint exactly $\delta$, then translate all these outputs by the same amount. Only the commutator costs norm. The middle block can be unbounded but has no phase. Since the bounded perturbation leaves the graph norms equivalent on the common core of Section 4.1, closing the identity proves the domain assertion.
+
+The two partial traces of $j^a$ vanish. Its initial word vector thus has both sites occupied and is independent of $k$. Let $G_t(k)=\int_0^t e^{s\cL(k)}j^a\dd s$. It solves $\dot G_t=\cL(k)G_t+j^a$ with zero initial data. Subtract the two equations on the common domain and integrate:
+\begin{equation}\tag{36}
+\begin{aligned}
+ G_t(k)-G_t(0)&=\int_0^t e^{(t-s)\cL(k)}E(k)G_s(0)\dd s,\\
+ \norm{G_t(k)}&\le a(t)+C|1-e^{\ii k}|\,t B(t) .
+\end{aligned}
+\end{equation}
+The quantity to the right of $E(k)$ in the integrand is the \emph{integrated} zero-momentum current. This gives more than a light-cone bound. In particular, for $t\ge1$,
+\begin{equation}\tag{30+}
+ |F_{\bar j_t^a}''(0)|\le CB(t)^2,\qquad
+ F_{\bar j_t^a}(k)\le\frac{a(t)^2}{t^2}+CB(t)^2|1-e^{\ii k}|^2 .
+\end{equation}
+To prove this, differentiate (36) at 0. The first derivative is $\int_0^t e^{(t-s)\cL(0)}E'(0)G_s(0)\dd s$, of norm at most $CtB(t)$. Variation of constants for the two groups gives $\norm{e^{v\cL(k)}-e^{v\cL(0)}}\le C|v k|$ in operator norm. Since $E(k)-kE'(0)=O(k^2)$, the remainder after subtracting the linear term from $G_t(k)-G_t(0)$ is bounded by $Ck^2(t+t^2)B(t)$. A second iteration of the same integral formula gives twice differentiability: the ordered $n$-fold perturbation integral has norm at most $(|v|\norm{E(k)})^n/n!$, so terms from order three on are $O_v(|k|^3)$. In $\norm{G_t(k)}^2$ the linear term is zero by evenness. Bound the squared difference by (36) and the remaining cross term by the remainder times $2a(t)$. Dividing by $t^2$ proves both assertions. Replacing $B(t)$ in the error by $a(t)$ would not be justified at a resonance.
+
+\subsection{Second proof completed: integrate before estimating}
+For the static spin in Section 4.3, (29) and (36) now cost
+\[
+ C\bigl(\norm w_2 a(u)/u+B(u)\norm{\nabla w}_2\bigr)+Ce^{-cR} .
+\]
+For the moving spin, perform the inner time integration first. Explicitly $\tau_t S_x^b-S_x^b=\theta_{x-1} A_t^b-\theta_x A_t^b$. Shifting the difference to the weight leaves the two ends $\tau_t j^a$ and $A_t^b$. For each $0\le t\le u$, (29) applies to $A_t^b/u$ (a normalized average multiplied by $t/u$, or zero). Restore $u$ and use (36) for its structure factor to get
+\[
+ \norm{P_{\nabla w}(\tau_t j^a,A_t^b)}
+ \le CB(u)\bigl(\norm{\nabla w}_2+u\norm{\nabla^2w}_2\bigr)+Ce^{-cR} .
+\]
+Indeed the extra $|1-e^{\ii k}|$ in (36) gives one more Parseval difference. Interchanging the ends gives the same estimate; powers of $R$ multiplying an exponential have been absorbed by reducing $c$. The outer average now costs no additional factor $u$. Since $\norm{\nabla^2 w}_2\le CR^{-5/2}$,
+\begin{equation}\tag{31+}
+ \norm{\cL Z}\le C\left(\frac{a(u)}{u\sqrt R}+\frac{B(u)}{R^{3/2}}+e^{-cR}\right),\qquad
+ 1\le u\le\epsilon_0R .
+\end{equation}
+Take $u=\epsilon_0R$. For large $R$, $B(R)$ is bounded below by a positive constant since $j\ne0$. Together with (28), this gives the required vector and $\norm{\cL Z}\lesssim B(R)R^{-3/2}$. The small constant $\epsilon_0$ is never sent beyond the locality window. This completes the second construction independently of any attachment map.
+
+\bookmark{attach}{4.7. Primary proof by word-boundary attachment}
+\subsection{Primary proof: attach a spin at the word boundary}\sectionmark{Word-boundary attachment}
+Return to zero momentum and use only Section 4.1. For each word $v$ take the representative with its leftmost letter at 0, multiply it by $\sum_q w_q S^b_{-q}$, and only then take the translation class. Call this linear map $C_w^{L,b}$. For $C_w^{R,b}$ anchor the rightmost letter at 0 and attach at $+q$. This order matters: multiplication of arbitrary representatives would not define a product on the quotient by gradients.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\footnotesize]
+\tikzset{letter/.style={circle,fill=ink,inner sep=2.55pt},spin/.style={circle,fill=clay,inner sep=3pt},vac/.style={circle,draw=slate!65,fill=white,inner sep=2pt}}
+\node[anchor=west,text=ink,font=\small\bfseries\sffamily] at (0,5.2) {Left attachment};
+\node[anchor=east,text=slate] at (14.45,5.2) {$R\le q\le 2R-1,\quad R\ge4$};
+\fill[mist,rounded corners] (8.23,3.55) rectangle (14.38,4.83);
+\node[text=ink] at (11.3,4.55) {old word: $S_v\subset[0,\infty)$};
+\draw[slate!55] (.35,3.99)--(3.68,3.99) (7.12,3.99)--(14.18,3.99);
+\draw[slate!55,densely dotted,thick] (3.68,3.99)--(7.12,3.99);
+\draw[clay,line width=1.45pt] (.68,3.99)--(3.25,3.99);
+\foreach \x in {.68,3.25,7.48,10.48,11.48,13.48}{\node[vac] at (\x,3.99) {};}
+\foreach \x in {8.48,9.48,12.48}{\node[letter] at (\x,3.99) {};}
+\node[spin] at (1.965,3.99) {};
+\node[text=clay] at (1.965,4.53) {$j^b_{-q-1}-j^b_{-q}$};
+\node[below=3pt,text=clay] at (1.965,3.99) {$-q$};
+\node[below=3pt] at (8.48,3.99) {$0$};
+\draw[<->,ocean] (2.33,3.4)--(8.12,3.4) node[midway,fill=white,inner sep=2pt] {gap measured from the anchor};
+\node[anchor=west,text=ink,font=\small\bfseries\sffamily] at (0,2.7) {Right attachment};
+\node[anchor=east,text=slate] at (14.45,2.7) {the reflected construction};
+\fill[mist,rounded corners] (.12,1.08) rectangle (6.27,2.36);
+\node[text=ink] at (3.19,2.08) {old word: $S_v\subset(-\infty,0]$};
+\draw[slate!55] (.32,1.52)--(7.38,1.52) (10.82,1.52)--(14.15,1.52);
+\draw[slate!55,densely dotted,thick] (7.38,1.52)--(10.82,1.52);
+\draw[clay,line width=1.45pt] (11.25,1.52)--(13.82,1.52);
+\foreach \x in {1.02,3.02,4.02,7.02,11.25,13.82}{\node[vac] at (\x,1.52) {};}
+\foreach \x in {2.02,5.02,6.02}{\node[letter] at (\x,1.52) {};}
+\node[spin] at (12.535,1.52) {};
+\node[below=3pt] at (6.02,1.52) {$0$};
+\node[below=3pt,text=clay] at (12.535,1.52) {$+q$};
+\node[text=clay] at (12.535,2.06) {$j^b_{q-1}-j^b_q$};
+\draw[<->,ocean] (6.38,.93)--(12.17,.93) node[midway,fill=white,inner sep=2pt] {no bond crosses the gap};
+\node[fill=pale,rounded corners,inner ysep=5pt,text width=14.05cm,align=center,text=ocean] at (7.25,.12)
+ {$\delta=0$: $D_0$ cancels exactly \hspace{1.4cm} $\delta=\pm1$: only $w_{q\pm1}-w_q$ remains};
+\end{tikzpicture}
+\caption{Attachment before taking the translation class. Filled dark sites are the old letters, the colored site is the new generator, and empty sites carry identities. Its two incident bonds are disjoint from the old support $S_v$. The cancellation uses the change of the anchor, not the length of the word. The same geometry applies to unitary, orthogonal and higher-spin chains once (48) removes the contact term.}
+\end{figure}
+
+\lead{Attachment lemma.} For $R\ge4$, on either side $\sigma=L,R$,
+\begin{equation}\tag{37}
+ \norm{C_w^{\sigma,b}}=\norm{S^b}_{2,0}\norm w_2,\qquad
+ \norm{[\cL,C_w^{\sigma,b}]}\le C\norm{\nabla w}_2 .
+\end{equation}
+The commutator denotes a bounded extension, with $C_w^{\sigma,b}\Dom(\cL)\subset\Dom(\cL)$.
+\begin{proof}
+For the left attachment the distance from the new outermost letter to the next occupied site recovers $q$. Delete that outermost letter and translate to recover the original word. The outputs for distinct $(q,v)$ are orthogonal, and the norm squared is multiplied by $\norm{S^b}_{2,0}^2\sum_q|w_q|^2$ on the entire span. The right-hand version is identical after reflection.
+
+First differentiate the new letter. The inserted factor is $\sum_q w_q(j^b_{-q-1}-j^b_{-q})$, a first difference of weights attaching a bond current. Both partial traces of that current vanish, so both of its sites are nonidentity in every basis word. The two outermost sites and the next occupied site determine the attachment distance. The same orthogonality argument bounds this term by $\norm{j^b}_{2,0}\norm{\nabla w}_2$ times the input norm.
+
+Next differentiate the old word. For clarity, call the re-anchored derivative blocks $D_\delta$ according to displacement $\delta$ of the left endpoint. The moving blocks have norm at most $2\norm{h_{01}}_{\op}$: lift the whole input to actual words with left end 0, take the commutator with $h_{-1,0}$ or $h_{0,1}$, project to the new endpoint and translate back. If the new endpoint is $\delta$, the old attachment now sits at $-q-\delta$. Attaching \emph{after} differentiation would put it at $-q$. Thus the contribution is exactly
+\[
+ \sum_{\delta=-1}^1 C^{L,b}_{w(\,\cdot-\delta)-w}\,D_\delta .
+\]
+The $D_0$ term cancels identically, including every unbounded interior contribution. For each moving block the multiplier is a first difference and (37)'s first identity applies, also to these shifted weights. No bond can meet both the new site and the old word. The right anchor reverses the shift sign and gives the same norm. This proves the bound on finite words. Approximate a domain vector in graph norm by the core in Section 4.1; $\cL C_w v=C_w\cL v+[\cL,C_w]v$ and closedness give domain preservation and the extended identity.
+\end{proof}
+
+In (27) substitute $q=r-1$ for the right attachment to a current, and interchange the two component indices in the second sum for the left attachment. The sign from antisymmetry cancels the minus in the weight. The two maps therefore enter with the \emph{same} sign:
+\begin{equation}\tag{38}
+ C_a=\sum_b\epsilon_{zab}(C_w^{R,b}+C_w^{L,b}),\qquad
+ \cL Y_R=\sum_a C_a j^a .
+\end{equation}
+For clarity, $j^a=j_0^a$, $A_s^a=\int_0^s\tau_t j^a\dd t$ and $\norm{A_s^a}=a(s)$ by rotations. For any $u>0$ define a double primitive and a corrected vector by
+\[
+ X_u^a=\frac1u\int_0^u A_s^a\dd s=\frac1u\int_0^u(u-t)\tau_t j^a\dd t,
+ \qquad Z^\sharp_{R,u}=Y_R+\sum_a C_a X_u^a .
+\]
+The identity $\cL A_s^a=\tau_s j^a-j^a$ gives $\cL X_u^a=A_u^a/u-j^a$ by graph integration, and $\norm{X_u^a}\le B(u)$. Every attached output has a gap, so it is exactly orthogonal to the two-site current even for an arbitrarily long input. Combining (37)--(38) gives
+\begin{equation}\tag{39}
+\begin{aligned}
+ (j,Z^\sharp_{R,u})&=J/8,\qquad \norm{Z^\sharp_{R,u}}\le C\big(\sqrt R+B(u)/\sqrt R\big),\\
+ \cL Z^\sharp_{R,u}&=\sum_a\big(C_a A_u^a/u+[\cL,C_a]X_u^a\big),\\
+ \norm{\cL Z^\sharp_{R,u}}&\le C\left(\frac{a(u)}{u\sqrt R}+\frac{B(u)}{R^{3/2}}\right).
+\end{aligned}
+\end{equation}
+In particular set $u=R$. The ballistic bound $B(R)\le CR$ suffices for the vector norm, while the derivative retains $B(R)$ itself. There is no locality restriction on $u$: the attachment acts outside each word as it stands, not outside the support at time zero. This proof has not used (28)--(36), including the separated-product formula (29).
+
+\bookmark{bootstrap}{4.8. The master inequality and its two optimizations}
+\subsection{The master inequality and its two optimizations}\sectionmark{The master inequality}
+For either vector, the product rule gives exactly
+\[
+ T(j,Z)=(A_T,\tau_T Z)-\int_0^T(A_s,\tau_s\cL Z)\dd s .
+\]
+Use (39) at $u=R$, or independently (28) and (31+) at $u=\epsilon_0R$. In both cases the overlap is bounded away from zero and the two norms are controlled. Thus for every $T\ge1$ and every sufficiently large integer $R$,
+\begin{equation}\tag{40}
+ \boxed{\displaystyle 1\le C\left(\frac{a(T)\sqrt R}{T}
+                   +\frac{B(T)B(R)}{R^{3/2}}\right).}
+\end{equation}
+This is the bootstrap: the cost of differentiating the test vector is measured by the very transport quantity being bounded, but at another scale.
+
+For a uniform lower bound on $B(T)$ use only $B(R)\le B(T)$ at $R\le T$. Setting $R=\lceil T^{4/5}\rceil$ balances $1-r/2=3r/4$ for $R\asymp T^r$. With $x=B(T)/T^{3/5}$ the right side of (40) is at most $C'(x+x^2)$, so $x\ge c$. By (6) and the integration by parts in (33),
+\begin{equation}\tag{41}
+ \boxed{\displaystyle\frac1T\int_0^T V(t)\dd t\ge c T^{6/5},\qquad
+ \int_0^\infty e^{-t/T}K_0(t)\dd t\ge c T^{1/5}.}
+\end{equation}
+In fact at least $1/11$ of $[0,T]$ has $V(t)\ge B(T)^2/12\ge cT^{6/5}$. If the fraction is $\alpha$, (6) implies $1/6\le\alpha+(1-\alpha)/12$.
+
+For a large subsequence retain the scale $R$. Let
+\[
+ p_2=\frac{3-\sqrt3}{2},\qquad r_2=2(1-p_2)=\sqrt3-1 .
+\]
+If $a(t)=o(t^{p_2})$ then $B(t)=o(t^{p_2})$. Use $R=\lceil T^{r_2}\rceil$; the powers $p_2-1+r_2/2$ and $p_2+(p_2-3/2)r_2$ both vanish since $2p_2^2-6p_2+3=0$. The right side of (40) would tend to zero. Consequently
+\begin{equation}\tag{42}
+ \limsup_{T\to\infty}\frac{V(T)}{T^{3-\sqrt3}}>0,\qquad
+ \limsup_{T\to\infty}\frac{\Dbox(T)}{T^{2-\sqrt3}}>0 .
+\end{equation}
+For the second assertion a nonpositive limsup would give $\Dbox(t)\le\delta t^{2-\sqrt3}$ eventually for every $\delta>0$. Integration in (2) contradicts the first assertion. This argument does not require $\Dbox$ to be positive. Under a two-sided power law $V(t)\asymp t^{2/z}$ the possible range is $1\le z\le 1/p_2=1+1/\sqrt3$. In particular $3-\sqrt3\simeq1.267949$ is still below $4/3$.
+
+\subsection{A negative moment by packing translates of low values}\sectionmark{Negative moments}
+Write $b=B(T)$, so $B(t)\le2b$ on $[T,2T]$ by the cocycle. Choose $R=\lceil D b^{4/3}\rceil$ for a sufficiently large fixed $D$. If $R\le T$, the second term including its constant in (40), applied at $t\in[T,2T]$, is at most $2CD^{-3/2}\le1/2$. This forces $a(t)\gtrsim T b^{-2/3}$. If $R>T$, then $Tb^{-2/3}\lesssim\sqrt T$ and the weak endpoint in Section 4.1 suffices. Together these estimates give
+\begin{equation}\tag{42a}
+ \inf_{T\le t\le2T}a(t)\ge cTb^{-2/3}=:d_T .
+\end{equation}
+Thus low values of the endpoint are possible only if the running maximum is large. To exploit that fact let $E_\lambda=\{t\in[T,2T]:a(t)\le\lambda\}$ for $\lambda>0$. By continuity choose $s_i\in[0,T]$ with $a(s_i)=3i\lambda$ for $0\le i\le\lfloor b/(3\lambda)\rfloor$. The translates $E_\lambda+s_i$ are disjoint. An intersection would express $s_i-s_j$ as the difference of two low times. On the one hand $a(|s_i-s_j|)\ge|a(s_i)-a(s_j)|\ge3\lambda$; on the other it is at most $2\lambda$ by the cocycle and isometry. All translates lie in $[T,3T]$, so $|E_\lambda|/T\le6\lambda/b$.
+
+Layer integration from the floor (42a) now cancels the unknown $b$:
+\begin{equation}\tag{42b}
+ \frac1T\int_T^{2T}V(t)^{-5/4}\dd t
+ =\frac52\int_{d_T}^{\infty}\lambda^{-7/2}\frac{|E_\lambda|}{T}\dd\lambda
+ \le C b^{-1}d_T^{-3/2}=C'T^{-3/2} .
+\end{equation}
+In particular, the harmonic mean on this interval is at least $cT^{6/5}$ by H\"older. For every $\eta>0$, Markov's inequality gives
+\begin{equation}\tag{42c}
+ \frac{|\{t\in[T,2T]:V(t)\le\eta T^{6/5}\}|}{T}\le C\eta^{5/4} .
+\end{equation}
+For any fixed small $\eps>0$ take $\eta=2^{6/5}T^{-\eps}$. The fraction failing $V(t)\ge t^{6/5-\eps}$ tends to zero on each successive dyadic interval. Summing the lengths of the bad sets up to the next dyadic endpoint gives $o(X)$ bad time in $[0,X]$: discard a fixed initial segment and bound each later fraction by an arbitrarily small constant. This is natural density one, not control at a specified time.
+
+\subsection{Limits of the separate norm estimates}\sectionmark{Costs of the test vectors}
+\lead{Changing the taper.} For any real finitely supported sequence on the positive integers with $f_1=1$ and $w_q=f_q-f_{q+1}$, telescoping gives
+\[
+ 1=\sum_{q\ge1}(f_q^2-f_{q+1}^2)\le2\norm f_2\norm w_2,\qquad
+ \norm w_2^2=\sum_{q\ge1}f_q(w_q-w_{q-1})\le\norm f_2\norm{\nabla w}_2,
+\]
+where $w_0=0$. At cost $\norm f_2=O(\sqrt R)$ one cannot improve the separate orders $R^{-1/2}$ and $R^{-3/2}$ for these weights. A sharp cutoff even has $\norm w_2=1$. In (39) with $u\le T$ the rough derivative bound is $CB(T)(1/(u\sqrt R)+R^{-3/2})$; $u\asymp R$ balances the terms. These are limitations of estimating the summands separately, not exclusions of cancellations between vectors.
+
+\lead{Adding more separated sites.} The scalar $\Svec_x\cdot(\Svec_y\times\jvec_z)$ is orthogonal to a vector current at every time by rotations. The vector $(\Svec_x\times\Svec_y)\times\jvec_z$ with separated ends has zero initial overlap, and for $|t|\le\epsilon_0R$ its overlap is exponentially small by evolving the current backwards and localizing. Polynomially many choices cannot make up that loss. Three separated spin letters likewise miss the bare current.
+
+More generally take $m\ge2$ centered spin factors and $m-1$ independent ordered gaps in $[R,2R]$, with a fixed nonzero smooth rescaled profile and a fixed nonzero tensor of letters. Orthogonality gives norm of order $R^{(m-1)/2}$. To estimate the derivative of the time average use $(\tau_uY-Y)/u$. Telescope the product difference one end at a time, replacing $S(u)-S$ by a difference of integrated currents. Shift that difference onto the profile: translating one site changes at most its two neighboring gaps, so the new weight has $\ell^2$ norm $O(R^{(m-3)/2})$ and a further difference costs $R^{-1}$. After the cuts of (29) every interval can meet at most one opposite interval, and order forces matching by index. The same convolution calculation in the gap variables gives one structure factor per end: for dual gap variables $k_i$ the site momenta are $k_i-k_{i-1}$ up to sign, with $k_0=k_m=0$, by writing absolute positions as partial sums of gaps. All factors except the integrated current are bounded constants. In (36) its momentum multiplier gives precisely the further site difference. Dividing by $u=\epsilon_0R$ bounds the derivative by $C_m B(R)R^{(m-5)/2}$, with exponentially small shell errors absorbed. These fully separated sums lack the needed overlap.
+
+Even if contact corrections supplied constant overlap at these costs, using just these estimates and $B(R)\le B(T)$ would balance $1-(m-1)r/2=(5-m)r/4$. This gives $r=4/(m+3)$ and a power $(5-m)/(m+3)$ for $B$, only $1/3$ for $m=3$ and no positive gain for $m\ge5$. This conditional accounting does not classify general higher conserved operators.
+
+\bookmark{frequency}{5. Spectral windows, sharpness and extensions}
+\section{Spectral windows, sharpness and extensions}\sectionmark{Frequency windows}
+\subsection{True low-frequency mass}
+Let $P_T$ be the spectral projection of $-\ii\cL$ on $[-1/T,1/T]$. Then $m(T)=\norm{P_T j}^2$. Define the complementary cost
+\[
+ H_>(T)^2=\int_{|\omega|>1/T}\omega^{-2}\dd\mu_0(\omega) .
+\]
+Split $(j,Z)$ using $P_T$ and its complement, with $Z$ from (39) at $u=R$ or the second construction. The low-frequency part costs $\sqrt{m(T)}\norm Z$. On the complement, move one inverse power of $-\ii\cL$ onto the current and one positive power onto $Z$, giving the bound $H_>(T)\norm{\cL Z}$. Thus
+\begin{equation}\tag{43}
+ 1\le C\left(\sqrt{R m(T)}+H_>(T)\frac{B(R)}{R^{3/2}}\right),\qquad
+ H_>(T)\le C B(T),\qquad V(T)\ge cT^2m(T) .
+\end{equation}
+For the middle bound, average (1) over $[0,T]$. The kernel becomes $2(1-\sin x/x)/\omega^2$, $x=T\omega$, bounded below by $c/\omega^2$ on $|x|\ge1$. The last bound uses the endpoint kernel on $|x|\le1$. The middle bound cannot in general use $a(T)$ in place of $B(T)$: a frequency $2\pi/T$ gives zero in the endpoint kernel. As a single-scale consequence, if $B(T)\le c_0 T^{3/4}$ for a sufficiently small $c_0$, choose $R=\lceil D B(T)^{4/3}\rceil\le T$ as in (42a). Absorbing the second term gives $m(T)\gtrsim B(T)^{-4/3}$.
+
+\lead{Unconditional subsequence.} Suppose $m(T)=o(T^{2p_2-2})$. Then for any $\delta>0$, $\mu_0([-x,x])\le\delta x^{2-2p_2}$ for all sufficiently small positive $x$. Use $\min(T^2,4/\omega^2)$ in (1), separate $|\omega|\le1/T$ and sum over the bands $2^l/T<|\omega|\le 2^{l+1}/T$ up to the small fixed threshold. The rest is $O_\delta(1)$, including at most one band straddling that threshold. This gives
+\[
+ V(T)\le C\delta T^{2p_2}\left(1+\sum_{l\ge0}2^{-2p_2l}\right)+O_\delta(1),
+\]
+contrary to (42) as $\delta\downarrow0$. Hence $\limsup_{T\to\infty}T^{\sqrt3-1}m(T)>0$.
+
+\lead{Conditional endpoints.} Suppose $B(t)\le C t^p$ for all large $t$, with $p_2\le p<3/4$. Take $R=\lceil C_* T^{p/(3/2-p)}\rceil$. The second term of (43) is at most $C' T^p R^{p-3/2}$, which is less than $1/2$ for sufficiently large fixed $C_*$. Thus at every large $T$,
+\begin{equation}\tag{44}
+ m(T)\gtrsim T^{-2p/(3-2p)},\qquad
+ \boxed{V(T)\gtrsim T^{\,2-2p/(3-2p)}} .
+\end{equation}
+In particular $p=2/3$ gives $m(T)\gtrsim T^{-4/5}$ and $V(T)\gtrsim T^{6/5}$; $p=7/10$ gives moment exponent $9/8$. At $p=3/4$ the exponent is just one. The lower restriction $p\ge p_2$ is forced by (42). Even absence of an atom would imply only $B(t)=o(t)$ by (1), not the needed upper bound. More locally, it would suffice to control $H_>(T)B(R)/R^{3/2}$ by a sufficiently small constant at $R\asymp T^{1-\eps}$. No such control is assumed in (41)--(43).
+
+\lead{Theorem A: the true window at every large time.} For XXX the static projection onto the kernel of the finite-ring generator in (20)--(22) gives $\mu_0^L(\{0\})\gtrsim(\log L)/L$. This is an algebraic projection, not convergence of a finite-volume dynamical average. A comparison to the line must suppress all frequencies outside the desired window. Take $n=\lceil2\log T\rceil$ and
+\[
+ \Phi(\omega)=\left(\frac{\sin(2T\omega)}{2T\omega}\right)^{2n} .
+\]
+It lies between zero and one, equals one at zero, and is at most $4^{-n}$ outside the window. It is the characteristic function of the sum of $2n$ independent uniform variables on $[-2T,2T]$. Thus its Fourier comparison uses only times in $[-4nT,4nT]$, with a probability weight. Taking $L=\lceil C_0(1+4nT)\rceil$ and applying (3) to this entire interval yields
+\begin{equation}\tag{45}
+ m(T)+4^{-n}K_0(0)\ \ge\ \int\Phi\dd\mu_0
+ \ \ge\ c\frac{\log L}{L}-CL e^{-cL},\qquad \boxed{m(T)\ge c'/T} .
+\end{equation}
+Here $4^{-n}=o(1/T)$, while the logarithm in the ring projection offsets the extra logarithm in $L$. A lower bound on a convolution with unsuppressed side lobes would not suffice. This completes Theorem A independently of the power estimates.
+
+\bookmark{cap}{5.2. A cap for controlled polynomial dressings}
+\subsection{A logarithmic cap for controlled polynomial dressings}\sectionmark{Controlled projections}
+By (19) the absolute slope $|J|\sqrt{c_s}|\lambda|/(3D)$ is maximized at $|\lambda|=d/2$ and is $O(d^{-|1-\alpha|})$ for $\lambda=d^\alpha$. But optimizing a single slope does not bound a projection on many badly conditioned charges. The following argument allows an arbitrary finite number of parameters and does not invert their Gram matrix.
+
+Fix a nonnegative integer $k_0$. On the ring let each $Q_l$ be any linear combination of translation sums of (13), with different real parameters and auxiliary spins allowed, all truncated at the same $n\le L^{1/4}$. Set $Z_i=\sigma_i^z$ and
+\[
+ E_l=\binom Ll^{-1/2}\sum_{|D|=l}\prod_{i\in D} Z_i,\qquad
+ O=\sum_{l=0}^{k_0} E_l Q_l .
+\]
+For large $L$ these symmetric polynomials span the polynomials of degree at most $k_0$ in $M$: expand powers of $2M=\sum_i Z_i$, using $Z_i^2=1$ to reduce repeated indices, leaving the distinct-index term with nonzero leading coefficient. In particular $E_1=2M/\sqrt L$. For $O\ne0$ we claim
+\begin{equation}\tag{46}
+ \boxed{\displaystyle\frac{|\av{I_L O}_0|^2}{L\norm O_{2,0}^2}
+ \le C_{k_0}\frac{1+\log(n+1)}{L}.}
+\end{equation}
+This is first a statement of static geometry, not conservation of truncated sums.
+
+\lead{Denominator.} Left multiplication by $Z_i$ preserves the set of sites carrying transverse letters $x,y$. Project $Q_l$ onto exactly two transverse sites, calling the result $W_l$, and decompose further according to their unordered position pair $P$. All original words for this $P$ lie in the union $U_P$ of the radius-$n$ neighborhoods of both sites, of size $m_P\le4n+2$. In $E_l$ the part using only exterior sites has norm multiplier
+\[
+ \sqrt{\binom{L-m_P}{l}\Big/\binom Ll}=1-O_{k_0}((n+1)/L) .
+\]
+Different exterior sets give orthogonal words, so for this part different $l$ are orthogonal as well. With exactly $b\ge1$ sites inside, use the triangle inequality inside and orthogonality outside. The multiplier is at most
+\[
+ \binom{m_P}b\sqrt{\binom{L-m_P}{l-b}\Big/\binom Ll}
+ \le C_{k_0}\big((n+1)/\sqrt L\big)^b .
+\]
+Combining the orthogonal pairs $P$ and then the bounded number of $l,b$ shows that $\norm O_{2,0}\ge(1-o(1))(\sum_l\norm{W_l}_{2,0}^2)^{1/2}$. This bound uses the vectors after any cancellations among parameters.
+
+\lead{Numerator.} Spin flip removes even $l$. For odd $l\ge3$ only subsets lying entirely in $U_P$ in $E_l I_L$ can pair with $W_l$. For a fixed bond and transverse orientation distinct subsets give orthogonal words; for the two orientations use the triangle inequality. Summing squared norms over bonds and applying Cauchy--Schwarz gives
+\[
+ |\av{I_L E_l Q_l}_0|\le C_{k_0}\sqrt L\big((n+1)/L\big)^{l/2}\norm{W_l}_{2,0} .
+\]
+For $l=1$ the two $Z$'s on a current bond cancel in their sum times that current. By (18), at a fixed span $2\le r\le n$ every three-letter coefficient is $c_r\epsilon_{abc}$, independent of the middle position. Since $n<L/2$ there is no second order around the ring. The only contributions to the overlap have the extra $Z$ outside the bond at either end of the triple. There are two transverse orientations on each side and the current coefficient is $J/4$. Thus
+\[
+ |\av{I_LE_1Q_1}_0|=|J|\sqrt L\left|\sum_{r=2}^n c_r\right|,\qquad
+ \norm{W_1}_{2,0}^2\ge6L\sum_{r=2}^n(r-1)|c_r|^2 .
+\]
+Weighted Cauchy--Schwarz leaves only $\sum_{r=2}^n(r-1)^{-1}$. This proves (46), including the case of vanishing transverse projection. The logarithm comes from the degeneracy at each span, not the particular choice of dyadic dimensions.
+
+For exact ring charges the cap persists if, after normalizing the total vector to norm one, its truncation error is $O(L^{-1})$ in trace two-norm, since $\norm{I_L}_{2,0}=O(\sqrt L)$. A polynomial bound on the sum of the absolute coefficients of the normalized combination suffices in the range of (16), using $\norm{E_l}_{\op}\le\sqrt{\binom Ll}$. At general $\lambda$ use the scale $(4D^2/d^2)(1+\log d)$ from (11), leaving power-law room for the exponential tail. For $L\asymp T$ these controlled projections in (22) cannot produce more than order $T\log T$. This is not an upper bound on $V$, nor a restriction on growing degrees, significant winding terms or singular combinations amplifying closure errors.
+
+\bookmark{bumps}{5.3. Sharpness of the scalar inequalities}
+\subsection{Narrow spectral bands and sharpness of the scalar inequalities}\sectionmark{Sharpness of the scalar inequalities}
+All examples in Sections 5.3--5.5 are abstract even positive spectra, not proposed spectra for XXX. The kernels (1) define $V,a,B,m,H_>$ for any such finite measure. Equivalently $a(t)$ is the norm of the integral of the constant vector 1 under multiplication by $e^{\ii t\omega}$ on $L^2(\mu)$. Thus the cocycle and (6) still hold.
+
+\lead{One spectrum for both inequalities.} Let $U_n=2^{2^n}$ beginning at a sufficiently large index, so $U_{n+1}=U_n^2$. Use the even density $\log(1/|\omega|)$ near zero, cut off smoothly before $|\omega|=1$, and add a smooth nonnegative even band of total mass $U_n^{-1/2}$ on each reflected pair
+\[
+ U_n^{-1}\le|\omega|\le U_n^{-1}+U_n^{-2} .
+\]
+The measure is finite, absolutely continuous and compactly supported. The base alone gives $m_{\rm base}(T)\asymp(\log T)/T$ and $V_{\rm base}(T)\asymp T\log T$, by integrating below $1/T$ for the lower bound and splitting at that frequency for the upper bound.
+
+Take $U=U_n\le T<U^2$. Bands through $n$ contribute at most $C U^{3/2}$ to $B(T)^2$ by the bound $4/\omega^2$; the later bands contribute at most $CT^2/U$. Both are $O(T^{3/2})$. Conversely $B(T)\gtrsim U^{3/4}$ by evaluating at time $U$, and $H_>(T)\gtrsim U^{3/4}$ since the $n$th band lies outside the window up to a null endpoint. We verify (40) and (43) with uniform constants for all large $T,R$:
+\begin{itemize}
+\item For $R\le U$ the $n$th band gives $B(R)\gtrsim R U^{-1/4}$ by the small-argument sine bound. The second term of either inequality is at least $c\sqrt{U/R}$.
+\item For $R\ge U$ the next band gives $a(T)/T\gtrsim U^{-1/2}$, enough for (40). If at least half that band lies inside the window, $m(T)\ge U^{-1}/2$ suffices for (43). Otherwise its exterior contributes $H_>(T)\gtrsim U^{3/2}$. For $R\le U^2$, use $B(R)\gtrsim R U^{-1/2}$ to obtain a second term at least $cU/\sqrt R$. For $R\ge U^2$ the $(n+2)$nd band is fully inside the window and $m(T)\ge U^{-2}$.
+\end{itemize}
+At $T=U^{5/4}$ the bounds above give $B(T)^2\asymp U^{3/2}=T^{6/5}$. Thus (40) and (43) together cannot increase the uniform averaged exponent. At $T_n=2\pi U$, for the $n$th band
+\[
+ \sin(\omega T_n/2)=O(U^{-1}),\qquad
+ \int_{\text{$n$th band}}\frac{4\sin^2(\omega T_n/2)}{\omega^2}\dd\mu
+ =O(U^{-2}U^2U^{-1/2})=O(U^{-1/2}) .
+\]
+This is $o(U)$. Earlier bands contribute $O(U^{3/4})$ and later ones $O(U)$. Therefore $V(T_n)\asymp T_n\log T_n$ and $m(T_n)\asymp(\log T_n)/T_n$. In particular $B(t)\lesssim t^{3/4}$ at the excluded endpoint of (44) does not force any fixed positive power above linear growth, even with absolute continuity.
+
+On $[T_n,T_n+U^{3/4}]$ the sine on that band is still $O(U^{-1/4})$, so $V(t)\le CU\log U$ throughout. For every $q>5/4$ this implies
+\[
+ \frac1{T_n}\int_{T_n}^{2T_n}\left(\frac{T_n^{6/5}}{V(t)}\right)^q\dd t
+ \ge c_q\frac{U^{q/5-1/4}}{(\log U)^q}\longrightarrow\infty .
+\]
+The example thus also tests the borderline $q=5/4$ in (42b).
+
+\lead{Subsequence exponent.} Instead take density $|\omega|^{1-2p_2}$ near zero, cut off at a fixed frequency. The same splitting and the band $1/T<|\omega|<2/T$ give $a(T),B(T),H_>(T)\asymp T^{p_2}$ and $m(T)\asymp T^{2p_2-2}$. At $R=T^{r_2}$ the two terms in each of (40), (43) are of constant order; below that scale the second term suffices, above it the first one does. Hence neither subsequence exponent follows with a strict improvement from these scalar estimates. These examples do not implement the vector identities in (38)--(39).
+
+\bookmark{cutoff}{5.4. The sign of the sharp time cutoff}
+\subsection{Why a positive spectrum need not give a positive hard cutoff}\sectionmark{The hard cutoff}
+The issue for the ordinary integral is not merely the zeros of the endpoint kernel. Its kernel changes sign:
+\[
+ \Dbox(T)=\int\frac{\sin(T\omega)}{\omega}\dd\mu_0(\omega) .
+\]
+Start with the even density $|\omega|^{-1/3}$ on $0<|\omega|<1$. For $x_n=2^{-8^n}$, $n\ge1$, add uniform even mass $x_n^{1/2}$ on the pair $0.99x_n\le|\omega|\le1.01x_n$. This measure has no atom and the base gives $V(T)\gtrsim T^{4/3}$ just from the central window. Its density tends to infinity at zero. Yet for $T_n=3\pi/(2x_n)$ the $n$th band contributes at most $-c x_n^{-1/2}$ to the cutoff. Earlier bands cost $O(\sum_{j<n} x_j^{-1/2})$, later bands $O(T_n\sum_{j>n} x_j^{1/2})$, and the base $O(T_n^{1/3})$ by integration of $\min(T_n,1/|\omega|)$. Each is lower order since $x_{n+1}=x_n^8$. The cutoff tends to negative infinity along this sequence.
+
+\lead{A two-sided example with decay.} Smooth the base cutoff away from zero and replace the added mass by $A x_n^{2/3}$ with a fixed smooth nonnegative even probability profile rescaled to the same reflected bands. The $n$th band contributes at most $-cA T_n^{1/3}$. Other bands cost at most
+\[
+ CA\left(\sum_{j<n}x_j^{-1/3}+T_n\sum_{j>n}x_j^{2/3}\right)=o_A(T_n^{1/3}) .
+\]
+Choose the fixed $A$ large enough to dominate the base. Now the density is bounded above and below by constant multiples of $|\omega|^{-1/3}$ near zero, so $V(T)\asymp T^{4/3}$ and $m(T)\asymp T^{-2/3}$. Moreover $|K(t)|\le C(1+|t|)^{-2/3}$. Indeed, for the base bound the mass below $1/|t|$ directly and integrate by parts once above that scale. Each extra band contributes at most $CA x_n^{2/3}\min(1,(|t|x_n)^{-1})$, again by one integration by parts. Summing the two geometric tails on either side of $1/|t|$ gives the stated decay. Thus two-sided bounds of these orders and even that decay estimate do not settle the cutoff sign. Compact support makes both examples' correlations entire with bounded derivatives of every fixed order on the real axis, and positivity of the spectrum makes them positive definite.
+
+\bookmark{moments}{5.5. Finite moments and regular variation}
+\subsection{Matching true XXX moments and a sufficient Tauberian hypothesis}\sectionmark{Moments and regular variation}
+For the real XXX current, one local commutator enlarges an interval by at most two sites. At step $n$ there are $O(n+1)$ intersecting bonds, each costing a constant in operator norm. Converting to the fiber norm once at the end costs $O(\sqrt{n+1})$. Thus $\norm{\cL^n j}\le C^{n+1}n!$. Isometry gives a uniform analytic strip about the real time axis by the Taylor remainder estimate, and $|K_0''(t)|\le\norm{\cL j}^2$. In particular all even moments $\int\omega^{2n}\dd\mu_0=\norm{\cL^n j}^2$ exist. We show that, for each fixed integer $b\ge1$, the stronger counterexample of Section 5.4 can be modified to match the actual XXX moments through order $2b$, including the total mass.
+
+\lead{Infinitely many absolute frequencies.} If the true support had only finitely many distinct absolute frequencies, a nonzero polynomial in $\cL$ would annihilate $j$ in the translation space. This is a finite local relation. The word basis of Section 4.1 says that the sum of coefficients of every translation class in it must vanish. On sufficiently large rings its translation sum would then vanish identically as a matrix. For any fixed order the local commutators on the line and the ring agree after embedding, so this would be a nontrivial linear relation among $\ad_H^n I_L$, with $\ad_H X=[H,X]$ and factors of $\ii$ absorbed in the coefficients.
+
+To rule this out, take $J=1$ (the other sign only changes scalar coefficients), $L$ divisible by four and total momentum $p=\pi/2$. In the subspace with two down spins form the orthonormal relative-distance states
+\[
+ |r\rangle=L^{-1/2}\sum_{x\in\Z/L\Z} e^{\ii p(x+r/2)}|x,x+r\rangle,\qquad 1\le r<L/2 .
+\]
+We need only fixed finite corners far from $L/2$. A down spin hopping one site has Hamiltonian coefficient $1/2$ and left/right current coefficients $(-\ii/2,+\ii/2)$ with our convention for $j_x^z$; reversing the current orientation reverses both signs. Each hop shifts the center by $\pm1/2$, and at $r=1$ both inward hops are forbidden. Each antiparallel bond lowers the diagonal energy by $1/2$ relative to the ferromagnet, with four such bonds for separated spins but only two for adjacent spins. Consequently, with $A$ the half-line adjacency matrix, $P_1=|1\rangle\langle1|$ and $E_{\rm F}$ the ferromagnetic energy,
+\[
+ H'=H-E_{\rm F}+2=\cos(p/2)A+P_1,\qquad
+ I_L=\varsigma\sin(p/2)A\ne0 .
+\]
+Here $\varsigma=1$ for the displayed plane waves and hop convention and $-1$ for the reversed convention. In fact the two amplitudes for a step increasing separation add with phases $e^{\pm\ii p/2}$, giving the indicated cosine and signed sine. These formulas describe matrix entries for paths staying in the indicated corner, not an identification at the opposite edge of the finite ring.
+
+For $n\ge1$ express $I_L=\varsigma\tan(p/2)(H'-P_1)$ in the corner. Then
+\[
+ \big(\ad_{H'}^n I_L\big)_{n+1,1}
+ =-\varsigma\tan(p/2)\cos^n(p/2)\ne0 .
+\]
+Indeed, in $\sum_{k=0}^n(-1)^k\binom nk(H')^{n-k}P_1(H')^k$ only $k=0$ permits $n$ outward steps after $P_1$. In a putative relation of highest order $N$, first eliminate the zeroth coefficient by an adjacent matrix element far from both boundaries: there $I_L$ has a nonzero entry while positive commutators of order $\le N$ cannot reach $P_1$. Now the entry $(N+1,1)$ eliminates the highest remaining order since smaller positive orders cannot reach it. This contradiction holds for $L$ chosen large after $N$ is fixed. We use the few-particle space to detect a nonzero operator, not to lower-bound a thermodynamic trace by its weight.
+
+\lead{A positive Vandermonde repair.} Pick $b+1$ distinct positive frequencies in the support of the true even measure, and small disjoint intervals about them bounded away from zero, together with their reflections. Let $w_j>0$ be the masses on these pairs and $\nu_j$ their normalized restrictions. The matrix with columns $(\int\omega^{2l}\dd\nu_j)_{l=0}^b$ is invertible for sufficiently small intervals: the columns converge to a Vandermonde matrix at distinct squared frequencies. Replace each restriction by a smooth even probability density supported away from zero and close enough in these moments that the new matrix $A_*$ remains invertible with bounded inverse. The remaining positive measure can likewise be approximated arbitrarily closely in this finite list by a smooth compactly supported nonnegative even density away from zero. First cut the tail using the finite $2b$th moment, then displace mass close to zero to two small nonzero points and mollify with a sufficiently narrow even kernel.
+
+Let $v$ be the desired moment vector, $v_0$ the one obtained from the approximations with weights $w_j$, and $v_*$ that of the stronger spectrum in Section 5.4. Add a fixed positive multiple $\xi$ of the latter and change the weights by
+\[
+ \Delta w=A_*^{-1}(v-v_0-\xi v_*) .
+\]
+Take the approximation errors and then $\xi>0$ small enough for $|\Delta w_j|<w_j/2$. This is possible because the original intervals and positive weights were fixed before smoothing, and the inverse remains bounded. All moments through $2b$ now match exactly, the odd ones by symmetry. The repairs away from zero contribute $O(1)$ to $\Dbox$ and $V$ and decay rapidly in $K$. Thus the negative divergent subsequence and all three size estimates of the stronger example persist.
+
+The quantifier is a different possible spectrum for each finite $b$, not one spectrum matching all moments. Analyticity would determine the correlation from the full list. Even finitely many additional static inner products with trial vectors cannot alone restore the dynamics: matching sufficiently many moments matches the Gram matrix of a finite list of current derivatives. Map their span isometrically to the corresponding polynomial vectors in the example, and place the orthogonal remainders of the trial vectors in a separate Hilbert summand. This preserves those static products, not the local product identities or the time orbits of the trial vectors.
+
+\lead{A regular-variation implication.} Suppose $V$ is eventually positive and regularly varying in the sense of Karamata, that is, $V(\lambda T)/V(T)\to\lambda^\gamma$ for every fixed $\lambda>0$, with $\gamma>1$. Then, without assuming that $V'$ is monotone,
+\begin{equation}\tag{47}
+ \boxed{\displaystyle \Dbox(T)\sim\frac{\gamma V(T)}{2T}\longrightarrow+\infty .}
+\end{equation}
+\begin{proof}
+In the cosine form of (1) the centered second difference has integrand $4\cos(t\omega)(1-\cos(h\omega))/\omega^2$, so
+\[
+ |V(t+h)+V(t-h)-2V(t)|\le2V(h) .
+\]
+For $q_h=(V(T+h)-V(T))/h$ this gives $|q_h-q_{h/2}|\le 2V(h/2)/h$. Pick $1<\eta<\gamma$. For all large $v$, $V(v/2)\le2^{-\eta}V(v)$; iterating down to a fixed compact interval on which the continuous function $V$ has a positive minimum gives $V(T)\gtrsim T^\eta$. Begin at $h=2^{-k}T$ and telescope by halving down to zero. Normalize by $T/V(T)$. While the halved scales remain large, the total error is bounded by $C\sum_{j\ge k}2^{-j(\eta-1)}$. Once in the fixed bounded range use $V(v)\le C v^2$; the remaining sum is $O(T/V(T))=o(1)$. For fixed $k$ the normalized initial quotient tends to $2^k((1+2^{-k})^\gamma-1)$. Let $k\to\infty$ to obtain $TV'(T)/V(T)\to\gamma$ and use (2).
+\end{proof}
+The ratio assumption is much stronger than a two-sided power comparison. It has not been proved here for XXX. Nor do we establish absolute continuity or a pointwise real-frequency conductivity limit. A bounded density near zero without singular mass there would, however, contradict the diverging Abel lower bound: integrate $T/(1+T^2\omega^2)$ against that bounded density and bound the rest by $O(1/T)$.
+
+\bookmark{bond}{5.6. The single-bond criterion and three families}
+\subsection{A single-bond criterion for all the power bounds}\sectionmark{Universality and its boundary}
+Let $T^a$ be traceless Hermitian generators in a finite-dimensional irreducible on-site representation, with
+\[
+ [T^a,T^b]=\ii\sum_c f^{abc}T^c,\qquad
+ \tr(T^aT^b)=\chi_G\delta_{ab} .
+\]
+Here $\tr$ is normalized and $f^{abc}$ is real and totally antisymmetric. Assume the nearest-neighbor bond $h_{12}$ commutes with every $T_1^a+T_2^a$ and the current components have equal zero-momentum integrated norms, with the same property after orthogonal changes of generator basis. This last assumption follows from symmetry for all the families below. Write
+\[
+ \Omega=\sum_b T_1^bT_2^b,\qquad
+ X^a=\sum_{bc}f^{abc}T_1^bT_2^c=-\ii[\Omega,T_1^a],\qquad
+ j^a=-\ii[h_{12},T_1^a] .
+\]
+\claim{Single-bond criterion.} Under these assumptions it suffices for B2+ that, for all components and a common nonzero constant $\kappa$,
+\begin{equation}\tag{48}
+ \boxed{\ii[h_{12},X^a]=[h_{12},[\Omega,T_1^a]]=\kappa(T_1^a-T_2^a).}
+\end{equation}
+\begin{proof}
+Both partial traces of $j^a$ vanish. Tracing site 1 uses cyclicity on that site; tracing site 2 uses the fact that $\tr_2 h_{12}$ commutes with every generator by invariance, hence is scalar by irreducibility. By cyclicity and (48),
+\[
+ \tr_{12}(j^a X^a)=\tr_{12}\bigl(T_1^a\,\ii[h_{12},X^a]\bigr)=\kappa\chi_G\ne0 .
+\]
+Fix a measured component $a$ and replace the two-site cross product in (26) by $X^a_{x,x+r}$. Different ordered pairs of occupied sites are trace-orthogonal unless they coincide. The norm is still $O(\sqrt R)$ and only the unit-separation term contributes to the overlap, now $\kappa\chi_G$. At nonadjacent ends the continuity equations give exactly the two shifted weights in (27), with $f^{abc}$ instead of $\epsilon_{abc}$. At adjacency the action of the shared bond is precisely (48), whose translation sum vanishes. This also proves the weak all-time bound $V(t)\gtrsim t$ as in Section 4.1.
+
+All ingredients for the two constructions now hold. In the first use (37) with $T^c$ and $C_b=\sum_c f^{abc}(C_w^{R,c}+C_w^{L,c})$. Antisymmetry again gives the plus sign. In the second use the same anchor blocks, the two vanishing partial traces and constant static structure factors; finite sums of components only change constants. The per-component norms are the same by assumption. Thus (40)--(43), including (42a)--(42c), and the implication (44) transfer without changes of exponent. No transfer of the logarithmic XXX construction is being asserted.
+\end{proof}
+
+For a simple Lie algebra the real symmetric form obtained by polarizing $\norm{A_t^a}^2$ is invariant under the adjoint group. Relative to the invariant trace metric its self-adjoint matrix has invariant eigenspaces, which are ideals. Simplicity makes it scalar. In the orthogonal vector family one can instead use coordinate sign changes, which kill cross terms between distinct antisymmetric pairs, and permutations, which identify all diagonal entries. These are symmetries of the full orthogonal bond, even for $N=4$ where the Lie algebra is not simple. Thus the norm condition holds for every normalized real direction; rescaling a nonzero direction changes constants only.
+
+\lead{Fundamental $\SU(N)$, $N\ge2$.} Choose the ordinary trace normalization $\Tr(T^aT^b)=\delta_{ab}/2$. Completing to the full matrix basis by $\id/\sqrt{2N}$ gives $\Omega=(P-\id/N)/2$ by the matrix-unit completeness identity. For $h=P$, $P^2=\id$ and $PT_1^aP=T_2^a$ give $j^a=2X^a$ and
+\[
+ [P,[\Omega,T_1^a]]=\tfrac12[P,[P,T_1^a]]=T_1^a-T_2^a .
+\]
+Thus $\kappa=1$. No vanishing of a symmetric third-order tensor is needed. For $N=2$ multiplying the bond by $J/2$ and adding a constant gives the XXX normalization and $\kappa=J/2$.
+
+\lead{Harmonic Babujian--Takhtajan bonds, all $s=1/2,1,3/2,\ldots$.} Now $T^a=S^a$ in the spin-$s$ representation. The two-site spin-$l$ block has
+\[
+ \Omega_l=\frac{l(l+1)-2s(s+1)}{2},\qquad
+ h_l=H_l=\sum_{m=1}^l\frac1m,\qquad 0\le l\le2s .
+\]
+The $l,l'$ block of the double commutator is $(h_l-h_{l'})(\Omega_l-\Omega_{l'})$ times $(S_1^a)_{ll'}$. As a vector, $S_1^a$ connects only equal or adjacent spins. The equal blocks vanish in the commutator. On adjacent blocks the product is $l\cdot(1/l)=1$ for the higher spin $l$. The difference $S_1^a-S_2^a$ has zero diagonal blocks, since exchange acts as a scalar on each multiplicity-one block and the difference is exchange-odd. Off diagonal it equals $2 S_1^a$ because the sum is block diagonal. This proves $\kappa=1/2$. Conversely, where the adjacent blocks are nonzero the criterion forces $h_l-h_{l-1}=2\kappa/l$.
+
+For example at $s=1$ the harmonic bond is $3/2+(\Omega-\Omega^2)/4$. The purely bilinear $h=\Omega$ would give the distinct products $1$ and $4$. Both transitions occur: in the total-$S^z=0$ subspace the spin-$0,1,2$ eigenvectors in the ordered product basis $|1,-1\rangle,|0,0\rangle,|-1,1\rangle$ are proportional to $(1,-1,1),(1,0,-1),(1,2,1)$. The matrix of $S_1^z$ is $\operatorname{diag}(1,0,-1)$ there, giving nonzero elements on both adjacent pairs. Hence the spin-one bilinear bond really does fail (48).
+
+\lead{Vector $\SO(N)$, $N\ge3$.} Use $T^{ij}=\ii(E_{ij}-E_{ji})$, $i<j$, with $E_{ij}$ matrix units. Expanding the sum gives $\Omega=P-K$, $K=\sum_{ij}|ii\rangle\langle jj|$. On the symmetric traceless, antisymmetric and scalar subspaces respectively the eigenvalues are
+\[
+ \begin{array}{c|ccc}
+  &\mathrm{sym}_0&\mathrm{alt}&\mathrm{scalar}\\ \hline
+ \Omega &1&-1&1-N\\
+ h=P-2K/(N-2)&1&-1&1-2N/(N-2)
+ \end{array}
+\]
+Indeed $K$ is $N$ times projection onto the normalized scalar vector. The difference $T_1^a-T_2^a$ connects only opposite exchange parities and the total generator preserves all three subspaces. As in the spin calculation the two possible difference products are $2\cdot2$ and $(2-N)(-4/(N-2))$, both 4. Hence $\kappa=2$. At $N=2$ the stated bond is singular and the abelian algebra has no such antisymmetric structure tensor; this case is excluded.
+
+\lead{The XXZ boundary.} For the spin-$1/2$ bond
+\[
+ h=J(S_1^xS_2^x+S_1^yS_2^y+\Delta S_1^zS_2^z)
+\]
+the longitudinal charge satisfies B1 for every real $\Delta$. But
+\[
+ [h,S_1^x+S_2^x]=\ii J(\Delta-1)(S_1^y S_2^z+S_1^z S_2^y).
+\]
+For $\Delta\ne1$ a direct use of (27) would omit transverse source terms in the bulk. There is a separate equivalence at $\Delta=-1$: rotate every even site by $\pi$ about $z$ on the line or an even ring. This sends the Hamiltonian to minus XXX, reverses the longitudinal current and preserves the density. The second moment agrees with XXX since (1) is even in time.
+
+At $\Delta=0$ put $F=\sum_x S_x^+S_{x+1}^-$. Then $H=J(F+F^\dagger)/2$ and $I_L=\ii J(F-F^\dagger)/2$. Distinct terms of $F$ and $F^\dagger$ commute even on adjacent bonds, where the shared ladder operators are identical. On equal bonds the commutator is $\spin_x-\spin_{x+1}$ for spin $1/2$. Thus $[F,F^\dagger]=0$, $I_L$ is conserved, and (3) gives $\Dr(0)=J^2/8$ and $V(t)=J^2t^2/8$ in this XX control. The spin flip is intact. Failure of the direct transverse argument away from $\Delta=1$ determines neither a phase diagram nor the absence of other useful conservation laws.
+
+\bookmark{map}{6. Proof dependencies and exact checks}
+\section{Proof dependencies and exact checks}\sectionmark{Proof dependencies and exact checks}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\footnotesize]
+\tikzset{box/.style={align=center,rounded corners=2pt,inner xsep=2pt,inner ysep=4pt,minimum height=1.09cm},
+ base/.style={box,fill=mist,text=ink,draw=ink!25},
+ power/.style={box,fill=pale,text=ocean,draw=ocean!40},
+ line/.style={->,semithick,draw=slate},branch/.style={->,semithick,draw=ocean}}
+\node[box,fill=ink,text=white,text width=14.32cm,minimum height=.83cm] (top) at (7.35,7.56)
+ {\textbf{Fixed-time thermodynamic limit}\quad (1)--(3)\qquad Current cocycle and average comparison (6)};
+\node[base,text width=3.64cm] (a) at (1.99,5.99) {\textbf{A $\cdot$ spin-$1/2$ XXX}\\Auxiliary-spin charges};
+\node[base,text width=3.64cm] (b) at (5.98,5.99) {\textbf{B1 $\cdot$ finite-range $U(1)$}\\Stationary product tilt};
+\node[power,text width=6.31cm] (c) at (11.38,5.99) {\textbf{B2+ $\cdot$ single-bond test (48)}\\Contact cancellation (26)--(27)};
+\foreach \n in {a,b,c}{\draw[line] (top.south -| \n.north)--(\n.north);}
+\node[base,text width=3.64cm] (aa) at (1.99,4.35) {Rank absorption, closure\\and Gram sums (7)--(21)};
+\node[base,text width=3.64cm] (bb) at (5.98,4.35) {Positive interpolation\\$(h,T)\mapsto(2h,T/4)$};
+\node[power,text width=2.93cm] (cl) at (9.69,4.35) {Word attachment\\(37)--(39)};
+\node[power,text width=2.93cm] (cr) at (13.07,4.35) {Momentum shift\\(35)--(36), (31+)};
+\draw[line] (a)--(aa);\draw[line] (b)--(bb);
+\foreach \n in {cl,cr}{\draw[branch] (c.south -| \n.north)--(\n.north);}
+\node[base,text width=3.64cm,minimum height=1.56cm] (aaa) at (1.99,2.50)
+ {Pointwise $T\log T$\\$m(T)\gtrsim 1/T$\\Field bound (24)};
+\node[base,text width=3.64cm,minimum height=1.56cm] (bbb) at (5.98,2.50)
+ {Field-to-average bound\\(5)--(6)\\No endpoint inference};
+\node[power,text width=6.31cm,minimum height=1.56cm] (cc) at (11.38,2.50)
+ {\textbf{Either proof gives (40)}\\Average $6/5$ and negative moment $V^{-5/4}$\\Limsup $3-\sqrt3$ and windows (43)--(44)};
+\draw[line] (aa)--(aaa);\draw[line] (bb)--(bbb);
+\foreach \n in {cl,cr}{\draw[branch] (\n.south)--(cc.north -| \n.south);}
+\node[box,fill=clay!7,draw=clay!40,text=clay,text width=14.32cm,minimum height=1.03cm] at (7.35,.65)
+ {\textbf{Limits of the deductions}\quad Controlled projection cap (46) $\cdot$ resonant bands $\cdot$ signed cutoff kernels\\Regular variation (47) would settle the hard cutoff; it is an additional assumption.};
+\end{tikzpicture}
+\caption{Logical dependencies. The two constructions in the right column are alternatives. The field estimate from A can be used as input to B1, but neither the field comparison nor auxiliary-spin closure is needed for B2+. The bottom row describes obstructions, not further consequences for the spectrum of the chain.}
+\end{figure}
+
+The accompanying \texttt{verify.py} uses standard-library integer, Gaussian rational and rational arithmetic for every decision. A named test requires equality with the target and inequality with a specified alternative. Of 120 such tests, seven are explicitly labeled \texttt{[balance only]}; the other 113 include normalization and negative controls and are not 113 independent physical experiments. The code checks finite identities, not the infinite-volume estimates by extrapolation. We detail the checks most sensitive to conventions.
+
+\lead{Auxiliary spins and closure.} In an orthogonal weight basis indexed by $k=0,\ldots,d-1$, take basis norm squared $1/\binom{d-1}k$, raising coefficient $d-1-k$ and lowering coefficient $k$. This keeps the entries rational while requiring the metric adjoint. Projection by polynomials in the conjugation Casimir checks (10) on explicit output matrices. The hitting-time difference equations are checked at every positive rank through $d=21$, and direct partial traces test (14) and (18), including a gap. The mapping trace in (15) at $L=4$ is compared entry by entry with an independent derivative of the periodic auxiliary paths. With $x=2\lambda$, $N_x=x^2+d^2$, $W=x+\ii(1+2B)$ and $T_W=\Tr_{\aux}\prod W$ in monodromy order, the raw charge used there is
+\[
+ \frac{\ii N_x\bigl(T_W^\dagger\partial_xT_W-(\partial_xT_W^\dagger)T_W\bigr)-2L T_W^\dagger T_W}{4N_x^L} .
+\]
+Commutation alone would not test the compensation coefficient. Further rings at $L=6,8$ test conservation, the $MQ$ projection, tilted covariances and the distinction between a zero-weight sector and a zero-field trace. Total-spin projections at $L=6$ check both types of nonzero weight in (4).
+
+\lead{Cross-scale and field checks.} A two-auxiliary contraction of physical indices in reverse trace order gives a mixed Gram calculation, rather than a product of two rank probabilities. On dimensions $d,e$ the invariant algebra is spanned by $1,\Xi,\ldots,\Xi^{\min(d,e)-1}$, $\Xi=4T_d\cdot T_e$, by multiplicity-free spin addition and the distinct Casimir eigenvalues. The code checks the full matrix reconstruction and solves for a fixed functional normalized on the identity. To see why the limiting functional exists, apply rank absorption to each factor of a simple tensor: in each the scalar projection converges by orthogonal increments, and the orthogonal remainder tends to zero. Cauchy--Schwarz then gives convergence of the mixed trace, and finite-dimensional linearity extends this to every input. The sampled systems have unique solutions. Literal open traces for lengths through four steps give independent comparisons. In the raw convention $\sqrt{c_{s_d}c_{s_e}}G_{de}$, examples are $4/5$ at $(2,3)$ and $52/25$ at $(3,5)$.
+
+The subtraction in (21) is checked both on small closed rings and by Pauli-word decoding on $L=19,23$ at truncation $n=3$. The latter tests the nonzero connected remainder divided by $L$ and the span degeneracy in (46). For (25) a weighted partial trace is supplemented by the paired remainders from the common finite prefix. A separately solved centered resolvent supplies the exact geometric tails. Finite prefixes without that correction need not reproduce infinite-prefix covariances. The table shows selected ratios for $J=1$ and $\lambda=d/2$; the small tilt uses rational $r=e^h=10001/10000$, without identifying $r-1$ with $h$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$d$ & $K_Q(0)$ & $M_d(\log r)/(r-1)^2$ & $\lim_{h\to0}M_d(h)/h^2$ & $M_d(\log(3/2))$\\\midrule
+2 & 0.75 & 0.02083125 & 0.02083333 & 0.00300000\\
+3 & 2.00 & 0.02468889 & 0.02469136 & 0.00319560\\
+8 & 15.75 & 0.02734101 & 0.02734375 & 0.00168432\\
+16 & 63.75 & 0.02766649 & 0.02766927 & 0.00063621\\
+21 & 110.00 & 0.02771200 & 0.02771479 & 0.00040971\\\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{28\baselineskip}
+\lead{Boundaries and signs.} Periodic Pauli words test (26)--(27) and a separated convolution with nonzero off-site lags. Unquotiented line commutators are compared with re-anchored powers up to order five at $k=\pi/2,\pi,3\pi/2$. Both terms of the attachment commutator are tested separately on words with gaps, on both sides. Direct two-site checks of (48) cover permutation dimensions $2$ through $7$, including a full traceless Hermitian basis and Casimir reconstruction for $\SU(3)$, orthogonal dimensions $3$ through $7$, and harmonic spin dimensions $2$ through $6$. The scalar current overlaps are checked in all three families. The XXZ controls test the staggered rotation and the failure of the isotropic identities at $\Delta=2$. A full two-down-spin sector at $L=24$ checks the outermost commutator amplitudes and the first forbidden distance for orders one through six.
+
+\subsection*{What remains to be controlled}
+The distinction between the two terms in (40) persists in frequency space. In (43) the factor $H_>(T)$ comes from estimating the high-frequency pairing by a product of norms. A bound on the pairing itself, in particular on the contribution of $[\cL,C_a]X_R^a$ in (39), could use information discarded in that step. Any such improvement yielding an all-time power would have to distinguish the chain from the narrow bands in Section 5.3. Their resonances are compatible with the scalar constraints even though they admit low values on sparse time intervals.
+
+The ordinary cutoff presents a separate problem: the positive and negative lobes of $\sin(T\omega)/\omega$ can contribute at the same order. Even two-sided estimates at the KPZ power and exact agreement with any prescribed finite list of current moments do not force the sign, as Section 5.5 shows. The ratio limit in (47) would suffice, but it would require additional dynamical information. Thus neither the uniform power, the ordinary cutoff limit nor a dynamical universality class follows from the bounds proved here.
+
+\bookmark{references}{References}
+\begin{thebibliography}{3}\small
+\bibitem{ip} Enej Ilievski and Toma\v z Prosen,
+\emph{Thermodynamic bounds on Drude weights in terms of almost-conserved quantities},
+Commun. Math. Phys. \textbf{318}, 809--830 (2013).
+DOI: \texttt{10.1007/s00220-012-1599-4}. arXiv:1111.3830.
+\bibitem{idmp} Enej Ilievski, Jacopo De Nardis, Marko Medenjak, and Toma\v z Prosen,
+\emph{Superdiffusion in One-Dimensional Quantum Lattice Models},
+Phys. Rev. Lett. \textbf{121}, 230602 (2018).
+DOI: \texttt{10.1103/PhysRevLett.121.230602}. arXiv:1806.03288.
+\bibitem{idgvw} Enej Ilievski, Jacopo De Nardis, Sarang Gopalakrishnan, Romain Vasseur, and Brayden Ware,
+\emph{Superuniversality of Superdiffusion},
+Phys. Rev. X \textbf{11}, 031023 (2021).
+DOI: \texttt{10.1103/PhysRevX.11.031023}.
+\end{thebibliography}
+\end{document}
