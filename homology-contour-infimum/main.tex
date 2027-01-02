@@ -1,0 +1,915 @@
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main.
+% Keep page streams directly inspectable; compress font resources at close.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfcompresslevel=0
+\pdfobjcompresslevel=0
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[width=155mm,height=234mm,centering,headheight=23pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,booktabs,enumitem,etoolbox}
+% Complete the script-capital and sans-serif alphabets in the embedded
+% subsets. Expand the IJ ligatures on extraction, consistently with fi/ff.
+\AddToHook{enddocument/afterlastpage}{%
+  \global\pdfcompresslevel=1
+  \pdfglyphtounicode{IJ}{0049 004A}\pdfglyphtounicode{ij}{0069 006A}%
+  \begingroup
+    \font\subsetfont=NewTXMI7 at 1pt\relax
+    \pdfincludechars\subsetfont{ABCDEFGHIJKLMNOPQRSTUVWXYZ}%
+    \font\subsetfont=ec-qhvr at 1pt\relax
+    \pdfincludechars\subsetfont{ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz}%
+  \endgroup}
+\usepackage{titlesec,titletoc,fancyhdr,caption}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.markings}
+\definecolor{ink}{HTML}{172F49}
+\definecolor{sea}{HTML}{006F70}
+\definecolor{blue}{HTML}{2D5F99}
+\definecolor{gold}{HTML}{AF4C1D}
+\definecolor{slate}{HTML}{526378}
+\usepackage[colorlinks,linkcolor=blue,citecolor=sea,urlcolor=blue,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={The homology infimum for contour deformations},
+ pdfsubject={Absolute holomorphic volume, integer chains and the sign problem},
+ pdfkeywords={holomorphic forms, contour deformation, integer homology, phase, Lee-Yang zeros}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\sffamily\bfseries\small\color{sea}\thepage}
+\fancyhead[RE]{\sffamily\small\color{slate}Absolute holomorphic volume and integer homology}
+\fancyhead[LO]{\sffamily\small\color{slate}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace\textperiodcentered\enspace #1}{}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate!40}\leaders\hrule height .4pt\hfill}}
+\titleformat{\section}{\color{ink}\sffamily\Large\bfseries}{\textcolor{sea}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\color{sea}\sffamily\large\bfseries}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .4ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{2.1ex plus .4ex minus .3ex}{.8ex}
+\setcounter{tocdepth}{1}
+\titlecontents{section}[2em]{\addvspace{2pt}\small}{\contentslabel{1.9em}}{}{\titlerule*[.7em]{.}\contentspage}
+\captionsetup{font=small,labelfont={sf,bf,color=sea},labelsep=period,margin=5mm,skip=5pt}
+\setlist{topsep=4pt,itemsep=2pt,parsep=0pt,leftmargin=1.8em}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\intextsep}{12pt plus 2pt minus 3pt}
+\setlength{\jot}{4pt}
+\renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.78}
+\renewcommand{\textfraction}{.10}\renewcommand{\floatpagefraction}{.76}
+\clubpenalty=8500 \widowpenalty=8500 \displaywidowpenalty=8000
+\raggedbottom
+\newtheoremstyle{result}{8pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{corollary}{Corollary}
+\newtheorem*{lemma}{Lemma}
+\newtheorem*{proposition}{Proposition}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textcolor{ink}{\textbf{#1.}}\enspace}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\small\color{sea}#1}}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}\newcommand{\Sp}{\mathcal S}\newcommand{\Pol}{\mathcal P}
+\newcommand{\Hol}{\mathcal O}\newcommand{\HH}{\mathcal H}
+\newcommand{\E}{\mathcal E}\newcommand{\M}{\mathbf M}
+\newcommand{\dif}{\,d}\newcommand{\ii}{\mathrm i}
+\newcommand{\Dpar}{D_{\mathrm{par}}}\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dist}{\operatorname{dist}}\newcommand{\intr}{\operatorname{int}}
+\newcommand{\rank}{\operatorname{rank}}\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\Real}{\operatorname{Re}}\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\eps}{\varepsilon}\newcommand{\dz}{dz_1\wedge\cdots\wedge dz_n}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\tikzset{pic/.style={x=1cm,y=1cm,>=Stealth,font=\small,text=ink,line cap=round,line join=round},
+ panel/.style={font=\sffamily\bfseries\small,text=ink,anchor=west},
+ note/.style={font=\footnotesize,text=slate,align=center},
+ axis/.style={slate!65,thin,-{Stealth[length=1.6mm]}},
+ route/.style={line width=1.15pt,postaction={decorate},decoration={markings,mark=at position .56 with {\arrow{Stealth[length=2.1mm]}}}}}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{The homology infimum for contour deformations}{title}
+\noindent\eyebrow{COMPLEX GEOMETRY\enspace /\enspace MATHEMATICAL PHYSICS}\par
+\vspace{4pt}\noindent{\color{sea}\rule{\linewidth}{1.2pt}}\par
+\vspace{13pt}
+{\noindent\color{ink}\bfseries\fontsize{28}{31}\selectfont The homology infimum for\\[2pt]contour deformations\par}
+\vspace{9pt}
+{\noindent\sffamily\large\color{slate}Absolute holomorphic volume, integer chains and the sign problem\par}
+\vspace{20pt}
+\noindent\eyebrow{ABSTRACT}\par\smallskip
+\noindent Let $\omega$ be a single-valued holomorphic top form on a connected complex manifold of dimension at least two with no nonconstant bounded holomorphic functions. For an absolutely integrable, properly embedded oriented middle-dimensional cycle, we prove that the infimum of absolute pullback integrals in its integer class equals the modulus of its period. Smooth embeddings suffice. The ends can be kept fixed, but the topology need not be. A branched complex curve makes narrow strips cheap to move modulo integer boundaries. We use this estimate to realize real coefficients, identify the local dual, glue it across charts and finally turn cancellation of sheets into surgery on the source.
+
+For independent Abelian plaquettes, a real two-frame disproves the exterior-product domination asserted in \S VII of Lawrence and Yamauchi. A rational certificate separates the product and unrestricted infima at a nonzero period. A finite-density scalar and two rotor rings illustrate why positive currents and Lee--Yang zeros address questions different from contour optimization. A one-dimensional obstruction shows that the dimension hypothesis is sharp. For a tilted quartic double well we construct a positive analytic graph, despite a strict thimble gap, and give a polynomial bit algorithm for evaluating it. The general theorem gives no efficient construction or sampler.
+\vfill
+\begingroup
+\renewcommand{\contentsname}{Contents}
+\titlespacing*{\section}{0pt}{0pt}{6pt}
+\titleformat{\section}{\color{sea}\sffamily\small\bfseries}{}{0pt}{\MakeUppercase}
+\tableofcontents
+\endgroup
+\vfill\noindent{\color{slate!50}\rule{\linewidth}{.5pt}}\par
+\newpage
+
+\section{Absolute volume and the integer class}\label{sec:setting}
+Let $X$ be a connected complex $n$-manifold, Hausdorff and second countable. In a holomorphic chart write $\omega=g(z)\,\dz$. For a real parametrization $F$ the density in question is
+\[
+ |F^*\omega|=\left|g(F(u))\det_{\C}\big(\partial_{u_1}F,\ldots,\partial_{u_n}F\big)\right|\,d^nu .
+\]
+We evaluate on a \emph{single real frame} before taking the absolute value. The density vanishes on any tangent plane containing a complex line, even when the real Gram determinant is positive. Thus this functional is not Riemannian area. Conversely, the numerator retains the entire complex Jacobian, including its phase.
+
+Choose an absolutely integrable representative $C:C_0\hookrightarrow X$, a smooth proper embedding of an oriented, boundaryless real $n$-manifold. Write
+\[
+ D(M)=\int_M|\omega|,\qquad Z=\int_{C_0}\omega,\qquad D(C_0)<\infty .
+\]
+Let $\E$ consist of such embeddings that agree with $C_0$ as oriented manifolds off a compact set and whose difference from it bounds a compact integer chain. Equivalently, cut off the common exterior and require the difference to vanish in ordinary integer homology. We identify an embedding with its image. Disconnected components, including new compact components, and changes of topology are allowed.
+
+\begin{theorem}[Exact integer-homology infimum]\label{thm:main}
+Suppose $n\ge2$ and every bounded holomorphic function on $X$ is constant. For every single-valued holomorphic top form $\omega$ and representative as above,
+\begin{equation}\label{eq:main}
+ \boxed{\displaystyle D_*:=\inf_{M\in\E}\int_M|\omega|=\left|\int_{C_0}\omega\right|=|Z|.}
+\end{equation}
+In particular the infimum is approached by smooth, properly embedded oriented representatives with the original ends.
+\end{theorem}
+
+Since $d\omega=0$, Stokes' theorem and the triangle inequality give the lower bound. The conclusion persists in any larger absolutely integrable class preserving the period, for instance a decay class in which the connecting caps at infinity have vanishing integrals. Arbitrary locally finite homology, or a relative class at a fixed finite cutoff without a cap prescription, need not preserve a period. The case $\omega\equiv0$ is immediate; henceforth we exclude it.
+
+\lead{Phase conventions}For $Z\ne0$ we write
+\[
+ \sigma(M)=|Z|/D(M),\qquad \sigma_{\min}=\inf_{M\in\E}D(M)/|Z|=1/\sup_{M\in\E}\sigma(M).
+\]
+Thus the minimum \emph{cost ratio} and the supremal \emph{average phase modulus} are both one in Theorem~\ref{thm:main}. For $Z=0$ the assertion is $D_*=0$; the phase modulus is zero on positive-mass contours and is undefined at zero mass. No normalized optimum is assigned there.
+
+\lead{Scope}Zeros of $g$ are allowed; a global logarithm of $g$ is unnecessary. A generally multivalued $\det(D)^\alpha$ for $\alpha\notin\Z$ is excluded unless single-valued holomorphy is separately secured. No assertion about twisted homology is intended. The theorem is about an infimum, not attainment, isotopy, a fixed source, a graph or a family of flows. It is pointwise in finite volume. There is no polynomial bound here on genus, multiplicity in the construction, support radius, precision, construction time or samplability. The computational sign problem remains open in this generality.
+
+\subsection{Three masses and a metric group}
+For open $Y\subset X$ let $\Sp_k(Y)$ consist of finite integer sums of pushforwards of oriented closed affine $k$-simplices by maps smooth on a neighborhood, identified as currents. We also use smooth triangulations of compact pieces with corners. All these chains have compact support in $Y$. In coordinates, $\Pol_k(Y;\mathbb K)$ denotes affine polyhedral chains over $\mathbb K=\Z$ or $\R$. Degenerate pieces are zero. For an $n$-current of this kind define $D(T)$ as the total variation of the complex measure $\psi\mapsto T(\psi\omega)$. Distinguish this from $\Dpar(F)=\int |F^*\omega|$, which counts all sheets, and from ordinary real mass $\M$. On a chart compactum, $D\le c\M$. On regular overlaps, $D$ combines signed multiplicities \emph{before} taking their modulus. Section~\ref{sec:surgery} pays for realizing these cancellations.
+
+Set
+\begin{equation}\label{eq:group}
+ p_Y(T)=\inf_{A\in\Sp_{n+1}(Y)}D(T+\partial A),\qquad
+ G_Y=\widehat{\Sp_n(Y)/\{p_Y=0\}} .
+\end{equation}
+The distance is $p_Y$ of the difference, and $[T]_Y$ denotes the image. Symmetry and subadditivity follow by adding competitors, and $p_Y$ is invariant under addition of boundaries. Inclusion induces a contraction of metric abelian groups. The norm in $G_Y$ is distance to zero: we do not assume divisibility or even $p_Y(kT)=|k|p_Y(T)$.
+
+We use $\partial(A\times B)=\partial A\times B+(-1)^{\dim A}A\times\partial B$. Cones and homotopy prisms are triangulated products; the apex end of a cone over a positive-dimensional chain is zero as a current. Current equality survives smooth pushforward and multiplication by an interval (integrate a test form first along the interval). Thus no identification of face parametrizations is needed. Throughout, a chart ball $U$ is Euclidean in its coordinates and has closure compactly contained in a larger chart, so $\sup_{\bar U}|g|<\infty$.
+
+\lead{Proof strategy}In a chart, L1 gives a quadratic cost for moving a strip, and L2 turns this into a rounding theorem including real boundaries. L3 identifies the full real dual by regularizing polyhedral functionals. L4 glues local Banach spaces without applying Hahn--Banach to an integer group. L5 converts the resulting current estimate into an embedding. We use standard facts about smooth manifolds and transversality \cite{lee,hirsch}, the area formula \cite{federer}, and elementary complex geometry \cite{griffiths-harris}; the relaxation and realization arguments are given below.
+
+\section{L1. A holomorphic bridge for adjacent strips}\label{sec:bridge}
+In a totally real affine $n$-plane, a real basis is also a complex basis of the ambient vector space. Use the corresponding complex affine coordinates, absorbing their constant determinant into $g$. Write the first two as $z=x+\ii y,w$, translate the real transverse center to $w=0$, and orient by the displayed order. Set
+\[
+ P[a,b]=[0,L]_x\times[a,b]_w\quad(y=0),\qquad E_h=P[-h,0]-P[0,h].
+\]
+Intervals are oriented, so reversing one negates the chain. The remaining real coordinates range over a rectangle $Q$ of volume $|Q|$; for $n=2$ omit this factor and set $|Q|=1$.
+
+\begin{lemma}[Strip estimate]
+Suppose a buffer $|w|\le5r/4$, $0\le y\le H_*$ over the entire base segment and $Q$ lies \emph{inside $U$}. For $h\ge0$ with the original strips in $U$,
+\begin{equation}\label{eq:strip}
+ p_U(E_h\times Q)\le C L|Q|\,h^2/r .
+\end{equation}
+The constant uses only the coefficient bound and the fixed frame.
+\end{lemma}
+
+For the interior cells of a polytope $P\Subset U$, the positive coordinate distance $\dist(P,\partial U)$ guarantees such a uniform buffer in $U$, after allowing for the fixed linear coordinate change. Containment merely in the larger chart would not suffice. Zero width is trivial; for $h\ge r/2$ the untreated mass is at most $2\sup|g|Lh|Q|$, giving the estimate. Assume $0<h<r/2$ and $L>0$.
+
+\subsection{Whole covers, not cut sheets}
+Choose $0<\delta<h/2$, $kL=4\pi m$ with $m$ a positive integer, and $H=k^{-1}\log(r^2/\delta^2)<H_*$. Above the rectangle $[0,L]+\ii[0,H]$ take both complete curves, complex oriented,
+\[
+ \Gamma_a:\quad w^2=a^2+r^2e^{\ii kz},\qquad a\in\{0,h\}.
+\]
+Here $|w|\le\sqrt{h^2+r^2}<5r/4$. The first cover is two graphs. The second has branch values $x=(2j+1)\pi/k$, $0\le j<2m$, at $y=k^{-1}\log(r^2/h^2)\in(0,H)$. At $w=0$ the $z$-derivative of the defining left side minus right side is $\ii kh^2\ne0$, so $w$ itself is a smooth holomorphic coordinate. Only the base rectangle produces boundary. The compact surfaces with corners admit finite smooth triangulations and $dz\wedge dw$ vanishes everywhere on them, including over the branch values.
+
+For $j=\pm1$ let $c_j=jh$. Use the following bottom and top boundary roots, taking radicals near~1:
+\[
+ \begin{aligned}
+ b_{a,j}(x)&=jr e^{\ii kx/2}\sqrt{1+(a^2/r^2)e^{-\ii kx}},\\
+ d_{0,j}(x)&=j\delta e^{\ii kx/2},&
+ d_{h,j}(x)&=jh\sqrt{1+(\delta^2/h^2)e^{\ii kx}} .
+ \end{aligned}
+\]
+Signs match at the two ends since $kL=4\pi m$. Denote the bottom and top edges in increasing $x$ by $B_{a,j}$ and $A_{a,j}$; $C_c^y$ means the same direction at constant $w=c$ and height $y$. At $e=0,L$ put $\epsilon_0=-1$, $\epsilon_L=1$. The rising side root $j\sqrt{a^2+r^2e^{-ky}}$ gives $\gamma_{a,j}^e$ and the rising constant gives $v_c^e$.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[pic]
+\node[panel] at (0,4.8) {A\enspace Local two-sheet projection};
+\node[panel] at (6.9,4.8) {B\enspace Signed boundary reduction};
+\fill[blue!6] (.45,.68) -- (4.9,.68) -- (6.05,1.38) -- (1.6,1.38) -- cycle;
+\draw[blue!60] (.45,.68) -- (4.9,.68) -- (6.05,1.38) -- (1.6,1.38) -- cycle;
+\draw[slate,dashed] (3.24,1.02) -- (3.24,2.97);
+\fill[gold] (3.24,1.02) circle (2pt);
+\path[fill=sea!15,draw=sea,thick] (.55,3.4) .. controls (2.55,3.4) and (2.32,2.17) .. (4.9,2.17) -- (5.85,2.77) .. controls (3.27,2.77) and (3.5,4) .. (1.5,4) -- cycle;
+\path[fill=blue!12,draw=blue,thick] (.55,2.17) .. controls (2.55,2.17) and (2.32,3.4) .. (4.9,3.4) -- (5.85,4) .. controls (3.27,4) and (3.5,2.77) .. (1.5,2.77) -- cycle;
+\draw[sea,thick] (.55,3.4) .. controls (2.55,3.4) and (2.32,2.17) .. (4.9,2.17);
+\fill[gold] (3.24,3.04) circle (2.3pt);
+\draw[gold,thin] (3.24,3.16) -- (3.24,3.91);
+\node[font=\footnotesize,text=gold] at (3.24,4.15) {$w=0$};
+\node[note] at (3.2,.26) {Base rectangle in the $z$-plane};
+\draw[slate!35] (6.55,.15) -- (6.55,4.4);
+\foreach \y/\lab/\rhs in {4/{1, 2}/{\Gamma_0-\Gamma_h},3.19/{3, 4, 5}/{-S_j-T_{h,j}+T_{0,j}},2.38/{6, 7}/{V_{c_j}-V_0},1.57/{8}/{\epsilon_e F_j^e}}{
+ \node[fill=sea!9,rounded corners=2pt,minimum width=1.43cm,minimum height=.57cm,font=\sffamily\footnotesize\bfseries,text=sea] at (7.82,\y) {\lab};
+ \node[anchor=west] at (8.7,\y) {$\rhs$};
+ \draw[slate!75,->] (12.26,\y) -- (12.9,\y);
+}
+\node[note] at (13.73,4) {roots};
+\node[note] at (13.73,3.19) {join};
+\node[note] at (13.73,2.38) {lower};
+\node[note] at (13.73,1.57) {cap};
+\draw[slate!55] (7.1,1.06) -- (14.45,1.06);
+\node[text=gold] at (10.8,.51) {$\partial E'=C_{-h}^0-2C_0^0+C_h^0+\text{ends}$};
+\end{tikzpicture}
+\caption{The bridge and its eight integer blocks. The ribbons depict exchange of sheets around one branch value, not intersection of sheets in the total space. The side caps replace the seven-edge paths by the required end intervals.}\label{fig:bridge}
+\end{figure}
+
+\subsection{An integer boundary computation}
+Orient ruled strips by $(x,t)$, $0\le t\le1$. Let $S_j$ interpolate linearly from $b_{0,j}$ to $b_{h,j}$, and $T_{a,j}$ from $d_{a,j}$ to $0$ if $a=0$ or $c_j$ if $a=h$. Their end edges in increasing $t$ are $s_j^e,t_{a,j}^e$. Write $V_c$ for the $z$-rectangle at $w=c$ oriented by $dx\wedge dy$. At the bottom of end $e$ let $W_j^e$ run from $c_j$ to $0$, and set
+\[
+ R_j^e=\gamma_{0,j}^e-\gamma_{h,j}^e-s_j^e-t_{h,j}^e+t_{0,j}^e+v_{c_j}^e-v_0^e .
+\]
+Indeed, traversing $v_{c_j},-t_{h,j},-\gamma_{h,j},-s_j,\gamma_{0,j},t_{0,j},-v_0$ in that order goes from $c_j$ to~0. Cone the cycle $W_j^e-R_j^e$ in the end's real $(y,w)$-plane from $(0,0)$ to obtain $F_j^e$ with that boundary.
+
+Figure~\ref{fig:bridge} summarizes the geometry, and the table defines $E'$ by its signed blocks. Sum over $j$ (for the covers, only the \emph{boundary} is indexed by $j$). Sum the last column also over $e$ with factor $\epsilon_e$; the last block already carries this orientation. In the first seven rows, the edge at parameter~0 runs right, the one at the final parameter runs left.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}clll@{}}
+\toprule
+ & \textbf{Signed block} & \textbf{Long edges per sign} & \textbf{End edges, factor $\epsilon_e$ out}\\
+\midrule
+1 & $\Gamma_0$ & $B_{0,j}-A_{0,j}$ & $\gamma_{0,j}^e$\\
+2 & $-\Gamma_h$ & $-B_{h,j}+A_{h,j}$ & $-\gamma_{h,j}^e$\\
+3 & $-S_j$ & $-B_{0,j}+B_{h,j}$ & $-s_j^e$\\
+4 & $-T_{h,j}$ & $-A_{h,j}+C_{c_j}^H$ & $-t_{h,j}^e$\\
+5 & $T_{0,j}$ & $A_{0,j}-C_0^H$ & $t_{0,j}^e$\\
+6 & $V_{c_j}$ & $C_{c_j}^0-C_{c_j}^H$ & $v_{c_j}^e$\\
+7 & $-V_0$ & $-C_0^0+C_0^H$ & $-v_0^e$\\
+8 & $\epsilon_e F_j^e$ & $0$ & $W_j^e-R_j^e$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The row pairs $(1,3),(2,3),(1,5),(2,4),(4,6),(5,7)$ cancel the two bottom roots, two top roots and two top constants, respectively. At each end the first seven entries sum to $R_j^e$. Thus
+\begin{equation}\label{eq:ledger}
+ \partial E'=C_{-h}^0+C_h^0-2C_0^0+\sum_e\epsilon_e(W_-^e+W_+^e)=\partial E_h .
+\end{equation}
+The central edge occurs twice with negative sign. Nothing here is computed modulo two.
+
+\subsection{Cost, products and nonadjacent strips}
+On a ruled strip the determinant of $dz\wedge dw$ on $(\partial_x,\partial_t)$ is $\partial_t w$: the high frequency in $\partial_x w$ does not enter. The bound $|\sqrt{1+v}-1|=|v|/|\sqrt{1+v}+1|\le |v|$ gives widths $h^2/r$ on the bottom and $\delta,\delta^2/h$ on top. The $V_c$ cost nothing. At an end, the roots are monotone and the path's total variations in $w,y$ are $O(r),O(H)$. The cone integral of $|dy\wedge dw|$ is bounded by $\tfrac12(H\Var(w)+(5r/4)\Var(y))$. Up to the coefficient bound the total cost is at most
+\[
+ 2L(h^2/r+\delta+\delta^2/h)+O(Hr).
+\]
+In the first two coordinates cone the closed difference inside the convex buffer, obtaining $\partial J=E'-E_h$. Adding $\partial(J\times Q)$ to $E_h\times Q$ gives $E'\times Q-J\times\partial Q$. The latter correction has three real directions in a complex two-space, so its top-form mass vanishes. It cannot simply be omitted from the boundary formula. Take $m\to\infty$ first and $\delta\downarrow0$ second to prove~\eqref{eq:strip}. Every competitor before the limit is a finite integer chain.
+
+Suppress all but the oriented $w$-interval $I[a,b]$, and write $A(c,d)=I[c-d,c]-I[c,c+d]$. For length $l\ge0$, shift $e\ge0$ and $c=(l+e)/2$, direct subtraction gives
+\begin{equation}\label{eq:mixed}
+ I[0,l]-I[e,e+l]=A(c,(l+e)/2)-A(c,|l-e|/2).
+\end{equation}
+In particular $A(c,-d)=A(c,d)$; when $l<e$ the gap cancels, without another sign change. For negative shifts exchange the strips. The cost is at most $CL|Q|(l+|e|)^2/r$. In an $n$-box of side lengths $O(d)$, shifting a subbox along one axis by $O(d)$ therefore costs $O(d^{n+1})$, using another axis as $x$. This use of a second coordinate is essential.
+
+\section{L2. Real coefficients from integer layers}\label{sec:rounding}
+For a convex oriented affine $n$-polytope $P\Subset U$ and a real affine coordinate $\ell$ nonconstant on its plane, set, for $0<t<1$ and $m=2^j$,
+\begin{equation}\label{eq:layers}
+ H_m(t,P,\ell)=\sum_{k\in\Z}\left[P\cap\{k/m\le\ell\le(k+t)/m\}\right]_U .
+\end{equation}
+Nonempty pieces form a finite family of disjoint closed sets. Lower-dimensional pieces are zero; for $t=0,1$ use $0,[P]_U$ directly. We will not divide any chain in $G_U$.
+
+\begin{lemma}[Layer limit]
+The limit $R(t,P)$ of~\eqref{eq:layers} exists, is independent of $\ell$, and extends additively in $t$ to $\R$ with
+\begin{equation}\label{eq:layersbound}
+ R(1,P)=[P]_U,\qquad \norm{R(t,P)}\le |t|D(P).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If the complex determinant of the plane vanishes, all pieces have zero mass. Otherwise the plane is totally real. Choose a grid with first coordinate $\ell$ and mesh $d=1/m$. The cells touching the boundary have total volume $O_P(d)$, by the $O(d)$ neighborhoods of its finitely many faces. Estimate these by ordinary mass. There are $O_P(d^{-n})$ interior cells with a uniform buffer as in L1. To pass from $m$ to $2m$, split the selected width $td$ in half and move just the second half so it starts at $d/2$ within the cell. By~\eqref{eq:mixed} each move costs $O(d^{n+1})$. The total $O(d)$ is summable over dyadic levels, proving convergence. A fixed shift of the selected interval within each period does not affect the limit: split at a wraparound, then translate at most two pieces by distances at most $d$.
+
+For independent linear parts of $\ell,\ell'$ take both as grid coordinates. If $t=a/b$ is rational, subdivide each of these two sides into $b$ equal parts. Each selection consists of $ab$ congruent columns. Pair them arbitrarily and translate in two successive coordinate directions, costing $O_b(d^{n+1})$ per interior cell. Intermediate columns need not be disjoint: subadditivity suffices. Parallel coordinates can be compared through a third functional not parallel to either, since $n\ge2$.
+
+For one axis the pieces for two proportions are nested. Their difference has mass tending to $|t-t'|D(P)$, by uniform continuity of $|g|$ on the compact piece and the boundary-cell estimate. Thus the group limit is Lipschitz in $t$; independence extends to irrationals and the bound follows on $[0,1]$. Place two intervals side by side, using shift invariance. This gives additivity for $s+t\le1$ and, on splitting at the period endpoint, a whole layer plus $R(s+t-1,P)$ otherwise. Extend by integer parts and inverses, giving~\eqref{eq:layersbound} for all real $t$.
+\end{proof}
+
+Subdivision with one fixed coordinate makes $R$ additive in a partition of $P$, and orientation reversal gives the inverse. On any common plane refine the pieces and combine signed coefficients first. Distinct planes intersect only in lower dimension. Consequently
+\[
+ \mathcal R\Big(\sum_i t_iP_i\Big)=\sum_i R(t_i,P_i)
+\]
+is a well-defined \emph{additive group} map on real polyhedral chains, equal to the original map for integer chains, with $\norm{\mathcal R(T)}\le D(T)$.
+
+\subsection{Why the layers kill real boundaries}
+Let $B$ be an affine $(n+1)$-polytope with direction space $E$. Since $\dim_\R(E\cap\ii E)\ge2$, this intersection contains a complex line $L$. Take a nonzero linear functional on $E$ annihilating $L$, possible since $n+1>2$, and call its affine version $\ell$. Slice $B$ by the same closed layers as in~\eqref{eq:layers} for $0<t<1$. Each full-dimensional layer has an integer boundary. New faces contain the direction $L$, so cost zero. An old facet on which $\ell$ is constant is parallel to $\ker d\ell$ and also costs zero. Thus tangencies producing only lower-dimensional pieces do not matter. All other old faces supply precisely the layers of their restrictions with the induced orientations. At each level their sum vanishes in $G_U$, being an integer boundary less zero-mass faces. Taking limits over finitely many old faces gives $\mathcal R(t\partial B)=0$ and additivity removes the restriction on $t$.
+
+In particular for integer $P$ and real $B$ we have $[P]_U=\mathcal R(P+\partial B)$. Taking norms and infima proves
+\begin{equation}\label{eq:round}
+ p_U(P)\le q_U(P):=\inf_{B\in\Pol_{n+1}(U;\R)}D(P+\partial B),\qquad P\in\Pol_n(U;\Z).
+\end{equation}
+This direction of the inequality is the useful one: a real relaxation now supplies an \emph{upper} bound for the original integer problem, without replacing the class by an integer multiple.
+
+\section{L3. Rigidity of the local dual}\label{sec:dual}
+For every real polyhedral $P$ we claim
+\begin{equation}\label{eq:dual}
+ q_U(P)=\sup_{f\in\Hol(U),\ |f|\le1}\abs{\int_P f\omega} .
+\end{equation}
+Stokes bounds the supremum by $q_U(P)$, since $d(f\omega)=0$. Apply real Hahn--Banach on the normed quotient by the null space of $q_U$. There is a norming real linear functional $\Lambda$ with $\Lambda(P)=q_U(P)$, $|\Lambda(T)|\le D(T)$ and $\Lambda(\partial B)=0$ (take zero for a null class). We prove that \emph{every} functional with these last two properties is integration against $\Real(f\omega)$ with $|f|\le1$. A smooth dual form is not assumed.
+
+\subsection{Smoothing translations and recovering a density}
+Write $G=\sup_{\bar U}|g|$ and let $\tau_v$ be translation. The prism swept out by a polyhedral chain under a short translation within the ball has boundary the translated difference and the swept boundary, with opposite signs. Therefore
+\[
+ |\Lambda(\tau_v T)-\Lambda(T)|\le C G |v|\,\M(\partial T).
+\]
+One may refine and sum over the boundary faces. This proves translation continuity. Take a nonnegative smooth unit-integral kernel $\rho_\eps$ supported in the $\eps$-ball. On the inner ball at distance greater than $\eps$ from $\partial U$ put $\Lambda_\eps(T)=\int\rho_\eps(y)\Lambda(\tau_{-y}T)\dif y$. It kills boundaries. Moving translation derivatives to the kernel gives, at admissible translates and for every multi-index $a$,
+\begin{equation}\label{eq:smooth}
+ |\partial_x^a\Lambda_\eps(\tau_x T)|\le C_{a,\eps}G\,\M(T).
+\end{equation}
+
+For an ordered real frame $v=(v_1,\ldots,v_n)$ let $P_r(x;v)$ be the parallelotope based at $x$ with edges $rv_i$; dependent frames give zero currents. Put $a_r(x)=r^{-n}\Lambda_\eps(P_r(x;v))$. Halving all the edges yields
+\[
+ a_r(x)=2^{-n}\sum_{\nu\in\{0,1\}^n}a_{r/2}\left(x+\tfrac r2\sum_i\nu_i v_i\right).
+\]
+The mass $O_v(r^n)$ in~\eqref{eq:smooth} offsets the normalization, so all translation derivatives are bounded uniformly on interior compacta at small scales. The next derivative bound gives $\norm{a_r-a_{r/2}}_{C^j}\le C_{v,\eps,j}r$. Hence a smooth density $a_\eps(x;v)$ results along a dyadic sequence. Tile a fixed parallelotope in these directions by the same shrinking grid; the boundary remainder has mass tending to zero. Riemann sums express its value as the parameter integral of this density. Shrinking that fixed parallelotope at arbitrary rates proves independence of the initial scale.
+
+\lead{Real homogeneity}Swapping two slots reverses orientation. For $\lambda=p/q>0$ rational, subdivide the first edge of the original box into $q$ strips of width $r/q$ and the scaled one into $p$ strips of this same width in the $v_1$ direction. All are translates; after division by $r^n$ their values differ by $O_{p,q}(r)$ by~\eqref{eq:smooth}. Thus scaling the first slot multiplies the limit by $p/q$. Replacing $v_1$ by $-v_1$ translates the box by $-rv_1$ and flips its sign, giving homogeneity for $-1$. For two nonnegative scales the difference is a strip of mass at most $C_v r^n|\lambda-\lambda'|$. The volume bound gives continuity, hence irrational scaling and zero as well. Permutation handles every slot.
+
+\subsection{Additivity in a slot}
+Take the oriented triangle $\Delta_r=[0,ru,r(u+v)]$ times the $(n-1)$-box $Q_r$ on the remaining vectors, push forward by addition and translate by $x$. The part $\partial\Delta_r\times Q_r$ gives the $u$-box, the $v$-box based at $x+ru$, and the negative $(u+v)$-box. The other faces $\Delta_r\times\partial Q_r$ occur in opposite pairs, each face of mass $O(r^2r^{n-2})=O(r^n)$. The pair members differ by a translation of size $O(r)$ and a sign. By the \emph{smoothed} estimate~\eqref{eq:smooth} each pair contributes $O(r^{n+1})$, not just $O(r^n)$. The same bound moves the $v$-box back to $x$.
+
+For full rank the total boundary is killed by $\Lambda_\eps$. If all directions lie in a real $n$-plane, the pushed-forward $(n+1)$-current is zero, so the \emph{whole signed boundary} is zero, though individual faces need not vanish. At lower rank every $n$-face is zero. In all cases divide by $r^n$ and pass to the limit to obtain additivity. Thus $\alpha_\eps(x)(v):=a_\eps(x;v)$ is an alternating real multilinear form, smooth by its coordinate components. Tiling simplices up to a remainder of vanishing mass gives $\Lambda_\eps(T)=\int_T\alpha_\eps$. Stokes on shrinking $(n+1)$-boxes now gives $d\alpha_\eps=0$.
+
+\subsection{Eliminating mixed types}
+Retaining the determinant in the original bound and shrinking boxes gives
+\begin{equation}\label{eq:comass}
+ |\alpha_\eps(x)(v)|\le \sup_{|y|\le\eps}|g(x-y)|\,|\det_{\C}v|.
+\end{equation}
+In particular $\alpha_\eps(a,Ja,\ldots)=0$, with $J$ the complex structure. Complexify and put $a=z+\bar z$, $Ja=\ii(z-\bar z)$ for a type $(1,0)$ vector $z$. Then $\alpha_\eps(z,\bar z,\ldots)=0$. Substituting $z+w$ and $z+\ii w$ kills both mixed cross terms separately. The other slots can also be complexified. Only types $(n,0)$ and $(0,n)$ remain. By reality there is a unique expression
+\[
+ \alpha_\eps=\Real\big(H_\eps\,\dz\big).
+\]
+Rotate the first standard vector by a complex phase in~\eqref{eq:comass}; maximizing the real part gives $|H_\eps(x)|\le\sup_{|y|\le\eps}|g(x-y)|$ without loss of a factor of two.
+
+Since the types $(n,1)$ and $(1,n)$ in the exterior derivative are distinct for $n\ge2$, closedness gives $\bar\partial H_\eps=0$. This is another place where dimension one fails. Montel's theorem on increasing inner balls gives a subsequence converging locally uniformly to a holomorphic $H$ with $|H|\le|g|$. Translation continuity gives $\Lambda_\eps(T)\to\Lambda(T)$ for every fixed chain. The bounded quotient $H/g$ extends holomorphically across the analytic zero set by removability. This proves the representation and~\eqref{eq:dual}. Two representations agreeing on all small real boxes have equal top forms, by shrinking boxes and rotating the first vector.
+
+\subsection{Returning to smooth integer pieces}
+Let $b_U(T)$ denote the supremum on the right of~\eqref{eq:dual} for any smooth chain. Every smooth integer boundary preserves these integrals, so $b_U\le p_U$. On integer polyhedral chains~\eqref{eq:round} and~\eqref{eq:dual} give equality. In ball coordinates interpolate each smooth simplex affinely on shape-regular meshes of diameter tending to zero (subdivide a standard simplex by a regular grid and transplant affinely). The interpolants $P_j$ converge uniformly and have bounded piecewise derivatives. The straight homotopy stays in the convex ball. Its interior faces cancel, and the wall on the simplex boundary has mass at most a constant times the uniform error times the $(n-1)$st power of a derivative bound. The homotopy itself is an admissible $(n+1)$-chain. Summing over the finitely many simplices gives $p_U(T-P_j)\to0$, without requiring common grids for different maps. Hence
+\begin{equation}\label{eq:local}
+ p_U(T)=b_U(T),\qquad T\in\Sp_n(U).
+\end{equation}
+
+\section{L4. Gluing local norms and keeping the ends}\label{sec:glue}
+A change of coordinates need not send affine layers to affine layers. Instead of transporting the layers, we transport their integrals. For each chart ball let $\HH_U=\{f\in\Hol(U):|f|\le1\}$ and define the real-valued evaluation function
+\[
+ j_U(T)(f)=\Real\int_T f\omega .
+\]
+Let $B_U$ be the closed real span of these functions in $\ell^\infty(\HH_U;\R)$. The unit ball of multipliers is invariant under constant phase rotations, so~\eqref{eq:local} gives $\norm{j_U(T)}=p_U(T)$.
+
+\lead{Integer density}The integer image alone is dense in $B_U$. Indeed, on a compact flat $P$ the evaluations of the layers~\eqref{eq:layers} tend in sup norm to $t j_U(P)$. Cauchy estimates give equicontinuity of $fg$ for $f\in\HH_U$ near $P$, so averaging on interior cells is uniform in $f$ and the boundary-cell volume is $O(1/m)$. Use integer parts, inverses and the interpolation at the end of L3 for all smooth pieces. Consequently $B_U$ as a metric group is $G_U$. Inclusion supplies a contractive additive map $i_U:B_U\to G_X$.
+
+For $W\subset U$ define $(J_{WU}b)(f)=b(f|_W)$. The restriction belongs to $\HH_W$, and $J_{WU}j_W(T)=j_U(T)$, so this defines a real linear contraction $B_W\to B_U$. Integer density gives $i_U J_{WU}=i_W$ on \emph{all} of $B_W$. Choose a countable basis of chart balls. With $\iota_U$ the coordinate injection, form the real Banach space
+\begin{equation}\label{eq:glue}
+ B=\left(\bigoplus_U^{\ell^1}B_U\right)\Big/\overline{\operatorname{span}_{\R}
+ \{\iota_W b-\iota_U J_{WU}b: W\subset U,\ b\in B_W\}} .
+\end{equation}
+The sum of the $i_U$ converges absolutely in the complete metric group and kills the denominator: absorb each real multiple into $b$ before using compatibility, then pass to the closure. This gives a contractive \emph{additive} map $B\to G_X$, not an assumed real vector structure on $G_X$.
+
+\lead{The dual glues}Take any real functional of norm at most one on $B$. On the $U$ summand it induces, by evaluation on real polyhedral chains, a functional bounded by $D$ and zero on real boundaries: each evaluated integral already has these properties. By L3 this functional is $\Real\int f_U\omega$ with $f_U\in\HH_U$. The same formula holds on smooth integer pieces by interpolation. On a smaller basis ball in an overlap, the quotient relations imply equality on all small boxes. The rotated-frame test gives $f_U\omega=f_{U'}\omega$. The nonzero locus of $\omega$ is dense by connectedness, so the functions agree everywhere on the overlap. They define a bounded holomorphic function on $X$, hence a constant $c$ with $|c|\le1$.
+
+Subdivide any compact $T\in\Sp_n(X)$ into finitely many pieces in basis balls. Let $b\in B$ be the class of the sum of their evaluations. Its image is $[T]_X$. Every unit dual functional has value $\Real(c\int_T\omega)$ on $b$. Hahn--Banach on $B$ and Stokes for constant multipliers give
+\begin{equation}\label{eq:global}
+ \abs{\int_T\omega}\le p_X(T)\le\norm b\le\abs{\int_T\omega}.
+\end{equation}
+No cycle condition on $T$ was used. In fact, without the Liouville assumption the identical proof with a global $f$ in place of $c$ gives $p_X(T)=\sup_{f\in\HH_X}|\int_T f\omega|$.
+
+\lead{Noncompact ends}From a locally finite oriented smooth triangulation of $C_0$ choose finitely many top simplices $T$ with $D(C_0-T)<\eps$, possible by absolute integrability. By~\eqref{eq:global} take a \emph{finite} $A\in\Sp_{n+1}(X)$ with $D(T+\partial A)<|\int_T\omega|+\eps$. Then
+\begin{equation}\label{eq:tail}
+ D(C_0+\partial A)\le D(C_0-T)+D(T+\partial A)<|Z|+3\eps.
+\end{equation}
+The omitted simplices restore every artificial cut. No unrestricted Stokes argument at infinity is involved. It remains to ensure that the left side can be approached without counting opposite sheets separately.
+
+\section{L5. From cancellation to proper embeddings}\label{sec:surgery}
+\begin{lemma}[Realization]
+For each finite $A\in\Sp_{n+1}(X)$ and $\eta>0$ there exists $M\in\E$ with
+\[
+ D(M)\le D(C_0+\partial A)+\eta .
+\]
+\end{lemma}
+
+\subsection{A source with multiplicities}
+Expand each integer coefficient of $A$ into signed copies. Start with the disjoint union $N$ of $C_0$ and one standard smooth $S^n$ for the boundary of each copy. Radially project the sphere, centered at an interior point of the affine simplex, onto the simplex boundary and compose with the simplex map, choosing orientation according to the sign. The radial parametrization is bi-Lipschitz and facewise smooth; the seams have zero $n$-measure. This uses no smoothing assertion about an arbitrary piecewise linear sphere. Together with $C$ on the old source we have a proper locally Lipschitz, piecewise smooth $F:N\to X$ with $F_\#[N]=C_0+\partial A$. Each sphere map extends over a ball. A direct generic perturbation could cost $\Dpar(F)$, far more than $D(F_\#[N])$.
+
+\subsection{Measurable matching, then compact cores}
+Fix auxiliary smooth Riemannian metrics. Discard images of seams and points of deficient rank, null for $\HH^n$ by the area formula; deficient-rank points themselves have zero pullback cost. Cover the remaining regular source by countably many open embedded patches and subtract earlier patches in order. The resulting disjoint Borel pieces have Borel images: each is on a smooth local graph with a continuous inverse. The union of the images is $\sigma$-finite for $\HH^n$ by exhaustion with compact Lipschitz images. We need no such assertion on an ambient $2n$-ball. Overlaps occur only in the compact image of the added spheres. Its inverse image is compact by properness, and the area formula makes multiplicity integrable there and finite almost everywhere.
+
+At almost every overlap point the tangent planes agree. Indeed, where two planes differ, one of the local defining functions of one sheet has nonzero differential along the other, confining the intersection locally to a set of dimension at most $n-1$. A countable cover and countably many pairs suffice. On the common tangent plane choose the first invertible coordinate $n$-projection in an ordered countable atlas with ordered minors. Its orientation fixes a Borel reference orientation. Each available sheet now has a sign. Repeatedly pair the lexicographically first pair of available indices with opposite signs and delete them. Each choice is Borel: membership, minors, signs and previous deletions are Borel tests, and one excludes only countably many earlier candidates. The process terminates almost everywhere, leaving exactly the absolute value of the signed multiplicity.
+
+Write $a(p)=|\omega_p(\xi_p)|$ for a common unit simple tangent vector $\xi_p$. By the area formula the difference $\Dpar(F)-D(F_\#[N])$ is the sum over matched pairs of the integrals of $2a\dif\HH^n$ on their target sets. Partition these sets disjointly for each pair by indices, chart, projection and common graph neighborhoods, using a countable list. \emph{Then} retain finitely many pieces and compact cores $K$ in them so that the missed cancellation costs less than $\eta/4$. This is inner regularity of finite weighted measures on graph patches: in base coordinates area has a continuous Jacobian and one may exhaust by bounded smaller patches. Null exceptions may first be enlarged to Borel null sets. The target cores may overlap. Their inverse copies in the source, however, are compact by continuity of the local inverses and pairwise disjoint by the matching. Give these finitely many copies disjoint open source neighborhoods.
+
+\subsection{Cutting out the matched graphs}
+For one retained pair write the graphs as $(u,a_1(u))$ and $(u,a_2(u))$, oppositely oriented over the same base, and let $Q$ be the compact projection of $K$. On $Q$, the values and first derivatives agree. Uniform continuity of the derivatives and the segment from a nearest point in $Q$ give $|a_1-a_2|=o(s)$ at distance $O(s)$ from $Q$; the first derivatives remain bounded. All estimates can be uniform over the finite choices.
+
+Take all closed grid cubes of side $s$ meeting $Q$, at most $O(s^{-n})$. For small $s$ they lie in the common graph domain with lifts inside the prescribed source neighborhoods. Inside each take a slightly shrunken smooth rounded box $B$ with $\HH^{n-1}(\partial B)\le Cs^{n-1}$. For instance use smooth convex approximations inside a cube inset by $s^2$, losing a further layer of thickness at most $s^2$; convexity bounds surface area by the enclosing cube's, by the projection formula. The boxes are separated and the omitted base volume is $o(1)$. Grid boundaries are null. Thus the retained matched mass not cut out can be made less than $\eta/4$.
+
+Remove the interiors of the two copies of each $B$ and attach a cylinder on their boundaries with map
+\[
+ (t,u)\longmapsto (u,(1-t)a_1(u)+ta_2(u)),\qquad 0\le t\le1,\quad u\in\partial B .
+\]
+If the first graph is positive and the second negative, the boundary of the same map on $[0,1]\times B$ is the second graph minus the first (both in base orientation) minus the wall in product orientation. This is exactly the change, using the negative product orientation for the new wall. The source glues smoothly by collars; the map is piecewise Lipschitz. The $t$ derivative has size $o(s)$, and the base derivatives are bounded. Each wall costs $O(s^{n-1})o(s)$, totaling $o(1)$, chosen below $\eta/8$. Discarding extra portions of the original graphs only improves this upper bound. Neither open-set coincidence of the graphs nor disjointness of target cylinders was required. The new parameter cost is at most $D(F_\#[N])+5\eta/8$.
+
+\subsection{Smoothing and localization of double points}
+On the modified source $N'$ smooth the map relative to the unchanged exterior, increasing the cost by less than $\eta/8$. In detail, embed a neighborhood of its compact active image smoothly into Euclidean space, mollify in finitely many source charts with a partition of unity, use a cutoff inside the smooth exterior collar, and project back from a tubular neighborhood. There is uniform and $W^{1,n}$ convergence on the relevant compacta with uniformly bounded first derivatives. Multilinear expansion and H\"older give $L^1$ convergence of the pulled-back top forms, hence convergence of costs. Uniform closeness gives a compactly supported short homotopy. Call the smooth proper result $F_1$.
+
+Let $K_0\subset N'$ be a compact smooth domain enclosing the changes, new compact components and an unchanged collar. Outside it $F_1=C$. Choose a larger compact domain $K_1$ so that
+\begin{equation}\label{eq:collar}
+ \intr K_1\supset K_0\ \cup\ C^{-1}\big(F_1(K_0)\big).
+\end{equation}
+Here only inverse images on the common old part are transferred to $N'$; equivalently enclose the compact inverse image on the old source first, then transfer the exterior collar and include the changed core. This is possible by properness of $C$. In particular $F_1(K_0)$ is disjoint from the closed image of the old exterior of $\intr K_1$. Their separation persists for small perturbations on the core and in a thin collar of $\partial K_1$.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[pic]
+\node[panel] at (0,4.94) {A\enspace Resolving a double point};
+\node[panel] at (7.35,4.94) {B\enspace Localizing the perturbation};
+\draw[axis] (.56,.94) -- (6.3,.94) node[right] {$a$};
+\draw[axis] (1.04,.48) -- (1.04,4.34) node[left] {$b$};
+\draw[blue,very thick] (1.04,4.12) -- (1.04,3.51);
+\draw[blue,very thick] (4.46,.94) -- (5.93,.94);
+\draw[sea,route] (4.46,.94) -- (3.78,.94) .. controls (1.74,.94) and (1.04,1.52) .. (1.04,3.03) -- (1.04,3.51);
+\fill[gold] (4.46,.94) circle (2pt) (1.04,3.51) circle (2pt);
+\node[anchor=west] at (1.25,3.62) {$(0,s)$};
+\node at (4.46,.52) {$(s,0)$};
+\node[text=sea,align=center] at (4.43,2.72) {$(a(t)u,b(t)Au)$\\[4pt]$\det A=-1$};
+\draw[slate!35] (7.04,.32) -- (7.04,4.54);
+\filldraw[fill=blue!5,draw=blue,thick,rounded corners=12pt] (7.66,.69) rectangle (14.38,4.26);
+\filldraw[fill=sea!10,draw=sea,thick,rounded corners=9pt] (8.08,1.36) rectangle (10.87,3.55);
+\node[text=sea] at (9.47,2.9) {$K_0$};
+\node[note] at (9.47,2.14) {changed source};
+\node[text=blue] at (13.89,3.85) {$K_1$};
+\fill[gold] (12.64,2.81) circle (2.4pt);
+\draw[gold,densely dashed,->] (10.31,2.72) .. controls (11.18,3.21) and (11.92,3.21) .. (12.49,2.87);
+\node[note] at (12.64,2.08) {old preimage\\of a core value};
+\node[note] at (11.02,.22) {Fixed embedding beyond the outer collar};
+\end{tikzpicture}
+\caption{Left: the radius profile, with retained branches in blue and the inward replacement in teal. Right: a distant preimage of the core image must be included in $\intr K_1$ even if it is far from $K_0$ in the source.}\label{fig:neck}
+\end{figure}
+
+Allow perturbations supported in $\intr K_1$. All small perturbations move the active image within one fixed compact set, whose inverse image on the unchanged old embedding is compact. Thus any collision has both entries in a fixed compact observation region. Moreover the embedding on the unchanged part away from the core remains injective there under sufficiently small $C^1$ perturbations: local embedding charts handle near pairs on this compact region, and separated pairs have positive image separation. Together with~\eqref{eq:collar} this protects a collar of $\partial K_1$ against collisions, including with the core. In particular double points cannot accumulate at that boundary.
+
+Relative jet and multiple-point transversality now give a $C^1$-small $F_2$ with cost increase below $\eta/8$, an immersion with transverse double points and no triple points. The smallest rank-drop codimension is $2n-n+1=n+1>n$. The diagonals for two and three distinct source points have codimensions $2n$ and $4n$ in the target products, versus configuration dimensions $2n$ and $3n$. To see the relative condition, vary the jets at distinct active points independently by disjoint bump functions in charts. With one fixed point, varying the others still spans the normal to the diagonal; with two distinct fixed points coincidence is impossible. Apply transversality on a countable compact exhaustion of the distinct-point configurations. The double points are isolated and finite: an accumulation in the compact observation region would be on the source diagonal, excluded by local injectivity of the immersion, or at another transverse isolated pair.
+
+\subsection{The local oriented neck}
+At a double value $p$, only its two branches enter a sufficiently small $B_\rho(p)$. Indeed $F_2$ is proper and a third preimage is excluded: the image of the closed complement of two chosen local neighborhoods is closed and misses $p$. Choose disjoint such target neighborhoods for the finite set (Figure~\ref{fig:neck}). Transversality straightens the branches simultaneously to $\R^n\times0$ and $0\times\R^n$ by using their two systems of defining functions as coordinates. Orient each axis by its sheet. Remove the open disks of radius $s$ and insert
+\[
+ (t,u)\longmapsto\big(a(t)u,b(t)Au\big),\qquad u\in S^{n-1},\quad A\in O(n),\quad\det A=-1.
+\]
+The radius profile is a scaled fixed simple regular arc in the closed first quadrant from $(s,0)$ to $(0,s)$, with $a$ nonincreasing and $b$ nondecreasing, never simultaneously zero. Give it straight end segments pointing \emph{inward} from both attachment circles: $a'(0)<0$ with $b=0$, and $b'(1)>0$ with $a=0$ (read the latter backward to enter $|y|<s$). These continue the retained pieces $|x|\ge s,|y|\ge s$ smoothly. The two radii determine $t$; a nonzero radius determines $u$. The radial derivative is nonzero and independent of the angular derivatives, so this is an embedded tube. At the first end its orientation must be negative relative to $dt$ followed by the sphere orientation, because the radius decreases. At the other end the radius increases, requiring precisely the reversal $\det A=-1$.
+
+The replacement difference is an integer cycle in a ball and hence bounds there. A local neck costs $O(s^n)$ by scaling in all $n$ directions and bounded coefficients. A tube joining distant pieces over a fixed length would generally cost $O(s^{n-1})$ instead; there is no need to connect every component. Choose the total neck cost below $\eta/8$. The resulting proper injective immersion is a smooth embedding. All changes came from bounding spheres, prisms, compact homotopies or cycles in balls; thus they preserve the integer class, not just the complex period. The total error is below $\eta$, proving the lemma.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:main}]
+Apply realization to~\eqref{eq:tail}, and let $\eps,\eta\downarrow0$. Together with the Stokes lower bound this proves~\eqref{eq:main}. In particular no general representability claim for arbitrary integer homology classes is needed: the starting embedding is part of the hypotheses.
+\end{proof}
+
+\clearpage
+\section{Plaquette products and the failure of wedge domination}\label{sec:ym}
+\subsection{The claim and the one-plaquette calculation}
+Scott Lawrence and Yukari Yamauchi, \emph{Convex optimization and contour deformations}, Phys. Rev. D \textbf{110}, 014508 (2024) \cite{lawrence-yamauchi-2024}, use the same absolute-form distinction. The title, section and equation references in this discussion follow arXiv:2311.13002v2 (12 Aug 2024); the published journal version uses ``of'' in place of ``and''. Their \S IV expressly notes the nonconvexity of the original contour problem. The relaxation to real coefficients and the use of closed forms as lower bounds are important distinctions: a convex combination of two integration contours need not itself be an admissible contour. Our objection is not to that remark or to weak duality. The return to integers in~\eqref{eq:round}, the characterization of all local functionals, and the embedding argument require separate proofs.
+
+In \S VII, immediately after Eq.~(69), they write:
+\begin{quote}\small
+``A wedge product of closed differential forms $\alpha_1$ is also closed, and it is similarly easy to verify that it is dominated by the integrand of the $N$-plaquette model''.
+\end{quote}
+Closedness does follow by the graded product rule. We will disprove domination on real frames, then separate the two infima by an explicit nonzero-period example. Equation~(68) uses $e^{-\beta\cos\theta}$ whereas in the fourth paragraph after Eq.~(68) the sign is positive. Translation by $\pi$ interchanges these conventions and preserves the one-plaquette period. We use the plus sign, transporting the test forms too if the convention is changed.
+
+Write $\theta=\phi+\ii\eta$, $\phi\bmod 2\pi$, and $\omega_1=w\,d\theta$, $w=e^{\beta\cos\theta}$. For $s>0$ use the angular coordinate
+\[
+ u=\phi-(s/\pi)\arctan\eta,\qquad du=d\phi-g(\eta)d\eta,\qquad
+ g(\eta)=\frac{s}{\pi(1+\eta^2)} .
+\]
+The $\tanh^{-1}$ in \S VI.2 is a typo for $\tan^{-1}$: the derivative of $\operatorname{artanh}\eta$ is $1/(1-\eta^2)$, with poles at $\pm1$, not the derivative in this differential. The uniform factor $\sqrt{1+(s/\pi)^2}$ used there is conservative, since it bounds $\sqrt{1+g(\eta)^2}$ from above. Neither point causes the product failure.
+
+A smooth multiple of $du$ is closed precisely when its coefficient, in $(u,\eta)$ coordinates, is independent of $\eta$. For $\alpha_1=A(u)du$ the maximum of $|p-gq|/\sqrt{p^2+q^2}$ on nonzero real vectors is $\sqrt{1+g^2}$, attained along $(1,-g)$. Thus one-factor domination is exactly
+\begin{equation}\label{eq:one}
+ |A(u)|\le\inf_{\eta\in\R}
+ \frac{\exp\!\left(\Real\left[\beta\cos\big(u+(s/\pi)\arctan\eta+\ii\eta\big)\right]\right)}{\sqrt{1+g(\eta)^2}} .
+\end{equation}
+In particular for $\beta=\ii b$ the modulus of $w$ is $\exp(b\sin\phi\sinh\eta)$, with a plus sign. The amplitude in~\eqref{eq:one} matters; the bare differential alone is not a certificate.
+
+\subsection{A real frame with a complex tangent}
+Write $\alpha_N$ and $\omega_N$ for the ordered wedges of the pullbacks from the $N$ distinct factors. At a pair of points take the real vectors, in complex notation,
+\[
+ v=(1,\ii)=\partial_{\phi_1}+\partial_{\eta_2},\qquad
+ Jv=(\ii,-1)=\partial_{\eta_1}-\partial_{\phi_2}.
+\]
+They are real-linearly independent; even their projection onto the real axes is invertible. Yet
+\[
+ (d\theta_1\wedge d\theta_2)(v,Jv)=\det_{\C}\begin{pmatrix}1&\ii\\ \ii&-1\end{pmatrix}=0,
+ \quad (du_1\wedge du_2)(v,Jv)=\det\begin{pmatrix}1&-g_1\\-g_2&-1\end{pmatrix}=-(1+g_1g_2).
+\]
+Consequently at two points of nonzero amplitude,
+\begin{equation}\label{eq:wedge}
+ |\alpha_2(v,Jv)|=|A(u_1)A(u_2)|(1+g_1g_2)>0=|\omega_2(v,Jv)|.
+\end{equation}
+Only the bare real wedge has the lower bound one. In higher dimensions append $\partial_{\phi_j}$ at nonzero coefficients. Replacing $-1$ in the second vector by $-1+\eps$ makes the complex determinant $\eps$ while the real wedge stays bounded away from zero. Hence even tests on nearby totally real graph planes fail. Factorwise estimates remain valid on product frames.
+
+\begin{lemma}[Mixed-type obstruction]
+Let $\alpha=P\,d\theta+Q\,d\bar\theta$ be a smooth closed complex one-form on the cylinder dominated by $|w\,d\theta|$. If the exterior product of its copies on two factors is dominated by $|\omega_2|$ on all real two-frames, its winding-one period has modulus at most $|\int_{\T}\omega_1|$.
+\end{lemma}
+\begin{proof}
+At arbitrary points $p,q$ evaluation on the frame above gives $-2(P(p)Q(q)+Q(p)P(q))=0$. With $p=q$ this forces $P(p)Q(p)=0$. If $P(p)\ne0$ somewhere, fixing it forces $Q\equiv0$; otherwise $P\equiv0$. In these pure cases closedness and domination make $P/w$ or $\overline Q/w$ holomorphic and bounded by one. Pulling back to the complex plane shows it is constant. The period is therefore a constant multiple of the original period or of its conjugate, with the asserted modulus bound.
+\end{proof}
+Thus any smooth one-factor certificate that genuinely improves on the period is incompatible with the proposed all-frame exterior-product bound, irrespective of the choice of amplitude.
+
+\subsection{An explicit feasible witness and a rational gap}
+Take $\beta=12\ii/5$, $s=\pi$. Choose a smooth periodic $0\le A\le1/4$ equal to $1/4$ on $|u|\le1/8$ and supported in $|u|<1/4$ modulo $2\pi$; a smooth cutoff between these nested intervals suffices. If $|\eta|\ge\tan(1/4)$, then on the support $\sin\phi$ has the sign of $\eta$ or is zero. Otherwise a sign mismatch implies $|\sin\phi|\le1/4$ and $|\eta|<1/3$, $|\sinh\eta|<1/2$. Indeed $\tan(1/4)\le(1/4)/(1-1/32)<1/3$ and $\sinh t\le t/(1-t^2)$ for $0\le t<1$. Throughout the support,
+\[
+ |w|\ge e^{-3/10}\ge7/10>\sqrt2/4\ge |A|\sqrt{1+g^2} .
+\]
+This proves~\eqref{eq:one}, even with the conservative norm. At the two origins $g_1=g_2=1$, $A(0)=1/4$, and the actual normalized witness is
+\[
+ \boxed{|\alpha_2(v,Jv)|=1/8>0=|\omega_2(v,Jv)|.}
+\]
+On every winding-one contour $D_1\ge\int_0^{2\pi}A(u)\dif u\ge1/16$ by closedness and domination.
+
+The one-plaquette period is $Z_1=2\pi I_0(\beta)$, where extracting the constant Laurent coefficient of $\exp[\beta(z+z^{-1})/2]$ gives $I_0(\beta)=\sum_{k\ge0}(\beta^2/4)^k/(k!)^2$. At the chosen imaginary coupling let $S_m=\sum_{k=0}^m(-36/25)^k/(k!)^2$. The terms decrease in modulus from index one onwards. Alternating bounds and integer cross multiplication give
+\[
+ \frac{1}{400}< S_7=\frac{18749379589}{7476806640625}
+ <J_0(12/5)<S_8=\frac{468736615489}{186920166015625}<\frac{1}{390} .
+\]
+In particular $0<|Z_1|=2\pi J_0(12/5)<(44/7)/390<1/16$. This is a strict gap at a nonzero period, not a comparison at a zero (Figure~\ref{fig:wedge}).
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[pic]
+\node[panel] at (0,4.93) {A\enspace One real plane, two determinants};
+\node[panel] at (7.68,4.93) {B\enspace Cost per plaquette at $12\ii/5$};
+\draw[slate!40] (7.35,.22)--(7.35,4.52);
+\filldraw[fill=blue!8,draw=blue!45] (.24,.98)--(3.16,.44)--(4.21,3.44)--(1.29,3.98)--cycle;
+\draw[blue,route] (1.07,1.44)--(3.23,1.04) node[above=2pt] {$v$};
+\draw[sea,route] (1.07,1.44)--(1.72,3.31) node[right=3pt] {$Jv$};
+\fill[ink] (1.07,1.44) circle (1.7pt);
+\node[note] at (2.21,.2) {real Gram determinant $4$};
+\node[text=blue,align=center] at (5.65,3.36) {$d\theta_1\wedge d\theta_2$\\[4pt]$0$};
+\draw[slate!45] (4.43,2.48)--(6.86,2.48);
+\node[text=gold,align=center] at (5.65,1.53) {$du_1\wedge du_2$\\[4pt]$-2$ at the origin};
+\node[anchor=west,font=\footnotesize] at (7.91,4) {Unrestricted $D_*^{1/N}$};
+\fill[sea] (8.06,3.06) rectangle (9.51,3.55);
+\node[anchor=west,text=sea] at (9.65,3.3) {$2\pi J_0(12/5)$};
+\node[anchor=west,font=\footnotesize] at (8.15,2.2) {Product lower bound};
+\fill[gold] (8.06,1.26) rectangle (13.81,1.75);
+\node[above=1pt,text=gold] at (13.81,1.76) {$1/16$};
+\draw[axis] (8.06,.94)--(14.54,.94);
+\draw[slate!50] (8.06,.94)--(8.06,3.55);
+\node[note] at (11.22,.38) {$1/400<J_0(12/5)<1/390$};
+\end{tikzpicture}
+\caption{The pointwise failure and the global gap are different statements. The left panel uses the bare differentials; the feasible amplitude gives magnitude $1/8$. The right panel compares $N$th roots of costs for $N\ge2$.}\label{fig:wedge}
+\end{figure}
+
+\subsection{Two-dimensional Abelian lattice Yang--Mills}
+For the independent-plaquette model take $X=(\C^*)^N$, $z_j=e^{\ii\theta_j}$, $C_0=\T^N$ and
+\[
+ \omega_N=\bigwedge_{j=1}^N\left[\exp\!\left(\tfrac{\beta}{2}(z_j+z_j^{-1})\right)\frac{dz_j}{\ii z_j}\right].
+\]
+The form is single-valued and holomorphic; the original torus is compact. Bounded holomorphic functions pull back by the surjective exponential covering to bounded entire functions on $\C^N$, constant by one-variable Liouville along lines.
+
+\begin{corollary}[Independent $U(1)$ plaquettes]
+For every complex $\beta$ and $N\ge2$,
+\begin{equation}\label{eq:YM}
+ \boxed{\displaystyle\inf_{[M]=[\T^N]}D(M)=|2\pi I_0(\beta)|^N.}
+\end{equation}
+In particular $\sigma_{\min}=1$ whenever $I_0(\beta)\ne0$. At $\beta=12\ii/5$ every factorized representative has cost at least $(1/16)^N$, strictly above this infimum.
+\end{corollary}
+\begin{proof}
+The period factorizes, so~\eqref{eq:YM} follows from Theorem~\ref{thm:main}. On a product of integer contours the winding numbers must multiply to one. The individual lower bounds thus apply up to orientation, and the absolute pullback factorizes there. By the strict inequality just proved there are smooth embeddings with cost below the product bound. At a zero of $I_0$, only $D_*=0$ follows. In fact no embedding attains zero here: the weight never vanishes, so zero cost would force the restriction of $\bigwedge_j d\theta_j$ to vanish almost everywhere, whereas its period is $(2\pi)^N$.
+\end{proof}
+
+This refutes both the domination step in \S VII and unrestricted product optimality, not the one-factor bound. It does not settle optimality within a fixed topology or isotopy class, nor existence of an exactly perfect representative at nonzero period. A lattice with additional global plaquette constraints is not automatically the independent model.
+
+\section{Worldlines, a sharp dimension threshold and solvable classes}\label{sec:world}
+\subsection{Finite-density relativistic complex scalar}
+On a finite periodic lattice with $V\ge1$ sites write $\phi_a=x_a+\ii y_a$ and $\bar\phi_a=x_a-\ii y_a$; after complexification the latter denotes the indicated polynomial, not complex conjugation. Use measure $\prod_a dx_a\,dy_a/\pi$ and site weight $e^{-m^2|\phi_a|^2-\lambda|\phi_a|^4}$, with real quadratic coefficient and $\lambda>0$, continuing $|\phi|^2$ as $\bar\phi\phi$. A forward bond $e=(a,b)$ contributes
+\[
+ \exp\!\left\{\kappa_e\big(e^{\mu_e}\bar\phi_a\phi_b+e^{-\mu_e}\phi_a\bar\phi_b\big)\right\},\qquad
+ \kappa_e>0,\quad \mu_e=\mu\,\mathbf 1_{e\ \mathrm{temporal}} .
+\]
+Expand the two exponentials on each bond in occupations $p_e,q_e\ge0$ and let $j_e=p_e-q_e$. The angular factor on that bond is $e^{\ii j_e(\theta_b-\theta_a)}$. Each angular integral sets the incoming and outgoing currents equal, yielding the local worldline sum
+\[
+ \begin{aligned}
+ Z&=\sum_{\operatorname{div}j=0}\ \prod_e
+ \frac{\kappa_e^{p_e+q_e}e^{\mu_e j_e}}{p_e!q_e!}
+ \prod_a R\!\left(\sum_{e\ni a}(p_e+q_e)\right),\\
+ R(k)&=2\int_0^\infty r^{k+1}e^{-m^2r^2-\lambda r^4}\dif r .
+ \end{aligned}
+\]
+The sum ranges over the occupations subject to the current constraint. Each loop at a single site has two incidences there. Before angular integration the absolute series apart from site weights is bounded by $\exp(C\sum_a r_a^2)$, since $2r_ar_b\le r_a^2+r_b^2$. Quartic decay justifies every exchange. For real chemical potential all allowed terms are positive and the empty configuration contributes. Hence $Z>0$. The original form is entire on $\C^{2V}$, its real cycle is absolutely integrable and $2V\ge2$. Therefore $\sigma_{\min}=1$ at \emph{every} finite $V\ge1$. Positivity proved nonvanishing of the period; it did not construct a contour.
+
+\subsection{Why one complex dimension is different}
+For $0\le t\le1$ take the real line with its left-to-right orientation and
+\[
+ \omega_t=(1+\ii\sqrt t\,z)^2e^{-z^2/2}dz,\qquad Z_t=\sqrt{2\pi}(1-t),
+\]
+by the first two Gaussian moments. At $z=x+\ii y$ the modulus of the polynomial is $(1-\sqrt t\,y)^2+t x^2$. Thus on any real tangent,
+\[
+ |\omega_t|\ge t x^2 e^{-x^2/2}|dx| .
+\]
+The signed projection to the $x$-axis has degree one in the end class. More explicitly, integrate the one-variable primitive of the right-hand coefficient with $dx$ in place of $|dx|$ and subtract its two end values. All internal endpoints cancel. This argument also works with compactly truncated coefficients followed by a limit. Consequently
+\[
+ D(M)\ge t\sqrt{2\pi},\qquad \sigma(M)\le(1-t)/t<1\quad(1/2<t<1).
+\]
+At $t=1$ the period vanishes but the lower bound remains positive. For $V$ copies and $1/2<t<1$ the product-contour phase is at most $((1-t)/t)^V$, whereas the unrestricted supremum is one for every $V\ge2$. Multiplying coordinate projection bounds is not a lower bound on a complex determinant.
+
+\subsection{Explicit changes of variables}
+The following noncompact graphs are in decay classes: the described homotopies have vanishing caps. They illustrate attainment there, not necessarily within compactly supported modifications.
+
+\lead{Translation}For $S(z)=z^TAz/2+\ii h^Tz$, $A$ real symmetric positive definite and $h$ real, put $z=x-\ii A^{-1}h$. Then $S=x^TAx/2+h^TA^{-1}h/2$, with Jacobian one. Gaussian decay is uniform during translation. Ordinary Gaussian factorization gives a sampler.
+
+\lead{Finite-density free field}For $S=z^T(A + \ii B)z/2$ with $A,B$ real symmetric, $A>0$, take $Q\in SO(n)$ with $Q^TA^{-1/2}BA^{-1/2}Q=\operatorname{diag}(\lambda_j)$. This includes the scalar with $\lambda=0$ when its real quadratic form is positive. Set $\theta_j=\arg(1+\ii\lambda_j)$ and
+\[
+ z=A^{-1/2}Q\operatorname{diag}(e^{-\ii\theta_j/2})x .
+\]
+Turning the half-angles on with parameter $t\in[0,1]$ gives real mode coefficients $|1+\ii\lambda_j|\cos((1-t)\theta_j)\ge1$. At the endpoint the action is positive quadratic and the Jacobian has constant phase $-\sum_j\theta_j/2$, which must be retained in the period. Independent Gaussian variances are $1/|1+\ii\lambda_j|$. Polynomial real-arithmetic cost of this diagonalization is not a bit bound without spectral and input-accuracy assumptions.
+
+\lead{An imaginary local interaction}On a periodic chain let $Y_j=y_j y_{j+1}$ and
+\[
+ S=\tfrac12\sum_j(x_j+\ii gY_j)^2+\sum_j(\lambda y_j^4+y_j^2/2),\qquad g\in\R,\quad\lambda>g^2/2 .
+\]
+The shear $x\mapsto x-\ii tgY$, $0\le t\le1$, has block triangular Jacobian of determinant one. Since $\sum Y_j^2\le\sum y_j^4$, the real part controls $\sum(x_j^2+y_j^2)/2+(\lambda-g^2/2)\sum y_j^4$ throughout, dominating polynomial growth of cap areas. The endpoint separates into positive one-site laws. For fixed parameters propose standard normals for $y$ and accept with probability $e^{-\lambda y^4}$, giving constant expected proposals per site. This exactly solvable quartic interaction is not a general real-time evolution.
+
+\subsection{Gauge groups and the real-time qualification}
+On a connected complex Lie group restrict a bounded holomorphic function to $g\exp(tA)$, $t\in\C$. Liouville makes every such restriction constant, so its differential vanishes. In particular $SL(N_c,\C)^E$ for $N_c\ge2$ and $E\ge1$ has the required property and dimension $E(N_c^2-1)\ge2$. Inverse matrices are holomorphic there. Single-valued Wilson weights using inverses, holomorphic fermion determinants and the invariant holomorphic volume form therefore fit the theorem, with the compact $SU(N_c)^E$ cycle and its Haar normalization. Gauge reduction is unnecessary for this assertion. For oscillatory real-time models one must first supply an absolutely integrable representative, for example with adequate damping. Removing a regulator requires new checks of integrability, nonvanishing if normalizing, and caps. No uniform sampler follows from the regulated infima.
+
+\section{Physical zeros and phase-interpolation zeros}\label{sec:zeros}
+\subsection{Poisson--Jensen for the optimized denominator}
+Fix finite volume. Let $Z(s)$ be holomorphic near a closed disk $|s|\le R$, with no zeros on the boundary, and suppose Theorem~\ref{thm:main} applies pointwise there. Write $a$ for its interior zeros, repeated according to multiplicity. Then for $|s|<R$,
+\[
+ \begin{aligned}
+ \log D_*(s)={}&\int_0^{2\pi}\frac{R^2-|s|^2}{|Re^{\ii\theta}-s|^2}
+ \log|Z(Re^{\ii\theta})|\,\frac{d\theta}{2\pi}\\
+ &+\sum_{|a|<R}\log\abs{\frac{R(s-a)}{R^2-\bar a s}} .
+ \end{aligned}
+\]
+Indeed, divide $Z$ by the finite product of the displayed Blaschke factors. The quotient is zero-free with the same boundary modulus. Apply the Poisson formula to its harmonic log modulus, then use $D_*=|Z|$; at a zero read the value as $-\infty$. The zero contribution cannot be charged to the numerator alone: exactly the same contribution occurs in the optimized denominator.
+
+\subsection{A quantitative criterion on any fixed family}
+For $0<D(M)<\infty$, put the probability measure $|\omega_M|/D(M)$ on $M$ and let $\Theta\in(-\pi,\pi]$ be the phase of the \emph{oriented full pullback}, defined arbitrarily on its null set. Set
+\[
+ H_M(z)=\mathbb E\,e^{\ii z\Theta},\qquad
+ \delta_M=\min\big\{1,\dist(1,H_M^{-1}(0))\big\},
+\]
+with distance to the empty set infinite. This entire function interpolates the phase on one representative. Its zeros need not be zeros in any physical coupling.
+
+\begin{proposition}[Phase interpolation]
+For every such $M$ preserving $Z$,
+\[
+ \boxed{\displaystyle e^{-6\pi}(\delta_M/4)^{27}\le |H_M(1)|=\frac{|Z|}{D(M)}\le\pi e^\pi\delta_M .}
+\]
+\end{proposition}
+\begin{proof}
+We have $H_M(0)=1$, $|H_M(z)|\le e^{\pi|\Imag z|}$ and $|H_M'(z)|\le\pi e^{\pi|\Imag z|}$. Integrate the derivative along the segment to the nearest zero when $\delta_M<1$; for $\delta_M=1$ the upper bound is immediate. Jensen's formula at radii increasing to six and avoiding zeros on their circles bounds the number $m$ of zeros in $|z|\le3$ by $m\log2\le6\pi$, so $m\le27$.
+
+Choose $2<R<3$ avoiding zeros on the circle and divide $H_M$ by the disk Blaschke product $B$ of its interior zeros. Then $h=3\pi-\log|H_M/B|$ is positive harmonic by the boundary bound and $h(0)\le3\pi$ because $|B(0)|\le1$. Harnack's inequality gives $h(1)\le (R+1)h(0)/(R-1)\le9\pi$. At $1$ each removed factor has modulus at least $R\delta_M/(R^2+R)=\delta_M/(R+1)$. Restoring at most 27 factors proves the lower bound, trivially also if $1$ is a zero.
+\end{proof}
+
+On any nonempty family of positive-mass representatives one can take the supremum of the phase modulus and replace $\delta_M$ on both sides by $\sup_M\delta_M$. Exponential smallness of one supremum is equivalent to exponential smallness of the other, with possibly changed constants and rates. Likewise an inverse-polynomial lower bound for either gives one for the other. This criterion neither locates the zeros efficiently nor proves that one can sample the chosen representatives. At nonzero period the full class in Theorem~\ref{thm:main} cannot have uniformly exponentially close interpolation zeros.
+
+\lead{Moment parity}For a fair binomial variable with $m\ge1$ trials, condition separately on odd and even outcomes. The two normalizations agree, and so do all moments of order $k<m$: apply $(z\partial_z)^k$ to $(1-z)^m$ at $z=1$. Nevertheless the characteristic functions at frequency $\pi$ are $-1$ and $+1$, respectively. Low-order moment control cannot justify that extrapolation.
+
+\lead{Antiunitary pairing}A conjugating symmetry giving periods $p,\bar p$ makes the sum real, not necessarily positive. For two independent copies the period is $p^2+2p\bar p+\bar p^2$, not in general $(2|p|)^2$. Dropping the mixed saddles is a different error from taking absolute values too soon. Section~\ref{sec:well} gives a case where both the inter-saddle and the within-saddle losses are strict.
+
+\section{Rotor rings and Lee--Yang zeros}\label{sec:rotor}
+Let $V\ge2$, $\theta_{V+1}=\theta_1$, and take normalized Haar measure on the real torus. With $t_j=\theta_{j+1}-\theta_j$, the complexified top form is
+\[
+ \omega=\prod_{j=1}^V K_\mu(t_j)\,\bigwedge_{j=1}^V\frac{d\theta_j}{2\pi} .
+\]
+Consider two $O(2)$ rotors: the Villain or heat-kernel model $K_\mu(t)=\sum_{q\in\Z}e^{-aq^2+\mu q}e^{\ii qt}$, $a>0$, and the cosine model $K_\mu(t)=\exp(\cos(t-\ii\mu))$. Common shifts of the angles preserve either weight; reflection exchanges $\mu$ and $-\mu$. The links are periodic entire functions, with normal convergence on compacta by Gaussian or factorial tails. Hence the forms are single-valued on $(\C^*)^V$.
+
+\begin{theorem}[Rotor ring]\label{thm:rotor}
+The heat-kernel partition function and all its zeros are
+\begin{equation}\label{eq:theta}
+ Z_V(\mu)=\sum_{q\in\Z} e^{-Va q^2+V\mu q},\qquad
+ \boxed{\mu=(2j+1)a+(2k+1)\pi\ii/V,\quad j,k\in\Z .}
+\end{equation}
+Every zero is simple. For the cosine rotor set $r=I_0(1)/I_1(1)$ and $\mu_*=\log r$. For $V\ge10$ there is exactly one zero in $|e^{V(\mu-\mu_*)}+1|<1/2$ modulo $2\pi\ii/V$. It is simple; its lifts satisfy
+\[
+ \Real\mu=\mu_*+O\big((3/4)^V/V\big),\qquad \Imag\mu=(2k+1)\pi/V .
+\]
+In either model $\sigma_{\min}=1$ away from zeros, in particular for all real $\mu$; at zeros $D_*=0$.
+\end{theorem}
+
+\subsection{Integer currents and the Jacobi product}
+The angle at each site enforces equality of its two neighboring Fourier labels. Thus one charge circulates around the ring, proving the series in~\eqref{eq:theta}. Write $p=e^{-Va}$ and $t=e^{V\mu}$. On $\C^*$ the product
+\[
+ P(t)=\prod_{d\ge1}(1+p^{2d-1}t)(1+p^{2d-1}/t)
+\]
+converges normally and obeys $P(p^2t)=P(t)/(pt)$ by shifting indices. Its Laurent coefficients satisfy $c_{q+1}=p^{2q+1}c_q$, giving $P=c_0\sum_q p^{q^2}t^q$ with $c_0>0$ by evaluation at one.
+
+For completeness, the normalization of the Jacobi triple product follows by putting $u=p^2$. The coefficient of $t^k$ in the first half of $P$ is $p^{k^2}/\prod_{j=1}^k(1-u^j)$: write the $k$ increasing selected indices as $j$ plus nondecreasing nonnegative offsets and sum their successive differences geometrically. Consequently
+\[
+ c_0=\sum_{k\ge0}\frac{u^{k^2}}{\prod_{j=1}^k(1-u^j)^2}=\prod_{j\ge1}(1-u^j)^{-1} .
+\]
+The last equality counts integer partitions by their largest upper-left square of side $k$ in the row diagram. To its right and below are independent partitions with at most $k$ rows or columns, each with generating function $\prod_{j=1}^k(1-u^j)^{-1}$ by transposition and part multiplicities. Thus $Z_V=\prod_{d\ge1}(1-p^{2d})P(t)$. Distinct linear factors of $P$ have distinct simple roots, and elsewhere the absolutely summable tails give no zeros. Pulling back by $t=e^{V\mu}$ gives exactly~\eqref{eq:theta}.
+
+\subsection{Exponential cost on the undeformed torus}
+For real $\mu$ write $\lambda=\max_q e^{-aq^2+\mu q}$. The positive $\ell^V$ norm gives $Z_V^{1/V}\to\lambda$. Let $b_q$ be the Fourier coefficients of $|K_\mu|$ on the real circle. We have $b_0\ge\lambda$, with strict inequality unless $\mu\in2a\Z$. Indeed equality for a maximizing $m$ would force $e^{-\ii mt}K_\mu(t)$ to have constant phase and hence be nonnegative, as its mean is positive. Real Fourier symmetry about $m$ would give $\mu=2am$. Conversely at that value $K_\mu(t)=e^{am^2}e^{\ii mt}K_0(t)$ and the phase cancels around the ring. The product just proved with $p=e^{-a}$ and argument $e^{\ii t}$ gives $K_0(t)>0$ from positive modulus squares.
+
+For $q\ne0$, $|b_q|<b_0$ since the nonzero weight is positive on an interval. Fourier decay gives $\rho=\sup_{q\ne0}|b_q|/b_0<1$. Two convolutions already have absolutely summable coefficients by Parseval. Evaluating the ring convolution at zero gives
+\[
+ D(\T^V)=\sum_q b_q^V=b_0^V\big(1+O(\rho^{V-2})\big),
+ \qquad \left|\sum_{q\ne0}(b_q/b_0)^V\right|\le\rho^{V-2}\sum_{q\ne0}|b_q/b_0|^2 .
+\]
+Thus $D(\T^V)/|Z_V|$ grows exponentially at nonexceptional real $\mu$. The limit $V^{-1}\log Z_V\to\max_q(-aq^2+\mu q)$ has corners at the odd multiples of $a$. Zeros approach these real points at distance $\pi/V$, with $V$ zeros per imaginary length $2\pi$ on each such line. These facts coexist with unit optimal phase at each real parameter and finite volume.
+
+\subsection{Cosine coupling: localization instead of an exact lattice}
+Expanding both exponentials in the cosine gives
+\[
+ Z_V=\sum_{q\in\Z} I_{|q|}(1)^V e^{V\mu q},\qquad
+ I_m(1)=\sum_{j\ge0}\frac{2^{-2j-m}}{j!(j+m)!} .
+\]
+Suppress the argument one. Termwise $I_{m+1}/I_m\le1/(2(m+1))$, and $I_1\ge1/2$, $I_0\le e^{1/4}<3/2$, so $1<r<3$. Put $w=e^{V(\mu-\mu_*)}$. Then
+\[
+ Z_V/I_0^V=1+w+\sum_{q\notin\{0,1\}}(I_{|q|}r^q/I_0)^Vw^q .
+\]
+The positive base ratios beyond charge one are at most $3/4$, and the negative ones starting at zero at most $1/2$. On $|w+1|=1/2$ we have $1/2\le|w|\le3/2$. The two geometric tails are bounded together by
+\[
+ \frac{(3/2)^2(3/4)^V}{1-(3/2)(3/4)^V}+\frac{2(1/2)^V}{1-2(1/2)^V}<1/2\qquad(V\ge10),
+\]
+by direct comparison at ten and monotonicity. Rouch\'e gives exactly one simple zero in the disk, which avoids $w=0$. Conjugation forces that zero to be negative real. The same bound throughout the closed disk gives $|1+w|=O((3/4)^V)$ at the zero; taking the logarithm of its modulus proves the real-part estimate. The negative sign gives the imaginary parts exactly, not just to leading order. Positivity on the real axis follows from the current series in either model. Theorem~\ref{thm:main} on $(\C^*)^V$ completes Theorem~\ref{thm:rotor}.
+
+\lead{A second normalization}For $K_\mu(t)=\exp(2u\cos(t-\ii\mu))$, $u=1/4$, use $I_j(2u)$ instead. In $|\Real(\mu-\mu_*)|\le .05$ with the corresponding $\mu_*$, the normalized remainder beyond $1+e^{V(\mu-\mu_*)}$ is bounded by $4(.60)^V$ for $V\ge2$. Indeed $I_{j+1}/I_j\le u/(j+1)$ and $I_1/I_0\ge u e^{-u^2}$. Positive ratios beyond one are at most $e^{u^2+.05}/2<.56$, the charge-two base is at most $e^{.05}(.56)<.60$, and negative ratios are at most $u^2e^{.05}<.066$. Summing the two tails proves the bound. This gives an independent angular quadrature and current-sum test at a different coupling.
+
+\section{A tilted double well: strict thimbles and a perfect graph}\label{sec:well}
+Use the flat metric, and write $V$ for the number of copies, not the potential. Set
+\begin{equation}\label{eq:well}
+ W(z)=z^4/4-z^2/2,\qquad S(z)=W(z)+\ii bz,\qquad \omega=e^{-S(z)}dz .
+\end{equation}
+The real line is oriented from left to right. We take its two good sectors as decay ends, allowing closing arcs at large radius inside sectors of uniform quartic decay. A \emph{strict thimble} here is a complete integration thimble for this flat metric, including both branches and the actual complex line element. A perfect graph has constant phase of the entire pullback, not merely constant imaginary action.
+
+\begin{theorem}[Strict gap, analytic graph and effective evaluation]\label{thm:well}
+For $0<b\le2^{-20}$ the integer sum of strict thimbles representing the real line has mass strictly greater than the modulus of its period. A properly embedded real analytic graph $x+\ii y(x)$ in the decay class has everywhere positive pullback and attains the period bound. Compactly supported modifications of the line approach the same value. Given rational $x,b$ in ordinary binary representation, $y(x),y'(x)$ and the one-site period can be evaluated to absolute error $2^{-p}$ in time polynomial in the input length and $p$.
+
+In fact the estimates below hold through $b=10^{-3}$. At that field, for $V$ independent copies and right thimble period $p_+$, the strict, interference-only, real and optimized graph phases satisfy
+\[
+ 0<\sigma_{\mathrm{strict}}<\left(\frac{\Real p_+}{|p_+|}\right)^V
+ <\sigma_{\R^V}<\sigma_{\mathrm{graph}}=1 .
+\]
+\end{theorem}
+
+\subsection{Which thimbles represent the line?}
+Let $a^3+a=b$, $a>0$, $U_*=\sqrt{1+3a^2/4}$ and $C_*=aU_*^3$. The three roots of $S'=z^3-z+\ii b$ are $\ii a$ and $\pm U_*-\ii a/2$. They are simple, with imaginary critical values $0,\pm C_*$. In a local holomorphic square coordinate at each saddle, lift the horizontal ray to the right from its critical value. The two meeting lifts form the integration thimble, along which $\Real S$ increases away from the saddle. The ray encounters no other critical value. Polynomial properness continues the lifts to infinity, along the central directions of the four good sectors. With horizontal ray parameter $u$ near infinity, $|dz/du|=O(u^{-3/4})$, ensuring absolute integrability. Leftward lifts similarly give dual paths in the bad sectors. The middle integration thimble is the imaginary axis, since $S(\ii y)=y^4/4+y^2/2-by$.
+
+In a large disk relative to four disjoint good boundary arcs, the endpoint map identifies one-dimensional relative homology with $\ker(\Z^4\to\Z)$ by the exact sequence of the pair. The intersection matrix of right and left lifts is the identity after orientation choices. Distinct levels do not meet, and corresponding lifts meet once transversely in the square coordinate. The good and bad boundary arcs are disjoint, so intersection numbers are relative invariants. The resulting left inverse on a rank-three free group makes the three thimbles an integer basis. Connecting arcs at radius $R$ in a closed subsector with $\cos(4\arg z)>c>0$ cost $O(R e^{-c'R^4})$, so the endpoint calculation preserves periods.
+
+For explicit orientations set $z=x-\ii t$, $x>0$, on the right level. Its equation is
+\[
+ f_x(t)=t^3+(1-x^2)t+b-C_*/x=0.
+\]
+For $x<U_*$ take the largest positive root; for $x>U_*$ take the smaller positive root. To verify the choice, $C_*/b=(1+3a^2/4)^{3/2}/(1+a^2)>1$, so for $x\le1$ there is a unique positive root. For $x>1$ the minimum on the positive half-line is at $m=\sqrt{(x^2-1)/3}$, with value $b-C_*/x-2m^3$. Its derivative $C_*/x^2-2xm$ decreases strictly through zero at $U_*$, where the minimum value is zero. For $x>U_*$ the constant term is positive. At $U_*$ the double root is $a/2$. The expansion at $m$ is the minimum plus $3m(t-m)^2+(t-m)^3$. Since the minimum has a strictly negative second derivative at its maximum, substituting $t-m=(x-U_*)v$ and dividing by $(x-U_*)^2$ gives two simple roots for $v$ there. The negative one joins the selected branches analytically.
+
+Balancing the terms gives $t\sim(C_*/x)^{1/3}$ as $x\downarrow0$ and $t\sim b/x^2$ as $x\to\infty$. Both ends have $\Real S\to+\infty$ and there is no other critical point along the curve. Thus this is $J_+$, from the negative imaginary end to the positive real end. Reflection $z\mapsto-\bar z$ with orientation reversal gives $J_-$ from the negative real end to the negative imaginary end. The endpoint calculation proves $[\R]=[J_-]+[J_+]$.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[pic]
+\node[panel] at (0,5.31) {A\enspace Strict outer thimbles};
+\node[panel] at (7.61,5.31) {B\enspace Positive graph and endpoint ray};
+\draw[slate!40] (7.36,.24)--(7.36,4.97);
+\foreach \o in {3.55,11.14}{
+ \begin{scope}[shift={(\o,4.28)}]
+ \draw[axis] (-3.25,0) -- (3.18,0) node[right] {$x$};
+ \draw[axis] (0,-3.54) -- (0,.44);
+ \node[anchor=east,font=\footnotesize,text=slate] at (-.07,.39) {$y/b$};
+ \foreach \x in {-2,-1,1,2}{\draw[slate!55] (1.12*\x,0)--++(0,.11) node[above=1pt,font=\scriptsize] {$\x$};}
+ \foreach \y in {-1,-2}{\node[font=\scriptsize,text=slate,fill=white,inner sep=1pt] at (0,1.43*\y) {$\y$};}
+ \end{scope}}
+\begin{scope}[shift={(3.55,4.28)},x=1.12cm,y=1.43cm]
+\draw[gold,route] plot[smooth,tension=.78] coordinates {(-2.6,-.107) (-2,-.167) (-1.5,-.267) (-1.2,-.379) (-1,-.5) (-.8,-.694) (-.6,-1.042) (-.5,-1.333) (-.4,-1.786) (-.325,-2.322)};
+\draw[gold,route] plot[smooth,tension=.78] coordinates {(.325,-2.322) (.4,-1.786) (.5,-1.333) (.6,-1.042) (.8,-.694) (1,-.5) (1.2,-.379) (1.5,-.267) (2,-.167) (2.6,-.107)};
+\foreach \x in {-1,1}{\fill[ink] (\x,-.5) circle (1.8pt);}
+\node[text=gold] at (-1.86,-.98) {$J_-$};\node[text=gold] at (1.86,-.98) {$J_+$};
+\end{scope}
+\node[note] at (3.55,.34) {Both branches approach the negative imaginary end};
+\begin{scope}[shift={(11.14,4.28)},x=1.12cm,y=1.43cm]
+\draw[sea,very thick] plot[smooth,tension=.8] coordinates {(-2.6,-.165) (-2.25,-.223) (-2,-.285) (-1.75,-.372) (-1.5,-.494) (-1.25,-.663) (-1,-.886) (-.75,-1.156) (-.5,-1.432) (-.25,-1.648) (0,-1.730) (.25,-1.648) (.5,-1.432) (.75,-1.156) (1,-.886) (1.25,-.663) (1.5,-.494) (1.75,-.372) (2,-.285) (2.25,-.223) (2.6,-.165)};
+\node[text=sea] at (-2.05,-1.18) {$y(x)$};
+\draw[blue,thick,dashed,->] (.5,-1.432) -- (2.91,-1.432);
+\fill[blue] (.5,-1.432) circle (1.8pt);
+\node[text=blue,font=\footnotesize] at (1.93,-1.75) {ray \eqref{eq:endpoint}};
+\end{scope}
+\node[note] at (11.14,.34) {The full pullback has zero phase};
+\end{tikzpicture}
+\caption{Contours at $b=10^{-3}$, with the imaginary coordinate magnified by $1/b$. Dots on the strict curves mark the outer saddles. The curves are interpolated for illustration; the right-hand ray starts at a point of the graph and is used for evaluation, not as a substitute contour.}\label{fig:well}
+\end{figure}
+
+\subsection{Two distinct losses of phase}
+If equality in the triangle inequality held on an outer thimble, its oriented unit tangent would be constant: $\Imag S$ is constant and $e^{-S}$ never vanishes. The curve would lie on a straight line $z=z_0+vu$. Constancy of $\Imag S$ on a line segment forces the quartic and cubic coefficients to satisfy $v^4\in\R\setminus\{0\}$ and $z_0v^3\in\R$. Hence $z_0/v$ is real and the full line goes through zero. The constant would be zero, contradicting the outer level. The different levels do not intersect, so costs add with absolute multiplicities. With $Z_1$ now the one-site quartic period,
+\begin{equation}\label{eq:strict}
+ D_{\mathrm{th}}=D(J_-)+D(J_+)>\abs{\int_{J_-}\omega}+\abs{\int_{J_+}\omega}\ge |Z_1| .
+\end{equation}
+
+To quantify interference, use $w(z)=e^{-S(z)-1/4}$, equivalently the potential $(z^2-1)^2/4$ with the same tilt. This common positive rescaling changes no phase ratio or thimble. Write $p=e^{-1/4}p_+$ and
+\[
+ A=\int_0^\infty |w(x)|\dif x,\qquad A_b=\int_0^\infty w(x)\dif x,\qquad
+ B_b=\int_0^\infty e^{-(s^2+1)^2/4-bs}\dif s .
+\]
+The broken path through the origin gives $p=\int_{J_+}w\,dz=A_b+\ii B_b$ (with $A_b$ complex and $B_b$ real); the left period is $\bar p$. On $[0,1]$ the untilted weight is at least $e^{-1/4}$, and on $[1,\infty)$ at most $e^{-(x-1)^2}$. Substitution $u=x^2$ gives $\int_0^\infty x|w(x)|\dif x\le\sqrt\pi$. Thus
+\[
+ e^{-1/4}\le A\le 1+\sqrt\pi/2<2,\qquad |A_b-A|\le b\sqrt\pi<.002,\qquad B_b\ge e^{-1-b}>1/3 .
+\]
+Since $\cos(bx)<1$ off a discrete set, $0<\Real p<A$. Also $(A-.002)^2+(1/3-.002)^2>A^2$, so $A<|p|$. Let $D_+=\int_{J_+}|w\,dz|>|p|$.
+
+For $V$ independent copies the flat gradient equations separate. Replacing factors one at a time gives $2^V$ product thimbles, all with coefficient one; the other factors have real action bounded below along their contours and the caps decay. The product intersection matrix with dual upward paths is the identity, so equal sums of critical values create no double counting. The strict cost in this normalization is $(2D_+)^V$. In particular at $b=10^{-3}$,
+\[
+ \boxed{\displaystyle
+ \sigma_{\mathrm{strict}}=\left(\frac{\Real p}{D_+}\right)^V
+ <\left(\frac{\Real p}{|p|}\right)^V
+ <\left(\frac{\Real p}{A}\right)^V=\sigma_{\R^V}<1 .}
+\]
+Replacing $D_+$ by $|p|$ removes the tangent-phase loss within each saddle but leaves exponential interference between saddles. These are not upper bounds on graph phases. The normalized real-line integral is also the characteristic function of the sum of independent coordinates with density proportional to $e^{-(x^2-1)^2/4}$, or the corresponding diagonal real-time matrix element. It is not the interacting finite-density scalar.
+
+\subsection{An analytic graph from a primitive}
+Return to~\eqref{eq:well}. Write $U=\Real S(x+\ii y)$, $\Phi=\Imag S(x+\ii y)$, $B=W(x)-U$. Directly,
+\[
+ B=(3x^2-1)y^2/2-y^4/4+by,\qquad \Phi=x\big[(x^2-1)y-y^3+b\big].
+\]
+Take the entire primitive $F'=e^{-S}$ with $F(0)=0$, and $F_+=\lim_{x\to+\infty}F(x)$. For $x\ge0$ seek a root of
+\begin{equation}\label{eq:residual}
+ \begin{aligned}
+ R(x,y)&=e^{W(x)}\Imag\big(F_+-F(x+\ii y)\big)\\
+ &=\Imag\int_x^\infty e^{W(x)-W(t)-\ii bt}\dif t
+   -\int_0^y e^{B(x,v)}\cos\Phi(x,v)\dif v .
+ \end{aligned}
+\end{equation}
+In particular $R_y=-e^B\cos\Phi$. The factor $e^{W(x)}$ is for analysis, not a prescription to multiply very large and very small floating-point numbers.
+
+\lead{The center, $0\le x\le2$}We have $e^{W(x)}\le e^2<8$ and $\int_0^\infty t e^{-W(t)}\dif t\le e^{1/4}\sqrt\pi<3$ by completing the square in $t^2$. Thus $|R(x,0)|\le24b$. Throughout $0<b\le10^{-3}$ use $|y|\le50b\le.05$: substitution gives $|B|<1/10$ and $|\Phi|\le2(3|y|+|y|^3+b)<1/3$. Hence $R_y<-1/2$, and $50b/2>24b$ brackets a unique root. For $b\le2^{-20}$ even the larger box $|y|\le128b$ has both $|B|,|\Phi|<1/10$. The narrower common box makes the larger illustrative field part of the same construction.
+
+\lead{The tail, $x\ge2$}The vertical segment starting at $y=0$ does not have uniformly small phase: its initial phase is $bx$. First solve $(x^2-1)y_0-y_0^3+b=0$ on $[-2b/x^2,0]$. The left value is $-b+2b/x^2+8b^3/x^6<0$, the right value $b$, and the derivative at least $x^2/2$. Differentiation gives
+\[
+ 0<y_0'=-\frac{2xy_0}{x^2-1-3y_0^2}\le\frac{8b}{x^3},\qquad
+ \frac{d}{dx}U(x,y_0)=x(x^2-1-3y_0^2)\big(1+(y_0')^2\big)\ge x^3/2 .
+\]
+The second identity follows from the Cauchy--Riemann equations and $\Phi(x,y_0)=0$. The far vertical connector vanishes by quartic decay. Evaluate the primitive along this zero-action-phase tail: the imaginary part of the pullback comes solely from $e^{-U}y_0'$. Using $e^{B(x,y_0)}<2$ gives
+\[
+ |R(x,y_0)|\le 2\,\frac{8b}{x^3}\int_0^\infty e^{-x^3u/2}\dif u=\frac{32b}{x^6} .
+\]
+On $|y-y_0|\le128b/x^6$ one has $|y|\le10b/x^2$, $|B|<1/10$ and $|\Phi|\le x^3|y-y_0|\le128b/x^3<1/10$. Therefore $R_y<-1/2$ and there is one root there, with $|y-y_0|\le64b/x^6$. At $x=2$ the tail box lies inside the center box. The roots agree and the analytic implicit function theorem joins the branches.
+
+\lead{Reflection and positivity}The identity $F(-\bar z)=-\overline{F(z)}$ follows from the derivative and the normalization at zero. The constant $\Imag F_+$ is not zero: with $I_j=\int_0^\infty t^j e^{-W(t)}\dif t$, integration of $W'e^{-W}$ gives $I_3=I_1+1$, while $I_1\ge1/2$. Hence $-\Imag F_+\ge bI_1-b^3I_3/6>0$ by the sine remainder. It cancels identically in the reflection comparison, since
+\[
+ \Imag\big(F_+-F(-x+\ii y)\big)=\Imag F_+-\Imag F(x+\ii y).
+\]
+The equation is even in $x$, so $y(-x)=y(x)$ extends analytically also through zero. Differentiating the constant imaginary part of $F$ along the graph gives $y'=\tan\Phi$, whence
+\begin{equation}\label{eq:positive}
+ e^{-S(x+\ii y)}(1+\ii y')=e^{-U}/\cos\Phi>0.
+\end{equation}
+The graph is proper and embedded by its first coordinate. At both ends $y=O(b/x^2)$ and $B$ stays bounded on the vertical connectors. Their integrals vanish, so $Z_1$ is positive and the graph mass is $Z_1$. Multiplying $y$ by smooth cutoffs equal to one on $[-R,R]$ and zero for $|x|\ge R+1$, with uniformly bounded derivatives, gives compact modifications. The tails are dominated by a constant times $e^{-W}$ because $y'$ is bounded. Their masses tend to $Z_1$. Products of the full graphs have phase one in the decay class.
+
+\section{Certified evaluation and sampling of the quartic graph}\label{sec:bits}
+\subsection{Scale the horizontal increment, not the vertical phase}
+Let $x,b$ be rationals given by ordinary binary numerators and denominators, of total bit length $L$; exponents are not compressed. Here $p\ge1$ denotes requested absolute precision in bits. Reflect to $x\ge0$ and choose $q=p+4L+24$. The center bracket is rational. For $x\ge2$, bisect the rational cubic for $y_0$ to error $b/x^6$, requiring $O(1+\log_2 x)$ steps. If the result is $\widetilde y_0$, the interval $\widetilde y_0\pm96b/x^6$ contains the root and stays inside the proved tail box, since $64+1<96<128-1$.
+
+The first term in~\eqref{eq:residual} can be costly to evaluate directly when $bx$ is exponentially large in the input length. For a trial $z=x+\ii y$ integrate horizontally to $+\infty+\ii y$ instead, closing with a vanishing far vertical edge. With $a=(1+x)^3$ the scaled endpoint formula is
+\begin{equation}\label{eq:endpoint}
+ \boxed{\displaystyle R(x,y)=\Imag\left[\frac{e^{B-\ii\Phi}}{a}
+ \int_0^\infty\exp\{-S(z+u/a)+S(z)\}\dif u\right].}
+\end{equation}
+The horizontal ray is drawn in Figure~\ref{fig:well}. Including the prefactor exponential, the exponent polynomial is exactly
+\[
+ P(u)=B-\ii\Phi-\frac{z^3-z+\ii b}{a}u-\frac{3z^2-1}{2a^2}u^2-\frac z{a^3}u^3-\frac{u^4}{4a^4} .
+\]
+All coefficients are bounded independently of $x$ since $|z|\le1+x$ and we are in the small-phase boxes. Form $B,\Phi$ by exact rational operations, including cancellations; never form $e^{W(x)}$ separately.
+
+\subsection{A polynomial bit bound with explicit cutoffs}
+Set
+\[
+ U_q=108(q+10),\qquad M=5(1+U_q)^4,\qquad
+d=8\big(M+q+\lceil\log_2(1+U_q)\rceil+10\big).
+\]
+\lead{Tail}For the tail bracket $U_x(t,y)=t(t^2-1-3y^2)$ increases for $t\ge x\ge2$. At $t=x$, $U_x(x,y)/(1+x)^3\ge1/6$ since $x^3/(1+x)^3\ge8/27$ and $1-(1+3y^2)/x^2>2/3$. Thus the modulus of the integrand inside~\eqref{eq:endpoint} is at most $e^{-u/6}$. In the center bracket, $u\ge108$ implies $t=x+u/a\ge u/27\ge4$. Then $U(t,y)\ge t$ by the quartic formula and $U(x,y)\le3$. Use $e^{3-u/27}$ there. Including $e^B/a\le2$, the tail past $U_q$ is at most
+\[
+ \max\{12e^{-U_q/6},54e^{3-U_q/27}\}<2^{-q-5}.
+\]
+\lead{Taylor integration}The coefficient bounds give $|P(u)|\le M$ on $[0,U_q]$. Replace $e^{P(u)}$ by $\sum_{j=0}^{d-1}P(u)^j/j!$. The integrated error is at most $U_q e^M(eM/d)^d<2^{-q-4}$, using $d!\ge(d/e)^d$, $eM/d<1/2$ and $e^M<2^{2M}$. Integrate each monomial by rational arithmetic. The polynomial degree is at most $4(d-1)$ and $d=O((q+10)^4)$. For instance a common coefficient denominator raised to the $d$th power, times $d!$ and $(4d+1)!$, clears all Taylor and integration denominators. Its bit length is polynomial in $L+q$; numerator growth from multiplication, addition and powers of $U_q$ is bounded by $O(d)$ times the coefficient bit length plus $O(d\log(d+U_q))$. Successive polynomial multiplications and exact sums thus take polynomially many bit operations. These estimates are deliberately loose.
+
+\lead{Certified bisection}At a midpoint use an enclosure $[\widehat R-2^{-q},\widehat R+2^{-q}]$ of \emph{half-width} $2^{-q}$, justified by the preceding errors. If it excludes zero, update the bracket by monotonicity. Otherwise $|R|\le2\cdot2^{-q}$ and $|R_y|>1/2$ puts the midpoint within $4\cdot2^{-q}$ of the root; stop. Even with only definite signs, $q+2$ halvings suffice from the initial width below one. Keep the fixed initial common denominator multiplied by a power of two, so the trial bit lengths are polynomial and do not grow by recursive denominator products.
+
+On the brackets $|\partial_y\tan\Phi|\le4(1+x)^3$ and $x\le2^L$. The chosen extra bits absorb the midpoint error in $y'$ as well as in $y$. Specifically, $|\Phi|<1/3$; truncating sine and cosine through degree $q+8$ gives each error at most $(1/3)^{q+9}/(q+9)!<2^{-q-5}$. Since $\cos\Phi>9/10$, rational division gives the tangent to error below $2^{-q}$ before the argument error. The one-site period is twice the real part of the complex integral in brackets in~\eqref{eq:endpoint} at $x=y=0$, with the same error bounds. This proves the bit assertion and completes Theorem~\ref{thm:well}.
+
+\subsection{What can actually be sampled?}
+For this separable example there is also a finite-precision sampler. The guarantee is a coupling to true independent graph samples with coordinate errors at most $2^{-p_0}$ except on an event of probability at most $2^{-p_0}$. This does not compare a rounded law and a continuous law in total variation.
+
+Use a fair sign. On the positive half-axis $T(x)=\Real(F_+-F(x+\ii y(x)))$ decreases from $Z_1/2$ to zero, with $-T'=e^{-U}/\cos\Phi$ by~\eqref{eq:positive}. The normalization at zero follows by symmetry and the fact that $F(\ii y(0))$ is purely imaginary. Invert $2T/Z_1$ on a uniform variate. The bounds on $B,\Phi$ compare this density above and below to constant multiples of $e^{-W(x)}$, with $Z_1$ bounded above and away from zero uniformly. Put $P=p_0+\lceil\log_2(V+1)\rceil+10$. Since $e^{-W(x)}\le C e^{-x^4/8}$, take an integer cutoff $R=\lceil C_1 P^{1/4}\rceil$ with a sufficiently large fixed $C_1$ to make the one-site tail less than $2^{-P}$. On $[0,R]$ the inverse derivative loss is at most $e^{O(P)}$.
+
+At rational trial points the real part in~\eqref{eq:endpoint} times $e^{-W(x)}$ gives $T$ at the graph height. A height error costs at most a constant times that error in the unscaled primitive by the bounded vertical derivative there. On this interval $|W(x)|=O(P)$, so an additional Taylor expansion of degree $O(P)$ evaluates the scaling exponential to $2^{-cP}$ for any fixed $c$ with an appropriate constant in the degree. Use $O(P)$ uniform bits and enclose the target together with evaluation errors to this accuracy. Bisect on $[0,R]$ with the target clipped to the tail range. On an uncertain comparison the derivative lower bound places the inverse to the desired accuracy for sufficiently large fixed $c$; otherwise $O(P)$ halvings suffice. Clipping alters a true sample only on the stated tail event. Since $|y'|<1$, a few guard bits control both graph coordinates. Independence and the union bound give the claimed coupling in $V\operatorname{poly}(P)$ bit operations for fixed rational $b$, with polynomial dependence on its bit length if supplied as input.
+
+\lead{The remaining problem}The strip construction permits arbitrarily rapid winding, and surgery may substantially change the source. Neither the vanishing infimum gap nor a positive discrete expansion supplies a bounded-complexity representation of a near-optimal contour. Even for an explicitly given graph, mixing or direct sampling is an additional requirement. The special inversion above uses one-dimensional monotonicity and independence, neither of which follows from Theorem~\ref{thm:main}.
+
+\subsection*{Finite checks and reproducibility}
+The companion \texttt{verify.py} runs with \texttt{python3 -IB verify.py} using only the standard library. It reports 308 named checks separately from 79 rejected incorrect variants. The checks fall into three groups.
+\begin{itemize}
+\item \textbf{Integer and exterior algebra.} The eight-block ledger has 44 edge labels, 37 internal and seven exterior, with zero residual. Rational calculations check the strip moments, polarization ranks, the normalized wedge witness and both displayed Bessel fractions.
+\item \textbf{Independent representations.} On a three-site scalar ring the angular sum and occupation expansion use the same radial grid. The rotor checks compare angular cubature with charge sums, and the phase tests distinguish a double physical zero from a zero of an interpolation function.
+\item \textbf{Contour geometry.} At $b=10^{-3}$ the curved right thimble is integrated in $x$ on one end and $\log t$ on the other, matching at $x=1/2$. Its complex period is compared with the broken path through zero. Its absolute integral is computed separately. The graph is checked against vertical and horizontal evaluations of the primitive and a finite-difference slope.
+\end{itemize}
+The finite comparisons are diagnostics, not proofs of the limiting, geometric or bit-complexity assertions.
+
+\begingroup
+\def\markboth#1#2{}
+\setlength{\itemsep}{0.5pt}\setlength{\parskip}{0pt}
+\apptocmd{\thebibliography}{\setlength{\itemsep}{0.5pt}\setlength{\parskip}{0pt}}{}{}
+\bibliographystyle{plain}
+\bibliography{citation}
+\endgroup
+\end{document}
