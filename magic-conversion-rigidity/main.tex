@@ -1,0 +1,1217 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+% Keep page descriptions inspectable; compress the embedded typefaces only.
+\pdfcompresslevel=0
+\pdfobjcompresslevel=0
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,top=25mm,bottom=26mm,left=26mm,right=26mm,headheight=17pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,xcolor,enumitem,caption,fancyhdr,titlesec,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,plotmarks}
+\definecolor{ink}{HTML}{163451}
+\definecolor{sea}{HTML}{006E70}
+\definecolor{ochre}{HTML}{A9471B}
+\definecolor{mist}{HTML}{EFF5F6}
+\definecolor{slate}{HTML}{435C70}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=ink,bookmarksnumbered=true,pdfdisplaydoctitle=true,
+ pdftitle={Quantitative conversion rigidity, three-atom stabilizer barriers, and symmetry obstructions for pure magic states},
+ pdfsubject={Adaptive stabilizer operations, asymptotic rates, and finite dictionaries}]{hyperref}
+\usepackage{bookmark}
+\newcommand{\doiLink}[1]{{\urlstyle{same}\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Pure magic states\quad\textcolor{sea}{/}\quad Conversion and stabilizer rank}
+\fancyhead[R]{\small\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{sea!50}\hrule width\headwidth height\headrulewidth\vskip-\headrulewidth}}
+\titleformat{\section}{\color{ink}\sffamily\Large\bfseries}{\textcolor{sea}{\thesection}}{.75em}{}
+\titleformat{\subsection}{\color{ink}\sffamily\large\bfseries}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.0ex plus .6ex minus .3ex}{1.0ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex minus .2ex}{.65ex}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{\textcolor{ink}{#1.}}\enspace}
+\captionsetup{font=small,labelfont={bf,sf,color=ink},labelsep=period,skip=6pt}
+\setlist{leftmargin=1.65em,topsep=3pt,itemsep=2pt,parsep=0pt}
+\newtheoremstyle{primary}{7pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.55em}{}
+\theoremstyle{primary}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\renewcommand{\qedsymbol}{\textcolor{sea}{\ensuremath{\square}}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
+\setlength{\intextsep}{11pt plus 2pt minus 2pt}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\allowdisplaybreaks[2]
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\stab}{\mathrm{STAB}}
+\newcommand{\free}{\mathsf S}
+\newcommand{\cl}{\mathrm{Cliff}}
+\newcommand{\rate}{R_{\stab}}
+\newcommand{\fst}{F_{\rm st}}
+\newcommand{\ga}{\gamma_{\mathrm{approx}}}
+\newcommand{\Tn}{T^{\otimes n}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\atanh}{\operatorname{atanh}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\II}{\mathbb I}
+\newcommand{\op}{\oplus}
+\newcommand{\eps}{\epsilon}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\figlabel}[1]{{\sffamily\bfseries\color{ink}#1}}
+\tikzset{flow/.style={-{Latex[length=2mm]},line width=.8pt,draw=sea},
+ wire/.style={line width=.7pt,draw=ink},panel/.style={font=\small\sffamily\bfseries,text=ink,anchor=west},
+ state/.style={circle,draw=ink,fill=mist,minimum size=10mm,thick,inner sep=1pt,font=\large,text=ink},
+ blk/.style={draw=sea,fill=mist,rounded corners=1.5pt,align=center,inner sep=3pt,text=ink}}
+% Retain the alphanumeric repertoire in the regular text and math subsets.
+\AtEndDocument{%
+  \clearpage\global\pdfcompresslevel=4
+  \begingroup
+  \def\basicglyphs{ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789}%
+  \font\mathface=NewTXMI at 10.95pt
+  \font\smallface=NewTXMI7 at 8pt
+  \pdfincludechars\mathface{\basicglyphs}%
+  \pdfincludechars\smallface{\basicglyphs}%
+  {\sffamily\pdfincludechars\font{\basicglyphs+-*/=}}%
+  {\ttfamily\pdfincludechars\font{\basicglyphs}}%
+  {\rmfamily\pdfincludechars\font{\basicglyphs+-*/=}}%
+  \endgroup}
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{sea}{\rule{\linewidth}{1.25pt}}\par
+\vspace{6pt}
+\noindent{\sffamily\bfseries\color{sea}\small QUANTUM INFORMATION\quad /\quad RESOURCE THEORY}\par
+\vspace{11pt}
+{\raggedright\sffamily\bfseries\color{ink}\fontsize{21.4}{25.6}\selectfont
+Quantitative conversion rigidity,\\
+three-atom stabilizer barriers, and\\
+symmetry obstructions for pure magic states\par}
+\vspace{12pt}
+\noindent\textcolor{sea}{\rule{13mm}{1.25pt}}\par\smallskip
+\noindent\textbf{Abstract.}
+Can a fixed pure qubit supply one copy of another per input copy, with vanishing global error and no borrowed magic? We prove that two nonstabilizer qubits admit unit rate under adaptive stabilizer operations exactly when a single-qubit Clifford relates them. A code projection bound reduces near-unit conversion to a Clifford overlap problem. Convolutions of Pauli distributions identify the absolute Bloch coordinates; a binary matrix argument recovers orientation. Even for the mirror pair $(6,\pm3,2)/7$ the rate in either direction is at most $1-6.370340\times10^{-9}$. We give independent round-trip bounds below $0.667003621$ for the edge and body-diagonal states and below $0.57411145$ for the phases $\pi/4$ and $\pi/8$.
+
+For powers of $T$, a projection variational principle identifies a single fixed-error rank exponent. We optimize two stabilizer atoms, prove that three cannot beat the extent threshold in any dimension, and find the exact three-atom optimum from 23 qubits onward. We prove $\chi(T^{\otimes4})=4$ without symmetry and a separate exact recursion for cat decompositions with a common termwise permutation symmetry. Neither unrestricted exponent is evaluated. Finally, a phase-copy protocol makes its own seed. With one exact seed, producing three exact copies costs five $T$ states, even allowing postselection. Finite enumerations and numerical enclosures have reproducible arithmetic certificates.
+\vspace{6pt}
+\begingroup\small
+\makeatletter
+\renewcommand*\l@section[2]{\addvspace{4.5pt}\@dottedtocline{1}{0em}{2.15em}{\sffamily #1}{\bfseries #2}}
+\makeatother
+\tableofcontents
+\endgroup
+\vfill
+\noindent\textcolor{sea!60}{\rule{\linewidth}{.5pt}}\par
+\noindent{\small\sffamily\color{slate}Companion program: \code{verify.py}\hfill Exact certificates and numerical tests}
+\clearpage
+
+\section{Two questions about pure magic}\label{sec:intro}
+Stabilizer operations act very differently on a sum of state vectors and on an ensemble of states. A coherent sum of two stabilizers can be a resource; a classical mixture of the same pair is free. We ask how efficiently these operations convert one pure resource into another, and how many stabilizer vectors are needed to approximate a tensor power. The common object in the answers is a projection. For conversion, it is a projector onto a stabilizer code containing a branch of a protocol. For rank, it is the projector onto an arbitrary span of stabilizer rays. These latter projectors need not be free measurements.
+
+\subsection{Conventions and results}
+Write $u$ for a unit ket or its projector as appropriate, and $u^n$ for $u^{\otimes n}$ when the argument is a state. We use squared fidelity $F(v,\rho)=\bra v\rho\ket v$ for a pure target and the full trace norm $\eps=\norm{\rho-v}_1$. Then $1-F\le\eps/2$ by testing the target projector. Indeed $\norm{\Delta}_1/2=\max_{0\le E\le I}\tr E\Delta$ for traceless Hermitian $\Delta$, by its positive and negative parts. This also proves contraction under channels: the adjoint maps effects to effects. For pure states the norm distance is $2\sqrt{1-|\ip uv|^2}$ by diagonalization in their span. All logs are base two except $\ln$.
+
+Let $X,Y,Z$ be the usual Pauli matrices ($X\ket j=\ket{1-j}$, $Z\ket j=(-1)^j\ket j$, $Y=iXZ$). A qubit has density matrix $(I+r_xX+r_yY+r_zZ)/2$, with $|r|=1$ for a pure state. A pure magic qubit is not a Pauli eigenstate. Set
+\[
+ \theta_a=\frac{\ket0+e^{ia}\ket1}{\sqrt2},\quad T=\theta_{\pi/4},\quad A=\theta_{\pi/8},\quad
+ r_F=\frac{(1,1,1)}{\sqrt3},\qquad r_{J_\pm}=\frac{(6,\pm3,2)}7 .
+\]
+Put $\omega=e^{i\pi/4}$. Up to a global phase, $R_X(\pi/2)T=H_*:=\cos(\pi/8)\ket0+\sin(\pi/8)\ket1$, where $R_P(a)=\exp(-iaP/2)$. We reserve $H=(X+Z)/\sqrt2$ for the Hadamard and $S=\diag(1,i)$ for the phase Clifford.
+
+Clifford unitaries normalize the Pauli group; $\phi\sim_{\cl}\psi$ means a one-qubit Clifford maps $\psi$ to $\phi$ up to phase. Free protocols use stabilizer ancillas, Cliffords, Pauli measurements, classical randomness, feedback and discards. The total map is completely positive and trace preserving (CPTP), with no catalyst or postselection. For fixed states let $R=\rate$ be the supremum of $r\ge0$ admitting such maps $\Lambda_n$ with $m=\lfloor rn\rfloor$ outputs and $\norm{\Lambda_n(\psi^n)-\phi^m}_1\to0$.
+
+\begin{theorem}[Unit-rate rigidity]\label{thm:main}
+For any pure magic qubits $\psi,\phi$,
+\[
+ \rate(\psi\to\phi)\le 1,\qquad \rate(\psi\to\phi)=1\quad\Longleftrightarrow\quad \phi\sim_{\cl}\psi .
+\]
+If they are inequivalent, there is a fixed $r_0<1$ above which the output fidelity decays exponentially in $n$ at each fixed rate. A positive rate gap can be computed from computable coordinates under the promise of inequivalence.
+\end{theorem}
+The proof occupies Sections~\ref{sec:code}, \ref{sec:rigid} and \ref{sec:quant}. In particular it excludes a sequence of achievable rates tending to one. A simpler obstruction suffices for $T,F$: the product of the two rates is bounded by a ratio of logarithms, not a fitted constant. For $A,T$, the bounds combine with a construction in Section~\ref{sec:seed}. Figure~\ref{fig:rates} distinguishes the directions.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\node[panel] at (0,3.38) {(a)\quad Phase and diagonal states};
+\node[panel] at (9.55,3.38) {(b)\quad Opposite orientations};
+\draw[slate!35] (9.15,.08)--(9.15,3.65);
+\node[state] (a) at (.65,1.74) {$A$};\node[state] (t) at (4.45,1.74) {$T$};
+\node[state] (f) at (8.28,1.74) {$F$};
+\draw[flow] (a.36) to[bend left=22] node[above=2pt] {$<0.642503$} (t.144);
+\draw[flow] (t.216) to[bend left=22] node[below=2pt] {$<0.893556$} (a.-36);
+\draw[flow] (t.36) to[bend left=22] node[above=2pt] {$<0.667004$} (f.144);
+\draw[flow] (f.216) to[bend left=22] node[below=2pt] {$<1$} (t.-36);
+\node[state] (j) at (10.13,1.74) {$J_+$};\node[state] (k) at (14.87,1.74) {$J_-$};
+\draw[flow,draw=ochre] (j.36) to[bend left=19] (k.144);
+\draw[flow,draw=ochre] (k.216) to[bend left=19] (j.-36);
+\node[text=ochre,font=\footnotesize] at (12.5,1.74) {$\le 1-6.370340\cdot10^{-9}$};
+\node[text=slate] at (12.5,.23) {Same absolute Bloch coordinates};
+\node[text=slate] at (4.46,.23) {Rate one within each Clifford orbit only};
+\end{tikzpicture}
+\caption{Upper bounds on individual rates. The two phase directions also have positive achievable lower bounds. The mirror pair has equal extent and equal nearest stabilizer fidelity, yet incurs a loss in either direction. Arrow labels are bounds, not optimal rates.}\label{fig:rates}
+\end{figure}
+
+\subsection{Projection questions and relation to earlier work}
+A stabilizer atom is a pure stabilizer ray, represented by a unit vector. Write $\chi(v)$ for the fewest such vectors spanning $v$, and $P_{n,r}$ for the greatest squared projection of $T^n$ onto a span of at most $r$ atoms. This includes entangled, nonorthogonal atoms with unrestricted complex coefficients. Put $f_T=\cos^2(\pi/8)$. The projection threshold $r f_T^n$ has an operational meaning for approximation: exceeding it once would improve the extent exponent. We prove that the threshold is never exceeded for $r\le3$. In particular
+\[
+ P_{n,2}=\frac{2 f_T^n}{1+2^{-n/2}}\quad(n\ne2),\qquad P_{2,2}=1,\qquad P_{n,3}<3 f_T^n .
+\]
+The exception is essential. At four qubits, $P_{4,4}=1$ but $P_{4,3}<1$; this is not a threshold violation. Sections~\ref{sec:rank}--\ref{sec:unrestricted} separate projection, exact rank and symmetry restrictions. In particular the exact cat recursion below requires the \emph{same} four sites to be symmetric in \emph{every} summand. We do not determine the unrestricted ranks of the eight- and ten-qubit cats.
+
+Stabilizer decompositions and their simulation costs were developed in particular in Refs.~\cite{bss,extent,operations}. We use nullity, extent and max-relative domination in the tradition of Refs.~\cite{nullity,extent,maxrel}; extent multiplicativity must not be extrapolated to general tensor factors \cite{nonmult}. Our self-contained cat bound $\log(3)/4$ and the small cat constructions should be read in light of Qassim, Pashayan and Gosset \cite{cats}, not as records. We separate external numerical comparisons from the proofs in Section~\ref{sec:literature}.
+
+Wang, Wilde and Su treat thauma and distillation \cite{thauma} and channel magic \cite{chan} in distinct works. Neither setting supplies the qubit protocol classification above. Pauli entropies and additivity questions have a substantial literature \cite{renyi,haug,rubboli}; our entropy comparison uses classical distributions before and after an invertible label map, not an assumption of asymptotic continuity for an unsmoothed magic measure. Reversibility with a Wigner-positivity condition \cite{wigner} and manipulation of random states \cite{random} concern different operational or input assumptions. Here both single-qubit states are fixed before taking tensor powers.
+
+\section{Stabilizer codes and an irreversible round trip}\label{sec:code}
+\subsection{Binary labels, adaptive branches and distinct pivots}
+For $v=(x,z)\in\F^{2N}$ put $P_v=i^{|x\wedge z|}X^x Z^z$, with tensor powers selected by bit masks, $|x|$ Hamming weight and $\wedge$ bitwise AND. The commutator sign for labels $v,w$ is $(-1)^{[v,w]}$, with $[v,w]=x_v\cdot z_w+z_v\cdot x_w$ in $\F$. Also $\tr(P_v P_w)=2^N\one_{v=w}$. A consistent signed commuting Pauli group $G$ excludes $-I$ and has an isotropic label space (the form vanishes there). If its dimension is $d$, then $\Pi_G=2^{-d}\sum_{g\in G}g$ is the joint positive projector of trace $2^{N-d}$, by group multiplication and Pauli orthogonality. This defines a stabilizer code; $d=N$ gives a pure stabilizer. Write $\stab_N$ for those rays and $\free_N$ for the convex hull of their projectors. We recall the binary description \cite{binary} in the forms needed here.
+
+A symplectic change of basis is realizable by a Clifford. To see this, rotate one Pauli locally to a $Z$ string, and use controlled-NOTs (CNOTs) and swaps to concentrate it at site one. Its symplectic partner has $X$ or $Y$ there; use $S$ to obtain $X$ up to sign. A controlled Pauli from site one cancels the partner's other factors, preserving $Z_1$ (conjugation multiplies $X_1$ by the controlled Pauli). Such operations are Clifford by their action on the Pauli generators. The symplectic complement is now on the remaining sites; recurse. Pauli conjugations adjust signs. An independent isotropic family extends to a symplectic basis by choosing a partner to its first vector, orthogonalizing the rest against that pair, and iterating. In particular all pure stabilizers are Clifford images of $\ket{0^N}$. On one qubit the Clifford rotations are precisely the determinant-one signed coordinate permutations: they preserve $XY=iZ$, and quarter rotations about coordinate axes generate all of them.
+
+Refine discards by measuring in the computational basis and retaining the outcome as a hidden label before contracting the ket. Expand all randomness into policies of probability $q_r$. A branch operator has the form $K_{r,b}=\sqrt{q_r}L_{r,b}(I\otimes\ket{0^{a_r}})$ where $L_{r,b}$ is a fixed sequence of Cliffords, projectors and contractions. The index $i=(r,b)$ satisfies $\sum_i K_i^\dagger K_i=I$ by measurement completeness. A pure stabilizer is sent to zero or a stabilizer multiple: a nondeterministic measurement replaces an anticommuting generator by the signed outcome after multiplying the other anticommuting generators by the first. A commuting measurement on a maximal group is deterministic. Contracting a known basis ket drops a product factor. Thus the channel preserves $\free$; we do not identify these protocols with all free-state-preserving maps \cite{axiomatic}. Countable refinements use nonnegative sums and limits of finite partial sums.
+
+\begin{lemma}[Product test for a code]\label{lem:code}
+Set $s(u)=\norm{r_u}_\infty$, $f(u)=(1+s(u))/2$. For a code with $d$ independent checks there are $d$ distinct sites $I_0$ such that for any pure qubit factors
+\[
+ \bra{\bigotimes_j v_j}\Pi_G\ket{\bigotimes_j v_j}\le \prod_{j\in I_0} f(v_j). \tag{1}\label{eq:code}
+\]
+Consequently, with $\fst(v)=\max_{s\in\stab}|\ip sv|^2$,
+\[
+ \fst(\bigotimes_j v_j)=\prod_j f(v_j),\qquad \bra{v^N}\Pi_G\ket{v^N}\le f(v)^d . \tag{2}\label{eq:prod}
+\]
+\end{lemma}
+\begin{proof}
+Extend the label space to a maximal isotropic space of dimension $N$: until then its orthogonal complement contains an outside vector. In a row basis, the columns occur in physical pairs. Any $j$ pairs have rank at least $j$, since the projection kernel is isotropic on the other $N-j$ sites and has dimension at most $N-j$ by nondegeneracy.
+
+This condition gives independent representatives, one column per pair. Here is the linear selection argument of Rado \cite{rado}. If a proper nonempty subfamily is tight, select within it by induction and select for the others modulo its span. The quotient condition follows by adjoining the tight family. Otherwise choose any nonzero vector of the first pair and quotient by it: the strict surplus for each remaining subfamily suffices. One pair starts the induction.
+
+The selected coordinates determine the extended space and hence the original one. Restrict to the latter and retain $d$ independent pivots. Every pivot string occurs once. A one forces a nonidentity Pauli at the corresponding site, costing at most $s(v_j)$ in absolute expectation. Summing the resulting products over the group proves \eqref{eq:code}. For $d=N$ a product of locally nearest Pauli eigenstates attains the bound.
+\end{proof}
+
+\subsection{Two different fidelity bounds}
+For a pure $N$-qubit state put $G(u)=\{P:Pu=u\}$ over signed Hermitian Paulis, and $\nu(u)=N-\log|G(u)|$. This nullity is additive: a Pauli product has expectation of modulus one only if each factor does. It is unchanged by Clifford operations and free pure ancillas. If a measurement commutes with $G(u)$ all checks persist; otherwise its commuting kernel has index two and the outcome restores the lost check. Dropping a known basis ket does not change nullity. Thus every nonzero refined branch has nonincreasing nullity. A magic qubit has nullity one. Each output branch from $n$ qubits therefore lies in a code with at least $(m-n)_+$ checks. Applying \eqref{eq:prod} to the target and averaging gives
+\[
+ F(\phi^m,\Lambda(\psi^n))\le f(\phi)^{(m-n)_+}. \tag{3}\label{eq:null}
+\]
+Even one extra output costs trace error at least $2(1-f(\phi))$. This proves $R\le1$ and does not posit continuity of nullity. The fixed-target condition matters.
+
+Define the stabilizer atomic norm $L$ and extent $\xi$ by
+\[
+ L(u)=\min_{u=\sum c_j s_j}\sum_j |c_j|=\max_{w:\ |\ip sw|\le1\ (s\in\stab)} |\ip wu|,\qquad \xi(u)=L(u)^2 . \tag{4}\label{eq:dual}
+\]
+Indeed the unit ball is the compact convex hull of phase multiples of the atoms, spanning the space. A supporting real hyperplane at $u/L(u)$ has the form $\Re\ip w\cdot$; optimizing phase gives the dual inequalities. The reverse inequality is the triangle inequality. For a qubit a unit dual direction with Bloch vector $b$ can be scaled by $1/\sqrt{f(b)}$ (here $f$ is evaluated on the corresponding ray), so
+\[
+ \xi(u)=\max_{|b|=1}\frac{1+r_u\cdot b}{1+\norm b_\infty}. \tag{5}\label{eq:bloch}
+\]
+By \eqref{eq:prod} a tensor of optimal one-qubit dual vectors remains feasible against every entangled atom. Tensoring primal decompositions gives equality: extent is multiplicative on products of qubits.
+
+Let $p_i=\norm{K_i u}^2$, $u_i=K_i u/\sqrt{p_i}$, omitting zero branches. For any decomposition in \eqref{eq:dual}, homogeneity and the branch property give
+\[
+ \left(\sum_i p_i\xi(u_i)\right)^{1/2}
+ \le\left\|\left(\sum_j |c_j|\norm{K_i s_j}\right)_i\right\|_2
+ \le\sum_j |c_j|\left(\sum_i\norm{K_i s_j}^2\right)^{1/2}=\sum_j|c_j| .
+\]
+Minimize, and use Jensen for the log version. Taking the infimum of ensemble averages extends the mean inequality to the convex roof on mixtures, since every input ensemble induces an output ensemble. The target itself, scaled by $1/\sqrt{\fst(v)}$, is dual feasible. Hence $|\ip v{u_i}|^2\le \fst(v)\xi(u_i)$, and on the full output
+\[
+ 1-\eps/2\le F(\phi^m,\Lambda(\psi^n))\le \xi(\psi)^n f(\phi)^m . \tag{6}\label{eq:extent}
+\]
+With $e=\log\xi$ and $\lambda=-\log f$, this yields, for $\eps<2$,
+\[
+ m\lambda(\phi)\le n e(\psi)-\log(1-\eps/2),\qquad
+ R(\psi\to\phi)\le\min\{1,e(\psi)/\lambda(\phi)\}. \tag{7}\label{eq:rates}
+\]
+The denominator is a target witness. Substituting $e(\phi)$ would generally strengthen the assertion without justification.
+
+\subsection{Solving the single-qubit optimization}
+Sort the absolute coordinates as $x\ge y\ge z$ and put $t=x+y-1$. Sorting is an optimization device, not a physical reflection. For a nonstabilizer qubit,
+\[
+ \begin{aligned}
+ m_*&=\begin{cases}1/\sqrt3,&t\le(2+\sqrt3)z,\\[2pt]
+ \dfrac{-2z^2+t\sqrt{2(t^2+z^2)}}{2t^2+4z^2},&t>(2+\sqrt3)z,\end{cases}\\
+ \xi&=\frac{1+(x+y)m_*+z\sqrt{1-2m_*^2}}{1+m_*} .
+ \end{aligned}\tag{8}\label{eq:cap}
+\]
+To verify this, cap the coordinates of $b$ at $m\in[1/\sqrt3,1]$, using $1+m$ as denominator; optimizing also over $m$ makes the cap tight. Match signs and order by rearrangement. Free coordinates are proportional to the remaining target coordinates by Cauchy--Schwarz; if the largest would exceed the cap, fixing it at the cap improves the constrained optimum by moving towards that proportional direction. With no active cap the quotient decreases. With one active cap its derivative has sign $x-1-\sqrt{y^2+z^2}(1+m)/\sqrt{1-m^2}<0$. With two active it has sign $t-z(1+2m)/\sqrt{1-2m^2}$. At a regular switch the derivatives agree by substitution. Thus the left endpoint or the unique interior zero gives \eqref{eq:cap}; for $z=0$ the switch is at $1/\sqrt2$. For $0<a\le\pi/4$ rotating $\theta_a$ by $R_X(\pi/2)$ gives coefficients $\cos(a/2)-\sin(a/2),\sqrt2\sin(a/2)$ on $\ket0,\ket+$, attaining $[\cos(a/2)+(\sqrt2-1)\sin(a/2)]^2$.
+
+\begin{table}[tb]
+\centering\small
+\caption{Local data (rounded). The two logarithms agree on the first two rows only. Unnamed states are specified by their Bloch vectors.}\label{tab:local}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+State & $f$ & $\lambda=-\log_2 f$ & $\xi$ & $e=\log_2\xi$\\\midrule
+$T,H_*$ & .853553391 & .228446697 & 1.171572875 & .228446697\\
+$F$ & .788675135 & .342496937 & 1.267949192 & .342496937\\
+$A$ & .961939766 & .055981535 & 1.126982538 & .172465162\\
+$\theta_{\pi/16}$ & .990392640 & .013927501 & 1.072850060 & .101448461\\
+$(1/2,-1/2,1/\sqrt2)$ & .853553391 & .228446697 & 1.258819045 & .332070911\\
+$J_\pm$ & .928571429 & .106915204 & 1.209157374 & .274002026\\
+$(\sqrt{.6},\sqrt{.399},\sqrt{.001})$ & .887298335 & .172508834 & 1.170016767 & .226529205\\\bottomrule
+\end{tabular*}
+\end{table}
+
+For $u=T,F$ the $k=2,3$ nearest positive Pauli eigenstates have average projector with Bloch vector parallel to $r_u$ and eigenvalue $f(u)$ on $u$. Hence $u=\sum_s s\ip su/(k f(u))$, whose coefficient norm is $1/\sqrt{f(u)}$. The matching dual gives
+\[
+ \xi_T=f_T^{-1}=4-2\sqrt2,\qquad f_F=(1+1/\sqrt3)/2,\qquad \xi_F=3-\sqrt3 .
+\]
+In particular, with $e_T=\log\xi_T$, $e_F=\log\xi_F$, applying \eqref{eq:extent} forward and \eqref{eq:null} backward proves
+\[
+ \boxed{R(T\to F)R(F\to T)\le R(T\to F)\le \frac{\log(4-2\sqrt2)}{\log(3-\sqrt3)}<0.667003621 .} \tag{9}\label{eq:tf}
+\]
+This exact expression is an upper bound, not a claim that either optimum is attained. It already rules out a reversible exchange rate without any stabilizer-rank lower bound or orientation argument.
+
+\section{Smoothing and an analytic phase bound}\label{sec:smooth}
+\subsection{Domination on the source side}
+Define $B(\rho)=\min\{b:\rho\le b\sigma,\ \sigma\in\free\}$. This minimum is finite since the maximally mixed state is free. Positivity and preservation of free mixtures give $B(\Lambda\rho)\le B(\rho)$. For pure inputs $B(u)=\xi(u)$: weighted Cauchy--Schwarz for an optimal decomposition gives $\proj u\le L(u)\sum_j |c_j|\proj{s_j}$, and testing any dominating free mixture on each dual vector in \eqref{eq:dual} proves the converse. For mixtures, $F(v,\rho)\le B(\rho)\fst(v)$. Thus in any shrinking trace ball around $u^m$, $u=T,F$, the infimum of $m^{-1}\log B$ tends to $e(u)$: test the target for the lower bound and use the center for the upper bound.
+
+For a full-rank free qubit $\sigma$ put $U=D(\psi\Vert\sigma)=-\bra\psi\log\sigma\ket\psi$. In the eigenbasis of $\sigma^{\otimes n}$ let $P$ retain eigenvalues at least $2^{-n(U+\eta)}$, $\eta>0$. The negative log eigenvalue under $\psi^n$ is a sum of bounded independent variables of mean $U$ each, so the retained probability tends to one (the variance of the average is $O(1/n)$). The normalized projection $u_n$ has vanishing trace error and
+\[
+ \proj{u_n}\le P\le 2^{n(U+\eta)}\sigma^{\otimes n}.
+\]
+Apply the same channel to $u_n$ and use trace contraction and the target bound. Letting $\eta\downarrow0$ shows that the numerator in \eqref{eq:rates} can be replaced by the infimum of $U$. The projection is only a mathematical comparison, not a free procedure.
+
+For $\psi=A$ choose $\sigma=(27\proj{+}+5\proj{Y+})/32$, with $\ket{Y+}=(\ket0+i\ket1)/\sqrt2$. Set $x=\cos(\pi/8)$, $y=\sin(\pi/8)$, $d=\sqrt{27^2+5^2}/32$, $q=(1+d)/2$ and $p=(1+(27x+5y)/(32d))/2$. Spectral decomposition gives
+\[
+ U=-p\log q-(1-p)\log(1-q)=0.14677795516\ldots,\quad R(A\to T)<0.642504170 . \tag{10}\label{eq:rough}
+\]
+
+\subsection{The optimum over the octahedron}
+\begin{proposition}\label{prop:edge}
+The optimal one-copy free comparison state for $A$ is unique. Its Bloch vector is $(1-t_*,t_*,0)$ with transcendental $t_*\in(0.155840369073,0.155840369074)$. Its relative entropy $U_*$ obeys
+\[
+ 0.14677757048765<U_*<0.14677757048766,\quad
+ 0.6425024853512<U_*/e_T<0.6425024853513 .
+\]
+In particular $R(A\to T)\le U_*/e_T$.
+\end{proposition}
+\begin{proof}
+The free Bloch vectors form the octahedron $\norm s_1\le1$, by taking the convex hull of the six axial endpoints. Its rank-one vertices give infinite relative entropy. On positive matrices $S_0$, the natural-unit objective $V=-\bra A\ln S_0\ket A$ has second derivative in a nonzero traceless Hermitian direction $\Delta$ equal to
+\[
+ 2\int_0^\infty\bra A R\Delta R\Delta R\ket A\dd u,\qquad R=(S_0+uI)^{-1} .
+\]
+Indeed integrate $(s+u)^{-1}-(1+u)^{-1}$ on each eigenspace and differentiate twice; a positive lower spectral bound gives integrable majorants. The integrand is a squared norm and is positive since $\Delta$ is invertible in dimension two. Thus $V$ is strictly convex. The spectral formula depends only on $|s|$ and $s\cdot r_A$. Reflection of the third coordinate fixes the objective, so uniqueness forces that coordinate to vanish. At fixed length choose nonnegative coordinates in decreasing order to maximize the dot product. An interior point can move toward $A$ and strictly improve by convexity and the limiting value zero at $A$ (the weight on the vanishing eigenvalue is $O((1-t)^2)$ along a segment ending at $t=1$). The objective diverges at the excluded vertices. It remains to minimize along $s=(1-t,t,0)$, $0<t\le1/2$.
+
+Put $d=\sqrt{(1-t)^2+t^2}$, $L=x+(y-x)t$ and $v=(2t-1)/d$. The eigenvalues are $(1\pm d)/2$ with weights $(1\pm L/d)/2$, so
+\[
+ \begin{aligned}
+ V(t)&=\ln2-\tfrac12\ln(1-d^2)-(L/d)\atanh d,\\
+ F_0(t)=V'(t)&=\frac{(d-L/d)v}{1-d^2}-\left(\frac{y-x}{d}-\frac{Lv}{d^2}\right)\atanh d .
+ \end{aligned}
+\]
+For $l=.155840369073$, $u=.155840369074$, the integer intervals of Appendix~\ref{app:checks} give $-10^{-12}<F_0(l)<0<F_0(u)<3\cdot10^{-12}$. Strict increase of $F_0$ now yields the exact inverse formula
+\[
+ \boxed{U_*=V(t_*)/\ln2,\qquad t_*=(F_0|_{(0,1/2]})^{-1}(0).} \tag{10a}\label{eq:edge}
+\]
+The certified numerical bounds use $V(l)+F_0(l)(u-l)\le V(t_*)\le V(l)$, not a floating-point root. Lagrange inversion gives a convergent alternative without a root finder:
+\[
+ (\ln2)U_*=V(l)+\sum_{k\ge1}\frac{[-F_0(l)]^k}{k}
+ [z^{k-1}]\,F_0(l+z)\left(\frac{z}{F_0(l+z)-F_0(l)}\right)^k . \tag{10b}\label{eq:series}
+\]
+For completeness, set $w=F_0(l+z)-F_0(l)$. The coefficient of $w^k$ in $V(l+z(w))$ is the contour integral of $V(l+z(w))w^{-k-1}\dd w/(2\pi i)$. Integrate by parts and change back to $z$ to obtain the coefficient in \eqref{eq:series}. To check convergence, $\Delta=(Y-X)/2$ satisfies $\Delta^2=I/2$ and $R\ge(1+u')^{-1}I$ at the real center for resolvent parameter $u'$. Hence $F_0'(l)\ge\int_0^\infty(1+u')^{-3}\dd u'=1/2$. On $|z|\le10^{-6}$ the central least eigenvalue exceeds $.07$, so the inverse has norm at most $(.06+u')^{-1}$ by the triangle inequality on vectors. The integral is analytic there and $|V'''|\le6\int_0^\infty(.06+u')^{-4}\dd u'<10^4$. On the circle the linear term has modulus at least $5\cdot10^{-7}$, the remainder at most $5\cdot10^{-9}$. For $|w|<4\cdot10^{-7}$ the perturbation including $-w$ is strictly smaller than the linear term. The winding number is unchanged along their linear homotopy, so there is exactly one zero counted with multiplicity (Rouch\'e's argument). The simple inverse is analytic there, including the desired $w=-F_0(l)$.
+
+If $t_*$ were algebraic, the coefficient of $\atanh d$ in the stationarity equation, up to sign, would be $(y-(x+y)t_*)/d^3\ne0$. Then $2\atanh d$ would be nonzero algebraic with algebraic exponential $(1+d)/(1-d)$, contrary to the Hermite--Lindemann argument below. This excludes an algebraic mixing weight, not all other elementary representations of $U_*$.
+\end{proof}
+
+\lead{The transcendence fact used above}
+Here is a short proof to specify the number-theoretic input. Suppose $\alpha\ne0$ and $e^\alpha$ are algebraic. Take a nonzero integer polynomial $P$ vanishing at $e^\alpha$. Form the formal product $\prod_j P([\alpha_j])$ over the conjugates of $\alpha$, with $[b][c]=[b+c]$. It is not the zero formal sum: order the finitely many exponents in each factor by a generic real linear functional on $\C$; the maximal term in the product is unique. Multiply the product by its reflection $[b]\mapsto[-b]$. The resulting integer coefficients $c_b$ are invariant under Galois permutation of the indices, with $c_0>0$ a sum of squares, and $\sum_b c_b e^b=0$ by evaluation. If there are no other terms this is already impossible.
+
+Choose $g(X)\in\Z[X]$ proportional to $\prod_{b\ne0}(X-b)$ (the set is conjugation invariant), and a positive integer $D$ making all $Db$ algebraic integers. For a prime $p\nmid c_0 D g(0)$ let $N=\deg(X^{p-1}g^p)$ and
+\[
+ f_p(X)=\frac{D^N X^{p-1}g(X)^p}{(p-1)!},\qquad F_p=\sum_{j=0}^N f_p^{(j)} .
+\]
+At each $b$ all derivatives of order $j\ge p$ are $p$ times algebraic integers: Taylor coefficients before factorial division are integral after clearing powers of $D$, and $p\mid j!/(p-1)!$. Lower derivatives vanish except at $b=0$, order $p-1$, giving $D^Ng(0)^p$. Thus $\sum c_b F_p(b)$ is a rational algebraic integer, hence an integer, nonzero modulo $p$. But $e^bF_p(0)-F_p(b)=\int_0^b e^{b-z}f_p(z)\dd z$. The weighted sum of these integrals tends to zero along the primes: on finitely many fixed segments the numerators grow at most exponentially in $p$, dominated by $(p-1)!$. This contradicts the nonzero integer bound.
+
+\subsection{Why smoothing and averaging are necessary}
+Let $u_n$ be proportional to $T^n+n^{-1}\ket{0^n}$. It is $O(1/n)$ away in trace norm, but $\fst(u_n)\gtrsim n^{-2}$. Conversely the normalization of $\ket{0^n}+n^{-1}T^n$ approaches a stabilizer while the witness $T^n/f_T^{n/2}$ gives $\log\xi\ge n e_T-2\log n-o(1)$. Neither raw log quantity is uniformly robust per copy. Likewise $M_2=-\log(2^{-n}\sum_P\langle P\rangle^4)$ is $-n\log(3/4)$ on $T^n$, yet only $O(\log n)$ on $u_n$: every nonidentity $Z$ string has expectation at least $n^{-2}/\norm{T^n+n^{-1}\ket{0^n}}^2$. Also $2^{-n}\sum_P|\tr(P\rho)|$ halves on tensoring $I/2$, so discarding that qubit increases it.
+
+Extent can even increase on a selected branch. Take azimuth $\pi/8$, transverse radius $.04$, and opposite longitudinal coordinates $\pm\sqrt{1-.04^2}$. Even parity has probability $.04^2/2$ and gives $T$ after CNOT decoding: the two polar magnitudes exchange and the azimuths add. Substitution in \eqref{eq:cap} gives a product extent below $\xi_T$. The small probability is indispensable in \eqref{eq:extent}.
+
+\section{From adaptive protocols to oriented Clifford orbits}\label{sec:rigid}
+\subsection{A branch reduction with explicit loss}
+Set $g_n=\max_{C\in\cl_n}|\bra{\phi^n}C\ket{\psi^n}|^2$. We will show that $g_n$ decays exponentially unless a single-qubit Clifford suffices. The next inequality explains why this controls protocols that may never apply a single global Clifford without intervening measurements.
+
+\begin{lemma}[Near-full output]\label{lem:branch}
+For $m\le n$ and any integer $t\ge0$,
+\[
+ F(\phi^m,\Lambda(\psi^n))\le f(\phi)^t+2^{2(n-m)+t}g_n . \tag{11}\label{eq:branch}
+\]
+\end{lemma}
+\begin{proof}
+Apply a nonzero refined branch $K_i$ to half of $n$ Bell pairs. This Choi vector is a stabilizer multiple. By separate Cliffords on the input reference and output, reduce every one-sided stabilizer subgroup to $+Z$ checks and peel off zero kets. The remaining reduced densities are maximally mixed by partial trace of the group average: only the identity survives. Both sides therefore have the same number $k_i$ of qubits by equality of Schmidt ranks. The remaining label space projects injectively and surjectively to each side. The induced map preserves the symplectic form by total commutativity. Undo it by a Clifford on one side and fix generator signs by Paulis. This gives Bell pairs stabilized by $XX,ZZ$ and no other factors. Vectorization transposes the input Clifford, still Clifford since complex conjugation preserves the Pauli group. Thus
+\[
+ K_i=a_i U_i\big(I_{k_i}\otimes\ket{0^{m-k_i}}\bra{0^{n-k_i}}\big)V_i,
+ \qquad \sum_i |a_i|^2 2^{k_i}=2^n,
+\]
+where $I_k$ acts on $k$ qubits, and the sum follows by tracing completeness.
+
+Pad the output to $n$ with zeros. Between the two extended Cliffords we then have a projection, an average of Pauli operators. For any $n$-qubit Clifford, its squared overlap with $\phi^m0^{n-m}$ is at most $2^{n-m}g_n$: remove the trailing zero test and write the tail identity as $2^{n-m}$ times the Pauli average of $\phi^{n-m}$ (all nonidentity terms cancel). Absorb each Pauli in a Clifford. The amplitude triangle inequality preserves this bound on squaring after averaging the intervening projector. Multiply by $|a_i|^2$.
+
+For $m-k_i\ge t$ instead bound the normalized branch fidelity by $f(\phi)^t$ using its image code and \eqref{eq:code}, and weight by actual probability. On the other branches $\sum |a_i|^2\le2^{n-m+t}$ by the trace identity. Adding proves \eqref{eq:branch}.
+\end{proof}
+If $g_n\le2^{-cn}$, choose $t=\lfloor\zeta n\rfloor$ with $0<\zeta<c-2(1-r)$ for any fixed $1-c/2<r\le1$. Both terms then decay exponentially, including the rounding loss. For $m>n$ trace out the excess: the smaller target test dominates the full one. Thus $R\le1-c/2$. The same implication holds for an eventual bound; one may decrease $c$ if needed.
+
+\subsection{An affinity and its convolution spectra}
+Suppose along a subsequence that $g_n=2^{-o(n)}$. Use maximizing Cliffords and write $S_0$ for their symplectic label map. The single-site Pauli law $q_u(P)=\bra u P\ket u^2/2$ is a distribution by purity and orthogonality. Its three nonconstant character means are the three squared Bloch coordinates: a character tests commutation with a fixed nonidentity Pauli. Write them $a\ge b\ge c_0\ge0$, $a+b+c_0=1$. Use bits $X_0,Y_0$ on the label space so the means correspond in order to $(-1)^{X_0},(-1)^{Y_0},(-1)^{X_0+Y_0}$. Any two distinct nonzero linear functionals give such coordinates; an invertible two-bit map is symplectic. We abbreviate the bit strings by $X,Y$ in this argument, not Pauli operators.
+
+In the orthogonal Pauli expansion of the state overlap drop all signs. With $P=q_\psi^{\otimes n}$, $Q(v)=q_\phi^{\otimes n}(S_0v)$ this gives $g_n\le Z:=\sum_v\sqrt{P(v)Q(v)}\le1$. For $W(v)=\sqrt{P(v)Q(v)}/Z$,
+\[
+ D(W\Vert P)+D((S_0)_*W\Vert q_\phi^{\otimes n})=-2\log Z=o(n). \tag{12}\label{eq:tilt}
+\]
+Here $D(p\Vert q)=\sum p_i\log(p_i/q_i)$, with zero terms omitted. For any fixed integer $j\ge1$, XOR $j$ independent label strings. Linearity commutes with this operation; after replacing each law by its $j$-fold convolution, the left side is \emph{at most} $-2j\log Z$. Indeed relative entropy adds on independent copies and cannot increase on grouping outcomes, by convexity of $x\log x$ applied in each group.
+
+\lead{Product comparison}
+For a law $V$ on strings with reference $q^{\otimes n}$, sequentially couple $V_i$ conditioned on its own past to a fresh $q$ variable $U_i$, matching their common mass first. At each joint history $U_i$ has law $q$, so $U$ is independent across sites. By the chain rule (expand the log likelihood into conditional terms),
+\[
+ \E d_H(V,U)\le\sqrt{(n\ln2/2)D(V\Vert q^{\otimes n})}.
+\]
+Indeed the conditional mismatch is total variation, bounded by $\sqrt{(\ln2/2)D}$: group the positive deviations and their complement, then use the natural binary divergence's second derivative $1/[x(1-x)]\ge4$ and its zero minimum. Sum using Cauchy--Schwarz. The same bound controls the sum of marginal variations. Consequently $D=o(n)$ implies $H(V)=nH(q)+o(n)$, since cross entropy changes by at most the sum of variations times the range of $\log q$ on its support, and $H$ is cross entropy minus $D$. Here $H(q)=-\sum q_i\log q_i$. For bits the difference string has entropy at most $n h(\E d_H/n)$ by subadditivity and concavity of binary entropy $h(x)=H(x,1-x)$. Therefore \emph{any} linear image changes entropy by $o(n)$ when replacing $V$ by $U$: either image is recovered from the other and the difference string. These entropy inequalities follow from the chain rule and nonnegativity of divergence from the product of marginals.
+
+As $S_0$ preserves joint entropy, \eqref{eq:tilt} now implies $H(q_\psi^{*j})=H(q_\phi^{*j})$ for every fixed $j$. The character means of $q^{*j}$ are $a^j,b^j,c_0^j$ by independence. The four probabilities are $(1+\sigma a^j+\tau b^j+\sigma\tau c_0^j)/4$ for signs $\sigma,\tau$. Taylor expansion at uniformity gives
+\[
+ 2-H(q^{*j})=\frac{a^{2j}+b^{2j}+c_0^{2j}}{2\ln2}+O(a^{3j}) . \tag{13}\label{eq:fourier}
+\]
+Indeed with $u=a^{2j}+b^{2j}+c_0^{2j}$, for $j\ge2$ we have $v=a^j+b^j+c_0^j<1$, and the error after multiplying by $\ln2$ is at most $vu/[6(1-v)^2]$: the deviations in the numerator average to zero, have mean square $u$, and $(1+x)\ln(1+x)$ has third derivative of modulus at most $(1-v)^{-2}$. Magic implies $a<1$. Taking $2j$-th roots recovers $a$; at $j=1$ the probabilities are $(1,a,b,c_0)/2$ up to order. At fixed $b+c_0$ the entropy determines the sorted pair by strict concavity. Thus the two absolute coordinate multisets agree.
+
+If a coordinate is zero its sign adjusts the determinant freely. If magnitudes tie, swap two equal magnitudes and correct signs to achieve the same effect. Both cases give Clifford equivalence. It remains to consider $a>b>c_0>0$. By separate fixed Cliffords align the absolute coordinates in the two states. The label law $q$ is now identical, but one sign mismatch may survive.
+
+\subsection{Rigidity of binary mixing}\label{sec:mix}
+Use block notation $S_0(X,Y)=(AX+BY,CX+DY)=(X',Y')$ over $\F$; $A$ in this argument is a matrix. All ranks in the next three steps are binary. We show that, after permuting output wires, $\rank(S_0-I)=o(n)$.
+
+\lead{1. Mixing into the leading character}
+Put $d=\rank B$. Select $d$ independent rows of $B$; the corresponding output $X'$ bits together with all input $X$ bits are $n+d$ independent linear forms. Complete to a basis. Under $W^{*j}$ the joint entropy is $nH(q^{*j})+o(n)$. The selected coordinates have sum of entropies at most $(n+d)h((1-a^j)/2)+o(n)$ by the marginal cross entropy bounds on both ends of \eqref{eq:tilt}; the others cost at most one bit each. Consequently
+\[
+ (n+d)[1-h((1-a^j)/2)]\le n[2-H(q^{*j})]+o(n).
+\]
+Take the upper limit in $n$ first. The ratio of single-letter deficits tends to one as $j\to\infty$ by \eqref{eq:fourier}, the binary Taylor formula and $a>b$. Hence $d=o(n)$.
+
+\lead{2. Two disjoint column bases}
+Write $p=(1-a)/2$, $h_0=h(p)$ and take $U$ independent Bernoulli$(p)$ bits coupled to $X$ under $W$. For every set $I$ of $l$ rows the difference-string bound and $H(BY)\le d$ give uniformly
+\[
+ H((AU)_I)\le H(X'_I)+d+o(n)\le l h_0+o(n) . \tag{14}\label{eq:mix}
+\]
+Suppose columns $J,K$ are disjoint and both corresponding $l\times l$ minors on $I$ are invertible. Condition on all other bits and undo the first minor. This gives a lower bound $H(U_J+M U_K)$, $M$ invertible. It is at least $l(h_0+\eta)$ with $\eta=h(2p(1-p))-h_0>0$.
+
+Here is the form of Mrs. Gerber's lemma \cite{wyner} used for this increment. Put $V=MU_K$; in each conditional term of the sum's chain rule condition further on both pasts. For $s=\Pr(V_i=1\mid V_{<i})$ this leaves $h(p+(1-2p)s)$. As a function of $h(s)$ it is convex: with $k=1-2p$, $z=|1-2s|$, the derivative is $k\atanh(kz)/\atanh z$, decreasing in $z$. In the two power series the ratios of corresponding coefficients decrease; in the derivative of the quotient pair the terms of degrees $i<j$ to see the sign from $(j-i)(k^{2j+1}-k^{2i+1})\le0$. Endpoints follow by continuity. Since the average conditional entropy of $V$ is $h_0$, Jensen proves the increment. By \eqref{eq:mix} the maximum such $l$ is $o(n)$.
+
+Fix a maximal-size triple $I,J,K$. Eliminate a remaining row on $J$, or alternatively on $K$, by adding combinations of rows in $I$. Inspect the two residual strings outside $J\cup K$. They cannot have ones at distinct positions, one in each string, since the corresponding two extended minors would both be nonsingular by elimination. Thus one string vanishes or both are the same singleton. Choose the sparser elimination in each row. This changes rank by at most $l$ in the sense that the difference has rank at most $l$. Clear rows $I$ and columns $J\cup K$, at further cost at most $3l$. The resulting matrix has at most one nonzero entry per row. Since $[A\ B]$ has full row rank, at least $n-d-4l$ distinct columns are occupied. Keep one row per occupied column and change the other at most $d+4l$ rows to complete a permutation. In particular $A$ differs from a permutation by rank at most $8l+d$.
+
+\lead{3. The residual shear}
+Permute the outputs accordingly. The symplectic identity $A^tD+C^t B=I$ shows that $D-I$ and $[A-I\ B]$ each have rank at most $8l+2d=o(n)$. Put $E=(D-I)Y$, so $H(E)=o(n)$, $Y'=Y+CX+E$. The conditional sign mean
+\[
+ m(x)=\E_q[(-1)^Y\mid X=x]=\frac{b+(-1)^x c_0}{1+(-1)^x a}
+\]
+has minimum $\mu>0$. The expected divergence of $W_{Y\mid X,E}$ from $\prod_i q_{Y\mid X_i}$ is that for $W_{Y\mid X}$ plus $I(Y;E\mid X)$, by splitting the log ratio. These are bounded by the input divergence in \eqref{eq:tilt} and $H(E)$ respectively. Conditional marginal Pinsker bounds therefore replace the sign means by $m(X_i)$ with total expected absolute error $o(n)$. Both sign sums, input and output, have expectation $nb+o(n)$. Given $X,E$ the flips are fixed, so subtraction gives
+\[
+ 2\sum_i\E\big[m(X_i)\one_{(CX+E)_i=1}\big]=o(n).
+\]
+The flip string has expected weight $o(n)$ and hence entropy $o(n)$. Thus $H(CX)\le H(CX+E)+H(E)=o(n)$. Coupling yields $H(CU)=o(n)$, while conditioning on nonpivot inputs gives $H(CU)\ge h_0\rank C$. This proves the rank assertion.
+
+\subsection{Restoring the complex phases}
+Let $V$ denote the output-reordered Clifford. For $v\in\ker(S_0-I)$, $VP_v=\pm P_v V$. In $V=\sum_w d_w P_w$ every supported label must therefore give a prescribed pairing with each such $v$. The support lies in one affine coset of the symplectic orthogonal complement, of size $2^{\rank(S_0-I)}$. Pauli orthogonality gives $\sum_w|d_w|^2=1$. If the aligned states are not Pauli equivalent, $\alpha=\max_{P=I,X,Y,Z}|\bra\phi P\ket\psi|<1$. Cauchy--Schwarz now implies
+\[
+ g_n\le 2^{\rank(S_0-I)}\alpha^{2n},
+\]
+contradicting the chosen subsequence. Wire permutations leave tensor powers fixed. Thus inequivalence forces $\liminf_n -n^{-1}\log g_n>0$, and Lemma~\ref{lem:branch} gives a strict gap. Equivalent states convert wire by wire and \eqref{eq:null} caps the rate. This proves the qualitative assertion of Theorem~\ref{thm:main}.
+
+\section{Quantitative converses at finite length}\label{sec:quant}
+\subsection{Effective entropy certificates}
+Suppose an $n$-wire Clifford has squared overlap at least $2^{-tn}$, $t>0$. Then $-\log Z\le tn$. Define $e_j=\sqrt{jt\ln2}$ in this section, $q_{u,j}=q_u^{*j}$, $L(q)=\log(\max q/\min_{q_i>0}q_i)$, and $\bar h(s)=h(\min\{s,1/2\})$ for $s\ge0$. After convolution the two divergences sum to at most $2jtn$ and each end has expected coupling cost at most $ne_j$. Equality of the joint entropies and the cross entropy estimate therefore require
+\[
+ |H(q_{\psi,j})-H(q_{\phi,j})|\le 2jt+e_j[L(q_{\psi,j})+L(q_{\phi,j})]. \tag{14a}\label{eq:qtest}
+\]
+Strict violation gives $g_n<2^{-tn}$ for every $n$, and a rate gap of $t/2$. If the magnitudes differ, \eqref{eq:fourier} and the $j=1$ argument guarantee a successful $j$ and sufficiently small $t$. For $T,A$, take $j=1,t=.003$: the left side is $3/2-[1+h(f_T)/2]$, larger than $.006+\sqrt{.003\ln2}(1-\log(1-f_T))$. This gives a preliminary cap $.9985$ in either direction.
+
+For aligned strict magnitudes $a>b>c_0>0$, keep $h_0,p,\mu,\eta,\alpha$ from Section~\ref{sec:mix} and its conclusion. Let $q_j=q^{*j}$, $h_j=h((1-a^j)/2)$ and $L_x=\log((1+a)/(1-a))$. Define
+\[
+ \begin{aligned}
+ d_*&=\frac{2-H(q_j)+2jt+e_j[L(q_j)+2L((q_j)_X)]}{1-h_j}-1,\\
+ l_*&=\frac{d_*+\bar h(e_1)+e_1 L_x}{\eta},\qquad w=8l_*+2d_*,\\
+ z_*&=\frac{2}{\mu}\left(e_1+\sqrt{(2t+w)\ln2/2}\right),\\
+ B_*&=2w+\frac{\bar h(z_*)+w+\bar h(e_1)}{h_0} .
+ \end{aligned}\tag{14b}\label{eq:slow}
+\]
+The necessary test is $B_*+t\ge-\log\alpha^2$. We detail the finite bookkeeping, with all costs divided by $n$.
+\begin{enumerate}
+\item The basis-completion step has lower entropy $H(q_j)-e_j L(q_j)-2jt$ and pays at most $e_j L((q_j)_X)$ for each end in the upper bound. Hence $d/n\le d_*$.
+\item In \eqref{eq:mix}, the perturbation entropy costs $\bar h(e_1)$, the output marginal comparison at most $e_1 L_x$ and the discarded mixing $d_*$. Dividing by the entropy increment yields $l/n\le l_*$. Elimination gives both error ranks at most $nw$.
+\item Conditioning on $E$ raises the divergence bound to $2t+w$. The absolute conditional sign error is at most $2\sqrt{(2t+w)\ln2/2}$ per site on average. Pay it twice in the comparison; the two unconditional means differ from $b$ by at most $2e_1$ each on average. Divide by $2\mu$ to obtain the flip fraction $z_*$. The flip entropy, $H(E)$ and the input coupling cost give the numerator over $h_0$ in \eqref{eq:slow}. Thus $\rank(S_0-I)\le nB_*$, proving the test by the Pauli support argument.
+\end{enumerate}
+First choose large $j$ (the deficit ratio tends to one), then small $t$. A strict violation must occur for an inequivalent mirror pair. For $J_\pm$, $(a,b,c_0)=(36,9,4)/49$, $\mu=13/85$, $\eta>.21353$ and $\alpha^2=45/49$ because a Pauli can leave just the smallest sign mismatched. Taking $j=8,t=10^{-21}$ gives
+\[
+ d_*<1.078\cdot10^{-8},\quad l_*<5.54\cdot10^{-8},\quad w<4.65\cdot10^{-7},\quad
+ z_*<.00525,\quad B_*<.084<.1228-t .
+\]
+This already certifies a gap of $5\cdot10^{-22}$ without subtracting nearly equal floating-point numbers.
+
+\lead{Computable inputs without equality tests}
+Interleave two searches over integers $j$, positive dyadic $t$ and increasing precision for strict inequalities. In \eqref{eq:qtest} replace the right side by $2[\bar h(e_j)+e_j\log 3]$: on each side either string can be described given the other by the mismatch mask and one of three alternatives per mismatch. The two conditional entropies obey that per-side bound times $n$. This avoids deciding if a probability is zero; the function $-x\ln x$ extends computably there, being at most $\sqrt x$. In the other search, once the source is certified strictly ordered in magnitude with no zero, enumerate its determinant-negative signed permutation images $\phi_0$. For each, align using proper rotations and apply \eqref{eq:slow}. If the exponent certified for $(\psi,\phi_0)$ is $t$, put $d=\norm{r_\phi-r_{\phi_0}}_2$. A rotation from $\phi_0$ to $\phi$ has absolute Pauli coefficient sum at most $1+\sqrt3\,d/2$, since its half-angle sine is $d/2$. Expand its tensor power and absorb the Paulis into the Cliffords. The actual exponent is then at least $t'=t-2\log(1+\sqrt3\,d/2)$. A certified positive $t'$ gives any smaller positive rational gap than $t'/2$. A true mirror has an image with $d=0$; unequal magnitudes are handled by the first search. This proves the computability statement of Theorem~\ref{thm:main}.
+
+\subsection{Exponential moments for the mirror pair}
+Several entropy-to-distance conversions lose square roots. To avoid those losses, bound the affinity directly. For $0\le u<s<1$ write
+\[
+ \kappa(s,u)=-\log\frac{\sqrt{(1+s)(1+u)}+\sqrt{(1-s)(1-u)}}2 .
+\]
+If $L$ is a sum of $d$ independent signs of mean $s$ under $Q$, while $\E_P e^{vL}\le2^h(\cosh v+u\sinh v)^d$ for all $v\ge0$, then
+\[
+ Z\le\sqrt{\E_P e^{vL}\,\E_Q e^{-vL}}\le2^{h/2-d\kappa(s,u)},\qquad
+ v=\tfrac14\ln\frac{(1+s)(1-u)}{(1-s)(1+u)} . \tag{14c}\label{eq:moment}
+\]
+The first inequality is Cauchy--Schwarz on the original labels. In the product of the two hyperbolic binomials the $e^{2v}$ and $e^{-2v}$ terms balance at this $v$, giving the second inequality.
+
+\begin{theorem}[Chiral strong converse]\label{thm:mirror}
+Let $\delta_J=6.370340\times10^{-9}$. For either orientation of $J_\pm$, every $n\ge1$ has $g_n\le2^{-2\delta_J n}$. In particular, for any $m$ and integer $s\ge0$,
+\[
+ F(J_\mp^m,\Lambda(J_\pm^n))\le f(J_\mp)^s+2^{2(n-m)_++s-2\delta_J n} .
+\]
+There is no sublinear remainder in these inequalities. Writing $R_{+-},R_{-+}$ for the two rates,
+\[
+ \boxed{R(J_\pm\to J_\mp)\le 1-6.370340\times10^{-9},\qquad R_{+-}R_{-+}\le (1-\delta_J)^2<1 .} \tag{14d}\label{eq:mirror}
+\]
+\end{theorem}
+\begin{proof}
+Take $t=-n^{-1}\log g_n$ for a maximizing Clifford; $g_n>0$ since the Pauli average is positive. Then $Z\ge2^{-nt}$. Here $M=\max_x m(x)=5/13<a$. For $d=\rank B$, take an invertible $d\times d$ minor $N$ and let $L$ sum the corresponding $X'$ signs. Under $Q$ these are independent of mean $a$ because $S_0$ sends $Q$ to the target product law. Under $P$, condition on $X$ and the nonpivot $Y$ variables. The remaining signs are independent with means at most $M$ in modulus. Dividing the exponential moment by $\cosh^d v$ and expanding in $v_0=\tanh v$ gives the upper bound
+\[
+ \sum_{z\in\F^d}v_0^{|z|}M^{|N^t z|}\le(1+v_0 M)^d .
+\]
+The two lists are decreasing in weight and $N^t$ permutes the strings. Matching sorted lists maximizes their dot product, since exchanging an inversion gains a product of nonnegative differences. Therefore \eqref{eq:moment} gives $d\le nt d_1$, $d_1=1/\kappa(a,M)$.
+
+For two disjoint column bases $N_1,N_2$ of size $l$ in $A$, temporarily fix the shift from $BY$. For a fixed shift and the other $X$ inputs the analogous expansion is bounded by
+\[
+ \sum_z v_0^{|z|}a^{|N_1^t z|}a^{|N_2^t z|}\le (1+v_0a^2)^l,
+\]
+by weighted Cauchy--Schwarz followed by the same rearrangement twice. The actual shift can depend on the input; the nonnegative exponential is bounded pointwise by the sum over at most $2^d$ possible fixed shifts. Apply \eqref{eq:moment} with overhead $h=d$ to obtain $l\le nt l_1$, where
+\[
+ l_1=(1+d_1/2)/\kappa(a,a^2),\qquad w_1=8l_1+2d_1 .
+\]
+The elimination argument bounds both $\rank[A-I\ B]$ and $\rank(D-I)$ by $nt w_1$ after wire reordering.
+
+Partition the affinity sum according to $X'-X=e$ and $(D-I)Y=f$, at most $2^{2nt w_1}$ classes. In each class keep the substitutions $X'=X+e$, $Y'=Y+CX+f$ and drop the class restrictions; all terms are nonnegative. Sum over $Y$ at fixed $X=x$. Unflipped conditional sign laws have affinity at most one. For flipped signs the two means are at least $\mu$ and at most $-\mu$, respectively, so the affinity is at most $\beta=\sqrt{1-\mu^2}$. Indeed the angle of the unit square-root probability vector is $\frac12\arccos$ of the bias, and the affinity is the cosine of the angle difference. Writing $P_X$ for the Bernoulli$(p)$ product law, one class is bounded by
+\[
+ \sum_x\sqrt{P_X(x)P_X(x+e)}\,\beta^{|Cx+f|}\le (1-p+p\beta)^{\rank C} .
+\]
+To check this, split by Cauchy--Schwarz with one factor of the weight in each squared sum. Translation reduces both sums to the same expectation with an arbitrary fixed shift. Keep only rows of an invertible maximum minor of $C$, condition on the nonpivot inputs, and rearrange the decreasing product probabilities against the weights permuted by the invertible affine map. This proves the bound, including rank zero.
+
+Set $k_C=-\log(1-p+p\beta)$ and $K_0=2w_1+(1+2w_1)/k_C$. Comparing the class sum with $2^{-nt}$ yields $\rank C\le nt(1+2w_1)/k_C$, hence $\rank(S_0-I)\le ntK_0$. The Pauli expansion implies
+\[
+ \begin{gathered}
+ t\ge\frac{-\log(45/49)}{1+K_0},\qquad 9642870<K_0<9642871,\\
+ 6.37034045312\cdot10^{-9}<\frac{-\log(45/49)}{2(1+K_0)}<6.37034045313\cdot10^{-9} .
+ \end{gathered}
+\]
+The interval procedure in Appendix~\ref{app:checks} verifies the strict endpoints. Lemma~\ref{lem:branch}, with truncation for $m>n$, proves the result. The finite-length claim is a fidelity inequality, not a prohibition on producing $n$ imperfect outputs.
+\end{proof}
+
+\subsection{Full-output branches and collision entropy}
+For a vanishing-error sequence we can assume $m\le n$ eventually by \eqref{eq:null}. Mark branches with infidelity at most the square root of the total infidelity as good (in the zero case use all positive branches). Their mass tends to one by Markov's inequality. By \eqref{eq:code}, for large $n$ all good branches have $k_i=m$ in Lemma~\ref{lem:branch}. Let $d=n-m$. Absorb the output Clifford into the input one, writing a good branch as $a_i(I_m\otimes\bra{0^d})V_i$. Its probability is $|a_i|^2p_i$ where $p_i$ is the projection probability without the scalar. Since $\sum_{\rm good}|a_i|^2\le2^d$, some good branch has $p_i\ge(1-o(1))2^{-d}$ (approximate the supremum for infinitely many indices).
+
+For that branch put $u_P=2^{-n/2}\langle P\rangle$ on $V_i\psi^n$ and use $v_Q$ analogously for its normalized output. Expanding the zero projector gives
+\[
+ v_Q=(p_i 2^{d/2})^{-1}\sum_{z\in\F^d} u_{Q\otimes Z^z} .
+\]
+For pure states the real Pauli vectors have unit norm and their inner product is squared fidelity. Thus the output vector approaches the target vector in Euclidean norm, and their squared-coordinate laws approach each other in total variation by factoring the difference of squares. At positive rate a target typical set $E$ has $|E|\le 2^{m(H(q_\phi)+o(1))}$ and output mass $1-o(1)$: restrict the average self-information to a window of width $m^{-1/4}$, using bounded variance on the support. Twice applying Cauchy--Schwarz gives
+\[
+ (1-o(1))p_i^2\le\sum_{Q\in E,z} u_{Q\otimes Z^z}^2
+ \le\sqrt{|E|2^d\left(\sum_P q_\psi(P)^2\right)^n} .
+\]
+The last sum of fourth powers uses only a signed Clifford permutation. Thus $5d\ge nH_2(q_\psi)-mH(q_\phi)-o(n)$, $H_2(q)=-\log\sum_P q(P)^2$. For $T\to A$ this reads
+\[
+ R(T\to A)\le 1-\frac{-\log(3/8)-H(q_A)}{5-H(q_A)}<.96903,\qquad H(q_A)=1+h(f_T)/2 . \tag{14e}\label{eq:collision}
+\]
+The coefficient five includes the cost of squaring the postselection probability and the $2^d$-term multiplicity. No Pauli entropy monotonicity under measurement is used.
+
+\subsection{A physical spot check}
+Use the same good branch, but work before its projection. Put $q=1-f(\psi)$, $p=1-f(\phi)$ with $0<p<q$. Let $B$ be the last $d$ wires testing zero. Measure the other $m$ wires in a nearest Pauli basis for $\phi$ and let $W$ count misses of the nearest ket. Conditional on $B$ the output approaches the target in trace norm. Thus for any fixed $0<\eta<q-p$, $\Pr[W\le(p+\eta)m\mid B]\to1$. Independently inspect each output with probability $1-s$, $0<s<1$, requiring all inspected sites to pass. For a set of $j$ inspections this and $B$ are $d+j$ independent Pauli checks even when pulled back by $V_i$. From \eqref{eq:code} and the branch lower bound,
+\[
+ (1-o(1))2^{-d}s^{(p+\eta)m}\le\E[\one_B s^W]\le (1-q)^d(1-q+qs)^m .
+\]
+Take $s=p(1-q)/(q(1-p))$. Then $\log(1-q+qs)-p\log s=-D_{\rm bin}(p\Vert q)$ where $D_{\rm bin}=p\log(p/q)+(1-p)\log((1-p)/(1-q))$. First take the length limit at fixed rate and then $\eta\downarrow0$. We get
+\[
+ \boxed{R(\psi\to\phi)\le\frac{1+\log(1-q)}{1+\log(1-q)+D_{\rm bin}(p\Vert q)} .} \tag{14f}\label{eq:physical}
+\]
+For $T\to A$, $p=(1-\cos(\pi/8))/2$, $q=1-f_T$, and $.0919113000590<D_{\rm bin}<.0919113000591$. The right side is between $.8935552196163$ and $.8935552196164$. Combining this direction with \eqref{eq:edge} yields $R(T\to A)R(A\to T)<.57411145$. Unlike the mirror proof, these two tests extract a good branch asymptotically; we use them as rate converses only.
+
+\section{Rank exponents from finite projections}\label{sec:rank}
+\subsection{Exact rank and cat contraction}
+Ranks count stabilizer rays with arbitrary complex coefficients; scaling a nonzero target does not change its exact rank. Tensoring expansions gives $\chi(T^{m+n})\le\chi(T^m)\chi(T^n)$. Thus $\gamma_0(T)=\lim_n n^{-1}\log\chi(T^n)=\inf_n n^{-1}\log\chi(T^n)$. Indeed for a subadditive sequence divide $n$ into copies of any fixed block and a bounded remainder to bound the upper limit by the block average; the infimum bounds the lower limit. We will use this argument (Fekete's lemma) also for negative logs of supermultiplicative quantities.
+
+Define the unnormalized even cat $C_m=\sum_{|x|\ {\rm even}}\omega^{|x|}\ket x$ and its odd counterpart $C_m^{\rm odd}$ by the opposite parity. Even projection gives $\chi(C_m)\le\chi(T^m)$. Contract a wire of each of $C_m,C_l$ with $\bra{00}-i\bra{11}$. This is a stabilizer bra up to scaling, so each pair of atoms gives at most one atom. The result is $C_{m+l-2}$: for odd remaining strings on both sides $-i$ cancels $\omega^2$; even strings need no correction. Different parities contribute zero. Conversely contracting the last wire of $C_l$ with $\bra0+\omega^{-1}\bra1$ gives a multiple of $T^{l-1}$ at cost at most twice the rank, by summing two free slices. This is a vector identity, not an allowed magic measurement. Chaining $b$ copies produces a product of length $b(l-2)+1$ with rank at most $2\chi(C_l)^b$. Taking $b\to\infty$, and in the opposite direction using even projection and $l\to\infty$, proves
+\[
+ \boxed{\gamma_0(T)=\inf_{l\ge3}\frac{\log\chi(C_l)}{l-2}.} \tag{15}\label{eq:catinf}
+\]
+For $U_m=\sum_{|x|\ {\rm even}}\ket x$, $V_m=S^{\otimes m}U_m$ and $W_m=\ket{0^m}-i\ket{1^m}$, the three vectors are stabilizer multiples (linear superposition on a binary subspace is prepared by Hadamards and reversible linear operations). Checking weights $0,2,4,6$ gives the construction of Ref.~\cite{cats}
+\[
+ C_6=\tfrac{-1+i}{2}U_6+\tfrac{-1-i}{2}V_6+2W_6 .
+\]
+Our self-contained upper bound is therefore $\log(3)/4=.39624062518\ldots$. Beating this particular bound is equivalent to a finite cat with $\chi(C_l)<3^{(l-2)/4}$. For lengths eight and ten the thresholds are five and eight terms respectively.
+
+\subsection{Fixed error without submultiplying fixed errors}
+For unit $v$, let $\chi_\delta(v)$ be the least rank of any vector within Euclidean distance $\delta$, allowing a nonunit approximant. Stabilizer dictionaries are finite up to phases, so $P_{n,r}$ is attained. The minimum squared error is $1-P_{n,r}$; requiring normalization instead gives $2-2\sqrt{P_{n,r}}$ by maximizing inner product in each span. Put
+\[
+ b_n=\max_{1\le r\le 2^n}P_{n,r}/r,\qquad G=\inf_{n\ge1}\frac{-\log b_n}{n} .
+\]
+Tensoring spans gives $b_{n+k}\ge b_n b_k$ and $-n^{-1}\log b_n\to G$. By definition, for every $n,r$ (also for $r>2^n$),
+\[
+ P_{n,r}\le r\,2^{-nG}. \tag{16}\label{eq:sc}
+\]
+
+\begin{theorem}[Projection variational principle]\label{thm:var}
+For every fixed $0<\delta<1$, $n^{-1}\log\chi_\delta(T^n)$ converges to $G$. This also holds for normalized approximants and for $\delta_n\to0$ with $\log(1/\delta_n)=o(n)$.
+\end{theorem}
+\begin{proof}
+The Clifford $D=(X+Y)/\sqrt2$ interchanges $X,Y$ and negates $Z$ under conjugation, and $(I+D)/2=\proj T$. Choose $I,D$ independently and uniformly on each wire. The mean \emph{operator} is $\proj{T^n}$. For a span $\mathcal V$ of $r$ atoms with projection probability $P>0$, let $w=\Pi_{\mathcal V}T^n/P$. Then $\ip{T^n}w=1$ and $\norm w^2=1/P$. For $L$ independent samples $U_j$, the average of $U_jw$ has rank at most $Lr$ and
+\[
+ \E\left\|L^{-1}\sum_{j=1}^L U_j w-T^n\right\|^2=\frac{1/P-1}{L} . \tag{17}\label{eq:sample}
+\]
+The mean is $T^n$ and the centered cross terms vanish. This is vector sparsification, not a physical coherent average of channels. For a maximizing span for $b_n$, use $L=\lceil1/(P\delta^2)\rceil$ and choose a sample no worse than its mean. With \eqref{eq:sc} we obtain
+\[
+ (1-\delta^2)2^{nG}\le\chi_\delta(T^n)\le(1+\delta^{-2})/b_n.
+\]
+For unit approximants replace the left factor by $(1-\delta^2/2)^2$ and sample to tolerance $\delta/2$ before normalizing, since the norm defect is at most the error. All asserted limits follow.
+\end{proof}
+Thus the common exponent and two finite-certificate criteria are
+\[
+ \boxed{\ga(T)=G=\inf_{n,r:P_{n,r}>0}\frac{\log r-\log P_{n,r}}{n}\le\min\{\gamma_0(T),e_T\}.} \tag{18}\label{eq:var}
+\]
+\[
+ \begin{aligned}
+ G<e_T&\quad\Longleftrightarrow\quad \exists n,r:\ P_{n,r}>r f_T^n,\\
+ G<\gamma_0(T)&\quad\Longleftrightarrow\quad \exists n,r:\ P_{n,r}>r\,2^{-n\gamma_0(T)} .
+ \end{aligned}\tag{19}\label{eq:threshold}
+\]
+The two upper bounds use an exact span and a nearest atom. The latter in \eqref{eq:sample} also gives $\chi_\delta\le\max\{1,\lceil(f_T^{-n}-1)/\delta^2\rceil\}$, recovering the extent bound \cite{extent}. The second threshold is unknown: if one independently knows $\gamma_0(T)\ge L$, a block with $P_{n,r}>r2^{-nL}$ suffices for separation. If the first threshold is never crossed, $G=e_T$. Neither alternative is asserted here.
+
+\subsection{Nearest atoms and sparse exceptions}
+Work in the Clifford-equivalent $H_*$ coordinates, and set $K=2^{-1/2}$ hereafter. Let $s_x$ be the tensor of $\ket0$ and $\ket+$ selected by the bits of $x$. Each has target amplitude $f_T^{n/2}$, and $\ip{s_x}{s_y}=K^{|x\op y|}$. Retain coordinates independently with probability $1-K$ to form a set $I$. For at most $r$ terms, including arbitrary complex cancellations,
+\[
+ \left\|\sum_x c_x s_x\right\|^2=\E_I\sum_z\left|\sum_{x:x_I=z} c_x\right|^2\ge\frac{|\sum_x c_x|^2}{r} . \tag{20}\label{eq:collisionkernel}
+\]
+The probability that two restrictions coincide is their Gram entry, and there are at most $r$ nonempty buckets. Hence the restricted projection is at most $r f_T^n$. In these coordinates $D$ becomes $H$; starting \eqref{eq:sample} at $0^n$ uses only this dictionary. Its approximate exponent is precisely $e_T$. Its exact exponent is one: these $2^n$ tensors are a basis and both single-qubit coefficients are nonzero. This restricted separation is not a separation of the unrestricted exponents. If each term instead contains an arbitrary factor on at most $d$ exceptional sites and nearest factors elsewhere, expanding in that basis costs at most $2^d$ per term. The resulting bound $r2^d f_T^n$ still precludes exponential improvement when $d=o(n)$, even for term-dependent sites.
+
+\section{Two atoms in any dimension}\label{sec:two}
+\subsection{Affine phases and the two highest overlap levels}
+A pure stabilizer has computational support an affine space, writable after reordering as $(v,Av+b)$ for $v\in\F^d$, and amplitudes of modulus $2^{-d/2}$ with phases, up to a common scalar, $i^{\ell(v)}(-1)^{Q(v)}$. Here $\ell$ is a sum of bit variables with coefficients modulo four and $Q$ a Boolean quadratic polynomial. Indeed the $Z$-only subgroup imposes affine checks, and the flip vectors of the other generators span their translation kernel by rank-nullity. All points in that coset have equal modulus. Move from a base point along the translation basis in fixed order; each step multiplies by a fixed fourth root and a linear sign in the preceding choices. Conversely these phases on a graph are made with $S$, controlled-$Z$, and affine Clifford operations on a uniform superposition. The description is stable under affine reparametrization: a parity modulo four is its ordinary sum minus twice the sum of its pair products modulo four. This also proves that the square of a full-support stabilizer phase is a constant times a binary character.
+
+Let $\tau=\tan(\pi/8)=\sqrt2-1$, $p=\tau/(1+\tau)$, $\beta=\sqrt{2-\sqrt2}$ and $B=(1+\tau^2)/\sqrt2=2(\sqrt2-1)$. Write $w_x=\tau^{|x|}$ for the entries of $w=H_*^n/f_T^{n/2}$. The score of a unit atom is $|\ip sw|$. For independent Bernoulli$(p)$ coordinates of $V$, $(1+\tau)/\sqrt2=1$ gives the score as
+\[
+ \left|\E\left[i^{\ell(V)}(-1)^{Q(V)}\tau^{|AV+b|}\right]\right| . \tag{21}\label{eq:affine}
+\]
+We can conjugate the phase convention inside the modulus.
+
+\begin{lemma}[Overlap levels]\label{lem:shell}
+Any score exceeding $\beta$ comes, up to wire permutations and individual Hadamards, from $0^n$ (score one) or $(\ket{00}+\ket{11})/\sqrt2$ times zeros (score $B$). Thus \eqref{eq:collisionkernel} covers all nearest atoms.
+\end{lemma}
+\begin{proof}
+Choose minimum support in the local Hadamard orbit, which preserves $H_*^n$. If a free bit never occurs in $AV+b$, its conditional relative phase is $i^k$ times a linear sign. Even $k$ allows a Hadamard to halve support by canceling one of every pair. Odd $k$ bounds the conditional modulus by $\sqrt{(1-p)^2+p^2}=\beta$. Thus every free bit must occur for a higher score.
+
+A constant one in the output costs $\tau$. A bit depending on at least two inputs equals one with probability at least $2p(1-p)$, by the bias $(1-2p)^k$ of a parity. The score is then at most $1-(1-\tau)2p(1-p)<\beta$. With two nonconstant outputs $W_1,W_2$, even perfect correlation gives $\E\tau^{W_1+W_2}\le1-(1-\tau^2)p<\beta$ by Cauchy--Schwarz. A single complemented copy also fails, with one-probability $1-p$. Thus either the support is the origin or there is just one free bit with a single direct copy. In the latter case $|1+i^k\tau^2|/\sqrt2>\beta$ requires $k=0\pmod4$.
+\end{proof}
+
+\begin{theorem}[Optimal two-atom projection]\label{thm:two}
+With $L_n=2/(1+K^n)$ one has
+\[
+ P_{n,2}=\begin{cases}1,&n=2,\\ f_T^n L_n,&n=1\text{ or }n\ge3.\end{cases}
+ \qquad P_{n,2}\le 2f_T^n . \tag{21a}\label{eq:two}
+\]
+\end{theorem}
+\begin{proof}
+The equal sum of $0^n,+^n$ attains $f_T^n L_n$ in the real coordinates, already one at $n=1$. At $n=2$ use $2T^2=(\ket{00}+i\ket{11})+\omega(\ket{01}+\ket{10})$, two stabilizer multiples. Denote squared projection of $w$ by $R_2$ so that ordinary probability equals $f_T^n R_2$. Parallel atoms give $R_2\le1$. Phase distinct unit atoms $s,t$ to make their target overlaps $u,v$ nonnegative. With $g=|\ip st|$ the two-column Gram inverse gives
+\[
+ R_2=\frac{u^2+v^2-2uv\Re\ip st}{1-g^2} .
+\]
+Multiplying the two stabilizer projectors and taking the trace shows that overlap is zero if the signs disagree on their common unsigned labels, and otherwise $g=K^d$, $n-d$ the dimension of the intersection: the sum of relative signs is either zero or its full size. In the latter case the common code gives $R_2\le f_T^{-d}$ by \eqref{eq:code}.
+
+\lead{A nearest atom, $n\ge4$}
+Apply local Hadamards making it $0^n$. If the other support contains zero, it is a linear graph of dimension $d$. After removing the zero coordinate, the sum of positive weights on the remaining support is at most $(1+\tau)^d-1$ by pivoting. Orthogonalization gives
+\[
+ R_2\le1+\frac{[(1+\tau)^d-1]^2}{2^d-1}=L_d\le L_n .
+\]
+If zero is absent, an affine output with constant term one has one-probability at least $1/2$. The score is at most $(1+\tau)/2=K$ by \eqref{eq:affine}, giving $R_2\le1.5<L_4$.
+
+\lead{No nearest atom}
+For $n\ge4$ orthogonal pairs give $R_2\le2B^2<L_4$. For $n\ge5$, $d\le3$ gives $f_T^{-3}<L_5$. For $d\ge4$, $g\le1/4$. If at least one score is at most $\beta$, then $R_2\le(B^2+\beta^2+B\beta/2)/(1-1/16)<1.696<L_5$. If both are on the Bell level, their inner product in the positive target phases is real nonnegative. Put the first into positive Bell times zeros. The second is a positive Bell pair or $(\ket{00}+\ket{01}+\ket{10}-\ket{11})/2$ on its two sites, with $0,+$ elsewhere. The possible minus sign can contribute only if the sites coincide and then cancels the origin term. Thus $R_2\le2B^2/(1-1/16)<L_4$. This finishes all $n\ge5$. Even without the small enumeration, $R_2\le f_T^{-4}<2$ for $n\le4$.
+
+\lead{Three-qubit integer certificate}
+For the sharp value at $n=3$ use the following finite calculation, implemented by \code{exact\_three}. Its steps specify the complete sign test.
+\begin{enumerate}
+\item Start at $000$ and close the queue of rays under $\sqrt2 H,S$ on each site and CNOT on each ordered pair. Divide every image by its first nonzero entry $z$, using conjugate multiplication and division by $|z|^2$. The alphabet is $0,1,i,-1,-i$ by the affine phase form. In a Hadamard pair either there is at most one occupied entry or all occupied pairs have relative phase $i^k$ times a sign, with the same parity of $k$. The result thus has a removable common factor, not an assumption that the alphabet is closed under addition. The queue has $1080$ rays. To verify completeness, count maximal isotropic spaces with a distinguished nonzero vector in symplectic dimension $2j$. Fixing that vector reduces to dimension $2j-2$ in its orthogonal complement modulo the vector. The recursion factor is $(4^j-1)/(2^j-1)=2^j+1$, and the independent signs contribute $2^3$ at three sites. Thus there are $2^3\cdot3\cdot5\cdot9=1080$ rays.
+\item For each unordered distinct pair of these unnormalized columns set $m=\norm s^2$, $m'=\norm t^2$, $z=\ip st$, $D=mm'-|z|^2$, $h_s=\ip sw$. In the basis $(1,\sqrt2)$ the powers $\tau^0,\ldots,\tau^3$ have pairs $(1,0),(-1,1),(3,-2),(-7,5)$. Form integers $N,M$ by
+\[
+ N+M\sqrt2=m'|h_s|^2+m|h_t|^2-2\Re(\overline{h_s}z h_t) .
+\]
+\item Check $D>0$ and $(16D-7N)+(-4D-7M)\sqrt2\ge0$. Equal signs of the summands settle the sign directly; for opposite signs compare squares of the magnitudes as integers. Of $582\,660$ pairs, none fails and four give equality. Since $L_3=(16-4\sqrt2)/7$, this proves the sharp upper bound.
+\end{enumerate}
+
+\lead{Four qubits}
+If $1\le d\le3$ take one common check. Its target probability must exceed $3/4$ to compete with $f_T^4 L_4$. The only such checks are single-site $+X$ or $+Z$ since on $H_*$ both expectations are $K$ and $Y$ vanishes. Strip off that shared factor and apply the three-qubit bound to obtain $R_2\le L_3<L_4$. For $d=4$ two scores at most $\beta$ give $2\beta^2/(1-g)<L_4$. It remains to take $s=(\ket{0000}+\ket{1100})/\sqrt2$ at score $B$, $g=1/4$. Now
+\[
+ R_2=B^2+|\ip t{w-Bs}|^2/(1-g^2) .
+\]
+If the support of $t$ misses zero, the modulus is at most $K+gB$. If it contains zero but not $1100$, the positive origin weight drops from one to $1-B/\sqrt2$; the pivot bound on the total gives at most $1-gB$. If both occur, equal magnitudes and $g=1/4$ require full support and relative phase $\pm i$ (equal phase would need 32 points). The two residual weights are $\tau,-\tau$, so the modulus is at most $(\sqrt2\tau+4-1-\tau^2)/4$. Substitution in all three cases gives $R_2<1.6=L_4$.
+\end{proof}
+Neither $T$ nor $T^2$ is a stabilizer by nullity, so $\chi(T)=\chi(T^2)=2$. In particular $\chi_\delta(T^n)\le2$ exactly for $\delta^2\ge1-P_{n,2}$ in the free-scaling convention. Since $P_{3,2}=.9188543593\ldots<1$, the rank at three is at least three. For the matching upper bound, at weight $j$ on three sites use
+\[
+ \tau^j=(1+\tau^2)\one_{j=0}+(\tau-\tau^2)\one_{j\ {\rm odd}}-\tau^2(-1)^{j+\binom j2} .
+\]
+These are multiples of a basis ket, the uniform odd-parity ket and a quadratic sign state. The four weights check directly from $\tau^2=1-2\tau$.
+
+\subsection{Obstructions to a general dictionary bound}
+For independent unit columns in a matrix $S_0$, let $M=S_0^\dagger S_0$, $y=S_0^\dagger T^n$, $d=M^{-1}y$. Projection gives $P=y^\dagger M^{-1}y$. Removing column $j$ costs $|d_j|^2/(M^{-1})_{jj}$: orthogonalize that column against the others, whose residual squared norm is the reciprocal diagonal inverse by block elimination. A smallest-cardinality violation of \eqref{eq:threshold}'s first test must use independent columns and lose more than $f_T^n$ at every deletion. Also $P\le r f_T^n/\lambda_{\min}(M)$. A gain $P/r\ge f_T^n 2^{\eta n}$ therefore requires $\lambda_{\min}(M)\le2^{-\eta n}$. Tensor powers of a single counterexample could themselves generate this ill-conditioning.
+
+One cannot bound extent by rank in general. Take $a=\ket{0^8},b=\ket{+}^{\otimes8}$, $e=\ip ab=1/16$, $v=(a-b)/\sqrt{2-2e}$. For any other stabilizer $s$ let $x=|\ip sa|,y=|\ip sb|$. Both are at most $K$ and $xy\le e$: when zero is present in a support of size $2^d$, the two bounds are $2^{-d/2}$ and $2^{d/2}e$. Hence $x+y\le\max\{2\sqrt e,K+e/K\}<1-e$ by maximizing on the allowed boundary. It follows that $\fst(v)=(1-e)/2$; the self-witness and the given expansion show $\xi(v)=2/(1-e)>2\ge\chi(v)$. This is not a counterexample for $T^n$.
+
+\subsection{A conversion inequality with explicit error}
+Choose a unit $v$ by normalizing a best rank-$\chi_\delta(\psi^n)$ projection of $\psi^n$, so $|\ip v{\psi^n}|^2\ge1-\delta^2$. For an actual conversion of trace error $\eps$ put $Q=\proj{\phi^m}$, $Jx=\bigoplus_i(I-Q)K_i x$. Then $\norm J\le1$ and $\norm{J\psi^n}\le\sqrt{\eps/2}$. Decompose $v$ parallel and perpendicular to the source. The perpendicular part has norm at most $\delta$, so $\norm{Jv}\le\delta+\sqrt{\eps/2}$. Its square is the average infidelity of the normalized output branches on $v$. Some nonzero branch has no larger infidelity and no larger rank. Projecting the target onto its ray proves, when the left tolerance is below one,
+\[
+ \chi_{\delta+\sqrt{\eps/2}}(\phi^m)\le\chi_\delta(\psi^n). \tag{22}\label{eq:bridge}
+\]
+This existence argument does not use a rare branch to implement a deterministic conversion.
+
+Define $\Gamma(u)=\lim_{\delta\downarrow0}\limsup_n n^{-1}\log\chi_\delta(u^n)$. The outer limit exists by monotonicity; the same value results with an inner lower limit. To prove this, split a block $u^k$ into its orthogonal projection and residual with squared norms $1-p,p$, $p\le\delta^2<t<1/2$. Their ranks are at most $r=\chi_\delta(u^k)$ and $2^k$. In $N$ blocks retain all orthogonal terms with at most $tN$ residuals. The omitted squared norm is a vanishing binomial tail. The rank is at most $2^{Nh(t)}r^N 2^{ktN}$, since each retained pattern has Bernoulli$(t)$ probability at least $2^{-Nh(t)}$. A final incomplete block costs at most $2^k$. At any fixed positive output tolerance the upper exponent is thus at most $\log r/k+t+h(t)/k$. Send $k$ along a lower-limit subsequence, then the output tolerance to zero, $t\downarrow\delta^2$, and finally $\delta\downarrow0$. The opposite inequality is immediate. In \eqref{eq:bridge} fix a target tolerance and take a smaller input tolerance, then take the lower limit on the target and upper limit on the source. Sending the tolerances to zero and taking the supremum of rates gives
+\[
+ \Gamma(\psi)\ge R(\psi\to\phi)\Gamma(\phi),\qquad \Gamma(T)=G . \tag{23}\label{eq:grate}
+\]
+Moreover $\Gamma(\psi)\le\inf_\sigma D(\psi\Vert\sigma)$ over the full-rank free comparisons of Section~\ref{sec:smooth}. For its normalized projected input, sample $L e^{i\arg c_j}s_j$ with probability $|c_j|/L$ in an optimal expansion. Its mean is that input and the empirical mean of $M$ samples has expected squared error $(\xi-1)/M$. Domination bounds $\xi$ by $2^{n(U+\eta)}$; add the vanishing input projection error before taking limits. We have not assumed fixed-error independence for general states. With the protocols proved in Section~\ref{sec:seed} this gives
+\[
+ \tfrac14G\le\Gamma(A)\le\min\{\tfrac52G,U_*\},\qquad
+ \boxed{\tfrac14\le R(A\to T)<.642502485352,\quad \tfrac25\le R(T\to A)<.893556 .} \tag{24}\label{eq:both}
+\]
+
+\section{A global barrier for three stabilizer atoms}\label{sec:triple}
+\begin{theorem}[Three atoms]\label{thm:triple}
+For every $n\ge1$, $P_{n,3}<3f_T^n$. In the $H_*$ coordinates, any triple containing a non-nearest atom has squared projection of $w$ strictly below $2.97$. For $n\ge23$ the global optimum is the balanced nearest triple in \eqref{eq:three} below.
+\end{theorem}
+The main difficulty is that small individual target overlaps do not rule out large projection onto nearly dependent columns. We first constrain the three mutual overlaps, including one phase that is invariant under rephasing the columns. A finite family of rational boxes then suffices independently of the number of qubits.
+
+\subsection{Common checks and a triangular phase}
+Write $R_3$ for squared projection of $w$, thus normalized by $f_T^n$. Dependent triples reduce to Theorem~\ref{thm:two}. If the common \emph{signed} group has rank $n-D$, \eqref{eq:code} gives $R_3\le f_T^{-D}$, less than $2.59$ for $D\le6$. Hence assume $D\ge7$. For two distinct atoms $s,t$ give their edge distance $i=n-\dim(L_s\cap L_t)$ when $|\ip st|=K^i>0$, where $L_s$ denotes the unsigned stabilizer label space. Give an orthogonal pair distance $\infty$. For two finite edges meeting at a vertex the signs agree on the triple intersection. The dimension inequality inside that vertex's space gives $i+j\ge D$; likewise for every finite pair of edges. With all distances $i,j,k$ finite, the same intersection inequality gives triangle inequalities and we also have
+\[
+ i+j+k\ge2D\ge14 . \tag{25}\label{eq:tri}
+\]
+To prove the stronger first inequality let $\Pi$ project onto the common code of the distance-$i$ pair. For the third atom $u$,
+\[
+ \norm{\Pi u}^2\in\{0,2^{-(D-i)}\}. \tag{26}\label{eq:third}
+\]
+Indeed in the group average only terms also stabilizing $u$ up to sign contribute. A sign conflict makes their sum zero; otherwise the count is $2^{n-D}$. This argument works even with orthogonal edges.
+
+When all edges are finite put $e=D-i$. Project $u$ into the code, normalize and decode to $i$ wires. The first two atoms can be written as $0^i,+^i$: map the first to zero; the second has no shared unsigned stabilizer left, so it has no $Z$-only constraint and has full support. A diagonal Clifford removes its quadratic phase while fixing the first ray. The projected third atom has overlap moduli $K^{j-e},K^{k-e}$ with these two. Its support is linear of dimension $j-e$, since the origin amplitude is nonzero. Phase it to have positive origin amplitude. Thus the triple product $\ip st\ip tu\ip us$ has phase, up to conjugation, that of a quadratic phase average of modulus
+\[
+ 2^{-(j+k-i-2e)/2}=2^{-(i+j+k-2D)/2} .
+\]
+Indeed the overlap with $+^i$ is the mean phase times $2^{(j-e-i)/2}$. The modulus bound one proves \eqref{eq:tri}.
+
+For a phase function $F(0)=1$ of the affine form on a linear space, $F(x+y)=F(x)F(y)(-1)^{b(x,y)}$ with $b$ symmetric bilinear, by the binary sum rule modulo four. In the squared modulus of its mean change variables to the difference of the two inputs. The inner character average vanishes off the radical of $b$. The answer is the sum of $F$ on the radical divided by the full size. On the radical $F$ is a character, so a nonzero mean requires $F=1$ there and has modulus $2^{-r/2}$, $r=\rank b$. It descends to $r$ bits. For $r=0$ the mean is one; for $r=1$ it is $(1\pm i)/2$. Rank two can give $-1/2$, as for $(-1)^{x+y+xy}$. Thus in a finite triangle with $i\le j\le k$, the effective rank $i+j+k-2D$ is at most $m=\min(i+j+k-14,i+j-k)$ since $D\ge k$. Lower bounds on the cosine are $1,0,-1$ for $m=0,1,\ge2$ respectively. For instance $(4,4,8)$ forces phase zero. An orthogonal edge makes the product itself zero.
+
+\subsection{A nearest anchor and short edges}
+Rotate any nearest atom to $0^n$ by individual Hadamards. Take another, non-nearest atom $s$ with origin amplitude phased to $g=K^i>0$ and put $M=\ip sw$. Besides $|M|\le B$ we claim
+\[
+ |M-g|\le1-g,\qquad |\Im M|\le1/2,\qquad \Re M\le0\ \Longrightarrow\ |M|\le1/2 . \tag{27}\label{eq:anchor}
+\]
+Indeed $s(0)=g>0$ implies $0\in W=\supp(s)$, so the affine offset is $b=0$. Writing $W=\{(v,Av)\}$ gives total weight $g\sum_{x\in W}\tau^{|x|}\le g(1+\tau)^i=1$. Removing the origin proves the first bound. In \eqref{eq:affine} each biased bit can be made uniform with probability $2p$ and forced to zero otherwise. Each factor $\tau^{(Av)_j}$ is the mean of either a constraint $(Av)_j=0$ with probability $1-\tau$ or no constraint. After fixing those choices we have a uniform linear-space phase average times the probability of passing the constraints. Hence $M$ lies in the convex hull of zero and the phase averages above. Apart from $1,(1\pm i)/2$ all lie in the disk of radius $1/2$. The imaginary bound follows. The part of the hull in the closed left half-plane stays in that disk: the crossing points on the imaginary axis have modulus at most $1/2$, and the disk is convex. This proves \eqref{eq:anchor}.
+
+After projecting off the anchor and normalizing, the score is at most
+\[
+ W(g)=\frac{\min\{1-g,\max(B-g,\sqrt{\beta^2-g+g^2},1/2+g)\}}{\sqrt{1-g^2}}
+ \quad(0<g\le K^3),\qquad W(0)=K . \tag{28}\label{eq:residual}
+\]
+For a Bell-level atom, if the origin occurs, its score equals $B$ with positive amplitude in positive target phase, so $|M-g|=B-g$. Otherwise the score is at most $\beta$. When $\Re M\ge1/2$ expand $|M-g|^2$; when $0\le\Re M\le1/2$ use $1/4+\max(g^2,(1/2-g)^2)$ as a squared bound. This last quantity is at most $\beta^2-g+g^2$ for $g\le1/4$ and at most $(1/2+g)^2$ otherwise. For negative real part use \eqref{eq:anchor}. The zero case follows from the missing-origin estimate of Theorem~\ref{thm:two}.
+
+For a pair with squared projection at most $a$, suppose the third atom has score at most $v$ and squared projection onto the pair at most $x<1$. Orthogonalize it against the pair; Cauchy--Schwarz on the subtracted term gives
+\[
+ R_3\le S(a,v,x):=a+\frac{(v+\sqrt{ax})^2}{1-x} . \tag{29}\label{eq:schur}
+\]
+At distance $i=1,2$ take $a=f_T^{-i},v=1,x=2^{i-7}$ by \eqref{eq:third}. Both bounds are below $2.97$.
+
+At distance three the pair itself has projection below $1.478$. To see this, choose $n-3$ pivot sites for its common code as in Lemma~\ref{lem:code}. If all checks live on those sites, they specify a pure stabilizer there. For a nearest such factor use $L_3<1.478$ on the remaining wires by \eqref{eq:two}; otherwise the bound is $B^2 f_T^{-3}$. If some unchosen site carries a nonzero linear form of the pivots, normalize the pivot upper weights in \eqref{eq:code} to independent bits of one-probability $K/(1+K)$. That form is one with probability at least $K/(1+K)$ by the parity bias. Its extra nonidentity costs a factor at most $K$, improving the average by a factor at most $1-(1-K)K/(1+K)=(3/4)/f_T$. Thus the bound is at most $(3/4)f_T^{-4}<1.478$. For no nearest atoms a distance-three edge is now settled by $S(1.478,B,1/16)<2.97$.
+
+\subsection{Three rational box families}\label{sec:boxes}
+Only triples with at least one non-nearest atom remain in this calculation. Label the moduli from the first vertex by $g,h$, and the remaining edge by $l$, with distances $i,j,k$ respectively. The following bounds deliberately enclose some unrealizable triangles.
+
+\lead{One nearest atom}
+Use it as the first vertex and order $i\le j$. Removing it gives scores at most $u=W(g),v=W(h)$ and correlation modulus at most $z=(l+gh)/\sqrt{(1-g^2)(1-h^2)}$. By the two-column inverse,
+\[
+ R_3\le1+\frac{u^2+v^2+2uvz}{1-z^2} . \tag{30}\label{eq:onebox}
+\]
+If $k=3$ also take the minimum with $S(1.478,1,(g^2+h^2+2ghl)/(1-l^2))$ using the last two atoms first. The third argument bounds the anchor's squared projection by their Gram inverse.
+
+\lead{Two nearest atoms}
+Let the first and third be nearest, so $j$ is finite. Order $i\le k$. Use \eqref{eq:onebox} with $v=\sqrt{(1-h)/(1+h)}$. Alternatively the projection of $w$ onto the nearest pair is their sum divided by $1+h$ in positive phases. With $s=(g+l)/(1+h)$ and $x=(g^2+l^2+2ghl)/(1-h^2)$ this gives the additional bound
+\[
+ R_3\le\frac2{1+h}+\frac{\max\{B^2+s^2,(1/2+s)^2\}}{1-x} . \tag{31}\label{eq:twobox}
+\]
+Indeed in squaring the residual target amplitude the two subtracted cross terms either have nonnegative real parts before subtraction or one is negative. In the first case discard them. In the second, phase the non-nearest atom against that anchor; \eqref{eq:anchor} bounds its score by $1/2$. Zero correlations need no phase convention.
+
+\lead{No nearest atom}
+Sort distances, now all at least four, and use opposite-edge indexing: $g_i$ is opposite vertex $i$, $1\le i\le3$. Let $T_0$ lower-bound the real triple product. The Gram determinant is at least $1-\sum g_i^2+2T_0$. With level bounds $v_i=B$ for Bell atoms and $\beta$ otherwise, the adjugate numerator is bounded by
+\[
+ \sum_i(1-g_i^2)v_i^2+2\sum_{\substack{\{i,j,k\}=\{1,2,3\}\\j<k}}
+ v_jv_k\sqrt{g_i^2+g_j^2g_k^2-2T_0} . \tag{32}\label{eq:adj}
+\]
+This follows by expanding the squared modulus of each off-diagonal cofactor. If both $j,k$ are Bell atoms, replace the radical by $g_jg_k-g_i$ using their real nonnegative correlation proved in Theorem~\ref{thm:two}. Both scores are then exactly $B$; for a negative term upper estimates on scores would not suffice.
+
+\lead{Finite certificate}
+The following enumeration uses only rational arithmetic. Details of rounding are included so the strict comparison is independent of any plotting precision.
+\begin{enumerate}
+\item Use the ordered grid $3,4,\ldots,13,14^+,\infty$. The final two bins have moduli in $[0,1/128]$ and $\{0\}$. Enforce the family orders above, each two-edge sum at least seven, total at least fourteen, and triangle inequalities if all finite. Use $14$ for $14^+$: capping the largest edge cannot violate the inequalities, and if two are capped the triangle test still holds. For no nearest atoms omit 3 and loop over all eight level choices.
+\item For $Q=10^{10}$ round a square root of $a/b\ge0$ down by $\lfloor\sqrt{\lfloor Q^2a/b\rfloor}\rfloor/Q$ and up by adding $1/Q$. Let $g^-,g^+$ denote endpoints, and similarly for other moduli. Use $.82842<B<.82843$, $\beta<.76537$, $\beta^2<.58579$. In \eqref{eq:residual} use $g^-$ for subtractions, $g^+$ for the positive square, the last addition and the square subtracted in the denominator. In \eqref{eq:onebox} and \eqref{eq:twobox} use upper endpoints for all increasing terms, lower endpoints for a positive $h$ added in a denominator or subtracted in the nearest residual numerator. Compute both upper bounds before taking a minimum.
+\item For \eqref{eq:adj}, use $T_0=\prod g_i^-$ for $m=0$, zero for $m=1$, and $-\prod g_i^+$ otherwise, always using the last rule with a tail or orthogonal bin. Bound the determinant below using the upper squared moduli. Bound diagonal terms above with lower squared moduli, radicals above using upper moduli and $T_0$, and Bell corrections by $(.82843)^2 g_j^+g_k^+-(.82842)^2 g_i^-$. Test every determinant and residual denominator for positivity.
+\end{enumerate}
+The maxima of these rational upper estimates are enclosed as follows. The count includes level choices only in the first row. The numerical caps, counts and maximizing bins are tested by \code{triple\_bins}.
+\begin{center}
+\begin{tabular}{@{}lrrc@{}}\toprule
+Nearest atoms & Cases & Worst $(i,j,k)$ & Strict upper bound on $R_3$\\\midrule
+None & 2624 & $(4,4,\infty)$ & $2.962788$\\
+One & 971 & $(4,7,3)$ & $2.886459$\\
+Two & 881 & $(4,8,4)$ & $2.969324$\\\bottomrule
+\end{tabular}
+\end{center}
+Together with the short edges this proves the non-nearest assertion of Theorem~\ref{thm:triple}.
+
+\subsection{The balanced optimum}
+For three distinct nearest strings assign each nonconstant coordinate to its unique minority string. Let the resulting counts be $a,b,c$, with $a+b+c\le n$. Every such pattern is realizable, subject to positive pair distances. The correlations are $x=K^{a+b},y=K^{a+c},z=K^{b+c}$. Define
+\[
+ D_0=1-x^2-y^2-z^2+2xyz,\quad
+ L(a,b,c)=\frac{3-x^2-y^2-z^2-2(x+y+z)+2(xy+yz+zx)}{D_0} .
+\]
+The nearest dictionary is a basis, so the determinant $D_0$ is positive. The Gram inverse gives $R_3=\one^t G_3^{-1}\one=L(a,b,c)$. Its maximizing coefficients are positive: the first numerator is $(1-z)(1+z-x-y)>0$ since $z\ge xy$ and $x,y<1$, and the others follow by symmetry. At these coefficients in the maximum of $2\Re\one^t d-d^*G_3 d$, dropping two positive correlations can only increase the value. Optimizing the remaining pair and singleton gives $L\le1+2/(1+x)<3$, with analogous bounds for the other two edges. This proves the global strict barrier.
+
+At $n=23$ the counts $(7,8,8)$ already give $9/[3+2(2K^{15}+K^{16})]>2.97$ by equal coefficients. Increasing a count strictly improves the optimum, by testing the old positive coefficients with the smaller correlations. Thus at $n\ge23$ all optimizers have only nearest atoms and no unused positions. For any contender above $2.97$ the preceding pair bound forces every correlation below $.016$. When balancing two counts, keep their shared edge $z$ and the product $xy$ fixed. The sum $s=x+y$ decreases. Direct differentiation gives
+\[
+ \frac{\partial L}{\partial s}=\frac{2[s(L-1)-(1-z)]}{D_0}<0 .
+\]
+Indeed along the continuous balancing path $s<.032$ and the maximum correlation does not increase; the matrix stays positive definite by row sums, and the positivity argument for $L\le3$ still holds for nonnegative real counts. A difference of at least two therefore permits strict improvement by moving one count. This proves the promised exact formula
+\[
+ \boxed{P_{n,3}= f_T^n L\!\left(\left\lfloor\tfrac n3\right\rfloor,\left\lfloor\tfrac{n+1}3\right\rfloor,\left\lfloor\tfrac{n+2}3\right\rfloor\right)\quad(n\ge23).} \tag{33}\label{eq:three}
+\]
+It need not hold at small lengths: $P_{3,3}=1$. Figure~\ref{fig:boxes} displays the finite comparison and the two exact large-block curves.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize\sffamily]
+\node[panel] at (0,4.92) {(a)\quad Rational enclosures};
+\node[panel] at (7.74,4.92) {(b)\quad Exact projection probabilities};
+\begin{scope}[shift={(1.3,.92)},x=35cm,y=1cm]
+\fill[sea!6] (0,0) rectangle (.12,3.39);
+\foreach \x/\lab in {0/2.85,.05/2.90,.10/2.95,.15/3.00}{\draw[slate!20] (\x,0)--(\x,3.39);\node[below] at (\x,0){\lab};}
+\foreach \y/\r/\cap/\txt in {2.82/0/.112788/2.962788,1.75/1/.036459/2.886459,.68/2/.119324/2.969324}{
+ \fill[sea!18] (0,\y-.29) rectangle (\cap,\y+.29);
+ \draw[sea,line width=1.1pt] (\cap,\y-.29)--(\cap,\y+.29);
+ \ifnum\r=1\relax
+  \node[anchor=west,text=ink] at (\cap,\y) {\txt};
+ \else
+  \node[anchor=east,text=ink] at (\cap,\y) {\txt};
+ \fi
+ \node[left] at (0,\y) {$\r$};}
+\draw[wire] (0,3.39)--(0,0)--(.15,0);
+\draw[ochre,densely dashed,thick] (.12,0)--(.12,3.47) node[above] {$2.97$};
+\node[anchor=west,text=slate] at (0,3.67) {Nearest atoms};
+\node at (.075,-.66) {$R_3=P/f_T^n$};
+\end{scope}
+\begin{scope}[shift={(8.68,.92)},x=.53cm,y=41cm]
+\foreach \y/\lab in {0/0,.02/.02,.04/.04,.06/.06,.08/.08}{\draw[slate!20] (0,\y)--(12,\y);\node[left] at (0,\y){\lab};}
+\foreach \x/\lab in {0/23,3/26,6/29,9/32,12/35}{\node[below] at (\x,0){\lab};}
+\draw[wire] (0,.083)--(0,0)--(12,0);
+\draw[sea,very thick] plot[mark=*,mark size=1.25pt] coordinates {(0,.077825)(1,.0665699)(2,.0569071)(3,.0486362)(4,.0415582)(5,.0354991)(6,.0303201)(7,.0258937)(8,.0221101)(9,.0188783)(10,.016118)(11,.0137602)(12,.0117469)};
+\draw[ochre,thick] plot[mark=square*,mark size=1.15pt] coordinates {(0,.0523825)(1,.0447158)(2,.03817)(3,.0325818)(4,.0278113)(5,.023739)(6,.0202629)(7,.0172957)(8,.0147629)(9,.012601)(10,.0107557)(11,.0091806)(12,.0078361)};
+\node[sea] at (8.3,.067) {$\bullet\ \ P_{n,3}$};\node[ochre] at (8.3,.055) {$\blacksquare\ \ P_{n,2}$};
+\node at (6,-.016) {Number of qubits $n$};
+\end{scope}
+\end{tikzpicture}
+\caption{The non-nearest cases and the large-block optimum. (a) The right edges are rounded-up rational bounds for the three box families, not measured optima; the horizontal axis is truncated. (b) Ordinary, not rescaled, projections from \eqref{eq:two} and \eqref{eq:three}. At 23 sites the balanced nearest triple clears the rescaled cutoff by more than $.00038$.}\label{fig:boxes}
+\end{figure}
+
+\section{Permutation symmetry, cats and structured dictionaries}\label{sec:sym}
+\subsection{Small cats without restrictions}
+\begin{proposition}\label{prop:cats}
+One has $\chi(C_3)=\chi(C_4)=2$, $\chi(C_5)=\chi(C_6)=3$ and $\chi(C_m)\ge3$ for $m\ge5$.
+\end{proposition}
+\begin{proof}
+The small cat values, notably the six-wire construction of Ref.~\cite{cats}, admit the following direct proof. Use $C_4=iU_4+(1-i)W_4$ and the three-term $C_6$ of Section~\ref{sec:rank}; projecting the last site to zero gives the preceding odd length. For the lower bounds project every term to even parity and decode this linear code by CNOTs. The target on $y\in\F^{m-1}$ has full-support phase $f(y)=\omega^{|x|}$ with $x=(y,\oplus_i y_i)$. Write $e_j$ for the elementary symmetric Boolean polynomial of degree $j$. For even weight, $f^2=(-1)^q$ with
+\[
+ q=e_2(x)=e_2(y)+e_1(y) .
+\]
+Indeed $\binom{|x|}2$ has parity $|x|/2$ modulo two, and $e_1(y)^2=e_1(y)$ in the Boolean ring. The polar form $q(v+w)+q(v)+q(w)$ has matrix all-ones plus identity. Its kernel consists only of zero, and additionally the all-ones vector when the dimension is odd, so its rank is $2\lfloor(m-1)/2\rfloor$. The square of a full-support stabilizer phase is a constant times a character; this already excludes one atom for $m\ge3$.
+
+Let $m\ge5$, so the polar rank is at least four. If one of two summands has proper affine support, choose an affine hyperplane disjoint from that support by reversing a defining check. On that hyperplane the other summand alone must supply the target. Restriction of its phase to the hyperplane still squares to a character times a constant. But the restriction of $q$ cannot be affine: dropping one dimension removes at most one row and column from a polar matrix, reducing rank by at most two.
+
+If both atoms have full support, divide by the first standard phase $s$ (value one at zero), obtaining $f/s=A_0+B_0g$ with $A_0B_0\ne0$ and $g$ another fourth-root stabilizer phase. The unit circle and the circle $|A_0+B_0z|=1$ are distinct, so $g$ takes at most two values. One is impossible. For two nonantipodal fourth roots, $g^2$ distinguishes the values by a character. Then $(f/s)^2$, a sign, is constant or a signed character, again impossible. For antipodal values, $g$ is a constant times a quadratic sign. The two fourth-root values of $f/s$ have different squares, so their ratio is $\pm i$. Comparing squares, and choosing the value with square one as reference, gives $f/s=\lambda i^{q\op L}$ with $L$ affine and $\lambda$ a constant phase. Here $q\op L$ is a single Boolean bit, not an ordinary integer sum.
+
+The next weight bit gives a contradiction. Over $\F$, $(1+z)^w=\prod_{j:w_j=1}(1+z^{2^j})$ for binary digits $w_j$. The coefficients of $z^2,z^4$ therefore give the second and third bits of weight. Thus
+\[
+ f=i^q(-1)^{e_4(x)},\qquad e_4(x)=e_4(y)+e_3(y),
+\]
+where $e_1e_3=e_3$ since terms of degree three occur three times and of degree four four times. Dividing by $i^q$ gives $(-1)^{e_4(x)}=\lambda s i^L(-1)^{qL}$. The factor $i^L$ is a stabilizer phase by the parity rule modulo four. The product $\lambda s i^L$ must be real sign-valued, so its relative signs have degree at most two (its linear exponents must be even). The right side has degree at most three, whereas $e_4(y)+e_3(y)$ has a genuine quartic term. Multilinear Boolean representations are unique by recursively taking the difference of the restrictions at zero and one. This contradiction rules out two terms.
+\end{proof}
+
+\subsection{A common four-wire block}
+Fix a specified set of four sites, the \emph{same set for every term}. Write $\chi_{[4]}$ for the minimum length when every stabilizer summand is invariant under every permutation of those sites. No symmetry on the other sites or factorization across the cut is assumed. Invariance only of the target or of the span is insufficient.
+
+\begin{lemma}[Repetition spaces]\label{lem:repeat}
+If a stabilizer is symmetric on $b\ge3$ designated sites, its support on the block is contained in exactly one of
+\[
+ \mathcal R_P=\operatorname{span}\{\ket{P+}^{\otimes b},\ket{P-}^{\otimes b}\},\qquad P=X,Y,Z .
+\]
+\end{lemma}
+\begin{proof}
+Ray invariance suffices: permutation phases give a one-dimensional representation, and all transpositions have the same sign by conjugacy. The alternating case is zero because every binary string of length at least three repeats a bit. Thus the two-site antisymmetric projector $(I-XX-YY-ZZ)/4$ has expectation zero on each pair. The three correlators lie in $\{0,1,-1\}$ by the stabilizer group expansion and sum to one. The alternative $(+1,+1,-1)$ up to order is ruled out by adjacent-pair anticommutation: if $X_1X_2$ and $Z_1Z_2$ stabilize, symmetry gives $X_2X_3$, which anticommutes with $Z_1Z_2$. The same applies after relabeling the axes. Hence exactly one correlator is positive, and symmetry gives $+P_iP_j$ on every pair for that unique axis. These equations specify the stated repetition space.
+\end{proof}
+For four wires let $p_P=(\ket{P+}^{\otimes4}-\ket{P-}^{\otimes4})/\sqrt2$. We use the computational $Z$ basis and $(\ket0\pm\ket1)/\sqrt2,(\ket0\pm i\ket1)/\sqrt2$ for $X,Y$. Each $p_P$ is a stabilizer by encoding a logical minus ket. The vector $p_Z$ is a signed endpoint difference; $p_X,p_Y$ have only odd weights, with entries proportional to $1,i^{|x|}$ respectively. The odd weights one and three have equal multiplicity. It follows that $p_P\perp\mathcal R_Q$ for $P\ne Q$, and in particular the three tests are orthogonal. Direct summation on $T^4$ gives squared overlaps $(1/4,1/4,1/8)$ in $X,Y,Z$ order. On $C_m$, contraction by those bras leaves nonzero multiples of $C_{m-4}^{\rm odd},C_{m-4}^{\rm odd},C_{m-4}$, respectively. The odd and even cats have the same rank since $D\ket0=\omega\ket1$, $D\ket1=\omega^{-1}\ket0$ on one site exchanges the cats.
+
+\begin{theorem}[Termwise four-site symmetry]\label{thm:common}
+For $m\ge7$,
+\[
+ \boxed{\chi_{[4]}(C_m)=3\chi(C_{m-4}).} \tag{34}\label{eq:catrec}
+\]
+\end{theorem}
+\begin{proof}
+Each atom can contribute to at most one of the three contractions by Lemma~\ref{lem:repeat}, and contraction sends an atom to zero or an atom multiple. Each resulting cat needs $\chi(C_{m-4})$ terms, giving the lower bound. For the upper bound fuse $C_6$ to $C_{m-4}$ as in \eqref{eq:catinf}. The three displayed terms of $C_6$ are individually symmetric on its five surviving sites. Choose the specified four among these by a wire permutation. The other cat is unrestricted, giving precisely the required upper count.
+\end{proof}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Cat length $m$ & 7 & 8 & 9 & 10\\\midrule
+Exact $\chi_{[4]}(C_m)$; upper bound on $\chi(C_m)$ & 6 & 6 & 9 & 9\\
+Largest count strictly improving $\log(3)/4$ in \eqref{eq:catinf} & 3 & 5 & 6 & 8\\\bottomrule
+\end{tabular}
+\end{center}
+In particular, \emph{these are not unrestricted lower bounds on $\chi(C_8)$ or $\chi(C_{10})$}. A five-term eight-cat or eight-term ten-cat would have to break the symmetry on every four-site subset in at least two summands: subtracting all symmetric summands from the symmetric target cannot leave a single asymmetric one. Recursing \eqref{eq:catrec} requires the corresponding hypothesis at each stage. Independent fusions charged at the product of the original counts only average the exponents with weights $m-2$; a later unrestricted re-expansion is a different problem.
+
+For $T^n$ with $b=\lfloor n/4\rfloor$ disjoint specified blocks all symmetric term by term, iterating the three contractions gives the lower bound $3^b\chi(T^{n-4b})$ (empty rank one). For lengths six through twelve the lower bounds are $6,9,9,18,18,27,27$. The identity $2^{m/2}T^m=C_m+D_1 C_m$ with $D_1$ acting on site one gives $\chi(T^6)\le6$, attainable under the restriction on four other sites. The other lower bounds need not be attainable.
+
+\subsection{A fully symmetric finite dictionary}
+If the block is the whole system, Clifford decoding of a repetition space gives a single logical stabilizer. Thus the symmetric dictionary at $n\ge3$ consists of 18 rays: for each axis the two repetitions and their four equal-modulus superpositions with fourth-root relative phase. The following are exact projection maxima \emph{in that dictionary} and hence lower bounds for unrestricted projections; parentheses count independent unordered subsets.
+\begin{center}
+\begin{tabular}{@{}cll@{}}\toprule
+$n$ & Three atoms & Four atoms\\\midrule
+4 & $(39+14\sqrt2)/60$ \ (755) & $1$ \ (2250)\\
+5 & $(686+475\sqrt2)/1536$ \ (756) & $(202+35\sqrt2)/272$ \ (2295)\\
+6 & $(23+15\sqrt2)/56$ \ (756) & $(213+40\sqrt2)/336$ \ (2295)\\\bottomrule
+\end{tabular}
+\end{center}
+In particular $P_{4,4}=1$ unconditionally, also directly from $C_4+D_1C_4$. For these lengths $4 f_T^n>1$ and even $3 f_T^n>1$, so normalization already rules out a threshold improvement. It does not give the exact unrestricted projections.
+
+For reproducibility, \code{sym\_search} uses coordinates indexed by weight $j$, with inner product weighted by $\binom nj$. The column pairs are the two endpoint indicators, $(1,(-1)^j)$ and $(i^j,(-i)^j)$, together with their indicated superpositions. Traverse increasing subsets. For each nonzero residual column $s$ add $|\ip s{(2\omega^j)_j}|^2/\norm s^2$ and replace each later column $t$ by $\norm s^2t-s\ip st$, removing the common integer divisor of real and imaginary parts. Skip zero columns. Split the target into Gaussian integers plus $\sqrt2$ times Gaussian integers; compare accumulated quadratic numbers by the sign rule of Theorem~\ref{thm:two} and divide by $4\cdot2^n$. Every dependent subset can be extended after removing redundancies, so none can increase a maximum. This is exact Gram--Schmidt elimination, not a test against a tolerance.
+
+\subsection{Strong converses with structure}\label{sec:structure}
+\lead{Termwise block symmetry}
+On each four-site block measure the three rank-one tests $p_X,p_Y,p_Z$ and their orthogonal complement $*$. These tests are used to bound a projection; they need not form a free instrument. On the product target the outcomes are independent, with nonstar probability $5/8$ and conditional law $\pi=(2/5,2/5,1/5)$. A symmetric atom fixes an axis on each block. Given the nonstar positions, that atom can have support on at most one filling of them, even with entanglement across the blocks. A span of $r$ atoms thus uses at most $r$ such orthogonal sectors per position set. Its projection is bounded by the total target probability of their union, independently of coefficients.
+
+For $b=\lfloor n/4\rfloor$ the number $s$ of nonstars is $(5/8+o(1))b$ with high probability. Conditional on their locations, all but vanishing mass has individual probability at most $2^{-s(H(\pi)-o(1))}$ by the law of large numbers for the self-information. Any fixed positive squared projection therefore requires
+\[
+ \liminf_{n\to\infty}\frac{\log r}{n}\ge\frac5{32}H(\pi)=.237801264826\ldots>e_T . \tag{35}\label{eq:symexp}
+\]
+Strictly below this rate, use small fixed windows instead. Both exceptional masses decay exponentially: for any bounded centered variable $X$, $\E e^{tX}=1+O(t^2)$ near zero, so Markov on the exponential of a sum with small fixed positive or negative $t$ gives an exponential tail at fixed linear deviations. The retained mass bound is also exponentially small. If each atom breaks symmetry on at most $\theta b$ blocks, with term-dependent exceptions, there are at most $r3^{\theta b}$ fillings. The exponent lower bound decreases by $\theta\log(3)/4$, still exceeding $e_T$ at $\theta=.02$.
+
+\lead{One or two stabilizer bases}
+A stabilizer basis means the joint eigenbasis of one maximal commuting Pauli space. Any orthogonal set already satisfies $P\le r f_T^n$ by \eqref{eq:prod}. Examples include compatible logical eigenstates for a fixed Calderbank--Shor--Steane (CSS) code, or the cosets of a fixed binary linear code with their internal Fourier characters. The latter form one basis because the translations by codewords and the diagonal characters from the dual code commute and have total rank $n$. A common affine quadratic Clifford change preserves this conclusion; different codes need not form one basis.
+
+For two bases at unsigned distance $d$ (codimension of intersection), cross entries have modulus zero or $K^d$. Taking $r_1,r_2$ columns with $r=r_1+r_2\ge2$, the cross block's norm is at most its Frobenius norm $\sqrt{r_1r_2}K^d$. Each basis contains at most one nearest atom, since nearest atoms are mutually nonorthogonal. Thus for $rK^d<2$ the Gram inverse gives
+\[
+ \frac{P}{f_T^n}\le\frac{2+(r-2)B^2}{1-(r/2)K^d} .
+\]
+The threshold cannot be crossed if $rK^d/2\le(1-2/r)(1-B^2)$, for example $d=n\ge11$ and $5\le r\le8$.
+
+\lead{Nonorthogonal code orbits}
+In the original $T$ coordinates take a linear code $C\le\F^n$, mask $b$, seed $s=|C|^{-1/2}\sum_{x\in C}i^{\sum b_jx_j}\ket x$, and a subgroup $H_0\le\F^n$. Form the full orbit of $s$ under the commuting involutions $D^h$, $h\in H_0$, where $h$ selects the acted-on wires. For $h\notin C$, $c(h)=\ip s{D^h s}=0$ by support. Otherwise each flipped position contributes $K[1+i(-1)^{b_j+x_j}]$ in the uniform code average, by comparing input and output phases. Expanding and averaging the characters gives
+\[
+ c(h)=K^{|h|}\sum_{\substack{y\in C^\perp\\\supp y\subseteq\supp h}} i^{|y|}(-1)^{b\cdot y} .
+\]
+If all correlations are nonnegative, coincident rays are identical vectors, since a Hermitian involution gives real expectation. With $r$ distinct rays the group average projector $E$ satisfies $\norm{Es}^2=|H_0|^{-1}\sum_h c(h)\ge1/r$, counting the stabilizing subgroup. The target is invariant; its projection into the orbit span is invariant too. This invariant part is generated by $Es$, since every orbit vector has the same average. Hence $P=|\ip{T^n}s|^2/\norm{Es}^2\le r f_T^n$.
+
+For $b=0$ or all ones the sign condition holds if dual weights are multiples of four. For example $C=\mathrm{RM}(1,m)^\perp$, $m\ge3$, has dual the evaluation vectors of affine binary functions, whose nonzero weights are $2^{m-1},2^m$. For an even-parity code the dual is zero and the all-ones word; the extra term occurs only for a full flip in the code, hence at even length, and can at worst cancel the identity term. This covers both $U_m,V_m$ seeds. The assertion is for the entire orbit under the chosen subgroup, not arbitrary subsets or arbitrary CSS seeds.
+
+\begin{proposition}[A bounded number of bases]\label{prop:bases}
+Any $r$ atoms that can be grouped into $k\ge1$ stabilizer bases have projection probability
+\[
+ P\le\min\{1,(2r)^{3^{k-1}}f_T^n\}. \tag{36}\label{eq:bases}
+\]
+\end{proposition}
+\begin{proof}
+Remove duplicates. If all cross-basis entries have modulus at most $1/(2r)$ then every absolute off-diagonal row sum is below $1/2$. The least eigenvalue is at least $1/2$ by inspecting a maximal coordinate of an eigenvector. This gives $P\le2r f_T^n$, including the single-basis case. Otherwise two bases have $2^d<(2r)^2$. Every vector of one has exactly $2^d$ nonzero entries in the other, by the overlap rule and Parseval. Expand one whole group into that other basis and remove repeats. The new span contains the old one, uses at most $r'\le4r^3$ columns and $k-1$ bases. Since $2r'\le(2r)^3$, induction proves \eqref{eq:bases}.
+\end{proof}
+This yields an exponential converse below $e_T/3^{k-1}$ for fixed $k$, for example $.00846\ldots$ for four bases. Letting $k$ grow as the number of terms destroys that uniform positive lower bound.
+
+\section{Unrestricted finite blocks by algebraic conjugation}\label{sec:unrestricted}
+\begin{theorem}[Small product ranks and projection gaps]\label{thm:small}
+Without any symmetry or orthogonality restriction,
+\[
+ \begin{gathered}
+ \chi(T^4)=4,\qquad 5\le\chi(T^5)\le\chi(T^6)\le6,\\
+ P_{4,3}\le1-\frac1{262144},\qquad P_{5,4}\le1-\frac1{62500000},\qquad
+ P_{6,4}\le1-\frac1{125000000} .
+ \end{gathered}\tag{37}\label{eq:small}
+\]
+\end{theorem}
+The upper constructions were given above; contracting a last site with $\bra0$ proves monotonicity in length. The point is to exclude three terms on four wires and four terms on five. We first force a minimal linear dependence in the even sector, then show that the associated odd sector cannot have the required Pauli expectations.
+
+\subsection{Conjugation and parity sectors}
+Scale every atom so its first nonzero coordinate is one. All entries are in $\Q(i)$ by the affine phase form. If their span contains $t=(\omega^{|x|})_x$, a solution for the coefficients exists over $\Q(\omega)$ by elimination. The automorphism $\omega\mapsto-\omega$ fixes $i$ and all columns (the polynomial $X^4+1$ is irreducible by shifting $X$ by one and applying the prime two criterion). Thus the span contains the odd-sign-reversed target too, and hence both $C_n,C_n^{\rm odd}$ separately.
+
+Let $k=\chi(C_n)$, equal to two for $n=4$ and three for $n=5$. Split the columns into even and odd projections $u_i,v_i$. Each projected matrix has rank at least $k$ since a basis of its columns consists of stabilizer multiples and spans its cat. Both matrices have nonzero kernels since some combination produces only the opposite cat. Under the hypothesis of at most $k+1$ columns there are therefore exactly $k+1$, both ranks equal $k$, and both kernels are one-dimensional. Neither family has a zero column: that would exhaust its kernel and produce the other cat from one stabilizer. Each original column thus has a stabilizer anticommuting with parity $Z^{\otimes n}$, since otherwise parity would be determined by maximality. This Pauli interchanges the two projections. Passing now to unit original columns and multiplying both projections by $\sqrt2$ gives unit vectors $u_i,v_i$ related by a Pauli in each pair.
+
+Take the unique relation among the $u_i$ up to scale and denote its support size by $s$. These $s$ vectors are minimally dependent: after deleting any one, the others are independent and span the same subspace. In particular their common signed stabilizer group, which fixes the entire span pointwise, is unchanged by a deletion. Write its rank as $n-D$. The same coefficients on the $v_i$ produce a nonzero multiple of the odd cat, so $k\le s\le k+1$.
+
+\subsection{The cat spectrum}
+For $n\ge4$ either cat has nullity $n-1$. The Clifford $D_1$ relates them, so inspect the normalized even cat. Paulis anticommuting with parity have zero expectation. For a commuting $P$ the expectation is the sum of the expectations of $P$ and $P Z^{\otimes n}$ on $T^n$, because parity has zero expectation there. Let $u$ be the flip mask of $P$; its weight is even. For $0<|u|<n$, at most one summand is nonzero: all sites outside $u$ must be identity rather than $Z$. The modulus is zero or $2^{-|u|/2}$. If $|u|=n$ it is at most $2^{1-n/2}$; at zero weight only identity and parity contribute. Thus no other check stabilizes the cat.
+
+For $n=5$, modulo parity, every nonidentity logical expectation has modulus $0,1/4$ or $1/2$. Modulus $1/2$ is equivalent to a representative with exactly two sites bearing $X$ or $Y$ and the other three bearing $I$, up to overall sign. We call this a \emph{labelled edge}. Conversely every such representative has modulus $1/2$ since only its own product expectation contributes. The signs of logical Pauli representatives will not affect this test.
+
+\subsection{Relations on two and three columns}
+For $s=2$ the two $u_i$ are collinear. Their Pauli translates $v_i$ have the same unsigned group, possibly with different signs, and share at least $n-1$ signed checks by taking the kernel of the sign difference. Their span cannot contain the odd cat.
+
+For $s=3$, any two of the $u_i$ span the full relation plane. Each nonzero off-diagonal Gram modulus must therefore be $K^D$ by the common group count. If $D\ge3$, each off-diagonal row sum in absolute value is at most $2K^3<1$, impossible for a singular Gram matrix. Thus $D\le2$, excluding four wires since then the entire even column span is this plane and must contain a cat of nullity three.
+
+On five wires a fourth column may lie outside the relation. The three $v_i$ in the relation are in definite sign sectors of the common group of the three $u_i$, because they are Pauli translates. With $b$ distinct sign strings their common checks lose at most $b-1$ ranks: intersect the kernels of the differences from the first character, using that character's signs. The odd cat has nullity four, so $4\le D+b-1$ forces $D=2,b=3$. If a pair in the relation is orthogonal, the third column must have nonzero overlap with both by minimality. The Gram determinant then forces $2K^{2D}=1$, hence $D=1$, contradicting $D=2$. Thus all three off-diagonal moduli are $1/2$. In a Gram kernel equation for a largest-modulus coefficient both other coefficients must have that same modulus for the triangle inequality to be tight. The $v_i$ occupy three mutually orthogonal sectors and have unit norms, so the odd cat would give probability $1/3$ to each sector. This is impossible: on the odd support its amplitudes, apart from one common phase and normalization, are Gaussian integers. A signed stabilizer projector is a sum of Pauli matrices divided by a power of two, so its expectation is a dyadic rational.
+
+\subsection{Four dependent columns on five wires}
+All four $u_i$ now participate. The common group includes parity and the span contains the even cat, so $D=4$. Consider a nonorthogonal pair at distance $i$ and its common code projector $\Pi$. The other pair has overlap modulus $g$. Its two squared projection norms into this code are at most $2^{i-4}$ by \eqref{eq:third}, since every triple spans the same space. The two pair planes intersect in a line by minimal dependence. Expand a unit vector of that line in the second pair, apply $\Pi$ and use the Gram minimum eigenvalue $1-g$ to obtain
+\[
+ 1\le\frac{2\cdot 2^{i-4}}{1-g} . \tag{38}\label{eq:intersect}
+\]
+Indeed the sum of absolute coefficients is at most $\sqrt{2/(1-g)}$. Since $g\le K$ there can be no edge at distance one.
+
+\lead{An edge of distance two must occur}
+Otherwise all nonzero moduli are at most $K^3$. At most one of the six moduli can be smaller than $K^3$, since two smaller ones give sum of squares at most $4/8+2/16<2/3$, but a rank-three Gram matrix of trace four has $\tr G^2\ge16/3$. At least two triangles then have all distances three. The phase calculation preceding the box estimates applies for any $D$: only the cutoff in \eqref{eq:tri} used $D\ge7$. Each such triangle has effective rank $9-2D=1$. Their triple products have real part $(K^3)^3/\sqrt2=1/32$. Either remaining triangle has real part at least $-K^6/4=-1/32$ if it has a weaker edge, and otherwise gives $1/32$. Thus the total triangle contribution to the determinant is nonnegative. In the permutation expansion double transpositions are nonnegative and the six four-cycles cost at most $K^{12}$ each. We obtain $\det G\ge1-6/8-6/64>0$, a contradiction.
+
+\lead{Equality fixes the geometry}
+At $i=2$, \eqref{eq:intersect} forces the opposite distance also to be two, with equality. If the intersection vector is $w=\alpha u_3+\beta u_4$, then
+\[
+ 1=\norm{\Pi w}\le (|\alpha|+|\beta|)/2\le\sqrt{(|\alpha|^2+|\beta|^2)/2}\le1 .
+\]
+Neither coefficient vanishes by minimal dependence. Thus both projected vectors are multiples of $w$ of norm $1/2$, so $w$ is itself a stabilizer. Reverse the pair roles to get the same conclusion for $u_1,u_2$. Decode the common parity; four logical wires remain. Each pair has two independent common checks there, all stabilizing $w$ and hence commuting. The two check spaces have trivial intersection, since a common label would have matching sign on $w$ and add a global check. Thus a Clifford makes them the first and last two $+Z$ checks, respectively, and $w=\ket{0000}$.
+
+Each pair now lives on one two-coordinate plane through the origin. Every column has origin amplitude of modulus $1/2$ (its projection into the opposite plane), so it has full support and equal moduli on its plane. Each pair span is generated by $w$ and one such column. The even cat lies in the sum of the pair spans. Consequently the probabilities on its two planes away from the origin are constant, say $a$ on the three nonzero points of the first and $b$ on those of the second. All other mass is at zero.
+
+\lead{A five-site obstruction}
+The three nonidentity $Z$ characters on each coordinate pair have expectation $1-4a$ or $1-4b$ since each is negative at two of the three nonzero points. Both expectations are at most $1/2$ and $3(a+b)\le1$, giving $1/8\le a,b\le5/24$. By the spectrum above, $a,b\in\{1/8,3/16\}$. The value $3/16$ is impossible: each probability is the squared overlap of the original even cat with a stabilizer, of the form $(A_0^2+B_0^2)/2^t$ with integers $A_0,B_0$, by the affine phase form. If three divides a sum of two squares it divides both numbers, by reduction modulo three, so its valuation must be even. Thus $a=b=1/8$. The two triples of single-side characters have expectations $1/2$ and every cross product has expectation $1-4a-4b=0$.
+
+Pull them back to five wires modulo $Z^{\otimes5}$. Each triple gives three labelled edges whose flip vectors add pairwise to the third, hence form a triangle: two distinct weight-two vectors with weight-two sum meet at exactly one vertex. Two triangles on five sites must share a vertex. At a shared vertex choose one incident edge from each triangle with different other endpoints. Choose representatives $P_1,P_2$ modulo $Z^{\otimes5}$ with $I$ outside their respective flip supports. Since the logical operators commute, and the representatives meet only at the shared site, the letters there agree. They cancel in $P_1P_2$; there are no outside $Z$ factors. Thus $P_1P_2$ is strictly a labelled edge up to overall sign and has expectation $\pm1/2$, contradicting the zero cross expectation. This excludes the last relation and proves the rank part of Theorem~\ref{thm:small}.
+
+\subsection{Uniform finite gaps}
+For $r$ independent columns scaled to first nonzero entry one, a target $t=(\omega^{|x|})_x$ outside their span gives a nonzero augmented minor $M$ of order $r+1$ in $\Z[\omega]$. Let $M'$ be obtained by $\omega\mapsto-\omega$. The four conjugates give a nonzero integer norm $|M|^2|M'|^2\ge1$ (equivalently the determinant of multiplication on the integral power basis). Hadamard's inequality gives $|M'|^2\le(r+1)^{r+1}$ by bounding each column norm. Subtract from $t$ its full-space projection on the columns before restricting to the minor; the determinant does not change. Its squared modulus is now at most $(r+1)^r 2^n(1-P)$ by the residual norm. Thus
+\[
+ 1-P\ge 2^{-n}(r+1)^{-2r-1} .
+\]
+Fewer independent columns give a stronger bound. Applying this to $(n,r)=(4,3),(5,4),(6,4)$ proves \eqref{eq:small}; the last two also apply at $r=3$. They need not be optimal and the decreasing gap does not give an asymptotic fixed-error exponent.
+
+\Needspace{8\baselineskip}
+\section{What is known about the exponents}\label{sec:literature}
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\node[panel] at (0,4.72) {(a)\quad Product rank, unrestricted};
+\node[panel] at (8.1,4.72) {(b)\quad Cat rank, common block};
+\draw[slate!30] (7.88,3.08)--(7.88,4.94);
+\foreach \x/\n/\r in {.65/1/2,1.86/2/2,3.07/3/3,4.28/4/4,5.59/5/{5\text{--}6},7/6/{5\text{--}6}}{
+ \node[blk,minimum width=10mm,minimum height=7mm] at (\x,3.99) {$\r$};
+ \node[below,text=slate] at (\x,3.56) {$T^{\n}$};}
+\node[ink] at (11.65,4.03) {$\chi_{[4]}(C_m)=3\chi(C_{m-4})$};
+\node[slate] at (11.65,3.36) {$m=7,8,9,10\quad\longmapsto\quad6,6,9,9$};
+\draw[slate!30] (0,2.93)--(15.34,2.93);
+\node[panel] at (0,2.53) {(c)\quad Exact exponent $\gamma_0(T)$: comparison of bounds};
+\draw[line width=1.2pt,slate!45] (.52,1.28)--(14.83,1.28);
+\draw[line width=4pt,sea!35] (.64,1.28)--(13.66,1.28);
+\draw[line width=4pt,sea] (2.82,1.28)--(13.66,1.28);
+\foreach \x in {.64,2.82,13.66}{\draw[ink,thick] (\x,1.08)--(\x,1.48);}
+\draw[ochre,thick] (14.40,1.08)--(14.40,1.48);
+\node[anchor=west,font=\footnotesize\sffamily] at (.46,.72) {$0.0034523$\quad from approximation};
+\node[anchor=west,font=\footnotesize\sffamily] at (2.61,1.88) {$0.0656$\quad exact lower bound};
+\node[anchor=east,font=\footnotesize\sffamily] at (13.88,1.88) {Bevins\quad $3/8=0.375$};
+\node[anchor=east,ochre,font=\footnotesize\sffamily] at (14.68,.72) {Six-cat construction\quad $\log_2(3)/4$};
+\end{tikzpicture}
+\caption{Rank bounds and their scope. (a) Ranges at five and six mean bounds, with the five-wire rank no larger than the six-wire rank. (b) The recursion is termwise, not an unrestricted equality. (c) The broad literature interval $[0.0034523,0.375]$ uses \cite{lu,bevins}; the darker segment uses the stronger exact-only lower bound \cite{liu}. The orange marker is the self-contained upper bound, not the best reported one.}\label{fig:ladder}
+\end{figure}
+The distinction in Figure~\ref{fig:ladder} matters for interpreting the finite results. The proof here gives $G\le\min\{e_T,\gamma_0(T)\}$ with $e_T=.228446696836\ldots$ and $\gamma_0(T)\le\log(3)/4$. The following numerical comparisons are \emph{external results}, not outputs of the certificates or assumptions in our theorems.
+
+\begin{itemize}
+\item Labib and Russo's work on magic-state orbits \cite{orbits} is separate from their planar tensor stability preprint \cite{planar}. The latter reports an approximate-rank lower exponent $.003403$. Lu and Ding \cite{lu} report $561/162500=.003452307692\ldots$ for approximation. The latter and the extent bound still differ by a factor of about $66.17$.
+\item Since exact rank dominates approximate rank, the latter lower bound and the upper bound of Samuel Bevins \cite{bevins} put the exact exponent in the conservative literature interval $[0.0034523,0.375]$, with upper endpoint $3/8$. The exact-only result of Liu and Zhou \cite{liu} reports the stronger lower endpoint $.0656$ (also a bound $1/384$); it does not lower-bound the approximate exponent by the same argument. These comparisons do not identify either exponent or decide strict separation.
+\end{itemize}
+In general, a lower bound $2^{cn-o(n)}$ at even one fixed error $0<\delta<1$ implies $G\ge c$ by Theorem~\ref{thm:var}, hence $P_{n,r}\le r2^{-cn}$ for \emph{every} finite block and every dictionary, without a prefactor, by \eqref{eq:sc}. This consequence is independent of the external method yielding $c$. Conversely the bounded-basis and common-symmetry estimates cannot substitute for an unrestricted lower exponent. In particular the self-contained part of this work does not supply a positive numerical lower bound on unrestricted $G$.
+
+\Needspace{9\baselineskip}
+\section{Preparing a seed and certifying the five-copy cost}\label{sec:seed}
+\subsection{Parity merging}
+For two copies of $A$ measure $ZZ$. Even parity occurs with probability $1/2$ and after CNOT decoding gives amplitude ratio $e^{i\pi/4}$, hence $T$. Odd parity gives $\ket+$. Repeating on disjoint pairs yields any rate $r<1/4$: keep $\lfloor rn\rfloor$ successes, discard excess, and fill shortages with free states. By concentration the shortage probability vanishes and the trace error is at most twice that probability. The rate statement uses a supremum, not concentration at the mean itself.
+
+In the restricted model of independent equatorial wires, pairwise $ZZ$ merges with decoding, sign reversals, integer $\pi/2$ shifts, feedback and discards, this yield is optimal. Measure phase indices in units of $\pi/8$ modulo four and assign values
+\[
+ (V(0),V(1),V(2),V(3))=(0,1/4,1,1/4) .
+\]
+Indices $i,j$ merge to $i+j$ or $i-j$ with equal probabilities, by the even and odd amplitude ratios. The mean output value is at most $V(i)+V(j)$: equality for two odd inputs or a zero input, strict decrease otherwise. Signs and shifts preserve value. Conditioned on past outcomes the residual wires remain a product, so iteration bounds the expected yield by $n/4$. For approximate output a branch with any incorrect wire has global fidelity bounded away from one by the discrete phase spacing. Vanishing error forces all-correct branches to have mass tending to one. This proves optimality for merge trees, not for general entangled protocols.
+
+\subsection{A coherent copy step}
+A data-to-ancilla CNOT with a fresh $T$ ancilla, followed by measuring the ancilla in $Z$ and applying $S$ to the data on outcome one, implements $\mathcal T=\diag(1,\omega)$ deterministically. The two Kraus operators before feedback are $\diag(1,\omega)/\sqrt2$ and $\diag(\omega,1)/\sqrt2$, so the corrected operators differ only by phase. Appending $S^\dagger$ instead gives the inverse after the same correction. Every occurrence of either rotation below consumes a real $T$ input.
+
+For a temporary logical AND \cite{and}, start a clean work wire with $H\ket0$, and at bits $x,y,z$ apply a phase $\omega$ raised to
+\[
+ z-(x\op z)-(y\op z)+(x\op y\op z)=4xyz-2xy .
+\]
+This uses four injections, computing the linear forms by CNOTs and uncomputing after each. The identity follows from $x\op y=x+y-2xy$ for bits. The work state is $(-i)^{xy}(\ket0+(-1)^{xy}\ket1)/\sqrt2$, so $H$ followed by $S$ leaves $\ket{xy}$ with no residual phase. After use, measure this wire in $X$ and on a minus outcome apply controlled-$Z$ to $x,y$ to cancel $(-1)^{xy}$. This erasure is coherent on the other wires.
+
+Take two plus inputs and a seed $A$. XOR the first two into the third, so that in final data coordinates $a,b,c$ the amplitude phase is $\exp[i(\pi/8)(a\op b\op c)]$. Use reversible linear coordinates $a,x=a\op b,y=a\op c$. The majority bit satisfies
+\[
+ M=a\op((a\op b)\wedge(a\op c)),\qquad a+b+c=(a\op b\op c)+2M .
+\]
+Compute the temporary AND $xy$, XOR $a$ into it, apply one further $\mathcal T$ injection, undo that XOR, erase the AND and restore data coordinates. The phase becomes $\exp[i(\pi/8)(a+b+c)]$ and the uniform amplitudes give exactly $A^3$. Thus one seed and five $T$ states give three copies, a net increase of two. Figure~\ref{fig:copy} shows both resource accounts.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize\sffamily]
+\node[panel] at (0,4.55) {(a)\quad Merge potential};
+\node[panel] at (4.87,4.55) {(b)\quad Coherent phase copy};
+\draw[slate!35] (4.59,.06)--(4.59,4.8);
+\node[blk] (a) at (.96,3.78) {$A:\,1/4$};\node[blk] (b) at (3.38,3.78) {$A:\,1/4$};
+\node[blk] (zz) at (2.17,2.68) {$ZZ$ and decode};
+\draw[flow] (a)--(zz);\draw[flow] (b)--(zz);
+\node[blk] (t) at (.86,1.37) {$T:\,1$};\node[blk] (p) at (3.48,1.37) {$\ket+:\,0$};
+\draw[flow] (zz)--node[left] {$1/2$} (t);\draw[flow] (zz)--node[right] {$1/2$} (p);
+\node[slate] at (2.17,.51) {Mean value $1/2$ per pair};
+\foreach \y/\l in {3.65/{\ket+},3.00/{\ket+},2.35/{A}}{
+ \node[anchor=east] at (5.5,\y) {$\l$};\draw[wire] (5.58,\y)--(13.72,\y);}
+\node[anchor=east] at (5.5,1.45) {$\ket0$};\draw[wire] (5.58,1.45)--(12.06,1.45);
+\foreach \y in {3.65,3.00,2.35}{\draw[flow] (13.7,\y)--(14.52,\y) node[right] {$A$};}
+\draw[blk] (5.92,2.06) rectangle (7.56,3.94);
+\node[align=center,ink] at (6.74,3.00) {Parity\\and basis\\change};
+\draw[blk] (8.04,1.15) rectangle (9.53,3.27);
+\node[align=center,ink] at (8.785,2.20) {Compute\\$xy$\\[3pt]$4\,T$};
+\draw[wire] (9.97,3.65)--(9.97,1.45) (11.25,3.65)--(11.25,1.45);
+\foreach \x in {9.97,11.25}{\fill[ink] (\x,3.65) circle (1.6pt);\draw[wire,fill=white] (\x,1.45) circle (.115);\draw[wire] (\x-.115,1.45)--(\x+.115,1.45) (\x,1.335)--(\x,1.565);}
+\node[blk] at (10.61,1.45) {$\mathcal T$};
+\node[ochre] at (10.61,.89) {$1\,T$};
+\node[blk] (mx) at (12.06,1.45) {$M_X$};
+\draw[ochre,densely dashed,line width=.8pt] (12.06,1.74)--(12.06,3.00);
+\foreach \y in {2.35,3.00}{\fill[ochre] (12.06,\y) circle (2pt);}
+\node[ochre,anchor=south] at (12.06,3.11) {CZ};
+\draw[blk] (12.72,2.06) rectangle (13.96,3.94);
+\node[align=center,ink] at (13.34,3.00) {Undo\\basis};
+\node[slate] at (10.03,.29) {Five injection bits and one erasure bit $\longrightarrow$ 64 branches};
+\end{tikzpicture}
+\caption{The parity tree and the five-$T$ isometry. In (b) the middle data lines hold $x=a\op b$ and $y=a\op c$. Each charged rotation includes measurement and feedback. The dashed connection is the final classical correction. The output retains a seed for further rounds, but no external seed is used in the asymptotic protocol.}\label{fig:copy}
+\end{figure}
+
+\subsection{Paying for the first seed}
+We need density, not a quantitative synthesis theorem. Up to global phase $\mathcal T$ and its Hadamard conjugate give $R_Z(\pi/4)$ and $R_X(\pi/4)$. Their product $U$ in $SU(2)$ has trace $2\cos^2(\pi/8)=1+1/\sqrt2$, not an algebraic integer: its monic minimal polynomial is $x^2-2x+1/2$. If its eigenvalues were roots of unity their sum would be integral. Thus the angle is irrational relative to a full turn. Positive powers are dense in the rotation circle, since the pigeonhole principle produces arbitrarily small nonzero steps modulo one turn by differences of multiples, and iterating each step fills a mesh of that size.
+
+The closed semigroup of available rotations is a group: for any element, a subsequence of positive powers approaches the identity by compactness (take positive differences of nearby powers), so the preceding powers approach its inverse. The product axis has both transverse and longitudinal components, as follows by multiplying $(\cos(\pi/8)I-i\sin(\pi/8)Z)$ and its $X$ counterpart. Conjugation by $R_Z(\pi/4)$ gives a nonparallel axis and a second circle. Rotating the second axis about the first through a quarter-turn supplies a third independent direction. The product map of small rotations about these three axes has full-rank differential at the identity, so contains an open neighborhood by the inverse function theorem. An open subgroup in connected $SU(2)$ is all of it (its other cosets would be open too, and $SU(2)$ is a unit three-sphere). This proves density.
+
+Choose the best seed approximation $\rho_n$ from $\ket+$ within word length $\lfloor\sqrt n\rfloor$ in the finite generating set, hence within that many paid injections. Its trace error tends to zero by density. Use the remaining budget for $k=\lfloor(n-\lfloor\sqrt n\rfloor)/5\rfloor$ rounds of copying, keeping one output for the next round. The ideal number of outputs is $2k+1$. Including feedback and final truncation, the whole procedure after synthesis is one channel $\mathcal E_n(\rho)=\Phi_n(\rho\otimes T^{5k})$. Thus
+\[
+ \norm{\mathcal E_n(\rho_n)-\mathcal E_n(A)}_1\le\norm{\rho_n-A}_1\longrightarrow0 .
+\]
+There is no factor of $k$, even if the reused wire becomes entangled with earlier outputs. Every rate below $2/5$ is achieved without borrowing or returning any magic. Together with parity merging and the two upper bounds this proves \eqref{eq:both}.
+
+\subsection{Excluding a fourth-copy shortcut}
+\begin{theorem}[Single-seed cost]\label{thm:seed}
+Starting with one exact $A$, producing three exact copies requires exactly five $T$ states under the allowed operations. Even with a nonzero heralded success branch,
+\[
+ A\otimes T^4\ \not\longrightarrow\ A^3 .
+\]
+\end{theorem}
+\begin{proof}
+The upper bound is the copy step. In a success event with pure output every positive-probability refined branch has that ray, by positivity on its orthogonal complement. Since $A^3$ has nullity three, the normal form in Lemma~\ref{lem:branch} forces $k_i=3$. Thus a hypothetical successful branch projects the five input wires onto two independent commuting signed checks and Clifford-decodes the resulting code. We need only a necessary condition on logical Pauli expectations, not a classification by the Pauli spectrum.
+
+Use the positive standard representative $P_v$ from Section~\ref{sec:code}. For commuting labels $v,w$ the sign $\sigma(v,w)$ in $P_vP_w=\sigma(v,w)P_{v+w}$ is
+\[
+ i^{|x_v\wedge z_v|+|x_w\wedge z_w|-|x_{v+w}\wedge z_{v+w}|+2z_v\cdot x_w} ,
+\]
+by moving $Z^{z_v}$ past $X^{x_w}$. Take checks $a,b$ with outcomes $r,s\in\{1,-1\}$ and put $c=a+b$, $h=rs\sigma(a,b)$. On the input define $E_v=32\langle P_v\rangle$ and $D=32+rE_a+sE_b+hE_c$. The projection probability is $D/128$ before any branch scalar. For $v$ commuting with both checks and outside their span, the action on the code is a nonidentity logical Pauli up to sign: in decoded coordinates a commuting operator acts by $I,Z$ on the checked sites, and only a check product is trivial on the rest. With $x=\cos(\pi/8)$, $y=\sin(\pi/8)$, expanding the projector therefore requires
+\[
+ \frac{E_v+r\sigma(v,a)E_{v+a}+s\sigma(v,b)E_{v+b}+h\sigma(v,c)E_{v+c}}{D}
+ \in\{0\}\cup\{\pm x^j y^k: j,k\ge0,\ 1\le j+k\le3\}. \tag{39}\label{eq:block}
+\]
+Here $j,k$ are integers; a $Z$ on any target site gives zero. Taking representatives modulo the checks suffices since the allowed set is sign symmetric.
+
+\lead{Exhaustive cyclotomic certificate}
+The following finite loops constitute the exclusion; \code{blockers} implements them with ordinary integers.
+\begin{enumerate}
+\item Encode the local symbols $I,X,Z,Y$ as $0,1,2,3$, i.e.\ $x+2z$. On each $T$ independently the Clifford $D_1$ of the cat construction (acting on that site) fixes $T$ and swaps $X,Y$, negating $Z$. Absorb any signs into the enumerated outcomes. Of the 16 ordered local pairs of generator symbols retain the lexicographically smaller of each orbit under simultaneous interchange of symbols 1 and 3. This gives ten possibilities, since four pairs are fixed. The four $T$ wires can be permuted, so enumerate size-four multisets of the ten possibilities, with all 16 ordered local pairs on the seed. Pack low five bits for $x$ and high five for $z$, with seed at bit zero of each half. Keep $a,b,a+b$ all nonzero and $[a,b]=0$. Try four sign choices. This yields $22\,736$ signed representatives; uniqueness of orbit representatives under further symmetries is unnecessary.
+\item Let $p=998244353$, $z=3^{(p-1)/16}\bmod p$. Trial division through $\lfloor\sqrt p\rfloor$ and $z^8=-1\bmod p$ certify a prime field and order 16. Reduce $\zeta=e^{i\pi/8}$ to $z$, $i$ to $z^4$. This is a ring map on $\Z[\zeta]$ because $\Phi_{16}(X)=X^8+1$ (irreducible by shifting and the prime two criterion). Each site's doubled expectation table is
+\[
+ (2,\ z^d+z^{-d},\ 0,\ (z^d-z^{-d})(-z^4)),\qquad d=1\ \text{on the seed},\quad d=2\ \text{on }T .
+\]
+Multiply the five entries for $E_v$. For the target set use the $d=1$ entries divided by two, giving 19 distinct residues including zero. The divisor $D$ is an algebraic integer in the real subfield, of degree at most four: complex conjugation pairs the eight embeddings. Each conjugate has modulus at most 128 since the doubled entries are sums or differences of unit phases. If $D\ne0$ reduced to zero, its real-field norm would be a nonzero integer divisible by $p$ (one factor is zero under the ring map). But $128^4<p$. Thus the three zero denominators encountered are genuine zero-probability cases; all others are invertible.
+\item For each live representative run $1\le v<1024$ in increasing order. Keep the commuting labels with $v=\min(v,v\op a,v\op b,v\op c)$, where $\op$ is bitwise XOR. These represent the nonzero logical cosets exactly once. Remove a candidate at the first failure of \eqref{eq:block} modulo $p$. Of the $22\,733$ nonzero cases none survives. A true equality over the cyclotomic numbers with these denominators would survive reduction; coincidences of unequal residues could only weaken the exclusion.
+\end{enumerate}
+This eliminates all positive branches. A protocol with fewer inputs could discard the excess, so the lower bound follows for those as well.
+\end{proof}
+The theorem concerns one exact seed and three exact outputs. It does not prove optimality for many seeds, joint rounds, recycling schemes or approximate synthesis.
+
+\subsection{Testing the actual noisy-seed channel}
+The function \code{injected} propagates unnormalized amplitudes on the three data wires and one work wire. At each of the five paid rotations it tensors a fresh $T$, performs the injection CNOT, contracts both possible measurement values, applies the conditional $S$ and, for negative exponents, $S^\dagger$, and uncomputes the linear form. The work wire is finally measured in $X$ with the controlled-$Z$ correction. The first two plus inputs may exchange names: $b\op((a\op b)\wedge(b\op c))$ equals $a\op((a\op b)\wedge(a\op c))$ since both are majority. The five measurement bits and erasure bit give 64 Kraus branches, not a simulation of the ideal diagonal phase alone.
+
+For the two seed basis kets the program checks orthogonal columns of squared norm $1/64$ per branch, and equality of branch maps up to a common phase on both columns. These properties also follow from the corrected injection operators and the erasure amplitudes above. The ideal seed gives $A^3$ with total fidelity one. For the mixed seed
+\[
+ \rho=.977\,\proj{\theta_{\pi/8+.013}}+.023\,\proj1
+\]
+it sums the two weighted ensembles of all unnormalized branches and checks output trace one. The error against the ideal is a traceless Hermitian difference of rank at most two at both ends by the common isometry, so $\norm\Delta_1=\sqrt{2\tr\Delta^2}$ from the two opposite eigenvalues. The initial norm lies between $.02$ and $.06$ and agrees with the final norm to within $10^{-12}$. A separate coherent perturbation is reused three times by applying the common isometry to the retained wire while keeping all correlations. Omitting injection or erasure feedback fails the ideal-output test. These tests are numerical consistency checks; the all-round guarantee is trace contraction.
+
+\section{Consequences and open questions}\label{sec:outlook}
+The obstruction to reversibility has two levels. An extra output forces a detectable code check, while producing almost as many outputs as inputs requires a large Clifford overlap. In the latter comparison the absolute Pauli data alone would miss chirality. The low-rank conclusion for the label transformation restores enough phase information to separate reflections. The constants for that separation are lower bounds on the loss, not a formula for the optimal rate. Better two-way protocols for $A,T$ are not excluded by the single-seed cost.
+
+For rank, the variational formula reduces a strict improvement over extent to a finite witness. It must use at least four independent atoms and pass the deletion test of Section~\ref{sec:two}. A search for small cat improvements must allow common permutation symmetry to break, even though the target itself is symmetric. The exact unrestricted values of $\chi(C_8),\chi(C_{10})$ are not obtained here. Neither $\gamma_0(T)$ nor $\ga(T)$ is determined, and their equality or separation remains open.
+
+\clearpage
+\appendix
+\section{Reproduction and arithmetic guarantees}\label{app:checks}
+Run \code{python3 -B verify.py} with Python 3.10 or later. The program is serial, uses the standard library only, and has no random inputs. Its last line is \code{PASS} only after all checks succeed. It runs 324 checks, including 68 tests rejecting intentionally incorrect alternatives. The mathematical roles of the calculations are distinct:
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}\toprule
+Routine & Arithmetic & Finite assertion\\\midrule
+\code{exact\_three} & Gaussian integers, $\Z[\sqrt2]$ & $1080$ rays, $582\,660$ pairs, four ties\\
+\code{triple\_bins} & Rational, outward radicals & $2624+971+881$ boxes below $2.97$\\
+\code{sym\_search} & Integer elimination & Maxima in the 18-ray dictionary\\
+\code{quantitative} & Fixed-point intervals & Directed inequalities in \eqref{eq:tf}--\eqref{eq:edge}, \eqref{eq:qtest}--\eqref{eq:physical}\\
+\code{blockers} & Cyclotomic reduction & Three null cases, no positive survivors\\
+\code{actual\_channel} & Complex amplitudes & 64 branches, mixed and coherent tests\\\bottomrule
+\end{tabular*}
+\end{center}
+
+\lead{Directed arithmetic}
+The real inequalities in \code{quantitative} use endpoints in $10^{-45}\Z$ with integers storing the numerators. Rational inputs round down and up. Add endpointwise, negate by reversing endpoints, and for products take the minimum and maximum of all four products, flooring and ceiling after rescaling. For a positive interval use the reciprocal in reversed order with outward division. For square roots of an endpoint $a/10^{45}$ use the integer square root of $a10^{45}$ at the lower end and add one unit at the upper end. Comparisons require strict separation of endpoints. For a logarithm, remove powers of two until the residual argument $x$ gives $|t|<.34$ for $t=(x-1)/(x+1)$, checking this condition. Integrating the geometric series gives
+\[
+ \ln x=2\sum_{j=0}^{59}\frac{t^{2j+1}}{2j+1}+R,\qquad
+ |R|\le\frac{2(.34)^{121}}{1-.34^2}<10^{-45} .
+\]
+Widen the interval by one unit each way, divide by the analogously enclosed $\ln2$ and restore the binary shift. This controls the small chiral gap and the tangent bound even when printed decimal expansions would be insufficient. The $10^{-10}$ radical grid of Section~\ref{sec:boxes} is a separate, purely rational computation.
+
+\lead{Algebraic facts}
+The prime two argument used in the finite proofs is elementary. For $d=4,8$, $(1+X)^d+1$ reduces to $X^d$ modulo two but has constant coefficient two. A proper monic factorization over the integers would have both factors reducing to powers of $X$ of positive degree, forcing the constant coefficient to be divisible by four. Clearing denominators gives the same test over the rationals: products of primitive integer polynomials are primitive, as reduction modulo each prime shows. For the integrality arguments, a ring generated by finitely many algebraic integers is a finite $\Z$-module, by reducing each generator's powers with its monic equation. Multiplication on a generating list gives an integer matrix whose monic characteristic polynomial annihilates the multiplier, proving closure under sums and products. A rational root of a monic integer polynomial is integral by clearing denominators. In particular a conjugation-invariant product of algebraic integers in a splitting field is an integer, as used in the norm tests.
+
+\lead{Audit boundaries}
+Small-state tests independently generate stabilizer rays on up to three wires, check product witnesses and distinct-site pivots on the 513 nonzero isotropic subspaces at length three, and exercise adaptive measurement, rank identities, Fourier convolution, sign sectors and phase corrections. Floating-point grid checks and small circuit examples do not certify a universal inequality. The finite proof loops are specified in the text, including the precise conditions for pruning entire families; no unbounded search is used to conclude a lower bound. The external comparisons in Section~\ref{sec:literature} are not recomputed.
+
+\lead{Typesetting and integrity}
+With a fixed TeX installation, build from a clean directory by running \code{pdflatex main.tex}, \code{bibtex main}, then \code{pdflatex main.tex} twice more, repeating the last step if the contents move. The PDF has no varying date or trailer identifier. The accompanying \code{SHA256SUMS} covers the source, bibliography database, program and PDF; verify with \code{shasum -a 256 -c SHA256SUMS}.
+
+\clearpage
+\begingroup
+\def\markboth#1#2{}
+\small
+\let\originalbibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\originalbibliography{#1}\itemsep 0.5pt\relax\parsep 0pt\relax}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{unsrt}
+\bibliography{citation}
+\endgroup
+\end{document}
