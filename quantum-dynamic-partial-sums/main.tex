@@ -1,0 +1,711 @@
+\documentclass[a4paper,11pt]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+% Leave page streams readable; compress font resources at finalization.
+\pdfcompresslevel=0
+\pdfobjcompresslevel=0
+\AddToHook{enddocument/afterlastpage}{\global\pdfcompresslevel=6}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[width=155mm,height=234mm,headheight=24pt,headsep=12pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{titlesec,fancyhdr,caption,needspace}
+\definecolor{ink}{HTML}{172F49}
+\definecolor{sea}{HTML}{006F70}
+\definecolor{blue}{HTML}{2D5F99}
+\definecolor{gold}{HTML}{AF4C1D}
+\definecolor{slate}{HTML}{526378}
+\definecolor{mist}{HTML}{EDF1F6}
+\definecolor{aqua}{HTML}{D6F0EA}
+\definecolor{sand}{HTML}{FBE6CD}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=blue,urlcolor=blue,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true,
+  pdftitle={Optimal lower bounds for dynamic partial sums in quantum memory},
+  pdfsubject={Entangled cells, controlled swaps and chronological information transfer}]{hyperref}
+\newcommand{\arxivLink}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:#1}}}
+\newcommand{\doiLink}[1]{{\urlstyle{same}\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}QUANTUM DYNAMIC PARTIAL SUMS}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}\nouppercase{\rightmark}}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Entangled memory\enspace /\enspace Controlled swaps}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate!55}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\sectionmark}[1]{\markboth{}{\thesection\enspace /\enspace #1}}
+\renewcommand{\subsectionmark}[1]{}
+\fancypagestyle{opening}{\fancyhf{}\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{sea}\thesection}{0.72em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\color{sea}\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 1pt}{3pt}
+\captionsetup{font=small,labelfont={sf,bf,color=sea},labelsep=quad,skip=6pt,hypcap=false,
+  justification=raggedright,singlelinecheck=false}
+\tikzset{chart/.style={font=\sffamily\small,text=ink,>=Stealth},
+  wire/.style={draw=slate,line width=.75pt},edge/.style={draw=sea,line width=.95pt,-{Stealth[length=2mm]}}}
+\newenvironment{plate}{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\linespread{1.075}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus .5pt minus .4pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\result}[2]{\par\needspace{4\baselineskip}\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\enspace {\bfseries\color{ink}#2.}\enspace\ignorespaces}
+\newcommand{\lead}[1]{\par\noindent{\bfseries\color{ink}#1.}\enspace\ignorespaces}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z_{2^w}}
+\newcommand{\DQ}{\mathcal D_Q(N,S,w)}
+\newcommand{\Swap}{\mathsf{SWAP}}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Allowed}{\operatorname{Allowed}}
+\newcommand{\outtag}{\mathsf{out}}
+\newcommand{\intag}{\mathsf{in}}
+\newcommand{\refreg}{R_{\mathrm{ref}}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cost}{\mathsf{cost}}
+\newcommand{\hit}{\mathsf{hit}}
+\newcommand{\doctitle}[1]{{\sffamily\bfseries\color{ink}\fontsize{26}{29}\selectfont #1\par}}
+
+\begin{document}
+% Keep the same operator slots in the three embedded font subsets.
+\begingroup
+  \font\auxletters=txmiaX
+  \font\auxsymbols=ntxsym
+  \def\includeops#1{\pdfincludechars#1{+-*/=}}
+  \includeops\font\includeops\auxletters\includeops\auxsymbols
+\endgroup
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\thispagestyle{opening}
+\pdfbookmark[0]{Quantum dynamic partial sums}{front}
+{\color{sea}\rule{10mm}{2pt}\hspace{3mm}\sffamily\small\bfseries DATA STRUCTURES\quad /\quad QUANTUM INFORMATION\par}
+\vspace{8pt}
+\doctitle{Optimal lower bounds for dynamic\\partial sums in quantum memory}
+\vspace{3pt}
+{\large\color{slate}A controlled-swap model with entanglement across all cells\par}
+\vspace{8pt}
+{\color{sea}\hrule height .8pt}
+\vspace{6pt}
+{\small
+\textsf{\textbf{\color{sea}Abstract.}}\enspace
+An update adds a word at one position. A query returns the sum through a given position, modulo $2^w$. With $S=\mathrm{poly}(N)$ cells of $w=\Theta(\log N)$ qubits, we prove the unconditional lower bound $t_u+t_q=\Omega(\log N)$, matching a reversible tree in linear space. Addresses may be coherent and the persistent memory arbitrarily entangled or mixed. The bound holds for amortized cost and marginal error $1/3$, without a query restoration hypothesis. With a probe cap below a constant fraction of the logarithmic scale per pair, even answering half of a hard sequence correctly has exponentially small probability.
+
+The proof groups amplitudes by successive visits to a cell, then bounds the probability of guessing fresh inputs in disjoint time intervals. It never measures the address history. For one-bit $\F$ prefix parity, the matching quantum lower bound at $\Theta(\log N/\log\log N)$ remains open, as do the dynamic Multiphase/OMv lower-bound questions. Equation~\eqref{eq:budget} explains the obstruction: $O(m+K)$ bits of overhead compete with at most $K$ answer bits for $m$ probes and $K$ Boolean queries.\par}
+\vspace{4pt}
+{\color{slate!45}\hrule}
+\section{Introduction}
+A classical probe has an address one can write down. A quantum probe can exchange a working word with many different cells in superposition. Writing down its address can change the very answer whose probability we wish to bound. Even deciding which cells carried information from yesterday's updates to today's queries requires care.
+
+We instead expand the final state as a sum. In one summand, consecutive uses of an address do define edges in time. A short record specifies just enough about those edges to select a useful depth of a binary tree. We reconstruct the \emph{sum} for each record by local contractions. At the selected depth only a few complete cells must change hands, even though the unmodified algorithm may use every cell coherently.
+
+\lead{Where the logarithm comes from}
+On the hard sequence the later half of each dyadic time interval asks about the earlier half. At one of $h$ depths the record forces only $O(m/h)$ handovers, yet the later halves together still ask for $\Omega(K)$ answers. We charge the cost of describing the record once to that entire depth. Applying a separate communication bound to just one short interval would not cover this cost.
+
+\lead{Scope}
+The word size limits the message in a handover and supplies fresh uncertainty in each required answer. For parity only the first role remains: in~\eqref{eq:budget} the overhead is $O(m+K)$ bits but the answers supply at most $K$ bits. Both a quantum lower bound matching $\Theta(\log N/\log\log N)$ for one-bit prefix parity and superconstant lower bounds for dynamic Multiphase/OMv remain open here. We make no claim of priority.
+\vfill
+{\small\sffamily\color{slate}\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lll@{}}
+\hyperref[sec:model]{Model and results}\quad\pageref{sec:model}&\hyperref[sec:input]{Hard inputs}\quad\pageref{sec:input}&\hyperref[sec:record]{Amplitude records}\quad\pageref{sec:record}&\hyperref[sec:product]{Product bound}\quad\pageref{sec:product}
+\end{tabular*}\par}
+
+\clearpage
+\section{Memory, probes and correctness}\label{sec:model}
+All logarithms are binary. An array $z\in G^N$ starts at zero, where $G$ is a finite abelian group written additively. On classical arguments the operations are
+\[
+ \mathsf{add}(i,x):\ z_i\gets z_i+x,\qquad
+ \mathsf{sum}(i):\ \text{return }\sum_{j=1}^{i}z_j .
+\]
+The main case is $G=\Z$ with arbitrary $w$-bit increments. With $G=\F$ the output is one parity bit, even when a physical cell holds many qubits.
+
+\subsection{The model}
+In $\DQ$ the only persistent storage of the data structure is
+$M=M_1\cdots M_S$, with $M_i\cong\mathbb C^{2^w}$. Its joint state may have any correlations, including entanglement across all cells. Initialization, including any instance-specific preprocessing, is independent of future online inputs. A probe acts on an address $A$, a $w$-qubit working word $W$ and the memory by
+\[
+ U=\sum_{i=1}^{S}\ket{i}\bra{i}_A\otimes\Swap_{W,M_i},
+ \qquad U^\dagger=U,\qquad U^2=I.
+\]
+These identities hold blockwise, also with an arbitrary spectator system. A swap moves the old cell contents into $W$ and moves the old $W$ into the cell. It neither clones a state nor supplies a read-only exclusive-or oracle.
+
+Each call has free local computation, unlimited fresh workspace, its call index and its command. No private workspace, clock carrying past costs or answer log passes to the next call. The caller may select commands adaptively but supplies no other side channel. Free persistent storage could simply hold the array.
+
+\subsection{Error and cost}
+The usual requirement throughout polynomial-length sequences is a clean update and a query with worst-case error at most $1/3$ and restoration fidelity at least $1-1/\mathrm{poly}(N)$. We use $F(\rho,\sigma)=\norm{\sqrt\rho\sqrt\sigma}_1^2$. The lower bound needs only marginal correctness on fixed-position sequences. Outputs and garbage may be sealed forever; no restoration is needed if subsequent answers remain accurate.
+
+A coherent probe costs one slot even with an identity branch at an extra address $\bot$. For classical stopping decisions count the slots actually executed. Under caps $t_u,t_q$ for updates and queries, $K$ pairs cost at most $K(t_u+t_q)$. We also treat expected amortized cost.
+
+\result{Proposition Z}{Zero probes are insufficient}
+For $N,w\ge1$, both worst-case caps must be at least one for either sum problem. This also holds for point updates to a Boolean vector and row queries of its Boolean product with a fixed nonzero matrix.
+\begin{proof}
+Use two different updates at the same position followed by the same query, making its correct answers distinct. For a matrix use a nonzero entry and set all other vector coordinates to zero. With no update probe the two memory marginals coincide. With no query probe the response ignores memory. In either case one distribution would give each of two distinct answers mass at least $2/3$.
+\end{proof}
+
+\clearpage
+\section{Main results and finite parameters}\label{sec:results}
+\result{Theorem T}{Optimal word-sum bound}
+Let $w=\Theta(\log N)$ and $S\le N^k$ for a fixed $k$. In $\DQ$, online dynamic partial sums in $\Z$ with marginal error at most $1/3$ require
+\[
+ \boxed{\quad t_u+t_q=\Omega(\log N),\qquad
+                    \max\{t_u,t_q\}=\Omega(\log N).\quad}
+\]
+The lower bound holds even for expected amortized cost. It requires neither product-state cells nor restoration after a query. The matching upper bound uses linear space (Proposition U). The lower bound also applies to point assignments because every hard-sequence position is updated just once, starting at zero.
+
+\subsection{A finite inequality}
+Let $h\ge16$ be an integer and $K=2^h\le N$. We use $K$ pairs, each an update followed by a query. Increments are independent and uniform on a fixed set of $2^\delta$ distinct group elements. Define
+\[
+ r=\ceil{\log h},\qquad a=\ceil{\log S},\qquad
+ b=\ceil{\log\bigl(1+K+2K(r+1)\bigr)},\qquad B=a+w+b .
+\]
+Here $a$ pays for an address guess, $w$ for a data word and $b$ for an auxiliary tag used only in the proof. Write $m$ for a deterministic total probe budget, and $\tau=m/K$ for the budget per pair. Marginal correctness and the total budget imply
+\begin{equation}\label{eq:finite}
+ \boxed{\displaystyle \left(40+\frac{16B}{h}\right)\tau
+ \ \ge\ \frac{\delta}{16}-1-\frac{2\log h+\log 3}{K}.}
+\end{equation}
+One may take $\tau=t_u+t_q$ for per-operation bounds. For word sums $\delta=w$; for parity $\delta=1$, regardless of $w$. Expected budgets are handled by a tail argument, not by putting an expectation inside an exponential.
+
+\result{Theorem T\boldmath$^+$}{Strong error amplification}
+On the distribution of Section~\ref{sec:input}, let $\hit$ count correct answers and let $\cost$ count probes. No correctness guarantee is needed. If $\delta\ge64$ and $(40+16B/h)m/K\le\delta/32$, then
+\[
+ \Pr\{\hit\ge K/2,\ \cost\le m\}\ \le\ h^2\,2^{-K\delta/64}.
+\]
+In particular a capped algorithm below this threshold has exponentially small probability of getting even half the answers right. This is a statement about one execution, not about independent repetitions.
+
+\subsection{Proof guide}
+\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}p{113mm}@{}}
+\toprule
+\textbf{Step}&\textbf{What must be controlled}\\\midrule
+D and B1 & Fresh answer uncertainty and the cost of communicating with prior entanglement.\\
+A1 & The number of amplitude classes needed to find a light depth with many required answers.\\
+A2 and A3 & Exact reconstruction without address logs, and locality of both branches of the simulation.\\
+B2 & A product over time, despite reuse of a single unknown memory.\\
+T and T$^+$ & Summing coherent terms before squaring and accounting for all classical schedules.\\\bottomrule
+\end{tabular*}
+
+\clearpage
+\normalsize
+\section{Fresh information in a right half}\label{sec:input}
+Number the $K$ leaves in time order by $h$-bit strings $t=0,\ldots,K-1$. Let $\rev_h$ reverse all $h$ bits, including leading zeros. At leaf $t$ perform
+\[
+ i_t=1+\rev_h(t),\qquad \mathsf{add}(i_t,X_t),\qquad \mathsf{sum}(i_t).
+\]
+Only the positions are fixed in advance. The two operations at a leaf are separate calls. In the complete binary time tree a node $v$ specifies a prefix of the time string; the next bit splits its leaves into an earlier half $L_v$ and a later half $R_v$.
+
+\begin{plate}
+\begin{tikzpicture}[chart,x=1cm,y=1cm]
+ \node[font=\sffamily\bfseries\small] (root) at (8.25,5.08) {time node $v$};
+ \node[fill=aqua,text=sea,rounded corners=2pt,minimum width=5.9cm,minimum height=6mm] (l) at (5.15,4.23) {$L_v$\quad earlier half};
+ \node[fill=sand,text=gold,rounded corners=2pt,minimum width=5.9cm,minimum height=6mm] (r) at (11.35,4.23) {$R_v$\quad later half};
+ \draw[wire] (root.south) -- (l.north) (root.south) -- (r.north);
+ \node[anchor=west] at (0,3.41) {time $t$};
+ \node[anchor=west] at (0,2.76) {index $i_t$};
+ \foreach \j/\val in {0/1,1/5,2/3,3/7,4/2,5/6,6/4,7/8}{
+   \pgfmathsetmacro{\xx}{2.825+1.55*\j}
+   \ifnum\j<4 \def\tone{sea}\else\def\tone{gold}\fi
+   \draw[\tone!30] (\xx-.67,3.09) -- (\xx+.67,3.09);
+   \node[text=slate] at (\xx,3.41) {\j};
+   \node[text=\tone,font=\sffamily\bfseries] at (\xx,2.76) {\val};
+ }
+ \draw[wire,->] (2.2,2.06) -- (14.3,2.06) node[midway,fill=white,inner xsep=9pt] {sort by array index};
+ \node[anchor=west] at (0,1.30) {index};
+ \node[anchor=west] at (0,.62) {origin};
+ \foreach \j/\val/\side/\idx in {0/1/L/1,1/2/R/1,2/3/L/2,3/4/R/2,4/5/L/3,5/6/R/3,6/7/L/4,7/8/R/4}{
+   \pgfmathsetmacro{\xx}{2.825+1.55*\j}
+   \ifodd\j \def\tone{gold}\def\bg{sand}\else\def\tone{sea}\def\bg{aqua}\fi
+   \fill[\bg,rounded corners=2pt] (\xx-.68,.31) rectangle (\xx+.68,1.63);
+   \node[text=\tone,font=\sffamily\bfseries] at (\xx,1.30) {\val};
+   \node[text=\tone] at (\xx,.62) {$\side_{\idx}$};
+ }
+\end{tikzpicture}
+\captionof{figure}{Bit reversal for $h=3$ at the root. Each right position has one more left position before it than its predecessor does. The same alternation occurs inside every time node.}\label{fig:time}
+\end{plate}
+
+\result{Lemma D}{A point-mass bound}
+Fix an internal time node $v$, all earlier inputs and all inputs in its right half $R_v$. For any specified $s$ queries in $R_v$, the probability of any proposed vector of their correct answers, over the fresh left inputs in $L_v$, is at most $2^{-\delta s}$.
+\begin{proof}
+A node at depth $d$ fixes a prefix of $d$ time bits. Write the remaining bits as one side bit followed by a suffix. In index order we compare the reversed suffix first, the side bit second and the common reversed prefix last. Each suffix therefore contributes one left position and then one right position, as in Figure~\ref{fig:time}.
+
+Number the left increments $X^L_j$ and the right queries separately in increasing index order. The $j$th right answer has the form
+\[
+ c_j+X^L_1+\cdots+X^L_j .
+\]
+All left updates have occurred. The constant $c_j$ sums the known increments inside the prefix: those from earlier nodes and the right updates already performed at query time. In particular we need not run the queries in sorted order.
+
+Process the selected indices in increasing order. Reveal each newly included block of left inputs except its last element. The proposed answer fixes at most one value for that still independent element, at conditional cost at most $2^{-\delta}$. Reveal it and continue. Multiplying proves the assertion, without requiring the support of the increments to be a subgroup.
+\end{proof}
+
+\lead{Example}
+In the figure, retain just the queries at positions 4 and 8. After subtracting the known parts, the first answer gives the sum of the updates at 1 and 3. Subtract it from the second to obtain the sum at 5 and 7. These depend on disjoint random increments, even though the original prefixes overlap. When the support is all of $G$, each difference is uniform and the bound is attained.
+
+\clearpage
+\section{Guessing with prior entanglement}\label{sec:guess}
+Suppose Alice knows a classical input $X$. Bob must guess $f(X)$, not necessarily the input itself. His initial marginal is independent of $X$. The parties may share arbitrary entanglement, apply local channels and exchange messages with a fixed schedule and fixed register dimensions. There is no free communication via message timing, stopping or success flags.
+
+\result{Lemma B1}{Forward communication}
+If the total Alice-to-Bob communication is $c$ qubits, then, regardless of the reverse communication,
+\begin{equation}\label{eq:guess}
+ \Pr\{\text{Bob guesses } f(X)\}\ \le\ 2^{2c}\max_y\Pr\{f(X)=y\} .
+\end{equation}
+\begin{proof}
+For an incoming message $D$ of dimension $n$ and Bob's existing system $B_0$, the positive operator order gives
+\[
+ \rho_{B_0D}\ \le\ n\,\rho_{B_0}\otimes I_D.
+\]
+Indeed for a pure vector $\sum_j u_j\otimes\ket j$ and a test vector $\sum_j v_j\otimes\ket j$, the squared overlap is at most $n\sum_j\abs{\ip{v_j}{u_j}}^2$. Each $\ket{u_j}\bra{u_j}$ is bounded by $\sum_i\ket{u_i}\bra{u_i}=\rho_{B_0}$. This proves the quadratic-form inequality. Add the inequalities in a pure-state decomposition to get the mixed case.
+
+Maintain an input-independent density operator $\sigma$ on Bob's system and a factor $\gamma$ such that $\rho^x\le\gamma\sigma$ for every $x$. Initially $\gamma=1$. Local trace-preserving actions on Alice's side leave Bob's marginal unchanged. Bob's operations, including tracing out registers sent back, preserve the order and can also be applied to $\sigma$. Upon receipt of $D$ we have
+\[
+ \rho^x_{B_0D}\le n^2\gamma\,\sigma_{B_0}\otimes(I_D/n).
+\]
+The comparison state remains normalized. The final factor is at most $2^{2c}$. For a guessing measurement with positive effects $H_y$ summing to the identity,
+\begin{align*}
+ \sum_x\Pr(X=x)\Tr(H_{f(x)}\rho^x)
+ &\le 2^{2c}\sum_y\Pr(f(X)=y)\Tr(H_y\sigma)\\
+ &\le 2^{2c}\max_y\Pr(f(X)=y). \qedhere
+\end{align*}
+\end{proof}
+
+\lead{Why the exponent contains two}
+For two independent fair bits $j,k$, Alice can act on her half of a shared Bell pair, obtaining the joint vector $2^{-1/2}\sum_{i=0}^1(-1)^{ik}\ket{i\oplus j}\ket i$. The four possibilities are orthonormal: different $j$ give disjoint supports and different $k$ at fixed $j$ give cancelling signs. Sending her one qubit lets Bob distinguish all four. The factor $2^{2c}$ in~\eqref{eq:guess} cannot in general be replaced by $2^c$.
+
+\lead{Joint success, not conditional success}
+An Alice-side filter can select a very informative subensemble. For example, measuring half of $(\ket{00}+\ket{11})/\sqrt2$ and keeping only outcomes equal to a fresh fair bit would let Bob guess that bit perfectly \emph{given acceptance}. The joint probability of acceptance and a correct guess is still $1/2$. In applying~\eqref{eq:guess} we complete local filters to channels and upper-bound their joint success by the success of Bob's unconditional guess.
+
+\lead{Why a direct cut is too expensive}
+Let Bob hold memory. Send the address, skip flag and working word for each left probe. Bob swaps and returns the registers. For $\ell$ left pairs the forward budget is $\ell(t_u+t_q)(a+1+w)$ qubits. Even $\ell w$ bits of right-answer uncertainty yield only a constant probe lower bound in this comparison.
+
+\clearpage
+\section{A short record for each amplitude}\label{sec:record}
+\subsection{Fix a schedule, not its success}
+For now fix the number of slots in each call, totaling $n\le m$. Purify the initial state with an inaccessible reference $\refreg$. Keep all local outcomes coherently in registers that are sealed when the call ends. Concretely, a measurement with operators $H_j$ satisfying $\sum_j H_j^\dagger H_j=I$ is replaced by $u\mapsto\sum_j\ket j H_j u$; subsequent choices can be controlled on $j$. Each classical answer has a permanent output register. The fixed-position sequence permits us to defer reading these outputs.
+
+If the schedule comes from classical stopping times, insert local projections requiring precisely these lengths, when the stopping decisions are made. An incompatible command or decision contributes the zero vector. Do \emph{not} renormalize a surviving branch. Classical length histories are orthogonal, so their squared norms add. For a fixed circuit, idle slots can instead use $\bot$. We count schedules in Section~\ref{sec:sum}.
+
+To enforce length $j$, project onto continuation before each of the $j$ probes and onto stopping before a possible $(j+1)$st. This gives fixed contractions even for a stop based on a measured word. No later call receives the test results.
+
+\lead{Address expansion}
+Expand each controlled swap linearly into its address blocks, including the identity block for $\bot$. For input $x$ the resulting output vector is
+\[
+ \ket{\Psi_x}=\sum_{p\in(\{1,\ldots,S\}\cup\{\bot\})^n}\ket{\psi_{x,p}} .
+\]
+These terms need not be orthogonal. There is no physical register containing $p$. Link consecutive occurrences of each real address in $p$, ignoring skips. An edge within one time leaf is a \emph{leaf edge}. Otherwise its depth is the length of the longest common prefix of its endpoint times. Write $E_d$ for the number at depth $0\le d<h$; then $\sum_d E_d\le n$ since each slot starts at most one edge.
+
+\subsection{Many useful depths}
+Fix a subset $\HH$ of at least $K/2$ query times. We will ultimately project onto the event that \emph{exactly} these queries are correct, but do not yet ask for any particular output value. Let $\mathcal R_d$ be the union of the right halves of all depth-$d$ nodes, and put
+\[
+ s_d=\abs{\HH\cap\mathcal R_d},\qquad
+ \mathcal G=\{d:s_d\ge K/8\},\qquad g=\abs{\mathcal G}.
+\]
+A leaf is counted once for each one in its time string. For a uniform leaf let $Y$ be this Hamming weight and $Z$ the indicator of $\HH$. The independent bits give $\E Y=h/2$ and $\operatorname{Var}(Y)=h/4$. Since $\operatorname{Var}(Z)\le1/4$, applying Cauchy--Schwarz to the centered variables gives
+\[
+ \sum_d s_d=K\E[YZ]\ge K\left(\frac h4-\frac{\sqrt h}4\right)\ge\frac{3Kh}{16} .
+\]
+But $s_d\le K/2$, so the sum is at most $K(h+3g)/8$. Consequently $g\ge h/6$, in particular $g\ge h/8$. The stronger threshold $K/8$ will leave room for the schedule count. These estimates depend only on the designated set, not on any actual input or address path.
+
+\lead{Two different choices}
+The useful depths are common to all paths at fixed $\HH$. The light depth chosen next may depend on the path. We must be able to recover that choice without learning the path.
+
+\clearpage
+\subsection{Bisection of the depth axis}
+\result{Lemma A1}{Selection and coding}
+For fixed $\HH$ each path selects a depth $d\in\mathcal G$ and a record $\Pi$. At any one depth at most $2^{17n}$ records occur. Every path compatible with such a record selects that same depth, and $E_d\le8n/h$.
+\begin{proof}
+Pad the depth counts by zeros to $H=2^r$. For a dyadic interval $J$ set $E(J)=\sum_{i\in J}E_i$ and $g(J)=\abs{J\cap\mathcal G}$. Start at $J_0=[0,H)$. Among children with positive good count choose one minimizing $E/g$, breaking ties to the left. Continue until $J_r=\{d\}$. Weighted averaging shows this ratio never increases: a discarded child with zero good count has nonnegative edge mass. Thus $E(J_j)\le(n/g)g(J_j)$, and $H<2h$ gives
+\begin{equation}\label{eq:selection}
+ E_d\le\frac{8n}{h},\qquad E(J_j)\le n\min\{1,16\cdot2^{-j}\},\qquad
+ \sum_{j=0}^r E(J_j)\le6n\le6m .
+\end{equation}
+The last bound sums at most five unit terms and a geometric tail of at most one.
+
+\begin{plate}
+\begin{tikzpicture}[chart,x=1cm,y=1cm]
+ \foreach \i in {0,...,7}{\node[text=slate] at (2.9+1.5*\i,3.87) {\i};}
+ \node[anchor=west,text=slate] at (0,3.87) {depth};
+ \foreach \j/\y in {0/3.26,1/2.56,2/1.86,3/1.16}{\node[anchor=west] at (0,\y) {step $\j$};}
+ \foreach \y/\lo/\hi/\lab in {3.26/0/8/0,2.56/4/8/1,1.86/4/6/2,1.16/5/6/3}{
+   \fill[aqua,rounded corners=2pt] (2.18+1.5*\lo,\y-.28) rectangle (2.12+1.5*\hi,\y+.28);
+   \node[text=sea] at (2.15+.75*\lo+.75*\hi,\y) {$J_{\lab}$};
+ }
+ \foreach \y/\lo/\hi/\lab in {2.56/0/4/1,1.86/6/8/2,1.16/4/5/3}{
+   \fill[sand,rounded corners=2pt] (2.18+1.5*\lo,\y-.28) rectangle (2.12+1.5*\hi,\y+.28);
+   \node[text=gold] at (2.15+.75*\lo+.75*\hi,\y) {$D_{\lab}$};
+ }
+ \node[anchor=west,text=sea] at (11.45,1.16) {$d=5$};
+ \node[anchor=west] at (0,.29) {record};
+ \node[fill=mist,minimum height=5.5mm,minimum width=2.3cm] at (3.34,.29) {slot bit};
+ \node[fill=mist,minimum height=5.5mm,minimum width=3.1cm] at (6.17,.29) {in $\mid$ out};
+ \node[fill=mist,minimum height=5.5mm,minimum width=3.8cm] at (9.85,.29) {index $j$: $1^{j-1}0$};
+ \node[anchor=east,font=\sffamily\bfseries\small,text=sea] at (14.18,.29) {$\le17m$ bits};
+\end{tikzpicture}
+\captionof{figure}{An eight-position illustration of $J_0\supset J_1\supset J_2\supset J_3=\{d\}$. Discarded siblings and the final singleton partition the axis. Each interval endpoint uses its own unary suffix.}\label{fig:code}
+\end{plate}
+
+Let $D_j=(J_{j-1}\setminus J_j)\cap[0,h)$ for $1\le j\le r$, and $D_{r+1}=\{d\}$. Retain original indices even for empty truncated siblings; they are never used. A slot in $\Pi$ is a skip or has two markers, incoming and outgoing. Each says no neighbor ($0$), leaf edge ($\ell$), or interval $D_j$ containing the edge depth. A path is compatible if reading its actual adjacencies with this partition produces these markers.
+
+\lead{Replaying the choice}
+Knowing $d$ fixes its chain of ancestors. At step $j$ count outgoing markers of index $j$ for the sibling mass and of index greater than $j$ for the chosen child's mass. The good counts follow from $\HH$. These data give the original comparison, including its tie rule. Induction from the root shows that every compatible path makes the same choices. No test on the unknown fine depths remains.
+
+\lead{Length}
+Use one slot bit, then two bits $00,01,10$ for the three endpoint types in the order above, appending $1^{j-1}0$ for an interval. An edge of index $j$ belongs to exactly $J_0,\ldots,J_{j-1}$. For the final singleton this includes all $r+1$ intervals. Thus the sum of edge indices is exactly $\sum_i E(J_i)$. Charge both endpoints; by~\eqref{eq:selection} the full length is at most $5n+2\sum_i E(J_i)\le17n\le17m$. Deleting empty indices and renumbering would only shorten the code. For fixed $n$ parsing stops after exactly $n$ slots, so the code is prefix-free. Extending codewords to length $17n$ gives disjoint sets, proving the count.
+\end{proof}
+
+\clearpage
+\section{Reconstructing a record coherently}\label{sec:tags}
+\result{Lemma A2}{Tag contractions}
+Fix $\HH,d$ and a realizable $\Pi$. Write $o$ for the number of incoming zeros and $f$ for the number of cross-leaf edges. A phase average of contractions recovers the sum of the path vectors in this class, multiplied by $2^{-o-f}$. In particular $o+f\le n$, since a first visit and the head of a cross-leaf edge are disjoint kinds of slots.
+
+\subsection{Testing an interval by two prefixes}
+Attach a tag to each cell in the simulation only, starting in $\ket0$ and contracted at the end with $\bra0$. Let $p_j(t)$ be the first $j$ bits of time $t$, with $p_0$ empty. For each marker $c$ give an incoming unit vector $\alpha_c(t)$ and an outgoing unit vector $\beta_c(t)$. For $0$ use $\ket0$ for both, and for $\ell$ use $\ket{\ell,t}$. For a nonempty $D=[l,u)$ use
+\begin{align*}
+ \ket{\beta_D(t)}&=\bigl(\ket{D,0,p_l(t)}+\ket{D,1,p_u(t)}\bigr)/\sqrt2,\\
+ \ket{\alpha_D(t)}&=\bigl(\ket{D,0,p_l(t)}-\ket{D,1,p_u(t)}\bigr)/\sqrt2.
+\end{align*}
+Different markers occupy orthogonal spaces. There are at most $1+K+2K(r+1)$ basis labels, so $b$ qubits suffice. A real slot keeps only real addresses and performs the original swap and the rank-one map $\ket{\beta_{\outtag}(t)}\bra{\alpha_{\intag}(t)}$ on the addressed tag. A skip slot keeps only $\bot$. Within the successful branch no address is logged.
+
+Along a fixed path the inner product between successive uses of one tag, for matching interval markers, is
+\[
+ \ip{\alpha_D(t')}{\beta_D(t)}=
+ \tfrac12\bigl(\mathbf1_{p_l(t')=p_l(t)}-\mathbf1_{p_u(t')=p_u(t)}\bigr).
+\]
+It equals $1/2$ precisely for a common-prefix length in $D$, and zero otherwise. Leaf markers match only within the same leaf. Initial and final contractions force first incoming and last outgoing markers to be zero.
+
+\subsection{Eliminating false restarts}
+There is a loophole: a middle outgoing zero can match another incoming zero. Such a path closes a chain and opens it again, hiding an edge. For each address $i$ draw one independent phase $\xi_i=e^{\mathrm i\theta}$ and reuse it on \emph{every} incoming zero at $i$. Set $L=m+3$ and give $\theta=2\pi j/L$ mass $(1+\cos\theta)/L$ for $0\le j<L$. This is a probability law. The sum of a nonconstant character on these roots vanishes by the geometric series. Expanding the cosine shifts a frequency by $\pm1$, giving
+\[
+ \E\xi_i=1/2,\qquad \E\xi_i^k=0\quad(2\le k\le m).
+\]
+For example, two visits with zero markers on both sides would pass the idle-tag tests. Their phase product is $\xi_i^2$ if the addresses coincide and $\xi_i\xi_j$ for distinct addresses. The expectations are respectively zero and $1/4$. Drawing a fresh phase per visit would give $1/4$ in both cases and fail to detect the missing link.
+
+Thus a reopened address has zero mean coefficient, whereas each first visit costs $1/2$. Once restarts are removed, the overlaps check every actual edge, including the absence of neighbors. The remaining paths are exactly those of $\Pi$ by A1. Their common weight is $2^{-o-f}$. This proves A2 by linearity: we average vectors, not squared norms.\hfill$\square$
+
+\clearpage
+\section{The exception-set handover}\label{sec:handover}
+\subsection{Which cells must move?}
+\result{Lemma A3}{A fixed cut for each summand}
+For a record at depth $d$ put $e=E_d$. After a sum over at most $S^e$ address guesses and a coloring average, one can simulate a term at each depth-$d$ node $v$ with exactly $(w+b)e_v$ forward qubits, where $\sum_v e_v=e$. Only the successful branch needs to reproduce the term.
+
+For a node $v$ mark the slots whose outgoing marker is $\{d\}$, and call their number $e_v$. Here and below, when a leaf has several slots we suppress the within-leaf index in $\outtag_t$ and other slot subscripts. In any valid record $\outtag_t=\{d\}$ \emph{never} occurs for $t\in R_v$: the next occurrence would have to be in the opposite half and later in time. For an address used in both halves the last left visit and first right visit are consecutive. Conversely any edge at depth $d$ connects just such visits. Thus the marked addresses are distinct within $v$ and form precisely the intersection of the two address sets.
+
+Guess their values in slot order, forcing equality at the marked slots. Within a node require an injection, with image $C_v$. Denote the full list of guesses by $\lambda$. There are at most $\prod_v S^{e_v}=S^e$ possibilities; if some $e_v>S$, there are $0\le S^e$ valid guesses. A legal path picks out just one list. No guess is made about the other slots.
+
+\subsection{Random partitions with a fixed weight}
+Independently for each node and address draw a fair color, left or right. At entry Alice owns every left-colored cell and all of $C_v$; Bob owns the rest. Use these local address tests:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\topsep}{1pt}
+ \item On $L_v$ require the left color, \emph{even for exceptions}, and the guessed value at any marked slot.
+ \item On $R_v$ require the right color or membership in $C_v$. There is no outgoing guess to test here.
+\end{itemize}
+For the unique consistent guess, a left-only address must be left, a right-only address must be right, and a shared address must be left. Each distinct address within a node therefore costs exactly one fair bit. Let $D_*$ count such node-address pairs. This number is determined by $\Pi$: count incoming zeros and incoming intervals lying strictly below $d$ in numerical depth. These are exactly the first visits within a node, since a predecessor in another node has common-prefix length less than $d$. Every sibling interval lies wholly on one side of $d$. Hence $D_*\le n$. For example, visits $(2,5,2)$ on the left and $(2,7)$ on the right mark only the final left visit to 2. Here $C_v=\{2\}$ and the required colors on $2,5,7$ have probability $1/8$, regardless of the repeated left visit.
+
+Write $V_x$ for the unnormalized vector of the fixed simulation, with schedule projections, the tests, tag maps, phases and final idle-tag bras included. Dependence on $\lambda$, phases $\xi$ and colors $\chi$ is implicit. A2 and the coloring probability give the exact vector identity
+\begin{equation}\label{eq:reconstruct}
+ \boxed{\displaystyle
+ \sum_{p\text{ compatible with }\Pi}\ket{\psi_{x,p}}
+ =2^{o+f+D_*}\sum_{\lambda}\E_{\xi,\chi}\, V_x .}
+\end{equation}
+Indeed the tests are scalar indicators on a path. They do not depend on the phases, so the vanishing restart moments still remove every false restart. The inverse weight on a legal path compensates for both the tag inner products and the color tests.
+
+\clearpage
+\subsection{Why both branches are local}
+For fixed guesses and colors let $\Allowed(t)$ be the addresses passing the tests at a nonskip slot. With $T_i$ the tag at $i$, $\alpha=\alpha_{\intag}(t)$, $\beta=\beta_{\outtag}(t)$ and $|\zeta_i|=1$ the applicable phase, its success operator is
+\[
+ A_t=\sum_{i\in\Allowed(t)}\ket i\bra i_A\otimes
+   \zeta_i\Swap_{W,M_i}\otimes\ket\beta\bra\alpha_{T_i} .
+\]
+All unmentioned factors are identities. Orthogonality of the address blocks kills all cross terms. Unitarity of the swap and $\ip\beta\beta=1$ give
+\[
+ A_t^\dagger A_t=\sum_{i\in\Allowed(t)}\ket i\bra i_A\otimes I_{W,M_i}
+       \otimes\ket\alpha\bra\alpha_{T_i}=:Q_t .
+\]
+This is self-adjoint and $Q_t^2=Q_t$ since $\ip\alpha\alpha=1$. It is an orthogonal projector, also for an empty allowed set. For a skip take $A_t=Q_t=\ket\bot\bra\bot_A\otimes I$. Therefore the positive square root is exactly
+\[
+ \sqrt{I-A_t^\dagger A_t}=I-Q_t,\qquad
+ u\longmapsto\ket{\mathrm{ok}}A_tu+\ket{\mathrm{fail}}(I-Q_t)u
+\]
+with the latter map an isometry. Both operators tensor the identity on \emph{every cell and tag outside} $\Allowed(t)$. In particular the failure operator is the identity on a disallowed address block. To see the locality assertion algebraically, write $A_t=A'_t\otimes I_{\rm outside}$ by factoring the common spectator identity out of each allowed summand. Then
+\[
+ I-Q_t=(I-Q'_t)\otimes I_{\rm outside},\qquad Q'_t={A'_t}^\dagger A'_t .
+\]
+A conditional state on the other side can change, but the local trace-preserving dilation cannot signal. For any observable $Y$ there, summing over the two local outcomes replaces $I\otimes Y$ in the expectation by $(Q'_t+(I-Q'_t)^2)\otimes Y=I\otimes Y$. No address or success flag is sent for free.
+
+\begin{plate}
+\begin{tikzpicture}[chart,x=1cm,y=1cm]
+ \fill[aqua,rounded corners=3pt] (0,1.26) rectangle (4.28,3.85);
+ \fill[mist,rounded corners=3pt] (10.32,1.26) rectangle (14.6,3.85);
+ \node[text=sea,font=\sffamily\bfseries] at (2.14,3.42) {Alice $\;|\;L_v$};
+ \node[text=blue,font=\sffamily\bfseries] at (12.46,3.42) {Bob $\;|\;R_v$};
+ \node at (2.14,2.74) {left cells and $C_v$};
+ \node at (12.46,2.74) {right cells and $C_v$};
+ \node at (2.14,1.98) {$\Swap\ \otimes\ \ket\beta\bra\alpha$};
+ \node at (12.46,1.98) {local address test};
+ \draw[edge,line width=1.05pt] (4.28,2.59) -- (10.32,2.59);
+ \node[text=sea,font=\sffamily\bfseries] at (7.30,3.15) {$(w+b)e_v$ qubits};
+ \node[align=center] at (7.30,1.92) {move $C_v$ with tags\\no copy remains};
+ \fill[sand,rounded corners=2pt] (0,.02) rectangle (14.6,.95);
+ \node[text=gold] at (7.3,.49) {Local flags: $A_t$ on success\qquad $I-Q_t$ on failure\qquad $Q_t=A_t^\dagger A_t$};
+\end{tikzpicture}
+\captionof{figure}{Handover in one fixed term. The exception cells are on Alice's side initially and on Bob's side after the arrow. Pre-existing entanglement need not be broken.}\label{fig:move}
+\end{plate}
+
+On a failure the owner can finish locally with arbitrary trace-preserving behavior. The same ordered list of whole data and tag registers is transferred at the scheduled boundary on every branch. Alice retains no copy. After this transfer every allowed right operation is on Bob's side. Local length tests are completed in the same way, using local flags. Bob always produces a guess. Joint acceptance and correctness can only be less likely than correctness when the flags are ignored. This proves A3.\hfill$\square$
+
+\clearpage
+\section{A chronological product}\label{sec:product}
+\result{Lemma B2}{One execution across all nodes}
+Fix a schedule, $\HH,d,\Pi$ and one term in~\eqref{eq:reconstruct}, including all guesses, phases and colors. Let $\mathsf Q_{x,\HH}$ project the sealed answers onto the event that exactly $\HH$ are correct. Then
+\begin{equation}\label{eq:product}
+ \boxed{\displaystyle \E_x\norm{\mathsf Q_{x,\HH}V_x}^2
+          \le 2^{2(w+b)e-\delta s_d}.}
+\end{equation}
+\begin{proof}
+Order the $2^d$ nodes as $v_1,\ldots,v_{2^d}$ in time. Denote the fresh input tuple of node $q$ by $I_q=(L_q,R_q)$, where $L_q$ and $R_q$ now denote the values on the time sets $L_{v_q}$ and $R_{v_q}$. Put $s_{v_q}=\abs{\HH\cap R_{v_q}}$. These counts sum to $s_d$. For this proof retain only the requirement that these particular right answers be correct. Neither failures on the complement of $\HH$ nor successes on its other leaves are required.
+
+\lead{Induction state}
+Let $\phi_0$ be the unit initial purification including idle tags. For each fixed past input tuple define the unnormalized $\phi_q$ by applying the node's success operators to $\phi_{q-1}$ and projecting onto its designated correct right answers. Do not yet apply the terminal tag bras. The projectors can be placed at these times because no subsequent call touches the sealed outputs. Each checked answer is a function of inputs up to that point.
+
+For a history $i_{<q}$ with $\norm{\phi_{q-1}}=0$, every continuation has zero norm, and no normalized conditional state is used. Otherwise set
+\[
+ \ket{\widehat\phi_{q-1}}=\ket{\phi_{q-1}}/\norm{\phi_{q-1}} .
+\]
+This unit vector is a function only of $i_{<q}$ and the fixed circuit constants. Indeed this holds at entry, and constructing $\phi_j$ from $\phi_{j-1}$ uses only $i_{\le j}$. In particular neither its numerator nor its normalization depends on $I_q$. The schedule tests so far have not tested future lengths. The record and guesses are constants, not data inferred by observing a path. The fresh tuple is independent of the past, even after the past tests; we never condition on a future success or on the exact global correctness event.
+
+\lead{One induction step}
+Give Alice $\refreg$, all sealed past garbage and output registers, and the left part of the cell-tag partition of A3. The sealed registers remain untouched. Give Bob the remaining cells and tags. The partition can be chosen anew for each starting vector: we bound one transition of that vector, not communication between separate nodes. Fix $R_q$ and make it known to Bob. The prior state is independent of $L_q$ and may be arbitrarily entangled. Use Bob's actual right outputs as guesses; he need not know whether they are correct. Lemmas D, B1 and A3 give, including the zero case,
+\[
+ \E_{L_q}\bigl[\norm{\phi_q}^2\mid i_{<q},R_q\bigr]
+ \le 2^{2(w+b)e_{v_q}-\delta s_{v_q}}\norm{\phi_{q-1}}^2 .
+\]
+For the nonzero case we applied~\eqref{eq:guess} on the unit vector, then multiplied by its original squared norm. The joint event is dominated by Bob's guess in the completed protocol, not by a postselected guess. Averaging over $R_q$ and the past now gives the induction
+\begin{align*}
+ \E\norm{\phi_q}^2 &\le 2^{2(w+b)e_{v_q}-\delta s_{v_q}}\E\norm{\phi_{q-1}}^2\\
+ &\le 2^{\,\sum_{j=1}^{q}(2(w+b)e_{v_j}-\delta s_{v_j})} .
+\end{align*}
+The base is $\norm{\phi_0}^2=1$. The additional output restrictions and final idle-tag contractions cannot increase norm. At $q=2^d$ this gives~\eqref{eq:product}, even if some individual factors exceed one.
+\end{proof}
+
+\clearpage
+\section{Paying for interference}\label{sec:sum}
+Use the Hilbert norm $\norm{z}_{2,x}=(\E_x\norm{z_x}^2)^{1/2}$ on families of vectors. For one schedule of $n\le m$ probes and one fixed $\HH$, each path belongs to exactly one pair $(d,\Pi)$ by A1. For one such pair, the triangle inequality,~\eqref{eq:reconstruct} and~\eqref{eq:product} give
+\begin{align*}
+ \left\|\mathsf Q_{x,\HH}\sum_{p\text{ compatible with }\Pi}\ket{\psi_{x,p}}\right\|_{2,x}
+ &\le 2^{o+f+D_*}S^e\,2^{(w+b)e-\delta s_d/2}\\
+ &\le 2^{2n+8Bn/h-\delta K/16} .
+\end{align*}
+We used $o+f\le n$, $D_*\le n$, $e\le8n/h$ and $s_d\ge K/8$. The triangle inequality applies to a phase and coloring \emph{average} with nonnegative weights summing to one. The guess list is a sum, so we pay for all $S^e$ choices.
+
+\lead{Within a schedule}
+There are at most $h\,2^{17n}$ pairs. Add their norm bounds before squaring. Unlike path records, the at most $2^K$ different exact correctness events are orthogonal on each input. Thus the probability mass of the schedule with at least half correct is at most
+\[
+ h^2\,2^{K+38n+16Bn/h-\delta K/8} .
+\]
+The coefficient $38$ is $2(17+2)$: the 17 pays for the code and the 2 pays for undoing the contractions and coloring, both at the amplitude level. The outside factor of two is the square. In particular, the estimate does not presume any success probability for the schedule itself.
+
+\lead{Across schedules}
+For $2K$ calls, count all vectors of nonnegative lengths of total at most $m$. Weight a vector of total $n$ by $4^{-n}$. Summing the geometric series independently in each coordinate bounds their number by
+\[
+ 4^m(1-1/4)^{-2K}=4^m(4/3)^{2K}\le 2^{2m+K}.
+\]
+Distinct classical schedules have orthogonal records. For $\delta\ge16$, $2K-\delta K/8\le K-\delta K/16$. For $\delta<16$ the right-hand side below already exceeds one. Consequently, for all parameters,
+\begin{equation}\label{eq:budget}
+ \boxed{\displaystyle \Pr\{\hit\ge K/2,\ \cost\le m\}
+        \ \le\ h^2\,2^{\,K+40m+16Bm/h-\delta K/16}.}
+\end{equation}
+
+\result{Proof of Theorems T and T\boldmath$^+$}{Finite bounds}
+Under marginal correctness and a deterministic cap, $\E\hit\ge2K/3$. If $p=\Pr\{\hit\ge K/2\}$ then $\E\hit\le K(1-p)/2+Kp$, so $p\ge1/3$. Taking logarithms in~\eqref{eq:budget} yields
+\[
+ -\log 3\le 2\log h+K+(40+16B/h)m-\delta K/16 .
+\]
+Moving the terms independent of $m$ to the left and dividing by $K$ gives~\eqref{eq:finite}. This argument uses only marginals: there need not be any chance of getting all $K$ queries right. For example, choosing one of three answers uniformly to corrupt gives three correct marginals of $2/3$ and zero probability of joint correctness.
+
+For T$^+$, under the stated budget the exponent of two in~\eqref{eq:budget} is at most $K(1-\delta/32)\le-K\delta/64$ when $\delta\ge64$. Neither restoration nor a lower bound on marginal accuracy has been used to derive this upper tail.\hfill$\square$
+
+\clearpage
+\section{Optimality and amortization}\label{sec:upper}
+\subsection{From the finite bound to word complexity}
+Take $h=\floor{\log N}$ and $\delta=w$. If the total sequence length is capped at $N$ operations rather than $N$ pairs, take $h=\floor{\log_2(N/2)}$, so $2K\le N$. Either choice gives $K=\Theta(N)$ and $h=\Theta(\log N)$. Since $a\le k\log N+1$ and $b=h+O(\log(r+1))$, the factor $40+16B/h$ is bounded above by a constant. Its size may depend on the space exponent and on the constants in the word size. The right-hand side of~\eqref{eq:finite} is $\Omega(\log N)$ even for an arbitrarily small fixed positive leading constant in $w$.
+
+\lead{Expected cost}
+For all sufficiently large $N$ let
+\[
+ m_0=\left\lfloor\frac{Kw}{32(40+16B/h)}\right\rfloor .
+\]
+Marginal correctness and T$^+$ imply
+\[
+ \Pr\{\cost>m_0\}\ge \tfrac13-h^2\,2^{-Kw/64},\qquad
+ \E\cost\ge m_0\bigl(\tfrac13-h^2\,2^{-Kw/64}\bigr).
+\]
+The expectation is over inputs and execution. Some fixed sequence therefore has expected cost $\Omega(K\log N)$. Any amortized guarantee of $K t_u+K t_q$ on such sequences must pay $t_u+t_q=\Omega(\log N)$; the maximum is at least half the sum. Coherent branches of a controlled probe still cost a slot. The argument does not treat the amplitudes of a coherent computation as probabilities of different running times. This completes T.
+
+\subsection{Reversible trees}
+\result{Proposition U}{Matching word bound and packed parity upper bound}
+In $O(N)$ cells one can achieve $O(\log N)$ probes per operation for $\Z$ and $O(\log N/\log\log N)$ for $\F$ when $w=\Theta(\log N)$. Both algorithms have zero error and exact restoration on queries.
+\begin{proof}
+Store interval sums in a balanced binary tree in the computational basis. A point addition affects the root path. At a node swap the cell into a zero working word, add the increment locally modulo $2^w$, and swap back. The word returns to zero. Decompose a prefix into at most one completed sibling per level and the final leaf. For each such sum swap out, add the word to the answer without changing the word, and swap back. For a node word $s$, accumulator $y$ and increment $x$, the two local patterns on $(W,M_i)$ and $(W,M_i,y)$ are
+\begin{align*}
+ (0,s)&\longmapsto(s,0)\longmapsto(s+x,0)\longmapsto(0,s+x),\\
+ (0,s,y)&\longmapsto(s,0,y)\longmapsto(s,0,y+s)\longmapsto(0,s,y+s).
+\end{align*}
+These operations are permutations on basis states; temporary indices can be uncomputed from the command.
+
+For parity group consecutive children in blocks of $b'=w$ for $w\ge2$. One parent word holds one parity bit per child, padding missing children by zeros. Build successive levels until there is one root. The number of words is bounded by $\sum_{j=1}^{\ceil{\log_{b'} N}}\ceil{N/(b')^j}=O(N)$, with a single word for $N=1$. Toggle the appropriate bit at each level on an update by one. On a query xor the bits strictly to the left of the chosen child into the answer, including the chosen bit at the last level. Each visited word again costs two swaps. The height is $O(1+\log N/\log w)$. No arbitrary unknown word has been irreversibly overwritten.
+\end{proof}
+
+\clearpage
+\section{What can a single probe restore?}\label{sec:one}
+The lower bound did not require a fidelity promise. The next two results explain why a single-probe argument based only on high fidelity would require a distinction between pure and mixed memory.
+
+\result{Proposition C1}{Pure-state barrier}
+Suppose the same binary query needs opposite answers on two pure memories $\ket{\psi_0}$ and $\ket{\psi_1}$. With at most one probe, error at most $1/3$ on each and restored memory fidelity at least $1-\epsilon$ on each, $0\le\epsilon\le1$, one necessarily has
+\[
+ \tfrac13\ \le\ 2\sqrt{2\epsilon-\epsilon^2} .
+\]
+\begin{proof}
+Include in $\ket u\in AWE$ all local ancillas $E$, including a purification of any mixed local preparation. This is a common local state for the two inputs. There is no external purification reference entangled with the pure memory; the initial joint state is $\ket u\ket{\psi_x}$. Project the memory just after the probe back onto its initial direction. The resulting local vector is $V_x^{\rm loc}\ket u$, where
+\[
+ V_x^{\rm loc}=\bra{\psi_x}U\ket{\psi_x}
+   =\sum_i\ket i\bra i_A\otimes\rho_i^x\otimes I_E,\qquad 0\le V_x^{\rm loc}\le I .
+\]
+Here $\rho_i^x$ is the reduced state of cell $i$; a skip block uses $I$. Expand the swap as $\sum_{j,k}\ket j\bra k\otimes\ket k\bra j$ to obtain the marginal, not its transpose. Later local processing does not affect the unconditional memory marginal. The overlap of the post-probe state with the state obtained by skipping is therefore
+\[
+ \bra u V_x^{\rm loc}\ket u\ge\norm{V_x^{\rm loc}u}^2\ge1-\epsilon .
+\]
+Two unit vectors of overlap $c$ give outcome distributions at total variation distance at most $\sqrt{1-|c|^2}$. Indeed their projector difference has trace zero and nonzero eigenvalues $\pm\sqrt{1-|c|^2}$ in their span; the positive part bounds the bias of any event. Absorb local postprocessing into the measurement. Comparing both experiments through the common no-probe output law gives the stated inequality, since their answer probabilities differ by at least $1/3$.
+\end{proof}
+
+With exact restoration, a single probe cannot distinguish the two states at all. Two swaps already suffice for a computational-basis bit: extract the word, xor the bit into the answer and replace the word. Thus the obstruction depends on the probe count as well as purity.
+
+\result{Proposition C2}{A mixed-state counterexample for one step}
+Take a diagonal product state with independent bits, each one with probability $p=1/4$ or $3/4$. Swap a zero word with a uniformly selected cell and read its bit. The error is $1/4$, but $1-F\le3/S$ on either input.
+\begin{proof}
+Trace out the address. The new law $Q$ is the old product law $P$ with a uniformly random coordinate forced to zero. Even conditional on the bit read the law is the same, by independence and identical biases. Thus $Q(z)/P(z)$ is the number of zeros divided by $S(1-p)$. With $c=\sum_z\sqrt{P(z)Q(z)}$,
+\[
+ 1-F=1-c^2\le 2(1-c)=\sum_z(\sqrt{P(z)}-\sqrt{Q(z)})^2
+ \le\E_P[(Q/P-1)^2]=\frac{p}{S(1-p)} .
+\]
+Use $|\sqrt u-1|\le|u-1|$ and the variance of the zero count. This does not guarantee repeated use. Preserving a marginal is not preserving its fixed purification.
+\end{proof}
+
+\clearpage
+\subsection*{An exact entangled dynamic bit}
+\result{Proposition C3}{Two phase cells and one dummy}
+One logical bit admits a clean two-probe toggle and an exact three-probe read, with two entangled cells and a third cell initialized to zero.
+\begin{proof}
+Use only the low bit of each word, with all higher bits zero. Encode $z$ by
+\[
+ \ket{B_z}_{12}\ket0_3=\frac{\ket{01}+(-1)^z\ket{10}}{\sqrt2}\ket0_3 .
+\]
+To toggle, swap cell 1 into a blank word, apply a local phase flip $Z$ to its low bit and swap it back. This negates precisely the second amplitude and returns the work register to zero.
+
+For a query prepare a control in $\ket{+}$ and a zero word. Compute and uncompute the address from the control at each of three probes. On control zero use addresses $(3,3,3)$; on control one use $(1,2,1)$. The first route is idle on this encoding. On the second route, for any basis contents $a,b$ of the two active cells the triple $(W,M_1,M_2)$ evolves as
+\[
+ (0,a,b)\ \longmapsto\ (a,0,b)\ \longmapsto\ (b,0,a)\ \longmapsto\ (0,b,a).
+\]
+Linearity gives a cell exchange, with eigenvalue $(-1)^z$ on $\ket{B_z}$. Both branches leave the same memory and clean word. The control is $(\ket0+(-1)^z\ket1)/\sqrt2$, so an $X$-basis measurement gives $z$ exactly. No which-component record may remain.
+\end{proof}
+This is a constant-size example of nonlocal storage. It is neither a one-probe read nor an asymptotic prefix-sum speedup.
+
+\section{A two-node test of the product}\label{sec:example}
+The following calculation isolates B2 on a fixed cut. It does not invoke the bisection rule or its hypothesis $h\ge16$. Let $h=2$, $d=1$, $w=\delta=1$. The four positions are $1,3,2,4$. At two consecutive nodes use cells ordered as $(A_0,A_1,B_0,B_1,C_0,C_1)$ in the initial pure state
+\[
+ \frac12\sum_{a,b\in\{0,1\}}\mathrm i^{a+2b}\ket{a,b,a,a\mathbin\oplus b,0,0} .
+\]
+The first pair of $A$ cells has maximally mixed marginal; the two nodes are also entangled with each other. At node $q=0,1$, Alice swaps out $A_q$. Bob stores $x_{2q+1}$ in $C_q$ and then reads it and $B_q$ to report their xor. No address crosses a half boundary. Fix all first-visit phases at 1 and use compatible colors. There are only same-leaf adjacencies, so $e=0$. Both right answers are required.
+
+The first hit fixes $a=x_0$. The remaining pair is still entangled, and the second hit requires $b=x_1\oplus x_2$. Joint probability $1/4$ attains~\eqref{eq:product}. Now require an extra slot to skip exactly when the bit Alice obtained equals $x_{2q}$. The two filters pass with probability $1/4$; both hits additionally require $x_1=0$. Joint mass falls to $1/8$. Conditioning away the flags would give $1/2$, violating the bound. This is why a simulation term is a subnormalized vector.
+
+Alternatively, illegally replace $B_1$ at entry to node two by $x_0\oplus x_1\oplus x_2$. Without filters the first hit still has probability $1/2$, but the second is certain. Dependence on the fresh left bit $x_2$ doubles the allowed joint probability without a counted message.
+
+\clearpage
+\section{What the word argument leaves open}\label{sec:boundary}
+\subsection{The bit budget}
+For $S=\mathrm{poly}(N)$ and $w=\Theta(\log N)$, $B/h=O(1)$. In the logarithm of~\eqref{eq:budget}, the payment for records, schedules, guesses, reconstruction and exact correctness sets is
+\[
+ 2\log h+K+\left(40+16B/h\right)m,
+ \qquad\text{against the saving}\qquad \delta K/16 .
+\]
+For word increments this saving is $\Theta(K\log N)$. For a single bit it is just $K/16$: even the $K$ term alone exceeds it. More intrinsically, $K$ binary answers have at most $K$ bits of joint uncertainty. Replacing the update alphabet by the physical cell dimension would count information that the answers do not contain. Packing a word with more parity bits helps the upper bound but does not create answer entropy.
+
+\begin{plate}
+\begin{tikzpicture}[chart,x=1cm,y=1cm]
+ \fill[mist,rounded corners=3pt] (0,2.32) rectangle (14.65,6.6);
+ \node[anchor=west,text=slate,font=\sffamily\footnotesize\bfseries] at (.2,6.20) {PROBES PER PAIR};
+ \foreach \x/\lab in {4.25/{1},8.97/{\log N/\log\log N},13.33/{\log N}}{
+   \node[text=slate] at (\x,6.18) {$\lab$};
+   \draw[slate!30,densely dashed] (\x,5.82) -- (\x,3.78);
+ }
+ \node[anchor=west,font=\sffamily\bfseries] at (.2,5.25) {$\Z$ sums};
+ \draw[sea,line width=1pt] (4.25,5.25) -- (13.33,5.25);
+ \node[fill=mist,text=sea,inner xsep=5pt] at (8.97,5.25) {lower and upper bounds agree};
+ \fill[sea] (13.33,5.25) circle (3pt);
+ \node[anchor=west,font=\sffamily\bfseries] at (.2,4.15) {$\F$ prefix parity};
+ \draw[gold,dashed,line width=1pt] (4.25,4.15) -- (8.97,4.15);
+ \fill[gold] (4.25,4.15) circle (2.5pt);
+ \draw[gold,fill=white,line width=1pt] (8.97,4.15) circle (3pt);
+ \node[fill=mist,text=gold] at (6.60,4.15) {open gap};
+ \node[anchor=west,text=gold] at (9.36,4.15) {packed upper bound};
+ \node[anchor=west,font=\sffamily\bfseries] at (.2,3.08) {Eq.~\eqref{eq:budget}};
+ \node[anchor=west,text=sea] at (3.80,3.08) {$\delta K/16$ saved};
+ \node[anchor=west,text=gold] at (8.35,3.08) {$K+(40+16B/h)m$ paid};
+ \foreach \x/\head/\txt/\bg in {0/C1/pure barrier/aqua,4.97/C2/mixed one-step read/sand,9.94/C3/Bell phase gadget/aqua}{
+   \fill[\bg,rounded corners=2pt] (\x,.12) rectangle (\x+4.71,1.96);
+   \node[font=\sffamily\bfseries] at (\x+2.355,1.43) {\head};
+   \node at (\x+2.355,.72) {\txt};
+ }
+\end{tikzpicture}
+\captionof{figure}{Bounds in the controlled-swap model, on a schematic scale. The open circle is an achieved upper bound, not a proved parity lower bound. The budget row omits the additive $2\log h$. C1--C3 concern individual operations, not the asymptotic gap.}\label{fig:scope}
+\end{plate}
+
+\subsection{Comparison and scope}
+Classically, the relevant comparisons are the packed parity scale of Fredman and Saks~\cite{fredman-saks} and the logarithmic word-sum bound of P\u{a}tra\c{s}cu and Demaine~\cite{patrascu-demaine}. Static quantum cell probes~\cite{sen-venkatesh} provide context for communication arguments. Quantum sketches~\cite{kallaugher-parekh-voronova}, streaming realizations~\cite{niroula} and random-order streaming~\cite{voronova} raise related questions about how much of a state survives a read; see also~\cite{wang-xu-zhang}. None of these comparisons is a premise of the proof.
+
+For the Boolean matrix problem, a fixed matrix is preprocessed, the vector changes online, and a query asks for the disjunction of the selected coordinates in one row. The classical $\Omega((\log N/\log\log N)^2)$ bound for dynamic Boolean data structures (via a 2.5-round Multiphase game)~\cite{ko} concerns a specific classical setting. It does not automatically transfer to quantum memory or to every online matrix-vector formulation. No quantum tradeoff between update and row-query costs is proved here beyond Z. Besides the one-bit obstacle, we lack an analogue of D with sufficient fresh uncertainty. Multiplying across depths would reuse answers and overlapping time intervals; B2 justifies no such step.
+
+\clearpage
+\linespread{1}\selectfont
+\section{Finite checks and conclusion}\label{sec:end}
+Run \textsf{python3 -B verify.py}. The deterministic standard-library program needs no external data. Its 111 checks include 23 rejections of incorrect variants. These finite tests complement rather than replace the proofs.
+
+\begingroup\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}p{122mm}@{}}
+\toprule
+\textbf{Object}&\textbf{Independent check}\\\midrule
+D, A1 & Enumerate right-answer distributions and short codes, including repeated leaves, skips and padded depths.\\
+A2, A3 & Compare path coefficients and complex vectors, test phase moments, and verify both dilation branches on a basis with spectator registers.\\
+B1, B2 & Check the dense-coding factor and the six-cell example. Reject a free acceptance flag and an input-dependent initial state.\\
+T, T$^+$ & At $h=10^6$, $w=0.01h$, $S=N^{10}$, certify positivity in~\eqref{eq:finite}. Treat $\log(3h^2)$ symbolically and compare its coefficient and the constant term with~\eqref{eq:budget} using rational arithmetic.\\
+U, C1--C3 & Check reversible packed updates, a complex marginal, mixed-state disturbance, and clean interference of the two Bell routes.\\\bottomrule
+\end{tabular*}
+\endgroup
+
+\subsection*{Conclusion}
+The logarithmic lower bound for dynamic $w$-bit sums is optimal in the full entangled controlled-swap model with polynomially many logarithmic-width cells. A short description of adjacency, rather than the list of addresses, suffices to isolate a depth. Whole cells then move once across each selected boundary. Chronological conditioning accounts for the same memory throughout the computation, and the remaining loss from interference is explicit.
+
+The quantum lower bound matching $\Theta(\log N/\log\log N)$ for one-bit $\F$ prefix parity and the dynamic Multiphase/OMv questions remain open. Equation~\eqref{eq:budget} spends $O(m+K)$ bits against at most $K$ bits of Boolean answers, already losing at the correctness-set term. A solution would need more than a change of tree arity or a substitution of word width for answer width.
+
+\begingroup
+\footnotesize
+\setlength{\bibindent}{0pt}
+{\def\markboth#1#2{}\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{0.2pt}\setlength{\parskip}{0pt}}
+\bibliographystyle{plain}\bibliography{citation}}
+\endgroup
+\end{document}
