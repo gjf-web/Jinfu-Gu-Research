@@ -17,23 +17,41 @@ def write(name,s):
 def dump(x):return json.dumps(x,ensure_ascii=False,indent=2)+'\n'
 papers={x['slug']:x for x in json.loads(Path('research.json').read_text())['records']}
 selected={
-    'Entanglement, catalysis and quantum capacity':{
+    'Entanglement, catalysis, magic and quantum capacity':{
         'ppt-catalysis':'Two qutrits-to-two-qubits conversion passes every regularized relative-entropy PPT test yet fails under exact catalytic return, with quantitative approximate-return cost.',
-        'three-player-repetition':'Exponential parallel repetition for connected-support three-player entangled games in commuting-operator and finite-dimensional models.',
-        'three-player-phase-repetition':'Complete factorization-versus-exponential-decay dichotomy for three-player phase correlations and abelian sum games, with sharp hexagonal bounds.',
-        'depolarizing-gain':'Exact uniform (L ln L)(Q - Q^(1)) superadditivity scaling curve for high-dimensional depolarizing channels across all replacement probabilities.'
-    },
-    'Quantum codes, many-body physics and circuits':{
-        'quantum-code-distance':'Limiting relative distance bound below 0.316985 for exact binary quantum codes of dimension at least two, including nonstabilizer codes.',
-        'critical-peps':'Sharp bond-dimension dichotomy for periodic critical PEPS under logarithmic area laws: exponential at error 1/L versus polynomial at error 1/sqrt(L).',
+        'ppt-zero-error-sdp-depth':'Establishes the optimal worst-case SDP depth Theta(d^2) for exact PPT entanglement cost, including an explicit d = 11 separation witness and an analytic family for d >= 936.',
+        'magic-conversion-rigidity':'Completely resolves unit-rate pure single-qubit magic conversion rigidity under adaptive stabilizer operations without catalysis or borrowing.',
+        'weak-magic-conversion':'Optimal asymptotic conversion rate from weak magic states to fixed pure qubit targets, with CS/CCZ additivity and integer staircase structure.',
+        'fermionic-formation':'Determines the exact regularized Gaussian formation rate G(sigma_t) for all thermal fermion pairs 0 < t < 1 via orthogonal complex-structure compression and necessary-and-sufficient boundary conditions.',
         'equipartition-remainder':'Sharp remainder bounds and common-test constructions for quantum equipartition across all scales.',
-        'monitored-haar-circuits':'Phase transition and entanglement structure in monitored Haar random circuits.'
+        'non-phase-covariant-gaussian-norms':'Resolves ordinary Schatten p-to-q norms and heterogeneous tensor multiplicativity for finite-mode square non-phase-covariant bosonic Gaussian channels.'
     },
-    'Learning, tomography, magic and algorithms':{
-        'weak-magic-conversion':'Optimal asymptotic conversion rate from weak magic states to fixed pure qubit targets.',
+    'Quantum computing, complexity, games and algorithms':{
+        'three-player-repetition':'Exponential parallel repetition for connected-support three-player entangled games in commuting-operator and finite-dimensional models.',
+        'unlabelled-boson-sampling':'Unconditional polynomial-time classical weak simulation of unlabelled lossless Haar boson sampling for m >= c_0 n^2 modes.',
+        'quantum-dynamic-partial-sums':'First unconditional optimal lower bound t_u + t_q = Omega(log N) for dynamic w-bit Z_{2^w} partial sums and point assignments.',
+        'quantum-catalytic-logspace':'Unifies approximate catalytic restoration via the Bell-return deficit b(E) = p(E) - s(E) with a sharp dimension-free 3/2 pure-versus-worst-case factor.',
+        'single-measurement-universality':'Classifies every binary two-qubit Luders projector stratum into classically simulable versus universal BQP computation.',
+        'sublinear-fault-tolerant-qram':'Constructs a constant-degree O(N)-vertex synchronous protocol supporting adaptive coherent phase queries with sublinear amortized active work.',
+        'block-state-recovery':'Optimal worst-case query complexity for unknown state recovery from exact block encodings via a positive spectral filter and matching hidden-set lower bound.'
+    },
+    'Many-body physics, tensor networks and bosonic QEC':{
+        'homology-contour-infimum':'Proves a universal unrestricted integer-homology contour infimum D_* = |Z| for connected Liouville complex manifolds of complex dimension n >= 2.',
+        'pepu-light-cone-undecidability':'Proves Sigma^0_2-completeness for exact, single-site approximate, and exponential Lieb-Robinson light-cone properties of fixed-bond-dimension 2D TI PEPUs.',
+        'long-range-ground-state':'Self-contained deterministic MPS construction for unique gapped ground states of 1D power-law spin chains across all decay exponents 1 < alpha < infinity.',
+        'loss-kerr-bosonic-qec':'Exact four-regime asymptotic phase diagram for single-mode bosonic QEC under photon loss, dephasing, and Kerr nonlinearity with two-sided log-infidelity scaling.',
+        'bose-hubbard-inelastic-scattering':'Characterizes the first slow clock s = J^2 t / U of the unbounded untilted 1D Bose-Hubbard chain on an alternating {0, 3} background.',
+        'deterministic-gibbs-sweeps':'Separates continuous-time and deterministic range-1 Gibbs sweep mixing on bounded-degree expanders with uniformly bounded on-site fields.',
+        'critical-peps':'Sharp bond-dimension dichotomy for periodic critical PEPS under logarithmic area laws: exponential at error 1/L versus polynomial at error 1/sqrt(L).',
+        'gibbs-peps-mixtures':'Negative construction showing bounded-strength square-lattice qubit Gibbs states force super-polynomial PEPS bond-dimension growth in side length.',
+        'peps-heralded-recovery':'Product lower bound on local Gram matrices controlling boundary influence by site percolation for exact heralded erasure recovery in PEPS.',
+        'effective-interaction-divergence':'Explicit bounded finite-range square-lattice counterexample with divergent unweighted effective-interaction norm along a sequence of temperatures tending to infinity.'
+    },
+    'Tomography, metrology, self-testing and hypothesis testing':{
         'gaussian-block-threshold':'Exact copy-block threshold k* = 2m - 1 + e and optimal finite-block sample complexity Theta((m^2/eps^2)(1 + m/sqrt(k))) for energy-uniform Gaussian state tomography (no cubic term at k*), plus Theta_{m,k,eps}(log log E) subcritical scaling.',
-        'block-state-recovery':'Optimal worst-case query complexity for unknown state recovery from exact block encodings via a positive spectral filter and matching hidden-set lower bound.',
-        'long-range-ground-state':'Deterministic polynomial-bit-time MPS construction for unique gapped ground states of 1D power-law spin chains with decay exponent above two.'
+        'finite-memory-coin-testing':'Determines exact three-level finite-memory coin-testing error Theta_p(log n / n) for both window and infinite-tail criteria across every interior coin pair.',
+        'switch-self-testing':'Quantitative robust self-testing of the quantum switch normalized Choi state with purified-distance error of square-root order.',
+        'four-level-estimation':'Explicit four-level, 15-parameter counterexample (C_NH / C_H >= 156000 / 30301 > 5) refuting the fourfold Holevo-vs-non-Holevo estimation bound.'
     },
     'Externally cited and third-party checked':{
         'two-copy-estimation':'Formally recognized by OpenRSI Physics Commons (PC-090531, challenge #10748) as the earliest negative resolution (13 Dec 2026).',
@@ -92,7 +110,7 @@ for group,works in selected.items():
 <small>{by(p)}</small><p><b>{e(p['question'])}</b></p><p>{e(why)}</p>
 <details><summary>Result, scope and verification</summary><p>{e(p['result'])}</p>{limits(p)}</details>{links(p)}</article>'''
 write('featured.json',dump({'selection':'Editorial reading list. No ranking or priority claim.','records':cards}))
-page('featured','Selected papers','Sixteen flagship and externally cited entry points across entanglement, quantum codes, many-body physics, tomography and algorithms.',body)
+page('featured','Selected papers',f'{len(cards)} flagship and externally cited entry points across entanglement, quantum computing, many-body physics, tensor networks, bosonic QEC and tomography.',body)
 body='''<p lang="zh-Hans">引用具体成果时请使用该篇的 BibTeX，保留原作者顺序。只有使用整个目录时才引用数据集。</p>
 <h2>Research catalogue</h2><p>Jinfu Gu, <i>Jinfu Gu Research: Quantum Problems and Preprint Catalogue</i>. GitHub. Include your access date or a commit permalink.</p>
 <footer><a href="../CITATION.cff">CITATION.cff</a><a href="../catalogue.bib">Catalogue BibTeX</a><a href="../archive.bib">All paper citations</a></footer>
@@ -125,7 +143,7 @@ groups=defaultdict(list)
 for k,p in papers.items():
     assert p['sources'],k
     for s in p['sources']:
-        groups[source_key(s['url'])].append(dict(source=s,kind=kind(s['role']),**{
+        groups[source_key(s['url'])].append(dict(source=s,kind=kind(s.get('role') or s.get('relation') or ''),**{
             a:p[a] for a in ('slug','topic','topic_zh','question','formulation','title','authors','url','result','scope','proof_status','display_history')}))
 body='''<p lang="zh-Hans">按原题编号、猜想或文献反查展示稿。背景文献只说明研究关联。问题表述来自展示目录，原文和适用条件请核对所链接的来源。</p>
 <p>Search by problem code (OQP A52, PO5, Q50, Quantum 100), subject or source. Questions are catalogue formulations. Related literature alone does not establish the origin of a question or priority. Dates refer to the display archive.</p>'''
@@ -137,13 +155,13 @@ rows.sort(key=lambda r:(list(labels).index(r['matches'][0]['kind']),r['key']))
 body+=search('<select aria-label="Relationship"><option value="">All relationships</option>'+''.join(f'<option value="{a}">{b}</option>' for a,b in labels.items())+'</select>')
 for r in rows:
     s=r['matches'][0]['source']
-    body+=f'''<section id="{r['anchor']}"><h2><a href="{e(s['url'])}">{e(s['title'] or s['identifier'] or r['key'])}</a></h2>'''
+    body+=f'''<section id="{r['anchor']}"><h2><a href="{e(s['url'])}">{e(s.get('title') or s.get('label') or s.get('identifier') or s.get('id') or r['key'])}</a></h2>'''
     for x in r['matches']:
         p=papers[x['slug']]
         s=x['source']
         d=x['display_history']
         codes=' · '.join(w for w in p['search_terms'] if re.match('QSP-',w,re.I))
-        body+=f'''<article data-kind="{x['kind']}"><small>{e(labels[x['kind']])} · <a href="{e(s['url'])}">{e(s['identifier'] or s['url'])}</a> · {e(s['role'])}</small>
+        body+=f'''<article data-kind="{x['kind']}"><small>{e(labels[x['kind']])} · <a href="{e(s['url'])}">{e(s.get('identifier') or s.get('id') or s['url'])}</a> · {e(s.get('role') or s.get('relation') or '')}</small>
 <p>{e(p['topic'])} · {e(p['topic_zh'])} {e(codes)}</p><h3>{e(p['question'])}</h3>
 <p>→ <a href="../{p['slug']}/">{e(p['title'])}</a></p><small>{by(p)}</small>
 <p>{e(p['result'])}</p><details><summary>Formulation, scope and review status</summary><p>{e(p['formulation'])}</p>{limits(p)}</details>

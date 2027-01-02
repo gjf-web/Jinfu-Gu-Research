@@ -39,7 +39,7 @@ This repository (`gjf-web/Jinfu-Gu-Research`) is the public non-arXiv working-pr
   7. Never force-push `main`; always verify `git ls-remote origin refs/heads/main` matches local `HEAD`.
 
 ## 5. Three-Tier Homepage Organization & Editorial Entry Policy
-- The public homepage (`index.html`) organizes all live non-arXiv preprints into three score-free editorial tiers (keeping every `<section class="row">` unhidden so search and `tests/search.mjs` traverse the full archive): **Selected flagship preprints** (matching `scripts/curate.py` / `featured/`), **Preprints**, and **Technical notes & working archive**.
+- The public homepage (`index.html`) organizes all live non-arXiv preprints into three score-free editorial tiers (keeping every `<section class="row">` unhidden so search and `tests/search.mjs` traverse the full archive): **Selected flagship preprints** (matching `scripts/curate.py` / `featured/`), **Preprints & technical archive**, and **Superseded preprints** (external supersession or consolidation into an expanded edition, preserved with `#superseded-notice` banners for chronology and permanent URLs).
 - **No internal scoring labels**: Never display internal review scores, tiers, or rankings in public HTML, Markdown, JSON, or search files.
 - New standalone additions should clear internal pre-display review and carry honest Lean 4 / `checks.zip` boundaries before promotion to `Selected flagship preprints`.
 
