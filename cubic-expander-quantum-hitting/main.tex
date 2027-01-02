@@ -1,0 +1,1284 @@
+\documentclass[11pt,twoside]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,textwidth=157mm,textheight=239mm,centering,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{newpxtext}
+\usepackage[scaled=.94]{inconsolata}
+\usepackage{amsmath,amsthm,mathtools,newpxmath}
+\usepackage{microtype,booktabs,array,enumitem,fancyhdr,caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{006F70}
+\definecolor{rust}{HTML}{AC4621}
+\definecolor{slate}{HTML}{46627B}
+\usepackage[bookmarksnumbered=true,colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\usepackage{bookmark}
+\bookmarksetup{depth=2}
+\hypersetup{pdftitle={Remote quantum hitting on explicit cubic expanders},pdfsubject={Quantum walks, spectral gaps, and classical query complexity},pdfauthor={}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\small\sffamily\bfseries\color{ink}\thepage}
+\fancyhead[LO]{\small\sffamily\color{slate}\nouppercase{\leftmark}}
+\fancyhead[RE]{\small\sffamily\color{slate}Remote quantum hitting on explicit cubic expanders}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
+\renewcommand{\headrulewidth}{.3pt}
+\captionsetup{font=small,labelfont={bf,sf,color=ink},skip=6pt}
+\setlist{leftmargin=*,topsep=4pt,itemsep=3pt,parsep=1pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\newcommand{\guideentry}[2]{\par\noindent\makebox[2.3em][l]{\sffamily\bfseries\ref{#1}}\hyperref[#1]{#2}\nobreak\dotfill\nobreak\pageref{#1}\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{.8pt}
+\linespread{1.035}
+\frenchspacing\raggedbottom
+\clubpenalty=8500 \widowpenalty=8500 \displaywidowpenalty=6000
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\renewcommand{\vv}{\mathbf{1}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\bN}{\mathsf{N}}
+\newcommand{\bB}{\mathsf{B}}
+\newcommand{\Ga}{\mathcal{G}}
+\newcommand{\Da}{\Delta_{\mathrm{abs}}}
+\newcommand{\go}{G^\circ}
+\newcommand{\Bad}{\mathrm{Bad}}
+\newcommand{\Sl}{\mathrm{SL}_2}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\tikzset{every picture/.style={line cap=round,line join=round},
+  flow/.style={-{Stealth[length=2mm]},line width=.75pt,ink},
+  lbl/.style={font=\small\sffamily,text=ink,align=center},
+  tinylabel/.style={font=\footnotesize\sffamily,text=slate,align=center},
+  dot/.style={circle,fill=ink,inner sep=1.8pt},
+  panel/.style={draw=slate!70,rounded corners=2pt,fill=slate!4,inner sep=5pt,align=center,font=\small\sffamily,text=ink}}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Remote quantum hitting}{opening}
+\begin{center}
+{\color{sea}\rule{.22\linewidth}{1.15pt}}\par\medskip
+{\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont Remote quantum hitting\\on explicit cubic expanders\par}
+\medskip
+{\large\itshape A zero mode, a congruence tower, and a hidden labeling\par}
+\end{center}
+\begin{abstract}
+\noindent For even $n\ge320$ we construct a deterministic, strictly growing family of simple cubic graphs on $N=2^{\Theta(n)}$ vertices, with absolute normalized spectral gap at least $1/640000$. From a specified vertex, either the adjacency quantum walk or the flip--flop Grover walk reaches a specified vertex at distance $\Theta(n)$ with constant probability in a linear time window. The only randomness needed for classical hardness is a uniform permutation of the names of a \emph{fixed} graph. Even knowing the abstract graph and the entrance neighborhood described below, a classical algorithm needs $\Omega(2^{n/640})$ queries. A quantum algorithm uses $O(n)$ uncolored adjacency queries and no exit test. A degree-eight construction gives gap $1/400$ and lower bound $\Omega(7^{n/640})$.
+
+The two ends concentrate an exact zero mode of the layer quotient. Horizontal edges on an odd layer remove periodicity without moving that mode. A single alphabet of integral quaternions supplies expansion and excludes short cycles even across the junctions of different layers. We prove the arithmetic estimates by elementary exponential sums. For comparison, without the end adjustment a natural quartic construction has vanishing \emph{peak} probability in every linear window for both walks.
+\end{abstract}
+\section*{The problem and the result}
+\markboth{The problem and the result}{}
+A spectral gap controls the relaxation of a lazy random walk. It does not say how much of the amplitude from one vertex a unitary walk can concentrate at another. An expander can have logarithmic diameter while a typical remote vertex has exponentially little probability on this time scale. Our question is whether one can select a pair with a large transition probability, at the smallest possible fixed degree, and keep the exit hard to identify by classical exploration. In particular, the construction must not need an edge label to specify what the quantum walk does at a junction.
+
+The entrance--exit problem on welded trees provides the model for this question \cite{walk}. Here the large graph, including every connection across the middle, is public in abstract coordinates. The input hides only a bijection. We distinguish producing the exit name from recovering a path, and distinguish an unmarked walk from a controlled algorithm using that walk. Both distinctions matter for the comparison.
+
+\key{Context and scope}
+The distinction between a path and an endpoint is particularly relevant to work on forgetting intermediate information \cite{forget}. Hierarchical graphs \cite{hierarchy} provide a setting for asking how changing the sizes of successive layers affects a walk. Here we keep the degree fixed even at the endpoints. We also distinguish the constant gap required here from a Laplacian spectral gap guarantee of order $1/\operatorname{polylog} N$ for mild expanders \cite{lt}: a lower bound of the latter form alone does not show that a gap tends to zero. Our discrete walk uses the uniform coin, not the more general framework of multidimensional walks \cite{multi}.
+
+For further context we include the related preprints \cite{belovs,mp,cccgmp} (note that \cite{mp} is subsumed by \cite{cccgmp}). We make no priority claim and use no theorem from the bibliography. Our comparison is between algorithms with precisely the access described below. In particular it does not charge the classical algorithm for time spent computing with a copy of the abstract graph. The lower bound is exponential in $n$, not in the number of vertices.
+
+\newpage
+\pdfbookmark[1]{Model and main theorems}{mainclaims}
+\key{Oracle and normalization}
+Write $A$ for adjacency, $d$ for degree, $q=d-1$, and $d=\theta_1>\theta_2\ge\cdots\ge\theta_N$ for the spectrum of a connected regular graph. We use
+\[
+ \Delta=1-\theta_2/d,\qquad \Da=1-\max_{i>1}|\theta_i|/d .
+\]
+The latter includes the negative end of the spectrum. Unless otherwise stated, all norms are counting $\ell^2$ norms or their induced operator norms. A name is an element of $[N]=\{1,\ldots,N\}$. Given the family parameters and $\pi(s)$, the task is to output $\pi(t)$, where $\pi:V(G)\to[N]$ is a uniform bijection. One adjacency query on $x$ returns the \emph{set} of names adjacent to $x$, encoded in increasing numerical order. There is no inherited order, edge color, orientation, layer number or inverse port. Quantum access adds this encoding reversibly into an answer register; a single entry and a whole row are equivalent up to a fixed factor. A separate exit test, when allowed, returns $[x=\pi(t)]$. Any name may be guessed. Providing an efficient public map from abstract coordinates to names would trivialize the task; explicitness refers only to the abstract graph.
+
+\begin{mainthm}[Fixed graphs, hidden names]\label{thm:main}
+For even $n\ge320$ each row of Table~\ref{tab:claims} defines a strictly growing family $(G_n)$ of connected, unweighted, simple, undirected, edge-uncolored regular graphs. Each $G_n$ has $N=N_n=2^{\Theta(n)}$ vertices, distinguished singletons $s,t$ at distance $D=2m=\Theta(n)$, and a deterministic local row algorithm using $O(n^2)$ bit operations and $O(n)$ working bits. Call the four rows with an end adjustment \emph{regulated}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The gaps in the table hold on the \emph{entire graph}. Two disjoint end regions $C_s,C_t$ have size $H_0=O(n)$ each. Only for the assertion about balls, set $\go=G\setminus(C_s\cup C_t)$. Every induced ball of radius $R=\lfloor n/320\rfloor$ in $\go$ is a tree, including balls centered in the middle. The two regions remain present in every walk and oracle.
+\item On each regulated graph, start at $s$. For the continuous-time quantum walk (CTQW) $\exp(-\ii\tau A)$ choose $\tau$ uniformly in $[0,1536n]$. For the discrete-time quantum walk (DTQW) start uniformly on the arcs out of $s$ and take $2j$ flip--flop Grover steps, with $j$ uniform in $0\le j<768dn$. Either experiment has probability at least $1/576$ of observing $t$. Neither uses a mark. There is also a finite CTQW time grid with the same guarantee.
+\item Quantum phase estimation gives a constant-accuracy simulation on the linear time scale with $O(n)$ row queries. A coherent filter followed by classical sampling outputs $\pi(t)$ with probability at least $2/3$ using $O(n)$ row queries and \emph{zero} exit tests. These statements hold for every labeling of each regulated graph.
+\item For all five families, any adaptive randomized classical algorithm achieving a fixed positive success probability requires $\Omega(q^{n/640})$ queries. It may know $G,s,t$ in abstract coordinates, the complete correspondence $\pi|_{C_s}$ for free, and the exit status of every name encountered. The probability is over the labeling and its own coins.
+\end{enumerate}
+\end{mainthm}
+\begin{table}[ht]
+\centering
+\caption{Guarantees for the five rows. In the last two rows the graph is bipartite, so that $\Da=0$. The large central layer is not an end region.}\label{tab:claims}
+\begin{tabular}{@{}ccclcc@{}}
+\toprule
+Row & $d$ & End adjustment & Gap bound & Horizontal degree & Classical cost\\
+\midrule
+$3$ &3&yes&$\Da\ge 1/640000$&1&$\Omega(2^{n/640})$\\
+$4$ &4&yes&$\Da\ge 1/640000$&2&$\Omega(3^{n/640})$\\
+$8$ &8&yes&$\Da\ge 1/400$&6&$\Omega(7^{n/640})$\\
+$\bB$ &4&yes&$\Delta\ge 1/640000$&0&$\Omega(3^{n/640})$\\
+$\bN$ &4&no&$\Delta\ge 1/640000$&0&$\Omega(3^{n/640})$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\pdfbookmark[1]{Unregulated comparison and proof guide}{roadmap}
+\markboth{Comparison and guide to the proofs}{}
+\begin{mainthm}[Unregulated comparison]\label{thm:naive}
+In row $\bN$, two rooted trees with four children at the root and three at each later internal vertex meet a common central layer through two $(3,2)$-biregular interfaces. The CTQW window $[0,72n^2]$ and the DTQW sample of $144n^2$ even times each give mean hitting probability at least $1/(144n^2)$. Yet, writing $p_{\rm c},p_{\rm d}$ for the two vertex probabilities, for every fixed $C>0$,
+\[
+ \sup_{0\le\tau\le Cn}p_{\rm c}(\tau)+\max_{0\le a\le Cn,\ a\in\Z}p_{\rm d}(a)=o(1).
+\]
+The peak bound holds for every wiring with the same layer parameters.
+\end{mainthm}
+
+\key{Guide to the proofs}
+The entrance generates a tridiagonal matrix of dimension $2m+1$. A short sequence of changes to the backward degrees puts order-one zero-mode weight at both ends and order-$1/n$ weight per site in the long interior. These changes must leave room for growth. In degree three repeating the pair $(1,2)$ would give a long corridor of equal widths; we use a four-layer cell instead. Horizontal edges appear only on a layer where the zero mode vanishes, but their effect on the inverse off the kernel must still be estimated.
+
+The global gap, in contrast, depends on modes that need not be constant on layers. We put a signed energy inequality on one fiber and propagate it to the entire graph. Finally, the classical lower bound needs neither spectral estimate. It needs absence of short cycles after removing the two ends. A short cycle can use several interfaces, so separate girth estimates for the interfaces would be insufficient. We preserve a smaller congruence coordinate across a band of forest levels to detect such cycles.
+
+For transport alone, proceed from Table~\ref{tab:layers} to Sections~\ref{sec:quant} and~\ref{sec:peak}. If $b_i$ edges point forward per site on layer $i$ and $a_{i+1}$ point back per site on the next layer, then
+\[
+ \frac{N_{i+1}}{N_i}=\frac{b_i}{a_{i+1}},\qquad
+ \big|\bra{i+1}A\ket i\big|^2=b_i a_{i+1}
+\]
+for normalized uniform layer vectors. A width ratio and a squared coupling therefore respond in opposite ways to the same change in the backward degree. Alternating coupling ratios govern the zero mode; ordinary width ratios govern the energy comparison.
+
+For the graph construction, the short-word test \eqref{eq:F} and signed inequality \eqref{eq:E} specify the required alphabet. Section~\ref{sec:arith} and Appendix~\ref{sec:circle} prove both from scratch. Section~\ref{sec:classical} needs only regularity, the forests and the tree balls. Only elementary linear algebra, calculus and basic probability are presupposed.
+
+\medskip\noindent{\large\bfseries Contents}\par\smallskip
+\begingroup\setlength{\parskip}{1pt}
+\guideentry{sec:arith}{An alphabet with expansion and a short-word test}
+\guideentry{sec:graph}{Layers, templates and the local rule}
+\guideentry{sec:balls}{Tree balls and explicitness}
+\guideentry{sec:gap}{The two spectral ends of the full graph}
+\guideentry{sec:quant}{Endpoint weight and unmarked quantum transport}
+\guideentry{sec:peak}{Without regulation: a vanishing linear-window peak}
+\guideentry{sec:classical}{A query lower bound with only the names random}
+\guideentry{sec:limits}{Symmetry, spectral windows and related targets}
+\guideentry{sec:circle}{Integral words and elementary equidistribution}
+\guideentry{sec:comparison}{A probabilistic degree-twelve comparison}
+\guideentry{sec:verify}{Finite checks and reproducibility}
+\endgroup
+\clearpage
+\section{An alphabet with expansion and a short-word test}\label{sec:arith}
+We need permutations with three properties. Some must give a spectral gap, a much larger collection must distinguish short words, and all must commute with forgetting the last digits of an address. We use right multiplication on cosets, not an assumption about the spectrum of a prime-power lift.
+
+\subsection{Finite quotients and prefix coordinates}\label{sec:atlas}
+Use integral Hamilton quaternions $x=x_0+x_1\mathbf i+x_2\mathbf j+x_3\mathbf k$ with $\mathbf i^2=\mathbf j^2=\mathbf k^2=\mathbf i\mathbf j\mathbf k=-1$. Conjugation changes the signs of the last three coordinates, reverses products, and gives $\nu(x)=x\bar x=\sum_i x_i^2$. In particular $\nu$ is multiplicative. Modulo $q^l$, the elements with unit norm are invertible, with inverse $\bar x/\nu(x)$. Work projectively: divide by the central group of \emph{unit} scalars. For odd $q$ take the subgroup $\Ga_l$ of classes with nonzero square norm modulo $q$. For $q=2$, $l\ge2$, require real part odd, vector part even and norm $1\bmod 8$. The latter condition is determined already modulo $4$, since changing a coordinate by $4$ does not change its square modulo $8$. These restrictions are preserved by multiplication, inverse and unit rescaling.
+
+Let $X_l=H\backslash\Ga_l$, with its right action. In Table~\ref{tab:atlas} we suppress class brackets; $e_H$ is an exponent of $H$, and $r$ will count pairs used for expansion. For $q=7$ the displayed generator has cube $-8$ and neither its first nor its second power is scalar modulo $7$.
+\begin{table}[ht]
+\centering
+\caption{Arithmetic parameters. The prime $p$ is a norm, whereas $q=d-1$ is the radix of the tower.}\label{tab:atlas}
+\begin{tabular}{@{}ccclccc@{}}
+\toprule
+$q$ & $p$ & First $l$ & $H$ & $e_H$ & $|X_l|$ & $r$\\
+\midrule
+2&41&2&$\{1\}$&1&$2^{3l-4}$&20\\
+3&37&1&$\{1,\mathbf i,\mathbf j,\mathbf k\}$&2&$3^{3l-2}$&18\\
+7&37&1&$\langle1+\mathbf i+\mathbf j+\mathbf k\rangle$&3&$8\cdot7^{3l-2}$&18\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here is one derivation of the counts and a simultaneous numbering algorithm. Normalize the first coordinate nonzero modulo $q$ (the pivot) to $1$ at full precision. For odd $q$, the numbers of base classes before taking $H$-orbits are $12$ and $168$: for $i=0,\ldots,3$ put $i$ leading zeros before the pivot and sum
+\[
+ \sum_{z\in\F_q^{3-i}}[1+\textstyle\sum_j z_j^2\in(\F_q^*)^2].
+\]
+For a direct evaluation start with a unit mass at residue zero and convolve successively with the square counts $(1,2,0)$ or $(1,2,2,0,2,0,0)$, summing at residues one less than a nonzero square after zero through three convolutions. Left multiplication acts freely on group elements, so division by $4$ and $3$ gives $3$ and $56$. For $q=2$ normalize the real part to $1$. An even number of the three vector coordinates must be $2\bmod4$, giving four choices. Each subsequent level adds one unrestricted digit to each nonpivot coordinate.
+
+For a coset address normalize each of the $H$-translates as above, and choose the one whose reduction at the first level is lexicographically least. Freeness at that level makes the choice unique. Record the rank of this base representative in lexicographic order, followed, level by level, by the new digits of the three other coordinates in coordinate order. Ranks and offsets start at zero. In particular projecting from $l$ to $u$ deletes precisely the last $3(l-u)$ radix-$q$ digits. Reduction commutes with multiplication and with passage to left cosets, so
+\begin{equation}\label{eq:prefix}
+ \operatorname{pr}_u(xg)=\operatorname{pr}_u(x)\operatorname{pr}_u(g).
+\end{equation}
+No homomorphism structure on the coset set is needed.
+
+\subsection{Letters and detection of short words}\label{sec:short}
+Take the integral quaternions of norm $p$ with positive odd real part and even vector part. For real parts $1,3,5$ the squared lengths of the vector parts divided by $4$ are $9,7,3$ at $p=37$, and $10,8,4$ at $p=41$. Counting signed permutations of triples gives respectively $30,0,8$ and $24,12,6$ solutions. Thus we have $p+1$ letters paired by conjugation. Select the lexicographically greater in each pair and list the selections in increasing order as $a_1,\ldots,a_r,b$. All belong to $\Ga_l$: $37\equiv1\pmod3$, $37\equiv3^2\pmod7$, and $41\equiv1\pmod8$. An inverse letter is represented by the conjugate, not by a new division in the integral ring.
+
+The numbered alphabet consists of $a_1,\ldots,a_r$ followed, at number $ir+j$ for $1\le i,j\le r$, by
+\begin{equation}\label{eq:bank}
+ b a_i b a_j b^{-1}a_i^{-1}b^{-1} .
+\end{equation}
+The letter $b$ itself is reserved, not numbered. An inverse of a numbered letter has the negative of its number. The integral word lemma in Appendix~\ref{app:free} proves both that the original pairs freely generate projectively and that the $r+r^2$ numbered pairs are still free. In particular a nontrivial reduced word in the latter expands to a nonempty reduced word in the former.
+
+\begin{lem}[Fixed-point test]\label{lem:F}
+If a nontrivial free word of length at most $w$ in numbered letters fixes any point of $X_u$, then
+\begin{equation*}\tag{F}\label{eq:F}
+ q^u\le p^{7we_H/2} .
+\end{equation*}
+\end{lem}
+\begin{proof}
+For its value $W$, fixing $Hg$ means $gWg^{-1}\in H$, whence $W^{e_H}=1$ in $\Ga_u$. Expand and freely reduce the original letters. Strip inverse pairs at opposite ends, obtaining a conjugate of a nonempty cyclically reduced core $v_0$. Its power $v_0^{e_H}$ is reduced, has length $e_H|v_0|\le7we_H$ and still maps to the projective identity. Its integral product has norm $p^{e_H|v_0|}\le p^{7we_H}$. It is not a scalar over the integers, yet every vector coordinate is divisible by $q^u$. One nonzero such coordinate suffices.
+\end{proof}
+
+\subsection{A signed inequality after deleting one pair}\label{sec:E}
+Write $R_g f(x)=f(xg)$. The operators are unitary and $R_g^*=R_{g^{-1}}$. On $\Ga_l$ let $M$ be the sum of the $p+1$ original letters acting by right translation. In particular $M$ is Hermitian. For fixed $l$, Appendix~\ref{sec:circle} proves two facts:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item On $\nu(x)=P=p^j$, $x\equiv1\pmod2$, the counts in any two projective classes of $\Ga_l$ differ by $O_{l,\varepsilon}(P^{7/8+\varepsilon})$.
+\item The reduced words of length $j$ are exactly the integral points on that sphere not divisible by $p$, modulo overall sign. Their operator sum is $P_j(M)$ with
+\begin{equation}\label{eq:gen}
+ \sum_{j\ge0}P_j(x)z^j=\frac{1-z^2}{1-xz+pz^2} .
+\end{equation}
+\end{enumerate}
+For $j\ge2$ remove multiples of $p$ by subtracting the counts for $p^{j-2}$. Multiplication by the odd scalar $p$ preserves $x\equiv1\pmod2$ and, since $(p,q)=1$, also preserves its class in $\Ga_l$. The two points $\pm x$ are distinct and belong to the same class; divide by two. On $\vv^\perp$ the common part of all counts contributes zero, as $\sum_g R_g$ is $|\Ga_l|$ times the constant projection. Thus
+\[
+ \norm{P_j(M)|_{\vv^\perp}}=O_{l,\varepsilon}(p^{(7/8+\varepsilon)j}),
+\]
+absorbing $|\Ga_l|$ into the constant. The order of limits is important: we fix the finite quotient first and let the word length tend to infinity.
+
+If a real eigenvalue $x$ on this subspace satisfied $|x|>p^{7/8}+p^{1/8}$, then
+\[
+ x^2-4p>(p^{7/8}-p^{1/8})^2>0 .
+\]
+The denominator in \eqref{eq:gen} has distinct roots; the smaller in modulus, $r_1$, has $|r_1|=2/(|x|+\sqrt{x^2-4p})<p^{-7/8}$. In particular $1-r_1^2\ne0$. This simple pole contradicts the coefficient bound: take $\varepsilon$ so small the series converges absolutely at $r_1$ and multiply by the denominator. The bound $|x|\le p^{7/8}+p^{1/8}$ descends to $X_l$ by restricting to left $H$-invariant functions (the squared norm changes by the common factor $|H|$).
+
+\begin{prop}[Deletion margin]\label{prop:E}
+For $\sigma\in\{1,-1\}$, with $f\perp\vv$ required only when $\sigma=1$, one has on $X_l$
+\begin{equation*}\tag{E}\label{eq:E}
+ \sum_{j=1}^r\norm{f-\sigma R_{a_j}f}^2\ge8\norm f^2 .
+\end{equation*}
+\end{prop}
+\begin{proof}
+The sum is the form of $2rI-\sigma\sum_{j=1}^r(R_{a_j}+R_{a_j}^*)$. Removing $b,\bar b$ decreases the degree by two and costs at most two in the nonconstant operator norm. Since $37^{7/8}<24$, $41^{7/8}<26$ and $p^{1/8}<2$, the remaining margin is at least $8$ in each case. For the negative sign the constant direction has coefficient $4r$.
+\end{proof}
+This relatively weak estimate is enough. It supplies spare letters for \eqref{eq:bank} without a Ramanujan bound, uniform error constants in the level, or a search for a good quotient.
+\section{Layers, templates and the local rule}\label{sec:graph}
+\subsection{Layer sizes and the two ends}\label{sec:layers}
+Layer $V_i$ has size $N_i$, with $V_0=\{s\}$, $V_{2m}=\{t\}$. On the left arm, $a_i$ edges per vertex lead to the preceding layer and $b_i$ to the following layer. Here $a_0=0$, $b_i=d-a_i$ for $i<m$. Use the reflected degrees on the right. At the middle set $a_m=b_m=e$, and give each vertex $c=d-2e$ neighbors in its own layer. Elsewhere no horizontal edges are allowed. From now on a degree $a_i$ and an arithmetic letter $a_j$ are distinguished by context.
+
+In Table~\ref{tab:layers}, $k$ is the least positive integer with $\mathrm{base}^k\ge n$, except that $k=0$ for $\bN$. Repetition is denoted by a superscript. The displayed end pattern has length $h$; append $L$ entries equal to $1$ before the central degree $e$. Choose the unique $l\in\{n,n+1\}$ making $L$ even. In particular $l$ is odd for $\bN$. Then $m=h+L+1$ is odd. The two end regions comprise depths $0$ through $h$ inclusive from their respective roots; $\partial C_s=V_h$. We call $V_{m-1},V_{m+1}$ the leaves. They are leaves of the forests, not degree-one vertices of the graph.
+\begin{table}[ht]
+\centering
+\caption{One arm, read from its endpoint. $B$ counts leaf types on one side, $C$ central types. The letter $\bB$ denotes a row, not the integer $B$.}\label{tab:layers}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+Row & Base & $a_1,\ldots,a_h$ & $L$ & $e$ & $c$ & $B$ & $C$ & $J$\\
+\midrule
+$3$&4&$(1,2,1,1)^k$&$3l-2k$&1&1&24&48&25\\
+$4$&3&$(1,2)^k$&$3l-k$&1&2&12&36&49\\
+$8$&7&$(1,4)^k$&$3l-1-k$&1&6&1&7&27\\
+$\bB$&3&$(1,2)^k$&$3l+1-k$&2&0&36&54&91\\
+$\bN$&--&empty&$3l+1$&2&0&36&54&91\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Balance gives $N_0=1$, $N_{i+1}=N_i b_i/a_{i+1}$ and $N_{2m-i}=N_i$. In the $j$th cubic cell the first three widths are $3\cdot2^{2j-2}$ and the fourth is $3\cdot2^{2j-1}$. In the even-degree cells the two widths are $d q^{j-1}$ and $2q^j$. Consequently $H_0=\sum_{i=0}^hN_i=O(n)$, and the leaf widths are $3\cdot2^{2k+L-1}$ in degree three and $d q^{k+L-1}$ otherwise, including $\bN$. Substitution yields
+\begin{equation}\label{eq:count}
+ N_{m-1}=B|X_l|,\qquad N_m=C|X_l|,\qquad N=N_m+2\sum_{i<m}N_i .
+\end{equation}
+The choice of $l$ simultaneously matches these widths to exact coset counts and places the middle on an odd index.
+
+For later use set $u=\lfloor l/2\rfloor$, $P_0=3(l-u)$ and $R=\lfloor n/320\rfloor$. For $n\ge320$, $k\le1+\log_3 n\le n/16$ (the last difference is increasing). Thus $2n\le L\le3n+4$, $m\le4n$, $u\ge160R$, and
+\begin{equation}\label{eq:slack}
+ 2R+1\le480R\le P_0\le 3(n+2)/2<2n\le L,\qquad m-1-P_0=h+L-P_0\ge h+1 .
+\end{equation}
+The elementary estimates here and below also hold for odd $n$. Using even $n$ in Theorem~\ref{thm:main} prevents duplicate indices; we prove strict growth in Section~\ref{sec:balls}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \flip in {1,-1}{
+\begin{scope}[shift={(7.35,0)},xscale=\flip]
+\filldraw[fill=rust!10,draw=rust] (-7,0)--(-5.5,.43)--(-5.5,-.43)--cycle;
+\filldraw[fill=slate!7,draw=slate] (-5.5,.43)--(-3.55,.84)--(-3.55,-.84)--(-5.5,-.43)--cycle;
+\filldraw[fill=sea!10,draw=sea] (-3.55,.84)--(-.75,1.25)--(-.75,-1.25)--(-3.55,-.84)--cycle;
+\filldraw[draw=ink,fill=ink!12] (-.75,1.25) rectangle (-.49,-1.25);
+\foreach \y in {-1,-.5,0,.5,1}{\draw[slate!75] (-.49,\y)--(-.18,1.3*\y);}
+\draw[draw=sea,decorate,decoration={brace,amplitude=3pt}] (-3.55,1.44)--(-.75,1.44);
+\node[dot] at (-7,0) {};
+\end{scope}}
+\filldraw[fill=ink,draw=ink] (7.17,-1.54) rectangle (7.53,1.54);
+\foreach \x/\t in {5.2/{P_0},9.5/{P_0}}{\node[lbl] at (\x,1.8) {$\t$ steps};}
+\node[lbl] at (7.35,1.87) {$V_m$};
+\foreach \x/\s in {.35/s,14.35/t}{\node[lbl,above] at (\x,.13) {$\s$};}
+\foreach \x/\s in {1.3/s,13.4/t}{\node[lbl,text=rust] at (\x,-.8) {$C_\s$};}
+\foreach \x in {2.82,11.88}{\node[tinylabel] at (\x,0) {forest};}
+\foreach \x in {5.18,9.52}{\node[lbl] at (\x,0) {prefix $X_u$\\[-1pt]$+$ suffix};}
+\foreach \x in {6.72,7.98}{\node[tinylabel] at (\x,-1.59) {$X_l$};}
+\draw[slate!40] (.25,-1.98)--(14.45,-1.98);
+\node[lbl,anchor=west] at (.25,-2.57) {Rows $3,4,8,\mathsf B,\mathsf N$};
+\node[panel] (par) at (5.88,-2.57) {$(v,x,z)$};
+\node[panel,fill=sea!6,draw=sea] (child) at (11.45,-2.57) {$(v,xg_{\eta,v,j},zj)$};
+\draw[flow] (par)--node[tinylabel,above]{child digit $j$} (child);
+\end{tikzpicture}
+\caption{The two arms and the congruence band (not to scale). Each leaf type carries $X_l$. Inside the band every step changes a projected coset as well as the suffix. The two shaded tips remain in the graph for all spectral and algorithmic assertions.}\label{fig:tower}
+\end{figure}
+
+\subsection{The three-layer core}\label{sec:core}
+The template has $C$ central types $z_i$ and $B$ leaf types on each side, each carrying $X_l$. An oriented template edge $v\to w$ labeled $g$ specifies the \emph{undirected} edges $(v,x)\sim(w,xg)$ for all $x$. Reverse traversal reads $g^{-1}$. A template loop contributes both incidences, so in a row it yields the two shifts $g,g^{-1}$. Work for the moment with a multigraph of incidences. A spanning tree is labeled by the identity, every other edge (a chord) by its own numbered letter. Chords $1,\ldots,r$ are the ones used in \eqref{eq:E}. The largest chord number is $J$ in Table~\ref{tab:layers}. All type indices start at zero. The following specifications also fix orientations of all nonidentity labels.
+
+\key{Row 3}
+Form a subdivided cycle, proceeding from $z_i$ via a leaf to $z_{i+1\bmod 48}$ for $0\le i<48$. The leaf is on the left for even $i$ and on the right for odd $i$, numbered $\lfloor i/2\rfloor$ on its side. All these edges except the very last are tree edges, with root $z_{23}$; the last, oriented into $z_0$, is chord $25$. Insert the matching $z_i\to z_{i+24}$, $0\le i<24$, as chords $i+1$.
+
+\key{Row 4}
+Attach left leaf $j$ to $z_{3j},z_{3j+1},z_{3j+2}$ by tree edges. Join $z_0,z_3,\ldots,z_{33}$ in that order in a cycle; its closing edge into $z_0$ is chord $25$, the rest tree edges. For each of the other $24$ central types put one loop, chords $1$ through $24$ in increasing type order. Right leaf $j$ attaches to the same triple in order, oriented toward the center. The first edge is a tree edge; the other two get consecutive numbers starting at $26$, scanning the leaves in increasing order. Root at $z_{15}$.
+
+\key{Row 8}
+Root at the unique left leaf and attach it to all seven central types by tree edges. Give each central type three loops, chords $1$ through $21$ in type order. The right leaf points to $z_0,\ldots,z_6$, the first edge in the tree and the remaining six numbered $22$ through $27$.
+
+\key{Rows $\bB$ and $\bN$}
+First make a cubic graph on the 36 left leaf types. In order of children $j=1,\ldots,35$ take parent $0$ for $j\le3$ and $1+\lfloor(j-4)/2\rfloor$ otherwise. This breadth-first tree has height four. List the missing degree-three stubs in increasing vertex order with repetitions, and pair entry $i$ with entry $i+19$ for $0\le i<19$. More explicitly the extra edges are $(j,j+9),(j,j+10)$ for $17\le j\le25$, and $(26,35)$. The pairs are distinct and none is a tree edge, since all parents are at most $16$. Thus even before subdivision there are zero loops and zero parallel edges.
+
+Scan first the tree and then the extra pairs in the given order. Subdivide each edge by a fresh $z_i$, orienting both halves from the leaf toward $z_i$. Keep both halves of an original tree edge and the first half of each extra pair in the template tree. Number the second halves of the extra pairs $1,\ldots,19$. On the right, copy the incidences in the same scan order, with a tree edge on the first occurrence of each right leaf and chords $20,\ldots,91$ on all other occurrences. Root at left leaf $0$. Each side is a $(3,2)$-biregular interface to the \emph{same} central layer.
+
+These instructions give a tree on all types in each case: in the last three descriptions each new right leaf joins the existing tree only once. Counting incidences gives degrees $(e,e,c)$ to the two sides and the middle at every central type, and $q$ edges to the middle at each leaf. There remain enough letters for the forests: $J+2Bq$ is, in row order, $121,121,41,307,307$, always at most $r+r^2$.
+
+\subsection{Forest addresses and ordinary interfaces}\label{sec:wire}
+On side $\eta=0,1$ (left, right), count $a$ layers back from a leaf toward its endpoint. For $0\le a\le P_0$ the layer is indexed, in mixed-radix order, by
+\[
+ (v,x,z),\qquad 0\le v<B,\quad x\in X_u,\quad z\in\{0,\ldots,q-1\}^{P_0-a}.
+\]
+Indeed $|X_l|=q^{P_0}|X_u|$ and each step back divides the width by $q$. At the leaf $(x,z)$ is the actual $X_l$ address of Section~\ref{sec:atlas}. Toward the leaf a child step is
+\begin{equation}\label{eq:child}
+ (v,x,z)\longmapsto(v,xg_{\eta,v,j},zj),\quad 0\le j<q,\qquad
+ \operatorname{number}(g_{\eta,v,j})=J+1+(\eta B+v)q+j .
+\end{equation}
+The last digit supplies both the digit to erase and the inverse permutation to apply on the way back. In particular this is a forest, although siblings do not share an unchanged prefix. See Figure~\ref{fig:tower}.
+
+Use local offsets for all remaining interfaces, including those \emph{inside} the two ends. Reading either arm from its endpoint, connect $x$ in layer $i$ to
+\begin{equation}\label{eq:plain}
+ (xb_i+j)\bmod N_{i+1}\quad(0\le j<b_i).
+\end{equation}
+Conversely the neighbors of $y$ on the preceding layer have offsets $\lfloor(y+t'N_{i+1})/b_i\rfloor$ for $0\le t'<a_{i+1}$. These formulas enumerate precisely the same stubs, because $N_ib_i=N_{i+1}a_{i+1}$. The widths above have $N_{i+1}\ge b_i$ and $N_i\ge a_{i+1}$; hence there are no duplicates. At the interface with the band, interpret the offset in the indicated mixed radix. This completes the abstract row rule. Every vertex has a monotone path to each endpoint. An edge changes the index by at most one, so the graph is connected and $\dist(s,v)=i$ for $v\in V_i$.
+
+\section{Tree balls and explicitness}\label{sec:balls}
+\begin{thm}[No exceptional vertices]\label{thm:tree}
+The full graph is simple. In the induced graph $\go$ obtained by deleting only $C_s\cup C_t$ one has
+\[
+ \Bad:=\{v\in V(\go):\text{the radius-$R$ ball of $v$ in $\go$ is not a tree}\}=\varnothing .
+\]
+\end{thm}
+\begin{proof}
+Count a loop as a cycle of length one and a parallel pair as a cycle of length two. A cycle of length $\le2R+1$ in $\go$ must touch the three-layer core, since all other edges form forests. By \eqref{eq:slack} it stays within the band wherever it uses a forest. Track only $x\in X_u$: on core edges \eqref{eq:prefix} gives the indicated letter or identity, and on forest edges \eqref{eq:child} gives the indicated letter or inverse. The resulting word fixes the initial coset. We show that it cannot reduce to the empty word.
+
+First, the projection of a nonbacktracking core segment to template incidences is nonbacktracking. At a lifted vertex each incident template half-edge occurs exactly once, including the two distinct half-edges of a loop. Delete tree edges from that projected segment. Consecutive inverse chords would have to be separated by a tree path from one template vertex to itself. A nonempty such path must backtrack; an empty path would make the chords an immediate reversal. Thus the chord word is reduced. A closed nonempty core path cannot use the tree alone. This deals with pure core cycles.
+
+For a mixed cycle, split cyclically into nonempty maximal forest and core segments. A forest excursion goes from one leaf to a different leaf via their lowest common ancestor. The part toward the ancestor uses inverse letters, the part away uses positive letters, and the two child digits at the turn differ. Hence the forest word is nonempty and reduced. A core segment containing any chord separates two such words by a nonempty reduced word on a disjoint alphabet. There is one further possibility: an open core segment can use \emph{only} tree edges. Then its endpoints must have different leaf types, including the side in the type, since a nonbacktracking tree path cannot close. The adjacent forest letters therefore belong to disjoint sets even when the child digits agree. This rules out cancellation through a chordless segment. Tagging just the digit would miss, for example, the cancellation of $g_1^{-1}g_2\,g_2^{-1}g_1$.
+
+We have a nontrivial word of length at most $2R+1$. Since $R\ge1$ and $p<2^6$,
+\[
+ p^{7(2R+1)e_H/2}<2^{63R e_H}<q^{160R}\le q^u .
+\]
+The middle inequality follows separately from $(q,e_H)=(2,1),(3,2),(7,3)$. This contradicts \eqref{eq:F}. Thus the core has no loops or parallel edges after lifting, and the remaining interfaces were already simple. Finally a breadth-first tree of a ball plus any extra edge would furnish a cycle of length at most $2R+1$, even if both endpoints were at the last depth.
+\end{proof}
+
+\key{Growth and indexing}
+On one arm the pure forest contributes, relative to $N_m$, at most $(e/q)/(1-1/q)\le4/3$. The remaining layers contribute at most $(h+1)q^{-L}$ since $N_h/N_m=e/(b_hq^L)\le q^{-L}$. Thus
+\begin{equation}\label{eq:mass}
+ \sum_{i<m}N_i/N_m\le2,\qquad N_m\le N\le5N_m.
+\end{equation}
+In a fixed row increasing even $n$ by two increases $l$ by at least one; $N_m$ grows by a factor of at least $q^3\ge8>5$. So the graphs in each sequence are strictly increasing in order, and \eqref{eq:count} gives $N=2^{\Theta(n)}$. One need not recover $n$ from $N$.
+
+\key{Cost of a row}
+Given $(n,i,x)$, compute the pattern, $m$, and the necessary widths. For a consecutive global numbering one can also locate a vertex or its neighbors by streaming the $O(n)$ widths and their prefix sums. The width recurrence multiplies and divides by constants; storing only current values costs $O(n)$ bits and all widths together take $O(n^2)$ bit operations to scan. A constant number of scans suffices. The template is fixed. Expanding an arithmetic letter of length at most seven in norm-$37$ or norm-$41$ letters takes $O(1)$ bits before reduction. Each neighbor needs only a bounded number of $O(n)$-bit multiplications, divisions, normalizations and conversions between digit strings and integers. For conversion one may extract digits by repeated division by the fixed radix, not repeated division by large powers.
+
+For clarity, schoolbook extended Euclid on $b$-bit inputs takes $O(b^2)$ bit operations here. There are $O(b)$ divisions since the larger remainder at least halves every two steps. A division with bit-length drop $a$ costs $O(b(1+a))$, as does updating the two Bézout coefficients using its quotient. The drops telescope, and the coefficients have $O(b)$ bits: in absolute value they are bounded by the continuants of the quotient list, whose final values are bounded by the original inputs plus one (equivalently reverse the remainder recurrence). This also bounds work space. Building the powers by small-radix multiplication has the same quadratic bound. Thus \texttt{row} uses $O(n^2)$ bit operations, with $O(n^3)$ a conservative bound even using a quadratic division budget at each Euclidean step. No prime search, random seed or advice is part of the construction. The verification implementation stores a width table for convenience. Its enumeration order is discarded before exposing a named row.
+\section{The two spectral ends of the full graph}\label{sec:gap}
+For $\sigma=\pm1$ put
+\[
+ E=E_\sigma(f)=\sum_{\{v,w\}\in E(G)}|f(v)-\sigma f(w)|^2=\ip f{(dI-\sigma A)f} .
+\]
+Count each undirected edge once. For $\sigma=1$ subtract from $f$ its mean on the fiber of the specified template root. This preserves energy and can only give a larger squared norm than subtracting the global mean. For $\sigma=-1$ make no translation. We use the positive sign on all rows and the negative sign on rows $3,4,8$. Write $X_i(f)=\sum_{v\in V_i}|f(v)|^2$, abbreviated $X_i$ in this section only; these are masses, not coset spaces. Write $f_v$ for the vector on a template type $v$, and $f_*$ for the vector at its root.
+
+\subsection{Transport along the template}
+For an oriented path of $t$ edges with successive labels $g_j$ the triangle inequality after transporting the errors to the first fiber gives
+\begin{equation}\label{eq:transport}
+ \norm{f_{v_0}-\sigma^t R_{g_1\cdots g_t} f_{v_t}}
+ \le\sum_{j=1}^t\norm{f_{v_{j-1}}-\sigma R_{g_j} f_{v_j}} .
+\end{equation}
+Indeed the $j$th difference is multiplied by the isometry $\sigma^{j-1}R_{g_1\cdots g_{j-1}}$ before summing. The square of each term counts exactly the energy above its template edge. For a loop this uses the fact that the forward parameterization never traverses an undirected edge twice, by Theorem~\ref{thm:tree}.
+
+Take a closed walk from the root along the tree, through a principal chord $j\le r$ and back along the tree. The product is $a_j$ (or its inverse, which gives the same error norm). On the three nonbipartite rows its length is odd. Thus \eqref{eq:E} applies to the sum of the squared left sides of \eqref{eq:transport}. For $\bB,\bN$ only the positive comparison is needed.
+
+\key{Row 3}
+The indices $i$ and $i+24$ of each of the first twenty matching edges straddle $23$. The two tree paths share no edge and have combined length $48$. Cauchy--Schwarz on each walk gives $8\norm{f_*}^2\le20\cdot49 E$. The maximum tree distance from the root to a central type is $48$.
+
+\key{Rows $4,\bB,\bN$}
+On row $4$ these distances are at most eight (six along the chain and two through a left leaf), and the principal loops close walks of length at most $17$. For the subdivided tree the left leaf depths are at most eight and the central depths at most nine; principal walks have length at most $19$. Each tree edge is used at most twice \emph{per walk}, in at most $18$ walks, hence with multiplicity at most $2\cdot18$. A principal chord occurs just once. In all three cases $8\norm{f_*}^2\le18\cdot19\cdot2 E$.
+
+In these rows and row $3$ we may therefore use $\norm{f_*}^2\le123E$. Transport separately along a simple tree path to each central type; its error is at most $\sqrt{48E}$. This yields
+\begin{equation}\label{eq:coarse}
+ X_m\le54(\sqrt{123}+\sqrt{48})^2 E\le54\cdot325 E .
+\end{equation}
+For $\bB,\bN$ this argument has used only the left interface. Even on this interface alone the same bound $325 E_{\rm left}$ per type holds also for its left leaf types. With weights equal to the interface degrees, the variance is at most $(3\cdot36+2\cdot54)325 E_{\rm left}$. Thus the positive normalized gap of the interface itself is at least $1/(216\cdot325)$. Here and below the positive normalized gap on a nonregular graph is the infimum of ordinary difference energy divided by $\min_a\sum_v d_v|f(v)-a|^2$ over nonconstant functions. This is the ordinary Rayleigh formula after multiplying coordinates by $\sqrt{d_v}$.
+
+\key{Row 8}
+Let $a_i$ now denote the norm of the error on the star edge from the root to $z_i$, $0\le i\le6$. A principal loop at $z_i$ with error norm $b'$ costs at most $2a_i+b'$. The weighted inequality
+\[
+ (2a_i+b')^2\le13(a_i^2/3+b'^2)
+\]
+follows by Cauchy--Schwarz with coefficients $2\sqrt3,1$. At most three principal loops use a given star edge. Summation and then Minkowski on the seven central vectors give
+\begin{equation}\label{eq:star}
+ 8\norm{f_*}^2\le13 E,\qquad
+ \sqrt{X_m}\le\sqrt7\norm{f_*}+\sqrt{\sum_{i=0}^6a_i^2},\qquad
+ X_m\le(\sqrt{91/8}+1)^2 E\le20 E .
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[lbl,anchor=west] at (.05,2.05) {Local comparison};
+\node[dot,label=below:{$f_*$}] (root) at (.68,0) {};
+\foreach \i in {0,...,6}{
+ \pgfmathsetmacro{\y}{1.47-.49*\i}
+ \draw[sea!78,line width=.85pt] (root)--(2.86,\y);
+ \node[dot,fill=sea] (zz\i) at (2.86,\y) {};
+ \node[tinylabel,anchor=east] at (3.56,\y) {$z_{\i}$};
+}
+\draw[rust,line width=1pt] (zz3.center) .. controls +(140:.55) and +(40:.55) .. (zz3.center);
+\draw[flow,draw=rust] (1.17,.05)--(2.38,.05);
+\draw[flow,draw=rust] (2.38,-.05)--(1.17,-.05);
+\node[tinylabel,text=rust] at (1.88,-1.97) {at most three loops per spoke};
+\draw[slate!40] (3.95,-1.85)--(3.95,2.07);
+\node[lbl,anchor=west] at (4.36,2.05) {Both arms, after squaring};
+\node[panel,fill=sea!9,draw=sea,minimum width=1.55cm] (m) at (9.48,.62) {$X_m$};
+\node[panel] (l) at (6.73,.62) {$X_{m-1}$};
+\node[panel] (r) at (12.23,.62) {$X_{m+1}$};
+\draw[flow] (m)--node[tinylabel,above] {$5/28$} (l);
+\draw[flow] (m)--node[tinylabel,above] {$5/28$} (r);
+\draw[flow] (l)--node[tinylabel,above] {$\le5/7$} (4.5,.62);
+\draw[flow] (r)--node[tinylabel,above] {$\le5/7$} (14.46,.62);
+\node[lbl] at (9.48,-.48) {$Y\le(5/7)Y+(10/28)X_m+(5/4)E$};
+\node[panel,draw=sea,fill=sea!5] at (9.48,-1.45) {$X_m\le20 E\quad\Longrightarrow\quad\norm f^2\le50 E\quad\Longrightarrow\quad\Da\ge1/400$};
+\end{tikzpicture}
+\caption{Degree eight. Left: an odd comparison walk uses one spoke twice and one loop once. Right: the two copies of the middle term have a smaller coefficient than the other layer terms. Arrows indicate estimates, not oriented graph edges.}\label{fig:star}
+\end{figure}
+
+\subsection{Summing down both arms}\label{sec:arms}
+Use depth from the nearer endpoint on each arm. Let $E_i$ be the energy of the interface from depth $i$ to $i+1$. Copy a vertex value once on each incident interface edge. Applying the triangle inequality to these two lists gives $\sqrt{b_iX_i}\le\sqrt{a_{i+1}X_{i+1}}+\sqrt{E_i}$ for either sign. Equivalently,
+\begin{equation}\label{eq:arm}
+ \sqrt{X_i}\le\sqrt{N_i/N_{i+1}}\sqrt{X_{i+1}}+\sqrt{E_i/b_i},\qquad 0\le i<m .
+\end{equation}
+Widths do not decrease, and every three consecutive ratios $N_i/N_{i+1}$ have product at most $2/3$: in degree three there are at most two consecutive equalities and otherwise growth by at least two; in the other rows each ratio is at most $2/3$. Iterating \eqref{eq:arm} gives the middle input $\sqrt{N_i/N_m}\sqrt{X_m}$ and errors bounded by
+\[
+ \sum_{j\ge0}(\sqrt{2/3})^{\lfloor j/3\rfloor}\sqrt{E_{i+j}},
+\]
+where we extend by zero. The $\ell^2$ norm of the error list on an arm is at most the sum of the norms of these translates, hence at most $3/(1-\sqrt{2/3})<17$ times the square root of that arm's energy. By \eqref{eq:mass} the two middle input lists have total squared norm at most $4X_m$. Using $(x+y)^2\le2x^2+2y^2$ on the arms, with their two disjoint energy sums totaling at most $E$, gives for rows $3,4,\bB,\bN$
+\begin{equation}\label{eq:global}
+ \sum_i X_i\le9X_m+578 E\le(9\cdot54\cdot325+578)E .
+\end{equation}
+Multiplying the last coefficient by $d\le4$ gives less than $640000$.
+
+For row $8$ use $(x+y)^2\le5x^2/4+5y^2$. Here $b_i\ge4$, the width ratio at the final interface is $1/7$, and all earlier ratios are at most $4/7$. Set $Y=\sum_{i\ne m}X_i$, now summing over the two actual arms. With $E_{\rm left}+E_{\rm right}\le E$, summing the squared inequalities gives
+\[
+ Y\le\tfrac57Y+\tfrac{10}{28}X_m+\tfrac54E,\qquad
+ Y+X_m\le\tfrac94 X_m+\tfrac{35}{8}E\le50E,
+\]
+by \eqref{eq:star}; see Figure~\ref{fig:star}. Multiplication by eight yields $400$.
+
+The positive form bounds the global variance, and the negative form bounds the full squared norm. Diagonalizing $A$ now gives precisely the global gap entries in Table~\ref{tab:claims}. In $\bB,\bN$ layer parity gives a bipartition. Degrees zero and one cannot give unbounded connected regular graphs; a connected simple $2$-regular graph is a cycle, on which the first Fourier mode has normalized eigenvalue $\cos(2\pi/N)\to1$. Thus degree three is minimal.
+\section{Endpoint weight and unmarked quantum transport}\label{sec:quant}
+\subsection{The radial zero and its isolation}\label{sec:zero}
+Identify $\ket i$ with $N_i^{-1/2}\sum_{v\in V_i}\ket v$. This is an isometric embedding of the layer space. The span is invariant under $A$, because the number of neighbors of a given layer is constant throughout any other layer. The induced Jacobi matrix $Q$ has
+\begin{equation}\label{eq:jacobi}
+ Q_{i,i+1}=Q_{i+1,i}=w_i=\sqrt{b_i a_{i+1}},\qquad Q_{ii}=c[i=m].
+\end{equation}
+Indeed the matrix element is the number $N_i b_i$ of joining edges divided by $\sqrt{N_iN_{i+1}}$. This gives a geometric, not arithmetic, mean. The vectors $Q^i\ket0$ first reach coordinate $i$ with coefficient $\prod_{a<i}w_a>0$. Thus the span is exactly the $(2m+1)$-dimensional Krylov space generated by the entrance. Its two end basis vectors are individual vertices. No algorithm below prepares a wide layer state as input.
+
+Define positive numbers $r_j$ and a mass $Z$ by
+\[
+ r_0=1,\qquad r_{j+1}=r_j\frac{w_{2j}}{w_{2j+1}}\quad(0\le j<m),\qquad Z=\sum_{j=0}^m r_j^2 .
+\]
+Since $m$ is odd, the central diagonal acts on an odd site. Hence
+\begin{equation}\label{eq:null}
+ v_0=Z^{-1/2}\sum_{j=0}^m(-1)^j r_j\ket{2j},\qquad Qv_0=0 .
+\end{equation}
+The even equations starting at zero force all odd coordinates of any null vector to vanish; the odd equations then give the displayed recurrence. So the zero is simple \emph{in the quotient}. Reflection and positivity of the $r_j$ give $r_{m-j}=r_j$: reflection acts on the real null line by a sign and preserves the norm.
+
+\begin{table}[ht]
+\centering
+\caption{Squared entries before normalization, up to the middle. Append the reverse of the displayed list to obtain all $m+1$ entries.}\label{tab:weights}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Row & Initial & End entries in order & Next $L/2$ entries, each\\
+\midrule
+$3$&1&$3/2^{j+1}$, $1\le j\le 2k$&$3/(2\cdot4^k)$\\
+$4,8,\bB,\bN$&1&$2/q^j$, $1\le j\le k$&$d/q^{k+1}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To obtain Table~\ref{tab:weights}, the first cubic squared ratio is $3/4$ and the subsequent ratios inside the end are $1/2$; the transition into its forest has ratio one. In even degree the first ratio is $d/(qd/2)=2/q$, then $1/q$ within the end, and $d/(2q)$ on leaving it. For $\bN$ the first ratio is instead $4/3$. The uniform tail has ratio one, as does the pair across the central site by reflection. In each regulated row, using $n\le\mathrm{base}^k<\mathrm{base}\cdot n$,
+\begin{equation}\label{eq:reg}
+ \min_j r_j^2\ge\frac1{7n},\qquad \max_{0<j<m}r_j^2\le\tfrac34,\qquad Z\le12 .
+\end{equation}
+For example the even-degree plateau exceeds $d/(q^2 n)\ge1/(7n)$. The end sum excluding the first site is at most $3/2$ per side, and each plateau entry is at most $3/(2n)$, so $Z\le2(1+3/2)+3L/(2n)\le12$. For $\bN$, $Z=2+4L/3\le6n$ and $\min_j r_j^2=1$.
+
+\begin{lem}[Isolation at the center of the spectrum]\label{lem:isolate}
+Every nonzero eigenvalue of $Q$ has modulus at least $\delta$, where $\delta=1/(32n)$ in the regulated rows and $\delta=1/(3n)$ in $\bN$.
+\end{lem}
+\begin{proof}
+Order even coordinates first, and denote by $e_*$ the unit vector at site $m$ in the odd block. Then
+\[
+ Q=\begin{pmatrix}0&B_0^*\\B_0&ce_*e_*^*\end{pmatrix}.
+\]
+The two-diagonal $m\times(m+1)$ matrix $B_0$ has kernel exactly the even part of $v_0$. Denote the inverse of its restriction from the orthogonal complement of that vector onto the odd block by $S_0$. For $x_j=(-1)^jr_ju_j$ in that complement,
+\[
+ \sum_j r_j^2u_j=0,\qquad |(B_0x)_j|^2=w_{2j}^2r_j^2|u_{j+1}-u_j|^2 .
+\]
+To solve for column $j$ of $S_0$, take a single step in $u$ across $j$ of magnitude $1/(w_{2j}r_j)$. With $z=\sum_{a\le j}r_a^2$, the magnitudes of the two constants are the jump times $(Z-z)/Z$ and $z/Z$ respectively. Thus the squared column norm is $z(Z-z)/(Z w_{2j}^2r_j^2)$. Summing, and multiplying the indicated blocks to verify the inverse, gives
+\begin{equation*}\tag{Q}\label{eq:inverse}
+ \begin{aligned}
+ \norm{S_0}^2&\le\norm{S_0}_{\rm F}^2\le\frac Z4\sum_{j<m}\frac1{w_{2j}^2r_j^2},\\
+ (Q|_{v_0^\perp})^{-1}&=\begin{pmatrix}-cS_0e_*e_*^*S_0^*&S_0\\ S_0^*&0\end{pmatrix} .
+ \end{aligned}
+\end{equation*}
+Here $\norm{S_0}_{\rm F}^2$ is the sum of the squared column norms. For regulated rows $\min_{j<m}w_{2j}^2\ge1$, hence $\norm{S_0}^2\le3\cdot4n\cdot7n=84n^2$. At $j=(m-1)/2$ specifically, $w_{2j}^2=qe$ with $e=a_m$ and $c\le q$. The single-column formula gives
+\[
+ c\norm{S_0e_*}^2\le \frac{cZ}{4qe\,r_{(m-1)/2}^2}\le21n .
+\]
+The off-diagonal block matrix has norm $\norm{S_0}$ by squaring. We conclude that $\norm{(Q|_{v_0^\perp})^{-1}}\le21n+10n=31n<32n$. Replacing the single column by the full operator norm in the rank-one term would lose a power of $n$. For $\bN$, $c=0$ and all $w_{2j}^2\ge3$, so $\norm{S_0}^2\le(6n/4)(4n/3)=2n^2<9n^2$. Taking reciprocals proves the lemma.
+\end{proof}
+The isolation is near zero in a small invariant space. Neither absence of other zero modes of $A$ nor a gap about zero in the full graph has been claimed. In particular the gap estimates of Section~\ref{sec:gap} play no role in the following time bounds.
+
+\subsection{Averaging the two native walks}\label{sec:walks}
+Write $E_\theta$ for the spectral projections of $Q$, $c_\theta=\bra{2m}E_\theta\ket0$, and let $Z_*\ge Z$. By Cauchy--Schwarz first within and then across the orthogonal eigenspaces, $\sum_\theta |c_\theta|\le1$. In particular $c_0=(-1)^m/Z$. This is a signed endpoint matrix element, not a return probability.
+
+\key{Continuous time}
+Integrate each exponential in the spectral resolution. Since the nonzero frequencies have modulus at least $\delta$,
+\begin{equation}\label{eq:ct}
+ \left|\frac1T\int_0^T\bra t\ee^{-\ii\tau A}\ket s\dd\tau-c_0\right|\le\frac2{T\delta} .
+\end{equation}
+At $T=4Z_*/\delta$ the mean amplitude has modulus at least $1/(2Z_*)$. The mean squared modulus is at least its square. Taking $Z_*=12$ or $6n$ proves the asserted CTQW window bounds. For a finite choice take $\tau=j/d$, $0\le j<K_{\rm c}=\lceil8dZ_*/\delta\rceil$. Each nonzero mode has mean modulus at most
+\[
+ \frac1{K_{\rm c}|\sin(\theta/(2d))|}\le\frac{\pi d}{K_{\rm c}\delta}<\frac1{2Z_*},
+\]
+by the geometric sum and $|\theta|\le d$. This is a separate linear grid in the regulated case, not a claim that every time in the original window is good.
+
+\key{Discrete time}
+On ordered adjacent pairs define the isometry $P$, arc reversal $S$ and walk $U$ by
+\[
+ P\ket v=\frac1{\sqrt d}\sum_{w\sim v}\ket{v,w},\quad S\ket{v,w}=\ket{w,v},\quad
+ U=S(2PP^*-I),\qquad X=P^*SP=A/d .
+\]
+The reflection about the uniform coin followed by the flip is independent of the order of the neighbors. From $UP=SP$ and $U(SP)=2SPX-P$ it follows by induction that
+\begin{equation}\label{eq:cheb}
+ P^*U^aP=T_a(X),\qquad T_a(\cos\beta)=\cos(a\beta).
+\end{equation}
+Indeed both sides start with $I,X$ and obey the recurrence $T_{a+1}=2xT_a-T_{a-1}$. On any graph the probability of measuring first register $t$ dominates the projection probability onto $P\ket t$. Here there is equality: the span of $P\ket i,SP\ket i$ over layers is invariant by the displayed recurrences, and at $t$ the outgoing amplitudes in each of these vectors are uniform, since every neighbor of $t$ belongs to the same layer.
+
+Multiplying the amplitude at step $2j$ by $(-1)^j$ does not affect its probability. For $x=\theta/d$,
+\[
+ (-1)^j T_{2j}(x)=\cos(2j\arcsin x),\qquad
+ \left|\frac1K\sum_{j<K}(-1)^j T_{2j}(x)\right|\le\frac{1}{K|x|}\quad(x\ne0).
+\]
+The inequality is the real part bound from a geometric sum, also valid at $x=\pm1$. The zero mode contributes one to the multiplier. Thus $K=2d Z_*/\delta$ gives the same lower bound $1/(4Z_*^2)$ as in continuous time. Explicitly the pairs $(T,K)$ are $(1536n,768dn)$ and, on $\bN$, $(72n^2,144n^2)$.
+
+\key{Propagation lower bound}
+Fewer than $D$ discrete steps cannot reach $t$. In continuous time the power series begins there at order $D$, so the modulus is at most $\sum_{j\ge D}(d|\tau|)^j/j!$. If $d|\tau|\le D/(2\ee)$ this is at most $2^{1-D}$ by $j!\ge(j/\ee)^j$ (sum $\log i$ and compare to its integral). The linear scale for constant success is therefore sharp for the two \emph{native walks}. This is not a quantum query lower bound for arbitrary controls.
+
+\subsection{From an unordered row to an output name}\label{sec:qa}
+\key{Coin preparation}
+Read the row reversibly and put its $d$ indices into uniform superposition. Copy the selected name into a blank register. Since the list has no repetitions, the selected index can be erased by computing its rank from the name and the list; then unquery the list. This realizes an isometry $W\ket{v,0}=P\ket v$ with clean workspace, extended by the reversible circuit to a unitary. The reflection about its image with input auxiliary register zero is $W(2\Pi_{\rm blank}-I)W^*$. On arcs this is the desired reflection. Each step or controlled step costs $O(1)$ queries, as controlled loading can always be implemented by computing into scratch, conditionally copying, and uncomputing. A blank code is reserved outside the names. No query gives a vertex's structural coordinates.
+
+\key{Simulating the continuous walk}
+For a unit $X$-eigenvector $v$ of eigenvalue $x$, the subspace spanned by $Pv,SPv$ has walk eigenvalues $\ee^{\pm\ii\beta}$ where $\cos\beta=x$: its action has characteristic equation $z^2-2xz+1=0$ when $|x|<1$. At $x=\pm1$ the span is a line and the eigenvalue is $x$. Orthogonal $X$-eigenvectors give orthogonal spans since $P^*SP=X$. Both branches should acquire the \emph{same} phase $\exp(-\ii d\tau\cos\beta)$.
+
+For a power of two $M$, prepare $M^{-1/2}\sum_{a=0}^{M-1}\ket a$, control $U^a$, and apply the inverse discrete Fourier transform. This is quantum phase estimation (QPE). On an eigenphase $\beta$ the resulting coefficient at $k$ is
+\[
+ M^{-1}\sum_{a=0}^{M-1}\exp(\ii a(\beta-2\pi k/M)).
+\]
+For cyclic distance $\delta_k>0$ from $k$ to $M\beta/(2\pi)$ modulo $M$ its modulus is at most $1/(2\delta_k)$ by the sine chord bound. For integer $R_0\ge2$, at most two grid points lie in each unit shell of distance, giving probability at distance $>R_0$ at most $\tfrac12\sum_{a\ge R_0}a^{-2}\le1/[2(R_0-1)]$. Multiply by $\exp(-\ii d\tau\cos(2\pi k/M))$ and undo QPE. On good estimates the phase error is bounded by the Lipschitz error; on the tail the vector error is at most $2\sqrt{1/(2(R_0-1))}=\sqrt{2/(R_0-1)}$. The resulting norm error is bounded by
+\begin{equation}\label{eq:qpe}
+ 2\pi d|\tau|R_0/M+\sqrt{2/(R_0-1)} .
+\end{equation}
+Orthogonality gives the same bound on any input superposition from $\im P$. Applying $W^*$ at the end recovers the ideal vertex state with blanks up to this error; a nonblank can count as failure. For fixed small accuracy choose $R_0$ first and then $M=O(1+d|\tau|)$. The controlled powers take $1+2+\cdots+M/2=M-1$ steps in each direction. Choose the grid index $j$ \emph{classically} and simulate $\tau=j/d$, for $O(1+d|\tau|)=O(n)$ queries on a regulated graph. An error $\epsilon$ changes any probability by at most $2\epsilon$ by the triangle inequality on the two matrix elements, so a sufficiently small fixed error retains constant success. We do not use this constant error to approximate a vanishing probability relatively on $\bN$.
+
+\key{Exit-free coherent filtering (QA)}
+A constant probability of visiting the exit need not identify its name among other high-probability outcomes. We instead isolate a signed average for which there is a unique largest nonentrance probability. Let $K'=3072dn$. Prepare the uniform time state on $0\le j<K'$, apply $(-1)^j U^{2j}$ controlled by the time to $P\ket s$, and invert the time preparation. For each $a=1,\dots,2(K'-1)$ implement one controlled step when $a\le2j$; this costs $O(K')$ steps, not their sum over $j$. Test time zero, then use $W^*$ and test the auxiliary register for zero, thus really projecting onto $\im P$. On double success the \emph{unnormalized} vertex vector is
+\begin{equation}\label{eq:y}
+ y=\frac1{K'}\sum_{j<K'}(-1)^jT_{2j}(X)\ket s,\qquad
+ \norm{y-E_0(Q)\ket0}\le\frac{d}{K'\delta}=\frac1{96}\le\frac1{8Z} .
+\end{equation}
+This follows by applying the geometric-sum bound after \eqref{eq:cheb} to the orthogonal nonzero modes of the invariant quotient. Here and henceforth a quotient vector is identified with its embedded vector.
+
+The ideal filtered vector has endpoint magnitudes $1/Z$, is zero on odd layers, and has magnitude $r_j/(Z\sqrt{N_{2j}})$ per vertex on layer $2j$. At interior even layers $N_{2j}\ge N_1=d\ge3$, so \eqref{eq:reg} bounds this magnitude by $1/(2Z)$. With the error in \eqref{eq:y}, $|y_t|\ge7/(8Z)$ and every other nonentrance magnitude is at most $5/(8Z)$. In the distribution per attempt count both failures and the known entrance as a null outcome. The actual probabilities satisfy
+\begin{equation}\label{eq:margin}
+ p_t\ge\frac{49}{64\cdot144}>\frac1{1024},\qquad
+ p_t-p_v\ge\frac3{8Z^2}\ge\frac1{384}>\frac2{1024}\quad (v\ne s,t).
+\end{equation}
+
+Repeat independently $L_0\ge3\cdot1024^2$ times. Divide counts of nonnull names by \emph{all} attempts. For the resulting subprobability vector $\widehat p$,
+\[
+ \E\norm{\widehat p-p}^2=\frac1{L_0}\sum_{v\ne s}p_v(1-p_v)\le1/L_0 .
+\]
+Markov's inequality implies probability at least $2/3$ that every coordinate error is less than $1/1024$. By \eqref{eq:margin} the exit then occurs and has strictly largest count. Return a most frequent nonnull name, declaring failure if there is none. This uses no postselection resource, no exit test and no union bound over exponentially many names. All repetition counts here are absolute constants. Uniform finite states can be prepared by successively splitting an interval into halves with amplitudes proportional to the square roots of their counts; the query model charges only row accesses. With approximate gates one may increase the repetition count and make the total circuit error smaller than the resulting fixed probability slack by telescoping the per-operation errors.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[panel,minimum width=3cm] (input) at (1.75,.42) {uncolored row\\entrance name};
+\node[panel,draw=sea,fill=sea!5,minimum width=2.75cm] (coin) at (5.13,1.56) {coin $P$, flip $S$\\walk $U$};
+\node[panel,draw=sea,fill=sea!5,minimum width=3.3cm] (dt) at (9,2.67) {even DTQW steps};
+\node[panel,draw=sea,fill=sea!5,minimum width=3.3cm] (ct) at (9,1.56) {QPE $\to$ CTQW};
+\node[panel,draw=sea,fill=sea!5,minimum width=3.3cm] (filter) at (9,.45) {signed time filter};
+\node[lbl,text=sea] (hit) at (12.94,2.1) {constant hit\\in linear time};
+\node[lbl,text=sea] (out) at (12.94,.45) {plurality, no test};
+\draw[flow] (input.north) |- (coin);
+\foreach \dest in {dt,ct,filter}{\draw[flow,draw=sea] (coin.east)--(\dest.west);}
+\foreach \src in {dt,ct}{\draw[flow,draw=sea] (\src.east)--(hit.west);}
+\draw[flow,draw=sea] (filter.east)--(out.west);
+\node[panel,draw=rust,fill=rust!5,minimum width=2.75cm] (rec) at (5.13,-1.06) {ideal record\\fresh names};
+\node[panel,draw=rust,fill=rust!5,minimum width=3.3cm] (tree) at (9,-1.06) {tree prefix\\then arc walk};
+\node[lbl,text=rust] (lb) at (12.94,-1.06) {collision cost\\$O(Q_*^2q^{-R})$};
+\draw[flow] (input.south) |- (rec);
+\draw[flow,draw=rust] (rec)--(tree);
+\draw[flow,draw=rust] (tree)--(lb);
+\end{tikzpicture}
+\caption{Two uses of the same access model. The upper paths implement the walk in the given names; only the filter identifies the output here by a frequency margin. The lower path is a coupling of a classical transcript, not a constraint on how the algorithm chooses its queries.}\label{fig:oracles}
+\end{figure}
+
+\section{Without regulation: a vanishing linear-window peak}\label{sec:peak}
+\subsection{A matched comparison and the tree law}
+The difference between $\bB$ and $\bN$ is confined to the end cells and the compensation in the forest lengths. In $\bN$, the root has \emph{four}, not three, children. Each side has $4\cdot3^{L-1}$ leaves and the common center has $6\cdot3^{L-1}$ vertices. This last layer is necessary: directly joining two equal leaf sets by a $(3,2)$-biregular graph would contradict stub balance. A positive gap on even one interface would suffice for a positive full gap, since its degree-weighted variance controls the middle in \eqref{eq:arm}. Our particular wiring also gives Theorem~\ref{thm:tree}, which does not follow merely from that gap. The $\Theta(n)$ normalization of the unregulated zero mode explains the weaker mean guarantee in Theorem~\ref{thm:naive}, but by itself cannot exclude a transient peak.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\ytext in {0/{10^{-3}},1/{10^{-2}},2/{10^{-1}},3/{1}}{
+\draw[slate!23] (1,\y)--(8.1,\y);
+\node[tinylabel,anchor=east] at (.97,\y) {$\ytext$};}
+\draw[flow] (1,-.14)--(1,3.72) node[tinylabel,left] {$r_j^2$};
+\draw[flow] (1,-.14)--(8.45,-.14) node[tinylabel,right] {$j$};
+\foreach \i in {0,...,7}{\node[tinylabel,below] at (1+.77*\i,-.14) {$\i$};}
+\draw[rust,line width=1.05pt] (1,3)--(1.77,3.12494)--(8.05,3.12494);
+\foreach \i in {1,...,9}{\fill[rust] (1+.77*\i,3.12494) rectangle ++(.075,.075);}
+\draw[sea,line width=1.05pt] (1,3)--(1.77,2.82391)--(2.54,2.34679)--(3.31,1.86967)--(4.08,1.39254)--(4.85,.91542)--(5.62,.43830)--(6.39,.26221)--(8.05,.26221);
+\foreach \i/\y in {0/3,1/2.82391,2/2.34679,3/1.86967,4/1.39254,5/.91542,6/.43830,7/.26221,8/.26221,9/.26221}{\fill[sea] (1+.77*\i,\y) circle (1.65pt);}
+\node[tinylabel,text=rust,anchor=west] at (2.68,3.5) {unregulated $\mathsf N$: $4/3$};
+\node[tinylabel,text=sea,anchor=west] at (5.08,1.35) {regulated $\mathsf B$};
+\node[tinylabel,text=sea] at (7.32,.68) {$4/2187$};
+\draw[slate!40] (8.97,-.38)--(8.97,3.73);
+\node[lbl] at (11.9,3.44) {As $n$ grows};
+\node[panel,draw=rust,fill=rust!5,minimum width=4.85cm] at (11.9,2.32) {$\mathsf N:\ Z=\Theta(n)$\\every fixed linear window\\has peak $o(1)$};
+\node[panel,draw=sea,fill=sea!5,minimum width=4.85cm] at (11.9,.51) {$\mathsf B:\ Z\le12$\\a linear window has\\mean at least $1/576$};
+\end{tikzpicture}
+\caption{Exact early weights on a logarithmic vertical scale for $n=320$ ($k=6$ in row $\bB$). Lines join discrete values, not walk probabilities. The right panel states asymptotic conclusions for both native walks. Excluding transient focusing in row $\bN$ requires more than the weight plot.}\label{fig:compare}
+\end{figure}
+
+We first derive the local measure needed here and in Section~\ref{sec:window}. For a finite symmetric matrix $J$ the root measure at a unit vector $v$ gives weight $\norm{E_x(J)v}^2$ to $x$. Its $j$th moment is $\ip v{J^jv}$. For adjacency at a vertex this counts closed walks. We use the term \emph{tree measure} for the compactly supported probability law with moments given by the rooted $d$-regular tree.
+
+\begin{lem}[Tree moments]\label{lem:tree-measure}
+For integer $d\ge3$ this law is
+\begin{equation*}\tag{T}\label{eq:tree-law}
+ \dd\mu_d(x)=\frac{d\sqrt{4(d-1)-x^2}}{2\pi(d^2-x^2)}\,\vv_{\{|x|\le2\sqrt{d-1}\}}\dd x .
+\end{equation*}
+Root measures supported in $[-d,d]$ whose first $h$ moments agree with the tree converge against continuous functions to $\mu_d$ as $h\to\infty$.
+\end{lem}
+\begin{proof}
+Put $b=d-1$. For real $z>d$, sum the closed walk counts times $z^{-j-1}$. For the rooted forward subtree denote the result by $H(z)$. A closed walk is a concatenation of first-return excursions: choose a child, take a closed walk there avoiding the parent, and return. The convergent geometric series therefore gives
+\[
+ H(z)=\frac1{z-bH(z)}=\frac{z-\sqrt{z^2-4b}}{2b},\qquad G(z)=\frac1{z-dH(z)}
+\]
+for the forward and full root respectively, the branch being fixed by $H(z)\sim z^{-1}$.
+To check the density without an inversion theorem, let $\dd\omega(x)=\sqrt{4b-x^2}\dd x/(2\pi b)$ on the band. Then $\int(z-x)^{-1}\dd\omega=H(z)$: substitute $x=2\sqrt b\cos y$ to integrate $(2/\pi)\sin^2 y/(z-2\sqrt b\cos y)$ from $0$ to $\pi$. Polynomial division in $\cos y$ reduces this to $\int_0^\pi (z-2\sqrt b\cos y)^{-1}\dd y=\pi/\sqrt{z^2-4b}$, by $t=\tan(y/2)$. The formula holds also at $z=d$ since $d>2\sqrt b$; $H(d)=1/b$. By evenness and partial fractions the transform of $db\,\dd\omega/(d^2-x^2)$ is
+\[
+ \frac{dbH(z)-bzH(d)}{d^2-z^2}=\frac1{z-dH(z)},
+\]
+using $bH^2=zH-1$. Comparing powers of $1/z$ proves all moments, including mass one.
+
+For completeness, on rescaling the compact interval to $[0,1]$ the polynomials $\E f(B_k/k)$, $B_k$ binomial with parameters $k,x$, approximate continuous $f(x)$ uniformly: for any $\eta>0$ split at $|B_k/k-x|=\eta$ and bound the outside probability by $1/(4k\eta^2)$ using the variance. Uniform continuity deals with the inside. Apply this approximation to both probability laws. Indicators of intervals with boundary of zero limiting mass follow by continuous upper and lower cutoffs.
+\end{proof}
+
+\subsection{Reflection folding and discrete stationary phase}\label{sec:fold}
+In $\bN$, $m=L+1$. Under reversal of the layer order let $J_+$ and $J_-$ be the restrictions of $Q$ to the symmetric and antisymmetric subspaces, using the normalized sums and differences of reflected basis vectors from the ends inwards. In the symmetric space keep the middle basis vector unchanged. For any function on the spectrum,
+\begin{equation}\label{eq:fold}
+ \bra{2m} f(Q)\ket0=\tfrac12\bigl((f(J_+))_{00}-(f(J_-))_{00}\bigr).
+\end{equation}
+The minus chain has sites $0,\ldots,L$ with couplings $2,\sqrt3,\ldots,\sqrt3$. The plus chain appends one further site with coupling $\sqrt{12}$, since two links of weight $\sqrt6$ meet the normalized sum. Both have zero diagonal and simple spectrum: the first coordinate determines every coordinate recursively and cannot vanish in an eigenvector. Their norms are at most four, as for the full graph by Cauchy--Schwarz in each row. For each fixed moment order, walks contributing at site zero eventually do not see the far boundary, so the moments equal those of the rooted tree (its distance levels have first coupling $2$, then $\sqrt3$). By Lemma~\ref{lem:tree-measure}, for either sign we can discard the spectrum outside
+\[
+ x=2\sqrt3\cos y,\qquad y\in I=[\epsilon,\pi-\epsilon]
+\]
+with arbitrarily small limiting loss by taking $\epsilon\downarrow0$. This includes possible outliers; we need no estimate on their individual locations.
+
+\key{Quantizing the two chains}
+Fix $I$ first. Normalize an eigenvector at the first site to have entries
+\[
+ v_0=1,\quad v_1=x/2,\quad v_2=(x^2-4)/(2\sqrt3).
+\]
+Use $v_{i+1}=2\cos y\,v_i-v_{i-1}$ for $i\ge2$ up through a virtual coordinate $L+1$. On $I$ write
+\[
+ v_i=A(y)\sin(iy+\phi(y))\quad(i\ge1)
+\]
+with $A>0$ smooth. Indeed the sine and cosine solutions at indices one and two have determinant of modulus $\sin y$, and $v_1,v_2$ do not simultaneously vanish. The two smooth coefficients have a smooth argument on an interval, obtained for example by integrating the imaginary part of their complex logarithmic derivative.
+
+For $J_-$ the condition is $v_{L+1}=0$. For $J_+$ the actual last coordinate is $v_{L+1}/2$ by the equation at $L$, so the remaining equation is $xv_{L+1}-4\sqrt3 v_L=0$. Thus the two exact quantization rules are
+\begin{equation}\label{eq:phase}
+ Ly+\psi_\pm(y)=j\pi,\qquad
+ \psi_-=\phi+y,\quad \psi_+=\phi+\arg(x\ee^{\ii y}-4\sqrt3).
+\end{equation}
+The last argument is smooth since $|x|<4\sqrt3$. Each solution in $I$ indeed gives an eigenvector by the recurrence. For large $L$ the left side is strictly increasing. Summing the geometric series for the double angles gives $\sum_{i=1}^L\sin^2(iy+\phi)=L/2+O_I(1)$, uniformly. The possible extra coordinate has bounded size. Thus the mass at $y_j$ for site zero is
+\begin{equation}\label{eq:bulkweight}
+ \frac{2}{L A(y_j)^2}+O_I(L^{-2}).
+\end{equation}
+
+\key{Cancellation away from stationary increments}
+Suppose a linear window had a nonvanishing peak along a sequence of sizes for either walk. Since $L=\Theta(n)$, pass to a subsequence of times or step counts $t_L$ with $t_L/L\to a\ge0$. If $a=0$, first arrival in Section~\ref{sec:walks} rules out that peak. For the discrete walk odd steps vanish by bipartiteness, and at any step the vertex probability is the squared projected amplitude by the endpoint argument there. For $a>0$, on either chain, it suffices by \eqref{eq:bulkweight} to control sums
+\[
+ \frac1L\sum_{y_j\in I} b(y_j)\exp(\ii t_L f(y_j)),\qquad b(y)=2/A(y)^2,
+\]
+where $f(y)=-2\sqrt3\cos y$ for CTQW and $f(y)=\pm\arccos((\sqrt3/2)\cos y)$ for the two exponentials of DTQW. The accumulated error in the weights is $O_I(L^{-1})$.
+
+Treat $j$ as real in the inverse of \eqref{eq:phase}. Then $y'=\pi/(L+\psi_\pm')$ and $y''=-\pi^2\psi_\pm''/(L+\psi_\pm')^3$. For $\Delta_j=t_L(f(y_{j+1})-f(y_j))$ this gives uniformly
+\[
+ \Delta_j=a\pi f'(y_j)+o(1),\qquad |\Delta_{j+1}-\Delta_j|=O_I(1/L).
+\]
+The second estimate uses just $t_L=O(L)$, so $t_L/L=a+o(1)$ requires no rate of approach. Each $f'$ is strictly monotone on either side of $\pi/2$ in the open band: in the discrete case it is $\pm c_1\sin y/\sqrt{1-c_1^2\cos^2 y}$ with $c_1=\sqrt3/2<1$. Thus $a\pi f'(y)\in2\pi\Z$ at only finitely many points of $I$.
+
+Remove small intervals about these points and pad them slightly so that a retained step has both ends away from the smaller intervals; equivalently drop the at most two crossing terms at each cut. Take the total removed length less than $\eta$. On each remaining interval $|\exp(\ii\Delta_j)-1|$ is bounded below by a positive constant for large $L$. With $u_j=\exp(\ii t_L f(y_j))$, write
+\[
+ b(y_j)u_j=\frac{b(y_j)}{\exp(\ii\Delta_j)-1}(u_{j+1}-u_j).
+\]
+The coefficient of the difference is bounded and its total variation is $O_{I,\eta}(1)$, since there are $O(L)$ consecutive changes of size $O_{I,\eta}(1/L)$. Telescoping after shifting the second list bounds the sum by twice the maximum coefficient plus that variation. After division by $L$ it tends to zero. The removed terms contribute $O_I(\eta)+o(1)$ since grid spacing is comparable to $1/L$. Let $L\to\infty$, then $\eta\downarrow0$, then $\epsilon\downarrow0$. Both returns in \eqref{eq:fold} vanish, contradicting the chosen peak. This proves Theorem~\ref{thm:naive}; it does not optimize the smaller probabilities or rule out other controls on $\bN$.
+\section{A query lower bound with only the names random}\label{sec:classical}
+Fix the graph and the entire restriction of the random bijection to $C_s$. We now use $Q$ for a classical query budget, not the layer matrix. Put
+\[
+ Q_*=H_0+(d+1)(Q+1),\qquad H_0=|C_s|=|C_t| .
+\]
+The cost convention is deliberately favorable to classical exploration. A new name can be tried for its exit bit alone or expanded for its row; every name returned by a row can be tested for free. Charging nothing for repeated tests of known names is harmless. The exit test of an arbitrary previously unseen name counts as a query. The output itself need never have been queried.
+
+\begin{thm}[Classical transcript bound]\label{thm:CL}
+Under these conventions, even conditional on any given entrance correspondence,
+\begin{equation*}\tag{CL}\label{eq:CL}
+ \Pr\{\mathrm{out}=\pi(t)\}\le100Q_*^2\left(q^{-R}+\frac1N\right).
+\end{equation*}
+\end{thm}
+We may assume $Q_*<N$ since otherwise the bound is trivial. First fix the algorithm's private coins. We will expose a forest without referring to abstract positions, and only then analyze the random map from that forest into the fixed graph. The order of these two operations is what allows fully adaptive selection of rows.
+
+\subsection{Ideal records and an exact coupling}\label{sec:couple}
+\key{The name experiment}
+Start with the given entrance region and its known internal edges. A first expansion of a boundary vertex (an \emph{anchor}) supplies $b_h$ new names for the neighbors outside $C_s$. The other entrance-region rows are already determined. A first expansion of an outside node reached from a parent supplies $q$ new names in addition to the parent name. A guess of a name never seen starts a separate root, even if only its exit bit was requested; when expanded, that root supplies $d$ new names. Here and below \emph{outside node} refers to the ideal record, not yet to an abstract graph location. Every list of fresh names is uniform without replacement from the unused names. Return sets in name order, replay repeated rows, and report no exit. Include the final output as a possible new guess at step $Q+1$, without expanding it. In a variable-length transcript stop early or pad by inaction. At most $Q_*$ names occur.
+
+Apart from the edges inside $C_s$ the record consists of rooted trees, one for each active anchor and each independent guess. Even if a procedure computes arbitrary functions of names, all its choices have now been made. In particular the record is not an unfolding of an already sampled random labeling.
+
+\key{The position experiment}
+Conditional on the \emph{whole ideal record}, place each anchor at its specified vertex and each guessed root independently uniformly on $V(G)$. At an anchor permute its children uniformly onto the neighbors going out of the region. At a guessed root permute onto all neighbors. At any other expanded outside node permute the children uniformly onto all neighbors except the image of its parent. Use independent permutations for distinct ideal nodes, even if their images coincide. This experiment always runs to completion. Failure means that an outside node maps into either end region or two distinct outside nodes have the same image. Each descending path, after its first arc, is a nonbacktracking walk (NBW) with transition probability $1/q$ per allowed continuation.
+
+\key{Coupling to a true bijection}
+Equivalently draw these independent position variables as the ideal record is made, keeping them hidden from the algorithm. Before failure maintain a partial injection $M$ from recorded names to abstract vertices, with every expanded row correct and all exit bits correct. Conditional on the exposed partial assignment the remaining bijection is uniform. In particular every previously expanded vertex already has \emph{all} its neighbors in $\im M$. This last invariant excludes any further nonedge constraint on unused names: an unseen guessed $x$ in the real process is strictly uniform on $V(G)\setminus\im M$. To check the invariant one should distinguish the following operations.
+
+\begin{enumerate}[label=\textbf{Case \Alph*.},leftmargin=4.6em]
+\item \emph{New guess.} If $m_{a-1}$ names have been assigned before this assignment, propose the independent uniform ideal location from the full graph. If it is already used, declare failure and for the true process redraw uniformly on the unused locations. Each unused location has marginal probability
+\[
+ \frac1N+\frac{m_{a-1}}N\frac1{N-m_{a-1}}=\frac1{N-m_{a-1}} .
+\]
+If the proposal was unused but in an end region, retain it for the true process and declare failure. No redraw in that case is permissible.
+\item \emph{First expansion.} Among assigned locations the neighbors of the expanded vertex must be exactly the prescribed ones: internal neighbors for an anchor, its parent for a reached node, none for a new isolated root. If there is an additional assigned neighbor, some ideal child necessarily collides or enters $C_s$. Declare failure; return a real row according to its true conditional law. Otherwise all the missing neighbor positions are unused. Their names under a uniform completion are a uniform subset of unused names with an independent uniform matching to the positions. This is precisely the ideal name draw and child permutation. Map them together, declaring failure also for any child in an end region. Closed rows need only be replayed.
+\end{enumerate}
+The initial known edges satisfy the invariant for rows already determined. Each successful expansion saturates its row, and the two operations give a uniform completion conditional on the new assignments. Upon failure continue each process with its own law, not by forcing agreement. Absent failure the true output is recorded, cannot equal the exit, and all responses agree. It remains to bound the failure probability in the \emph{unconditional position experiment for a fixed ideal record}. We will never condition its path probabilities on successful avoidance of earlier collisions.
+
+\subsection{Tree prefixes and arbitrarily long branches}\label{sec:prefixbound}
+On directed edges of the full regular graph let
+\[
+ \mathcal P((v,w),(w,z))=1/q\quad(z\sim w,\ z\ne v),
+\]
+with all other entries zero. Every row and every column sums to one. In particular for any nonnegative arc subprobability $\lambda$, the largest entry of $\lambda\mathcal P^a$ is at most $\norm\lambda_\infty$ for all $a\ge0$. Projecting to the final vertex costs at most a factor $d$. This is not a mixing estimate and has no restriction on path length.
+
+\key{Visits to the ends}
+From a uniform guessed root, any fixed nonempty descending path starts with a uniform arc and remains uniform, so the endpoint, like the root, is uniform. For an anchor the first $R$ steps lie strictly out in its forest, without mergers. At step $R$ every possible arc has probability at most $1/(b_hq^{R-1})$. Thus for a longer path each vertex has probability at most $(dq/b_h)q^{-R}$. The sharper coefficient $dq/b_h\le14$ follows from $b_h=2$ in row $3$, $b_h=d/2$ in the other regulated rows and $b_h=4$ in $\bN$. Summing over all outside nodes, the probability of any visit to either end is at most
+\begin{equation}\label{eq:endvisit}
+ 2Q_*H_0\bigl(N^{-1}+14q^{-R}\bigr).
+\end{equation}
+
+\key{Pairs from different trees}
+Position randomness in different trees is independent. If one tree starts at a guess, the coincidence probability of two given nodes is $1/N$. Short paths from different anchors cannot meet because their first $R$ generations belong to disjoint rooted trees. If either path is longer, its atom bound just proved suffices.
+
+\key{Pairs from the same tree}
+Let $z$ be the lowest common ancestor of two distinct outside nodes and $\ell_1,\ell_2$ the lengths of the branches from $z$, allowing one length zero. We bound the event of coincidence \emph{and} no visit to the ends by an outside node. The complementary visit event is already covered by \eqref{eq:endvisit}. If both lengths are at most $R$ and $z$ is outside, the two nonbacktracking paths, avoiding the ends, lie in the tree ball at the image of $z$ in $\go$. They cannot meet after distinct first steps or return to the ancestor. At an anchor the same conclusion follows from the forest.
+
+Otherwise suppose $\ell_1>R$. Fix the history to $z$, the first arcs of the two positive-length branches (necessarily distinct when there are two), and the randomness on the other branch, including its endpoint. With a zero-length branch that endpoint is the image of $z$. These are ideal-node variables, so the permutations \emph{after} the first arc on the long branch remain independent even if the abstract paths later intersect. Write the image of $z$ as $v_z$. Its first $R$ steps consist of the fixed arc $(v_z,w_1)$ and $R-1$ NBW steps to $v_R$ (for $R=1$, $v_R=w_1$). Keep only prefixes whose vertices after $v_z$ lie in $\go$. For an outside $z$ we can assume $v_z\in\go$, since otherwise the event being bounded is empty. For $z\in\partial C_s$ only $w_1,\ldots,v_R$ must be in $\go$; here use the outward forest rather than a ball centered at a deleted vertex.
+
+For either origin, a specified last arc admits at most one surviving prefix, by the tree property. The resulting \emph{subprobability}, without dividing by its mass, is pointwise at most $q^{-(R-1)}$. Propagate it for the remaining $\ell_1-R\ge1$ unrestricted doubly stochastic steps. Dropping avoidance constraints now can only increase the desired bound. The final mass at the specified other endpoint is at most $dq\,q^{-R}$. In particular there is no factor for conditioning a branch to survive, and no term for exceptional ball centers.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:CL}]
+There are at most $Q_*^2/2$ unordered pairs and $dq\le56$. With \eqref{eq:endvisit} the respective coefficients of $q^{-R}$ and $1/N$ are at most $(2\cdot14+56/2)Q_*^2$ and $(2+1/2)Q_*^2$. This proves \eqref{eq:CL} for every ideal record after the indicated union bound, hence for the coupled experiment and, on averaging the private coins, for randomized algorithms.
+\end{proof}
+
+Since $N^{-1}\le q^{-R}$ by \eqref{eq:count}, a constant success probability forces $Q_*=\Omega(q^{R/2})$. Subtracting $H_0=O(n)$ and using $R\ge n/320-1$ gives $Q=\Omega(q^{n/640})$. For a bound in expectation, stop after a sufficiently large constant multiple of the expectation; Markov's inequality loses at most half the assumed constant success. This completes the remaining part of Theorem~\ref{thm:main}. The lower path in Figure~\ref{fig:oracles} uses the entire public graph but no random wiring.
+\section{Symmetry, spectral windows and related targets}\label{sec:limits}
+A small layer quotient is one way to make transport visible from the entrance. It is useful to ask what can replace it under transitivity, or if the entrance itself has many tree moments. The bounds below apply to different quantities: dimension, window averages, and exact transfer. None of these quantities by itself controls all isolated peaks.
+
+\subsection{A packing bound for vertex-transitive graphs}\label{sec:vt}
+\begin{thm}[Low multiplicity]\label{thm:vt}
+Let a connected vertex-transitive $d$-regular graph have diameter $D_0\ge1$. For $m_0\ge1$ integral let $V_{\le m_0}$ be the sum of the \emph{whole} adjacency eigenspaces of dimension at most $m_0$. Then
+\begin{equation*}\tag{VT}\label{eq:VT}
+ \dim V_{\le m_0}\le m_0^2(1+8m_0D_0)^{dm_0^2} .
+\end{equation*}
+\end{thm}
+\begin{proof}
+Fix $s$ and choose automorphisms $g_1,\ldots,g_d$ sending $s$ to its respective neighbors. From any $g(s)$ the neighbors are $gg_i(s)$, so each vertex is reached from $s$ by a positive word of length at most $D_0$ in this one list. They need not generate the full automorphism group.
+
+For an eigenvalue $\theta$ of multiplicity $b$, the diagonal of its orthogonal projector $E_\theta$ is constant by transitivity and equals $b/N$ by the trace. Choose real orthonormal coordinates in the space so that $F_\theta(v)=\sqrt{N/b}\,E_\theta\ket v$ is a unit vector with $F_\theta(s)=e_1$. Each $g_i$ acts on these coordinates by an orthogonal $b\times b$ matrix. Suppose two different eigenvalues of multiplicity $b$ have corresponding entries of all $d$ matrices within $1/(4bD_0)$. The operator norm differences are then at most $1/(4D_0)$ by the sum-of-squares norm. Telescoping the products along the same words, using norm one of each factor, gives $\norm{F_\theta(v)-F_{\theta'}(v)}\le1/4$ at every vertex.
+
+But each coordinate, as a function of $v$, is a multiple of a vector in its own eigenspace. Orthogonality between the two spaces gives
+\[
+ N^{-1}\sum_v\norm{F_\theta(v)-F_{\theta'}(v)}^2=2 .
+\]
+Partition $[-1,1]$ into at most $1+8bD_0$ intervals of diameter at most $1/(4bD_0)$. Each product cell in $db^2$ coordinates contains at most one eigenvalue's tuple. Multiply by $b$ and sum from $1$ through $m_0$ to obtain \eqref{eq:VT}.
+\end{proof}
+
+A fixed positive gap gives $D_0=O(\log N)$ even without transitivity. Indeed the indicator of a set $S$ of at most half the vertices has variance $|S|(1-|S|/N)$, so its edge boundary is at least $d\Delta|S|/2$. A closed neighborhood grows by a factor at least $1+\Delta/2$ until it exceeds half the graph. Two such balls meet. In a transitive family of fixed degree and positive gap the proportion in \eqref{eq:VT} is therefore $\operatorname{polylog}(N)/N$ at most for fixed $m_0$, and $N^{-1+o(1)}$ for $m_0=o(\sqrt{\log N/\log\log N})$. The latter follows by taking logarithms. For $|f|\le1$ the part of any matrix element of $f(A)$ from those spaces has modulus at most the same dimension proportion, by Cauchy--Schwarz on the two projected basis vectors.
+
+In particular there is no unbounded vertex-transitive expander family of fixed degree and uniformly bounded nontrivial multiplicities. This includes a vertex-transitive Ramanujan family under that multiplicity constraint: by Ramanujan we mean $|\theta|\le2\sqrt{d-1}$ except for $\pm d$, and $-d$ if present is simple (a sign change on the two parts conjugates $A$ to $-A$; equality in the negative energy forces alternating signs). The argument does not exclude unbounded multiplicities or remove the transitivity hypothesis.
+
+\subsection{A window bound from local moments}\label{sec:window}
+\begin{thm}[Spectral and temporal windows]\label{thm:W}
+Suppose $d\ge3$ is fixed and $\mu_s$, the root measure of $A$ at $s$, agrees with \eqref{eq:tree-law} in moments through order $h\ge1$. Then
+\begin{equation*}\tag{W}\label{eq:W}
+ \sup_{|I|\le1/h}\mu_s(I)=O_d(1/h).
+\end{equation*}
+For any vertex $t$, the CTQW mean probability there on any time interval of length $T\ge h$ is $O_d(1/h)$. The same holds for a mean over any $T\ge h$ consecutive integer DTQW steps starting from $P\ket s$, or over $T$ consecutive even steps.
+\end{thm}
+\begin{proof}
+Send $x$ to the two angles $\pm\arccos(x/(2d))$ with equal weights on the phase circle. The Fourier coefficients of this symmetrization are integrals of $T_j(x/(2d))$ for $|j|\le h$ (use $|j|$ for a negative index). Thus they agree with those of the tree pushforward. The latter has bounded density by \eqref{eq:tree-law} and the bounded Jacobian $|\dd x/\dd y|\le2d$. The Fejér kernel
+\[
+ F_h(z)=h^{-1}\left|\sum_{j=0}^{h-1}\ee^{\ii jz}\right|^2
+       =\sum_{|a|<h}(1-|a|/h)\ee^{\ii az}
+\]
+has integral $2\pi$, and on $|z|\le1/h$ is at least $4h/\pi^2$ by the sine quotient (with the value at zero by continuity). Its translates therefore integrate to $O_d(1)$ against the angular measure. Every arc of length $1/h$ has mass $O_d(1/h)$. On $[-d,d]$ the angular map has bounded derivative; covering the image by a bounded number of arcs and accounting for the split masses proves \eqref{eq:W}. Using $2d$ rather than $d$ here avoids a derivative singularity at a possible endpoint eigenvalue.
+
+For DTQW, the phase measure of $P\ket s$ under $U$ pushes forward by $\beta\mapsto d\cos\beta$ to $\mu_s$, by the orthogonal two-branch decomposition of Section~\ref{sec:qa}. Thus every phase arc of length $1/h$ has mass $O_d(1/h)$, since its image has length at most $d/h$. Squaring $U$ preserves this estimate because doubling the angle has at most two preimage arcs of half the length.
+
+We give the time argument on the real line for CTQW and on the phase circle for DTQW. Fix a unit output direction. Write $a_i,b_i$ for the spectral masses of the initial and output directions at the distinct frequencies $\omega_i$; the corresponding matrix element coefficient $c_i$ has $|c_i|\le\sqrt{a_i b_i}$. Dominate the uniform window by a constant times a translated triangular weight. On the line take the convolution of the uniform density on $[-T,T]$ with its reflection, centered at the window midpoint; it is $(2T-|t|)_+/(4T^2)$ before translation. On the integers take the difference of two uniform choices from $\{0,\ldots,2T-1\}$ and translate to a middle integer. Both weights are at least $1/(4T)$ on the desired window and their Fourier transforms have modulus at most
+\[
+ \frac{C}{1+T^2\rho^2},
+\]
+where $\rho$ is absolute frequency difference or distance modulo $2\pi$, respectively. Indeed the transforms are squared rectangle transforms, bounded by one and by the inverse square from the integral or geometric sum.
+
+Expand the squared transition amplitude against this weight. Bound $|c_i c_j|$ by $(a_i b_j+a_j b_i)/2$. For fixed $j$, the sum over $i$ of $a_i/(1+T^2\rho_{ij}^2)$ is $O_d(1/h)$: each shell $k/h\le\rho_{ij}<(k+1)/h$ is covered by two intervals of length $1/h$ and the denominators are at least $1+k^2$. Sum the convergent series, then use $\sum_j b_j=1$. This proves the directional estimate. At a DTQW vertex sum over its $d$ arc directions.
+\end{proof}
+Thus one mode or even $o(h)$ narrow windows cannot carry constant source mass. The time conclusion rules out a constant mean, not sparse high peaks. Having tree balls in $\go$ in Theorem~\ref{thm:main} does not give tree moments at $s$ in $G$.
+
+\key{A matrix-group test}
+For an odd prime $p$, take $\Sl(\F_p)$ with symmetric generators
+\[
+ U(\pm2)=\begin{pmatrix}1&\pm2\\0&1\end{pmatrix},\qquad
+ V(\pm2)=\begin{pmatrix}1&0\\\pm2&1\end{pmatrix}.
+\]
+Powers give $U(a),V(a)$ for every field element $a$. Row additions triangularize any determinant-one matrix (first make its top-left entry nonzero), then diagonalize it. Diagonals are generated too: $U(a)V(-a^{-1})U(a)$ has rows $(0,a),(-a^{-1},0)$, and multiplying by the inverse of the case $a=1$ gives $\operatorname{diag}(a,a^{-1})$. The Cayley graph is connected. The generating set is not conjugacy-invariant: $V(1)U(2)V(-1)$ has top-left entry $-1$, whereas each generator has top-left entry $1$. There are $p^2-1$ choices for a nonzero first column and $p$ for the determinant-one second column, so the order is $p(p^2-1)$.
+
+Over the integers nonzero powers of $U(2)$ send $|x|<|y|$ into $|x|>|y|$, and nonzero powers of $V(2)$ do the reverse. Compress a nonempty reduced word into alternating blocks. If first and last blocks are of different kinds, conjugate by a nonzero power of the first kind chosen not to cancel the first block. Now both extreme blocks have the same kind. Applying the word from right to left to a vector in the other cone gives a vector in the opposite cone. Thus its lift $W$ is not scalar. The maximum absolute row-sum norm of the original length-$j$ word is at most $3^j$ by submultiplicativity. An integral determinant-one matrix with both off-diagonals zero is $\pm I$. Hence if $W\equiv\pm I\pmod p$, a nonzero off-diagonal is a multiple of $p$, so $3^j\ge p>p-1$.
+
+Consequently both this graph and its quotient by $\{\pm I\}$ have tree moments through $h=\lfloor\log_3(p-1)\rfloor$ for large $p$: a walk returns only if its word freely cancels, just as on the tree of reduced words. Also $-I$ is at distance at least $\log_3 p$ in the first graph. The choice of parameter matters, since $(U(1)V(-1)U(1))^2=-I$. Theorem~\ref{thm:W} applies without any expansion input. A positive gap for this particular list would imply an $O(\log p)$ upper bound on the distance. We leave that input (\emph{SL-gap}) unproved here; the window statement is unconditional.
+
+\key{A degree-forty Cayley expander with a remote central involution}
+Take $q=2$ from Table~\ref{tab:atlas}, so $X_l=\Ga_l$, and use $a_1,\ldots,a_{20}$ and their inverses directly, without any template. The target from the identity is
+\[
+ z_l=[1+2^{l-1}\mathbf i],\qquad l\ge3 .
+\]
+It belongs to $\Ga_l$, is nonscalar, squares to the projective identity and commutes with every class since representatives reduce to $1\bmod2$. It projects to identity one level earlier. For a nonempty reduced word of length $j$ in the original letters projecting to identity at level $l-1$, the integral nonscalar argument in Lemma~\ref{lem:F} gives $41^{j/2}\ge2^{l-1}$, now without the factor seven. This holds for any reduced relation at level $l$ as well. Thus
+\[
+ \dist(1,z_l)\ge2(l-1)\log_{41}2,\qquad 2(l-1)\log_{41}2>2\ \Longleftrightarrow\ l\ge7 .
+\]
+For $l\ge7$ this proves simplicity. The smaller case $l=5$ is checked directly in \texttt{verify.py}; no inference about the intervening levels is needed. Inequality \eqref{eq:E} gives connectedness and $\Da\ge8/40$ at order $2^{3l-4}$, so the distance is $\Theta(l)$. Taking $h=\lfloor(l-1)\log_{41}2\rfloor$ gives the tree moments and hence $O(1/\log N)$ means on all windows of length at least $h$. The generators are not conjugacy-invariant for sufficiently large $l$ by the next argument. The target is central, so bounding its conjugacy orbit would say nothing.
+
+\subsection{What group structure does and does not imply}\label{sec:groups}
+\key{B1: simultaneous character approximation}
+Let a finite group $\Gamma$ be generated by $S=S^{-1}$, $|S|=d$, and let $H$ be an abelian subgroup of index $b$. Write $g=hr_i$ using right cosets, so $r_i s=c_{is}r_j$ with $c_{is}\in H$. The character group has $|\widehat H|=|H|$. Indeed commuting unitary translations on functions on $H$ admit a common orthonormal eigenbasis by successive diagonalization on invariant eigenspaces. Each joint eigenvalue list is a homomorphism to the unit circle, and an eigenfunction is determined by its value at identity. Conversely every character occurs. A nonconstant character sums to zero by translation.
+
+Divide the phase circle into $J$ equal intervals. If $|H|>J^{bd}$, two characters share a cell on all $bd$ elements $c_{is}$. Their quotient is a nontrivial character $\chi$ with $|\chi(c_{is})-1|\le2\pi/J$. The mean-zero test $f(hr_i)=\chi(h)$ gives
+\begin{equation*}\tag{B1}\label{eq:B1}
+ \Delta\le\frac{\tfrac12\sum_{g\in\Gamma,s\in S}|f(gs)-f(g)|^2}{d\sum_g |f(g)|^2}\le\frac{2\pi^2}{J^2} .
+\end{equation*}
+The factor $1/2$ counts undirected edges once. Taking $J>\pi\sqrt{2/\Delta}$ excludes unbounded fixed-degree constant-gap families with bounded-index abelian subgroup, in particular dihedral groups. If $S$ is conjugacy-invariant, the kernel of conjugation on $S$ is the center because $S$ generates. Its index is at most $d!$. Thus this notion of a normal Cayley graph is also excluded. We use \emph{non-normal} only to mean failure of conjugacy invariance of the generating set.
+
+The same obstruction applies to a fixed regular template lifted by a cyclic coordinate of length $L$ with $a$ translation labels. For $L>J^a$ two of the $L$ frequencies are in the same phase cells on all labels. Use their nonzero difference as the same Fourier mode on each fiber. Its mean vanishes and its Rayleigh bound is again $2\pi^2/J^2$. A gap certificate at one finite length would not extend to such a sequence.
+
+\key{B2: the trace identity and its limitation}
+For an irreducible unitary representation $\rho$ of $\Gamma$ let $d_\rho$ be its dimension and $M_\rho=\sum_{s\in S}\rho(s)$. With one representative of each equivalence class,
+\begin{equation*}\tag{B2}\label{eq:B2}
+ f(A)_{t,1}=\frac1{|\Gamma|}\sum_\rho d_\rho\Tr\bigl(\rho(t^{-1}) f(M_\rho)\bigr).
+\end{equation*}
+Here is a justification including the multiplicities. A finite group representation can be made unitary by averaging the inner product, then split into irreducibles by invariant orthogonal complements. An intertwiner of irreducibles is either zero or an isomorphism by kernel and image; a commuting endomorphism is scalar by subtracting an eigenvalue. The maps intertwining $\rho$ with the left regular action on functions are precisely
+\[
+ v\longmapsto [g\longmapsto \lambda(\rho(g^{-1})v)],
+\]
+where $\lambda$ is any linear functional, as follows on evaluating at identity. Their space has dimension $d_\rho$, so the regular representation contains exactly $d_\rho$ copies. Its trace at $g$ is $|\Gamma|[g=1]$ by permutation of the basis. Apply this trace formula to $t^{-1}s_1\cdots s_k$ and sum over words. This proves \eqref{eq:B2} for $f(x)=x^k$ by walk counting, hence by polynomial interpolation on the finite spectra for every $f$ (the left and right walks correspond under inversion).
+
+For a central involution $z$, $\rho(z)=\pm I$. The formula becomes a difference of two sector traces. Taking absolute values for $|f|\le1$ gives only $|\Gamma|^{-1}\sum_\rho d_\rho^2=1$, not a suppression estimate. A possible transient alignment of these signed traces in the matrix example (\emph{SL-phase}) is not proved or disproved by the window bound.
+
+\key{Schreier versus vertex-transitive}
+A finite regular bipartite graph splits into perfect matchings. To see this, any subset of the first part has at least as many neighbors by counting incident edges. From a left vertex missed by a maximum matching, follow alternating paths, first along unmatched then matched edges. Reaching an unmatched right vertex would allow augmentation. Otherwise every reached right vertex is paired to a reached left vertex distinct from the start, while all neighbors of the reached left set are reached, contradicting the subset inequality. The two parts have the same size. Delete the perfect matching and repeat. Each matching is an involution interchanging endpoints. By connectedness these permutations generate a transitive action, making $\bB$ an uncolored Schreier example (edges join a point to its images under the generators). The action need not preserve adjacency. In each regulated row a second-layer vertex has at least two first-layer parents, giving a four-cycle through $s$, whereas a vertex deep in the forest has none. These graphs are not vertex-transitive. The action just constructed cannot be abelian, since commuting with every generator would make its permutations graph automorphisms.
+
+\subsection{Other targets, perfect transfer and a product}\label{sec:other}
+\key{Symmetry and an unknown target}
+If the stabilizer of $s$ has an orbit of size $r'$ containing $t$, an automorphism-equivariant unmarked walk from $s$ gives probability at most $1/r'$ to $t$ at every time: the probabilities on that orbit are equal. In our graphs every middle vertex has probability at most $1/N_m$ for the native walks, even without transitivity. CTQW is uniform on a layer, and DTQW amplitudes depend only on the ordered layer pair by the $P,SP$ span; the counts of each kind of arc agree at every vertex in a layer.
+
+Now choose a hidden target $v$ uniformly from $V_m$, independently of all adjacency data, and even reveal all names. A hybrid argument of BBBV type gives for $a$ quantum queries to its membership oracle
+\begin{equation}\label{eq:bbb}
+ \Pr\{\text{output is the hidden target}\}\le (2a+1)^2/N_m .
+\end{equation}
+Indeed keep all random coins and measurement outcomes in ancillary registers, using orthogonal records and controlled continuations; this realizes the same output law by a unitary computation followed by measurement. Pad unused query slots by identity controls. In the always-negative run let $x_{jv}$ be the norm querying $v$ just before query $j$ and $y_v$ the final norm outputting $v$. Each list over $v$ has squared norm at most one. At step $j$ the true oracle differs on the reference state by norm at most $2x_{jv}$, and intervening unitaries preserve earlier errors. Thus the true success norm is at most $y_v+2\sum_jx_{jv}$. The $\ell^2$ triangle inequality and averaging prove \eqref{eq:bbb}. The spectrum here is unchanged from the specified-exit problem. This is a different promise, not a lower bound for the filter.
+
+A second counting bound requires no symmetry. The modulus of any CTQW entry is $d$-Lipschitz by differentiating the unitary. With mesh $\eta/(2d)$ from zero, any vertex ever reaching amplitude $\eta>0$ by time $T$ has amplitude at least $\eta/2$ at a preceding grid point. Normalization bounds the number of such vertices by $4(1+2dT/\eta)/\eta^2$. This gives no bound for a preselected exceptional vertex.
+
+\begin{prop}[Perfect state transfer, PST]\label{prop:pst}
+On a connected $d$-regular graph with integral adjacency, perfect continuous-time transfer between distinct vertices implies $\dist(s,t)\le2d$.
+\end{prop}
+\begin{proof}
+If $\ee^{-\ii TA}\ket s=\gamma\ket t$ with $|\gamma|=1$, project onto the constant eigenvector to find $\gamma=\ee^{-\ii Td}$. The real spectral projectors then imply $\ee^{\ii T(d-\theta)}\in\{1,-1\}$ at every supported eigenvalue, since two nonzero real vectors differ by this phase. Thus $d-\theta$ is a nonnegative integral multiple of $\pi/|T|$. The monic polynomial of least degree annihilating $\ket s$ under $A$ has rational coefficients: take the first linear dependence of its integer Krylov columns and solve by rational elimination. By spectral projection it has exactly the distinct supported roots, each once. Their sum is rational. Summing $d-\theta$ over this support gives a nonzero rational number, hence $\pi/|T|$ and every supported $\theta$ are rational. Being roots of a monic integer characteristic polynomial, they are integers (clear denominators in lowest terms). There are at most $2d+1$ in $[-d,d]$. The first $\dist(s,t)+1$ Krylov columns are independent, as seen successively on vertices of a shortest path, so the distance is at most $2d$. In particular the hits in Theorem~\ref{thm:main} are not perfect state transfers.
+\end{proof}
+
+\key{Cartesian product with a triangle}
+On $G\square K_3$ the two coordinates move separately. Adjacency is $A\otimes I+I\otimes A_{K_3}$ with eigenvalues $\theta+2$ and $\theta-1$. The next eigenvalue below $d+2$ is at most $\max(d-d\Delta+2,d-1)$, and the smallest is at least $-d-1$. Consequently
+\begin{equation}\label{eq:product}
+ \Da(G\square K_3)\ge\frac{\min(d\Delta,1)}{d+2},\qquad
+ p^{\square}_{(s,0)\to(t,0)}(\tau)=p_{\rm c}(\tau)\left|\frac{\ee^{-2\ii\tau}+2\ee^{\ii\tau}}3\right|^2\ge p_{\rm c}(\tau)/9 .
+\end{equation}
+The commuting exponential factors give the equality; the reverse triangle inequality gives the bound. It is not a DTQW tensor formula. For example $\bB\square K_3$ has degree six and two-sided gap. QPE on the product gives linear-query constant success whenever the base CT grid has constant success.
+
+For classical simulation draw an independent uniform bijection $\sigma:[N]\times\{0,1,2\}\to[3N]$. Given a base labeling $\pi$, the product names $\sigma(\pi(v),i)$ are exactly uniform over product labelings. Translate an incoming row by $\sigma^{-1}$, query one base row, add the two coordinate neighbors, translate back and sort. Only coordinate zero can pass the exit test. If the corresponding product entrance region is revealed, simulate it from the given base correspondence. A successful output decodes to the base exit, transferring the classical lower bound. The product introduces triangles everywhere; this simulation, not tree balls in the product, is the reason the lower bound survives.
+
+\subsection{Scope of the separation}
+The two-sided constructions need neither the product nor a walk that recognizes the target. The comparison in Section~\ref{sec:peak} holds even for two bipartite rows and therefore isolates a change in transport rather than just removal of periodicity. We have not obtained a general decision criterion for remote hitting. In particular we leave open here inverse-polylogarithmic probability at a specified logarithmically distant point in time polynomial in $\log N$ on non-normal Cayley, general vertex-transitive, or Ramanujan expanders. Neither \eqref{eq:VT} nor \eqref{eq:W} resolves these questions. Optimal gap constants, transfer windows, classical exponents and the optimal unregulated hit rate also remain undetermined.
+\clearpage
+\appendix
+\section{Integral words and elementary equidistribution}\label{sec:circle}
+This appendix proves the arithmetic inputs used in Section~\ref{sec:arith}. The spectral estimate there needs an exponent strictly below one with enough room to delete a letter pair. We obtain $7/8+\varepsilon$ by the Kloosterman refinement of the circle method: a fourth-moment estimate is combined with a Farey dissection that keeps the inverse of the numerator in the sum. In particular no bound for automorphic forms, Ramanujan theorem, Weil estimate or Jacquet--Langlands correspondence is required.
+
+\subsection{Integral factorization, the free alphabet and the word polynomial}\label{app:free}
+Use the original $p+1$ signed choices of Section~\ref{sec:short}, meaning the $r+1$ selected quaternions and their conjugates. They all have positive real part. We call an integral point of norm $p^j$ primitive if its coordinates are not all divisible by $p$.
+
+\begin{lem}[Integral word lemma]\label{lem:free}
+Products of reduced words of length $j$ in the original letters give a bijection to primitive integral quaternions of norm $p^j$ congruent to $1$ modulo $2$, up to overall sign. No nonempty reduced word is scalar. The numbered alphabet including \eqref{eq:bank} is projectively free as well.
+\end{lem}
+\begin{proof}
+In $\F_p$ put $i_0=6$ for $p=37$ and $i_0=9$ for $p=41$, so $i_0^2=-1$. The matrices
+\[
+ \mathbf i\longmapsto\begin{pmatrix}i_0&0\\0&-i_0\end{pmatrix},\qquad
+ \mathbf j\longmapsto\begin{pmatrix}0&1\\-1&0\end{pmatrix}
+\]
+square to $-I$ and anticommute. Together with identity and their product they are independent, as is seen separately on diagonal and off-diagonal entries. Thus the quaternion algebra modulo $p$ identifies with the two-by-two matrices. In coordinates the image has rows $(x_0+i_0x_1,x_2+i_0x_3)$ and $(-x_2+i_0x_3,x_0-i_0x_1)$, so norm is determinant and conjugation is adjugation.
+
+Each letter reduces to a nonzero rank-one matrix. If $x,y$ have the same kernel line, the image of $\bar y$ equals that line, so $x\bar y\equiv0\pmod p$. The integral quaternion $x\bar y/p$ has norm one and is $1\bmod2$ since $p$ is odd. It must be $\pm1$ (the other integral units fail the parity condition). Hence $x=\pm y$, and positivity of the real part gives equality. There are exactly $p+1$ lines, represented by $(1,t)$ and $(0,1)$, so all occur.
+
+For two letters $x,y$, $xy$ is zero modulo $p$ exactly when $x$ and $\bar y$ have the same kernel, that is, $x=\bar y$. A product of rank-one maps with all successive products nonzero is nonzero and has the last kernel: write the factors as column times row and multiply the intervening nonzero scalars. Hence a reduced product is primitive. Conversely a primitive $z$ of norm $p^j$, $j\ge1$, has rank one modulo $p$ and determines its unique last letter $y$ by that kernel. Then $z'=z\bar y/p$ is integral, $z=z'y$, $\nu(z')=p^{j-1}$ and $z'\equiv1\pmod2$. It is primitive since $p\mid z'$ would imply $p\mid z$. Recursing finishes at a unit $\pm1$, and the word obtained must be reduced by primitivity. This proves existence and uniqueness, including $j=0$. If $j$ is odd the norm is not a square; for even $j>0$ a scalar of this norm would be divisible by $p$. Thus no nonempty reduced product is scalar. Free cancellation corresponds projectively to discarding the scalar $p$.
+
+For the larger alphabet put $A_{h,j}=b^h a_j b^{-h}$ for $h=0,1,2$. These three lists are jointly free: in a reduced word combine consecutive letters with the same $h$. Each resulting nonempty $a$-word is reduced, and successive ones are separated by nonzero powers of $b$. The extra letter in \eqref{eq:bank} is $A_{1,i} A_{2,j} A_{1,i}^{-1}$. Within a reduced word in these extra letters, combine maximal runs of equal $i$. Each inner $A_2$-word stays nonempty and reduced, and distinct successive runs are separated by a nonempty $A_1$-word. Such words cannot cancel across a nonempty reduced $A_0$-word either. This proves joint freeness with the principal letters, and completes the free-alphabet input to \eqref{eq:F}.
+\end{proof}
+
+\begin{lem}[Reduced-word polynomial]\label{lem:poly}
+In any permutation representation of the original letters and their inverses the length-$j$ reduced sum is $P_j(M)$, where $M$ is the one-letter sum and
+\[
+ P_0(x)=1,\quad P_1(x)=x,\quad P_2(x)=x^2-(p+1),\quad
+ P_{j+1}(x)=xP_j(x)-pP_{j-1}(x)\quad(j\ge2).
+\]
+\end{lem}
+\begin{proof}
+Left multiplication of the formal length-$j$ sum by the alphabet either gives each reduced word of length $j+1$ once or cancels a first letter. For a fixed nonempty remainder of length $j-1$ the canceled letter can be chosen in $p$ ways, excluding the inverse of the first letter of the remainder. For the empty remainder there are $p+1$ choices. This counts words with multiplicity even if the representation has collisions. Multiplication of the resulting power series by $1-xz+pz^2$ gives $1-z^2$, proving \eqref{eq:gen}.
+\end{proof}
+
+\subsection{The difference of two projective bins}\label{app:bins}
+Use $e(t)=\exp(2\pi\ii t)$ and $e_c(t)=e(t/c)$. In scalar residue notation a bar denotes a multiplicative inverse at the indicated modulus. Fix $q,l$, put $L_0=\lcm(2,q^l)$ (local to Appendix~\ref{app:bins}, distinct from the repetition count in Section~\ref{sec:qa}), and take two elements $g_1,g_2\in\Ga_l$ before quotienting by $H$. Let $F(x)$ be the indicator of $x\equiv1\bmod2$, $[x]=g_1\bmod q^l$, minus the corresponding indicator for $g_2$. The brackets permit \emph{all} unit scalar representatives, and an invalid projective input contributes zero. This is an $L_0$-periodic function in four integral coordinates.
+
+\begin{thm}[Fixed-level equidistribution]\label{thm:bins}
+For $P=p^j$ and $0<\varepsilon\le1/4$,
+\begin{equation*}\tag{A1}\label{eq:A1}
+ \left|\sum_{x\in\Z^4:\ \nu(x)=P}F(x)\right|\ll_{L_0,\varepsilon}P^{7/8+\varepsilon} .
+\end{equation*}
+\end{thm}
+The implied constant may depend arbitrarily on the fixed level. We prove the statement in stages. For a denominator $c\ge1$, a unit $a\bmod c$, a frequency $m\in\Z^4$ and $D=\lcm(c,L_0)$ set
+\[
+ S(a,c;m)=\sum_{x\bmod D}F(x)e_c(a\nu(x))e_D(m\cdot x),
+\]
+where all four coordinates run through complete residue systems. Modulus one always means a single term. We will need cancellation at zero frequency and over $a$ at all other frequencies.
+
+\begin{lem}[Exact zero frequency]\label{lem:zero-freq}
+For every $a,c$, $S(a,c;0)=0$.
+\end{lem}
+\begin{proof}
+It suffices to lift the projective ratio $g_2 g_1^{-1}$ to a norm-one element modulo the $q$-part $q^k$ of $D$. Lift any representative first. For odd $q$ its norm is a unit square modulo $q$, hence its inverse has a square root modulo $q^k$: from a root $y$ modulo $q^h$ add $tq^h$ and solve the single linear congruence for $t$ using $2y\not\equiv0\pmod q$. For $q=2$ its norm and its inverse are $1\bmod8$ at precision at least three. Begin with an odd root modulo eight; replacing $y$ by $y+2^{h-1}$ changes the square by $2^hy+2^{2h-2}\equiv2^h\pmod{2^{h+1}}$ for $h\ge3$. This adjusts the $2^h$ bit without changing the lower bits of the square. Precisions at most three require only the root $1$. Rescaling the representative by the resulting unit makes its norm one and leaves its class unchanged.
+
+At the other prime-power parts of $D$ take the identity, and combine coordinates by the Chinese remainder rule (for coprime $a',b'$ the two idempotents are $b'\overline{b'}$ and $a'\overline{a'}$ using the opposite moduli). Left multiplication is then a bijection preserving norm modulo $D$, preserving the parity condition, and carrying the first bin onto the second. The phases at frequency zero agree exactly under this bijection. A single fixed scalar representative per bin would not justify this step.
+\end{proof}
+
+\subsection{An elementary Kloosterman sum estimate}\label{app:kloosterman}
+All uses of finite Fourier orthogonality below follow from $\sum_{t\bmod b}e_b(tz)=b[b\mid z]$, a finite geometric series. For odd $u$ define
+\[
+ K(A,B;u)=\sum_{x\bmod u}^{*} e_u(Ax+B\bar x),
+\]
+where the star restricts the sum to units. We first prove, for arbitrary integer coefficients,
+\begin{equation*}\tag{A3}\label{eq:A3}
+ |K(A,B;u)|\ll_\varepsilon u^{3/4+\varepsilon}(A,u)^{1/4} .
+\end{equation*}
+Here and in this appendix $(a,b)$ in arithmetic estimates denotes the positive greatest common divisor.
+
+\key{Prime modulus}
+For an odd prime $\ell$ expand $\sum_{A,B\bmod\ell}|K(A,B;\ell)|^4$. Orthogonality gives $\ell^2$ times the number of quadruples of nonzero residues satisfying
+\[
+ x+y=z+w,\qquad x^{-1}+y^{-1}=z^{-1}+w^{-1} .
+\]
+If the common sum is nonzero the second equation fixes $zw=xy$, with at most two ordered solutions for $z,w$. If the sum is zero there are $(\ell-1)^2$ quadruples. Thus the moment is at most $3\ell^4$. A nonzero pair $(A,B)$ has $\ell-1$ distinct scaled pairs $(tA,B/t)$ with the same sum by change of variable. Therefore $|K|^4\le3\ell^4/(\ell-1)\le16\ell^3$, giving $|K|\le2\ell^{3/4}$, including the case of just one nonzero coefficient.
+
+\key{Prime powers}
+Let $h\ge2$ and at least one coefficient be a unit modulo $\ell$. Set $b=\lfloor h/2\rfloor$ and write $x=y+\ell^{h-b}t$ with $y$ a unit modulo $\ell^{h-b}$ and $t\bmod\ell^b$. The inverse is $\bar y-\ell^{h-b}t\bar y^2\bmod\ell^h$, since $2(h-b)\ge h$. Summation over $t$ vanishes unless $Ay^2\equiv B\pmod{\ell^b}$. If $\ell$ divides just one of $A,B$ there are zero unit solutions. If both are units there are at most two modulo $\ell$, each lifting uniquely one digit at a time by the invertible derivative $2Ay$. There are thus at most $2\ell^{h-2b}$ residues $y$ contributing, each with inner sum of modulus $\ell^b$. This gives
+\[
+ |K(A,B;\ell^h)|\le 2\ell^{h-b}\le 2\ell^{3h/4} .
+\]
+In general let $\ell^a=(A,B,\ell^h)$. If $a=h$ the trivial bound $\ell^h$ suffices. Otherwise reduce to modulus $\ell^{h-a}$ and multiply the reduced sum by $\ell^a$ for the number of lifts. For $h-a=1$ use the prime estimate $2\ell^{3/4}$, and for larger exponents use the preceding calculation. In either case the cost beyond $2\ell^{3h/4}$ is $\ell^{a/4}\le(A,\ell^h)^{1/4}$.
+
+For coprime moduli the Chinese remainder formula factors the sum into the corresponding sums, twisting both coefficients at each modulus by a unit. This preserves their local divisibilities. The product of factors two is $2^{\omega(u)}\ll_\varepsilon u^\varepsilon$, since $2\le\ell^\varepsilon$ except for finitely many primes (here $\omega$ counts distinct primes). This proves \eqref{eq:A3}.
+
+\subsection{Completion with an inverse interval}\label{app:complete}
+Write $c=uv$ with $(u,2L_0)=1$ and all prime divisors of $v$ dividing $2L_0$. Then $D=uD_v$ with $D_v=\lcm(v,L_0)$. For any cyclic interval $I\subseteq\Z/c\Z$ we claim
+\begin{equation*}\tag{A2}\label{eq:A2}
+ \left|\sum_{a\bmod c}^{*}[\bar a\in I]e_c(-Pa)S(a,c;m)\right|
+ \ll_{L_0,\varepsilon} c^2 v\,u^{3/4+\varepsilon}(P,u)^{1/4}\log(2c) .
+\end{equation*}
+Neither the implied constant nor the interval completion cost depends on $m$.
+
+\key{The coprime factor}
+By Chinese remaindering the $u$-factor of $S$ is the product over four coordinates of
+\[
+ \sum_{x\bmod u}e_u(Ax^2+B_i x),\qquad A=a\bar v,\qquad B_i=m_i\overline{D_v}\pmod u .
+\]
+The function $F$ depends only on the other factor. Completing the square gives $e_u(-\overline{4A}B_i^2)G(A,u)$ with $G(A,u)=\sum_x e_u(Ax^2)$. For odd $u$ and unit $A$ the map $(x,y)\mapsto(x-y,x+y)$ is bijective, giving $|G|^2=u$ by orthogonality. Also $G(A,u)^4$ is independent of the unit $A$. Indeed modulo an odd prime, summing over square values gives $G(A,\ell)=\chi(A)G(1,\ell)$, where $\chi$ is $1$ on nonzero squares, $-1$ on nonsquares and zero at zero. The formula follows since the squares form an index-two subgroup and each residue has $1+\chi$ square roots. For $h\ge2$ sum first over the last digit of $x=y+t\ell^{h-1}$. This forces $\ell\mid y$ and gives $G(A,\ell^h)=\ell G(A,\ell^{h-2})$ with $G(A,1)=1$. Use the coprime factorization to conclude. Thus the whole $u$-factor is a constant of modulus $u^2$ independent of $a$, times $e_u(C\bar a)$ for $C=-\overline4 v\sum_i B_i^2\bmod u$.
+
+\key{The factor supported at fixed primes}
+The $D_v$-factor depends on $a$ only modulo $v$. Its modulus is $O_{L_0}(v^2)$. In detail its phases are $e_v(a\bar u\nu(x))$ and $e_{D_v}(\bar u m\cdot x)$ with inverses at the indicated moduli. Split into the finitely many residues $x_0\bmod L_0$. Lift each sum with repetitions to modulus $vL_0$ and write $x=x_0+L_0 t$, $t\bmod v$. The repetition factor per coordinate is $vL_0/D_v\ge1$ and is divided out at the end. Up to a constant phase each one-dimensional sum now has quadratic coefficient $A'=a\bar u L_0^2$ modulo $v$ and an integral linear coefficient $B'$; in the second phase the multiplier of $t$ in modulus $v$ contains the integer $vL_0/D_v$. Differencing gives
+\[
+ \left|\sum_{t\bmod v}e_v(A't^2+B't)\right|^2
+ =\sum_{h\bmod v}e_v(A'h^2+B'h)\sum_{t\bmod v}e_v(2A'ht)
+ \le v(2L_0^2,v) .
+\]
+The last inequality is by absolute values of the surviving terms. Multiply four square-root bounds and sum the fixed number of $x_0$.
+
+\key{Completing the unit sum}
+The Fourier expansion $[y\in I]=\sum_{h\bmod c}\widehat I(h)e_c(hy)$ uses $\widehat I(h)=c^{-1}\sum_{y\in I}e_c(-hy)$. For $I=\varnothing$ all coefficients vanish, and for $I=\Z/c\Z$ only the constant one survives. Otherwise $|\widehat I(0)|\le1$ and the geometric sum for $0<h<c$ has normalized modulus at most $1/(2\min(h,c-h))$. The total absolute sum is $O(\log(2c))$, also for $c=1$. At a fixed frequency $h$ the new factor is $e_c(h\bar a)$. The sum over units modulo $v$ costs at most $v$ times the preceding $O_{L_0}(v^2)$ bound. The $u$-sum after taking out its constant factor is exactly
+\[
+ K(-P\bar v,C+h\bar v;u) .
+\]
+Since $(-P\bar v,u)=(P,u)$, multiplying \eqref{eq:A3} by $u^2v^3=c^2v$ and the Fourier cost proves \eqref{eq:A2}. The conventions for a unit sum at modulus one require no choice of a nontrivial inverse there.
+
+\subsection{Farey dissection and the Gaussian identity}\label{app:farey}
+Set $Q_0=\lfloor\sqrt P\rfloor$ and $\Theta(z)=\sum_{x\in\Z^4}F(x)e(z\nu(x))$ for $\Im z>0$. Absolute convergence and orthogonality give the signed count in \eqref{eq:A1} as
+\begin{equation}\label{eq:integral}
+ \exp(2\pi)\int_0^1\Theta(\alpha+\ii/P)e(-P\alpha)\dd\alpha .
+\end{equation}
+The real factor compensates the damping on $\nu(x)=P$.
+
+\key{Keeping the arc endpoints}
+Arrange the reduced fractions of denominator at most $Q_0$ cyclically modulo one and cut between successive fractions at their mediant. For $a/c$ the denominators $b_-,b_+$ of its left and right neighbors are the unique integers in $(Q_0-c,Q_0]$ with $ab_-\equiv1\pmod c$, $ab_+\equiv-1\pmod c$. Indeed solve $ab_--ca_-=1$ or $ca_+-ab_+=1$ for the corresponding numerator. A pair with determinant of modulus one is reduced, and any intervening reduced fraction has denominator at least the sum of the two denominators: write its numerator-denominator column in this unimodular basis; the two coefficients are positive integers by the strict inequalities between slopes. The chosen sum exceeds $Q_0$, proving adjacency. Use periodic translates at $0/1$.
+
+The widths to the two mediants are $1/(c(c+b_\pm))\le1/(cQ_0)$. At fixed signed offset $\beta=\alpha-a/c\ne0$, retaining the relevant half-arc is exactly the inequality $b_\pm\le1/(c|\beta|)-c$. This cuts an initial interval out of $c$ consecutive denominator values, hence a cyclic interval of $\bar a$ modulo $c$, with the sign reversed on one side. At zero take the full interval. Disregard shared endpoints of measure zero. This is why an estimate for the completed sum \emph{with} an inverse interval is needed; one cannot replace varying arcs by a common arc and take an unrestricted numerator sum.
+
+\key{Poisson summation in the needed form}
+For $z=\beta+\ii/P$ one has
+\begin{equation}\label{eq:poisson}
+ \Theta(a/c+z)=\frac1{D^4(-2\ii z)^2}
+ \sum_{m\in\Z^4} S(a,c;m)e\left(-\frac{|m|^2}{4D^2z}\right).
+\end{equation}
+We include the Fourier argument. For $g_z(t)=e(zt^2)$ let $J(\xi)=\int_\R g_z(t)e(-\xi t)\dd t$. Integration by parts gives $J'(\xi)=-\pi\ii\xi J(\xi)/z$; the Gaussian decay justifies differentiation. Polar integration in two real coordinates gives $J(0)^2=2\pi\int_0^\infty r e(zr^2)\dd r=(-2\ii z)^{-1}$. Hence the transform of the product in four coordinates is $(-2\ii z)^{-2}e(-|\xi|^2/(4z))$, with no square-root convention necessary.
+
+Periodize that product over $D\Z^4$. Uniform convergence on a period cell allows termwise integration against $e(-m\cdot x/D)$, and translation of the cells gives the transform at $m/D$ divided by $D^4$. The resulting Fourier series converges absolutely by Gaussian decay and equals the periodization. For a direct uniqueness proof, convolve their continuous difference with the product of the normalized Fejér kernels of Section~\ref{sec:window}, rescaled to each coordinate period. Each convolution vanishes by equality of Fourier coefficients. The kernels have mass one after normalization and mass outside any fixed neighborhood of zero tending to zero by the sine quotient bound $F_h(z)\le1/(h\sin^2(z/2))$. Uniform continuity then gives uniform convergence to the difference itself. Evaluating the periodization at each residue and summing with factors $F(x)e_c(a\nu(x))$ proves \eqref{eq:poisson}.
+
+\subsection{Summing all arcs and closing the arithmetic argument}\label{app:sum}
+\begin{proof}[Proof of Theorem~\ref{thm:bins}]
+In \eqref{eq:integral} use the dissection and \eqref{eq:poisson}. The $m=0$ term vanishes by Lemma~\ref{lem:zero-freq}. For $c\le Q_0$, $D\le cL_0$ and $|\beta|\le1/(cQ_0)$, put
+\[
+ W=(P D^2|z|^2)^{-1} .
+\]
+Then $W^{-1}\le L_0^2(P/Q_0^2+c^2/P)\le5L_0^2$. The frequency exponential has modulus $\exp(-\pi W|m|^2/2)$, so
+\begin{equation}\label{eq:tail}
+ |z|^{-2}\sum_{m\ne0}\exp(-\pi W|m|^2/2)\ll_{L_0}P D^2 .
+\end{equation}
+Indeed $W$ times the sum is bounded for $W\ge1/(5L_0^2)$: use half the exponent to absorb $W$ for $|m|\ge1$ and sum the other half as a product of convergent one-dimensional sums. All series and integrals for a fixed $P$ can thus be interchanged.
+
+For a fixed $c,\beta,m$ sum over the allowed numerators by \eqref{eq:A2} \emph{before} taking absolute values in $m$. The residual factor $e(-P\beta)$ has modulus one. Use \eqref{eq:tail} and the total integration length at most $2/(cQ_0)$. Since $D\ge c$,
+\[
+ D^{-4}(PD^2)\frac{c^2v}{cQ_0}\le\frac P{Q_0u} .
+\]
+Consequently, with $0<\epsilon\le1/4$ as an intermediate exponent, the count is bounded up to a constant depending on $L_0,\epsilon$ by
+\begin{equation}\label{eq:uv}
+ \frac P{Q_0}\log(2Q_0)
+ \sum_{\substack{uv\le Q_0\\ \ell\mid v\ \Rightarrow\ \ell\mid 2L_0\ (\ell\ \mathrm{prime})}}
+ u^{-1/4+\epsilon}(P,u)^{1/4} .
+\end{equation}
+For $Y\ge1$, use $(P,u)^{1/4}\le\sum_{0\le a\le j,\ p^a\mid u}p^{a/4}$, put $u=p^a t$, and sum the resulting power of $t$ by integral comparison. This gives
+\[
+ \sum_{u\le Y}u^{-1/4+\epsilon}(P,u)^{1/4}
+ \ll_\epsilon Y^{3/4+\epsilon}\sum_{a\ge0}p^{-3a/4}\ll_\epsilon Y^{3/4+\epsilon} .
+\]
+With $Y=Q_0/v$, the sum of $v^{-3/4-\epsilon}$ over the indicated $v$ is bounded by a finite product of convergent geometric series. Thus \eqref{eq:uv} is $O_{L_0,\epsilon}(P^{7/8+\epsilon/2}\log(2P))$. Choosing $\epsilon=\varepsilon$ and absorbing the logarithm proves \eqref{eq:A1}.
+\end{proof}
+
+To summarize the arithmetic dependencies, Lemma~\ref{lem:free} gives the cyclic-core test \eqref{eq:F} for every point of a coset space. Theorem~\ref{thm:bins} counts \emph{projective group} bins rather than cosets. Removing scalar multiples of $p$, dividing by sign, and applying Lemma~\ref{lem:poly} gives the coefficient bound of Section~\ref{sec:E}, hence \eqref{eq:E} after restriction and deletion. The proof uses an inverse-numerator interval only in \eqref{eq:A2}; estimating individual numerator sums by absolute values instead would lose the power saving.
+\clearpage
+\section{A probabilistic degree-twelve comparison}\label{sec:comparison}
+The following comparison explains two choices in the main construction: exact exclusion of exceptional centers, and using a congruence alphabet rather than searching for an interface. Its notation is local to this appendix. It proves existence of a different family; it is not an ingredient in Theorem~\ref{thm:main}.
+
+\begin{prop}\label{prop:comparison}
+For all sufficiently large integers $n$ there exists a simple bipartite $12$-regular graph of order $2^{\Theta(n)}$ with positive normalized gap at least $1/1240120$, and endpoints at distance $\Theta(n)$ with linear-time constant-probability unmarked hitting by both walks. After choosing and fixing such a graph, the random-name classical cost is $\Omega(11^{n/8})$ even with the corresponding entrance correspondence. No efficient local construction is asserted for this comparison.
+\end{prop}
+
+\subsection{Parameters and deterministic implications}\label{app:base}
+Set $k=\max(1,\lceil\log_{11/2}n\rceil)$, $h=2k$ and $m=h+4n+1$. The backward degrees from layer zero through the middle are
+\[
+ 0,\quad(1,4)^k,\quad1^{2n},\quad4^{2n},\quad6 .
+\]
+Use complementary forward degrees and reflect, with no horizontal edges. The end widths in pair $j$ are $12\cdot22^{j-1},33\cdot22^{j-1}$. Write $B=33\cdot22^{k-1}$ for the boundary width; $H_0=1+45(22^k-1)/21\le2B$. The next two stretches have widths $8B11^{j-1}$ and $2B11^{2n}2^{j-1}$, respectively, each for $1\le j\le2n$. The middle width is $(4/3)B484^n$. These formulas follow successively from balance and show $N=\Theta(B484^n)$ with $B$ polynomial in $n$. Every interface admits a simple realization by \eqref{eq:plain} because the widths dominate the opposite stub requirements. The monotone paths imply connectedness and $D=2m$.
+
+For one of the central $(8,6)$-interfaces, let $\vol(S)$ denote the sum of its own degrees on $S$ and set $\Phi=\min |\partial S|/\vol(S)$ over nonempty sets of at most half its volume, counting crossing edges. We require $\Phi\ge c=1/100$. To justify the spectral conversion, if $\lambda$ is the positive-gap Rayleigh infimum for these degrees, then
+\begin{equation}\label{eq:cheeger}
+ \Phi^2/2\le\lambda\le2\Phi .
+\end{equation}
+An indicator gives the upper estimate. For the other direction take a real function, subtract a degree-weighted median, and let $g$ be either nonnegative part (the positive part or the magnitude of the negative part). The support has at most half the volume. Integrating the cut inequality on $\{g^2>t\}$ over $t\ge0$ and applying Cauchy--Schwarz gives
+\[
+ \Phi\sum_v d_vg_v^2\le\sum_{vw\in E}|g_v^2-g_w^2|
+ \le\left(2E_+(g)\sum_v d_vg_v^2\right)^{1/2} .
+\]
+The two energies sum to at most the original energy by the edgewise inequality, and the degree mean minimizes the shifted squared norm. This proves the lower estimate; complex functions follow by splitting into real and imaginary parts.
+
+Subtract the degree-weighted mean on the chosen interface. Since its middle vertices have interface degree six, \eqref{eq:cheeger} gives $X_m\le E/(3c^2)$ for the full positive energy $E$. Every width ratio toward the middle is at most $3/4$ and every forward arm degree at least eight. With $(x+y)^2\le5x^2/4+5y^2$, \eqref{eq:arm} gives $X_i\le(15/16)X_{i+1}+(5/8)E_i$ on each arm. Summing over both arms bounds the off-middle mass by $30X_m+10E$. Thus the normalized gap is at least $\Delta_0=1/1240120$, since exactly
+\begin{equation}\label{eq:exactconst}
+ \left(\frac{31}{3\cdot0.01^2}+10\right)\cdot12=1240120 .
+\end{equation}
+In particular \eqref{eq:product} gives a degree-fourteen absolute gap at least $\min(12\Delta_0,1)/14$.
+
+The recurrence of Section~\ref{sec:zero} gives the first half of the squared null profile as
+\[
+ 1;\quad \tfrac32(2/11)^j\ (1\le j\le k);\quad
+ \underbrace{8\alpha/11,\ldots,8\alpha/11}_{n};\quad
+ \underbrace{\alpha,\ldots,\alpha}_{n},\qquad \alpha=\tfrac32(2/11)^k .
+\]
+Indeed within the end the first ratio is $12/44$ and the rest $8/44$; crossing out multiplies by $8/11$ and the next change multiplies by $44/32$. All other forward ratios in the half-list equal one. Therefore
+\[
+ Z=2\left(1+\frac{1-(2/11)^k}{3}+\frac{19}{11}n\alpha\right)<8,\qquad
+ \min_j r_j^2\ge\frac{24}{121n},\qquad \max_{0<j<m}r_j^2\le3/11 .
+\]
+Here $2/(11n)\le(2/11)^k\le1/n$. Since $m\le7n$, $w_i^2\ge8$ and $c$ in the \emph{diagonal} of \eqref{eq:jacobi} is now zero, \eqref{eq:inverse} gives $\norm{S_0}^2\le2(7n)(121n)/(8\cdot24)<36n^2$. Take $\delta=1/(6n)$. The continuous window $192n$, a $4608n$-point grid with spacing $1/12$, and $1152n$ even-step samples all give at least $1/256$. The coherent filter of length $4608n$ has error at most $1/64\le1/(8Z)$. Interior even widths are at least $33$, so each such ideal amplitude is at most $1/(11Z)$. The gap of unconditional probabilities is at least $((7/8)^2-(1/11+1/8)^2)/64>2/256$ after both auxiliary tests, and the frequency argument applies.
+
+\subsection{A simple expanding interface with high probability}\label{app:interface}
+With $M$ stubs on each side, match them by a uniform bijection. The side sizes are $M/8,M/6$. Fix a cut taking fractions $x,y$ of the two sets of vertices. Write $u=(x+y)/2\in(0,1/2]$, $w=uM$. The selected volume is $2w$, so a failure at this cut requires more than $(1-c)w$ internal pairs. Thus $(1-c)u<x,y<(1+c)u$, and at least $l=\lceil(1-c)w\rceil$ selected left stubs must match selected right stubs. A union bound costs at most $\binom{xM}{l}y^l$: any specified $l$ stubs have probability at most $y^l$ by sampling without replacement.
+
+If $l>xM$ the event is empty. Otherwise $j=xM-l\le2cw$, and $\binom{xM}{j}\le(\ee xM/j)^j$, with value one at $j=0$ by continuity. The latter bound increases up to $j=xM$, and $2cw<0.99w<xM$. Similarly bounding the two choices of vertex subsets gives a factor at most $(\ee/((1-c)u))^{Aw}$ where $A=(1+c)(1/8+1/6)=707/2400$. The base exceeds one and $(1+c)u\le0.505<1$. Thus the contribution for these sizes is at most
+\begin{equation}\label{eq:cut}
+ \left[\left(\frac{\ee}{(1-c)u}\right)^A
+ \left(\frac{\ee(1+c)}{2c}\right)^{2c}((1+c)u)^{1-c}\right]^w
+ \le\bigl[0.927(2u)^{1669/2400}\bigr]^w .
+\end{equation}
+For the numerical constant, $\ee<\sum_{j=0}^6 1/j!+(1/6!)\sum_{r\ge1}7^{-r}=11743/4320<68/25$. At $u=1/2$ the remaining integer comparison, written with rationals, is
+\[
+ \left(\frac{68}{25}\frac{200}{99}\right)^{707}
+ \left(\frac{68}{25}\frac{101}{2}\right)^{48}
+ \left(\frac{101}{200}\right)^{2376}<\left(\frac{927}{1000}\right)^{2400} .
+\]
+For side counts $i,j$ we have $w=4i+3j$ a positive integer, with at most $(w+1)^2$ possible pairs for each $w$. Each fixed $w$ contributes $o(1)$ as $M\to\infty$, while the tail is bounded by that of the convergent series $\sum_w(w+1)^2 0.927^w$. The overall failure probability goes to zero.
+
+We also need simplicity to have probability bounded below. Let $X$ count unordered pairs of parallel edges. A single event chooses two vertices on opposite sides, two stubs at each and one of the two matchings. With $(M)_r=M(M-1)\cdots(M-r+1)$,
+\[
+ \E X=\frac{(M/8)(M/6)\binom82\binom62\,2}{(M)_2}\longrightarrow\mu=35/2 .
+\]
+For each fixed $r$, ordered event tuples using mutually disjoint vertices contribute $\mu^r+o(1)$ to $\E(X)_r$, since they specify $2r$ distinct pairs and excluding a fixed number of used vertices at each choice changes the count by a factor $1+O_r(1/M)$. In any compatible overlapping tuple let $v,e'$ count distinct vertices and specified stub matches in its union. There are boundedly many overlap patterns for fixed $r$; each has $O_r(M^v)$ placements since degrees are fixed, and probability $1/(M)_{e'}$. All used vertices have degree at least two. A component containing two distinct pair events has a vertex of degree at least three: a two-regular component containing a parallel pair consists solely of that pair. Thus $e'>v$ for an overlapping tuple. Incompatible tuples have probability zero. This proves $\E(X)_r\to\mu^r$.
+
+For $a\ge0$ the sums $\sum_{r=0}^{2a+1}(-1)^r\E(X)_r/r!$ and $\sum_{r=0}^{2a}(-1)^r\E(X)_r/r!$ bound $\Pr(X=0)$ below and above: pointwise use $\sum_{r=0}^k(-1)^r\binom xr=(-1)^k\binom{x-1}k$ for $x>0$ by Pascal's identity. Taking $M\to\infty$ and then $a\to\infty$ gives $\Pr(X=0)\to\exp(-35/2)>0$. Every simple graph has the same number of stub realizations, namely the product of the factorials of all degrees. Thus \eqref{eq:cut} implies that a uniform \emph{simple} interface satisfies the required conductance with probability $1-o(1)$. Only one interface needs this property.
+
+\subsection{Local exposure and the comparison lower bound}\label{app:expose}
+Fix end interiors and choose all remaining interfaces independently and uniformly among simple realizations of their degree lists. In such an interface with $M'$ stubs per side, maximum degree $d$, and a specified feasible set $F$ of present edges, an unspecified candidate $uv$ satisfies, when the denominator is positive,
+\begin{equation}\label{eq:switch}
+ \Pr(uv\text{ present}\mid F)\le \frac{d^2}{M'-|F|-2d^2} .
+\end{equation}
+In a completion containing $uv$ replace it and an unfixed $xy$ by absent edges $uy,xv$. At most $d^2$ edges are forbidden by each endpoint's neighborhood. Thus there are at least the denominator many switches, preserving simplicity and $F$. In a completion omitting $uv$ there are at most $d^2$ reverse choices. Double count switch pairs to obtain the bound, even with only present-edge constraints.
+
+Put $R=\lfloor n/4\rfloor$, $n\ge4$. Delete both end regions for ball tests. A center at depth at most $2n-R$ from the nearer end boundary has its ball wholly in the forest. Other centers can touch only interfaces with at least $11^{2n-2R}$ stubs per side in their radius-$R$ exploration, by the widths in Appendix~\ref{app:base}. For a fixed such center, expose breadth first, completing a vertex's missing neighbors on one interface at a time, stopping at the first row that creates a cycle. Rows at the outermost depth need not be expanded, since bipartiteness forbids edges within that depth. There are $O(11^R)$ rows and discovered vertices by the degree bound.
+
+Conditional on the past, including the deterministic choice of the next row, completions are uniform subject to the exposed positive edges. Indeed all previously exposed rows are saturated, so no additional negative constraint has been queried, and whether the exploration is still active is determined by those rows. A cycle requires a new edge to a previously discovered vertex; a single row cannot repeat a neighbor. The union bound in \eqref{eq:switch} for $O(11^R)$ candidates and $|F|=O(11^R)$ bounds the conditional risk per active row by $O(11^R/11^{2n-2R})$. Pad the indicators by zero after stopping and take each conditional expectation before summing. The per-center failure probability is
+\[
+ O(11^{2R-(2n-2R)})=O(11^{-n}) .
+\]
+By the expectation of the bad fraction within each layer, Markov's inequality and a union bound over $O(n)$ layers, the probability that any fraction exceeds $11^{-n/2}$ is $O(n11^{-n/2})$. This and the conductance event hold simultaneously with probability tending to one. Fix a single graph satisfying both.
+
+The record coupling from Section~\ref{sec:couple} still holds with $Q_*=H_0+13(Q+1)$. The difference is that the common ancestor of two branches may have a bad ball. From an independent uniform guessed root any given descendant is uniform. For a path starting at an anchor, first average the anchor over the $B$ boundary vertices. The first arc is then uniform on its ordered layer pair; at every later step, conditional on a layer history, the current arc is uniform within the last ordered pair. To see this, for any proposed new arc the number of predecessor arcs from the previous layer is its tail's degree to that previous layer, minus one if the path returns to the previous layer. This depends only on the three indices, proving the induction. The head is therefore uniform in its layer. A given fixed anchor has probabilities at most $B$ times this mixture's. For each pair of nodes, the additional cost for a bad outside ancestor is consequently at most $B11^{-n/2}$; for a boundary ancestor use its forest directly.
+
+As the anchor's first step has eight choices, the end-visit bound is $Q_*H_0(33\cdot11^{-R}+2/N)$. Each pair costs at most $132\cdot11^{-R}+B11^{-n/2}+1/N$ using the same unnormalized long-branch estimate. Thus success is at most
+\[
+ 100Q_*^2\bigl(11^{-R}+B11^{-n/2}+1/N\bigr) .
+\]
+The case $Q_*\ge N$ is again trivial. Since $B,H_0$ are polynomial in $n$, this proves Proposition~\ref{prop:comparison}. Neither the switching argument nor the mixture over boundary vertices is needed for the explicit families.
+\clearpage
+\section{Finite checks and reproducibility}\label{sec:verify}
+\subsection{The local generator and the test suite}
+The accompanying \texttt{verify.py} runs with Python 3.10 or newer and uses only the standard library. No files of graph data are required. The following calls use the abstract generator; a returned pair is a layer and a zero-based offset.
+\begin{verbatim}
+python3 -B verify.py
+python3 -B -c "from verify import Family; G=Family('3',320); print(G.row(0,0))"
+\end{verbatim}
+The second command prints \texttt{[(1, 0), (1, 1), (1, 2)]}. The call \texttt{G.row(G.m,0)} instead reads the first middle vertex without constructing preceding layers as lists of vertices. The code calls the level $l$ \texttt{s} and stores $P_0$ as \texttt{pad}. The optional level override is for finite tests only. In particular, a level is not a seed for a search. To simulate the named oracle one must translate both input and output and discard the order in which the generator enumerates neighbors.
+
+The complete run ends with \texttt{checks: 387 mutants: 36} and \texttt{PASS}. A mutant is a negative control: its check succeeds when the indicated invalid inference or modified construction is detected. Finite tests do not prove the asymptotic estimates. Here are the principal checks and the scope of their certificates.
+
+\key{Arithmetic and templates}
+The suite tests norm multiplicativity on the chosen products, inverse pairs, length-two primitive products, the full auxiliary alphabet, zero-frequency bin histograms, Farey endpoints, prime fourth-moment solution counts and lifting of unit squares. It exercises normalization, address round trips and the prefix identity \eqref{eq:prefix}. On three small coset spaces it forms the symmetric principal translation sum $M'$ with multiplicities and squares it four times. The strict integer inequality $\Tr((M')^{16})-(2r)^{16}<(2r-8)^{16}$ certifies the nonconstant absolute bound on those particular quotients, since the even powers are nonnegative. Template checks include tree connectivity, labels, signs and lengths of comparison walks, star load, simplicity before subdivision on rows $\bB,\bN$, and a cancellation example for digit-only tags.
+
+\key{Layer recurrence and complete graphs}
+All five rows are tested at $n=16,320,701$ for width, mass and inverse estimates, including an exact tridiagonal check at $n=16$. At $n=320$ the script reads both directions of selected rows across the interfaces, visits every central type and explores all short nonbacktracking prefixes from a fixed middle vertex. Separately, Table~\ref{tab:tiny} lists actual full adjacency constructions. Each tests simplicity, degree, connectivity, breadth-first distances, all equitable row counts, and a whole-graph versus radial projected walk at step $D+2$. For the two smallest graphs the explicit arc evolution is checked too. Degree eight uses level two because the level-one template lift still has coincidences. These reduced examples are not invocations of the large-$n$ girth argument.
+
+\begin{table}[ht]
+\centering
+\caption{Exhaustive small instances in \texttt{full\_small}, with overridden level.}\label{tab:tiny}
+\begin{tabular}{@{}crrrc@{}}
+\toprule
+Row & $n$ & $l$ & Vertices & Separate arc calculation\\
+\midrule
+$3$ & 2&2&584&yes\\
+$4$ & 4&2&5\,878&no\\
+$8$ & 2&2&179\,302&no\\
+$\bB$ & 3&2&13\,132&no\\
+$\bN$ & 1&1&484&yes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\key{Exact spectral computations}
+For tridiagonal diagonal entries $a_i$ and squared couplings $b_i>0$, the leading determinants start with $D_0=1$, $D_1=x-a_0$ and obey $D_{i+1}=(x-a_i)D_i-b_{i-1}D_{i-1}$ by expansion along the last row. The sign variations in $D_0,\ldots,D_k$ count eigenvalues strictly above $x$, discarding zero terms. For nonzero leading minors, symmetric elimination has pivots $D_i/D_{i-1}$ and preserves the maximal dimension of a negative subspace by invertible change of variables. An internal zero is flanked by opposite signs by the recurrence and does not affect the count under a small perturbation. At a terminal zero take a limit from above: the last pivot has positive derivative there, since when earlier leading minors are nonzero the successive pivots are $x-a_i-b_{i-1}/\text{(previous pivot)}$, and in general by the identity $D_k'/D_{k-1}=\norm v^2/|v_{k-1}|^2>0$ at a root for an eigenvector $v$. The latter follows by differentiating the determinant, whose derivative is the sum of diagonal cofactors; the adjugate at a simple eigenvalue is a nonzero multiple of $vv^*$. Simplicity and nonvanishing last coordinate follow by backward recurrence. This justifies the exact rational sign test even at an endpoint.
+
+For some comparison graphs the script constructs a tridiagonal restriction by applying adjacency, taking out the current and previous orthogonal directions, and dividing out the common integer factor. No earlier direction survives by symmetry and the three-term recurrence. Normalizing these vectors recovers the squared couplings and their target projections. A constant projector diagonal in a transitive graph means each eigenspace is seen from the starting vertex. A full-dimensional recurrence also suffices on a nontransitive sample. Modular nonzero pivots, in contrast, give only lower bounds for rational rank. Projected discrete walks use \eqref{eq:cheb} scaled by $d^a$ at step $a$, independently of the integer arc implementation. Continuous-time rational enclosures use the integral Taylor remainder: truncation before order $k$ has norm error at most $(d|\tau|)^k/k!$ by unitarity of the remaining exponential. An amplitude error $r$ gives probability error at most $(2+r)r$.
+
+\key{Numerical checks and symmetry tests}
+The floating-point checks at reduced sizes use a complex Taylor update on $1024$ CT grid points and $8192$ even-step samples on the regulated rows, including the horizontal diagonal. These are regression tests, not continuous optimization or proofs of a tolerance for all $n$. The suite also checks the two folded characteristic factors, the tail recurrence, the orthogonal-embedding distance in \eqref{eq:VT}, and small matrix-group examples. For the dyadic Cayley test $l=5$ there are $2048$ vertices, degree $40$, and the distance to $z_l$ is three. The $\Sl(\F_p)$ test with parameters $\pm2$ gives distances $6,8,9$ to $-I$ at $p=5,7,11$; larger modular scans do not certify a family gap. The triangle product is checked by twelve integer trace moments on $C_4\square K_3$ and the exact return probability $1/9$ at time $\pi$.
+
+\subsection{Checks for the independent comparison}
+For \eqref{eq:switch}, the program counts completions of $7\times7$ binary tables with row and column sums two by recursively taking each allowed row pair of columns and decrementing capacities. There are $3\,110\,940$ labeled tables. For six choices of fixed edges it tests all remaining candidate edges by exact counts. For ten rows of capacity three and fifteen columns of capacity two, a column instead chooses a pair of rows. Sorting states of remaining capacities and mandatory-column masks allows reuse of subproblems; every labeled pair contributes before sorting. The total is $46\,764\,764\,308\,702\,440\,000$, independently given by
+\[
+ \frac{15!}{6^{10}}\sum_{j=0}^{10}(-3)^j\binom{10}j(29-2j)!! .
+\]
+Indeed pair the thirty row stubs, excluding pairs within a single row. For each of $j$ chosen rows specify one of three forbidden pairs, then pair the remaining stubs; inclusion--exclusion gives the sum. Label the pairs by columns and divide out the $3!$ permutations at each row. For at most two fixed edges the five types up to row and column permutations are tested. For at least three edges the right side of \eqref{eq:switch} is at least one whenever positive in this example.
+
+The function \texttt{full\_n1} also constructs a $75\,640$-vertex degree-twelve example at $n=1$, $D=14$. In each central interface its two sides have sizes $3L,4L$ with $L=5324$. From block $r$ to block $s$, $0\le r<3$, $0\le s<4$, use the two shifts $0,2^{4r+s}$. These are distinct since $2^{11}<L$. The unitary basis $L^{-1/2}\exp(2\pi\ii ax/L)$ in each cyclic coordinate diagonalizes translation, so after frequency reordering the normalized rectangular incidence matrix is unitarily equivalent on the two sides to the direct sum of
+\[
+ (M_a)_{rs}=\frac{1+\exp(2\pi\ii a2^{4r+s}/L)}{\sqrt{48}},\qquad 0\le a<L .
+\]
+The zero-frequency matrix has rank one and singular value one. For every other frequency the program verifies that some $0\le j<12$ has $a2^j/L\bmod1\in[1/4,3/4]$. One numerator then has squared modulus at most two and each of the other eleven at most four. Thus the operator norm is at most the sum-of-squares norm $\sqrt{46/48}<0.98$. The symmetric normalized adjacency on the interface has the positive and negative singular values and possible extra zeros, by pairing left and right singular vectors. Hence $\lambda>0.02$, and it is the \emph{upper} estimate $\lambda\le2\Phi$ in \eqref{eq:cheeger} that gives $\Phi>0.01$. This certificate is for a single size, in agreement with the cyclic obstruction in Section~\ref{sec:groups}.
+
+\key{Rebuilding}
+The source uses pdfLaTeX, TikZ and BibTeX. With \texttt{SOURCE\_DATE\_EPOCH=0} and \texttt{FORCE\_SOURCE\_DATE=1} exported, run \texttt{pdflatex main}, \texttt{bibtex main}, then repeat \texttt{pdflatex main} until references stabilize. The source omits volatile PDF dates and trailer identifiers. The accompanying digest list covers the manuscript source, bibliography, program and PDF; verify it with \texttt{shasum -a 256 -c SHA256SUMS}.
+\bigskip
+\phantomsection\pdfbookmark[1]{References}{refs}
+\begingroup\small\def\markboth#1#2{}\setlength{\itemsep}{0.5pt}
+\let\originalbib\thebibliography
+\renewcommand{\thebibliography}[1]{\originalbib{#1}\setlength{\itemsep}{0.5pt}\setlength{\parskip}{0pt}}
+\bibliographystyle{unsrt}
+\bibliography{citation}
+\endgroup
+\end{document}
