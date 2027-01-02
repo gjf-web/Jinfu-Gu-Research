@@ -1,0 +1,923 @@
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfobjcompresslevel=0
+\pdfcompresslevel=0
+% Fix the Latin Modern subsets for reproducible, byte-clean font streams.
+% These glyphs are embedded in the font resources only, not on the page.
+\newcommand{\embedglyphs}[2]{\font\subsetfont=#1\relax\pdfincludechars\subsetfont{#2}}
+\AtEndDocument{\clearpage\pdfcompresslevel=9\relax
+  \embedglyphs{ec-lmbx10}{XYZ}\embedglyphs{lmex10}{J}\embedglyphs{lmmi10}{-}%
+  \embedglyphs{lmmi6}{Z}\embedglyphs{lmmi7}{Z}\embedglyphs{ec-lmr12}{Z}%
+  \embedglyphs{ec-lmr7}{Z*}\embedglyphs{ec-lmr8}{X}\embedglyphs{ec-lmtt10}{Z!}}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{fancyhdr,needspace}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\definecolor{ink}{HTML}{173954}
+\definecolor{sea}{HTML}{006E71}
+\definecolor{rust}{HTML}{A34220}
+\definecolor{pale}{HTML}{E6F4F3}
+\hypersetup{pdftitle={Thermodynamic uncertainty in finite-dimensional GKLS dynamics: reset rank and cycle affinity},pdfauthor={},colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,bookmarksnumbered=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Thermodynamic uncertainty in finite dimensions}
+\fancyhead[R]{\small\color{ink}Reset rank and cycle affinity}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\intextsep}{14pt plus 3pt minus 3pt}
+\setlength{\abovecaptionskip}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\renewcommand{\topfraction}{.90}\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.08}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\op}[2]{\ket{#1}\!\bra{#2}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Csite}{C_{\rm site}}
+\newcommand{\Cport}{C_{\rm port}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\sech}{sech}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\tikzset{dot/.style={circle,fill=ink,inner sep=1.9pt},contact/.style={circle,draw=sea,thick,fill=pale,inner sep=2.3pt},line/.style={ink,line width=1.1pt},arrow/.style={-{Stealth[length=2mm]},line width=.8pt,ink},bath/.style={rust,densely dashed,thick},box/.style={rounded corners=2pt,draw=ink,align=center,inner sep=5pt,fill=ink!3}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Thermodynamic uncertainty in finite-dimensional\\[3pt] GKLS dynamics: reset rank and cycle affinity\par}
+\vspace{9pt}
+{\large A dichotomy for stationary particle currents}
+\end{center}
+\begin{abstract}
+Can a real open chain transport particles arbitrarily precisely at fixed chemical bias? We prove that the answer depends on which resets carry the bias. For paired jumps, the maximum affinity of a simple directed cycle of rank-weighted jump ports gives a dimension-independent lower bound on the entropy cost of relative current fluctuations. A single biased rank-one pair obeys a stronger waiting-time bound. In contrast, at every fixed per-particle affinity $A>0$, real nearest-neighbor chains with several contacts attain $Q=O_A(d^{-4/3}\log d)$ in Hilbert dimension $d$. Even bounding every simple cycle of the physical site graph by $A$ does not prevent this: coherent propagation can cross an articulation point without a reset. The proof combines a stationary test state for the opposite Hamiltonian, spectral cuts, a synthesized Jacobi chain with two-sided absorption, and elimination at nonzero counting field. Two constructive, spatially global, nonsecular extensions preserve the grand-canonical states of the full Hamiltonian, one with KMS symmetry. These are generator-level results, not claims about unique microscopic completions or infinite-reservoir counting statistics at finite coupling.
+\end{abstract}
+
+\section{Question, conventions and main results}\label{sec:model}
+A particle that leaves a reservoir and later returns to it has contributed zero to its net current. Its excursion can nevertheless consume time and alter subsequent transfers. We study this long-time accounting, not the precision of a selected stream of forward detections. For the integrated current $J_t$ and steady entropy production rate $\Sigma_{\rm ss}$, our convention is
+\begin{equation}\label{eq:rates}
+\begin{aligned}
+ I&=\lim_{t\to\infty}\frac{\E J_t}{t}=\lambda'(0)>0,&
+ V&=\lim_{t\to\infty}\frac{\Var J_t}{t}=\lambda''(0),\\
+ Q&=\lim_{t\to\infty}\frac{\Var J_t\,t\Sigma_{\rm ss}}{(\E J_t)^2}
+   =\frac{V\Sigma_{\rm ss}}{I^2},& Q&=A V/I\quad\text{for one force}.
+\end{aligned}
+\end{equation}
+There is no dynamical activity in this cost. Every time limit precedes the dimension limit. The infima below range over finite systems; a zero infimum need not occur in any one of them.
+
+\head{The dichotomy}For a fixed physical jump representation let $B_*$ be the maximum entropy around a simple directed port cycle, counting rank as capacity. Our rank-weighted cycle theorem \eqref{eq:cycle} gives $Q\ge 2e^{-2cB_*}$, improved to $2e^{-cB_*}$ under same-field time reversal, with $c=39$ in general and $4$ for rank-one biased channels. With just one such rank-one pair, \eqref{eq:single} gives $4Ar^2/[(1-r)(1+r^3)]$ under time reversal, $r=e^{-A}$. These bounds permit arbitrary dimension and neutral noise. On the other side, \eqref{eq:chain} achieves vanishing cost with $K=O_A(\log d)$ biased contacts and an autonomous, real, tridiagonal Hamiltonian. A modification \eqref{eq:bridge} has $\Csite\le A$ but $\Cport\ge KA$. It distinguishes a visit to a site from a jump that prepares a new state.
+
+\subsection{Generators and entropy}
+Set $k_B=\hbar=1$. A finite-dimensional Gorini--Kossakowski--Lindblad--Sudarshan (GKLS) generator and its real exponential tilt are
+\[
+\begin{aligned}
+ \cL(X)&=-\ii[H,X]+\cD(X),&
+ \cD(X)&=\sum_a\left(L_aXL_a^\dagger-\tfrac12\{L_a^\dagger L_a,X\}\right),\\
+ \cL_u(X)&=\cL(X)+\sum_a(e^{uw_a}-1)L_aXL_a^\dagger .&&
+\end{aligned}
+\]
+Only gains are tilted. The density matrix evolves in the Schr\"odinger picture; a star denotes the trace adjoint. We assume a unique stationary state. For a jump record $J_t=\sum w_a$ the expansion of the propagator in successive gains gives $\E e^{uJ_t}=\tr e^{t\cL_u}\rho$ from a stationary start $\rho$. The eigenvalue $\lambda(u)$ continuing the simple zero is analytic near zero. For real small $u$ its left eigenmatrix continues $\one$ and stays positive definite, so comparison with the identity bounds the moment generating function above and below by constant multiples of $e^{t\lambda(u)}$. For the first two derivatives one can also split off its analytic eigenprojection. The complementary term has one vanishing factor at each end at $u=0$ (stationary input and trace output); its second derivative is bounded by boundedness of $e^{t\cL}$. Thus \eqref{eq:rates} does not require exchanging a counting derivative with an uncontrolled limit.
+
+Except in the global extensions of Section~\ref{sec:full}, a forward jump $L_e$ has partner $\sqrt{r_e}L_e^\dagger$, $r_e=e^{-s_e}>0$, carrying opposite mark and entropy. The current is entropy-conjugate when the mean entropy flow is $AI$; we use this relation also for the auxiliary dynamics with $-H$. In particular it holds when $s_e-Aw_e$ is a difference of potentials constant on coherent blocks. At stationarity their derivative vanishes. Two conventions matter:
+\begin{itemize}
+\item \emph{Actual-frequency pairing.} With $[H,N]=0$, require $[H,L_e]=-\omega L_e$, $[N,L_e]=-qL_e$ and $s_e=\beta(\omega-\mu_\alpha q)$ for bath $\alpha$. Equal-frequency degeneracies are allowed.
+\item \emph{Local pairing.} Write $H=H_0+H_c$, $H_0=EN$, $[H_c,N]=0$. Use $H_0$ for the pairs. Loading one particle from bath $\alpha$ has entropy $\beta(\mu_\alpha-E)$. With two isothermal reservoirs take $A=\beta(\mu_L-\mu_R)>0$ and count net left loading. The sum of the two net loadings is a bounded charge difference. Thus $\Sigma_{\rm ss}=AI$; removing a common potential from the entropy does not change any rates. The local reference states commute with $H$.
+\end{itemize}
+A bounded state-function difference leaves both cumulant rates unchanged, by boundedness for the mean and Cauchy--Schwarz for the variance. Throughout, the class with an affinity ceiling has $0<A\le A_0<\infty$. Same-field time-reversal symmetry (TRS) means a conjugation making $H$ real symmetric and each jump real, or preserving each equally marked jump family up to unitary mixing. Block comparisons require conjugation-invariant blocks. Nearest-neighbor (NN) refers to scalar coherent hopping on an open chain, with diagonal potentials, nonuniform hoppings and incoherent auxiliary states allowed. Reservoir contacts between specified states need not be bonds of that same path.
+
+\subsection{What constitutes a cycle?}\label{sec:graphs}
+\head{Site graph}For site jumps use the physical multigraph. Coherent bonds are traversable both ways with zero entropy. A dissipative pair has weights $s_e,-s_e$. Let $\Csite$ be the largest signed sum around a vertex-simple closed path, including a two-cycle on parallel bonds. Reversal allows either sign.
+
+\head{Port graph}Specify orthogonal charge-compatible blocks on which $H$ is block diagonal; each jump maps one block $b$ to one block $c$, possibly the same. For site jumps one can use the coherent connected components. Give edge $e$ exactly $k_e=\rank L_e$ ports in \emph{each} direction. A directed port is a vertex of the new graph. It may be followed by any port starting at its terminal block. A simple cycle cannot reuse a directed port; self-loops count. Its entropy is the sum of its vertex weights. The maximum, or zero for the empty case, is $\Cport$. Capacities are bookkeeping, not a replacement of a coherent Kraus sum by a mixture. The chosen physical representation is part of the question; duplicating a label can change the constraint.
+
+For a connected tridiagonal block with site losses the first nonzero Taylor coefficient of the no-jump amplitude between two sites is the product along the shortest path times a nonzero scalar. Thus a permitted succession of site jumps really can occur. For arbitrary blocks we use a support graph, without deleting successions by interference. A quotient that also merges equal post-jump states and deletes all identically forbidden amplitudes poses a different problem.
+
+\subsection{Relation to other bounds}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.255\linewidth}>{\raggedright\arraybackslash}p{.323\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}@{}}
+\toprule
+Setting & Quantity or mechanism & Distinction here\\\midrule
+Classical currents~\cite{barato,gingrich}; linear response~\cite{mbg} & Entropy--precision tradeoff; reciprocity matters in response theory. & Finite-bias quantum counting, with no activity term or linearization.\\[3pt]
+Driven systems~\cite{mlbf} & Precision optimization in low dimension. & Autonomous charge conservation; dimension includes the vacancy and register. No claim of global optimization.\\[3pt]
+Autonomous clock \cite{clock} & Coherent NN delay; high precision with growing single-link bias. & Fixed bias per particle, not per return. We control both directions, waiting times and correlations without a wave-packet ansatz.\\[3pt]
+Correlated ticks \cite{ticks} & Correlations between ticks as a precision resource. & Here a synthesized flight and an equilibrating register suffice; the reduced returns are independent.\\[3pt]
+Coherent scattering \cite{bs} & Fermionic transport bound, including a modified broken-TRS form. & A constrained GKLS state space need not realize independent scattering channels.\\\bottomrule
+\end{tabular}
+\end{center}
+The comparison is between observables and hypotheses, not a claim that clock studies only consider first-passage times. A forward tick-interval variance alone does not determine \eqref{eq:rates}. In particular the affinity per successful return in our chain also grows. We do not obtain exponential precision at fixed entropy per complete return.
+
+For clarity, the two-terminal isothermal scattering inequality
+\[
+ \frac{S_\alpha}{I_\alpha}\sinh\!\left(\frac{\sigma}{2I_\alpha}\right)\ge1
+ \quad\Longrightarrow\quad Q\ge\frac{A}{\sinh(A/2)}
+\]
+is the TRS result of Brandner and Saito \cite{bs} specialized to $\sigma=AI_\alpha$, not an independent bound of this paper. Their broken-TRS formulation involves $\psi_0\simeq0.85246$. Indeed the forward and backward probabilities at one energy are $\mathcal T f_L(1-f_R)$ and $\mathcal T f_R(1-f_L)$ for transmission $\mathcal T$. Their signed difference $i$ and variance $v$ satisfy $v/i=\coth(A/2)-\mathcal T(f_L-f_R)$. The difference of Fermi functions is at most $\tanh(A/4)$, attained at the midpoint of the chemical potentials. Integrating with positive current weights gives the stated specialization, approached by a narrow, centered, fully transmitting window.
+
+\section{The rank-weighted cycle theorem}\label{sec:cycle}
+\subsection{An opposite-Hamiltonian test state}
+For paired jumps a stationary support is invariant under every jump: the complementary diagonal block of the stationary equation is a sum of positive gains and must vanish. Since adjoints are present the support reduces every jump, then also $H$ by the off-diagonal equation. A nonempty complement would have a stationary state by time averaging. Thus uniqueness gives faithfulness and excludes common nontrivial reducing projections. Conversely, in their absence a stationary state is faithful, and the square identity below forces each fixed Hermitian observable to commute first with the jumps and then with $H$. Its spectral projections are trivial, so the stationary kernel has dimension one by duality. Boundedness excludes a Jordan chain at zero. All these properties survive $H\mapsto-H$.
+
+Let $\rho$ be the forward stationary state, $\tau$ the stationary state with only the Hamiltonian sign changed, $G=\sum_a w_aL_a^\dagger L_a$ and $I_-=\tr G\tau$. This test does not reassign the reservoirs to inverted energy levels. Solve
+\[
+ \cL^*X=I\one-G,\qquad \tr\rho X=0,\qquad Z_a=w_aL_a+[X,L_a].
+\]
+Here $X=X^\dagger$ is the derivative of the left eigenmatrix normalized against $\rho$. The second derivative of that equation gives
+$V=\sum_a\tr\rho(w_a^2 L_a^\dagger L_a+2w_a L_a^\dagger X L_a)$. The product identity
+\[
+ \cL^*(X^2)-\{X,\cL^*X\}=\sum_a[X,L_a]^\dagger[X,L_a]
+\]
+shows that the expected commutator square is $\tr\rho\{X,G\}$, precisely the term missing to complete the square. Hence $V=\sum_a\tr\rho Z_a^\dagger Z_a$. If this vanished, faithfulness would force every $Z_a=0$, hence $\cD^*X=-G$ and $\ii[H,X]=I\one$, impossible by trace.
+
+Now $\cD\tau=-\ii[H,\tau]$, so $\tr X\cD\tau=\tr\ii[H,X]\tau=(I-I_-)/2$. The Hermitian part of $\sum_a L_a^\dagger Z_a$ equals $G+\cD^*X$. Combining partners, for which $Z_{\bar e}=-\sqrt{r_e}Z_e^\dagger$, gives
+\[
+ \frac{I+I_-}{2}=\sum_e\Rea\tr Z_e^\dagger(L_e\tau-r_e\tau L_e).
+\]
+In a spectral basis of $\tau$ put $x=\tau_i$, $y=r_e\tau_j$ for the matrix element $(j,i)$. Because $\tr(\log\tau)\cD\tau=0$, the $\log\tau_i-\log\tau_j$ terms cancel in the sum and
+$\Sigma_-=\sum_{eji}|L_{e,ji}|^2(x-y)\log(x/y)=AI_-$. The weights of $|Z_{e,ji}|^2$ for the two partners sum to $x+y$. Cauchy--Schwarz and $2(x-y)^2/(x+y)\le(x-y)\log(x/y)$ therefore imply
+\begin{equation}\label{eq:test}
+ \left(\frac{I+I_-}{2}\right)^2\le\frac{\Sigma_-}{2}\sum_a\tr\tau Z_a^\dagger Z_a
+ \le\frac{AI_-}{2}\,C V,\qquad \tau\le C\rho .
+\end{equation}
+In particular $I_->0$ and $Q\ge(1+I_-/I)^2/(2C I_-/I)\ge2/C$. With TRS, $\tau=\bar\rho$ in the real basis. No reciprocity was needed for \eqref{eq:test}.
+
+\head{Actual-frequency corollary}Time-translation covariance and uniqueness imply $[H,\rho]=0$, so $\tau=\rho$. The first inequality of \eqref{eq:test} then gives $Q\ge2$ even with several forces, using total entropy. Degeneracies cause no difficulty: in a fixed bath, frequency, charge and mark block with gain $\sum_{ij}\gamma_{ij}F_i X F_j^\dagger$, diagonalize $\gamma=U\operatorname{diag}(a_k)U^\dagger$. The jumps $\sqrt{a_k}\sum_i U_{ik}F_i$ remain eigenoperators. The reverse block in the adjoint basis has matrix $e^{-s}\gamma^T$, so $\bar U$ gives the required partners. A neutral self-reverse block in a Hermitian basis has a real symmetric matrix; split a self-adjoint jump into two identical half-intensity jumps. Never diagonalize across marks. This argument does not assert that all coherences are classical.
+
+For sharpness under a ceiling, take one empty and one occupied state, loading rates $e^{\pm A/2}$ and unloading rates one. The characteristic equation is
+\[
+ \lambda(\lambda+2+2\cosh(A/2))=e^{A/2}(e^u-1)+e^{-A/2}(e^{-u}-1).
+\]
+Differentiating and taking $A\downarrow0$ yields $Q\to2$.
+
+\subsection{From port cycles to a weighted rank budget}
+\begin{lemma}\label{lem:dual}
+On the connected block graph, orient each jump pair once. Then
+\begin{equation}\label{eq:dual}
+ B_*:=\min_{\phi}\sum_{e:b\to c} k_e|s_e+\phi_b-\phi_c|
+ =\max_{\operatorname{div} f=0,\ |f_e|\le k_e}\sum_e s_e f_e=\Cport .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Disconnection would give a reducing projection. Fixing one potential, the objective is coercive along an unbounded potential difference by connectedness. The support function of $[-k_e,k_e]$ is $k_e|\cdot|$; minimization over potentials imposes conservation. More explicitly, at a minimum choose subgradients $f_e$ of the edge costs whose incidence sum vanishes (otherwise a separating direction decreases the objective). They saturate the support functions, proving equality with the circulation maximum. The incidence matrix is totally unimodular: expand a square minor at any column with at most one nonzero entry, and otherwise the row sum is zero. Adding signed coordinate rows preserves this property. Integral capacities thus give an integral optimal vertex by Cramer's rule.
+
+Realize each nonzero flow by that many distinct directed ports of the appropriate orientation. Each nonempty weak component is balanced and has an Euler tour. To combine disconnected components, contract the entire used support component by component, keeping unused vertices. Take a tree connecting the occupied vertices in this connected quotient, allowing unused vertices as connectors. Every tree edge had zero flow. Add one previously unused port in each direction along it. The result is connected and balanced with unchanged entropy, and one Euler tour now gives a simple cycle of directed ports. Conversely the net traversal counts of any such cycle form a feasible circulation. The zero optimum is interpreted as zero. Identifying opposite ports in advance would invalidate the tree step.
+\end{proof}
+
+\subsection{Spectral cuts and rank packing}
+\begin{lemma}[Spectral cuts]\label{lem:cuts}
+For either $\omega=\rho$ or $\tau$, diagonalize within each block and put $p_i=e^{-\phi_{b(i)}}\omega_i$, $S=\sum_{e:b\to c} k_e|s_e+\phi_b-\phi_c|$. Then
+\begin{equation}\label{eq:osc}
+ \osc_i\log p_i\le39S,\qquad
+ \osc_i\log p_i\le4S\quad\text{if every nonzero residual has rank one}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Independent block phases preserve the generator, so uniqueness implies block diagonality. Reverse pairs as necessary so their residuals $s=s_e+\phi_b-\phi_c$ are nonnegative; in this proof $r=e^{-s}$. In the spectral basis the diagonal of the commutator vanishes. Summing the stationary equations over $p_i>t$, the contribution of a pair, divided by $e^{\phi_b}>0$, is
+\begin{equation}\label{eq:flux}
+ F_e(t)=\sum_{ji}|L_{ji}|^2(p_i-rp_j)(\one_{p_j>t}-\one_{p_i>t}).
+\end{equation}
+Every nontrivial cut between spectral levels is crossed. Otherwise its projection reduces all jumps, and the off-cut stationary equation forces the corresponding block of $[H,\omega]$ to vanish. Within a coherent block, opposite sides have distinct $\omega_i$, so the projection reduces $H$ too. Thus some crossing pair has $F_e\ge0$; a zero residual gives strictly negative flux if crossing. Call a cut good for a pair if that pair crosses and has nonnegative flux. It suffices to bound the length in $\log t$ of its good cuts.
+
+\head{Rank one}Normalize $|L_{ji}|^2$ to a probability. The source and target values $X,Y$ of $p$ are independent. Let $a=\Prob(X>t)$, $b=\Prob(Y>t)$. Downward crossings contribute strictly negatively. A good cut therefore has upward crossings and
+\[
+ \E[X\mid X\le t]\ge r\E[Y\mid Y>t],\qquad b\ge a.
+\]
+Indeed, the first inequality implies $\E X-r\E Y\ge0$. Up to the normalization the flux is
+\[
+ (b-a)(\E X-r\E Y)-\Cov(X,\one_{X>t})-r\Cov(Y,\one_{Y>t}).
+\]
+Both covariances are nonnegative. A strictly positive mean gap therefore forces $b\ge a$. In the chain $\E X\ge\E[X\mid X\le t]\ge r\E[Y\mid Y>t]\ge r\E Y$, equality throughout holds precisely when $a=0$, $b=1$ and $\E X=r\E Y$. This also gives $b\ge a$. Neither variable need be constant: take $X,Y$ uniform on $\{1,2\},\{4,5\}$ respectively, $t=3$ and $r=1/3$.
+
+Set $q=r/(1+r)$ and take the left $(1-q)$-quantiles $m_X,m_Y$. If $a\le q$, then $m_X\le t$ and $rt\le(1-q)m_X+qt$ by the conditional source mean. Thus $m_X\le t\le m_X/r^2$. If $a>q$, then $b>q$, $m_Y>t$ and $t/r\ge q m_Y+(1-q)t$ by the conditional target mean. Hence $r^2m_Y\le t\le m_Y$. The intervals have combined logarithmic length at most $4s$, also for atomic distributions.
+
+\head{Arbitrary rank}Write $z_i=\log p_i$ and $W_{ji}=(p_jp_i)^{1/4}L_{ji}$, of unchanged rank. The coefficient of $|W_{ji}|^2$ is $2\sqrt r\sinh[(s+z_i-z_j)/2]$ times the indicator difference. At a good cut $u=\log t$, positive terms can only lie in the rectangle of rows $(u,u+s]$ and columns $[u-s,u)$. Let its Frobenius norm be $D_u$. It is positive even if all crossing coefficients vanish, since any such crossing then lies in this rectangle. Every crossing with $|z_i-z_j|\ge2s$ is negative with magnitude of coefficient at least $2\sqrt r\sinh(s/2)$, the maximum possible positive coefficient. Their total squared matrix mass is at most $D_u^2$.
+
+Choose good cuts $u_1<\cdots<u_l$ separated by at least $3s$ and set $D_i=D_{u_i}$. Among adjacent comparisons, at least $(l-1)/4$ have one direction and one parity of the left index (break ties arbitrarily). For $D_i\ge D_{i+1}$ select those left indices, retain the corresponding block rows and columns and divide each block row by $D_i$. All blocks to its left cross $u_i$ far enough for the mass estimate. All blocks to its right cross $u_{i+1}$ far enough: rows lie below $u_{i+1}$, columns lie above $u_{i+1}$, since selected indices differ by at least two. Thus the normalized off-diagonal squared mass per block row is at most $1+D_{i+1}^2/D_i^2\le2$. For increasing comparisons select the right indices and divide each block column by its own norm. Rows above that column's cut on the spectral axis cross the cut itself, and the lower off-diagonal rows cross the preceding cut; the same bound follows.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\y/\z in {0/0/1,1.43/1.43/2,2.86/2.86/3}{
+ \draw[draw=sea,fill=pale,thick] (\x,\y) rectangle ++(1.08,1.08);
+ \node[sea] at (\x+.54,\y+.54) {$D_{\z}$};}
+\draw[ink,thin] (0,0) rectangle (3.94,3.94);
+\foreach \i in {1.255,2.685}{\draw[ink!45,dashed] (\i,0)--(\i,3.94);\draw[ink!45,dashed] (0,\i)--(3.94,\i);}
+\filldraw[fill=rust!10,draw=rust] (2.86,0) rectangle (3.94,1.08);
+\node[rust] at (3.40,.54) {$W_{13}$};
+\draw[arrow] (-.3,0)--(-.3,3.94) node[midway,above,rotate=90]{row level};
+\draw[arrow] (0,-.29)--(3.94,-.29) node[midway,below]{column level};
+\begin{scope}[shift={(5.15,.18)}]
+\draw[arrow] (0,1.65)--(7.55,1.65) node[right] {$z$};
+\foreach \x/\i in {.8/1,3.55/2,6.3/3}{\draw[ink,thick] (\x,1.53)--(\x,1.77) node[above] {$u_{\i}$};}
+\draw[rust,line width=3pt] (.8,1.65)--(1.54,1.65);
+\draw[rust,line width=3pt] (5.56,1.65)--(6.3,1.65);
+\node[below,rust] at (1.17,1.5) {rows of $W_{13}$};
+\node[below,rust] at (5.93,1.5) {columns of $W_{13}$};
+\draw[<->,sea,thick] (1.54,2.45)--(5.56,2.45) node[midway,above] {gap $\ge4s$};
+\node[align=center,text=ink] at (3.55,.35) {For $D_1\ge D_2$: $\ \norm{W_{13}}_F^2\le D_2^2\le D_1^2$.};
+\end{scope}
+\end{tikzpicture}
+\caption{Packing good cuts. The middle rectangle need not be retained. Its cut still controls the block connecting the first selected row to the third column. Levels increase upwards and to the right.}\label{fig:cuts}
+\end{figure}
+
+Call the normalized matrix $B$, with $m$ selected blocks, and its block diagonal $D$. Each diagonal rectangle has Frobenius norm one, so $\norm D_{\rm op}\le1$, $\norm B_F^2\le3m$ and $\rank B\le k_e$. Pairing with a singular-value decomposition gives
+\[
+ m=\langle D,B\rangle_F\le\norm B_{\rm nuclear}\le\sqrt{\rank B}\,\norm B_F\le\sqrt{3mk_e}.
+\]
+Thus $l\le12k_e+1\le13k_e$. Good cuts are a finite union of spectral gaps up to endpoints. On compact subintervals take the leftmost point and cover to its right by $3s$, then repeat with the next uncovered point (use half-open covering intervals). Exhaustion gives length at most $39k_e s$. Sum over pairs to conclude \eqref{eq:osc}.
+\end{proof}
+
+\begin{theorem}[Rank-weighted cycle theorem]\label{thm:cycle}
+For the paired, single-force model of Section~\ref{sec:model},
+\begin{equation}\label{eq:cycle}
+ \boxed{\displaystyle Q\ge2e^{-2c B_*},\qquad Q_{\rm TRS}\ge2e^{-c B_*}.}
+\end{equation}
+One can take $c=39$, or $c=4$ if the nonzero residuals of a minimizing potential have rank one. For any specified potential one may instead use its $S$ and the corresponding rank condition.
+\end{theorem}
+\begin{proof}
+Normalize $R_\phi\propto\bigoplus_b e^{\phi_b}\one_b$ to trace one. The eigenvalue ratios to $R_\phi$ have weighted mean one for either state. By \eqref{eq:osc} both states lie between $e^{-cS}R_\phi$ and $e^{cS}R_\phi$. Hence $\tau\le e^{2cS}\rho$. Under TRS the two block spectra coincide; comparison of the maximum and minimum within each block costs only $e^{cS}$. Apply \eqref{eq:test} and \eqref{eq:dual}.
+\end{proof}
+For two baths a potential proportional to particle number removes the common right-bath entropy. If the remaining bias lies on rank $k$ in total, $B_*\le kA$, regardless of the number or ranks of neutral channels.
+
+\subsection{A single vacancy, with arbitrarily many contacts}
+Let $\ket g$ be the only empty state and the occupied space have any finite dimension. Unloading jumps are $\sqrt{c_j}\op g{v_j}$, with loading rates multiplied by $q_j=e^{\beta(\mu_j-E)}$. Equal-rate paired noise within the occupied space is allowed. Write $M=\sum_j c_j\op{v_j}{v_j}$ and let $K$ evolve the occupied block without reinjection. It generates a trace-decreasing positive semigroup and $K(\one)=-M$. If any survival probability failed to decay, a time average of the surviving state would give a nonzero invariant positive matrix supported in $\ker M$. This would give a second stationary sector. Finite dimension then gives exponential decay (positive matrices span the space), and $(-K)^{-1}=\int_0^\infty e^{tK}\dd t$ is positive.
+
+The occupied block divided by the vacancy probability equals $(-K)^{-1}\sum_j q_j c_j\op{v_j}{v_j}$, between $q_{\min}\one$ and $q_{\max}\one$ for either Hamiltonian sign. Normalization changes the vacancy probability by a ratio at most $q_{\max}/q_{\min}=e^A$, or not at all under TRS. Equation~\eqref{eq:test} gives $Q\ge2e^{-2A}$, improved to $2e^{-A}$ under TRS. Merely restricting particle number to zero or one does not suffice: the empty sector might store a register.
+
+\section{One biased rank-one reset pair}\label{sec:one}
+A much stronger estimate is possible if every counted jump of a given sign prepares the same pure state. The hypothesis here is one pair carrying the \emph{entire} irreducible bias, not observation of one member of a larger family of driven contacts.
+
+\subsection{Persistence of consecutive signs}
+First take $L=\sqrt\kappa\op b s$, $\sqrt r L^\dagger$, $r=e^{-A}$, with all other jumps paired at equal rates. The letters $s,b$ now denote normalized source and destination vectors, $P_i=\op i i$. Delete just the two counted gains. The remaining generator is $K=\cL_0-\{M,\cdot\}/2$, $M=\kappa(P_s+rP_b)$, with $\cL_0$ trace preserving and unital. The no-count survival has an exponential tail by the preceding time-average argument: a trapped state would be stationary for the original dynamics and have zero current. Put $T=(-K)^{-1}$, so $T M=\one$. The probabilities of repeating the preceding sign are
+\[
+ a=\kappa\tr P_s T(P_b),\qquad b_-=\kappa r\tr P_b T(P_s).
+\]
+The missing probability in each row is obtained by absorption at the other port. Taking the $P_s$ expectation of $TM=\one$ gives $1-b_-+ra=1$. With $U=T(P_b)$, the dissipative part of $\tr U\cL_0(U)$ is a negative sum of commutator squares, and the Hamiltonian part vanishes. Multiply $-KU=P_b$ by $U$ and use nonnegative projection variances:
+\begin{equation}\label{eq:persistence}
+\begin{aligned}
+ \frac{1-a}{\kappa r}=\tr P_b U&\ge\tr MU^2\ge\frac{a^2+(1-a)^2/r}{\kappa},\\
+ b_-&=ra,\qquad 0<a\le\frac1{1+r}.
+\end{aligned}
+\end{equation}
+Indeed $a=0$ would imply perfect alternation and zero current.
+
+\subsection{A return formula that retains time correlations}
+\begin{lemma}[Marked returns]\label{lem:renewal}
+Suppose a finite set of reset states has a return kernel with exponential time tails and a simple stationary eigenvalue. Let $P$ be its row transition matrix, $i,j$ successive states, $T_1$ the elapsed time and $Y$ the reward. Use stationary transition averages and let $\ell=\E T_1$, $h_i=\E_i(Y-IT_1)$, $(1-P)f=h$. For bounded rewards, or a kernel analytic in both fields near zero,
+\begin{equation}\label{eq:renewal}
+ I=\frac{\E Y}{\ell},\qquad V\ell=\E\big[Y-IT_1+f_j-f_i\big]^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Decompose at the first return. In Laplace time the returning part has kernel $M_{ij}(u,z)=\E_i[e^{uY-zT_1};j]$. Summing repeated returns gives $(1-M)^{-1}$ applied to the unfinished-interval term. The latter is analytic by exponential tails in the models here, and the stationary pole has nonzero residue at zero (the survival transform gives mean duration). Thus $M(u,\lambda(u))$ has eigenvalue one. Its $z$ derivative against the stationary row and constant column is $-\ell$, so this root is simple. This is also obtained by eliminating the nonreturning states from the tilted resolvent. Differentiating the right eigenvector equation at zero gives the first formula and the equation for its derivative $f$. At second order, with $D=Y-IT_1$, it gives $V\ell=\E(D^2+2D f_j)$. Since $\E(f_j-f_i)^2=2\E[f_i h_i]=2\E[D f_i]$, completion of the square proves the claim. In particular the bracket has conditional mean zero in every row.
+\end{proof}
+
+\subsection{A lower bound from the two sign rows}
+The previous sign is a reset state. The stationary probabilities are $P_+=(1-b_-)/d_0$, $P_-=(1-a)/d_0$ with $d_0=2-a-b_-$, and $\E Y=(a-b_-)/d_0$. In the negative row a repeat makes the bracket in \eqref{eq:renewal} at most $-1$. A centered variable with mean $m$ on an event of probability $p$ has second moment at least $pm^2/(1-p)$, by Jensen on the event and its complement. Hence $V\ell\ge P_-b_-/(1-b_-)$. With $t_0=(1-a)/(1-b_-)\in[r,1]$ by \eqref{eq:persistence},
+\begin{equation}\label{eq:weak}
+ Q\ge\frac{Ar t_0}{1-r}\ge\frac{Ar^2}{1-r}.
+\end{equation}
+\begin{theorem}[Single-rank-one bound]\label{thm:single}
+Under same-field TRS, for this pair and also for the unequal right-bath rates specified below,
+\begin{equation}\label{eq:single}
+ Q\ge\frac{4A}{(1-r)\big(t_0+1/(rt_0)\big)}
+ \ge\boxed{\frac{4Ar^2}{(1-r)(1+r^3)}} .
+\end{equation}
+Without TRS, \eqref{eq:weak} still holds.
+\end{theorem}
+\begin{proof}
+Conjugation intertwines $K$ with its Hilbert--Schmidt adjoint on Hermitian matrices. Thus $\tr P_s e^{tK}(P_b)=\tr P_b e^{tK}(P_s)$: unnormalized repeat densities differ by the constant $r$, and their conditional mean times coincide. Call this common time multiplied by $I$ the number $x$. Centering each row separately gives
+\[
+ V\ell\ge P_+\frac{a}{1-a}(1-x)^2+P_-\frac{b_-}{1-b_-}(1+x)^2 .
+\]
+The minimum of $c(1-x)^2+d(1+x)^2$ is $4cd/(c+d)$. Divide by $\E Y/A$ and use $b_-=ra$ to obtain the first inequality. The denominator is largest at $t_0=r$. The last bound tends to two as $A\downarrow0$; even \eqref{eq:weak} is at least $e^{-2A_0}$ under a ceiling.
+
+\head{Unequal right-bath rates}For local two-bath dynamics with a single counted left loading pair let $S\propto e^{\beta(\mu_R-E)N}$ have eigenvalues $S_s,S_b$ at its ends. Write $r'$ for the actual left reverse rate divided by the forward rate, so $r'S_b/S_s=r$. Any additional equal-rate noise here preserves charge. The generator excluding that pair preserves $S$; set $M=\kappa(P_s+r'P_b)$. Then $T(MS)=S$ again gives $1-b_-+ra=1$, with probabilities computed at the actual rates. On the zero charge-difference sector use $\langle X,Y\rangle_S=\tr S^{-1}X^\dagger Y$. Right-bath gains from block $i$ to $j$, divided by $S_j$, match reverse gains divided by $S_i$. Losses are self-adjoint too, and the dissipator has nonpositive spectrum by boundedness of its trace-preserving semigroup. The Hamiltonian term is skew-adjoint. Therefore the weighted calculation gives
+\[
+ \frac{1-a}{\kappa r'S_b}\ge\tr S^{-1}MU^2\ge
+ \frac{a^2}{\kappa S_s}+\frac{(1-a)^2}{\kappa r'S_b}.
+\]
+This yields the same persistence ceiling. With TRS the weighted adjoint is again intertwined by conjugation, giving $\tr[P_s e^{tK}(P_b)]/S_s=\tr[P_b e^{tK}(P_s)]/S_b$. The repeat density ratio is $r'S_b/S_s=r$. Both sign-row arguments now apply without changing the right rates.
+\end{proof}
+
+\section{A real chain with a concentrated transmission time}\label{sec:delay}
+We first design an effective delay line. It must meet two requirements: transmission from the intended end must have small time spread, and unsuccessful or reverse attempts must be cheap in \emph{second moment}. A small reflection probability alone would not imply a bound on zero-frequency noise.
+
+\subsection{Butterworth factors and a Jacobi realization}
+Take $M\to\infty$ through integers, $L=M^{1/3}$, $n=2M+6$ and $T=2M$. In this section $s,e$ are the first and last sites, $P_j=\op j j$. We seek a real symmetric, zero-diagonal tridiagonal $H_J$ with positive off-diagonals such that
+\begin{equation}\label{eq:poly}
+\begin{aligned}
+ \det(z\one+\ii H_J+\kappa P_e/2)&=P(z)/[z^n]P(z),\\
+ P(z)&=(1+2z+2z^2)^M(1+Lz)^6,\qquad \kappa=2(M+6/L).
+\end{aligned}
+\end{equation}
+Here $[z^n]$ extracts a coefficient. Split the monic polynomial by parity as $D_n+(\kappa/2)D_{n-1}$ with both $D$'s monic. All zeros of $P$ lie in the open left half-plane. Each root $-a+\ii b$ contributes $a/[a^2+(\omega-b)^2]$ to the derivative of $\arg P(\ii\omega)$. The phase increases strictly by $n\pi$, from $-n\pi/2$ to $n\pi/2$ on the branch through zero. Hence the real and imaginary parts vanish alternately and simply, giving the full interlacing of the two parity polynomials on the imaginary axis. At a zero of $D_n$ the phase derivative is $D_n'/[(\kappa/2)D_{n-1}]>0$. Thus the residues of $D_{n-1}/D_n$ are positive, sum to one by its asymptotics and form a symmetric spectral measure on the corresponding real frequencies.
+
+Orthogonalize $1,x,\ldots,x^{n-1}$ in that measure. Multiplication by $x$ is tridiagonal by orthogonality, with zero diagonal by parity and positive adjacent entries by the choice of leading signs. Put the constant vector at the last site. Its resolvent entry for $z+\ii H_J$ is $D_{n-1}/D_n$ (the frequency sign is immaterial by symmetry). The determinant lemma proves \eqref{eq:poly}. Equivalently successive monic divisions $D_j=zD_{j-1}+g^2D_{j-2}$ recover the hopping squares. Repeated damped poles do not require diagonalizing a nonnormal matrix.
+
+Define $U(t)=\exp[(-\ii H_J-\kappa P_e/2)t]$ and $a(t)=\sqrt\kappa\bra e U(t)\ket s$ for $t\ge0$, zero for negative times. With Fourier convention $\widehat a(\omega)=\int e^{-\ii\omega t}a(t)\dd t$, the end-to-end cofactor is a nonzero constant, so $\widehat a=C_M/P(\ii\omega)$. Differentiate $U^\dagger U$ and integrate, using stability, to get $\int_0^\infty U^\dagger\kappa P_e U\dd t=\one$. In particular $\int |a|^2=1$ and
+\begin{equation}\label{eq:envelope}
+ |P(\ii\omega)|^2=(1+4\omega^4)^M(1+L^2\omega^2)^6,\qquad |C_M|^2\asymp L .
+\end{equation}
+Indeed $|C_M|^2\int |P(\ii\omega)|^{-2}\dd\omega=2\pi$. On $|\omega|\le1/L$, the first factor of $|P|^2$ is at most $e^{4M/L^4}$. Consequently the integral is \emph{bounded below} by $2e^{-4M/L^4}/(2^6L)$, giving the \emph{upper} bound on $|C_M|^2$. Dropping the first factor from the denominator bounds the integral above by a constant times $L^{-1}$ and gives the converse.
+
+Set $B(\omega)=e^{\ii T\omega}\widehat a(\omega)$. The identity $\partial_z\log(1+2z+2z^2)-2=-4z^2/(1+2z+2z^2)$ and its derivative imply
+\[
+ |(\log B)'|\le C(M\omega^2+L),\qquad |(\log B)''|\le C(M|\omega|+L^2).
+\]
+The denominators have no real-frequency zeros and the bounds also hold outside the central band. In $y=L\omega$, $M=L^3$, the squared second derivative needs only the integrable majorant $(1+y^8)(1+y^2)^{-6}$ after extracting $L^4$. Plancherel and then weighted Cauchy--Schwarz give
+\begin{equation}\label{eq:moments}
+\begin{aligned}
+ \int (t-T)^{2j}|a(t)|^2\dd t&=O(L^{2j}),\qquad j=0,1,2,\\
+ \norm a_1&=O(\sqrt L),\qquad \norm{(t-T)a}_1=O(L^{3/2}).
+\end{aligned}
+\end{equation}
+For the last two estimates insert the weight $1+((t-T)/L)^2$ and its inverse. The quadratic factor in \eqref{eq:poly} cancels the quadratic logarithmic term; the six remaining poles control the tails.
+
+\subsection{Absorption at both ends}
+Now add loss $b=\epsilon/L$ at $s$, with a fixed sufficiently small $\epsilon>0$. For the original evolution let $R(t)=\bra s U(t)\ket s$ on $t\ge0$, zero otherwise. The absorption identity inserted before $U(t)$ gives exactly
+\[
+ R(t)=\int_0^\infty\overline{a(u)}a(u+t)\dd u\quad(t\ge0),\qquad
+ \norm R_1=O(L),\quad\norm{tR}_1=O(L^2),\quad |R(t)|\le1 .
+\]
+Use $t\le|u+t-T|+|u-T|$ and \eqref{eq:moments}. Put $F=1+(b/2)\widehat R$. The inverse of $\ii\omega+\ii H_J+\kappa P_e/2$ has nonnegative Hermitian part, by multiplying the original Hermitian part by the inverse and its adjoint. Hence $|F|\ge1$ and $\norm{F'}_\infty=O(bL^2)$. Rank-one resolvent inversion gives the Fourier amplitudes for absorption at $e$ and $s$ from $s$:
+\begin{equation}\label{eq:feedback}
+ \widehat a/F,\qquad \sqrt b\,\widehat R/F .
+\end{equation}
+There is no dark eigenvector: a zero terminal component propagates to zero along the tridiagonal recursion. The derivative of $B/F$ has $L^2$ norm $O(L)$. The second amplitude has total probability at most $b\norm R_2^2=O(\epsilon)$. Young's convolution inequality applied to the correlation gives $\norm{tR}_2\le2\norm a_1\norm{(t-T)a}_2=O(L^{3/2})$. Since $(\widehat R/F)'=\widehat R'/F^2$, its time second moment after multiplication by $b$ is $O(L^2)$. For flight time $t_f$ and absorbing end $D$, choosing $\epsilon$ once yields
+\begin{equation}\label{eq:goodflight}
+ \Prob_s(D=e)\ge3/4,\qquad \E_s[(t_f-T\one_{D=e})^2]=O(L^2).
+\end{equation}
+
+\head{Injection from the wrong end}By symmetry of the resolvent, absorption at $s$ from $e$ has amplitude $\sqrt{b/\kappa}\,\widehat a/F$. Let $R_e$ be the unperturbed terminal return amplitude. Changing the sign of the terminal loss in the determinant gives
+\[
+ 1-\kappa\widehat R_e=(-1)^n P(-\ii\omega)/P(\ii\omega).
+\]
+The modulus of the derivative of this ratio is twice the phase derivative above. That derivative has integral $n\pi$ and supremum $O(M+L)$ from the root sum, hence $L^2$ norm $O(n)$. Feedback changes the terminal absorption amplitude to $\sqrt\kappa[\widehat R_e-b\widehat a^2/(2\kappa F)]$. Since $\norm{\widehat a}_\infty=O(\sqrt L)$ and $\norm{\widehat a'}_2=O(n)$, the two derivative norms are bounded respectively by
+\[
+ O\big(n\sqrt{b/\kappa}\big),\qquad
+ O\left(\frac{n}{\sqrt\kappa}+\frac{b\sqrt L}{\sqrt\kappa}(n+bL^2)\right).
+\]
+Both are $O(\sqrt n)$ because $\kappa\asymp n$. Plancherel proves $\E_e t_f^2=O(n)$, and $\Prob_e(D=s)=(b/\kappa)\Prob_s(D=e)\le b/\kappa$.
+
+\subsection{The balancing register as an effective return state}
+Add a state $o$. Absorption from the two ends goes to $o$ at rates $b,\kappa$; injection rates are $b\pi_0,\kappa\pi_K$ respectively. Choose
+\begin{equation}\label{eq:balance}
+ r=e^{-A},\qquad K=\left\lceil\frac{5\log n}{3A}\right\rceil,\qquad
+ \pi_0=\left(2\sum_{i=0}^{K-1}r^i+r^K\right)^{-1},\qquad \pi_K=r^K\pi_0 .
+\end{equation}
+Each return to $o$ starts an independent round of duration $\tau$. The injection wait is exponential with second moment $O_A(L^2)$ since $\pi_0$ is bounded below at fixed $A$. The probability of injection at $e$ is $O_A(nLr^K)$. Let $Y=\one_{D=e}-\one_{\text{injected at }e}$. At that wrong end the only nonzero reward is $-1$ when $D=s$. Thus the conditional second moment of $\tau-TY$ is $O_A(L^2+n+T^2 b/\kappa)=O_A(n)$. Combining with \eqref{eq:goodflight} gives, for large $n$,
+\[
+ \mu=\E Y\ge1/2,\qquad \E(\tau-TY)^2=O_A(L^2+n^2Lr^K)=O_A(L^2).
+\]
+Therefore $\ell=\E\tau=T\mu+O_A(L)\asymp n$, $\mu/\ell=1/T+O_A(L/T^2)$ and $\E\tau^2=O_A(n^2)$. Write $Y-\mu\tau/\ell=(Y-\tau/T)+(1/T-\mu/\ell)\tau$ in \eqref{eq:renewal}. The result is
+\begin{equation}\label{eq:fano}
+ \frac{V_Y}{I_Y}=\frac{\E(Y-\mu\tau/\ell)^2}{\mu}=O_A(n^{-4/3}).
+\end{equation}
+The physical reward will be $KY$, not $Y$. The extra factor $K$ in the Fano ratio cannot be dropped.
+
+\head{Changing the single-pair ceiling instead}As a distinct application let $o$ be empty and the chain occupied. Use the two loading multipliers $1,e^{-A_0}$ instead of $\pi_0,\pi_K$, at chemical potentials $E,E-A_0/\beta$. Count terminal net unloading, which differs from entrance net loading by an endpoint term. Only the terminal pair carries entropy. Take the largest even $n\le e^{3A_0/5}$. Then $e^{-A_0}\le n^{-5/3}$ and the injection-wait constants remain uniform. The same estimates yield $Q\le C A_0 e^{-4A_0/5}$. Together with the single-vacancy TRS bound, this gives a required bias of order $\log(1/q)$ to achieve small cost $q$ in that class. This is not a construction at fixed single-pair bias.
+
+\section{Fixed bias, finite rates and two inequivalent graphs}\label{sec:chain}
+\subsection{A tilted slow--fast reduction}
+Add states $g_0,\ldots,g_K$ and $u_0,\ldots,u_{K-1}$ to the $n$ delay sites. The chain and all $g$'s have charge zero; the $u$'s have charge one. Use $H_0=EN$, $\mu_R=E$, $\mu_L=E+A/\beta$. For each $1\le i\le K$ take the following separate rank-one contacts, with fixed $\gamma>0$:
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Bath & Forward transition & Forward rate & Reverse rate & Forward mark\\\midrule
+L & $g_i\to u_{i-1}$ & $\gamma$ & $\gamma r$ & $1$\\
+R & $g_{i-1}\to u_{i-1}$ & $\gamma$ & $\gamma$ & $0$\\\bottomrule
+\end{tabular}
+\end{center}
+Couple the chain ends coherently to the two exterior $g$ states:
+\begin{equation}\label{eq:hchain}
+ H_c=\delta\sum_{j=s,e}h_j(\op j{a_j}+\op{a_j}j)+\delta^2 H_J,
+ \qquad a_s=g_0,\quad a_e=g_K .
+\end{equation}
+The outgoing rates $\Gamma_j$ at $a_j$ are both $\gamma$; choose $4h_s^2/\Gamma_s=b$, $4h_e^2/\Gamma_e=\kappa$. Only $g_0,s,\ldots,e,g_K$ need coherent hopping. Paired contacts generate the register matrix units; recursion from an endpoint gives all remaining units, proving irreducibility for $\delta>0$. For real jumps and $H$ the Hilbert--Schmidt adjoint followed by conjugation interchanges gains, preserves the loss and restores the commutator. Since $s_e=Aw_e$ here, the spectra at fields $u$ and $-A-u$ agree (equivalently use transpose on the real Hermitian space). This gives the same-field fluctuation symmetry $\lambda(u)=\lambda(-A-u)$ for the leading eigenvalue.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[anchor=west,ink] at (0,3.03) {\textbf{a}\quad Delay line with return register};
+\draw[line] (.7,2.32)--(12.7,2.32);
+\foreach \x/\name in {.7/g_0,12.7/g_3}{\node[contact,label=above:{$\name$}] at (\x,2.32) {};}
+\foreach \x in {2.2,3.325,4.45,5.575,6.7,7.825,8.95,10.075,11.2}{\node[dot] at (\x,2.32) {};}
+\node[above] at (2.2,2.38) {$s$};\node[above] at (11.2,2.38) {$e$};
+\node[above] at (6.7,2.38) {$\delta^2 H_J$};
+\node[below] at (1.45,2.3) {$\delta h_s$};\node[below] at (11.95,2.3) {$\delta h_e$};
+\draw[bath] (.7,2.21)--(.7,.65) (12.7,2.21)--(12.7,.65);
+\foreach \i in {0,1,2}{
+ \pgfmathsetmacro{\xx}{.7+4*\i}
+ \draw[bath] (\xx,.65)--(\xx+2,.65)--(\xx+4,.65);
+ \node[above,rust] at (\xx+1,.66) {R};\node[above,rust] at (\xx+3,.66) {L};
+ \node[dot,fill=rust,label=below:{$u_{\i}$}] at (\xx+2,.65) {};}
+\foreach \i in {1,2}{\node[contact,label=below:{$g_{\i}$}] at (.7+4*\i,.65) {};}
+\draw[arrow,sea] (8.95,1.52)--(4.45,1.52) node[midway,above] {return: $+3$ particles};
+\node[anchor=west,ink] at (0,-.55) {\textbf{b}\quad Insert the interior register states as detuned bridges};
+\draw[line] (.7,-1.29)--(12.7,-1.29);
+\foreach \i in {0,1,2}{
+ \pgfmathsetmacro{\xx}{.7+4*\i}
+ \draw[bath] (\xx,-1.29)--(\xx+2,-2.56)--(\xx+4,-1.29);
+ \node[dot,fill=rust,label=below:{$u_{\i}$}] at (\xx+2,-2.56) {};
+ \foreach \a in {1,2,3}{\node[dot] at (\xx+\a,-1.29) {};}
+ \node[rust] at (\xx+2,-1.92) {$A$};}
+\foreach \i in {0,1,2,3}{\node[contact,label=above:{$g_{\i}$}] at (.7+4*\i,-1.29) {};}
+\draw[arrow,sea] (.7,-3.42)--(12.7,-3.42) node[midway,below] {one coherent flight can cross both articulations};
+\end{tikzpicture}
+\caption{Three stages, with undirected dashed links denoting reversible bath contacts. In (a) the outer vertical segments just continue the contacts at the two ends. In (b) each simple site cycle has affinity at most $A$. A port tour can use the whole register, accumulating $3A$ without reusing a directed jump.}\label{fig:chain}
+\end{figure}
+
+\head{Tilt before elimination}Let $l(g_i)=i$, $l(u_i)=i$ where defined. The fast register's tilted population operator is a diagonal similarity by $e^{-ul}$. Its right zero vector is $e^{-ul}\pi$, and the left one $e^{ul}$, with $\pi(g_i)=\pi_0r^i$, $\pi(u_i)=\pi_0r^i$. Detailed balance along this finite path proves the formula and simplicity. Other population modes have strictly negative real parts. Every off-diagonal involving a fast site is damped at half the sum of its two escape rates. All chain matrices are slow. We may work in the zero charge-difference sector, which contains the trace and stationary branch and on which $H_0$ drops out.
+
+Write the tilted operator as $L_0(u)+\delta L_1+\delta^2L_2$, with zero projection $P_u$ for $L_0(u)$ and $Q_u=1-P_u$. We have $P_uL_1P_u=0$. At $z=\delta^2\xi$ solve the complementary equation for its component with the inverse of $Q_u(\cL_u-z)Q_u$ on its range. Substitution and division by $\delta^2$ give the following effective operator to compare to $\xi$:
+\begin{equation}\label{eq:schur}
+ P_uL_2P_u-P_uL_1Q_u(Q_uL_0Q_u)^{-1}Q_uL_1P_u+O_n(\delta).
+\end{equation}
+For fixed size the fast inverse is bounded near $(u,\xi,\delta)=(0,0,0)$; the remainder is analytic and locally uniform, also for complex $u$. The subspaces can be identified analytically using the displayed fast eigenvectors.
+
+Let $X$ be the slow chain matrix and $p$ the fast mass in the tilted normalization, so that $p_j=e^{-u l(a_j)}\pi(a_j)p$. The first-order fast coherence column from the chain to $a_j$ is $(-2\ii h_j/\Gamma_j)(p_j\one-X)\ket j$. Returning it through the same endpoint gives
+\begin{equation}\label{eq:effective}
+\begin{aligned}
+ \dot X&=-\ii[H_J,X]+\sum_j k_j\left(p_jP_j-\tfrac12\{P_j,X\}\right),\\
+ \dot p&=\sum_j k_j\big(e^{u l(a_j)}X_{jj}-\pi(a_j)p\big),\qquad k_j=4h_j^2/\Gamma_j .
+\end{aligned}
+\end{equation}
+The opposite coherence is obtained by linear extension from real fields and Hermitian inputs. Terms connecting different fast ends cannot project to a population or the chain after just two couplings. In the second line the fast left vector weights the terminal population. Thus \eqref{eq:effective} is exactly the return generator of Section~\ref{sec:delay} at field $Ku$.
+
+The effective zero is simple by the endpoint contacts and connected chain, or by the renewal pole. Apply the analytic implicit function theorem to the slow determinant in \eqref{eq:schur}, then Cauchy estimates on a smaller disk. This yields
+\begin{equation}\label{eq:derivs}
+ \delta^{-2}\lambda_\delta(u)=\lambda_Y(Ku)+O_n(\delta)\quad\text{through two derivatives},
+ \qquad \lim_{\delta\downarrow0}Q_\delta=AK\,V_Y/I_Y .
+\end{equation}
+The statement concerns the stationary pole at positive $\delta$, not a chosen state of the disconnected system at $\delta=0$. Every register passage from $g_K$ to $g_0$ counts $K$, the reverse counts $-K$ and an excursion back to the same end counts zero, as follows by summing changes of $l$ on the register.
+
+\begin{theorem}[Real-chain upper bound]\label{thm:chain}
+At each fixed $A>0$ there is a sequence of two-bath, real NN models with local paired contacts and $d=n+2K+1$ such that
+\begin{equation}\label{eq:chain}
+ \boxed{\displaystyle \inf Q=0,\qquad Q=O_A(d^{-4/3}\log d).}
+\end{equation}
+The infimum is over dimensions and rates in this class, not over states of a single fixed generator.
+\end{theorem}
+\begin{proof}
+For every sufficiently large $n$ choose a finite $\delta_n>0$ with $\norm{H_c}\le1/n$ and error in the cost limit of \eqref{eq:derivs} less than $n^{-2}$. Use \eqref{eq:fano}, $K=O_A(\log n)$ and $d\sim n$. Positivity follows from the square identity. The time limit was taken at each finite size before selecting the slow scale; no uniform relaxation estimate is needed.
+\end{proof}
+
+\head{Rank versus number of operators}The L and R loadings can each be merged coherently, into $\sqrt\gamma\sum_{i=1}^K\op{u_{i-1}}{g_i}$ and $\sqrt\gamma\sum_{i=1}^K\op{u_{i-1}}{g_{i-1}}$ respectively, with their partners. The full matrix block on the chain and $g_0,g_K$, plus populations elsewhere, remains invariant under the tilted evolution: a given loading contains only one outer endpoint, and reverse inputs are diagonal. Its restricted action is unchanged. The adjoint R loading times the L loading is proportional to a truncated shift on the $g$ states. The shift, its adjoint and their boundary projections generate all their matrix units, then the loadings and coherent hoppings give the others. Hence the simple stationary branch is the one seen in the invariant sector, despite interference terms elsewhere. A cycle test using only operator labels would count at most one positive L mark. The rank of that operator is $K$.
+
+Let $q_k(A)$ be the infimum in the real local class with total biased counting rank at most $k$, arbitrary dimension and neutral noise. Choosing the largest even $n\le e^{3Ak/5}$ makes $K\le k$ and eventually $K=k$. Equations~\eqref{eq:cycle} and \eqref{eq:chain} give
+\[
+ 2e^{-39Ak}\le q_k(A)\le C_A k e^{-4Ak/5},\qquad -\log q_k(A)=\Theta_A(k).
+\]
+The lower exponent $39$ can be replaced by $4$ for separate rank-one contacts. These are not matching constants.
+
+\subsection{Articulation points are not resets}\label{sec:bridge}
+\begin{theorem}[Graph bifurcation]\label{thm:bridge}
+The scaling \eqref{eq:chain} can hold with $\Csite\le A$ and $\Cport\ge KA$ on the very same real NN system. A uniform bound on the latter, unlike a bound on the former, forces a strictly positive cost.
+\end{theorem}
+\begin{proof}
+The unmodified construction has a large site cycle. Instead insert the $K-1$ interior $g_i$, in order, into distinct gaps of the slow chain. For large $n$ there are enough gaps. Replace each selected real hopping $J$ by the three-site block
+\begin{equation}\label{eq:bridge}
+ \begin{pmatrix}
+ l^2&l\sqrt{D_i}&0\\ l\sqrt{D_i}&D_i&m\sqrt{D_i}\\0&m\sqrt{D_i}&m^2
+ \end{pmatrix},\qquad -lm=J,\qquad D_i=c_i D,
+ \qquad \Csite\le A,\quad\Cport\ge KA ,
+\end{equation}
+where $c_i$ are distinct positive constants. Add diagonal terms at shared ends. Between $g_{i-1}$ and $g_i$ the site graph now has a coherent path parallel to the dissipative path through $u_{i-1}$. Consecutive sections share only a cut vertex (Fig.~\ref{fig:chain}). A simple site cycle stays in one section, proving the first bound. A coherent passage can cross every articulation without a jump. The directed ports of the descending register path form a simple closed port tour since $g_0,g_K$ are coherently connected. Its entropy is $KA$. This also follows from the nonzero shortest-path amplitude at every finite detuning.
+
+\head{The large-detuning limit}Fix $n,\delta>0$. Put $C=\operatorname{diag}(c_i)$ and write the high block as $DC$ and the low--high coupling as $\sqrt D B$. In $H_c/D$ use $x=D^{-1/2}$ as the parameter. Contour integrals of the resolvent about zero and each $c_i$ give analytic spectral projections differing from their limiting projections by $O(x)$. Mapping each unperturbed subspace onto its perturbed projection and orthonormalizing by the inverse square root of its Gram matrix gives a real analytic, near-identity rotation. Eliminating the high component $-(DC-z)^{-1}\sqrt D B^\dagger$ for bounded $z$ gives the limiting low block $H_{ll}-BC^{-1}B^\dagger$. In \eqref{eq:bridge} this cancels both diagonal shifts and restores $J$. Equivalently the low block of the scaled matrix has zero constant and linear terms and this quadratic coefficient.
+
+The rotated tilted dissipator is an analytic $O(x)$ perturbation of the original one. Retain all low matrices \emph{and each high population}. On the remaining high--low and distinct-high coherences the Hamiltonian frequencies have magnitude $\Omega(D)$, so the complementary inverse for bounded spectral parameter is $O(D^{-1})$ by a Neumann series. The slow Schur complement thus tends to the unbridged evolution on low matrices and register populations. Coherences involving an interior $g_i$ did not feed these variables in the unbridged model. In particular the limiting stationary root is simple.
+
+In fact the bounded root is analytic at $x=0$: after rotation the complementary inverse is $x^2$ times an analytic inverse with invertible constant term. Changing $x$ to $-x$ is conjugation by a sign flip on every inserted site; each site jump changes at most by a sign. The tilted root is therefore even, so the root and its first two field derivatives differ from their limits by $O_{n,\delta}(D^{-1})$. Omitting the high populations would give a different limit. Choose $\delta_n$ first and then a finite $D$ large enough to lose at most another $n^{-2}$ in $Q$. The positive assertion follows from \eqref{eq:cycle}.
+\end{proof}
+
+\subsection{Phase diagram and the meaning of locality}
+The entries give infima under a positive affinity ceiling, with an optional additional positive cycle ceiling. Each cell reads \emph{arbitrary channels / one biased rank-one pair}. The symbol $+$ denotes a uniform positive bound, not its asserted sharp value. ``General'' permits, but does not require, broken TRS. The site column presumes site jumps. The port column uses the specified block supports.
+\begin{center}\small
+\begin{tabular}{@{}lllccc@{}}
+\toprule
+Energy rule & Field & Hopping & Per particle only & Also cap $\Csite$ & Also cap $\Cport$\\\midrule
+Actual frequency & TRS & NN & $2/2$ & $2/2$ & $2/2$\\
+Actual frequency & TRS & Any & $2/2$ & $2/2$ & $2/2$\\
+Actual frequency & General & NN & $2/2$ & $2/2$ & $2/2$\\
+Actual frequency & General & Any & $2/2$ & $2/2$ & $2/2$\\\midrule
+Local & TRS & NN & $0/+$ & $0/+$ & $+/+$\\
+Local & TRS & Any & $0/+$ & $0/+$ & $+/+$\\
+Local & General & NN & $0/+$ & $0/+$ & $+/+$\\
+Local & General & Any & $0/+$ & $0/+$ & $+/+$\\\bottomrule
+\end{tabular}
+\end{center}
+For a site ceiling smaller than $A_0$, choose any fixed positive $A$ below both. The smallest real-chain class supplies all zero entries. The two-state example supplies all sharp twos. Scalar hopping phases on an open path with site jumps can be gauged away; this is not a family with forced magnetic flux. When long-range couplings are allowed, an arbitrarily weak complex chord within one section can break TRS without joining distinct sections, preserving the small cost by finite-dimensional continuity. A complex contact projector on a superposition of adjacent sites can also break the specified conjugation, but is not a site jump. In the actual-frequency case a site outer product can be an eigenoperator only if both endpoints are energy eigenvectors, as follows by taking matrix elements off its row and column.
+
+\head{A stricter geometry}Suppose the union of all bonds is a single acyclic scalar path after merging parallel contacts, coherent bonds preserve charge and there are no biased equal-charge bonds. Assign equal diagonal weights across neutral or coherent bonds and propagate the ratio of total forward and backward rates across each charge-changing bond. Acyclicity ensures consistency. The normalized diagonal matrix solves $\cD\rho=0=[H,\rho]$, so \eqref{eq:test} gives $Q\ge2$. Parallel reservoirs on one bond attain the infimum two in the small-bias limit; if even parallel contacts are forbidden there is no positive steady transfer. This stronger geometry excludes the register loop. No many-body locality statement follows merely from scalar tridiagonality.
+
+\section{Constructive global thermal extensions}\label{sec:full}
+The constructions in this section use the actual energy $H=H_0+H_c$ and preserve, bath by bath, $\sigma_\alpha\propto e^{-\beta(H-\mu_\alpha N)}$. They do not assign a single heat to a jump mixing different energies. At fixed charge and $\beta>0$, requiring a jump to be an eigenoperator of $X\mapsto\sigma_\alpha X\sigma_\alpha^{-1}$ would force a single Bohr frequency, by inspecting each nonzero energy matrix element. We do \emph{not} impose this. Neither completion is unique or generally spatially local; neither is a derivation of finite-coupling infinite-bath statistics. We apply them to \eqref{eq:hchain}, not to the large-detuning modification.
+
+\subsection{A purely dissipative completion and full energy balance}
+Let $H_g$ be the charge-zero block on the chain and all $g_i$; the charge-one block is $E\one_u$. For a loading $a\to u$ write $P=\op a a$, $D=e^{-\beta H_g}$, bare rate $\Gamma$ and reverse multiplier $r_\alpha=e^{-\beta(\mu_\alpha-E)}$. Use
+\begin{equation}\label{eq:lyap}
+ \tfrac12\{D,M\}=\Gamma P,\qquad M=2\Gamma\int_0^\infty e^{-tD}P e^{-tD}\dd t\succeq0.
+\end{equation}
+The loading contributes gain $\tr(M\rho)\op u u$ and loss $-\{M,\rho\}/2$; keep the reverse jump $\sqrt{\Gamma r_\alpha}\op a u$. Differentiating the integrand proves the equation. The positive spectral decomposition of $M$ supplies ordinary GKLS jumps of charge $+1$. In the actual energy basis
+\[
+ M_{ij}=\frac{2\Gamma P_{ij}}{e^{-\beta E_i}+e^{-\beta E_j}}
+ =\Gamma P_{ij}e^{\beta(E_i+E_j)/2}\sech\!\left(\frac{\beta(E_i-E_j)}2\right).
+\]
+The diagonal rates have precisely the thermal ratio for the true energy difference; cross-frequency terms remain. This is a positive kernel, not the arithmetic averaging of inverse thermal factors. On the unnormalized bath state $D\oplus r_\alpha^{-1}\one_u$, reverse injection $\Gamma P$ cancels the loading loss by \eqref{eq:lyap}. Trace balance cancels the other block. No added Hamiltonian is needed for bath stationarity. This construction need not have Kraus-by-Kraus adjoint pairing.
+
+Let $\cB_\alpha$ denote a whole bath generator, $J_\alpha^E=\tr H\cB_\alpha(\rho)$, $I_\alpha=\tr N\cB_\alpha(\rho)$, both positive into the system. With $S(\rho)=-\tr\rho\log\rho$ Spohn's entropy-production inequality reads
+\begin{equation}\label{eq:spohn}
+ -\sum_\alpha\tr\big[\cB_\alpha(\rho)(\log\rho-\log\sigma_\alpha)\big]
+ =\dot S-\sum_\alpha\beta(J_\alpha^E-\mu_\alpha I_\alpha)\ge0 .
+\end{equation}
+For completeness, the contraction argument behind this inequality is short. For a trace-preserving completely positive map $\Phi$, set $\rho'=\Phi\rho$, $\sigma'=\Phi\sigma$ and on Hilbert--Schmidt space $\Delta X=\sigma X\rho^{-1}$, with $\Delta'$ defined likewise. Let $U(X\sqrt{\rho'})=\Phi^*(X)\sqrt\rho$. The unital Schwarz inequality $\Phi^*(X)^\dagger\Phi^*(X)\le\Phi^*(X^\dagger X)$ follows by applying complete positivity to the Gram matrix of $(\one,X)$. It gives $U^*U\le1$ and, applied to $X^\dagger$, $U^*\Delta U\le\Delta'$. Also $U\sqrt{\rho'}=\sqrt\rho$ and $U^*\sqrt\rho=\sqrt{\rho'}$. For $t>0$ the variational formula for $\langle v,B^{-1}v\rangle$ is the supremum of $2\Rea\langle v,y\rangle-\langle y,By\rangle$. Restricting the input supremum to $y=Uz$ yields
+\[
+ \langle\sqrt\rho,(\Delta+t)^{-1}\sqrt\rho\rangle\ge
+ \langle\sqrt{\rho'},(\Delta'+t)^{-1}\sqrt{\rho'}\rangle .
+\]
+Subtract $1/(1+t)$ and integrate to obtain contraction of $-\langle\sqrt\rho,\log\Delta\sqrt\rho\rangle=\tr\rho(\log\rho-\log\sigma)$. This proof uses faithful states, sufficient here; limits give the support version. Differentiate for $\Phi=e^{t\cB_\alpha}$ at zero with $\sigma=\sigma_\alpha$ and sum. The free commutator does not change entropy.
+
+For either completion, $\sum J_\alpha^E=\dd\langle H\rangle/\dd t$ and $\sum I_\alpha=\dd\langle N\rangle/\dd t$. The mark counts the charge of each gain, so $I=I_L$ at stationarity and \eqref{eq:spohn} gives \emph{exactly} $\Sigma_{\rm ss}=AI$. Total energy cancellation is not a license to replace $H$ by $H_0$ in individual bath currents.
+
+\subsection{A KMS-symmetric completion}
+Choose instead $R=\sigma_\alpha^{1/2}$, ignoring overall scalar normalization. Keep $L=\sqrt\Gamma\op u a$ and set $J=RL^\dagger R^{-1}=\sqrt{\Gamma r_\alpha}\,e^{-\beta H_g/2}\op a u$. For a bath put $M_0=\sum(L^\dagger L+J^\dagger J)$. In an eigenbasis of $R$ define
+\begin{equation}\label{eq:kms}
+ G_{ij}=\frac{\ii(R_j-R_i)}{2(R_j+R_i)}(M_0)_{ij},\qquad
+ \cB_\alpha=-\ii[G,\cdot]+\sum\big(\cD[L]+\cD[J]\big),
+\end{equation}
+where $\cD[L]$ denotes the individual Lindblad dissipator. The Hermitian $G$ preserves charge. With $B=-M_0/2-\ii G$ one has $B_{ij}=-R_i(M_0)_{ij}/(R_i+R_j)$ and $BR=RB^\dagger$. The transformation $L\mapsto RL^\dagger R^{-1}$ interchanges the two gains, while this last identity interchanges the left and right multiplication terms. Thus $\cB_\alpha(RXR)=R\cB_\alpha^*(X)R$. The Heisenberg generator is self-adjoint in the Kubo--Martin--Schwinger (KMS) product $\tr(R X^\dagger R Y)$ and the bath preserves $\sigma_\alpha$. This is not time-translation covariance. In this convention the bath rotation belongs in $J_\alpha^E$ in \eqref{eq:spohn}; it is not an external work source. If bath rotations are forbidden, \eqref{eq:lyap} is the appropriate construction.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\node[box,text width=2.6cm] (in) at (0,0) {Bare contact\\$\Gamma,\ h,\ \beta$\\full $H_g$};
+\node[box,text width=4.25cm,draw=sea,fill=pale] (up) at (5.15,1.04) {Positive loading kernel\\$\{D,M\}=2\Gamma P$};
+\node[box,text width=4.25cm,draw=rust,fill=rust!5] (dn) at (5.15,-1.04) {KMS partner and rotation\\$J=RL^\dagger R^{-1},\ G$};
+\node[box,text width=3.1cm] (out) at (10.8,0) {Slow absorption\\$k=\dfrac{4h^2}{\Gamma}(1+\chi^2)$\\[3pt]$\Sigma_{\rm ss}=AI$};
+\draw[arrow] (in.east)--(up.west);\draw[arrow] (in.east)--(dn.west);
+\draw[arrow] (up.east)--(out.north west);\draw[arrow] (dn.east)--(out.south west);
+\node[sea] at (9,1.58) {$\chi=\beta\Gamma/4$};\node[rust] at (9,-1.58) {$\chi=\beta\Gamma/8$};
+\end{tikzpicture}
+\caption{Two global bath constructions. The upper branch also induces a static level shift that must be compensated in the actual Hamiltonian. After calibration they have the same tilted slow dynamics, not the same microscopic generator.}\label{fig:bath}
+\end{figure}
+
+\subsection{Small splittings: a regular perturbation estimate}
+First take $H_c=\eta H_1$ and multiply physical dissipative rates by $\eta$ as well. Write $x=\beta\eta\norm{H_1}\le1/2$. Work on the zero charge-difference sector in slow time. Let $L_0$ be the local generator after division by $\eta$ and $E_j$ the differences between the completed and local generators' $j$th field derivatives at zero. Use the matrix operator norm and the induced trace norm for superoperators.
+
+In the uncompleted local model the log rate ratio at a mixed contact differs from the actual energy value by at most $x$ (or $2x$ for two split ends). The true Gibbs state lies between $e^{\pm2x}$ times the reference state by commutation with $H_0$ and normalization. Their trace-norm difference is at most $e^{2x}-1$. Thus the local stationarity defect on $\sigma_\alpha$ is bounded by $\norm{\cD_\alpha^0}_{1\to1}(e^{2x}-1)$, and the dimensionless per-bath energy-rate error from ignoring $H_c$ at any state by $x\norm{\cD_\alpha^0(\rho)}_1$. This is not a detailed-balance claim about the joint nonequilibrium state.
+
+For \eqref{eq:lyap}, subtract the equation at $D=\one$ and apply the integral inverse, of norm at most $e^x$ for the half-anticommutator. Thus $\norm{M-\Gamma P}\le\Gamma e^x(e^x-1)$. Gain and loss cost at most this much each. For \eqref{eq:kms}, $\norm{J-J^0}\le\sqrt{\Gamma r_\alpha}(e^{x/2}-1)$, giving a dissipator difference at most $2\Gamma r_\alpha(e^x-1)$ by adding and subtracting the mixed products. The only nontrivial rotation is on the zero-particle block. There $|(R_j-R_i)/(R_j+R_i)|\le x/2$, so $2\norm G\le(x/2)\norm{\sum\Gamma P}_F\le(x/2)\sum\Gamma$. With marks $0,\pm1$, these estimates give
+\[
+ \norm{E_j}_{1\to1}\le e_*:=8x\sum_{\rm contacts}\Gamma(1+r_\alpha),\qquad j=0,1,2 .
+\]
+Both completed Gibbs residuals are zero, not merely small.
+
+Let $R_0$ invert $L_0$ on the trace-zero space, $b_0=\norm{R_0}_{1\to1}$ and $j_0=\norm{L'_0}_{1\to1}$, where prime denotes the tilt derivative. The completed stationary state and physical rates satisfy
+\begin{equation}\label{eq:regular}
+\begin{aligned}
+ \norm{\rho_\eta-\rho_0}_1&\le b_0e_*,& |I_\eta-\eta I_0|&\le\eta(1+j_0 b_0)e_*,\\
+ |\Sigma_\eta-\eta\Sigma_0|&=A|I_\eta-\eta I_0| .&&
+\end{aligned}
+\end{equation}
+Indeed $\rho_\eta-\rho_0=-R_0 E_0\rho_\eta$, and tracing the first derivative and using \eqref{eq:spohn} gives the rest. For $b_0e_*<1$ the inverse norm is at most $b'=b_0/(1-b_0e_*)$, its change at most $b_0 b'e_*$. For the trace-zero eigenvector derivative $h$ in \eqref{eq:drazin}, subtract its two equations in slow time. With $m_1=j_0+e_*$ this gives
+\[
+ \norm{h_\eta}_1\le2b'm_1,\qquad
+ \norm{h_\eta-h_0}_1\le2m_1 b_0 b'e_*+b_0(2+3j_0 b_0)e_* .
+\]
+Here the changed right side is bounded by $(2+3j_0b_0)e_*$ using \eqref{eq:regular}. The second derivative formula now gives $V_\eta/\eta=V_0+O_d(x)$, so $Q_\eta=Q_0+O_d(x)$ when $I_0>0$. The constants depend on total rates, inverse gap data and current. One may choose $\eta$ for each finite witness to keep the cost error below $d^{-2}$; no uniform-in-dimension continuity is asserted.
+
+\subsection{Fixed bare bath rates: the singular limit}\label{sec:zeno}
+Keep $\gamma$ fixed and write $H_g=\delta C+\delta^2 H_s$ with $C=\sum h_j(\op j{a_j}+\op{a_j}j)$, $H_s$ supported on the slow chain. Only the outer fast sites are dressed. At fixed size the constructions are analytic, since the linear equations defining $M$ and $-\ii G$ have invertible sums of positive left and right multiplications. The fast kernel is unchanged, and the first-order slow--slow block vanishes. We compute \eqref{eq:schur} one end at a time, suppressing $j$ in $h,\Gamma$ and writing $P_a$ for its fast projection. The numerical factors differ for the two completions.
+
+\head{Pure dissipator}Expand $D=\one-\delta\beta C+\delta^2(\beta^2 C^2/2-\beta H_s)+O_n(\delta^3)$. Solving \eqref{eq:lyap} by powers and using $H_sP_a=0$ gives
+\[
+ M/\Gamma=P_a+\delta(\beta/2)\{C,P_a\}+\delta^2(\beta^2/2)C P_a C+O_n(\delta^3).
+\]
+The two first-order slow--fast entries of the no-jump amplitude generator $-\ii H_g-\sum M/2$ are equal to $a=-\ii h-\Gamma\beta h/4$. The direct second-order diagonal loss amplitude is $-\Gamma\beta^2h^2/4$. Solving the fast coherence equation of width $\Gamma/2$ gives the column $(2/\Gamma)(a p_j\one+\bar a X)\ket j$. Its return gives injection $4|a|^2p_jP_j/\Gamma$ and the total slow amplitude coefficient
+\begin{equation}\label{eq:purerate}
+ -\frac{\Gamma\beta^2h^2}{4}+\frac{2a^2}{\Gamma}=-\frac{k}{2}+\ii\beta h^2,
+ \qquad k=\frac{4|a|^2}{\Gamma}=\frac{4h^2}{\Gamma}\left[1+\left(\frac{\beta\Gamma}{4}\right)^2\right].
+\end{equation}
+Choose $H_s=H_J+\sum_j\beta h_j^2P_j$ to cancel the shift. This static term is part of the actual $H$ used in both the rates and energy balance. Choose $h_s,h_e$ to obtain $k_s=b,k_e=\kappa$.
+
+\head{KMS completion}In the site basis $B_g=-\ii G$ solves $RB_g+B_gR=[M_0,R]/2$. Using $R=\one-\delta\beta C/2+O_n(\delta^2)$ on the zero-charge block gives $(B_g)_{ja}=\delta\Gamma\beta h/8+O_n(\delta^2)$. There is no second-order rotation within the slow space: $H_sP_a=0$ and the two-hop return on each end is diagonal, while $B_g$ is real skew. Here $a=-\ii h+\Gamma\beta h/8$ and the reverse amplitude is $-\bar a$. The reverse gain is also dressed: $e^{-\beta H_g/2}\ket{a_j}$ has slow component $-\delta\beta h\ket j/2+O_n(\delta^2)$. At leading fast equilibrium the reverse flux is $\Gamma p_j$ with the appropriate tilt. Consequently the coherence column is $(2/\Gamma)[(a-\Gamma\beta h/2)p_j\one-aX]\ket j$. Slow loss amplitude is $-2|a|^2/\Gamma$. Adding the direct second-order return gain to the coherence contribution gives
+\begin{equation}\label{eq:kmsrate}
+ \frac4\Gamma\Rea[\bar a(a-\Gamma\beta h/2)]+\frac{\Gamma\beta^2h^2}{4}
+ =\frac{4|a|^2}{\Gamma}=\frac{4h^2}{\Gamma}\left[1+\left(\frac{\beta\Gamma}{8}\right)^2\right].
+\end{equation}
+Here $H_s=H_J$, with $h_j$ calibrated by \eqref{eq:kmsrate}.
+
+\head{Why the tilted mass is still correct}Write the field as $v$ to distinguish it from an intermediate state $u$. If the loading mark is $w$, then $l(u)+w=l(a_j)$. A reverse injection carries $e^{-v l(u)}e^{-vw}=e^{-v l(a_j)}$, exactly the factor in $p_j$. Projection back to fast mass multiplies terms at $a_j$ by $e^{v l(a_j)}$, and a loading gain at $u$ by $e^{v(w+l(u))}$, the same factor. Thus ordinary trace preservation at each end gives the second line of \eqref{eq:effective} also at nonzero field, including the direct second-order gains. No energy mark is being inferred from a mixed jump.
+
+For each completion the full fast complement, including charge coherences, stays separated at fixed size. The effective zero is simple and its stationary matrix is faithful on the chain with strictly positive fast mass. The perturbed state is its lift by $p\pi$ plus $O_n(\delta)$, so it is faithful and unique for sufficiently small positive $\delta$. Equations~\eqref{eq:schur}--\eqref{eq:derivs} give
+\[
+ I_\delta=\delta^2 K I_Y+O_n(\delta^3),\qquad V_\delta=\delta^2 K^2 V_Y+O_n(\delta^3),\qquad \Sigma_{\rm ss}=AI_\delta .
+\]
+In particular $\Sigma_{\rm ss}/\delta^2$ has the corresponding first-order error. Taking $\delta_n$ small enough that $\norm{H_g}<1/n$ and the cost error is below $n^{-2}$ proves \eqref{eq:chain} for both extensions at fixed bare rates. The state or noise need not be close to the \emph{uncalibrated} local answer: small changes in the generator affect the leading slow rates. If the limiting generator instead already had a unique simple stationary root, positive current and actual-frequency pairing, ordinary continuity would give limiting cost at least two.
+
+\subsection{What a microscopic interpretation would require}
+A conditional weak-coupling interpretation uses $H_S=H_0+\lambda^2H_1$, $[H_0,H_1]=0$, and interaction $\lambda\sum_i S_i\otimes B_i$. Suppose a clustered weak-coupling limit holds for independent equilibrium baths with mixing, integrable correlations, KMS spectra, zero cross spectra between contacts and the stated rates at the cluster centers. Include or statically compensate the Lamb shifts. On time $\lambda^2 t$, phases of distinct centers separate, whereas splittings of order $\lambda^2$ within a cluster remain finite. The corresponding clustered equation retains $-\ii[H_1,\cdot]$ and the local pairings, as in the near-degenerate framework of \cite{unified}. With $\eta=\lambda^2$, the regular estimate above makes the physical generator correction $O_d(\lambda^4)$. Second-order weak coupling cannot uniquely specify such a correction.
+
+Finite slow-time convergence does not justify a steady pole or its two field derivatives for an infinite bath at fixed nonzero coupling. Nor does bathwise stationarity imply a collision realization strictly conserving the actual bare total energy. If the collision unitary commutes with total free evolution and the incoming bath state is energy diagonal, commuting the joint free evolution through the unitary and tracing out the bath gives a covariant map. With actual per-frequency thermal pairing one then returns to the bound two, not the nonsecular constructions above.
+
+\section{Finite systems: exact certificates and numerical checks}\label{sec:finite}
+\subsection{Four single-vacancy witnesses}
+Use one empty state $o$ and $d-1$ one-particle sites, $E=\mu_R=0$. The chain has zero diagonal and symmetric hoppings $g$ listed from $s$ to $e$. The L rates for $o\to s$ and its reverse are $x=2^p b,b$; R connects $o$ to $e$ at unit rates both ways. Thus $A=p\log2$, with only one biased rank-one pair. Both cycle maxima are $A$. The endpoint recursion proves irreducibility. All reverse rates are positive.
+\begin{center}\small
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$d$ & $1000b$ & $p$ & $1000g$ in order ($163^{[5]}$ denotes five copies)\\\midrule
+5 &21&11& $169,224,360$\\
+7 &14&13& $133,169,191,221,350$\\
+14&7&16& $90,119,135,145,151,155,158,161,165,173,198,332$\\
+26&5&18& $83,113,131,143,150,156,158,160,161,162,163^{[5]}$,\\
+&&& $164,165,166,167,169,172,179,203,334$\\\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$d$ & $I$ & $V$ & $Q$ & Strict upper bound on $Q$\\\midrule
+5& .08721172895564&.008864501182289&.7749925936188&$4/5$\\
+7& .05181396784541&.002738640114694&.4762740586962&$12/25$\\
+14&.02026230710091&.0003474223836707&.1901578883435&$191/1000$\\
+26&.01134270698683&.0000839320232384&.0923227952561&$93/1000$\\\bottomrule
+\end{tabular}
+\end{center}
+\head{Full tilted operator}Put $B=-\cL(0)$, $M_j=\partial_u^j\cL_u|_0$, and let $l$ be the trace row. Differentiating the right eigenvector with trace fixed gives
+\begin{equation}\label{eq:drazin}
+\begin{aligned}
+ Bp_0&=0, & lp_0&=1, & I&=l M_1p_0,\\
+ Bh&=(M_1-I\one)p_0,& lh&=0, & V&=l(M_2p_0+2M_1h).
+\end{aligned}
+\end{equation}
+Rephase the chain basis by $(-\ii)^j$ to make $-\ii H$ real skew; gains and losses of site jumps are unchanged. All coefficients are now rational on the \emph{full} complex-linear space of ordered pairs, including empty--occupied coherences. Replace a diagonal row by the trace, eliminate over the rationals, and check every original row including the omitted one. The largest solve has order $676$. At $d=5$ the adjoint solve also checks the square identity and the response entering \eqref{eq:test}.
+
+\head{Independent return computation}On the occupied block let $KX=-\ii[H,X]-\{bP_s+P_e,X\}/2$, $U_i=(-K)^{-1}P_i$, $W_i=(-K)^{-1}U_i$. Integrating survival and time times survival gives the first two flight moments $\tr U_i,2\tr W_i$. Integrating the terminal flux and its first time moment gives $(U_i)_{ee},(W_i)_{ee}$; for the entrance flux use the $ss$ entries times $b$. With $R=x+1$ the independent injection wait has law $\operatorname{Exp}(R)$. The round reward $Y=\one_{\text{in }s}-\one_{\text{out }s}$ therefore satisfies
+\[
+\begin{aligned}
+ R\ell&=1+x\tr U_s+\tr U_e,& R\E\tau^2&=2(x\tr W_s+\tr W_e+\ell),\\
+ R\mu&=x(U_s)_{ee}-b(U_e)_{ss},&R\E Y^2&=x(U_s)_{ee}+b(U_e)_{ss},\\
+ R\E(Y\tau)&=x(W_s)_{ee}-b(W_e)_{ss}+\mu .&&
+\end{aligned}
+\]
+Inserting these in \eqref{eq:renewal} gives exactly the same two fractions as \eqref{eq:drazin} at each size. For the entropy factor, integrating the geometric series for $2/(1-z^2)$ to $1/3$ gives
+\[
+ 0<\log2-2\sum_{j=0}^{23}\frac{3^{-2j-1}}{2j+1}
+ \le\frac{9}{4\cdot49\cdot3^{49}} .
+\]
+Multiplying the rational upper endpoint by $pV/I$ certifies the last column without a floating-point comparison. The varying biases are essential to the interpretation: these are feasible points, not minima or a scaling fit.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[shift={(0,0)}]
+\node[ink,anchor=west] at (-.72,3.98) {\textbf{a}\quad One biased pair, varying $A$};
+\draw[arrow] (-.3,0)--(5.5,0) node[right] {$d$};\draw[arrow] (-.3,0)--(-.3,3.56) node[left] {$Q$};
+\foreach \yy/\q in {.572/{.1},1.348/{.2},2.375/{.5},3.151/1}{\draw[ink!20] (-.3,\yy)--(5.25,\yy);\node[left] at (-.3,\yy) {$\q$};}
+\foreach \x/\y/\d/\p in {0/2.866/5/11,1.009/2.320/7/13,3.089/1.292/14/16,4.946/.483/26/18}{
+ \draw[ink!50,dotted] (\x,0)--(\x,\y);\node[below] at (\x,0) {$\d$};
+ \fill[rust] (\x,\y) circle (2.2pt);\node[above right,rust,font=\scriptsize,fill=white,inner sep=1pt,xshift=2pt,yshift=2pt] at (\x,\y) {$p=\p$};}
+\end{scope}
+\begin{scope}[shift={(7.75,0)}]
+\node[ink,anchor=west] at (-.72,3.98) {\textbf{b}\quad Many contacts, fixed $A$};
+\draw[arrow] (-.22,0)--(5.54,0) node[right] {$d$};\draw[arrow] (-.22,0)--(-.22,3.56);
+\foreach \yy/\q in {3.08/1,1.84/{1/4},.6/{1/16}}{\draw[ink!20] (-.22,\yy)--(5.22,\yy);\node[left] at (-.22,\yy) {$\q$};}
+\foreach \x/\d in {0/64,1.27/128,2.54/256,3.81/512,5.08/1024}{\node[below,font=\scriptsize] at (\x,0) {$\d$};}
+\draw[sea,very thick,domain=0:4,samples=40] plot ({1.27*\x},{3.08+.62*(ln(1+\x/6)/ln(2)-4*\x/3)});
+\node[sea,align=center,fill=white] at (3.5,2.87) {$f(d)/f(64)$\\$f(d)=d^{-4/3}\log d$};
+\end{scope}
+\end{tikzpicture}
+\caption{Separate logarithmic scales for distinct statements. Left: evaluated costs of the four rational models, $A=p\log2$. Right: the normalized shape of the asymptotic rate in \eqref{eq:chain}, not a finite-size upper envelope or an extrapolation of the points on the left.}\label{fig:scaling}
+\end{figure}
+
+\subsection{A 65-state benchmark with a joint counting field}\label{sec:joint}
+This independent test uses a chiral ring. On $N$ sites let $\ket k=N^{-1/2}\sum_j e^{2\pi\ii k j/N}\ket j$ in momentum notation, with energies $v(k-(N-1)/2)/N$ for $0\le k<N$. Every site leaves at rate one. Thus survival is $e^{-t}$, and expansion of the squared transition amplitude followed by a Laplace transform gives the joint displacement--time kernel
+\begin{equation}\label{eq:kernel}
+ P_d(z)=\frac1{N^2}\sum_{k,l=0}^{N-1}
+ \frac{e^{2\pi\ii(k-l)d/N}}{1+z+\ii v(k-l)/N} .
+\end{equation}
+Here the subscript $d$ denotes a displacement modulo $N$, not Hilbert dimension. In the denominator $k-l$ is an ordinary difference, not a cyclic representative.
+
+Take $N=64$, $v=8$, plus a vacancy. Reservoir $j$ loads site $j$ at $q_j=(1+\tfrac12\sin(2\pi j/N))/(3/2)$; let $R=\sum q_j$. Use the closed window $F_j=\one_{\min(j,N-j)\le N/4}$ and $w_j=\log q_j$. For either observable $f\in\{F,w\}$, a round starting at $j$ with displacement $d$ earns $\Delta f=f_j-f_{j+d}$, with indices taken modulo $N$. For window and entropy fields $u,h$, the scaled cumulant generating function is the root $z=\lambda(u,h)$ of
+\begin{equation}\label{eq:joint}
+ R+z=\sum_{j,d}q_j P_d(z)\exp(u\Delta F+h\Delta w).
+\end{equation}
+Indeed the vacancy wait contributes the factor $1/(R+z)$ multiplying the injection rates. Since $\sum_d P_d(z)=1/(1+z)$, the right-hand derivative in $z$ at zero fields and zero frequency is $-R$. The root is simple. Exchanging injection and extraction and reversing chirality gives the field change $(u,h)\mapsto(-u,-1-h)$: $q_{j+d}e^{\Delta w}=q_j$ and the reversed kernel at $-d$ is the original one at $d$.
+
+Numerically summing all ordered mode pairs, solving \eqref{eq:joint} by Newton iteration and taking five-point field differences gives, in agreement with the direct return moments,
+\[
+\begin{aligned}
+ (I,V)&\simeq(.0185221089938,.0467757848676),\\
+ (\Sigma_{\rm ss},Q)&\simeq(.00399543272619,.544758524605),\qquad
+ \partial_u\partial_h\lambda(0,0)\simeq-.000167703792 .
+\end{aligned}
+\]
+For the moment check, weight each $\Delta f$ by $q_jP_d(0)/R$, and each $T_1\Delta f$ by $q_j[-P_d'(0)+P_d(0)/R]/R$. The round has mean $1+R^{-1}$ and second moment $2(1+R^{-1}+R^{-2})$. Apply \eqref{eq:renewal} and its polarization. The code also checks the symmetry at nonzero fields and a nonzero Laplace parameter, with an independent harmonic reconstruction from the two ordinary mode differences in \eqref{eq:harmonic}. This is a multi-terminal subset current; replacing total entropy by $I\log3$ would be incorrect.
+
+\subsection{Dynamical checks of the two singular reductions}
+The accompanying \texttt{verify.py} constructs dense complex generators on all $d^2$ matrix units at $d=5,7$, using a two-site chain with hopping $2/5$, $K=1,2$, $\gamma=2$, $\beta=1.6$, $E=0.7$ and $r=1/2$. It solves the matrix equations for the completions at finite $\delta$, not a truncated expansion. The calibrated rates are $b=1/3$, $\kappa=7/5$. It checks \eqref{eq:drazin} against nonzero-field eigenpairs at $\pm0.003$ and compares $(I,V)/\delta^2$ with an independent rational solve of \eqref{eq:effective} with the mark $K$. The following are observed relative errors at $\delta=0.01$ after four halvings from $0.16$:
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$d$ & Bath & $I/\delta^2$ error & $V/\delta^2$ error & Limiting pair (rounded)\\\midrule
+5 & Pure & $4.14\cdot10^{-6}$ & $3.14\cdot10^{-6}$ & $(.02036857,.05926824)$\\
+5 & KMS & $1.14\cdot10^{-6}$ & $1.64\cdot10^{-6}$ & $(.02036857,.05926824)$\\
+7 & Pure & $1.10\cdot10^{-5}$ & $1.80\cdot10^{-5}$ & $(.05517241,.16943116)$\\
+7 & KMS & $3.85\cdot10^{-6}$ & $1.03\cdot10^{-5}$ & $(.05517241,.16943116)$\\\bottomrule
+\end{tabular}
+\end{center}
+Each bath is applied separately to its full Gibbs state. The code computes $\sum J_\alpha^E$ using the entire generator of each bath and evaluates the left side of \eqref{eq:spohn} by matrix logarithms, independently of the counting derivative. Absolute stationarity, energy and entropy-balance residuals are below $2\cdot10^{-12}$ on this grid.
+
+For \eqref{eq:bridge} use the local seven-state model with outer couplings $1/4,1/2$ and replace $J=1/10$ by $l=1/4,m=-2/5$ through $g_1$. The exact unbridged solve, retaining the $g_1$ population, gives $(I,V)\simeq(.01416937768,.04324492294)$. For $D=32,128,512,2048,8192$ the two relative errors multiplied by $D$ evolve from $(.613,.413)$ to $(.769,.533)$. These are numerical tests of the inverse-detuning law, not substitutes for the analytic proof.
+
+\section{A cyclic family with a finite contact alphabet}\label{sec:cyclic}
+This independent upper bound uses the chiral propagation of \eqref{eq:kernel}. Its exponent is weaker than that of the real chain, but it admits explicit dimension certificates by scalar arithmetic alone. Here ``finite alphabet'' means a finite set of contact rates at each size, not rates bounded independently of size. Replacing phase fluctuations by a worst-case mixing time would give a substantially poorer result.
+
+\subsection{Exact rounds and wrap probabilities}
+Let $N=Km$ with $K,m\ge2$. There are states $g_j,b_j$ for $0\le j<N$ and $u_j$ for $m\le j<N$, so $d=3N-m$. The $g$'s are empty, the $b,u$ states carry one particle. The $b$ ring has the Hamiltonian of \eqref{eq:kernel}. On R take $g_j\leftrightarrow b_j$ at unit rates. For $j\ge m$, L loads $g_j\to u_j$ at $2c$ and unloads at $2cr$; R connects $u_j\leftrightarrow g_{j-m}$ at $2cr$ both ways, with $c\ge1$, $r=e^{-A}$. Count net L loading. The site jumps and the connected chiral Hamiltonian have no common nontrivial reducing projection: the jumps isolate the site projectors and the Fourier transform of the linear energy ramp has nonzero off-diagonal coefficients.
+
+A round goes from one exit from the ring to the next. Write its initial index as $j=mn+p$, layer $0\le n<K$, phase $0\le p<m$, and $X=(n,p)$. Run the clock only while in the $g$ states. Each attempt through $u$ ends at either neighbor with probability $1/2$ and a return to the starting site is allowed. Thus the layer moves down at rate $c$, up at $cr$, with reflecting ends, and an independent rate-one clock kills the process by injecting into the ring. Write $B_0$ for the row generator at $c=1$. Integrating to exponential killing gives the kernel for the injection layer $\tilde n$:
+\begin{equation}\label{eq:layers}
+ C=(1-cB_0)^{-1},\quad \Pi=\one\pi,\quad \pi_n=\frac{(1-r)r^n}{1-r^K},\qquad
+ \norm{C-\Pi}_\infty\le\epsilon:=\frac{2K}{c(1-r)} .
+\end{equation}
+Here $\norm\cdot_\infty$ is maximum absolute row sum. Couple all initial layers by the same two Poisson clocks, suppressing forbidden moves. Order is preserved and all paths have met when the top path first reaches zero. Until then its drift is at most $-c(1-r)$, so stopping the drift identity at that hit or a time cutoff bounds the mean hit time by $K/[c(1-r)]$. The probability of killing before then is at most that mean. Couple to a stationary start and double this probability for the row-sum bound. The geometric stationary law follows by detailed balance.
+
+Put $F_*=(1+r)/(2r)$, $f_0(n)=(\one_{n\ge1}+r\one_{n<K-1})/(2r)$. Each attempted visit to $u$ adds an independent $\operatorname{Exp}(4cr)$ dwell. Integrating its mean against the attempt intensity in ground time gives
+\[
+ \E[\tau\mid X]=2+(Cf_0)(n),\qquad \ell=\E\tau\ge2,\qquad \E\tau^2\le21F_*^2 .
+\]
+Indeed, conditional on ground time $T\sim\operatorname{Exp}(1)$ the attempts are dominated by a Poisson count of mean $2c(1+r)T$ with independent dwells. Averaging the compound second moment gives at most $2F_*^2+F_* /(2cr)\le3F_*^2$. Ground time and ring time have second moment two each, so the square of their sum with the dwells is bounded in expectation by $3(4+3F_*^2)\le21F_*^2$. These finite-state return times have exponential tails.
+
+The net left reward is $Y=n-\tilde n$. Let $D$ be the signed shortest representative of the ring displacement (negative at an even tie), and $j'$ the next exit index. Then
+\begin{equation}\label{eq:wrap}
+ W=\left\lfloor\frac{m\tilde n+p+D}{N}\right\rfloor,\qquad
+ Z=Y+(j'-j)/m=D/m-KW,\qquad W\in\{-1,0,1\}.
+\end{equation}
+The endpoint term telescopes and is bounded at each fixed size. The next phase is $p+D\bmod m$. The flight law is independent of the entry site, with positive probability for every displacement by integration of the nonzero transition amplitudes. The finite round chain is irreducible, and its stationary phase marginal is uniform, without assuming independence from the layer.
+
+\head{Displacement harmonics}Summing \eqref{eq:kernel} at $z=0$ against $e^{2\pi\ii lD/N}$ selects $k-l'$ congruent to $-l$ for the two mode indices $k,l'$. There are $N-l$ ordinary differences $-l$ and $l$ differences $N-l$, hence for $x=l/N$,
+\begin{equation}\label{eq:harmonic}
+ T_l=\E e^{2\pi\ii lD/N}=\frac{1-x}{1-\ii vx}+\frac{x}{1+\ii v(1-x)},\qquad 0\le l<N .
+\end{equation}
+Set $B=\Ima T_1$, $D_2=(v^2+N)/8$. From $1-\cos(2\pi D/N)\ge8D^2/N^2$, $1-\Rea T_1\le(v/N)^2+1/N$ and $|z-\sin z|\le z^2/2$ we get
+\[
+ \E D^2\le D_2,\qquad \big|\E D-NB/(2\pi)\big|\le\pi D_2/N .
+\]
+
+\head{Separating the long positive tail}At flight time $t$ the peak is $y=vt/(2\pi)$. The conditional probability at displacement $d'$ is the squared modulus of a finite geometric sum divided by $N^2$, namely $\sin^2(\pi(d'-y))/[N^2\sin^2(\pi(d'-y)/N)]$ with removable values taken by continuity. At nonzero circular distance $a$ from the peak this is at most $1/(4a^2)$ by the chord bound for sine. If $y\le m/2$ and $|d'|=q\ge m$, then $a\ge q/2$. If $y\le N/4$, every negative displacement $-q$ likewise has $a\ge q/2$. Summing and using the exponential flight tail yields
+\[
+ \Prob(|D|\ge m)\le4/m+e^{-\pi m/v},\qquad
+ \E(-D)_+\le1+\log N+Ne^{-\pi N/(2v)} .
+\]
+Assume $3m/v\ge\log N$. Positive wrap for $0\le D<m$ requires injection from the top layer, with probability at most $r^{K-1}+\epsilon$ from every start by \eqref{eq:layers}. Negative wrap requires $D<-p$, whose probability averaged over uniform phase is at most $\E(-D)_+/m$. Since both exponential probabilities above are at most $1/N$, we obtain, with $\norm f_*^2=m^{-1}\sum_p\max_n|f(n,p)|^2$,
+\begin{equation}\label{eq:tail}
+ w=r^{K-1}+\epsilon+\frac{7+\log N}{m},\qquad
+ \E W^2\le w,\qquad \norm{\E(W\mid X)}_*\le\sqrt w .
+\end{equation}
+The same calculation bounds the phase average of the \emph{maximum over initial layers} of $\E(W^2\mid X)$, which justifies the last assertion by Jensen. Since $|W|=W^2$,
+\[
+ \mu_-:=\frac{NB}{2\pi m}-\frac{\pi D_2}{mN}-Kw\le \mu:=\E Z
+ \le\mu_+:=\frac{\sqrt{D_2}}m+Kw .
+\]
+
+\subsection{The energy of a phase increment}
+Write $P=CT$ for the round transition on functions, where $T$ averages translation by $D$ modulo $N$. Each translation permutes phases and the layers in each fiber, so $T$ contracts $\norm{\cdot}_*$. The same holds for $C,\Pi$. Suppose $\epsilon<1$, $\mu_->0$. Let $I=\mu/\ell$, $h(X)=\E(Z-I\tau\mid X)$. Its stationary mean is zero. The displacement has constant conditional mean; the time mean differs from $2+\pi f_0$ by at most $F_*\epsilon$. Subtract stationary means in these terms and use \eqref{eq:tail}, $I\le\mu_+/2$, to get
+\[
+ \norm h_*\le H_*:=2K\sqrt w+\mu_+F_*\epsilon .
+\]
+Solve $(1-P)f=h$ and decompose $f=z+f_s$ with $\Pi z=0$ and $f_s=\Pi f$ a phase function. Since $\Pi C=\Pi$ and the phase subspace is invariant,
+\[
+\begin{aligned}
+ z&=(1-\Pi)h+(C-\Pi)Tz,& \norm z_*&\le Z_*:=2H_* /(1-\epsilon),\\
+ (1-P_0)f_s&=u:=\Pi h+\Pi Tz,& \norm u_*&\le H_*+Z_* .
+\end{aligned}
+\]
+Here $P_0$ is the phase transition. The right side $u=h-(1-P)z$ has uniform phase mean zero by stationarity. Its nonconstant modes see eigenvalues $T_{Kl}$. Combining the two fractions of \eqref{eq:harmonic} for $x=l/m$, $1\le l<m$, gives
+\begin{equation}\label{eq:phase}
+ \frac1{1-T_{Kl}}=1+\frac{1+\ii v(1-2x)}{v^2 x(1-x)},\qquad
+ \frac{1-|T_{Kl}|^2}{|1-T_{Kl}|^2}=1+\frac{2}{v^2x(1-x)} .
+\end{equation}
+The second expression is $2\Rea(1-T_{Kl})^{-1}-1$, not the squared modulus of the inverse. It applies to the \emph{conditionally centered} increment: the raw two-point increment would cost one more. Indeed the bracket of \eqref{eq:renewal} equals
+\[
+ (Z-I\tau-h(X))+(z(X')-Pz(X))+(f_s(p')-P_0 f_s(p)).
+\]
+The middle term has stationary $L^2$ norm at most $Z_*$ by conditional variance and the uniform phase marginal. The last term has squared norm $\norm{f_s}_2^2-\norm{P_0 f_s}_2^2$ in uniform phase measure. Parseval and \eqref{eq:phase} bound its norm by $\sqrt{1+2m^2/[v^2(m-1)]}(H_*+Z_*)$. Bound the first term by the uncentered norm using \eqref{eq:wrap} and the time second moment. Minkowski's inequality, allowing slack $2Z_*$ in the middle, proves the finite bound
+\begin{equation}\label{eq:coarse}
+\begin{aligned}
+ V\ell&\le\left[\frac{\sqrt{D_2}}m+K\sqrt w+\frac{\sqrt{21}}2F_*\mu_+
+ +2Z_*+\sqrt{1+\frac{2m^2}{v^2(m-1)}}(H_*+Z_*)\right]^2,\\
+ Q&\le A\,(V\ell)/\mu_- .
+\end{aligned}
+\end{equation}
+
+\subsection{Dimension dependence}
+Fix $0<r<1$, take $m\to\infty$, $K=1+\lceil\log(m)/A\rceil$, $c=Km^2$, $v\asymp K\sqrt{m\log m}$. The tail condition holds eventually. We have $w=O_A(\log m/m)$, $NB/v\to1$ by \eqref{eq:harmonic}, $D_2/(Nv)=o(1)$ and $Kw=o(v/m)$. Thus $\mu_-=\Omega(v/m)$ and the bracket in \eqref{eq:coarse} is $O_A(v/m)$: in particular $K\sqrt w=O_A(v/m)$ and the phase multiplier stays bounded. As $d=(3K-1)m$,
+\begin{equation}\label{eq:cyclic}
+ \boxed{Q=O_A(\log^2 d/\sqrt d).}
+\end{equation}
+Alternatively $m=K^6$, $v\asymp K^4\sqrt{\log K}$ and $c=K^{13}$ give $w=O_A(\log K/K^6)$, $Q=O_A(K^{-2}\sqrt{\log K})$ at $d\sim3K^7$ by the same estimates. Neither exponent is claimed optimal.
+
+\subsection{A tighter certificate by retaining the common drift}
+Assume also $K\ge4$, $0<v\le N$. Write $S$ for the entire time before ring entry and $t$ for the independent exponential flight time. Put
+\[
+ a_0=1+\pi f_0=1+\frac{1-r^{K-1}}{1-r^K},\qquad s_\pm=a_0\pm F_*\epsilon,\qquad s_*=s_++1/(4cr).
+\]
+From any $g$ the mean of $S$ lies in $[s_-,s_+]$ by \eqref{eq:layers}; from any $u$ the remaining mean is at most $s_*$. The Markov property gives $\E S^2=2\E\int_0^S(S-t')\dd t'\le2s_*\E S$, so $\operatorname{sd}(S)\le s_*$ by completing the square.
+
+Improve $w$ to $w'=r^{K-1}\sqrt{D_2}/m+\epsilon+(7+\log N)/m$. Indeed a small positive wrap requires both top injection and $p+D\ge m$. Bound the top probability for each start before averaging phase; this gains a factor at most $\E D_+/m$ on $r^{K-1}$. Also
+\[
+ \norm{\E(W\mid X)}_*\le u_*:=r^{K-1}+\epsilon+6/m+\sqrt{3/m} .
+\]
+For the latter inequality keep the top probability unweighted, use $4/m+1/N$ for the long tail, and for $p\ge1$ sum the negative point bounds to obtain $\Prob(D<-p)\le1/p+1/N$. At $p=0$ use one; $1+\sum_{p\ge1}p^{-2}\le3$ proves the norm estimate.
+
+For $y=vt/(2\pi)\le N/4$, $|D-y|$ is at most three times the circular distance. The geometric-sum bound gives a contribution at most $9N/4$ to $\E(D-y)^2$. On the complementary event, memorylessness bounds the contribution by
+\[
+ e^{-\pi N/(2v)}\left[(3N/4)^2+2(3N/4)v/(2\pi)+2(v/(2\pi))^2\right]\le2,
+\]
+since the exponential is at most $N^{-2}$ by $K\ge4$ and $3m/v\ge\log N$. Hence $\E(D-y)^2\le3N$.
+
+Recompute $\mu_-$ with $w'$ and define
+\[
+ \mu'_+=\frac{NB}{2\pi m}+\frac{\pi D_2}{mN}+Kw',\qquad
+ I_-=\frac{\mu_-}{1+s_+},\quad I_+=\frac{\mu'_+}{1+s_-},\quad b_v=\frac{v}{2\pi m} .
+\]
+In this subsection $I_-$ denotes an interval endpoint, not the opposite-Hamiltonian current. Require $1+s_->0$ and $0<I_-\le I_+<b_v$, checked below. The sine estimate and time bounds give $I_-\le I\le I_+$. Write
+\[
+ Z-I\tau=(b_v-I)t-IS+(D-y)/m-KW .
+\]
+Centering conditionally cannot cost more than centering unconditionally. Since $t,S$ are independent, the first two terms can be centered together in quadrature. Thus the first centered increment in Section~\ref{sec:cyclic} has norm bounded by
+\[
+ L_*=\sqrt{(b_v-I_-)^2+I_+^2s_*^2}+\sqrt{3N}/m+K\sqrt{w'}.
+\]
+The conditional wrap mean is $C$ applied to a function of injection layer and phase bounded by one. The variable part of the time mean is $Cf_0$. Hence $\norm{(1-\Pi)h}_*\le\epsilon(K+I_+F_*)$ and $\norm z_*\le z_*:=\epsilon(K+I_+F_*)/(1-\epsilon)$. In the phase equation, uniform centering is an orthogonal projection. After removing constants, only the wrap term survives in $\Pi h$, with norm at most $K u_*$. Using the actual bound $z_*$ for the middle centered increment now proves
+\begin{equation}\label{eq:fine}
+ Q\le\frac{A}{\mu_-}\left[L_*+z_*+\sqrt{1+\frac{2m^2}{v^2(m-1)}}\,(K u_*+z_*)\right]^2 .
+\end{equation}
+
+\head{Rational evaluation}Let $r=1/2$, $m=2^h$, $c=Km^2$, $b_N=\lfloor\log_2 N\rfloor+1$. For \eqref{eq:coarse} choose $K=h+1$, $v=8K\lfloor\sqrt{m(8+b_N)}\rfloor$; for \eqref{eq:fine} choose $K=\lfloor h/2\rfloor+6$, $v=7K\lfloor\sqrt{m(8+b_N)}\rfloor$. Replace $\log N$ by $b_N$, bound $3<\pi<22/7$ outward and use
+\[
+ B= vx(1-x)\left[(1+v^2x^2)^{-1}-(1+v^2(1-x)^2)^{-1}\right],\qquad x=1/N .
+\]
+For positive rational $y$, $(1+\lfloor\sqrt{\lfloor 2^{240}y\rfloor}\rfloor)/2^{120}$ bounds $\sqrt y$ above. Use $A<0.7$ in \eqref{eq:coarse} and $A<0.693148$ in \eqref{eq:fine}, both certified by the series in Section~\ref{sec:finite}. In particular check $I_+<7v/(44m)$ before replacing $b_v$ by $v/(6m)$ in the difference with $I_-$. All tail, positivity and rounding checks use integers or fractions. The following are conservative upper bounds, not simulations.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$h$ &34&40&48&56&62&64&80\\\midrule
+\eqref{eq:coarse} & .774&.120&.00960&.000742&.000107&.0000562&.000000300\\\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$h$&32&40&44&46&48&62\\\midrule
+\eqref{eq:fine}&.0091609&.0007223&.0002006&.00010542&.00005533&.000000588\\\bottomrule
+\end{tabular}
+\end{center}
+In particular $d=65\cdot2^{32}=279\,172\,874\,240$ suffices for $Q\le0.0091609$, and $d=86\cdot2^{46}<2^{53}$ for $Q\le0.00010542$. The certificates remain large. The small dimensions of Section~\ref{sec:finite} concern a different family and different affinities.
+
+\section{Limitations and open problems}\label{sec:open}
+\head{Sharp constants}The spectral-cut factors $4$ and $39$ bound coverage, not optimal fluctuations. Even the exponential rate of $q_k(A)$ lies between $4/5$ and $39$ in units of $Ak$ up to sublinear corrections. Optimizing the stationary-state comparison and the two-sided delay are separate problems. The single-pair estimate and the vacancy estimate use different information and neither is claimed sharp at general bias.
+
+\head{Throughput and locality}The register stores information in the empty sector. Its effective affinity per passage is $KA$, not $A$. At fixed size $I_\delta\sim\delta^2 K I_Y$; along the diagonal sequence one can and does take the relative approximation error to zero, with $K I_Y\asymp_A(\log n)/n$ and $I_{\delta_n}\to0$. We have no comparable optimal law under simultaneous bounds on local resources, relaxation time and nonvanishing throughput. The detuned construction can use large potentials. A common time rescaling preserves $Q$, not throughput.
+
+\head{Which graph is intrinsic?}A site articulation is not a measurement. The support-port constraint controls ranks but depends on the given instruments and blocks. A third graph obtained by merging identical post-states and deleting dynamically impossible transitions might be more economical. The single-vacancy argument covers one special case, not a classification of such quotients.
+
+\par\Needspace{6\baselineskip}
+\head{Global versus microscopic thermodynamics}The two bath completions are constructive and generally chain-wide. Exact grand-canonical stationarity, KMS symmetry and covariance under the physical free Hamiltonian are distinct requirements. Deriving long-time counting statistics with uniform control of the first two counting derivatives from an explicit infinite bath at finite coupling remains open here.
+
+\begin{thebibliography}{10}
+\bibitem{barato} A. C. Barato and U. Seifert, Thermodynamic uncertainty relation for biomolecular processes, \emph{Phys. Rev. Lett.} \textbf{114}, 158101 (2015).
+\bibitem{gingrich} T. R. Gingrich, J. M. Horowitz, N. Perunov and J. L. England, Dissipation bounds all steady-state current fluctuations, \emph{Phys. Rev. Lett.} \textbf{116}, 120601 (2016).
+\bibitem{mbg} K. Macieszczak, K. Brandner and J. P. Garrahan, Unified thermodynamic uncertainty relations in linear response, \emph{Phys. Rev. Lett.} \textbf{121}, 130601 (2018).
+\bibitem{mlbf} P. Menczel, E. Loisa, K. Brandner and C. Flindt, \emph{J. Phys. A: Math. Theor.} \textbf{54}, 314002 (2021), arXiv:2104.12712.
+\bibitem{clock} F. Meier et al., Precision is not limited by the second law of thermodynamics, \emph{Nature Physics} \textbf{21}, 1147--1152 (2025), arXiv:2407.07948.
+\bibitem{ticks} F. Meier et al., Exponential gain in clock precision using quantum correlated ticks, \emph{Phys. Rev. X} \textbf{16}, 041062 (2026).
+\bibitem{bs} K. Brandner and K. Saito, \emph{Phys. Rev. Lett.} \textbf{135}, 046302 (2025), arXiv:2502.07917.
+\bibitem{unified} A. Trushechkin, Unified Gorini--Kossakowski--Lindblad--Sudarshan quantum master equation beyond the secular approximation, \emph{Phys. Rev. A} \textbf{103}, 062226 (2021).
+\end{thebibliography}
+\end{document}
