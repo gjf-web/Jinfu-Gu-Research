@@ -1,0 +1,1474 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,textwidth=6.30in,textheight=8.94in,headheight=15pt,headsep=18pt,footskip=30pt,centering]{geometry}
+\usepackage{newtxtext}
+\renewcommand{\sfdefault}{qhv}
+\usepackage[scaled=.93]{inconsolata}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxmath}
+\usepackage[final]{microtype}
+\usepackage{booktabs,array,enumitem,etoolbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\usepackage[font=small,labelfont={sf,bf},labelsep=period]{caption}
+\usepackage{fancyhdr,titlesec}
+\usepackage{xurl}
+\definecolor{ink}{HTML}{142E47}
+\definecolor{sea}{HTML}{006E70}
+\definecolor{warm}{HTML}{A6441D}
+\definecolor{slate}{HTML}{465D70}
+\definecolor{mist}{HTML}{EFF4F7}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered=true,pdfstartview=FitH,pdftitle={What survives static photon loss? Recovery, Bell readout and joint simulation in passive optics},pdfsubject={Fixed-number photonic codes and passive measurements}]{hyperref}
+\usepackage{bookmark}
+\bookmarksetup{depth=2}
+\urlstyle{same}
+\newcommand{\doiLink}[1]{\href{https://doi.org/\detokenize{#1}}{doi:\nolinkurl{#1}}}
+\newcommand{\arxivLink}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Static photon loss}
+\fancyhead[R]{\small\sffamily\color{slate}\nouppercase{\rightmark}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\renewcommand{\subsectionmark}[1]{}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\sffamily\color{ink}\Large\bfseries}{\thesection}{.65em}{}
+\titleformat{\subsection}{\sffamily\color{ink}\large\bfseries}{\thesubsection}{.65em}{}
+\titleformat{\subsubsection}{\sffamily\color{sea}\normalsize\bfseries}{}{0pt}{}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}[\enspace]
+\titlespacing*{\section}{0pt}{17pt plus 4pt minus 2pt}{8pt}
+\titlespacing*{\subsection}{0pt}{13pt plus 3pt minus 2pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{10pt plus 2pt}{4pt}
+\titlespacing*{\paragraph}{0pt}{6pt plus 2pt minus 1pt}{0pt}
+\setcounter{tocdepth}{1}\setcounter{secnumdepth}{2}
+\renewcommand{\contentsname}{Contents}
+\setlist{topsep=4pt,parsep=0pt,itemsep=2pt,leftmargin=1.7em}
+\setlength{\parindent}{1.28em}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\intextsep}{13pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{.93}\renewcommand{\bottomfraction}{.8}\renewcommand{\textfraction}{.07}
+\raggedbottom\allowdisplaybreaks[2]
+\widowpenalty=8500\clubpenalty=8500
+\newtheoremstyle{result}{7pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\prj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\id}{\mathbb{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\eg}{e_{\rm g}}
+\newcommand{\loss}{l}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\one}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\fx}[1]{\textsf{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mk}[1]{\par\smallskip\noindent\textbf{\color{ink}#1}\enspace}
+\tikzset{arr/.style={-{Stealth[length=4.5pt,width=4pt]},semithick,draw=slate},lab/.style={font=\sffamily\footnotesize,text=ink,align=center},box/.style={lab,rounded corners=2pt,line width=.65pt,inner sep=4pt,draw=slate,fill=mist}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\small\color{sea}QUANTUM INFORMATION\quad /\quad PHOTONIC CODES}\par
+\vspace{10pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{26}{29}\selectfont What survives static photon loss?\par}
+\vspace{4pt}
+\noindent{\sffamily\large\color{slate}Recovery, Bell readout and joint simulation in passive optics\par}
+\vspace{7pt}\hrule height .65pt\vspace{11pt}
+\noindent\textbf{Abstract.}
+How much quantum information survives photon loss cannot be inferred from occupation probabilities alone. We exhibit two encodings with identical occupation probabilities for every logical input, neither containing an equal-modulus word. At transmission $\eta=1/2+\delta$, one requires $\exp[\Omega(1/\delta)]$ photons even for unrestricted recovery at fixed small error. Applying one random sign per address set, common to both words, reduces the recovery cost to $\Theta(\delta^{-2})$ with high probability. Yet accurate Bell readout of two blocks of the signed code still requires exponentially many photons with high probability, even if the fixed passive interferometer, vacuum inputs and number-count decoder are chosen after the code. The proof controls the fourth moments arising from reuse of the same signs and then gives a bound uniform over optical measurements.
+
+A second distinction concerns converse arguments. At $40\%$ loss, in a three-service decomposition of the double four-port Walsh measurement on a symmetric cut, at least $0.4176$ of the mass needs quantum service but at most $0.1600$ can ignore the shared input. A reversed tritter also fails this accounting test, yet admits an exact joint measurement with both prescribed operator marginals. We give a dense cross-rail example, finite multiport bounds, and a fixed optical implementation of planar quantum memory with an explicit exponential error estimate. The memory uses general fixed-number sources. The loss threshold of fully static strict dual-rail networks remains undetermined.
+\vspace{4pt}
+\begingroup\small\tableofcontents\endgroup
+\vfill
+\noindent{\small\sffamily\color{slate}Companion calculation: \texttt{python3 -B verify.py} \quad$\cdot$\quad Standard library only.}
+\clearpage
+\section{Operational questions and loss model}\label{sec:model}
+
+A counter in an optical output mode gives an integer, not the name of the source that emitted each photon. This elementary distinction matters twice. In a code with coherent superpositions of occupied addresses, the environment may retain a superposition of the addresses that disappeared. In a multiport measurement, several patterns of missing inputs can contribute to the same count record. Disclosing a pattern in the first problem can destroy the signal of interest. Disclosing one in the second can destroy a positive decomposition of a measurement effect.
+
+The two main questions are therefore phrased at the level of channels. Can a receiver recover the input qubit, and can a passive receiver read both commuting Bell parities? Can two observers share one input to a destructive measurement, and does the answer change if they must first divide the measurement into three specified services? Sections~\ref{sec:dense}--\ref{sec:nport} separate these tasks. The remaining sections give constructions and converses for networks, then a memory experiment that fixes the meaning of a successful output. Labels such as J4 and F7 identify particular statements; numerical equation labels are reserved for the supporting constructions.
+
+\subsection{Sources, loss and control}
+A source emits a pure state of fixed total photon number in finitely many modes. Distinct resource sources are independent before use; each may entangle all its ports. A designated input boundary can instead carry an unknown encoded state entangled with a reference. An ideal source description specifies an isometry or a state, not a method for preparing it from single photons. Write $s$ for the maximum number of photons in any one source. In the \emph{strict dual-rail} model, a source of size $s_r$ has $2s_r$ modes grouped in prescribed pairs with exactly one photon per pair. Its basis $\ket{b}$ is a photon in rail $b=0,1$. In the \emph{fixed-number} model only the total is prescribed. Vacuum modes can be appended to apparatus in either model.
+
+For $D$ modes, an occupation word $\ket{n_1,\ldots,n_D}$ has $n=\sum_j n_j$ photons. It represents the normalized symmetric sum of all distinct arrangements of $n_j$ copies of the $j$th mode vector among $n$ tensor factors. These words form an orthonormal basis. Creation in mode $j$ increments $n_j$ with coefficient $\sqrt{n_j+1}$; its adjoint annihilates a photon with coefficient $\sqrt{n_j}$. This convention identifies the fixed-number space with $\operatorname{Sym}^n(\mathbb C^D)$ and fixes the normalization even for bunched outputs.
+
+Under independent, mode-independent loss an input creation operator in mode $j$ is replaced by
+\[
+ a_j^\dagger\longmapsto \sqrt\eta\,b_j^\dagger+\sqrt\eps\,c_j^\dagger,
+ \qquad \eta=1-\eps=\tfrac12+\delta,\qquad \eg=\frac{3-\sqrt5}{2}.
+\]
+The $b$ modes are received, the $c$ modes inaccessible. The map acts on every photon once, including photons used as references or to perform measurements. All unspecified inputs are vacuum. Equal transmissivity lets any passive unitary commute through loss: rotate the environment by the same matrix and take its partial trace. Hence we may instead thin each output count independently with binomial retention $\eta$. Uniform loss does not measure the original occupation pattern. A passive network rotates creation operators by a unitary, and photon-number-resolving detection (PNRD) measures the occupation basis. There is no loss-free quantum bypass.
+
+A fusion station destroys its inputs and returns only a classical record. Depth $d$ counts optical choices made within the station after seeing a partial record. Depth $h$ counts rounds of classical control of other stations in the bulk. We distinguish two contracts:
+\begin{itemize}
+\item \textbf{I:} $d=0$. Other stations, including a station measuring just one source, can select a basis from earlier records. The construction in Section~\ref{sec:construction} has $h=1$.
+\item \textbf{G:} $d=h=0$. All bulk interferometers, routing and measurement bases are predetermined. Unrestricted classical decoding after detection is allowed. Design from a known codebook is not feedback.
+\end{itemize}
+If the entire apparatus for one logical edge is regarded as a single station, the I construction has one round \emph{inside} that station. Neither notation turns it into G. Any non-Clifford injection region must be accounted for separately. ``Without ancillary photons'' refers to the measuring device, never to an exemption for photons inside a source.
+
+For an asymptotic memory, fix $\delta>0$, target local error $\xi$ and all elementary devices before increasing the outer distance $L$. Compare the resulting $s$ across values of $\delta$ only afterwards. A threshold requires reliable transmission of unknown quantum information with positive margin, not a postselected success event of nonzero probability. The near-half-loss resource bounds take $0\le\eps<1/2$ and $\delta\downarrow0$; simulation statements may also consider larger losses. All logarithms are natural. In particular
+\[
+ \log(\eta/\eps)=4\delta+O(\delta^3),\qquad
+ \eg=0.381966\ldots\ \text{ solves }\ \eta^2=\eps,\quad\text{not }\eta^2=1/2.
+\]
+We call $\eg$ the golden-ratio benchmark: the corresponding transmission is the reciprocal golden ratio $(\sqrt5-1)/2$.
+
+\paragraph{Context.} In fusion-based quantum computing (FBQC), local resources and destructive measurements replace a sequence of deterministic optical interactions. Optical fusion, tree-based loss tolerance and ballistic architectures motivate this model \cite{br,tree,ballistic,fbqc}. Encoded fusion as studied by Song, Kang, Kim and Lee \cite{song} and comparisons of loss-tolerant schemes \cite{comparison} highlight a choice: one can report erasures, use residual information in the raw record, or adapt later measurements. The respective benchmarks $1-1/\sqrt2$, $\eg$ and $1/2$ refer to different resources. In particular, a failure to prove an upper bound at the second number is not a construction above it. We do not assume the sources are stabilizer states.
+
+The subthreshold performance studied by L\"obl et al.\ \cite{lobl}, distributed lattice surgery by Burt et al.\ \cite{burt} and hybrid optical qubits by Lim et al.\ \cite{lim} pose different resource questions. Imperfect photon indistinguishability, studied by Hakem et al.\ \cite{hakem}, is an orthogonal imperfection; all interfering photons here are indistinguishable apart from the specified modes. None of these comparisons is used as a theorem in the proofs.
+
+\subsection{One record, two marginals}
+For bits $b$, the Pauli operators act by $X\ket b=\ket{1-b}$, $Z\ket b=(-1)^b\ket b$ and $Y=\ii XZ$. Write $H=(X+Z)/\sqrt2$ for the Hadamard and $\Phi=\prj{\Phi^+}$ for the projector on $(\ket{00}+\ket{11})/\sqrt2$. Products such as $XX$ on distinct qubits mean tensor products. A state is a positive matrix of trace one. A quantum channel acts linearly, preserves the trace and preserves positivity even when tensored with identity on a reference. We use isometries followed by discarding registers (partial traces), with classical random choices and conditioning, as explicit examples. A POVM (positive operator-valued measure) is a family $M_y\succeq0$ with $\sum_yM_y=I$. For a destroyed system $D$ the subnormalized state on a reference is $\tr_D[(M_y\otimes I)\rho]$; its trace is the outcome probability. Thus operator identities, not just classical laws on product inputs, allow substitution in an entangled network.
+
+On a fixed oriented cut call $A$ the input to be shared, and $B$ the input for which a second independent apparatus can be supplied. A \emph{joint simulation} of $M$ is a POVM $G_{yz}$ on $ABB'$ such that
+\begin{equation}
+ \sum_z G_{yz}=M_y^{AB}\otimes I_{B'},\qquad
+ \sum_y G_{yz}=M_z^{AB'}\otimes I_B . \tag{JS}\label{eq:js}
+\end{equation}
+Tensor factors are put in the indicated order. The definition permits arbitrary quantum operations in the proof of a converse, not in a proposed optical implementation. For disjoint crossing stations one can tensor such simulations, execute the shared interior once, copy its classical outputs and use two independent exterior apparatuses. Summing over the other copy gives the correct marginal even if different arms of each source were entangled. This works when the two records cannot induce inconsistent settings on the shared interior.
+
+\begin{lemma}[A0: two outputs]\label{lem:a0}
+If a process has two qubit outputs with the same marginal channel from one qubit, its entanglement fidelity $F_e$ is at most $3/4$. If such a simulation fails only on an input-independent component of mass $u$, then $F_e\le(3+u)/4$.
+\end{lemma}
+\begin{proof}
+For an input maximally entangled with $R$, $F_e$ is the overlap of the output and reference with $\Phi$. The projectors $\Phi_{R1}\otimes I_2$ and $\Phi_{R2}\otimes I_1$ have image bases consisting of a Bell vector times each unused basis vector. Their cross Gram matrix is $I_2/2$. The concatenated Gram matrix has eigenvalues $1\pm1/2$, so the sum of the projectors has norm $3/2$. The two overlaps sum to at most this norm. On the exceptional component use $F_e\le1$.
+\end{proof}
+At half loss split every mode equally with vacuum; after a phase correction the two marginals coincide. For greater loss attenuate further. Copies of subsequent apparatus that are independent of the unknown input give the two outputs in the lemma. This proves a half-loss ceiling without claiming attainability at the endpoint.
+
+\paragraph{A1: a useful but restricted coupling.} Suppose there are $m,n\ge1$ individually labelled photons on the two sides. Demand either disjoint survivor sets on $A$, or identical such sets and an empty $B$ in both experiments. For $0\le\eps\le1/2$ this coupling of independent-loss marginals exists exactly when
+\begin{equation}
+ \eta^m(1-\eps^n)\le\eps^m . \tag{1}\label{eq:mask}
+\end{equation}
+Full $A$ and nonempty $B$ in one experiment force empty $A$ in the other. Conversely, for a survivor mask $x$ on $A$ let $a_x=\eta^{|x|}\eps^{m-|x|}$ and let $b_y$ denote the law on $B$. Pair mass $(a_x-a_{\bar x})_+$ of $(x,0)$ with itself. It fits since $a_{\bar x}/a_x\ge(\eps/\eta)^m$ and \eqref{eq:mask} holds. The remaining mass of $x$ equals that of its complement; pair them and sample each residual conditional law on $B$. Skip null terms. At zero loss the test fails. In the identical case measure once and copy the count record. For $m=n=1$ the condition is $\eta^2\le\eps$. It is not legitimate to assign such labels by first measuring a coherent superposition of empty and occupied slots.
+
+\subsection{A finite-block scale and two binary tests}
+\paragraph{C1: symmetric mass.} For $0\le\eps\le1/2$, on the symmetric tensor space of $n$ photons, supply each factor with the flag $\sqrt\eta\ket{T}+\sqrt\eps\ket{E}$. Orthogonal number sectors give the law $P(j)=\binom nj\eta^j\eps^{n-j}$ and, conditionally, the normalized $j$-particle reduction: all choices of $j$ retained factors are equivalent by symmetry. Labelled qubits instead retain a uniformly chosen subset with positions known. Define
+\begin{equation}
+ D_n=\tfrac12\sum_j|P(j)-P(n-j)|\le\sqrt{1-(4\eta\eps)^n}\le2\delta\sqrt n . \tag{2}\label{eq:dn}
+\end{equation}
+Apply Cauchy--Schwarz to the difference and sum of square roots; their probability overlap is $(2\sqrt{\eta\eps})^n$. The last step uses Bernoulli's inequality. The symmetric weights $\min(P(j),P(n-j))$ sum to $1-D_n$. Sample them after normalization when this mass is positive and divide the tensor into $j$ and $n-j$ factors. This gives both marginals on this component. The leftover weights are nonnegative and sum to $D_n$, so A0 gives $F_e\le(3+D_n)/4$. For $\delta>0$ a whole input crossing this loss channel therefore needs $n\ge(1-4p)^2/(4\delta^2)$ to obtain $F_e\ge1-p$ for $p<1/4$. This is not yet a bound per resource source.
+
+\paragraph{Binary and Bell errors.} The four Bell projectors are $\Pi_b=(I+b_Z ZZ)(I+b_X XX)/4$, with $b=(b_Z,b_X)\in\{+1,-1\}^2$. A per-bit error $p_Z$ or $p_X$ uses a uniform Bell label, or, for a single port, equiprobable eigenstates of the indicated Pauli. For a Bell bit the equal mixture at fixed sign is the rank-two spectral projector divided by two. It equals the mixture obtained from independent one-qubit eigenstates conditioned on the product sign. Supplying the other input from a known random eigenstate, passing it through its proper loss and multiplying the reported sign by the known sign therefore gives a single-port estimator. This reduction needs no Bell diagonality. For two states $\rho,\sigma$ the optimal equiprobable error is $(1-\norm{\rho-\sigma}_1/2)/2$: diagonalize their difference and accept the positive subspace. Here $\norm{\cdot}_1,\norm{\cdot}_2,\norm{\cdot}_\infty$ are respectively the sum, Euclidean norm and maximum of the singular values. For $D=\prj u-\prj v$ on unit vectors, $\rank D\le2$, $\tr D=0$ and $\tr(D^2)=2(1-|\ip{u}{v}|^2)$, so the two possible nonzero eigenvalues are $\pm\sqrt{1-|\ip{u}{v}|^2}$. An arbitrary recovery with $F_e\ge1-p$ gives average error at most $p$ on every axis: in the maximally entangled input test the equal-outcome projector in conjugate input and output bases contains $\Phi$.
+
+\paragraph{Distances.} Trace distance is half the trace norm of a difference of states; for probability laws this is total variation $\TV(P,Q)=\tfrac12\sum_y|P_y-Q_y|$. For Hermitian $D$ we have $\norm D_1=\max_{-I\le C\le I}\tr(CD)$ by diagonalization and the choice of the sign of each eigenvalue. A channel contracts this norm: its trace adjoint takes positive operators to positive operators and identity to identity, hence preserves the interval of test operators. This also applies with a reference. More generally $|\tr(CD)|\le\norm C_\infty\norm D_1$ by expanding $D$ in singular vectors. These elementary bounds will be used for subnormalized branches without dividing by possibly small probabilities.
+
+\begin{lemma}[Complementary test]\label{lem:comp}
+Let $\psi_+,\psi_-$ be isometric outputs on receiver and environment for orthogonal $X$ words. If the receiver distinguishes the normalized sum and difference with error at most $p_Z\le1/2$, any environmental measurement has laws $P_+,P_-$ satisfying
+\[
+ \sum_y\sqrt{P_+(y)P_-(y)}\ge1-2p_Z,\qquad
+ \TV(P_+,P_-)\le2\sqrt{p_Z(1-p_Z)}.
+\]
+\end{lemma}
+\begin{proof}
+The receiver's difference of decision effects is a Hermitian contraction $C$ with $\operatorname{Re}\bra{\psi_-}C\otimes I\ket{\psi_+}\ge1-2p_Z$. Insert the sum of the environmental effects and apply Cauchy--Schwarz after moving their square roots to the vectors. The second bound follows by the square-root argument of \eqref{eq:dn}.
+\end{proof}
+\paragraph{Concentration convention.} If a real variable has range of length $b$, its exponentially tilted variance is at most $b^2/4$ by centering at the midpoint. Integrating twice from zero bounds the centered log moment generating function by $\lambda^2b^2/8$. Iterating conditional expectations and optimizing $\lambda$ gives either one-sided tail $\exp(-2z^2/\sum_i b_i^2)$ for $z\ge0$ for a sum of martingale differences with conditional range lengths $b_i$. This proves the Hoeffding bound for independent bounded summands and the bounded-differences (McDiarmid) bound for a function of independent coordinates: reveal them successively, and the conditional means vary by at most the change allowed in one coordinate. We use both forms below.
+
+\section{A common phase separates recovery from readout}\label{sec:dense}
+
+An address $i\in[K]=\{1,\ldots,K\}$ labels $m$ distinct optical modes called layers. In $\ket S$, $S\subset[K]$, $|S|=t$, each layer of an address in $S$ contains one photon and all other modes are empty. We call this a slot code. The number of photons is $mt$, and $N=\binom Kt$. Write $\ket v=N^{-1/2}\sum_S v(S)\ket S$; then $\norm{\ket v}^2=\E_S|v(S)|^2$ with uniform expectation on the slice. A slot can be intact, partially lost or completely lost, with respective probabilities
+\[
+ f=\eta^m,\qquad 1-f-l,\qquad l=\eps^m .
+\]
+Use $H,P,L$ for these sets of addresses, and $h,|P|,k$ for their sizes. The same letter $H$ denotes a Hadamard only when acting on a qubit. The partial addresses and their missing layers can be identified on either side of the loss isometry. Tracing one side removes interference between distinct such labels. Complete losses, however, have no address in the received record. Counts of each kind have the multinomial law independently of the initial word, since jointly the two sides determine $S$.
+
+\subsection{The pair of codes}
+Take $K=2t$, $t\ge3$ odd. Color half the addresses red and half blue, pairing opposite colors. Designate one pair and set
+\[
+ A(S)=1+2\one{\text{both designated addresses belong to }S},\quad
+ u=\frac{t-1}{2(2t-1)},\quad w_S=\frac{A(S)}{\sqrt{1+8u}} .
+\]
+The high-amplitude stratum has frequency $u$; $\E w^2=1$ and $C:=\max_S w_S\le2$. Exchanging the colors of all pairs acts without fixed points on either stratum, since $t$ is odd. Independently in each stratum choose a uniformly balanced sign $g_S$ (half of each sign). The two logical $X$ words have coefficient functions
+\[
+ (a,b)=(w,wg)\quad\text{or}\quad(a,b)=(ws,wsg),
+\]
+where here $s=(s_S)_S$ is a table of independent fair signs, independent of $g$. We use $s$ with an address index or as the argument of a random function for this table; the resource $s$ is always a photon count. The $Z$ words are $(\ket a\pm\ket b)/\sqrt2$. The balance in each stratum makes the encoding isometric. For a normalized superposition in the $X$ basis the table of occupation probabilities is in both cases
+\[
+ \Pr(S\mid\alpha,\beta)=N^{-1}w_S^2\,|\alpha+\beta g_S|^2 .
+\]
+This equality extends to all logical density matrices by linearity. Each sign of $g$ occurs in both amplitude strata. An equal-modulus vector would have to vanish for each sign separately, hence be zero. In particular neither code has a uniform reference word, even after arbitrary rephasing. The amplitude ratio is three at every size.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[box,minimum width=4.0cm,minimum height=2.64cm] (in) at (2.1,0) {};
+\node[lab,font=\sffamily\bfseries\small] at (2.1,.95) {One occupation table};
+\foreach \j/\h/\sg in {0/.12/+,1/.12/-,2/1.08/+,3/.12/+,4/1.08/-,5/.12/-,6/.12/+,7/.12/-}{
+ \fill[sea!84] (.55+.4*\j,-.54) rectangle ++(.255,\h);
+ \node[lab,font=\scriptsize] at (.68+.4*\j,-.75) {$\sg$};}
+\draw[ink,thin] (.45,-.54)--(3.72,-.54);
+\node[lab,font=\sffamily\scriptsize] at (2.1,-1.06) {weights $1:9$\quad relative signs $g_S$};
+\node[box,minimum width=3.22cm,minimum height=1cm] (zero) at (6.56,1.5) {No common phase\\$(w,wg)$};
+\node[box,minimum width=3.22cm,minimum height=1cm] (sign) at (6.56,-.75) {One sign per set\\$(ws,wsg)$};
+\node[box,minimum width=5.8cm,minimum height=1.1cm,draw=warm,fill=warm!5] (j3) at (12.25,1.5) {\textbf{J3}\quad Arbitrary recovery\\$mt=\exp[\Omega(1/\delta)]$ necessary};
+\node[box,minimum width=5.8cm,minimum height=1.1cm,draw=sea,fill=sea!5] (j4) at (12.25,0) {\textbf{J4}\quad Arbitrary recovery\\$m=1$, $t=O(\delta^{-2})$ sufficient};
+\node[box,minimum width=5.8cm,minimum height=1.1cm,draw=warm,fill=warm!5] (j5) at (12.25,-1.5) {\textbf{J5}\quad Passive two-port Bell readout\\$mt=\exp[\Omega(1/\delta)]$ necessary};
+\draw[arr] (in.east)--++(.42,0)|-(zero.west);
+\draw[arr] (in.east)--++(.42,0)|-(sign.west);
+\draw[arr] (zero)--(j3);
+\draw[arr] (sign.east)--++(.59,0)|-(j4.west);
+\draw[arr] (sign.east)--++(.59,0)|-(j5.west);
+\end{tikzpicture}
+\caption{Changing a common phase, then changing the receiver. Bars illustrate the two weights for an $X$ word, not stratum frequencies. Both signed words use the very same sign at a given address set. The lower branch permits design of the entire passive apparatus from these signs. All comparisons are at fixed small error.}\label{fig:phase}
+\end{figure}
+
+\subsection{J3: sampling one lost slot coherently}
+For any $K\ge2t$ and normalized $v$ define its one-completion energy
+\[
+ B(v)=\E_{|R|=t-1}\left|\frac{1}{K-t+1}\sum_{i\notin R}v(R\cup\{i\})\right|^2 .
+\]
+This is a quadratic form, not a statistic of the occupation probabilities. A common product of phases on individual addresses can be undone on both sides of the loss isometry, so one may first choose such a phase convention.
+
+\begin{theorem}[J3: a conditional-mean gap]\label{thm:j3}
+Let $a,b$ be any orthonormal $X$ words with $B(a)-B(b)\ge .66$. If both single-port errors are at most $.01$ after loss, even with arbitrary quantum processing, then for $0<\eps<1/2$,
+\begin{equation}
+ f/l>2,\qquad tf>.931,\qquad m>\frac{\log 2}{\log(\eta/\eps)},\qquad
+ s\ge mt>.931\,m\eta^{-m}. \tag{Dens1}\label{eq:dens1}
+\end{equation}
+Here and below $s\ge mt$ applies when a source supplies the port. The result also holds for either port of a Bell experiment with both per-bit errors at most $.01$.
+\end{theorem}
+\begin{proof}
+In the environment, retain the partial-layer record. For $k>0$ perform the isometry
+\[
+ \ket L\longmapsto k^{-1/2}\sum_{i\in L}\ket{L\setminus\{i\}}\ket i .
+\]
+Distinct $L$ have orthogonal images. The register $i$ represents the \emph{entire} $m$-photon string; discarding $m-1$ photons could reveal the address. Project just this register onto $K^{-1/2}\sum_i\ket i$. Report a miss if $k=0$.
+
+For fixed sizes and fixed labels of the remaining environment and receiver, their union is $R=S\setminus\{i\}$. Amplitudes sum over the $K-t+1$ possible completions, although the environment need not know $R$. Before projection the total weight for this label is proportional to $\sum_{i\notin R}|v(R+i)|^2$; afterwards it is proportional to $|\sum_{i\notin R}v(R+i)|^2/K$ with the same factor. All $R$ have the same number of residual markings, and $tN=\binom K{t-1}(K-t+1)$. Thus the conditional hit probability is $(K-t+1)B(v)/K$. By Lemma~\ref{lem:comp},
+\begin{equation}
+ [1-(1-l)^t]\frac{K-t+1}{K}[B(a)-B(b)]\le .2 . \tag{Dens2}\label{eq:dens2}
+\end{equation}
+Projecting all lost addresses at once instead can incur a large collision penalty at half filling.
+
+If no slot is intact, the environment distinguishes all $S$, so the received channel in this branch factors through one measurement of $S$ whatever the basis later requested. The branch has scalar mass $(1-f)^t$. Write the normalized qubit effects as $w_j(I+\mathbf r_j\cdot\boldsymbol\sigma)$, with $\sum w_j=1$, $|\mathbf r_j|\le1$, where $\boldsymbol\sigma=(X,Y,Z)$. The sum of the two optimal errors on this branch is at least
+\[
+ 1-\tfrac12\sum_j w_j(|r_{jx}|+|r_{jz}|)\ge1-1/\sqrt2 .
+\]
+Even revealing the branch therefore gives $(1-f)^t\le .02/(1-1/\sqrt2)<.069$. For $0<c<1$, $(1-f)^t\le c$ implies $tf\ge t(1-c^{1/t})\ge1-c$ for integer $t\ge1$: the middle function is strictly increasing since its derivative is $1-(1+x)e^{-x}>0$ for $x=-\log(c)/t$. This gives $tf>.931$. For $|a|=|b|$ the branch carries no $X$ information, so $(1-f)^t\le2p_X\le .02$ and the same argument gives $tf\ge .98$.
+
+If $f\le2l$, then $1-f\ge(1-l)^{11/4}$. On $[0,1/3]$ use concavity of $1-2l-(1-l)^{11/4}$ and its endpoints ($3^7>2^{11}$); above $1/3$ use $1-f\ge l$. Hence $(1-l)^t<.069^{4/11}<.38$. The left side of \eqref{eq:dens2} is now greater than
+\[
+                 .62\times .5\times .66=.2046>.2,
+\]
+a contradiction. The one-port reduction proves the Bell statement.
+\end{proof}
+
+\paragraph{Two choices of relative sign.} For the unsigned code $B(w)\ge(\E w)^2=(1+2u)^2/(1+8u)\ge3/4$, since $4(1+2u)^2-3(1+8u)=(1-4u)^2$. Two distinct balanced signs in a stratum of size $n$ have expectation of their product $-1/(n-1)$, by squaring their zero sum; signs from different strata are independent. Expanding the completion square gives $\E_g B(wg)\le1/(t+1)$. Thus $B(wg)\le .04$ with probability at least $1-25/(t+1)$.
+
+A deterministic alternative is $g_S=(-1)^{r(S)}$, where $r$ counts red addresses. It is balanced separately in the two strata. Up to a sign, the unnormalized completion sum is $A(R)$ times the difference of the remaining color counts plus at most one correction of modulus two. The difference has second moment $(t-1)(t+1)/(2t-1)\le t$ by sampling $t-1$ signs without replacement from $t$ of each kind. Consequently
+\[
+ B(wg)\le\frac{18t+8}{(t+1)^2(1+8u)}<.04\qquad(t\text{ odd},\ t\ge251).
+\]
+The cutoff $251$ is conservative: keeping the exact $1+8u$ gives the strict inequality already for odd $t\ge151$ (the bound decreases there). Replacing an ordinary red and an ordinary blue address by their respective designated ones in a four-set rectangle gives weights $1,1,1,3$ before normalization. They violate the cross-product identity for a product of per-address amplitudes.
+
+\subsection{J4: decoupling without a flat environment}
+\begin{theorem}[J4: a signed code is recoverable]\label{thm:j4}
+For $m=1$ and the random balanced $g$ and common signs $s_S$ above, there is a code-dependent quantum recovery with mean entanglement infidelity at most
+\begin{equation}
+ e^{-t\delta^2/2}+C^2\sqrt3\,2^{-\delta t/2}. \tag{Dens4}\label{eq:dens4}
+\end{equation}
+For any fixed target infidelity in $(0,1/4)$, at the first odd $t\ge c/\delta^2$ with $c$ sufficiently large, the probability of a code meeting the target tends to one as $\delta\downarrow0$. This recovery is unrestricted; it is not a passive G construction.
+\end{theorem}
+\begin{proof}
+Condition on losing $k$ photons, and put $h=t-k$, $d_j=\binom Kj$, $A=\binom{K-k}h$, $B=\binom{K-h}k$, $D=d_kA=d_hB=N\binom tk$. For an input maximally entangled with a reference, the pure state in this sector is
+\[
+ (2D)^{-1/2}\!\sum_{\substack{|H|=h,\ |L|=k\\ H\cap L=\varnothing}}
+ w_{H\cup L}s_{H\cup L}(\ket0+g_{H\cup L}\ket1)_R\ket H\ket L .
+\]
+The reference basis here is conjugate to the logical $X$ basis. Set $\tau_L=D^{-1}\sum_{H:H\cap L=\varnothing}w_{H\cup L}^2$ with $|H|=h$. These probabilities sum to one but generally differ. Let $X_0=\rho_{RE}-(I_R/2)\otimes\diag(\tau_L)$, where $E$ denotes the environment after tracing out the receiver.
+
+\mk{Second moment.} Index the two strata by $r$, their sizes by $n_r$, their weights by $w_r$ and the number of $H$ completing $L$ into stratum $r$ by $a_{Lr}$. Directly,
+\begin{align*}
+ D^2\E\norm{X_0}_2^2
+ &=\sum_{H}\sum_{\substack{L\ne L'\\L,L'\,\text{disjoint from }H}}w_{H\cup L}^2 w_{H\cup L'}^2
+ +\tfrac12\sum_{L,r}w_r^4\frac{a_{Lr}(n_r-a_{Lr})}{n_r-1} .
+\end{align*}
+Indeed, for $L\ne L'$ the sign products indexed by different $H$ are orthogonal under averaging. Direct matching determines $H$, and reverse matching ($H'\cup L=H\cup L'$) is impossible because any $x\in L\setminus L'$ would be forced into $H$, contradicting $H\cap L=\varnothing$. Summing over four reference entries cancels the factor $1/4$. For $L=L'$ only two reference off-diagonals remain; the variance of the sum of $a$ balanced signs from $n$ positions is $a(n-a)/(n-1)$. Bounding each off-diagonal summand by $C^4$ and each variance by $a$ yields
+\begin{equation}
+ \E\norm{X_0}_2^2\le C^4\left(\frac1{d_h}+\frac1{2d_k A}\right),\qquad
+ \E\norm{X_0}_1\le C^2\sqrt{3d_k/d_h}. \tag{Dens3}\label{eq:dens3}
+\end{equation}
+The second bound uses dimension $2d_k$, Cauchy--Schwarz and $d_k A\ge d_h$.
+
+\mk{From decoupling to a decoder.} For clarity, the finite-dimensional forms of Uhlmann's theorem and the Fuchs--van de Graaf inequality needed here \cite{uhlmann,fvdg} are established as follows. For density matrices $\rho,\sigma$ the maximum overlap of purifications, allowing an isometry on the purifying side, is $F=\norm{\sqrt\rho\sqrt\sigma}_1$. Indeed, vectorize $\sqrt\rho,\sqrt\sigma$; all factorizations of a given Gram matrix differ by an isometry after padding, and maximizing the trace against a unitary sums the singular values. For positive definite $\rho$ diagonalize the positive matrix
+\[
+ T=\rho^{-1/2}(\sqrt\rho\,\sigma\sqrt\rho)^{1/2}\rho^{-1/2} .
+\]
+Then $T\rho T=\sigma$. In this eigenbasis the classical square-root overlap of the diagonal laws equals $\tr(T\rho)=F$. It is at least the sum of pointwise minima, hence at least $1-\norm{\rho-\sigma}_1/2$ by the binary test bound. Approximation by full-rank states proves the singular case by continuity. Conversely trace distance is at most $\sqrt{1-F^2}$ by using those purifications and restricting measurements.
+
+Apply this to $\rho_{RE}$ and the stated product target. A purification of the latter is a Bell pair times a purification of $\diag(\tau_L)$. The receiver can isometrically enlarge its space to achieve overlap at least $(1-\norm{X_0}_1/2)_+$, hence squared overlap at least $(1-\norm{X_0}_1/2)_+^2\ge1-\norm{X_0}_1$, then discard the auxiliary output. The sector infidelity is at most $\norm{X_0}_1$. The received number $h$ can control this operation without mixing sectors.
+
+\mk{Good counts and good codes.} For $k\le(1/2-\delta/2)t$, $h-k\ge\delta t$ and
+\[
+ \frac{d_k}{d_h}=\prod_{j=k+1}^h\frac{j}{2t-j+1}\le2^{-(h-k)} .
+\]
+The log of the factor is concave for $j\le t$ and the factor at the mean index is $(t+1)/(3t+1)\le1/2$. The remaining binomial tail is at most $e^{-t\delta^2/2}$ for \emph{every} code. This proves \eqref{eq:dens4}. For target $p$ choose $e^{-c/2}<p/2$. At $t=\lceil c/\delta^2\rceil$ (increase by one if even), $2^{-\delta t/2}\le2^{-c/(2\delta)}\to0$. Markov's inequality only on the infidelity from the good sectors now proves the asserted probability limit. Applying \eqref{eq:dn} to the whole port gives the matching order.
+\end{proof}
+
+\subsection{J5: a passive reader chosen after the code}
+\begin{theorem}[J5: same-code passive Bell converse]\label{thm:j5}
+Fix any parameter sequence $(\eps,t,m)$ with $\eps\uparrow1/2$, odd $t\to\infty$ and integer $m\ge1$. Use the \emph{same} signed code at both ports, with each occupied slot containing $m$ photons. With probability tending to one over the codebook, every fixed passive unitary on the two ports with any finite number of vacuum inputs, full PNRD and arbitrary classical processing satisfies the implication
+\begin{equation}
+ p_X\le .01\quad\Longrightarrow\quad
+ f/l>4,\qquad tf\ge .98,\qquad s\ge mt\ge .98\,m\eta^{-m}. \tag{Dens5}\label{eq:dens5}
+\end{equation}
+The optical unitary may be an arbitrary function of the codebook. The conclusion also holds simultaneously over choices of $m$ made from the codebook at given $t,\eps$. No non-vacuum program, outer encoding across ports or online adaptivity is allowed.
+\end{theorem}
+
+\paragraph{Proof strategy.} A fixed measurement independent of the common signs is nearly blind to the signed part of the signal once a slot is completely lost. The two ports use the same signs, so a second-moment calculation for two independent books would not suffice. We first remove the terms that couple coincident address sets. An independent coloring then separates the surviving monomials. Only after that step do we use the restriction to passive optics.
+
+\subsubsection{Visibility and branch weights}
+Fix any admissible $g$ throughout. Let $\rho_\pm$ be the two received $X$ states and $\Delta=(\rho_+-\rho_-)/2$. On a raw measurement $M$ define
+\[
+ V_M(s)=\sum_y\big|\tr[M_y(\Delta\otimes\Delta)]\big| .
+\]
+The difference of the two product-sign mixtures is $2\Delta\otimes\Delta$, so the minimum possible error on that record is $(1-V_M)/2$. In particular success requires $V_M\ge .98$. The no-intact-slot argument, using the single-port reduction, gives $(1-f)^t\le .02$ and $tf\ge .98$. Suppose $f/l\le4$. Then $f\le4/5$ since $f+l\le1$. For $l\le1/5$ use concavity and the endpoints of $1-4l-(1-l)^8$; for larger $l$ use $1-f\ge l$. In either case
+\begin{equation}
+                  (1-l)^t\le .02^{1/8}<.62 . \tag{Dens6}\label{eq:dens6}
+\end{equation}
+
+Condition separately on each port's partial set $P$, its layer pattern, and counts $h,k$. Take the branch weights from the \emph{uniform} slice and leave $w$ inside the vectors. This is integration against a reference law, not renormalization of every branch. Cross terms between branches vanish on tracing the environment. Write
+\[
+ u=h+k=t-|P|,\quad K'=K-|P|,\quad d=\binom{K'}h,\quad B=\binom{K'-h}k .
+\]
+After suppressing fixed partial patterns, a branch purification has terms $\ket H\ket L$ for disjoint subsets of the remaining $K'$ addresses. The coefficient for $S=P\cup H\cup L$ is $w_Ss_Sg_S^j/\sqrt{dB}$, $j=0,1$. The norm is at most $C$. Triangle inequalities allow separate estimates for each pair of branches. For $k=0$ at the first port, pay the integrated \emph{true} mass $(1-l)^t$: all $S$ have this probability, the half-difference is bounded in trace norm by the average of the two masses, and the second port integrates to unit mass. Hereafter $k>0$ at the first port.
+
+\subsubsection{A quadratic estimate on disjoint sign pools}
+For the moment set coefficients to zero outside two prescribed disjoint pools of $t$-sets, one per port, keeping the same denominators. For a fixed second-port input and fixed signs in its pool, sandwiching $M_y$ against the second reduced state induces positive effects $T_y$ on the $d$ first-port basis states. Their sum is the second branch norm squared times $I_d$; in particular $\sum_y\tr T_y\le C^2d$. Average the bounds for the two second inputs with weights $1/2$ to handle their half-difference.
+
+The first-port branch half-difference $\Delta_{\rm br}$ has zero diagonal. For a given $L$ a term in its measured trace has coefficient
+\[
+ \frac{(T_y)_{H',H}}{dB}\, w_Sw_{S'}\frac{1-g_Sg_{S'}}{2}
+\]
+multiplying $s_Ss_{S'}$, where $S'=P\cup H'\cup L$ and both pool indicators are implicit. Distinct unordered pairs of signs are orthogonal in the second moment. The two orders cost a factor two. For each ordered pair at most $\binom uk$ possible $L$ contribute; apply Cauchy--Schwarz to their sum. Conversely for fixed $H,H'$ at most $B$ common $L$ are allowed. Hence
+\begin{equation}
+ \E_s|\tr(T_y\Delta_{\rm br})|^2
+ \le\frac{2C^4\binom uk B}{(dB)^2}\sum_{H,H'}|(T_y)_{H',H}|^2
+ \le\frac{2C^4\binom uk}{B}\left(\frac{\tr T_y}{d}\right)^2 . \tag{Dens7}\label{eq:dens7}
+\end{equation}
+The last step uses positivity. Taking square roots and summing bounds the restricted mean visibility by $C^4\sqrt{2\binom uk/B}$. No premise about the number of outcomes was used.
+
+\subsubsection{Deleting cross-overlaps and coloring the surviving terms}
+Return to one sign table. In each two-port purified ket with address sets $S_1,S_2$, delete the configuration if
+\[
+ P_2\cup L_2\subseteq S_1\quad\text{or}\quad P_1\cup L_1\subseteq S_2 .
+\]
+Use the same deletion on the bra. Let $b$ be the uniform squared mass removed within the pair of branches. Orthogonality of distinct joint configurations bounds the deleted vector norm by $C^2\sqrt b$ and the original and remaining norms by $C^2$. For vectors $u,v$, the trace norm of $uu^*-vv^*$ is at most $(\norm u+\norm v)\norm{u-v}$ by expanding into two rank-one operators. Thus deletion costs at most $2C^4\sqrt b$ in the output $\ell_1$ vector, also after the signed average over four inputs or restriction to any pools. Under the unweighted branch law the two initial sets are independent and uniform. Containment of $j$ prescribed addresses has probability at most $2^{-j}$. The number of damaged slots has law $\Bin(t,1-f)$, so $\E b\le 2[(1+f)/2]^t\le2(.9)^t$.
+
+Every contributing monomial after deletion uses four distinct sets. Equal sets on one port give a zero half-difference. For equality across ports, the common set would contain the other port's damaged addresses, which agree between ket and bra on that port by the environmental trace. This would have triggered deletion, even for an equality between a ket and the opposite bra.
+
+Independently color every $t$-set red or blue. Retain first-port ket and bra only in red, second-port ket and bra only in blue. Every remaining monomial survives with probability $1/16$. The unrestricted deleted \emph{signed output vector} is therefore sixteen times the mean restricted deleted vector. Take the norm only after this identity; restore the removed configurations in the colored vectors before applying \eqref{eq:dens7}. One deletion and sixteen restorations, Jensen's inequality for $\sqrt b$, and $K'-h=t+k$ give for every fixed sign-independent POVM
+\begin{equation}
+ \begin{split}
+ \E_s V_M\le B_t:={}&(1-l)^t+34C^4\sqrt{2(.9)^t}\\
+ &+16C^4\sqrt2\,\E\left[\one{k>0}\sqrt{\binom uk\big/\binom{t+k}k}\right].
+ \end{split}\tag{Dens8}\label{eq:dens8}
+\end{equation}
+The ratio inside the root is at most $(u/(t+k))^k$. For $0<u\le\sqrt t$ and $k>0$ the root is at most $t^{-1/4}$. Otherwise, given $u>\sqrt t$, $k\sim\Bin(u,l/(l+f))$ with parameter at least $.2$. The probability of $k<u/10$ is at most $e^{-u/50}$; on the complement the root is at most $(10/11)^{u/20}$. Thus $B_t=(1-l)^t+o(1)$ uniformly in the admitted $m$. No hidden address or origin has been supplied to the reader.
+
+\subsubsection{Uniformity over apparatus selected from the code}
+A union over all quantum measurements would invalidate the argument: J4 itself provides effective code-dependent quantum tests. We need both a tail bound and a much smaller class to cover.
+
+\mk{A distance concentration bound.} If two sign tables differ at $r$ places, each one-port input vector changes by at most $2C\sqrt{r/N}$ in norm. Telescope the tensor product and apply trace norm contraction to the four pure-state laws. This gives
+\[
+ |V_M(s)-V_M(s')|\le8C\sqrt{r/N} .
+\]
+For fixed $a_0>0$ the set $G_0=\{V_M\le B_t+a_0\}$ has probability bounded below by a positive constant by Markov's inequality (the claim is trivial if the cutoff is at least one). Let $W$ be Hamming distance to $G_0$. Changing one bit changes $W$ by at most one. McDiarmid's bound gives $\Pr(\pm(W-\E W)\ge z)\le e^{-2z^2/N}$. Applying the lower tail at $W=0$ gives $\E W=O_{a_0}(\sqrt N)$. But $V_M>B_t+2a_0$ implies $W>N(a_0/(8C))^2$. Its probability is $e^{-\Omega_{a_0}(N)}$. Using the distance, rather than the one-bit oscillation of $V_M$ itself, is essential here.
+
+\mk{Eliminating arbitrary vacuum dimension.} Put $D_0=2Km$, $n_{\max}=2mt$. In the $n$-photon sector a passive device with vacuum inputs is the symmetric tensor power of an isometry out of $\mathbb C^{D_0}$. Its rows give a one-particle rank-one POVM. Measuring this POVM on each tensor factor and reporting just the histogram reproduces PNRD: restrict the sum of all distinct permuted output-string projectors to the symmetric space. Revealing the order can only increase visibility.
+
+A finite rank-one POVM is a convex mixture of POVMs with at most $D_0^2$ nonzero outcomes. Indeed, if there are more, the effects are real-linearly dependent in the Hermitian space. Rescale them by $1+\lambda c_j$ along a dependence $\sum c_j E_j=0$. Nonzero coefficients have both signs by positivity. At each endpoint of the nonnegativity interval some effect vanishes. The original measurement is a convex combination of the endpoints; recurse. This support reduction is the finite Carathéodory argument needed for the bosonic problem. Reveal independent mixture choices \emph{per particle}, not one choice for all $n$. By the triangle inequality it suffices to bound all products with possibly different small POVMs per labelled factor. Relabelling their nonzero outcomes is immaterial.
+
+\mk{A net in the physical dimension.} For each $n$ pad each factor's POVM to $D_0^2$ effects. Cover each effect in operator norm at radius $a_0/[(n_{\max}+1)D_0^2]$ by gridding real and imaginary entries at this radius divided by $2D_0$. Select an actual POVM from each occupied tuple of cells, rather than rounding the effects separately, so that every representative is a measurement. For two lists of effects the sum of operator norms of their differences bounds the trace-norm difference of the two classical output maps on an input of unit trace norm, even with a reference: pair each output block with a norm-one test and use trace duality. Telescoping over particles costs at most $a_0$ per unit trace norm. Across sectors this cost is still $a_0$, since fixed input number and loss give a block-diagonal difference with
+\[
+ \sum_{n=0}^{2mt}\norm{(\Delta\otimes\Delta)_n}_1
+ =\norm{\Delta\otimes\Delta}_1=\norm\Delta_1^2\le1 .
+\]
+Specify one product for each $n$ simultaneously. Its compression to the symmetric spaces is a single fixed POVM. The log cardinality of the resulting $\epsilon$-net is
+\[
+ O\!\left((2mt+1)^2 D_0^4\log\frac{(2mt+1)D_0}{a_0}\right).
+\]
+Indeed there are $\sum_{n\le 2mt}n$ factors, $D_0^2$ effects each and $O(D_0^2)$ bounded real coordinates per effect. Since $tf\ge .98$ and $\eta\to1/2$, $m=O(\log t)$. This logarithm of the covering number is $o(N)$, as $N=\binom{2t}t\ge2^t$. The union bound against the distance tail works also over the $O(\log t)$ candidate values of $m$ for a code-dependent choice. All estimates are uniform in the balanced $g$.
+
+Thus with probability tending to one all passive measurements have $V_M\le B_t+3a_0$: one margin for Markov, one for concentration, one for the net. Taking $a_0=.02$ gives explicitly
+\[
+                  B_t+3a_0<.68+o(1)<.98
+\]
+by \eqref{eq:dens6}, contradicting successful readout. This proves Theorem~\ref{thm:j5}.\hfill$\square$
+
+\subsection{What the comparison proves}
+\begin{corollary}[An identical occupation table, two different reading tasks]\label{cor:separation}
+Fix $0<p<.005$, $m=1$, and the first odd $t\ge c/\delta^2$ with $c$ sufficiently large for J4 at target $p$. With probability tending to one as $\delta\downarrow0$, the following hold simultaneously for the two encodings of Figure~\ref{fig:phase}:
+\begin{enumerate}
+\item With zero common phase, no receiver can attain one-percent error on both axes.
+\item With the shared random signs, an unrestricted receiver attains $F_e\ge1-p$. Two such receivers followed by an ideal Bell measurement have average wrong-label probability at most $2p$.
+\item For that same signed code, every fixed passive two-port reader of Theorem~\ref{thm:j5} has $XX$ error greater than $.01$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Intersect the conditional-mean gap event for $g$ with the J4 and J5 events; the union of their exceptional probabilities tends to zero. Since $f/l=\eta/\eps\to1$ at $m=1$, J3 and J5 give the two impossibilities. For the positive assertion run independent recoveries on the halves of two independent input-reference Bell pairs. The projector $\sum_b\Pi_b^T\otimes\Pi_b$ on equal reference and output Bell labels contains the ideal two-pair vector, by expanding that vector in conjugate Bell bases. Its success probability is therefore at least $(1-p)^2$. Measuring the references first prepares a uniformly labelled Bell input on the two ports, proving the claimed average error.
+\end{proof}
+More generally J5 requires $m>\log4/\log(\eta/\eps)$ and hence
+\[
+ \log s\ge\frac{(\log4)(\log2)}{4\delta}-O(1).
+\]
+This is necessary, not a matching passive construction. Bounded $t$ does not hide a low-cost two-bit alternative: $tf\ge .98$ would bound $m$, while Bell teleportation with both errors at most $.01$ gives $F_e\ge .98$ (Section~\ref{sec:memory}), contradicting C1. The comparison in Corollary~\ref{cor:separation} uses the same Bell input ensemble on both sides, not two independent random codes.
+
+\paragraph{Larger slices.} The contrast does not require half filling. For even $K\ge2t$ and odd $t\ge3$, assign weight three to any $2\lfloor N/4\rfloor$ sets and weight one to the rest before normalization. Both strata have positive even size by the color involution, and $C\le2$. The same mean-square identity holds for their new fraction $u$; $\E_g B(wg)\le1/(K-t+1)$. The dimension ratio for $k<h$ only decreases as $K$ grows. In J5 the containment probability is still at most $2^{-j}$ and $K'-h=K-t+k\ge t+k$. With $x=K/t\ge2$, $N\ge x^t$ and the log net size is at most a polynomial in $t$ times $x^4(1+\log x)=o(x^t)$ uniformly in $x$. Thus the separation also occurs on sparse slices. It is not a consequence of an asymptotically negligible perturbation of the amplitudes.
+
+\section{When can two observers share a multiport?}\label{sec:multi}
+
+In this section every input is a strict dual-rail qubit. A cut $a:b$ means that the first $a$ qubits form the shared system $A$, the remaining $b$ form the replaceable system $B$. We sometimes name the latter qubits separately. We abbreviate $p=\eta$, $e=\eps$ locally. The number $r$ is the total detected count, not the number of nonempty output modes.
+
+\subsection{Three services and the raw optical effects}
+\begin{lemma}[Three-service criterion]\label{lem:service}
+Suppose $M_y=U_y+Z_y+Q_y$ with positive terms and $\sum_y S_y=q_S I$ for $S=U,Z,Q$. Require, for each raw word,
+\[
+ U_y=I_A\otimes D_y,\qquad Z_y=\sum_x\prj{x}_A\otimes D_{y|x},\qquad Q_y\succeq0 .
+\]
+Here $x$ ranges over the complete bit string in a single fixed product basis. If $q_Q\le q_U$, a joint simulation \eqref{eq:js} exists.
+\end{lemma}
+\begin{proof}
+Call these unused, classical and quantum service. Choose $(Q,U),(U,Q),(U,U),(Z,Z)$ with probabilities $q_Q,q_Q,q_U-q_Q,q_Z$ respectively. Run the indicated service divided by its mass, omitting zero-probability choices. Only one party ever needs quantum access to $A$. For $(Z,Z)$ measure $x$ once, then make the two conditional measurements on $B,B'$. The conditional totals are $q_Z I$ for every $x$. Summing out either report gives exactly the other POVM, including all its coherences.
+\end{proof}
+For several shared qubits, commuting with their $Z$ \emph{product} is not sufficient. Nor can one divide the quantum input into separate services for different subsets in this criterion. A record can receive contributions from multiple services. The scalar total is required over all records, not separately at each $r$. Two immediate bounds will be useful. Any $q_U$ is at most the overlap $\sum_y\min(P_y,P'_y)$ for two inputs differing only on $A$ with the same product factor on $B$. For basis strings $i,j$ with different shared substring,
+\begin{equation}
+ \sum_y |\bra i M_y\ket j|=\sum_y |\bra i Q_y\ket j|\le q_Q .\tag{Coh}\label{eq:coh}
+\end{equation}
+Use positivity on each two-dimensional principal block and Cauchy--Schwarz over records. Summing before taking absolute values would lose this witness.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[lab,font=\sffamily\bfseries\small] at (3.35,4.56) {Fixed optics at $e=0.40$};
+\foreach \y/\idn/\cut/\op/\n in {3.43/F6/2{:}2/W_4/4,1.92/F7/2{:}1/F_3/3,.41/F8/1{:}2/F_3/3}{
+ \node[lab,anchor=west] at (.05,\y) {\textbf{\idn}\\$\cut$};
+ \foreach \s in {-1,1}{
+  \node[box,minimum width=1.12cm,minimum height=.59cm,inner sep=1pt] at (4.28,\y+\s*.34) {$\op$};
+  \foreach \i in {1,...,\n}{
+   \pgfmathsetmacro{\yy}{\y+\s*.34+(\i-(\n+1)/2)*.118}
+   \draw[slate,thin] (4.85,\yy)--(5.45,\yy);\fill[ink] (5.46,\yy) circle (.038);
+   \ifdim\y pt>1pt
+    \ifnum\i<3 \draw[sea,semithick] (1.49,\yy)--(3.71,\yy);\else \draw[warm,semithick] (1.49,\yy)--(3.71,\yy);\fi
+   \else
+    \ifnum\i=1 \draw[sea,semithick] (1.49,\yy)--(3.71,\yy);\else
+     \draw[warm,semithick] (1.49,\yy)--(2.12,\yy)--(3.15,{\yy-2*\s*.34})--(3.71,{\yy-2*\s*.34});
+     \draw[warm,thin] (2.12,\yy)--(3.15,\yy);
+    \fi
+   \fi}
+ }
+}
+\node[lab,font=\sffamily\scriptsize,fill=white,inner sep=1pt] at (2.62,.41) {$\pm$};
+\node[lab,anchor=west,font=\sffamily\scriptsize] at (5.65,3.43) {$Q-U$\\$+.2576$};
+\node[lab,anchor=west,font=\sffamily\scriptsize] at (5.65,1.92) {$Q-U$\\$+.2000$};
+\node[lab,anchor=west,font=\sffamily\scriptsize] at (5.65,.41) {$Q-U$\\$-.0400$};
+\draw[slate!55] (7.18,-.32)--(7.18,4.8);
+\draw[sea,fill=sea!4,rounded corners=5pt,semithick] (7.71,.98) rectangle (15.34,4.81);
+\node[lab,font=\sffamily\bfseries\small] at (11.52,4.44) {Exact joint POVM};
+\node[lab] at (11.52,3.78) {\textbf{F7} \quad adjacent charge sectors\\joint marginals despite $q_Q>q_U$};
+\draw[sea,fill=sea!13,rounded corners=4pt,semithick] (8.09,1.26) rectangle (14.96,3.08);
+\node[lab] at (11.52,2.16) {\textbf{Three services}\quad $q_Q\le q_U$\\[3pt]\textbf{F8} \quad cross-rail Fourier\\$(q_U,q_Z,q_Q)=(.40,.24,.36)$};
+\node[box,fill=warm!4,draw=warm,minimum width=7.61cm,minimum height=.96cm] at (11.52,.16) {\textbf{F6} \quad three-service test fails\\Unrestricted joint POVM: \textbf{open}};
+\end{tikzpicture}
+\caption{Shared inputs (teal) and replaceable inputs (rust) feed two multiports and number counters. The bottom diagram uses a local Hadamard on the shared pair and balanced sum and difference modes on the others. $Q-U$ denotes the displayed mass difference; in F8 it is a feasible value, not an optimum. The nested regions represent implication, not a phase diagram of communication capacity. The detached box reports an undecided membership.}\label{fig:services}
+\end{figure}
+
+\paragraph{From amplitudes to positive operators.} Write a rail transformation as $u_{x,jb}/\sqrt{d_{jb}}$ with squared unnormalized column norm $d_{jb}$; $b$ labels the input bit at site $j$. For an input string $i$ and surviving subset $T$, use commuting indeterminates $z_x$ and set
+\[
+ c_{T,i}(y)=[z^y]\prod_{j\in T}\left(\sum_x u_{x,ji_j}z_x\right),\qquad
+ A_{T,i}(y)=c_{T,i}(y)\sqrt{\frac{\prod_x y_x!}{\prod_{j\in T}d_{ji_j}}} .
+\]
+Indeed $n$ identical creation operators on vacuum give $\sqrt{n!}\ket n$. For $N$ input pairs the raw effect has entries
+\begin{equation}
+ (M_y)_{ij}=p^r e^{N-r}\sum_{|T|=r}\one{i_{T^c}=j_{T^c}}\,\ol{A_{T,i}(y)} A_{T,j}(y).\tag{Opt}\label{eq:opt}
+\end{equation}
+The indicator is the lost-environment inner product. A double multiport puts the two rail colors through separate $N$-mode unitaries. Different input weights (numbers of ones) cannot interfere: both the surviving and the lost color totals must agree. In all mass tables below we omit $p^r e^{N-r}$; the entries in row $r$ sum to $\binom Nr$. We add the effects for unresolved masks \emph{before} splitting them into services.
+
+\paragraph{F1 and F4: when a missing photon breaks a cycle.} For one layer of disjoint two-mode couplers after local basis changes, make each rail pair a vertex and each coupler an edge; direct counts can end paths. Degrees are at most two. With the mask given, a path's edge totals and the vertex supplies determine which rail every photon used, by recursion from an endpoint. A missing vertex breaks a cycle into paths. Only an intact cycle with every edge total one can admit both orientations. Thus broken components have diagonal effects in the chosen basis. On a crossing cycle with $a$ shared and $b$ replaceable vertices put shared absence in $U$, full survival in $Q$ and the rest in $Z$. It suffices that $p^{a+b}\le e^a$, in particular $e\ge\eg$ if $b\ge a$. Giving the simulator the mask here is legitimate because we actually construct each conditional effect.
+
+A related criterion allows arbitrary multimode transformations inside number-conserving groups with a rail pair as an edge joining its two groups. Two possible rail assignments on the live edges giving the same totals differ by a circulation: their net flow at each group vanishes. It vanishes across a bridge by summing on one side. If the component has just one shared edge, it therefore needs only its classical bit when that edge survives as a bridge. For $R_B(p)$ the probability that the other surviving edges connect its ends, $pR_B(p)\le e$ suffices. For two disjoint two-edge paths at $.40$ loss the left side is $.6[1-(1-.6^2)^2]=.35424$. Two parallel single edges instead give $.504$. Accounting only for the shortest path would be invalid. Interference beyond a single matching requires a different proof.
+
+\subsection{F3: two three-port interferometers}\label{sec:f3}
+Let a complex Hadamard unitary of order $N$ mean a unitary with all entry moduli $1/\sqrt N$. At order three every such matrix is equivalent to the Fourier matrix $F_3=(\omega^{xj}/\sqrt3)$, $\omega=\exp(2\pi\ii/3)$ \cite{tz}. Indeed, dephase the first row and column to ones after suppressing the common normalization. Then $1+u+v=0$, $|u|=|v|=1$, forces $\{u,v\}=\{\omega,\omega^2\}$; orthogonality requires the two different orders. Row phases and permutations do not affect the result up to relabelling, and column phases can be absorbed locally. A full three-port needs more than one layer of disjoint two-mode couplers, but elimination of its three subdiagonal entries by two-row unitary rotations gives a fixed implementation on reversing the rotations and diagonal phases.
+
+\begin{proposition}[F3: one shared qubit]\label{prop:f3}
+For two order-three complex Hadamards $U_0,U_1$ on the two colors, with $A$ shared and $B,C$ replaceable, the simultaneous service optima in the input rail basis are $q_U=e$ and $q_Q=p^2$. Together with $q_Z=pe$ these suffice for \eqref{eq:js} when $p^2\le e$.
+\end{proposition}
+\begin{proof}
+Only the two-survivor row below requires splitting a coherent effect:
+\[
+\begin{array}{c|rrr|l}
+ r&U&Z&Q&\text{assignment}\\\hline
+ 0&1&0&0&\text{vacuum}\\
+ 1&2&1&0&\text{surviving qubit outside or inside }A\\
+ 2&1&1&1&\text{minority-position blocks}\\
+ 3&0&0&1&\text{original measurement}
+\end{array}
+\]
+For a mixed-color record with output rows $x,y$, use the three basis vectors $e_j$ indexed by the position of the minority bit. If it is one, let $v_j=(U_1)_{yj}/(U_0)_{xj}$; if zero, use the reciprocal. When $j,k$ survive, the two candidate amplitudes are $v_j,v_k$ times a common number of modulus $1/3$. Summing the three masks gives on each block
+\begin{equation}
+ \frac19\sum_{j<k}\prj{\ol v_j e_j+\ol v_k e_k}
+     =\frac19\big(I_3+\prj{\ol v}\big). \tag{F3}\label{eq:f3}
+\end{equation}
+Every diagonal occurs twice, every off-diagonal once. Assign the rank-one term to $Q$; it sums to $I_3$ over $x,y$ by column orthogonality. Give the diagonal term to $U$ when $B,C$ differ and to $Z$ otherwise. Same-color records are diagonal. Give the actual surviving $BC$ law to $U$ there. For nonconstant inputs give other same-color terms to $Z$; for constant inputs give the $AB$ and $AC$ terms to $Z$ and $Q$, respectively. This makes $U$ the classical $BC$ input followed by its true two-photon law, independent of $A$, and supplies unit mass to each service on every input. A revealed mask would instead leave just one rank-one two-position effect, from which the diagonal term need not be removable.
+
+With $BC=00$ compare $A=0,1$. The common mass is at most the probability of losing the only one, namely $e$. For $Q$ use \eqref{eq:coh} on $100,010$. The two-click contribution is $p^2e$ by \eqref{eq:f3}. At full survival their amplitudes have equal moduli word by word. The minority photon is flat. The two majority photons either bunch, with column-independent modulus, or separate, in which case the two amplitudes have relative phase $\omega$ or $\omega^2$ and their sum again has column-independent modulus. The contribution is $p^3$, proving optimality.
+\end{proof}
+At $e=.40$ the mask test \eqref{eq:mask} fails since $.6(1-.4^2)=.504>.4$, whereas the service masses are $(.400,.240,.360)$. The comparison depends on retaining the raw counts, not their unobserved origins.
+
+\subsection{Walsh effects common to the two cuts}\label{sec:walsh}
+Index columns and rows by two-bit vectors in the order $0,1,2,3$. Both colors see $W_{xj}=(-1)^{x\cdot j}/2$. A string is the subset $S$ of its one positions. Use $J_d$ for the all-ones matrix, $J=J_3$, and $\mathcal A$ for the adjacency matrix on the six two-subsets joined when they share exactly one position. In a mixed two-click record let $x_0,x_1$ be the output rows; for three clicks with the repeated color bunched use its common row and the other row. Conjugate by the diagonal sign
+\[
+ \chi(S)=(-1)^{(x_0\oplus x_1)\cdot(\bigoplus_{j\in S}j)} .
+\]
+This is a product of input phases and is the same on complementary sets. The sign left in each amplitude depends only on the output and the lost word including its positions, so cancels in each surviving matrix element. Undo the conjugation after constructing the services. The nonzero blocks in these coordinates are
+\begin{equation}
+\begin{array}{c|c|c|c}
+ \text{record}&\text{factor}&\text{weight one or three}&\text{weight two}\\\hline
+ r=2,\ \text{mixed}&1/16&2I_4+J_4&4I_6+\mathcal A\\
+ r=3,\ \text{mixed, bunched}&1/32&I_4+2J_4&2I_6+\mathcal A
+\end{array}\tag{W}\label{eq:walsh}
+\end{equation}
+In the second row only the weight with the observed minority color occurs besides weight two. The factor $1/32$ includes the factorial for the double occupancy. For weight one there are three possible surviving unlike pairs, with a unique common pair for two minority positions. At three clicks there are three possible majority losses and two common losses for two positions. For weight two there are four unlike pairs or two possible losses of the indicated color. Two sets differing by one position exchange have one common term, and complements none. This proves the table including all phases via \eqref{eq:opt}.
+
+Same-color terms are diagonal. Mixed three-click records with separated majority photons are also diagonal: the xor of their two columns must be orthogonal to the nonzero row xor for the permanent not to vanish. There is only one nonzero such two-bit vector, and the three column pairs in a live triple have distinct differences. This determines the pair for that mask. At full survival a raw effect has rank at most one.
+
+\subsection{F6: the exact symmetric Walsh boundary}
+\begin{theorem}[F6: two shared columns]\label{thm:f6}
+For shared columns $0,1$ and replaceable columns $2,3$, in the computational-basis rule of Lemma~\ref{lem:service},
+\begin{equation}
+ \max q_U=e^2,\qquad \min q_Q=p^4+2p^3e+2p^2e^2=p^2(1+e^2).\tag{W22}\label{eq:w22}
+\end{equation}
+The two values are attained simultaneously. At $e=.40$ the triple is $(.1600,.4224,.4176)$. The unique crossing $r_*$ obeys $0.531010056<r_*<0.531010057$.
+\end{theorem}
+\begin{proof}
+With $B=00$, compare $A=00,11$. Both ones must be lost in the latter experiment to have any overlap with the former. Thus $q_U\le e^2$.
+
+\mk{A lower bound using all mixed records.} Split weight two into $P$, the two sets with both ones on one side, and $M$, the four sets with one on each side. Index $M$ as a two-by-two grid by the positions on $A,B$. For each quantum subeffect $Q$ let $a=\tr Q_{PP}/2$, $b=\tr Q_{MM}/4$. We temporarily strip off the common survival factor. For either row of \eqref{eq:walsh}, call the tabulated factor $d$. All entries between different shared strings must be retained by $Q$. In particular the off-diagonal within $P$ is zero, the $P$-to-$M$ entries are $d$, and opposite corners of $M$ have zero entries. Let $u$ be the constant unit vector on $P$, $v$ the constant unit vector on $M$, and $z=(1,-1,-1,1)^T/2$ on $M$. Then
+\[
+ u^*Qu=a,\qquad u^*Qv=2\sqrt2\,d,\qquad v^*Qv+z^*Qz=2b .
+\]
+In the last identity neighboring entries cancel even if complex, and opposite corners vanish. Positivity yields $8d^2\le a\,v^*Qv\le2ab$, so $(a+b)/2\ge2d$. There are 16 and 32 records in the two rows respectively, contributing at least two units each. No symmetry of an optimizing split was assumed.
+
+At $r=4$ every two-set is taken to its complement by a column translation: add a vector different from zero and from the difference of the pair. This multiplies each output amplitude only by a row-dependent sign. A nonzero effect with weight-two support therefore connects different shared strings and has rank one. No nonzero classical or unused term is dominated by it, since a positive subeffect of a rank-one operator has the same range. In this sector both diagonal averages sum to one. All remaining contributions are nonnegative. After restoring the survival factors, the sum over all records of $(a+b)/2$ equals $q_Q$ by the scalar total. This proves the lower bound in \eqref{eq:w22} without imposing a separate scalar constraint on any count sector.
+
+\mk{A simultaneous attaining split.} The desired mass table is
+\[
+ \begin{array}{c|rrrrr}
+ r&0&1&2&3&4\\\hline
+ U&1&2&1&0&0\\ Z&0&2&3&2&0\\ Q&0&0&2&2&1
+ \end{array}
+\]
+At zero and one clicks split by shared absence; at four give everything to $Q$. For the other rows, all unassigned terms go to $Z$.
+\begin{itemize}
+\item At two mixed clicks give $Q$ all off-diagonals and diagonal $2/16$ at weights one, two and three. The minority blocks are $(I_4+J_4)/16$. At weight two the numerator $2I_6+\mathcal A$ is the incidence matrix of pairs versus positions times its transpose. Give $U$ a diagonal $1/16$ when the $B$ bits differ. The remaining diagonals are nonnegative. At same-color clicks give $U$ the actual shared-absent component and, on constant inputs, $Q$ two fifths of the remainder. Thus $U$ reproduces the classical two-$B$ law for every $A$. The quantum diagonal totals are $5(2/5)=2$ for constant strings and $16(2/16)=2$ otherwise.
+\item At three mixed bunched clicks assign all of weight two to $Q$, and $2J_4/32$ in the supported minority block. Mixed separated records go to $Z$. For same-color records give half to $Q$ on constant strings and all to $Q$ otherwise. Weight two receives $32(2/32)=2$ units, a single minority receives one from bunching and one from losing the minority, and constant inputs receive $4/2=2$.
+\end{itemize}
+All off-diagonals in these rows were assigned to $Q$, and sum to zero by completeness. This proves every service total. Finally $q_Q-q_U=(1-e)^2(1+e^2)-e^2$ is strictly decreasing on $[0,1]$ since the first term has derivative $-2(1-e)(1-e+2e^2)$. For $D=10^9$, the integer $(D-j)^2(D^2+j^2)-j^2D^2$ is positive at $j=531010056$ and negative at $j=531010057$; these are exact rational tests.
+\end{proof}
+The gap at $.40$ is $.2576$. The service crossing lies \emph{above} half loss, where a direct two-output simulation is already available by A0. This is not a physical threshold. Neither a general joint extension at $.40$ nor a strict dual-rail construction crossing $\eg$ follows from the failure of this criterion.
+
+\subsection{F5: why the asymmetric Walsh cut is different}\label{sec:f5}
+For comparison, share column zero alone. We give an attainable split, not an optimality claim:
+\[
+ \begin{array}{c|rrrrr}
+ r&0&1&2&3&4\\\hline
+ U&1&3&3&5/6&0\\ Z&0&1&5/3&11/6&0\\ Q&0&0&4/3&4/3&1
+ \end{array}
+ \qquad
+ \begin{aligned}
+ q_U&=e-p^3e/6,\\ q_Q&=p^4+4p^2e/3 .
+ \end{aligned}
+\]
+At $.40$ these are $.3856,.3216$. Their crossing lies in $(.369413,.369414)$ by substitution of the integer endpoints divided by $10^6$; $q_U$ increases with loss and $dq_Q/dp=4p(p^2-p+2/3)>0$.
+
+Here are the details in the units of \eqref{eq:walsh}. Order the weight-two sets as $L_i=\{0,i\}$, $R_i=L_i^c$, $1\le i\le3$. In both mixed rows give the weight-two quantum part the matrix
+\[
+ Q_* =\begin{pmatrix} I+J/3 & J-I\\ J-I&I+J/3\end{pmatrix} .
+\]
+The diagonal and cross blocks have eigenvalues $(2,2)$ on constants and $(1,-1)$ on their orthogonal complement, proving positivity. At two clicks give $U$ the matrix $2I_6$, leaving $2J/3$ on each diagonal block for $Z$. In a minority block give $J_4$ to $Q$ and add $1/3$ to its diagonal at minority position zero. Give $U$ two diagonal units at the other positions. This is exactly the contribution of two unlike pairs for nonconstant $B$. For same-color outcomes give the shared-absent part to $U$. Of the shared-present part give $Q$ a fraction $4/9$ on constant inputs and $1/6$ for a minority in $B$, zero otherwise. These add $3(4/9)$ or $2(1/6)$ to the corresponding totals; all quantum masses are $4/3$.
+
+At three clicks consider two bunched zeros and one~$1$; complement input colors for the reverse. At weight two the residual after $Q_*$ is $2J/3$ on each of $L,R$; assign $L$ to $U$ and $R$ to $Z$. At weight one, writing $\mathbf 1$ for the length-three ones column, assign
+\[
+ Q=\begin{pmatrix}8/3&2\mathbf 1^T\\2\mathbf 1&3J/2\end{pmatrix},\quad
+ U=0\oplus 2J/3,\quad Z=1/3\oplus(I-J/6) .
+\]
+These are positive ($Q$ has rank one) and sum to $I_4+2J_4$. The two nonzero unused blocks are identical on the same $B$ substring for either shared bit, also after restoring $\chi$. For mixed separated clicks give the shared-absent component to $U$ and the rest to $Z$. On nonconstant $B$, the unused mass is $1/2$ from separation (bunching has probability $4\cdot2/16$) and $16(2/3)/32=1/3$ from the coherent block. For same-color clicks give $5/6$ of the shared-absent component to $U$; on shared presence give $Q$ a fraction $4/9$ for constant inputs and $7/12$ for a minority in $B$. All residuals go to $Z$. The quantum mass at the shared minority is $(8/3)/2$, at a minority in $B$ it is $(3/2)/2+7/12$, and weight two receives two copies of $(4/3)/2$. Summation over the row characters cancels off-diagonals except possibly between complementary sets, where the entries were zero. This verifies the table; zero, one and four clicks use the same direct choices as before.
+
+\paragraph{An exact positivity certificate for both cuts.} In \eqref{eq:opt}, Walsh columns have integer numerators and squared norm four. Fourier tritter numerators lie in $\mathbb Z[\omega]$, $\omega^2=-1-\omega$, with squared norm three. Multiplying creation polynomials and taking products of coefficients with conjugation thus requires just integer pairs, factorials and rational denominators. For Walsh the effects are rational. Reconstruct $U,Q$ as above, form $Z=M-U-Q$ from the independent polynomial table, and test the three matrices record by record. For a symmetric block $\left(\begin{smallmatrix}a&b^T\\b&C\end{smallmatrix}\right)$ reject $a<0$; for $a=0$ require $b=0$ by two-by-two minors and continue with $C$; otherwise continue with $C-bb^T/a$. Completing the square proves equivalence to positivity at every step. This Schur test has zero floating-point tolerance. In particular a pivot of $-10^{-16}$ or a residual $10^{-16}$ in a null row is not zero. The independent floating calculation is not used for any positivity decision.
+
+\subsection{F7: a joint measurement beyond three services}\label{sec:f7}
+Reverse F3: now the shared system has two qubits and the replaceable one a single qubit. With $B=0$, comparing $00$ and $11$ on $A$ shows $q_U\le e^2$; exchanging the minority between the two shared sites in \eqref{eq:coh} shows $q_Q\ge p^2$. Both are tight. Give $U$ only vacuum and the sole survivor $B$; give $Q$ both mixed rank-one terms of \eqref{eq:f3}, one of the three same-color survivor pairs on constant inputs, and all full survival. All residual effects are diagonal. Thus at $.40$ we have $q_Q-q_U=.20$ even at the optimum.
+
+\begin{theorem}[F7: reversed double Fourier tritter]\label{thm:f7}
+For $p^2\le e$ the reversed $2:1$ double Fourier tritter admits a positive joint POVM on $ABB'$ with both operator marginals \eqref{eq:js}. For $\eg\le e<1/2$ no three-service split in the stated basis has $q_Q\le q_U$.
+\end{theorem}
+\begin{proof}
+Write $h$ for the total number of input ones (the charge) and $\Pi_h$ for its projector. Set $w=p^2$. Decompose $M_y=C_{1y}+C_{2y}+D_y$, taking for $C_{jy}$ the rank-one part in \eqref{eq:f3} at weight $j$ and all three-click records at that weight. Then $\sum_y C_{jy}=w\Pi_j$. Do not assign a same-color constant-input term to these operators. The remainder is diagonal, depending only on $h$. Its subprobability law $D_h$ has the following masses, grouping raw words by detected colors:
+\[
+\renewcommand{\arraystretch}{1.17}
+\begin{array}{c|cccccccc|c}
+ h&\varnothing&0&1&00&01&11&000&111&\text{sum}\\\hline
+ 0&e^3&3pe^2&0&3p^2e&0&0&p^3&0&1\\
+ 1&e^3&2pe^2&pe^2&p^2e&p^2e&0&0&0&1-p^2\\
+ 2&e^3&pe^2&2pe^2&0&p^2e&p^2e&0&0&1-p^2\\
+ 3&e^3&0&3pe^2&0&0&3p^2e&0&p^3&1
+\end{array}
+\]
+Within each column the kernel to raw rows is independent of $h$: single and unlike clicks are uniform, the two-like law is independent of the column pair as proved in F3, and three like clicks have only one possible charge. Hence adjacent rows overlap \emph{word by word} with total $e^3+2pe^2+p^2e=e$. For $j=1,2$ and $c=0,1$ put
+\[
+ K_{jc}(z)=\frac{\min\{D_{j-1+c}(z),D_{j+c}(z)\}}{e} ,
+\]
+using the fine laws. These are probability kernels. Set $K_{jc}=0$ outside these two $j$ values. Start the joint effect at $(y,z)$ with the sum over $j,c$ of
+\[
+ C_{jy}^{AB}\otimes\prj c_{B'}K_{jc}(z)
+ \quad+\quad C_{jz}^{AB'}\otimes\prj c_B K_{jc}(y) .
+\]
+Summing out $z$ in the first term returns the desired coherent part tensored with identity. Summing out $z$ in the second costs only diagonal mass, since the coherent totals are weight projectors. The reverse marginal behaves symmetrically.
+
+At an individual computational basis vector with $A$ weight $a$, $B=b$, $B'=c$, write $x=a+b$, $x'=a+c$. The remaining two diagonal laws are
+\[
+ L=D_x-wK_{x'b},\qquad R=D_{x'}-wK_{xc} .
+\]
+For $x'$ in range,
+\[
+ \{x'-1+b,x'+b\}=\{a+b+c-1,a+b+c\}\ni a+b=x .
+\]
+Thus $w\le e$ proves $L\ge0$ pointwise, and conversely for $R$. Their common total is $d=1-w\one{x\in\{1,2\}}-w\one{x'\in\{1,2\}}$. Add $L(y)R(z)/d$ on this diagonal when $d>0$, nothing when $d=0$. This gives positive effects with
+\[
+ \sum_zG_{yz}=M_y^{AB}\otimes I_{B'},\qquad
+ \sum_yG_{yz}=M_z^{AB'}\otimes I_B .
+\]
+In particular the total is the identity. The diagonal completion did not measure the shared weight before acting on the coherent part.
+\end{proof}
+The adjacent overlap $.40$ suffices for $w=.36$, although the common mass of all four diagonal laws is just $e^3=.064$ and that of either three consecutive laws is $e^2=.16$. It is the restriction of the possible other charge to two neighboring values that makes the joint measurement possible. F3 and F7 can be mixed in either orientation on a fixed static cut. They do not establish necessity of $p^2\le e$ for unrestricted joint measurements.
+
+\subsection{F8: a dense six-mode interferometer without two rail colors}
+Use pairs $A,B,C$ and first apply $H$ on $A$, calling the resulting modes $a_0,a_1$. Put $b_i^\pm=(B_i\pm C_i)/\sqrt2$. Feed $(a_0,b_0^+,b_1^+)$ to an upper tritter $F_3$ and $(a_1,b_0^-,b_1^-)$ to a lower one. In the original column order $(A_0,B_0,B_1; A_1,C_0,C_1)$ the matrix is $H\otimes F_3$, a Fourier matrix of order six up to permutations since the cyclic group of order six is the product of the groups of orders two and three. Every entry has modulus $1/\sqrt6$. The ordering describes the matrix; it does not permit changing which modes form a physical qubit.
+
+The three upper output \emph{rows} restricted to $(B_0,B_1)$ are $(\omega^x,\omega^{2x})/\sqrt6$, $x=0,1,2$. The inner product of the normalized rays of any two distinct such rows has modulus $1/2$. The full columns are orthogonal. Local unitaries (including rail swaps), row phases and row permutations preserve these ray overlaps. A two-color division in which each row sees only one of two orthogonal input rays on $B$ would allow only zero or one. Thus this circuit is not color preserving in any such bases.
+
+\begin{proposition}[F8: a cross-rail split]
+For shared $A$, the six-mode circuit admits the service triple $(e,pe,p^2)$, hence a joint simulation at and above $\eg$.
+\end{proposition}
+\begin{proof}
+Give shared absence to $U$, only $A$ present to $Z$, and full survival to $Q$. When $A$ and exactly one other photon remain, assign one click in each group to $Q$ and both in one group to $Z$. The latter raw records fix the rail of $A$ in the changed basis. The former \emph{coarse} effect is $I/2$ for each of the two masks: either group projector compresses to $I/2$ on the other input, and the two opposite assignments occupy orthogonal input modes within each group (the zeroth versus the other two). Group-preserving unitaries cannot alter this coarse inner product. Individual words can still carry coherence. Summing the two masks supplies a unit each to $Z,Q$ in the two-click row; the $BC$ mask supplies $U$. This is the mass table of F3. The classical service measures $A$ in the fixed $X_A$ basis of the original input, equivalently $Z$ after the local $H$. That fixed basis can be shared once in the simulation for A0.
+\end{proof}
+This result uses the specified physical pairing and cut; it is not a classification of six-mode unitaries. Together F6--F8 distinguish a failed sufficient test, an actual joint measurement missed by the test, and a successful test without color conservation (Figure~\ref{fig:services}).
+
+\section{Bounds for general double multiports}\label{sec:nport}
+
+\subsection{F9: necessary and sufficient loss tests}
+Let the two colors pass through possibly different order-$N$ complex Hadamard unitaries and fix the shared subset of $a$ columns, $1\le a<N$. Retain the complete shared computational string in the classical service. Write $e_{\rm svc}$ for the infimum of losses permitting the three-service criterion for this apparatus. The tests below bound this number, not the loss threshold of arbitrary static optical networks.
+
+\begin{theorem}[F9: marked clicks and triples]\label{thm:f9}
+For $p=1-e$, feasibility requires
+\begin{equation}
+ L_N(p):=\frac{p(1-e^{N-1})}{N-1}\le e^a .\tag{Ncut}\label{eq:ncut}
+\end{equation}
+For character tables of finite abelian groups this can be strengthened by adding $p^N(N-2)/(N-1)$ to the left side. For all the indicated unitaries feasibility is guaranteed by
+\begin{equation}
+ 1-e^a-ap e^{N-1}-c a\binom{N-a}{2}p^2e^{N-2}\le e^a,
+ \qquad c=1/\max(a,N-a-1).\tag{Nsuf}\label{eq:nsuf}
+\end{equation}
+The triple term vanishes for $N-a=1$. Each test has a unique equality root in $(0,1)$, and the feasible set is upward closed in loss.
+\end{theorem}
+\begin{proof}
+Comparing all zeros with all shared bits flipped gives $q_U\le e^a$. Pick columns $i,j$ with $i$ shared, and compare strings having their only one at $i$ or at $j$. Coarsen the counts to the row of the one photon of color one and the row of a uniformly marked color-zero photon (sample rows in proportion to multiplicity). Use a null symbol if the necessary clicks are absent. This classical processing cannot increase the left side of \eqref{eq:coh}.
+
+The cross term vanishes unless $i,j$ both survive. Given also $k$ other survivors, the two color-zero input Fock words have $k$ distinct occupied columns in common and differ by the exchange $i\leftrightarrow j$. Their one-particle cross reduction is $\ket j\bra i/(k+1)$ up to the order of the two words. Indeed the entries are the matrix elements of a single annihilation and creation divided by $k+1$, with just that exchange possible. Uniform marking after the unitary measures this reduction. Color one contributes the reverse exchange. Each row pair has modulus $1/[N^2(k+1)]$ and a phase depending only on $i,j$ and the two rows, not on the spectator subset. Thus unresolved masks add without cancellation. Summing proves
+\[
+ q_Q\ge p^2\E_{k\sim\Bin(N-2,p)}\frac{1}{k+1}
+ =p^2\int_0^1(e+px)^{N-2}\,dx=L_N(p).
+\]
+For a group character table translating all columns by a group element multiplies each row by a fixed phase. At full survival the color-zero columns are the full set less one, and these choices are translates. Color one is flat. The full-record amplitudes therefore have equal moduli at this count. Keep the entire $r=N$ record instead of marking a click there; the contribution improves from $p^N/(N-1)$ to $p^N$. Strict increase in $p$ gives the claimed unique necessary root in both cases.
+
+\mk{A feasible split.} Start with $U$ for every shared-absent mask, $Z$ when the sole survivor is shared, and $Q$ otherwise. From the two-survivor terms allocate a fraction $c$ of each of the three pair masks in every triple consisting of one shared and two replaceable columns. A mixed-side pair is used $(N-a-1)c$ times and a replaceable pair $ac$ times, both at most one.
+
+For each triple condition on a definite bit string of the $N-3$ lost spectator columns. They contribute a diagonal projector in \eqref{eq:opt}, which sums to identity on those spectators. Now combine the three masks on the triple, \emph{not} conditioning on which member of the triple was lost. On the minority blocks \eqref{eq:f3} holds with $1/9$ replaced by $1/N^2$. To check the normalization let $v_j=(U_1)_{yj}/(U_0)_{xj}$ on the chosen columns. Since $1/(U_0)_{xj}=N\ol{(U_0)_{xj}}$, the $(i,j)$ entry of the sum is a product of two column inner products, giving
+\[
+ \frac{1}{N^2}\sum_{x,y}\prj{\ol v}=I_3 .
+\]
+The reciprocal choice has the conjugate identity. Same-color records use the actual column-pair laws, with no assumption of column-independent bunching patterns. The F3 assignment thus keeps one unit of $U$ and changes two units of $Q$ into one each of $Q,Z$. The unused service is independent of the shared member and of all lost spectators after summation. Summing the savings gives precisely the left side of \eqref{eq:nsuf} as quantum mass, against $q_U=e^a$.
+
+For monotonicity of this construction, assign to masks a scalar cost whose expectation is the displayed quantum mass. Cost is zero at zero or one survivor. With two survivors it is one for two shared, zero for two replaceable, and $1-(N-a-1)c/2$ for a mixed pair. With three or more it is the indicator of at least one shared survivor. These costs are nondecreasing under inclusion. Coupling survivors by common uniform random numbers makes their expectation nondecreasing in $p$. Comparing to the strictly increasing $e^a$ and evaluating the endpoints proves uniqueness. The costs account for total mass; they are not a claim that each pair can be split independently.
+
+\mk{Upward closure of actual feasibility.} If a split works at loss $e<1$, independently thin every count with retention $(1-e')/(1-e)$ for $e'\ge e$. Apply this same binomial stochastic matrix separately to the records of each service. It preserves positivity, the service constraints and their scalar totals. Commutation of loss with the interferometer identifies the resulting sum with the true raw measurement at $e'$. The infimum is also attained: there are finitely many count words, the positive subeffects are bounded by $I$, and the defining constraints are closed under limits.
+\end{proof}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=.588cm,y=11cm]
+\foreach \y/\txt in {.1/0.10,.2/0.20,.3/0.30,.4/0.40,.5/0.50}{
+ \draw[slate!23,thin] (2.25,\y)--(16.83,\y);
+ \node[lab,anchor=east,font=\sffamily\scriptsize] at (2.2,\y) {\txt};}
+\draw[slate] (2.25,.52)--(2.25,.10)--(16.83,.10);
+\node[lab,rotate=90] at (.31,.312) {loss probability};
+\foreach \n in {3,4,5,6,8,16}{
+ \draw[slate] (\n,.10)--(\n,.094);
+ \node[lab,anchor=north,font=\sffamily\scriptsize] at (\n,.093) {\n};}
+\node[lab] at (9.57,.041) {multiport order $N$};
+\draw[ink,dashed,semithick] (2.25,.381966)--(16.83,.381966);
+\node[lab,anchor=south,font=\sffamily\scriptsize] at (12,.382) {$e_{\rm g}=0.381966\ldots$};
+\foreach \n/\lo/\hi in {3/.381966/.381966,4/.339007/.431954,5/.299831/.459593,6/.268574/.475980,8/.223809/.491834,16/.140342/.499935}{
+ \draw[slate!58,line width=1.1pt] (\n,\lo)--(\n,\hi);
+ \fill[sea] (\n,\hi) circle [radius=3.1pt];
+ \fill[warm] (\n,\lo) circle [radius=2.3pt];}
+\node[anchor=north west,inner sep=0pt,text=ink] at (17.7,.523) {\small\renewcommand{\arraystretch}{1.22}\begin{tabular}{@{}r@{\quad}r@{\quad}r@{}}
+ \toprule $N$&\textcolor{warm}{Necessary}&\textcolor{sea}{Sufficient}\\\midrule
+ 3& .381966 & .381966\\4& .339007 & .431954\\5& .299831 & .459593\\6& .268574 & .475980\\8& .223809 & .491834\\16& .140342 & .499935\\\bottomrule
+\end{tabular}};
+\node[lab,font=\sffamily\scriptsize] at (21.4,.102) {Each entry $d$ means\\$d<\text{root}<d+10^{-6}$.};
+\end{tikzpicture}
+\caption{F9 for one shared column. Each segment joins the group-table necessary root (rust) and the general triple-construction sufficient root (teal) for a single order. The table gives rational brackets, not rounded point estimates. The two roots coincide at order three, where both left sides reduce to $p^2$. No interpolation between orders or assertion about unrestricted joint simulation is intended.}\label{fig:roots}
+\end{figure}
+
+\subsection{Exact brackets and the balanced-cut obstruction}
+For $a=1$, the sufficient left side becomes $p(1-e^{N-1})-(N-1)p^2 e^{N-2}/2$. Given survival of the shared photon, the costs for zero, one and more than one other survivor are $0,1/2,1$. This explains the increase with $N$; at $.40$ the values for $N=3,4$ are $.36,.4752$. The asymmetric Walsh split of Section~\ref{sec:f5} therefore improves on the generic triple construction.
+
+For reproducibility of every bracket in Figure~\ref{fig:roots}, let $D=10^6$, $j=Da_0$ for a displayed decimal $a_0$, $k=D-j$. For the necessary and sufficient columns respectively the integer numerators of the gaps after clearing denominators are
+\begin{align*}
+ &k(D^{N-1}-j^{N-1})+(N-2)k^N-(N-1)jD^{N-1},\\
+ &2k(D^{N-1}-j^{N-1})-(N-1)k^2j^{N-2}-2jD^{N-1} .
+\end{align*}
+Each is positive at its listed $j$ and negative at $j+1$ (recompute $k$). These twelve pairs of strict integer comparisons and monotonicity suffice. For group tables the necessary root is at most $e_{\rm svc}$, which is at most the sufficient root. An interval between the tests is not a region of known impossibility.
+
+At $.40$ the weak bounds $L_N$ for $N=3,4,5,6$ are respectively $.252,.1872,.14616,.1187712$; the group improvements give $.36,.2736,.20448,.156096$. For $a\ge\lfloor N/2\rfloor$ and $N\ge4$ the group test excludes feasibility. The weak test alone does so for $N=4$ and $N\ge6$: check $6,7$ directly and use $L_{N+2}/L_N>(N-1)/(N+1)>.4$ while $.4^{\lfloor N/2\rfloor}$ falls by a factor $.4$. These are exclusions for the specified service rule. In particular F7 precludes inferring a communication advantage from them.
+
+\section{What one round of basis control buys}\label{sec:construction}
+
+The distinction between I and G already matters for strict dual rail. We first bound information propagation for a controller with a bounded causal neighborhood. We then construct a Bell measurement that saturates the resulting power of $\delta$ at fixed error. Its only feedback chooses between two destructive readouts. The quadratic cost here and the quadratic cost in J4 have different explanations.
+
+\subsection{C2: propagating the part that cannot be shared}\label{sec:propagate}
+Use a bipartite graph of sources and destructive stations, including single-source measurement stations. Each source $r$ has at most $b$ arms with fixed photon numbers $n_{rf}$ to stations $f$, $\sum_f n_{rf}\le s$. Classical choices follow a fixed directed acyclic graph of possible dependencies. Include even branches that need not be used; a canceled operation can return a null symbol. Let $J(f)$ be the set of distinct sources incident to $f$ or to any possible controller ancestor of $f$, and $c=\max_f|J(f)|$. Final classical decoding without control of the optics does not enter this definition. Independent private apparatus must undergo the prescribed loss.
+
+\paragraph{Remote memory test.} The entire unknown input enters through $M_0$ boundary sources. Reconstruction uses only the classical reports and quantum ports on remote output sources. One step goes from $r$ incident to $f$ to any different $r'\in J(f)$. Suppose at least $\ell$ such steps are necessary to reach an output source, with $\ell\to\infty$ and $\log M_0=o(\ell)$. This choice of metric includes a possible direct jump to a controller, not just optical adjacency.
+
+\begin{proposition}[C2: a causal propagation bound]\label{prop:c2}
+With fixed arm numbers and the above remote test,
+\begin{equation}
+ \begin{split}
+ F_e&\le\tfrac34+\tfrac14\min(1,M_0\lambda^\ell),\\
+ \lambda&=(c-1)\max_r\sum_f D_{n_{rf}}\le 2\delta(c-1)\min(s,\sqrt{bs}) .
+ \end{split}\tag{3}\label{eq:prop}
+\end{equation}
+In particular for $c\ge2$ success requires $s\ge[4b(c-1)^2\delta^2]^{-1}$. This is a uniform quadratic lower bound only if $b,c$ are uniformly bounded.
+\end{proposition}
+\begin{proof}
+For each arm independently extract the symmetric component of \eqref{eq:dn}. Mark the residual component red with probability $D_{n_{rf}}$. These probabilities are independent of all quantum states because each arm has a fixed number. Start with the input sources shared. A red arm of a shared source makes its incident station and all that station's controller ancestors shared. A shared station makes all its incident sources shared. Iterate until closed. The region and flags are chosen before running the conditional channels.
+
+If the region misses the output, run the shared stations just once in causal order and copy their reports. Every ancestor of a shared station is shared, so no two settings can be demanded of it. Arms from shared sources to other stations have the two-output symmetric component. Give each other source two independent preparations, with the same chosen flags but separate conditional channels. Marginalizing one experiment gives exactly the original conditional network, including correlations between arms. This argument does not split an individual unknown state into independent sources.
+
+A hit implies a directed path with no repeated source and hence distinct required red flags. For a fixed start the sum of probabilities of all length-$\ell$ simple prefixes is at most $\lambda^\ell$ by expanding one step at a time. Apply a union bound and A0. The estimates on $\lambda$ follow from $\sqrt n\le n$ for positive integers and Cauchy--Schwarz. If $\lambda<1$, the exceptional mass tends to zero, which precludes reliable memory.
+\end{proof}
+With $c$ bounded alone one still needs $s\ge[2(c-1)\delta]^{-1}$. With no control, $c$ can be the maximum number of sources meeting a station. Arbitrary processing inside a destructive station does not alter this proof. A long-range controller may alter it substantially.
+
+\paragraph{C3: number coherence across arms.} An arm-number measurement is not harmless for a general fixed-total source. Instead each retained-count weight for $s_r$ photons dominates $(2\eps)^{s_r}$ times the half-loss weight, since $\eta\ge\eps$. The conditional reductions are the same. Thus a complete half-loss channel can be extracted with that mass, leaving a positive mixture of reductions. Mark its residual source red and on a red shared source close over \emph{all} incident stations and their ancestors. On an unmarked shared source split each mode equally. At shared stations use one output and discard the other, elsewhere send one to each copy. In either marginal every mode has transmission amplitude $1/\sqrt2$ with orthogonal unused modes, preserving the correct arm coherences. Now each propagation step costs at most $b(c-1)[1-(1-2\delta)^s]\le2\delta b(c-1)s$. This argument gives only an inverse-linear bound with bounded degrees.
+
+\paragraph{C4: comparison with general recovery.} A qubit Pauli up to phase is a pair $(x,z)\in\F^{2n}$ acting as $X^x Z^z$ componentwise. Commutation is given by vanishing of $x\cdot z'+z\cdot x'$. Choose a uniformly random $(n-1)$-dimensional subspace $H_0$ on which this alternating form vanishes. Commuting Hermitian representatives of a basis have a joint positive eigenspace of dimension two: in the product expansion of their projectors only the identity has trace. The probability for a specified nonzero vector to lie in $H_0^\perp$ is $(2^{n+1}-1)/(4^n-1)\le2^{1-n}$. Indeed one can complete any nonzero vector to a symplectic basis by choosing a partner of pairing one and iterating on the orthogonal complement. Thus the symmetry is transitive and counting gives the ratio.
+
+On an erased set $J$ the probability that any nonidentity supported Pauli lies in $H_0^\perp$ is at most $2^{2|J|+1-n}$. Otherwise each such Pauli anticommutes with a generator and has zero compression to the code. Since Paulis span the matrix algebra, the lost reductions of the two codewords are both maximally mixed with zero reduced cross term. Expanding in a lost-system basis thus gives orthogonal equal-length survivor vectors for all pairs of logical and lost indices. Mapping them to those two registers recovers the qubit. Split off $|J|>n(1/2-\delta/2)$ by Hoeffding. The resulting mean failure is at most $e^{-n\delta^2/2}+2^{1-n\delta}$. This comparison uses an arbitrary quantum decoder, unlike the next construction.
+
+\subsection{D0: two destructive bases from one short code}
+Take odd $n=2r_0+1$ and a uniform nested pair of binary spaces $C_0<C\subseteq\F^n$ of dimensions $r_0,r_0+1$. For $v\in C\setminus C_0$, encode $u$ as the equal-amplitude coset state $\ket{C_0+uv}$. In the $Z$ basis the supports are the two cosets. In the $X$ basis the supports of the positive and negative logical eigenstates are $C^\perp$ and $C_0^\perp\setminus C^\perp$: summing the binary characters over $C_0$ is zero unless the character is trivial there, and the remaining sign is its value at $v$.
+
+A mask is good if no element of either $C\setminus C_0$ or $C_0^\perp\setminus C^\perp$ is supported entirely in the missing set $J$. The projected supports on the surviving coordinates are then disjoint for either requested basis. Detect the mask by total photon number in each measured pair. On a good mask the coarse logical effects are ideal projectors: success probabilities one and zero on the two eigenvectors force zero off-diagonal by positivity. This proves the claim also with an entangled reference. The same good event works for both bases, so no basis choice depends on the erasures of that block.
+
+Each nonzero vector has probability $2^{r_0}/(2^n-1)$ to belong to either specified difference separately, by transitivity of invertible binary transformations and of their inverse transposes. A union bound on supported vectors below the preceding loss cutoff gives
+\begin{equation}
+ \Pr(\text{bad mask})\le e^{-n\delta^2/2}+2^{2-n\delta/2}\le5 e^{-n\delta^2/2}\tag{4}\label{eq:css}
+\end{equation}
+in the code average. The last inequality uses $\delta\le1/2<\log2$. For $0<\tau<.1$ take the first odd $n\ge 2\log(10/\tau)/\delta^2$. Some pair has bad probability below $\tau$; exhaustive enumeration and the finite mask sum can select it, using a slightly higher rational loss if desired. All blocks may reuse it. This is a Calderbank--Shor--Steane type code with exactly $n$ photons in $2n$ modes. The existence argument is not an efficient source preparation algorithm.
+
+\subsection{D1: a fixed three-photon attempt}
+Let the protected logical coordinates of two sources be $u,v$. The first also emits a leaf $H\ket u$ and the second emits $\ket{vv}$. This specifies a controlled isometry on basis states, extended linearly, not copying an unknown state. Only these three leaves enter the interferometer. Keep rail zero of each pair fixed, cycle the three one rails to their successors, apply $H$ in each output pair, and count. Success requires one photon per pair. Without loss the output supplies for input bits $w$ are $1-w_i+w_{i-1}$, so only $000,111$ qualify; loss cannot pass the total count test. For each successful port word of parity $b$ the amplitude is
+\begin{equation}
+ \bra{\text{word}}U(H\ket u\ket{vv})=\tfrac14(-1)^{uv+bv}.\tag{5}\label{eq:attempt}
+\end{equation}
+The $H$ on the first leaf supplies $(-1)^{uv}/\sqrt2$ and the three final rotations supply the rest. Restore the loss amplitude $\eta^{3/2}$. The eight words have total probability $p_0=\eta^3/2\ge1/16$. They implement a controlled phase $\mathrm{CZ}:\ket{uv}\mapsto(-1)^{uv}\ket{uv}$ and a known $Z_v^b$. The success effect is $p_0 I$, so disjoint attempts have independent flags even on entangled controls. A refined failure Kraus operator, indexed also by the lost word, is just a diagonal function of $u,v$. It need not be a Pauli. It becomes a scalar if both protected coordinates are later measured in $Z$.
+
+\subsection{D2 and D3: choosing one path and deleting the rest}
+For the endpoints $i,j$ of a desired Bell measurement use $R$ independent relay sources. Each candidate path has the form
+\[
+ \underbrace{i\;{-}\;a}_{\text{left source}}
+ \ \xleftrightarrow{\ 1:2\ }\ 
+ \underbrace{b\;{-}\;c}_{\text{relay}}
+ \ \xleftrightarrow{\ 2:1\ }\ 
+ \underbrace{d\;{-}\;j}_{\text{right source}} .
+\]
+Internal dashes are preformed controlled phases; arrows are D1 attempts with the two-leaf ends on the relay. The four protected bits per candidate start in $\ket+$; different paths share only the endpoints within the end sources. First specify the graph, including an initial $H$ on the right endpoint before attachment, then encode each coordinate by D0 with leaves as prescribed above. No cross-source entanglement is prepared.
+
+Run all attempts in parallel. Choose the first path with two successes. A single round of classical control asks for $X$ at the four separate protected stations of that path and $Z$ at every other protected station. The endpoints always use $X$. With no qualifying path mark failure and still complete the readout. No photon is moved between candidate paths. On a deleted path, conditioning on all its $Z$ values makes every internal phase and every refined failure a scalar, leaving just $(-1)^{ia+dj}$ on the endpoints. Include these known $Z$ corrections in the frame. This deletes even an unchosen double success; two parallel controlled phases must not be counted as one.
+
+On the chosen path absorb the D1 signs into the four $X$ bits $p_1,\ldots,p_4$. Addition in exponents is modulo two. The diagonal amplitude on the endpoints is
+\begin{equation}
+ \begin{split}
+ &2^{-4}\sum_{a,b,c,d}(-1)^{ia+ab+bc+cd+dj+p_1a+p_2b+p_3c+p_4d}\\
+ &\hspace{15mm}=\tfrac14(-1)^{(i+p_1)(j+p_4+p_2)+p_3(j+p_4)} .
+ \end{split}\tag{6}\label{eq:path}
+\end{equation}
+Summing over $a,d$ sets $b=i+p_1,c=j+p_4$. Each word has probability $1/16$ and yields a controlled phase up to known frames. Including the initial right Hadamard, corrected endpoint bits $p',q'$ have amplitude $2^{-1/2}(-1)^{ip'}\one{i\oplus j=q'}$ on the original basis input. These four bras are exactly the Bell basis.
+
+\begin{theorem}[D: a strict dual-rail interface]\label{thm:d}
+At $0\le\eps<1/2$ and $0<\xi<.1$, model I with $(d,h)=(0,1)$ admits a logical Bell measurement with input-independent failure probability below $\xi$, using $O(\delta^{-2}\log^2(1/\xi))$ photons per bounded-port source and no added photons at the fusion stations.
+\end{theorem}
+\begin{proof}
+Choose $R=\lceil256\log(2/\xi)\rceil$, $\tau=\xi/[2(4R+2)]$ and the block length from \eqref{eq:css}. No double success has probability $(1-p_0^2)^R\le e^{-R/256}$. Require all $4R+2$ masks to be good; their union error is below $(4R+2)\tau$. Loss on a protected block can be commuted to its sole readout since the other stations act on different modes. It is not charged a second time. Both kinds of coarse flags have scalar effects. On failure ignore the entire edge record and return two uniform bits. This is exactly a perfect Bell measurement followed on the failed component by independent resampling, including its action on any reference. There is no postselection of the network. Potential failures on disjoint edges are independent.
+
+The two endpoint sources each use $(R+1)n+R$ photons per such port; each relay uses $2n+4$. The edge total is $(4R+2)n+6R$. As $n=O(\delta^{-2}\log(1/\tau))$, the stated budget follows.
+\end{proof}
+At $.40$ loss $p_0=.108$ and $p_0^2=.011664$. For instance at $\xi=.01$ the displayed choices give $R=1357$, $1/\tau=1086000$, $n=3241$, and $17\,606\,772$ photons per edge. This example illustrates the scale of an existence bound, not an assertion that $1\%$ is below the memory bound proved later.
+
+A fixed delay must cover local flag collection and switching; its attenuation is part of the stipulated loss. At fixed $\xi$ both source degree and the size of control neighborhoods stay bounded as $\delta$ varies. Replacing each local wire in the memory of Section~\ref{sec:memory} by this apparatus preserves remote distance up to a constant factor, since a controller reaches only the candidates of the same wire. In that intersection of hypotheses, \eqref{eq:prop} and D match at $\Theta_\xi(\delta^{-2})$. A shared protected qubit cannot, however, be read in two different bases at the request of different simulations. Grouping the entire Bell apparatus into one station would count one feedback round there, not zero. This construction does not answer the strict dual-rail G question.
+
+\section{Static Bell measurements from fixed sources}\label{sec:slots}
+
+\subsection{B0: the strict pairwise benchmark}
+Put $t$ rows of $m$ dual-rail qubits on each side. The logical $X$ eigenstates are $2^{-t/2}(\ket{0^m}+a\ket{1^m})^{\otimes t}$, $a=\pm1$; the $Z$ words are the equal superpositions of row strings of given parity. Mix corresponding rails of like color across sources on balanced splitters. Declare a row unlike if both colors are seen; take the product of the row parity signs for $ZZ$. A missed unlike row requires one side completely lost, so $p_Z\le 2t\eps^m$. For $XX$ use the product of the output port signs on the first fully detected row with both colors; if none, guess positive. Indeed for $X$ inputs $a,b$ the unlike component is proportional to $b\ket{0^m,1^m}+a\ket{1^m,0^m}$. The relative optical sign is exactly the product of the $2m$ port signs. Thus $p_X\le(1-\eta^{2m}/2)^t$.
+
+Conserved color totals make the coarse effects commute with $ZZ$. Simultaneously flipping the first row on both sides realizes $XX$ and leaves the decoder invariant, so the effects are Bell diagonal. Taking $t=\lceil C\eta^{-2m}\rceil$, first increasing $C$ and then $m$, makes both errors arbitrarily small when $\eps<\eta^2$. Conversely A1 applies on a static oriented cut of such one-pair to one-pair stations when $\eps\ge\eta^2$. This explains $\eg$ for that benchmark; it does not restrict every interferometer to a pairwise measurement.
+
+\subsection{B1: the sparse slot isometry and the full record}
+Return to the $K$ addresses of Section~\ref{sec:dense}, now at odd $t$, $4\mid K$, with $K\ge 8t^2$ for the large-size bounds. Divide the addresses into four equal classes $R_x,R_y,B_x,B_y$. Here $R,B$ denote red and blue, not the two sources. Pair opposite colors on the same axis in matching orders. For $r(S)$ the number of red addresses and $N=\binom Kt$, put
+\begin{equation}
+ \ket{\bar u}=\sqrt{2/N}\!\sum_{r(S)\equiv u\ (2)}\ket S,\qquad
+ \ket{\bar x_a}=N^{-1/2}\sum_S a^{r(S)}\ket S,\quad a=\pm1 .\tag{7}\label{eq:b1}
+\end{equation}
+The color swap sends $r$ to $t-r$, balancing the two cosets and realizing logical $X$. A $\pi$ phase on the first layer of every red address realizes logical $Z$. Each port contains exactly $mt$ photons.
+
+\paragraph{Layer optics.} Mix the same slot and layer from the two ports, here called $A,B$. Use a balanced splitter with amplitude ratio $\zeta=1$, except that the first layer of a $y$ slot uses $\zeta=-\ii$ on the second input. Suppressing the vacuum, the lossless table is
+\[
+ \ket A\mapsto\frac{\ket{10}+\ket{01}}{\sqrt2},\quad
+ \ket B\mapsto\zeta\frac{\ket{10}-\ket{01}}{\sqrt2},\quad
+ \ket{AB}\mapsto\zeta\frac{\ket{20}-\ket{02}}{\sqrt2} .
+\]
+The last line results from cancellation of the $\ket{11}$ amplitude. For each output occupation $(i,j)$ use the independent binomial thinning probabilities to $(c,d)$, with no change in the coherent product of input amplitudes for that same $(i,j)$. This specifies every lossy matrix element, including collisions. Call an address seen if at least one photon is detected, and qualified if exactly one is counted in every layer. The qualified sign is the product of the layer port signs. For a single occupied instance, the sign measures $X$ or $Y$ on the two possible origins. Indeed the cross term for that product is the product of the layer phase ratios, so only one layer should carry the $Y$ phase. Partial loss makes the two possible origins orthogonal in the environment. The same decoder is applied even to a doubly occupied address.
+
+\paragraph{Decoder.} If the seen count is even, report $(-1)^{\#\text{ seen red}}$ for $ZZ$; otherwise report $+1$. For each axis with at least $q$ qualified slots of each color, take the product of the two means of the first $q$ signs in their respective classes. Use zero for an incomplete axis. For $XX$ report the sign of the sum over axes, with zero mapped to positive. Never use a sign to select a sample.
+
+The effects commute with the input total number per slot and layer, because each splitter preserves that total and thinned counting is diagonal at the output. We may resolve the two-source \emph{total} occupation of a slot, but not its origin at total one. Total red occupation parity in a fixed layer is logical $ZZ$. Simultaneous color swap is $XX$ and leaves both reports invariant, including the odd-seen case. As the common eigenspaces are one-dimensional, the resulting logical effects are exactly
+\begin{equation}
+ E_y=\sum_b T(y\mid b)\Pi_b,\qquad T(y\mid b)\ge0,\qquad \sum_yT(y\mid b)=1 .\tag{8}\label{eq:bellkernel}
+\end{equation}
+This describes an ideal Bell measurement followed by classical noise, also on external systems conditional on each report. The worst wrong-label probability is at most $4(p_Z+p_X)$, by taking the sum of the four conditional errors. The raw counter record need not itself have the symmetry used for \eqref{eq:bellkernel}.
+
+\subsection{Why a fixed two-axis statistic works}
+\begin{theorem}[B1: a fully static fixed-number interface]\label{thm:b1}
+For each $\eps<1/2$ and fixed target $0<\xi<.1$ the measurement above can achieve worst-label error less than $\xi$ in G, with $mt=\exp[O_\xi(1/\delta)]$ photons per port, $Km$ modes per port and $Km$ two-mode cells per edge.
+\end{theorem}
+\begin{proof}
+Under the uniform logical input the diagonal occupation law consists of two independent uniform $t$-sets. Their collision probability is at most $t^2/K$. When they are disjoint, missing no whole active slot makes the seen count $2t$ and the seen parity exact. Thus
+\begin{equation}
+ p_Z\le t^2/K+2t\eps^m .\tag{9}\label{eq:bz}
+\end{equation}
+For product $X$ inputs $a,b$ and a fixed disjoint union $U$ of $2t$ addresses the origin bit at each slot indicates the emitting source. There are exactly $t$ of each. Up to global phase the state is
+\begin{equation}
+ \bigotimes_{i\in U}\diag(1,(ab)^{\one{i\text{ red}}})\ket{D^{2t}_t},\qquad
+ \ket{D^n_j}=\binom nj^{-1/2}\sum_{|x|=j}\ket x .\tag{10}\label{eq:dicke}
+\end{equation}
+We write the tensor product of diagonal operators as acting on the one Dicke state. The equality follows by factoring the first source's phase out of each assignment. Qualification has independent probability $f=\eta^m$ and does not distinguish the two origins. Ignoring the other signs traces out those origins.
+
+Before red phases, any $h$ chosen origins have a reduction diagonal in $\ket{D^h_j}$, of weights $\binom tj\binom t{h-j}/\binom{2t}h$ by collecting the complementary weights. The uniform phase mixture of $[(\ket0+e^{\ii\phi}\ket1)/\sqrt2]^{\otimes h}$ has weights $2^{-h}\binom hj$, since unequal weights average to zero. Sampling $h$ balls from $t$ of each type with and without replacement can be coupled until the first repeat. Thus the trace distance of these mixtures is at most $h(h-1)/(4t)$. This is an approximation only on the selected coordinates, not an independent origin model for the entire state.
+
+With all classes available $h=4q$. In the phase mixture the blue means have conditional expectation $v=(\cos\phi,\sin\phi)$ and the red means $ab\,v$. The four coordinate estimates each have variance at most $1/q$. Except with probability $64/q$ they are all within $1/4$ by Chebyshev's inequality. Then the error in their dot product is at most $2\sqrt2/4+2/16<1$, giving the correct sign for every $\phi$.
+
+The uniform union can itself be coupled to $2t$ draws with replacement at cost at most $2t^2/K$. In the latter experiment the number qualified in each class has mean $\mu=tf/2$ and variance at most $\mu$. For $tf\ge8q$ the probability of any shortage is at most $16/\mu$ by the same inequality. Including the original collision bound yields
+\begin{equation}
+ p_X\le 3t^2/K+32/(t\eta^m)+4q^2/t+64/q .\tag{11}\label{eq:bx}
+\end{equation}
+For $0<\sigma<\min(.1,\xi/32)$ choose $q=\lceil64/\sigma\rceil$ and $B=\lceil\max(8q,32/\sigma,4q^2/\sigma)\rceil$. Set
+\begin{equation}
+ \begin{split}
+ m&=\max\left(1,\left\lceil\frac{\log(2(B+2)/\sigma)}{\log(\eta/\eps)}\right\rceil\right),\qquad K=4\lceil t^2/\sigma\rceil,\\
+ t&=\text{least odd integer at least } B\eta^{-m} .
+ \end{split}\tag{12}\label{eq:bpar}
+\end{equation}
+Use $m=1$ at zero loss. Then $B\le t\eta^m<B+2$, $2t\eps^m\le\sigma$, and $t^2/K\le\sigma/4$. The bounds sum to at most $5\sigma$, giving worst-label error at most $20\sigma<\xi$. The budget follows from $m=O_\xi(1/\delta)$. A standalone terminal $Z$ measurement counts seen red slots directly, with probability of error at most $t\eps^m$; its effect is diagonal in $Z$ by the disjoint supports.
+\end{proof}
+
+\subsection{A small coherent contraction, including collisions}\label{sec:k8}
+The following calculation tests the origin coherence in \eqref{eq:dicke} independently of any large-$K$ estimate. Use $K=8,t=3,q=1$, with addresses $0,\ldots,7$ in the order $R_x,R_y,B_x,B_y$ twice. The disjoint part has $\binom86=28$ unions and $\binom63=20$ choices of first origin set $A$ in each. Each two-port computational coefficient is $1/28$ on its support. For fixed union $U$ and selected addresses $I$ (the first qualified pair of each complete axis), let $r_i$ be the observed signs. For a fixed unused-origin string $d=A\setminus I$ form a row vector
+\[
+ v_d(j)=\sum_{\substack{A\subset U,\ |A|=3,\ A\setminus I=d\\
+        (r(A)\bmod 2,\,r(U\setminus A)\bmod 2)=j}}
+       \prod_{i\in I\setminus A}r_i(-\ii)^{\one{i\text{ on }y}} .
+\]
+The logical effect for these signs before applying the decision rule is $\sum_d v_d^*v_d/(784\cdot 2^{|I|})$. Average over the three slot statuses with probabilities $l,1-l-f,f$ and sum the raw effects with the indicated reports. This is the contraction in \code{disjoint\_t3}. Its four effects sum to a diagonal matrix of assignment counts divided by $784$, \emph{not} a scalar times $I$. In the order $00,01,10,11$ the counts are $120,160,160,120$: for first red count $i$ and second red count $j$, sum $\binom4i\binom4{3-i}\binom{4-i}j\binom{1+i}{3-j}$ over the corresponding parities. The total disjoint probability on the maximally mixed input is $560/(4\cdot784)$.
+
+For an explicit sign check use all four classes once, with the two within-axis products ordered as $++,+-,-+,--$. On $\ket{D^4_j}$, multiply each individual sign-word probability by 48 to obtain
+\[
+ \begin{array}{c|rrrr}
+ j&++&+-&-+&--\\\hline
+ 0&3&3&3&3\\1&6&3&3&0\\2&8&2&2&0\\3&6&3&3&0\\4&3&3&3&3
+ \end{array}
+\]
+Each entry applies to four actual words. To reproduce it, sum $\prod_{i\in S}r_i(-\ii)^{\one{i\text{ on }y}}$ over the $j$-sets, square the modulus and divide by $16\binom4j$. The weights from $D^6_3$ are $(0,1,3,1,0)/5$. With ties positive the conditional decision means for the two product signs are $1,-1/5$, giving correlation $3/5$. With just one available axis the two-position $XX$ or $YY$ expectation is also $3/5$: a flip exchanges the two unlike bits with probability $2\binom42/\binom63$. With no complete axis the correlation is zero. Thus the disjoint conditional correlation is $3/5$ times the conditional probability of at least one complete axis, and equals $3/5$ at zero loss.
+
+For a second contraction, \code{complete\_k8}, group all ordered pairs of three-sets by the eight local totals $0,1,2$. Within each group sum over \emph{pairs} of assignments for the bra and ket. Multiply the corresponding single-layer effects from the table above and independently thin the two detector counts. In each class propagate the seen parity and the first nonzero qualified sign, then combine the red and blue records of each axis and apply the two decisions. Divide again by $784$. For $(m,\eps)=(1,0),(1,2/5),(2,1/2)$ the disjoint matrices agree entry by entry with the first calculation; inclusion of all collision sectors restores $I_4$ as their sum. This test is intentionally outside the sparsity regime used for the asymptotic estimates.
+
+\subsection{B3 and B4: a converse and a physical distinction}
+For \eqref{eq:b1} with the specified slot interferometers, even allowing arbitrary classical decoding,
+\begin{equation}
+ \begin{split}
+ p_Z&\ge(1-t^2/K)[1-(1-\eps^m)^{2t}]/3,\\
+ p_X&\ge(1-t^2/K)(1-\eta^m)^{2t}/2 .
+ \end{split}\tag{13}\label{eq:b3}
+\end{equation}
+Indeed, in the disjoint sector randomly order the union. If there is a completely lost slot, hide the address of the first such slot, revealing the rest and the loss pattern on the ordered list. The target $ZZ$ is determined by the parity of the union. On the maximally mixed test we may evaluate the conditional record using the four product $X$ inputs: the union fixes $ZZ$ already. A local red phase on the traced position in \eqref{eq:dicke} does not affect any other statistic, and that slot is indistinguishable from vacuum. Its address is uniform on the remaining $K-2t+1$ choices, at least one third of either color. For $XX$, if no slot is intact the environment fixes every origin, removing all sign information. This proves \eqref{eq:b3}. Since $1-t^2/K\ge7/8$, errors at most $.01$ imply $t\eps^m<.02$ by $1-x\le e^{-x}$ and $t\eta^m>.48$ by Bernoulli's inequality. Thus $m>\log24/\log(\eta/\eps)$ in this family.
+
+One cannot simply rotate this construction to strict dual rail. For $s$ photons made in $2s$ modes, appending vacuum and passive rotations preserve the rank bound $\rank\Gamma\le2s$ on the one-particle matrix $\Gamma_{ij}=\langle a_j^\dagger a_i\rangle$. For $m\ge2$ a one-particle move cannot connect different sets in \eqref{eq:b1}. The positive $X$ word has $\Gamma=(t/K)I_{Km}$ of rank $Km>2mt$. The same rank obstruction holds for a collection of maximally mixed encoded Choi ports: fixed number in each port makes cross-port one-particle entries zero. This is a necessary rank test, not a characterization of passive preparability.
+
+\section{Network converses for slotwise interference}\label{sec:network}
+
+A bad single-port measurement need not prevent an outer code from using many such ports. To prove a cost per source we instead isolate a positive part of every edge that can be simulated with one shared input. The residual part must carry any obstruction to a two-output simulation all the way across the network.
+
+\begin{theorem}[E: a network cost for three port families]\label{thm:e}
+Consider the remote test of Section~\ref{sec:propagate} on a G network. Sources may contain arbitrary joint logical states on their ports, with arbitrary outer encoding and global classical decoding. Each edge consumes two matched ports by the slotwise layer optics of B1. Edge parameters may vary; there is no mixing of light between different edges or feedback into the optics. Fixed local destructive measurements are allowed. For $0<\eps<1/2$, each row of the following table requires $s\ge\eta^{-m_*}$, where $m_*=\log(1+\gamma)/\log(\eta/\eps)$:
+\[
+\begin{array}{lll}
+ \text{port space}&\text{record}&\gamma\\\hline
+ \text{B1},\ K\ge256t&\text{orbit under simultaneous color swap}&1/3\\
+ \text{B1},\ K\ge8t^2&\text{raw PNRD}&.10\\
+ \text{E5a or E5b as defined below}&\text{raw PNRD}&.0002
+\end{array}
+\]
+The orbit in the first row is taken separately on each edge. The last bound is independent of the size of the encoded alphabet. In all cases $\log s\ge (\log2)\log(1+\gamma)/(4\delta)-O(1)$.
+\end{theorem}
+We prove the rows in turn. A virtual refinement in the proof means positive subeffects summing to the actual raw effect. It is not an instruction for the detector. For example, resolving the lost word before tracing the environment is legitimate; resolving the full source assignment of intact slots generally is not.
+
+\subsection{E1: two kinds of missing information}
+In B1 let an identifier (ID) consist of one paired red and blue slot on the same axis. There are $2t$ active slot instances on an edge; two can occupy the very same slot. Resolve each slot's input total, and for total one resolve the layers surviving. A missing layer in a singly occupied slot fixes its origin in every nonzero matrix element, because the lost modes for the two origins are orthogonal. For this subsection sum the raw records in each color-swap orbit after the refinements. Define two events:
+\begin{description}[style=nextline,leftmargin=1.4em]
+\item[$E$:] Some ID contains just one active instance and that instance is completely lost. Choose the first such ID and fix its source. Flip the color of that instance in both the bra and ket assignments. This bijection preserves the all-vacuum record there and the amplitudes of the logical computational code. For first source $A$ the effect therefore commutes with $X_A$; for $B$ with $X_B$. The refinement is invariant under swapping both colors everywhere, and total parity still commutes with $ZZ$. Thus its orbit effect lies in the span of $I,XX$.
+\item[$N$:] Among the singly occupied slots that are intact at least one color is missing. If red is missing, all red origins are fixed across the matrix element, including double slots, so each side's red parity is fixed. If blue is missing use fixed total $t$ on each side. The effect is computationally diagonal, hence after the orbit sum lies in the span of $I,ZZ$.
+\end{description}
+The flip in $E$ preserves $N$ because its instance was completely lost. Thus their intersection has scalar effects. Summing all records leaves occupation-diagonal coarse events. Swapping all colors on just one side preserves the ID multiplicities and the event $E$, so its total is scalar on the code. With $S$ singleton IDs and $q_0=\Pr(E^c)$, we may compute $q_0=\E(1-l)^S$ with two independent uniform sets.
+
+Expose the two sets sequentially without replacement within each side. Let $Y$ count entries into IDs already visited. Then $S\ge2t-2Y$, and each conditional collision probability is at most $p_*=4t/(K-t+1)$. Iterating the conditional expectation of $(1-l)^{-2Y}$ gives
+\begin{equation}
+ q_0\le\big[(1-l)\{1+p_*((1-l)^{-2}-1)\}\big]^{2t}\le(1-.9l)^{2t}.\tag{14}\label{eq:e1}
+\end{equation}
+Indeed $p_*\le4/255$ and $(1-l)^{-2}-1\le6l$ for $0\le l\le1/2$. This handles actual collisions rather than discarding a small mass on each of many edges. If the numbers of singly occupied red and blue slots are $r,b$, the conditional probability of $N$ is $(1-f)^r+(1-f)^b-(1-f)^{r+b}$. Since $r+b\le2t$, arithmetic--geometric mean and monotonicity of $2x-x^2$ on $[0,1]$ give the lower bound $2a-a^2$ with $a=(1-f)^t$. If $f\le4l/3$, then $1-f\ge(1-.9l)^2$, so
+\begin{equation}
+ \min_z\Pr(N\mid z)\ge (1-f)^t\ge q_0 .\tag{15}\label{eq:e2}
+\end{equation}
+Here $z$ is the Bell $ZZ$ sign; the coarse event depends at most on $z$.
+
+\subsection{E2 and E3: making the flags independent of the input}\label{sec:e3}
+Let $w=\Pr(E\cap N)$ and $n_z=\Pr(N\mid z)-w$. The mass of $N\setminus E$ need not be scalar. Put $a'=\min_z n_z$. On its $z$ eigenspace retain a fraction $a'/n_z$ of each effect, zero for a null denominator. Send the positive remainder to a general measurement. This yields the four scalar totals
+\begin{equation}
+\begin{array}{c|cccc}
+ \text{service}&\text{unused}&X\text{ only}&Z\text{ only}&\text{general}\\\hline
+ \text{mass}&w&1-q_0-w&a'&q_0-a'
+\end{array}\tag{16}\label{eq:e3}
+\end{equation}
+Each nonzero service divided by its mass is a measurement. One-basis services are shared with the same basis in both copies: measure the shared qubit once and use the other local measurement and classical sampling separately. The general service is paired in both orders with the unused service to the extent available. This proves sharing under \eqref{eq:e2}, without assuming independence of $E,N$.
+
+For all other parameters remove residual general mass $\rho_e=(q_0-a'-w)_+$ from the edge (here a subscript $e$ labels an edge). What remains after normalization is shareable. For the first row of Theorem~\ref{thm:e}, $\rho_e=0$ when $m\le m_*$. Otherwise
+\begin{equation}
+ \rho_e=(q_0-\min_z\Pr(N\mid z))_+\le1-(1-f)^t\le t\eta^m\le t\eta^{m_*}.\tag{17}\label{eq:red}
+\end{equation}
+The same propagation argument applies to any decomposition with such an input-independent residual and a complement shareable from either side. Draw these residual flags independently before choosing any direction. Share the entire component of the input boundary connected by flagged edges. Run internal measurements once, simulate each outgoing edge jointly and prepare two exterior networks. Conditional on the flags the nonflagged boundary edges have the required joint marginal maps. No internal edge has to be simulated in two incompatible directions. The sum of outgoing flag probabilities at any source is at most $s\eta^{m_*}$, as each edge uses $mt$ photons at its end. Expanding simple paths as in \eqref{eq:prop} and using A0 therefore forces
+\begin{equation}
+ s\ge\eta^{-m_*}=\exp[\Omega(1/\delta)] .\tag{18}\label{eq:network}
+\end{equation}
+The argument bounds the maximum source size, not a required accuracy of every edge. In particular it allows arbitrarily many encoded ports provided they are charged to their sources. For parallel edges across just one cut the sum of their residual probabilities similarly bounds the exceptional mass in A0.
+
+\subsection{E4: two one-sided tests for the unmodified raw record}
+Orbit reduction could discard information correlated across edges. We now keep the complete record and take $K\ge8t^2$. Orient the boundary with $A$ shared. Let $E_A$ be the event that some singleton ID has its sole instance emitted by $A$ and completely lost; define $E_B$ analogously. The lost origin is orthogonal in the environment. The first such singleton can be flipped as in E1 while keeping the \emph{individual} record, $N$, and the other singleton flag fixed. Thus each $E_A$ effect commutes with $X_A$, but it need not commute with $X_B$. Each raw effect still commutes with $ZZ$ by conserved totals. Each $N$ effect is diagonal. Coarse event totals for combinations of these flags are diagonal and invariant under simultaneous color swap, hence depend at most on $ZZ$. For $E_A$ alone, swapping the entire $A$ color pattern preserves singleton status and gives a scalar total, so put $q_A=\Pr(E_A^c)$. The intersection $E_A\cap N$ is diagonal and commutes with $X_A$ word by word, so needs no $A$; its total is scalar by the simultaneous swap. These observations give two sufficient tests, either of which will do:
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item $\min_z\Pr(N\mid z)\ge q_A$. Use \eqref{eq:e3} with $E_A$ in place of $E$. An effect commuting with $X_A$ can be sampled by first reading $A$ in $X$ and then using a conditional POVM on $B$. This generalizes the one-basis service; the residual need not be Bell diagonal.
+\item A scalar submeasurement of mass at least $q_A$ can be extracted from $E_A\cap E_B$. Pair it with $E_A^c$ and use the remaining $E_A$ by sharing $X_A$. Indeed each double-event effect commutes with $X_A,X_B,ZZ$, so has form $\alpha_y I+\beta_y XX$. Its largest scalar subeffect is $(\alpha_y-|\beta_y|)I$. The available mass is exactly the overlap
+\begin{equation}
+ \cO=\sum_y\min\{P_+(y,E_A\cap E_B),P_-(y,E_A\cap E_B)\},\tag{O}\label{eq:overlap}
+\end{equation}
+where $P_+,P_-$ use $X$ inputs $(+,+),(+,-)$. We may refine by common latent variables for a lower bound: the minimum of sums dominates the sum of the minima. This never licenses resolving intact origins in a coherent amplitude.
+\end{enumerate}
+
+\subsubsection{The collision correction and small counts}
+Assume $1\le f/l\le 11/10$ and put $u=tf$, $a=(1-f)^t$. In drawing $A$, let $Y$ count second visits to an ID; when drawing $B$ let $Z'$ count hits on IDs used by $A$. Then $S_A\ge t-2Y-Z'$ singleton IDs remain from $A$. The two sums of conditional probability bounds are at most $t(t-1)/[2(K-t+1)]\le1/16$ and $2t^2/(K-t+1)\le.26$. Consequently
+\begin{equation}
+ \begin{split}
+ q_A=\E(1-l)^{S_A}&\le(1-l)^t\exp\{[(1-l)^{-2}-1]/16+.26[(1-l)^{-1}-1]\}\\
+ &\le(1-l)^t\exp(.91l) .
+ \end{split}\tag{Col}\label{eq:coll}
+\end{equation}
+For an indicator with conditional mean at most $v$, its conditional exponential moment at $x\ge0$ is at most $\exp(v(e^x-1))$, proving the first inequality by iteration. For the second, divide the exponent by $l$ and use its increasing power series at $l=1/2$.
+
+For $t=1$, $q_A\le1-3l/4\le1-f^2\le\Pr(N\mid z)$ since the other instance hits the ID with probability at most $2/K$, $f\le11/21$ and $f\le1.1l$. For odd $t\ge3$ count even colliding instances as independent candidates to be intact; this can only decrease the probability that a color is missing. If $r$ is now the number of red instances out of $2t$, this smaller probability is $2a\cosh((r-t)\log(1-f))-a^2$. Given either computational bit, the density of the actual color sequence relative to fair bits conditioned on its parity is at least $1-t(t-1)/K\ge7/8$. Indeed, sample addresses with replacement conditional on the colors; the chance of a repeat is at most $\binom t2 2/K$. Conditioning instead on no repeats gives the actual law, and parity is balanced for both. Under the fair parity condition every two positions are independent for $t\ge3$. The two sides thus give $\E(r-t)^2\ge(7/8)^2t/2$. Using $\cosh x\ge1+x^2/2$ in the diagonal total,
+\begin{equation}
+ \min_z\Pr(N\mid z)/a\ge2+.382\,t\log^2(1-f)-a .\tag{Small}\label{eq:small}
+\end{equation}
+For $m=1$, $t=3,5,7$, the bound $\log(q_A/a)\le t\log1.1+.455$ is respectively below $.741,.932,1.123$. The log of the right side of \eqref{eq:small} is at least $\log(2+.382t\log^2 2-2^{-t})$, respectively above $.886,1.060,1.186$. Larger odd $t$ in this case will use the second test.
+
+If $m\ge2$, then $l\le.25$, $f\le.275$, and the exponent correction in \eqref{eq:coll} is at most $.55l$ by evaluating the same ratio at $.25$. Since $(f-l)/(1-f)\le .091f+.126f^2$,
+\[
+ \log(q_A/a)\le .091u+.126uf+.55f .
+\]
+For $u\le1$ use $f\le u/3$, giving less than $.48u\le\log(2-e^{-u})$ by concavity. For $1\le u\le5$ the log in \eqref{eq:small} is at least $\log(2-e^{-u})+\log(1+.191uf)\ge\log(2-e^{-u})+.15uf$; use $\log(1+x)\ge x/(1+x)$ and $uf\le1.375$. The comparison $.091u+.55\cdot.275<\log(2-e^{-u})$ follows at the endpoints and hence throughout by concavity. This proves test 1 on the indicated ranges.
+
+\subsubsection{Large counts: a random translation of the sign record}
+It remains to treat $u\ge5$, and $m=1,t\ge9$ where $u\ge4.5$. We need a \emph{multiplicative} estimate for \eqref{eq:overlap}; the additive approximation from B1 could exceed the overlap itself. Restrict to distinct IDs across both inputs. This has mass at least $5/8$: the within-side repeat bound summed over the sides is $t(t-1)/(K-1)\le1/8$ and the cross-side bound is $2t^2/K\le1/4$. Fix the IDs and the loss pattern on their union, not yet the colors. Given the IDs the colors are independent fair bits. Given the colored union, the origins have the amplitudes of \eqref{eq:dicke}. Partial-slot port signs are fair and independent of the origin after a missing layer; fine words at an intact slot conditioned on the product sign are also uniform by the splitter table. Thus the refinements back to the raw counts use the same kernels for the two hypotheses.
+
+Put $n=2t$, let $H$ be the number of intact addresses and $k$ the number completely lost. Let $P_s$ be the unphased sign subprobability for $s\in\F^H$, requiring a complete loss from each side. Its mass is $b=1-2\binom tk/\binom nk$ for $k>0$ and $b=0$ for $k=0$, by counting origins. The other hypothesis translates $s$ by the intact red mask. Take minima \emph{before} averaging the mask, since colors may be visible. With $D=2^H$ and $R=D\sum_sP_s^2$, the resulting overlap averaged over colors satisfies
+\begin{equation}
+ D^{-1}\sum_{s,z}\min(P_s,P_z)\ge D^{-1}\sum_{s,z}\frac{P_sP_z}{P_s+P_z}\ge\frac{b^3}{2R}.\tag{Tr}\label{eq:translate}
+\end{equation}
+Skip zero denominators and use zero for $b=0$. For the second inequality square $\sum_{s,z}P_sP_z=b^2$ and apply Cauchy--Schwarz with factors $P_s+P_z$ and their inverses. Jensen allows replacement of $R$ in the denominator by its mean over axes. Dropping the double-loss condition only increases the individual probabilities and hence $R$.
+
+First average over independent fair $X,Y$ axes. For a distribution on sign strings, the sum of squared sign-product expectations over all subsets is $D$ times the sum of squared probabilities: expand and use orthogonality of binary characters. A product on $j$ positions flips the $j$ origins. To preserve weight it requires even $j$ and precisely $j/2$ ones there. Each such pattern contributes $\binom{n-j}{(n-j)/2}/\binom n{n/2}$ times a phase; distinct patterns have zero cross term on averaging $X,Y$ at a differing position, where the relative phases are $1,-1$. With $b_i=2^{-i}\binom i{i/2}$ for even $i$ this gives
+\begin{equation}
+ \E_{\rm iid} R\le\sum_{j\ {\rm even}}\binom Hj 2^{-j} b_j(b_{n-j}/b_n)^2
+ \le (3/2)^H\,\tfrac34(1+3^{-(H+1)}).\tag{Mom}\label{eq:mom}
+\end{equation}
+Indeed $b_j(b_{n-j}/b_n)^2\le(n+1)/(n-j+1)\le(H+1)/(H-j+1)$. For $j>0$, $b_j\le1/2$, and the squared ratio after dividing by $(n+1)/(n-j+1)$ equals $\prod_{r=(n-j)/2+1}^{n/2}(1+1/(4r^2-1))\le e^{1/2}$ by telescoping the sum of $1/(4r^2-1)$. The case $j=0$ is equality. Replace the binomial coefficient by $\binom{H+1}j$ using the last ratio and take the even part of the binomial expansion.
+
+The true axes are sampled without replacement from $D_0=K/2\ge4t^2$ balanced IDs. The ratio of their ordered density to the independent law is maximal for balanced counts, by moving one draw from the larger count to the smaller. This ratio is at most
+\[
+ \prod_{i=0}^{\lfloor H/2\rfloor-1}\frac{D_0-2i}{D_0-2i-1}
+ \le\exp\{t/(4t^2-2t+1)\}<1.11
+\]
+in this range. Combining \eqref{eq:translate} and \eqref{eq:mom} for $H\ge1$, and using the exact overlap $b$ for $H=0$, yields
+\begin{equation}
+ \cO\ge .33\,\E[(2/3)^H b^3]\ge .33(1-f/3)^{2t}(1-2e^{-tl})^3 .\tag{Tilt}\label{eq:tilt}
+\end{equation}
+Here $(5/8)/[2\cdot1.11\cdot(3/4)(1+1/9)]>.33$. For the second inequality tilt the joint multinomial law by $(2/3)^H$. Its normalizer is $(1-f/3)^{2t}$, and the completely lost probability becomes $l/(1-f/3)$. Fixing two groups of $t$ origins, the tilted mean of $b$ is $[1-(1-l/(1-f/3))^t]^2\ge1-2e^{-tl}$. Apply convexity of the cube; $H,k$ were not taken independent.
+
+Finally $2\log(1-f/3)-\log(1-l)\ge(10/11-2/3)f+.30f^2$ by the log series with $l\ge10f/11$. Subtracting the log of \eqref{eq:coll} from that of \eqref{eq:tilt} gives a lower bound
+\[
+ \log .33+3\log(1-2e^{-10u/11})+(10/11-2/3)u+(.30u-.91)f .
+\]
+This increases over the two ranges in both variables. Its values at $(5,0)$ and $(4.5,.5)$ exceed $.039$ and $.100$, respectively. Thus test 2 applies. For example, the decimal log comparisons here can be certified with $\log x=2\sum_{i\ge0}z^{2i+1}/(2i+1)$, $z=(x-1)/(x+1)$, bounding the remaining absolute sum after $i=n-1$ by $2|z|^{2n+1}/[(2n+1)(1-z^2)]$; exponentials follow from their factorial series with a geometric tail once the term ratio is below one.
+
+For $m\le m_*$ this proves sharing, whichever end is later designated $A$. For larger $m$ retain a diagonal submeasurement of $N$ of constant mass $(1-f)^t$, by reducing each computational string's total to that value. This complement is shareable from either direction. The residual is at most $tf\le t\eta^{m_*}$, so \eqref{eq:network} holds with $\gamma=.10$, including all raw counts. The leading coefficient in the log budget is $(\log2)\log(1.1)/4$.
+
+\subsection{E5: many checks on the same set of slots}\label{sec:e5}
+The final case of Theorem~\ref{thm:e} changes the inner code itself. The axes are fixed $X$ or $Y$ at each slot, not necessarily balanced. Two constructions admit a common estimate.
+
+\paragraph{E5a: full address syndromes.} For $q=2^d$ (here $d$ counts address bits), let $J\ge64t^2$ IDs each contain $q$ slots $(i,z)$, $z\in\F^d$. Use all $t$-subsets of $K=qJ$ slots with $t$ odd, including multiple visits to an ID. Group them by $c(S)=\bigoplus_{(i,z)\in S}z$ and use the equal superposition within each group. Translating every color by the same vector translates the syndrome by that vector, proving equal sizes. Each ID may have a fixed permutation of its color labels. In the dual basis indexed by $a$ the amplitudes are $\binom Kt^{-1/2}(-1)^{a\cdot c(S)}$. A single occupied slot can contribute to many syndrome bits. This is not a tensor product of single-bit devices. Further isometric encoding inside this syndrome space is allowed.
+
+\paragraph{E5b: locally orthogonal phase words.} Select a set $T$ of $t$ distinct IDs with probability $\pi(T)$ proportional to $\prod_{i\in T}w_i$ for nonnegative weights. Require $\sum_i\Pr(i\in T)^2\le1/4$; uniform $J\ge4t^2$ suffices. Given $T$ choose one color per ID. On each side word $a$ has amplitudes
+\[
+ \sqrt{\pi(T)}\prod_{i\in T}\sqrt{p_i(z_i)}\,\chi_{ia}(z_i),\qquad
+ \sum_z p_i(z)\ol{\chi_{ia}(z)}\chi_{ib}(z)=\one{a=b} .
+\]
+Here the $p_i$ are color distributions, $\chi_{ia}\in\{1,-1,\ii,-\ii\}$, and the sides use the same weights and distributions. The local orthogonality proves orthogonality of the whole words. Neither a group law nor odd $t$ is needed. Superpositions in this word space are allowed.
+
+\subsubsection{Where each classical measurement takes place}
+Set $N_0$ to be the event that at least one side has no intact instance. The environment specifies the damaged instances and their layer patterns, so the two fixed input totals determine the numbers intact on each side. This event is a valid refinement, of scalar mass $2a_0-a_0^2$ with $a_0=(1-f)^t$. In a nonzero matrix element on this event one complete input occupation string is fixed by the environment, and the two-source totals then fix the other. This is diagonality in the \emph{physical} occupation basis.
+
+For E5a first compress to the full two-port syndrome space, dimension $q^2$, before any further subcode. The computational supports are disjoint, so $N_0$ is diagonal in this syndrome basis. Define $E_A$ by a completely lost singleton ID as before. Translate its color on both sides of the matrix element by any vector. This preserves every raw word and implements every syndrome translation on $A$. Their simultaneous eigenvectors are the binary characters, so the effect is block diagonal in the dual basis on $A$, and in both dual bases on $E_A\cap E_B$. Coarse totals for $E_A,N_0$ and their intersection are scalar: after summing the raw words they are diagonal and invariant under separate global translations on the two ports. An operator diagonal in the syndrome basis and commuting with all translations on $A$ needs no $A$. The two collision sums used in \eqref{eq:coll} are now at most $qt(t-1)/[2(K-t+1)]\le1/126$ and $qt^2/(K-t+1)\le1/63$. Thus $q_A\le(1-l)^t\exp(.1l)$.
+
+For E5b use $E_A$ whenever any $A$ instance is completely lost. Then $q_A=(1-l)^t$. Fix the damaged IDs and their layer masks in the environment, but sum over the color of a completely lost ID. The residual optical input does not depend on this color, even with a $B$ instance at that ID. Its local orthogonality sum makes the effect block diagonal in the word label $a$ on $A$, and on both labels in the double event. In $N_0$, even after splitting by $E_A$, the effects are diagonal \emph{before} compression and the total is constant on each physical input string. One can measure the physical occupation on $A$ once and reuse the classical result. The compressed effects need not be orthogonal projectors. On $E_A\cap N_0$ they are also word diagonal on $A$ and its diagonal weights are independent of $a$, since all words have the same moduli. Hence no $A$ is needed there. This distinction prevents a spurious change of measurement basis after compression.
+
+The two E4 tests now apply: use the dual or word basis in place of $X$ and the indicated classical measurement for $N_0$. For test 2 the effects on $E_A\cap E_B$ are diagonal in the product word basis. At each record the largest scalar subeffect is its smallest diagonal entry times identity. Thus the available scalar mass is the sum of the raw-word minima over \emph{all} pairs of basis labels. A subsequent isometry into a subspace simply compresses the joint measurement in \eqref{eq:js}. For $f/l\le1.0002$ we have $f\le.5001$. If $u=tf\le1000$ then
+\[
+ \log(q_A/a_0)\le 2.01\cdot.0002u+.1l<.48\min(u,1)\le\log(2-a_0),
+\]
+using $l\le u$ for $u\le1$ and $l\le1/2$ otherwise. This proves test 1.
+
+\subsubsection{An overlap common to an entire alphabet}
+Let $u>1000$. Restrict to pairwise distinct IDs in the combined inputs. This has mass at least $3/4$ for all basis pairs, by $\binom{2t}2 q/(K-1)$ in E5a and the assumed collision sum in E5b. Given the union, all origin assignments have the same magnitude, because the product weights are independent of the partition. Only phases change. On the damaged slots the origins agree between bra and ket. The partially observed port labels again use a common fair kernel. Let $H,k$ count intact and completely lost addresses and put $M=2t-H$. In the intact reduction the weight $j$ law, restricted to complete losses on both sides, is for $k>0$
+\begin{equation}
+ \frac{b_H(j)b_M(t-j)}{b_{2t}(t)}
+ \left[1-\frac{\binom{t-j}k+\binom{M-t+j}k}{\binom Mk}\right],\qquad b_n(i)=2^{-n}\binom ni .\tag{Band}\label{eq:band}
+\end{equation}
+Indeed there are $t-j$ origins of one kind in the $M$ damaged positions, and the two excluded possibilities put all $k$ complete losses in one kind. This is a subprobability law, not a renormalized reduction. Conditional on that weight the coherent intact part is a Dicke state with local phases.
+
+\begin{lemma}[A pointwise band estimate]\label{lem:band}
+If $H\ge750$, $M\ge1.5H$ and $k\ge u>1000$, each intact sign word in \eqref{eq:band} has subprobability at least $2^{-H}(.53)^H$, simultaneously for every pair of encoded basis words.
+\end{lemma}
+\begin{proof}
+Combine each sign, measured axis and relative phase into $z_i\in\{1,-1,\ii,-\ii\}$. Define
+\[
+ P(z)=\prod_{i=1}^H(1+z_i z)=\sum_j P_j z^j,\qquad T_*=\max_{|z|=1}|P(z)| .
+\]
+The conditional sign probability at weight $j$ is $|P_j|^2/(2^H\binom Hj)$ by summing amplitudes within that weight. Match opposite factors in pairs until none remain, and let $d$ be the number of single factors. On the unit circle choose real and imaginary parts $\pm1/\sqrt2$ independently to favor the remaining singles on the two axes. Each pair factor has squared modulus two and each single $2+\sqrt2$. On a circle of radius $r$ a pair has modulus at most $1+r^2$ and a single squared modulus at most $2(1+r^2)$. Hence
+\[
+ T_*^2\ge2^{H/2}(1+\sqrt2)^d,\qquad
+ \max_{|z|=r}|P(z)|^2\le(1+r^2)^H 2^d\le(1+r^2)^H 2^{-H/2}T_*^2 .
+\]
+Extracting a Fourier coefficient on this circle and taking $r^2=j/(H-j)$, with endpoint limits, gives
+\[
+ |P_j|^2\le T_*^2\exp\{H[\tfrac12\log2-D(j/H)]\},\quad
+ D(x)=x\log(2x)+(1-x)\log(2(1-x)).
+\]
+Outside $|j-H/2|\le.42H$ we have $D(j/H)\ge D(.92)>.414$. The sum there is at most $(H+1)e^{-.067H}T_*^2\le T_*^2/[2(H+1)]$. Cauchy--Schwarz gives full sum at least $T_*^2/(H+1)$. Thus the in-band sum is at least $2^{H/2}/[2(H+1)]$. This estimate is for a specified sign word; a bound only on the total mass outside the band would not suffice.
+
+In the band, $b_M(t-j)/b_{2t}(t)\ge e^{-.253H}$. To see this, convolution gives $b_{2t}(t)\le\max b_M$. Reflect to $i=M/2+|j-H/2|$. The negative log ratio to the mode is
+\[
+ \sum_{v=\lceil M/2\rceil+1}^i\log\frac{v}{M-v+1}
+ \le\int_{M/2}^{i+1}\log\frac{x}{M-x}\,dx
+ \le 1.5H D\!\left(\tfrac12+\frac{.42+1/750}{1.5}\right)<.253H.
+\]
+The middle estimate uses convexity of $D$ and $D(1/2)=0$, so $M D(1/2+c/M)$ decreases with $M$ for fixed $c\ge0$. The two origin fractions in the damaged part are at least $.5-.42/1.5=.22$. The bracket in \eqref{eq:band} is therefore at least $1-2(.78)^k\ge1/2$. Combining with the conditional sign law gives
+\begin{equation}
+ 2^{-2H}\sum_{j\ \text{in band}} |P_j|^2 e^{-.253H}/2
+ \ge 2^{-H}\frac{2^{-H/2}e^{-.253H}}{4(H+1)}\ge 2^{-H}(.53)^H .\tag{R8}\label{eq:r8}
+\end{equation}
+For the final comparison $\log2/2+.253+\log(4\cdot751)/750<.611<-\log .53$.
+\end{proof}
+
+Take the common minimum first, then sum over all $2^H$ sign strings. The latent-variable priors and fine-word kernels were common to every input pair, so the resulting bound survives forgetting the refinement. Pairwise overlaps alone would not imply this common submeasurement.
+
+Tilt the joint status law by $.53^H$. The normalizer is $(1-.47f)^{2t}$ and the new intact and complete-loss probabilities are $.53f/(1-.47f)$ and $l/(1-.47f)$. The means of $H,k$ are respectively in $[1.06u,1.39u]$ and $[1.99u,2.62u]$, with variances at most the respective means. Since $.8t\ge(.8/.5001)u$, failure of $.75u\le H\le.8t,\ k\ge u$ has probability at most
+\[
+ \big(1.39/.31^2+1.39/.19^2+2.62/.99^2\big)/u<.1
+\]
+by Chebyshev. This range ensures the lemma's hypotheses. The extractable mass is at least $.75\cdot.9(1-.47f)^{2t}>q_A$, since the log ratio is bounded below by $\log(.675)+(1/1.0002-.94)u-.1l>0$ using the log series (all higher differences are nonnegative). This proves test 2. For $m>m_*$ retain $N_0$ as the shareable component. Its complement has mass $[1-(1-f)^t]^2\le tf\le t\eta^{m_*}$. Either orientation is again available after the region is determined. Equation~\eqref{eq:network} finishes Theorem~\ref{thm:e}.\hfill$\square$
+
+The network result is not a restriction to stabilizer outer codes. Its restrictions are instead the physical port isometries and slotwise interference. Arbitrary continuous local phases need not admit the pointwise polynomial estimate, and an arbitrary tensor of amplitudes need not give local orthogonality after complete loss. In the B1 subclass, \eqref{eq:bpar} and the memory construction below match the exponential order of \eqref{eq:network}.
+
+\section{Other single-block obstructions}\label{sec:single}
+
+The following converses make different assumptions from Theorem~\ref{thm:e}. The first uses a symmetric direction in a single code space but permits an arbitrary post-loss receiver. The second uses sparse supports and number conservation. The third returns to strict dual rail and proves a Bell error tradeoff without choosing a favorable orientation for every leaf of a tree. None assumes that a network must solve a high-accuracy task at each edge.
+
+\subsection{J1: a uniform reference with an arbitrary companion}
+On the uniform $t$-slice with $K\ge8t^2$ let the logical $X$ words be
+\begin{equation}
+ \ket+=\binom Kt^{-1/2}\sum_S\ket S,\qquad
+ \ket-=\binom Kt^{-1/2}\sum_S g(S)\ket S,\qquad
+ \E g=0,\quad \E|g|^2=1 .\tag{J1}\label{eq:j1}
+\end{equation}
+Here $\ket\pm$ denote encoded states, and the $Z$ words are their normalized sum and difference. The companion can have arbitrary complex coefficients, including zeros; $t$ need not be odd. A common product of single-address phases is immaterial by covariance. The condition concerns one direction, not invariance of the entire code under permutations.
+
+\begin{theorem}[J1: the sparse reference obstruction]\label{thm:j1}
+For $0<\eps<1/2$, if the two single-port average errors are each at most $.01$ then, for any post-loss processing,
+\[
+ f/l>4,\qquad tf>.48,\qquad m>\frac{\log4}{\log(\eta/\eps)},\qquad s\ge mt>.48\,m\eta^{-m} .
+\]
+The same holds per port for a Bell measurement with these per-bit errors on the specified axes.
+\end{theorem}
+
+\subsubsection{The spectrum of resampling a subset}
+From a uniform set $S$, hide each of its members independently with probability $x$, showing the remaining subset $R$. Write
+\[
+ V_x=\E|g(S)-\E(g\mid R)|^2=1-\E|\E(g\mid R)|^2 .
+\]
+We claim that $V_0=0$, $V_x$ is nondecreasing and concave, and $V_x\le1-(1-x)^t\le tx$. For the last assertion the variance is zero when nothing is hidden, and at most one in expectation conditional on any fixed hidden count because $S$ is still uniform at that count.
+
+For the other assertions hide exactly $h$ members uniformly, retain $t-h$, then complete uniformly to a new $t$-set. Denote this operator by $T_h$. The original and new sets are conditionally independent with the same law given $R$, proving self-adjointness and $\langle g,T_hg\rangle=\E|\E(g\mid R,h)|^2$ in uniform inner product. Let $U_j$ be the span of $\one{D\subseteq S}$ for $|D|=j$. These spaces are nested by summing the one-step extensions of a given subset; $U_t$ is the whole space. On $U_j\ominus U_{j-1}$ the eigenvalue is
+\begin{equation}
+ \lambda_j(h)=\frac{\binom{t-h}j}{\binom tj}\frac{\binom{K-t}j}{\binom{K-t+h}j},\qquad \lambda_0(h)=1 .\tag{Slice}\label{eq:slice}
+\end{equation}
+Indeed the probability a completion contains $D$, given $R$, is $(h)_{j-|D\cap R|}/(K-t+h)_{j-|D\cap R|}$ with falling factorials. Expand this function of $D\cap R$ in the inclusion indicators of subsets of $D$. Its top coefficient by inclusion--exclusion is
+\[
+ \sum_{i=0}^j(-1)^i\binom ji\frac{(h)_i}{(K-t+h)_i}
+ =\frac{\binom{K-t+h-j}{h}}{\binom{K-t+h}{h}}
+ =\frac{\binom{K-t}{j}}{\binom{K-t+h}{j}} .
+\]
+The middle expression counts avoidance of $j$ specified sites in $h$ draws. Averaging over $R$ yields the first factor in \eqref{eq:slice}; lower-degree terms stay in $U_{j-1}$. Self-adjointness removes them on the orthogonal difference.
+
+Both factors are nonnegative, decreasing in the weak sense and discretely convex in $h$. For the first use Pascal differences, continuing by zero when the numerator vanishes. The second is a product of positive reciprocal affine functions. The decrease of a product from $h$ to $h+1$ is the sum of each factor's decrease times the other factor at one of the endpoints; each summand is nonnegative and nonincreasing. Averaging over $h\sim\Bin(t,x)$ preserves these properties: differentiating the binomial polynomial twice gives $t(t-1)$ times the binomial average of the second forward differences at size $t-2$ ($t=1$ is linear). Sum the resulting eigenvalues weighted by the squared norms of the projections of $g$, then take the complement. This proves the claim, in particular $V_{l+f}\le(1+f/l)V_l$. Replacing the without-replacement spectrum by an independent-coordinate deletion law would lose the second binomial factor.
+
+\subsubsection{Two bounds on the same conditional variance}
+\begin{proof}[Proof of Theorem~\ref{thm:j1}]
+Use the partial, intact and completely lost sets $P,H,L$, with sizes $p,h,k$ in this proof. On each partial-layer record the environment knows $P$ and $k$, hence $h$, but not $H$. Project its complete-loss register onto the uniform superposition of all $k$-sets avoiding $P$, \emph{including} sets meeting $H$. For fixed sizes the two hit probabilities are $c^2,c^2 M_k$, where
+\[
+ c^2=\frac{\binom{K-p-h}k}{\binom{K-p}k},\qquad
+ M_k=\E|\E(g\mid S\setminus L,\ |L|=k)|^2 .
+\]
+For fixed $P,H$ all allowed $L$ add with identical loss amplitudes, with an additional average of $g$ for the companion. Squaring and then averaging over the remaining labels gives these expressions since the three markings of fixed sizes are uniform. The projection denominator cannot exclude $H$. A union bound gives $1-c^2\le hk/(K-p)\le1/28$ using $hk\le t^2/4$ and $K-p\ge7t^2$.
+
+Let $b_+,b_-$ be the two overall miss probabilities. Lemma~\ref{lem:comp} bounds the Euclidean distance of the square-root probability vectors by $2\sqrt{p_Z}$. Thus $b_+\le1/28$ and $\sqrt{b_-}\le\sqrt{b_+}+2\sqrt{p_Z}$ give
+\begin{equation}
+ \frac{27}{28}V_l\le b_--b_+=\E[c^2(1-M_k)]\le4\sqrt{p_Z/28}+4p_Z .\tag{Env}\label{eq:env}
+\end{equation}
+Here complete losses are independent with probability $l$, so $\E(1-M_k)=V_l$. In particular $V_l<.12$.
+
+Now use just the partial record, denoting it also by $P$. Relative to its first-word law let $m_P=\E(g\mid P)$ and $n_P=\E(|g|^2\mid P)$. The relative inner product on this sector is $m_P$ and the second relative mass is $n_P$: the joint loss outputs determine the original set. Lemma~\ref{lem:comp} applied to this record gives $\E\sqrt{n_P}\ge1-2p_Z$. In the environment alone multiply the second vector in each sector by a phase aligning the sector overlaps. This does not affect the receiver's $X$ test. The pure vectors now have overlap $\E|m_P|$, so the pure-state binary error bound gives $\E|m_P|\le2\sqrt{p_X(1-p_X)}$. Seeing only the partial positions hides each member with probability $l+f$; conditional on these positions the layer details give no additional information about $S$. Consequently
+\begin{equation}
+ 1-2p_Z\le\E\sqrt{n_P}\le\E|m_P|+\sqrt{\E(n_P-|m_P|^2)}
+ \le2\sqrt{p_X}+\sqrt{V_{l+f}} .\tag{Rec}\label{eq:rec}
+\end{equation}
+This forces $V_{l+f}\ge .78^2=.6084>5\cdot.12$. Concavity gives $f/l>4$, and $t(l+f)\ge.6084$ gives $tf>.48672$. The single-port reduction of Section~\ref{sec:model} proves the Bell assertion.
+\end{proof}
+
+The axes in this argument matter. If the reference merely lies in the code space, a full Bell report can first be used for mathematical teleportation. On maximally entangled input, the output overlap after Pauli correction is $\frac14\sum_b\tr(M_b\Pi_b)$ for the four compressed effects, by contraction of the two normalized Bell pairs. This identity needs no Bell diagonality. The infidelity is at most $p_Z+p_X$ and bounds average errors on all axes. If the original sum is at most $.01$ one may therefore align the axes. With only the two separate $.01$ guarantees insert $.02$ into \eqref{eq:env} and \eqref{eq:rec}; then $V_l<.194$, $V_{l+f}>.458$, still implying $f/l>1.35$. If an aligned word has overlap at least $\sqrt{1-\alpha^2}$ with the flat state, choose the target phase for nonnegative overlap and rotate both words in their common ambient space to align the first exactly. A plane rotation by at most $\arcsin\alpha$ differs from identity in norm by at most $\sqrt2\alpha$, so each error changes by at most that much. This is a comparison of inputs, not a proposed optical rotation.
+
+\subsection{Partitions of unequal length and sparse exchanges}
+\paragraph{J1 with several partitions.} In partition $i$ choose $t_i\ge1$ of $K_i\ge2t_i$ addresses, each with $m_i$ layers. Let the reference be the product of the uniform slices and the companion use any joint coefficient $g(S_1,\ldots,S_b)$ with the two moments of \eqref{eq:j1}. Suppose
+\[
+ \sum_i\frac{\lfloor t_i^2/4\rfloor}{K_i-t_i}\le1/28,\qquad
+ l_i=\eps^{m_i},\quad f_i=\eta^{m_i},\quad m_4=\log4/\log(\eta/\eps) .
+\]
+For the aligned one-percent tests the same projection in every partition has factor $\prod_i c_i^2$, with deficit at most the displayed sum. Conditional completion is now a joint average of $g$. Thus $V_{\boldsymbol l}<.12$ and $V_{\boldsymbol l+\boldsymbol f}\ge.6084$. The resampling operators tensorize even for a nonproduct $g$. Along $x_i(z)=\min(1,zl_i)$ each averaged eigenvalue is nonnegative, nonincreasing and convex, including the upward derivative jump at saturation. So is their product; its complement gives $V_{\boldsymbol x(5)}\le5V_{\boldsymbol l}$. For $m_i\le m_4$ we have $l_i+f_i\le x_i(5)$. In any remaining partition, increasing the hiding rate by $\Delta$ can raise $V$ by at most $t_i\Delta$: couple the hidden counts with common uniform numbers; each eigenvalue is between zero and one and the count changes with probability at most $t_i\Delta$. Only increases at most $f_i$ are needed. Subtracting the two estimates proves
+\[
+ \sum_{m_i>m_4}t_i f_i>.0084,\qquad s\ge\sum_i m_it_i>.0084\,m_4\eta^{-m_4} .
+\]
+This rules out meeting the necessary condition merely by including a few very long strings of negligible intact mass. Partitions with $t_i=1$ spend none of the collision allowance.
+
+\paragraph{J2: an exchange test without a reference.} For slotwise number-preserving measurements take disjoint computational supports with arbitrary amplitudes in a common family $\mathcal F$ of $t$-sets. Draw $A,B$ independently from the occupancy laws of the maximally mixed logical inputs. Resolve the lost word and slot totals. Any other compatible assignment must exchange equal numbers of intact, singly occupied addresses in the two directions. Let $r$ be the mass of sectors with more than one assignment, computable on these classical draws since the sector totals are diagonal. Unique sectors have computationally diagonal effects, so $p_X\ge(1-r)/2$. The converse implication, that every exchange gives useful interference, is not needed.
+
+For example, let each support be minimal among nonempty supports of kernel vectors of one binary check matrix. Write $i\sim j$ if distinct columns occur together in some check. If the two exchanged sets have no cross adjacency, their two syndromes have disjoint support. Being equal, they both vanish, so minimality requires exchanging the whole disjoint words. Hence
+\[
+ r\le f^{2t}+f^2\sum_i\sum_{j\sim i}\Pr(i\in A)\Pr(j\in B).
+\]
+For uniform marginals $t/K$, column weight at most $c$ and row weight at most $w$, the second term is at most $f^2 c(w-1)t^2/K$. Simple cycles in a graph's edge incidence code are examples; an arbitrary sparse parity check matrix does not imply minimality.
+
+Alternatively require every unordered pair to have a unique integer occupation sum. Only an exchange of the two full assignments remains possible. If distinct sets require at least $D$ replacements then $r\le f^{2D}$. For $R$ distinct uniformly chosen sets out of $N=\binom Kt>3$, the chance of a sum collision is at most $3\binom R4/(N-3)$: the pairs need four distinct words and any pairing fixes the last given the first three. The chance of any pair intersecting in at least $j$ places is at most $\binom R2\binom tj\binom{K-j}{t-j}/(N-1)$ by exposing $j$ specified places. Outside this event take $D=t-j+1$. Dense families with many exchanges are not tested effectively this way; J3 used the coherent environmental mean instead.
+
+\subsection{F2: alternating lengths on a repetition and parity tree}
+Use the same binary tree on both sides. A repetition node maps $\ket u\mapsto\ket{u,u}$ and a parity node maps $\ket u\mapsto 2^{-1/2}\sum_{a+b=u}\ket{a,b}$ over $\F$. At each leaf repeat the two values into respectively $m_i,n_i\ge1$ dual-rail qubits. Use a balanced single-cycle measurement of F1 with rail orientations such that a designated xor gives the two opposite orientations on full survival. A flip on one side can exchange the designated xor. Measurements are fixed with arbitrary processing of their reports.
+
+\begin{proposition}[F2: a tree tradeoff]\label{prop:tree}
+For $\eps\ge\eg$ the two Bell errors of this tree satisfy $p_Z+p_X\ge1/2$, irrespective of which side has the longer arm at each leaf.
+\end{proposition}
+\begin{proof}
+Give the decoder an enhanced record. If a photon is missing, reveal the value on each side with at least one survivor. If all survive and the xor does not qualify, reveal both values. In the qualifying case reveal the xor and the $XX$ sign of the leaf Bell projection. This simulates the original measurement: loss decoheres the affected repetition word and breaks the cycle, whereas the two full orientations have equal moduli and relative sign given by the product of the measured port signs. Other port details can be sampled conditionally.
+
+For analysis only, fix the xor vector of the computational leaf strings. On the independent masks each leaf's known computational data allow a homogeneous space $V\subseteq\F^2$ of changes of its two values. It is zero, one of the three lines, or the plane. Put $a=\Pr(10\in V)$, $b=\Pr(01\in V)$, $c=\Pr(11\in V)$, $u=\Pr(V=\F^2)$. Also write $x$ for the probability that both values can be flipped by changing only Bell leaves, called a witness. At a leaf $a=\eps^{m_i}$, $b=\eps^{n_i}$, $u=ab$, $x$ is zero or $\eta^{m_i+n_i}$, and $c=u+x$. Since $\eta^2\le\eps$,
+\begin{equation}
+ ab\ge x^2,\qquad c\ge x .\tag{19}\label{eq:tree1}
+\end{equation}
+Repetition takes intersection of spaces and conjunction of witnesses. Parity takes their vector-space sum and disjunction. Indeed, a repetition change must agree in the two children; parity changes add, and a change supported on Bell leaves can be only zero or $11$ at either child. A witness always implies $11\in V$. Independent intersections preserve the product bound by multiplication.
+
+For addition of spaces,
+\begin{equation}
+ a'=a_1+a_2-a_1a_2+(b_1-u_1)(c_2-u_2)+(c_1-u_1)(b_2-u_2),\tag{20}\label{eq:tree2}
+\end{equation}
+with $b'$ obtained by interchange, and $x'=x_1+x_2-x_1x_2$. The extra terms are precisely two distinct single lines whose sum contains the missing direction. If some $x_i=0$, inclusion suffices. Otherwise one can lower both right-hand membership probabilities by reducing each child, up to swapping $a,b$, to
+\begin{equation}
+ a=u=x/k,\qquad b=kx,\qquad c=x,\qquad k\ge1 .\tag{21}\label{eq:tree3}
+\end{equation}
+For $a<x$ put $k=x/a$, keep $a$, lower $b$ to $x^2/a$ and $c$ to $x$, and raise $u$ to $a$. The new law is nonnegative since originally $b+c-a\le1$ (the union of the last two membership events has mass $b+c-u\le1$). Every base and cross term in \eqref{eq:tree2} is nonincreasing under this reduction. Use the swapped choice when $b<x$; when both are at least $x$ choose $k=1$ and both cross terms vanish.
+
+The nonzero mass in \eqref{eq:tree3} is $xD_k$ with $D_k=k+1-1/k$, so $x\le1/D_k$. For any $v>0$ the expression $(va'+b'/v-2x')/(x_1x_2)$ is affine in $1/x_1,1/x_2$ with nonnegative coefficients: the coefficient for $1/x_2$ is $(va_1+b_1/v-2x_1)/x_1\ge0$ and similarly for $1/x_1$. It suffices to check $x_i=1/D_{k_i}$. At these endpoints there is no zero space; the larger-axis singleton line has probability $1-x_i$, and the diagonal singleton line $(1-x_i)/(k_i+1)$. Let $B=(1-x_1)(1-x_2)$ and $C=B/[(k_1+1)(k_2+1)]$. For opposite larger axes $a'=b'=1-C\ge1-B=x'$. For the same orientation the values are $1-C,1-B-C$. Since $1-B\ge x_1\ge1/(k_1+1)$ we have $2C\le B(1-B)$, giving product at least $(1-B)^2$. Minimizing $va'+b'/v$ over $v$ proves \eqref{eq:tree1} inductively.
+
+Finally, each computational root word is uniform on a coset of a common linear space. Given the computational part of the enhanced record, feasible leaf pairs form an affine set with fibers for the possible root values related by translations. For fixed unobserved environment values the Bell signs sum a binary character on each fiber. A translation changes only its common phase, and permutes the environment fibers when those values also change. Thus the posterior on possible computational root values is uniform even after the signs are read. Membership of $10$ or $01$ forces a one-half parity error. For $XX$, a difference term needs both roots flipped, with changes only on Bell leaves and simultaneous there. Without a witness the two signs have identical probabilities. These events are constant on each observed computational class: missing sides cannot turn into Bell leaves, and on full survival the record identifies which leaves were Bell. A nonzero cross term keeps every leaf xor unchanged. Hence conditioning on the xor for the mask average has not supplied it to the decoder. Averaging the two binary tests, whose sign-forgotten laws are computationally diagonal, gives
+\begin{equation}
+ p_Z\ge\tfrac12\E\max(a,b),\qquad p_X\ge\tfrac12(1-\E x),\qquad
+ p_Z+p_X\ge\tfrac12 .\tag{22}\label{eq:tree4}
+\end{equation}
+\end{proof}
+
+The same enhancement works for number-conserving groups with complementary repetition patterns provided the group-total changes $d_A,d_B$ under the two leaf flips are both nonzero, and every pair of equal-total full-survival configurations has equal or opposite amplitudes per record after fixed local phases. A lost photon fixes its side, and the other nonzero change vector then forbids interference. At full survival only $d_A=\pm d_B$ allows an interfering xor. The sign condition gives Bell projectors there, with totals fixed by completeness. For like-oriented $1:3$ repetition in double Walsh the changes have unequal magnitudes, so $XX$ is invisible even without loss. This statement about repetition is not a substitute for the general asymmetric Walsh calculation.
+
+\section{Static memory with open boundaries}\label{sec:memory}
+
+We now give an end-to-end use of B1. The result is a memory theorem with an encoded input and an explicit final interface. It does not assume a numerical circuit threshold, deterministic optical preparation from unentangled photons, or a loss-free physical output qubit. The proof uses the repeated-syndrome method for topological memory \cite{dk}; the layout, fault reduction and counting argument are given here.
+
+\subsection{B2: teleportation as a noisy classical record}
+For a $k$-qubit operation $G$ use a source whose $2k$ ports encode the normalized Choi state $(I\otimes G)\ket{\Phi^+}^{\otimes k}$. Throughout this construction each port is a distinct copy of the B1 isometry. Logical preparations can be supplied directly as encoded states. A Bell bra between the preceding wire and the first half of one resource contracts as
+\[
+ (\bra{\Phi^+}_{12}\otimes I_3)(\ket\psi_1\ket{\Phi^+}_{23})=\tfrac12\ket\psi_3 .
+\]
+Expanding in the computational basis proves the identity also with a reference. Using the other Bell bras inserts a Pauli $P_b=X^{b_Z}Z^{b_X}$ up to phase, now writing signs as bits with $-1$ represented by one. Thus the output before frame correction is $G P_b\ket\psi$ for a tensor product of such Paulis; each ideal Bell outcome for a fresh resource is uniform. For a general, not necessarily diagonal, four-report POVM $M_y$ compressed to the logical pair, contracting a maximally entangled input with a Bell resource leaves the transposed effect $M_y^T/4$ on the reference and output, in the matching tensor order. Correcting by the reported Pauli gives
+\[
+ F_e=\tfrac14\sum_y\tr(M_y\Pi_y)\ge1-p_Z-p_X .
+\]
+This is the single-port teleportation test used earlier. For composition we use the stronger statement \eqref{eq:bellkernel}.
+
+\paragraph{Independent potential faults.} On each B1 measurement the transition kernel satisfies $T(y\mid b)\ge(1-\xi)\one{y=b}$. Hence
+\[
+ T(y\mid b)=(1-\xi)\one{y=b}+\xi\,T_{\rm bad}(y\mid b)
+\]
+with a stochastic residual kernel. Draw a fresh independent Bernoulli flag of mean $\xi$ for each location. Off the flag give the ideal label; on it use the residual law. Ideal labels need not be assumed jointly independent. For a tensor of local effects, conditioning on any list of flags and summing out the reports leaves identity, so the flags really can be independent. They are analysis variables and need not be observed. The standalone $Z$ readout has the same construction with its ideal $Z$ label, and an $X$ readout uses a preassigned Hadamard teleportation followed by $Z$. D's resampling has the same bound in model I. All photons undergoing an optical measurement suffer the specified loss exactly once; a channel on an as-yet unused half can be commuted forward through measurements on disjoint modes.
+
+For a Clifford operation (one normalizing the Pauli group), known corrections are tracked as a classical Pauli frame. With bits $(x,z)$ for $X^xZ^z$, a Hadamard interchanges them and a controlled NOT from $c$ to $t$ acts as
+\[
+ x_t\gets x_t+x_c,\qquad z_c\gets z_c+z_t
+\]
+with the other bits unchanged, as follows by acting on basis states. Include the incoming teleportation bits before propagating this update. A $Z$ measurement is corrected by $x$ and an $X$ measurement by $z$. A mistaken report is equivalent to a Pauli at that wire input. All settings in this Clifford region are fixed in advance; frames determine only classical interpretation.
+
+For D0 the logical $X$ adds $v$, and logical $Z$ is any binary linear functional zero on $C_0$ and one on $v$, both transversal Pauli patterns. When attached to a controlled-phase graph a central $X$ also contributes $Z$ on its neighbors; these $Z$ operators commute through the controlled leaf isometries. Interchange axes at any initial Hadamard. Terminal ports can be supplied without leaves. This describes the alternative I interface without treating its basis selection as static G optics.
+
+\paragraph{Scope of circuit use.} The preceding reduction is a local noise interface for Clifford circuits. For example $T=\diag(1,e^{\ii\pi/4})$ conjugates $X$ to $(X+Y)/\sqrt2$, a Clifford operator but not a Pauli. Teleporting this operation requires an additional outcome-dependent Clifford correction or an injection protocol and separate control accounting. Any claim of universal fault tolerance from this interface would need such a protocol and an appropriate circuit threshold theorem. Neither is needed for the memory assertion below.
+
+\subsection{S1: a fixed eight-substep circuit}
+Start for comparison with a square $L\times L$ torus, data on its $2L^2$ edges. At a vertex $v$ measure the star $A_v=\prod_{e\ni v}X_e$, and at a face $f$ the check $B_f=\prod_{e\in\partial f}Z_e$. Distinct types overlap in zero or two edges and hence commute. A round consists of the following two passes:
+\begin{enumerate}
+\item Prepare one $\ket0$ per face. Apply four CNOT substeps, data control and face target, in the order bottom, right, top, left around each face. Read the face qubits in $Z$.
+\item Prepare one $\ket+$ per star. Apply four CNOT substeps, star control and data target, in the order east, north, west, south. Read the stars in $X$.
+\end{enumerate}
+A face ancilla accumulates the computational parity. A star ancilla controls the product of incident $X$ operators, so its $X$ readout has bras proportional to $I\pm A_v$. In each substep a data edge has at most one assignment, since its direction relative to an adjacent check is different on opposite sides. Deleting absent boundary incidences preserves this property. There are eight conflict-free substeps; padding with identities permits preparations, Hadamards, readouts and interfaces within sixteen wire layers per round.
+
+\paragraph{The four Choi wires.} A CNOT source has distinct ports $c_{\rm in},t_{\rm in};c_{\rm out},t_{\rm out}$. The two inputs undergo separate B1 measurements with the preceding outputs on the control and target lines respectively. The outgoing halves are the partners acted on by the CNOT, each connected to the corresponding next input or a terminal readout. Idle steps use the two-port identity Choi source. One Bell measurement of two blocks has \emph{one} potential fault flag for its two reported bits, placed on the receiving wire at that operation's input. An output connection is charged at the next wire input, never a second time at the emitting operation. Each wire layer has at most four potential flags: incoming connection, preparation, readout and terminal transfer, with unused positions left empty. Four ports on a CNOT are not four independent erasures along one wire.
+
+This yields bounded-degree wiring in two spatial dimensions plus time. In particular, for $T=L$ the input occupies $M_0=O(L^2)$ boundary sources, one per data wire, whereas reaching the final layer requires $\ell=\Omega(L)$ steps, since each station and its possible local controllers span only a bounded number of wire layers. Thus this is a remote test in the sense of Section~\ref{sec:propagate}. All destructive measurements use disjoint modes and may be specified before the run. Circuit time is the order for contraction and classical interpretation, not an instruction to reuse measured photons. Every elementary Choi source has at most $4mt$ photons; an unknown boundary is supplied already encoded through the same port isometries. No online loss-free encoding of a bare input is presumed.
+
+\subsection{S2: from local flags to a spacetime chain}\label{sec:s2}
+For unknown-state memory start with an ideal encoded boundary of known checks, or include local boundary Pauli faults in the first layer. For a classical logical $Z$ experiment one may instead initialize all data in $\ket0$. Then the face and logical $Z$ signs are known, but the first star outcomes are random. On the torus their product is positive and negative stars can be paired by $Z$ paths to define a frame. Those corrections do not change the $Z$ readout. The dual experiment starts in $\ket+$ and exchanges the two roles. Neither initialization supplies a known syndrome of the other type for a quantum test.
+
+A preexisting data Pauli passes through an ideal extraction round intact on the data. It adds measured signs only on checks with which it anticommutes: the $X$ propagated to a face target does not spread back, nor does a $Z$ propagated to a star control. New faults can spread during their own round, but their effects add by binary linearity of Clifford propagation. For each type record the \emph{incremental} data error at the end of the round, not the accumulated data frame. Represent an $X$ increment by the spatial edge joining the two incident face checks in the dual lattice, a $Z$ increment by the edge joining its two stars in the primal lattice. A report error relative to the true syndrome at that round's end is a vertical time edge to the next layer. The difference of consecutive reports is the checked boundary of this chain. A final data-readout flip is another spatial error in a terminal layer. We make the time-boundary equation explicit for the open patch below.
+
+\begin{lemma}[Local stochastic bound on edges]\label{lem:edges}
+For either type and any $k$ specified distinct spacetime edges, the probability all belong to the error chain is at most $\rho^k$, with
+\[
+ w=2^{18},\qquad g=2^{22},\qquad \rho=g\xi^{1/w} .
+\]
+\end{lemma}
+\begin{proof}
+A fault flag starts on one wire. Each layer can branch into at most two wires. Extend an early readout by an unbranched classical wire to the end of the round. There are at most $2^{16}$ affected endpoints of either type. Each data endpoint can contribute one spatial edge and differences to at most two incident checks; a recorded endpoint contributes at most one vertical edge. Thus $4\cdot2^{16}$ bounds all contributions of a single flag in the round. Conversely, an edge depends on a data wire or a reported check and at most its four data wires. Each backward cone doubles at most each layer. Allowing four flag slots per wire gives at most $5\cdot4\sum_{j=0}^{16}2^j<2^{22}$ possible causes. Additional boundary layers can be treated as short rounds. The estimates apply to increments and report discrepancies precisely because an earlier data error by itself creates neither a fresh increment nor a discrepancy against the later true syndrome.
+
+Assign each of the $k$ edges one of its possible flagged causes. There are at most $g^k$ assignments and each uses at least $k/w$ distinct flags. Independence of the potential flags gives the claim by a union bound. There is no independence assumption on the edges themselves or on the $X,Z$ components of one Pauli.
+\end{proof}
+
+\paragraph{Periodic comparison.} Correct with a shortest binary chain of the measured boundary. Here and below chain addition is symmetric difference and length is the number of occupied edges. On the torus, a residual cycle with nonzero logical action must have nonzero winding parity in space. For completeness, the star rows and the face rows each have exactly one dependence: an element of the row kernel has equal coefficients at adjacent sites and is constant by connectivity. The quotient of closed spatial chains by face boundaries has dimension $2L^2-(L^2-1)-(L^2-1)=2$, detected by the two transverse cuts since the two coordinate cycles give independent parities. The dual statement is identical. Decompose the spacetime residual into simple cycles, then project to space modulo two. At least one cycle with odd winding has length $j\ge L$. Adding it to the correction preserves its boundary, so shortest length puts at most half that cycle in the correction and at least half in the true error. For maximum degree six there are at most $6^j$ walks per start; selecting at least half of their distinct edges costs at most $2^j\rho^{j/2}$ on each simple candidate by Lemma~\ref{lem:edges}. Thus for $T$ rounds,
+\begin{equation}
+ P_{\rm fail}\le O(L^2(T+1))\sum_{j\ge L}(12\sqrt\rho)^j=\exp[-\Omega(L)]\tag{23}\label{eq:torus}
+\end{equation}
+when $12\sqrt\rho<1$ and $T=\mathrm{poly}(L)$. The two types cost at most another factor two. This is a sufficient small-noise statement, not a numerical threshold prediction.
+
+\paragraph{What remains at the end.} A logical $Z$ has $L$ disjoint horizontal row representatives, differing by products of intervening faces. On the torus one may read all data except one horizontal edge per row, leaving exactly $L$ blocks for that logical classical readout. Each remaining bit must be combined with the other $L-1$ bits in its row and the frame. These offsets are themselves noisy, so independent voting on the last column is not the decoder. Process the full syndrome history and all data outcomes jointly, including those last $L$ readouts. The other logical coordinate may be fixed or read separately. The two batches can be simultaneous optically. They do not leave a quantum output in $L$ blocks.
+
+\subsection{S3: the planar patch and its relative paths}\label{sec:s3}
+\begin{theorem}[S3: fixed open-boundary memory]\label{thm:s3}
+For every $L\ge2$ there is a one-qubit planar patch on $n=L^2+(L-1)^2$ data blocks with the eight fixed CNOT substeps above. With $T$ extraction rounds and the terminal interface specified below its failure probability obeys \eqref{eq:planar}. Thus for each $\eps<1/2$ one can fix B1 resources independently of $L$ in model G so that failure is exponentially small in $L$ for any polynomial duration. The sources are fixed-number, not necessarily strict dual rail.
+\end{theorem}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[shift={(1.00,1.35)},x=1.45cm,y=1.45cm]
+ \foreach \y in {0,1,2,3}{\draw[ink,semithick] (0,\y)--(4,\y);}
+ \foreach \x in {1,2,3}{\draw[ink,semithick] (\x,0)--(\x,3);}
+ \foreach \x in {.5,1.5,2.5,3.5}{\draw[warm!62,densely dashed] (\x,-.46)--(\x,3.46);}
+ \foreach \y in {.5,1.5,2.5}{\draw[warm!62,densely dashed] (.5,\y)--(3.5,\y);}
+ \draw[sea,line width=1.65pt] (0,1)--(4,1);
+ \draw[warm,line width=1.65pt,dashed] (2.5,-.46)--(2.5,3.46);
+ \foreach \x in {1,2,3}{
+  \foreach \y in {0,1,2,3}{\fill[ink] (\x,\y) circle [radius=2.25pt];}
+  \foreach \y in {.5,1.5,2.5}{\node[draw=ink,fill=white,inner sep=1.15pt] at (\x,\y) {};}}
+ \foreach \x in {.5,1.5,2.5,3.5}{
+  \foreach \y in {0,1,2,3}{\node[draw=ink,fill=white,inner sep=1.15pt] at (\x,\y) {};}
+  \foreach \y in {.5,1.5,2.5}{\node[diamond,inner sep=1.8pt,fill=warm] at (\x,\y) {};}
+  \foreach \y in {-.46,3.46}{\node[diamond,inner sep=2pt,draw=warm,fill=white,line width=.9pt] at (\x,\y) {};}}
+ \foreach \x in {0,4}{\foreach \y in {0,1,2,3}{\draw[sea,fill=white,line width=1pt] (\x,\y) circle [radius=2.75pt];}}
+ \node[lab,rotate=90,text=sea] at (-.36,1.5) {rough};
+ \node[lab,rotate=-90,text=sea] at (4.36,1.5) {rough};
+ \node[lab,text=warm] at (2,3.76) {smooth};
+ \node[lab,text=warm] at (2,-.76) {smooth};
+\end{scope}
+\draw[slate!45] (7.9,.22)--(7.9,6.95);
+\node[lab,font=\sffamily\bfseries\small] at (11.72,6.66) {Eight parallel CNOT substeps};
+\foreach \x/\txt/\subt in {9.94/Face pass/data $\to$ face,13.52/Star pass/star $\to$ data}{
+ \node[lab] at (\x,6.02) {\textbf{\txt}\\\subt};}
+\begin{scope}[shift={(9.94,4.21)}]
+ \draw[ink] (-.84,-.84) rectangle (.84,.84);
+ \node[diamond,fill=warm,inner sep=3pt] at (0,0) {};
+ \foreach \x/\y/\n in {0/-.84/1,.84/0/2,0/.84/3,-.84/0/4}{
+  \node[lab,fill=white,draw=warm,circle,inner sep=1pt,minimum size=14pt] at (\x,\y) {\n};}
+\end{scope}
+\begin{scope}[shift={(13.52,4.21)}]
+ \draw[ink] (-.84,0)--(.84,0) (0,-.84)--(0,.84);
+ \fill[ink] (0,0) circle [radius=2.8pt];
+ \foreach \x/\y/\n in {.84/0/5,0/.84/6,-.84/0/7,0/-.84/8}{
+  \node[lab,fill=white,draw=sea,circle,inner sep=1pt,minimum size=14pt] at (\x,\y) {\n};}
+\end{scope}
+\draw[slate!35] (8.35,2.78)--(15.15,2.78);
+\node[draw=ink,fill=white,inner sep=1.3pt] at (8.63,2.32) {};
+\node[lab,anchor=west] at (8.95,2.32) {Data block\quad $n=4^2+3^2=25$};
+\fill[ink] (8.63,1.82) circle [radius=2.25pt];
+\node[lab,anchor=west] at (8.95,1.82) {Star: detects $Z$ errors};
+\node[diamond,inner sep=1.8pt,fill=warm] at (8.63,1.32) {};
+\node[lab,anchor=west] at (8.95,1.32) {Face: detects $X$ errors};
+\draw[sea,fill=white,line width=1pt] (8.63,.82) circle [radius=2.75pt];
+\node[lab,anchor=west] at (8.95,.82) {$2L$ rough endpoints per layer};
+\node[diamond,inner sep=2pt,draw=warm,fill=white,line width=.9pt] at (8.63,.32) {};
+\node[lab,anchor=west] at (8.95,.32) {$2L$ smooth endpoints per layer};
+\end{tikzpicture}
+\caption{An $L=4$ open patch. Solid primal edges carry data at squares; the dashed dual graph crosses the same data. A horizontal primal $Z$ representative and a vertical dual $X$ representative are emphasized. Hollow endpoints are independent degree-one vertices, not additional checks. The numbered incidences on the right are applied in parallel at every check of the indicated type, skipping deleted legs.}\label{fig:patch}
+\end{figure}
+
+\begin{proof}
+\mk{Geometry and rank.} Use vertices $(x,y)$ for $0\le x\le L$, $0\le y<L$. Keep every horizontal edge $h_{xy}:(x,y)\to(x+1,y)$ for $0\le x<L$, and vertical edges $v_{xy}:(x,y)\to(x,y+1)$ only at $1\le x<L$, $0\le y<L-1$. The left and right boundaries are rough: no stars there and no vertical edges along them. The bottom and top are smooth: there are no outside faces. Put stars at vertices of the interior columns and faces on all $L(L-1)$ unit cells, omitting deleted edges from each check even at corners. Every remaining star meets an incident face in two retained edges, proving commutation. Figure~\ref{fig:patch} shows both detection graphs. The Choi wiring, frames, absence of conflicts and constants of Lemma~\ref{lem:edges} are unchanged by omitting legs.
+
+Star rows over $\F$ are independent: in a vanishing combination inspect the leftmost horizontal edge of each row and proceed right. Face rows are independent by inspecting the bottom horizontal edge of each column and proceeding up. Independent commuting Pauli generators each halve the dimension by the projector trace argument, so $n-2L(L-1)=1$ qubit remains. A $Z$ representative is all $L$ horizontal edges at fixed $y$, joining rough boundaries. An $X$ representative is all $L$ horizontal edges at fixed $x$, joining smooth boundaries in the dual graph. They meet in exactly one data qubit. Adjacent $Z$ rows differ by the intervening row of faces, and adjacent $X$ columns by the intervening column of stars. Thus each type has $L$ disjoint equivalent representatives, and a nontrivial opposite operator must intersect every one. This proves distance exactly $L$.
+
+\mk{Relative spatial boundary.} For $Z$ errors use the primal boundary matrix $D$ with rows the measured stars. The $L$ edges $h_{0y}$ and $L$ edges $h_{L-1,y}$ have one missing check each. Attach $2L$ separate virtual endpoints at the left and right rough boundaries \emph{per layer}. For $X$ errors use the dual matrix of face checks. Now $h_{x0}$ and $h_{x,L-1}$ give $2L$ virtual endpoints at the bottom and top smooth boundaries per layer. All other spatial edges have two checks of the relevant type. Virtual vertices have degree one and no time edges. Only their boundary coordinates are ignored; positions on a whole side are not identified.
+
+For either type the spatial kernel of $D$ modulo stabilizers of the error type has dimension one by the rank calculation. Its nonzero class is detected by intersection with a transverse opposite-type representative. Geometrically this is the parity of crossings of a vertical cut for a primal path and a horizontal cut for a dual path. A closed loop or same-side return crosses evenly; a path connecting the two opposite allowed boundaries crosses oddly. This proves the relative-path criterion without importing the periodic distance argument.
+
+\mk{Time boundaries.} For one type write $u_i$ for the data increment in layer $i=1,\ldots,T+1$, with the final layer accounting for terminal readout or transfer. Let $v_i$ be the report discrepancy against the true syndrome at the end of layer $i$; draw it on edges from $i$ to $i+1$. Put $v_0=v_{T+1}=0$. The initial relevant sign is known. At the final layer the syndrome is computed from the same final data readings, with their faults included in $u_{T+1}$, or is measured exactly by the mathematical final decoder following a noisy local transfer. Thus the reports $s_i$ obey
+\begin{equation}
+ s_i+s_{i-1}=D u_i+v_i+v_{i-1}\pmod2,\qquad i=1,\ldots,T+1 .\tag{24}\label{eq:time}
+\end{equation}
+Indeed the true syndrome changes by $D u_i$; the discrepancies from both adjoining reports add. There is no free termination on an initial or final time plane. With computational initialization only the face signs are needed for logical $Z$ readout. Ideal first-round negative stars can be connected individually to a rough boundary by $Z$ paths, with no even-parity requirement. The logical $X$ experiment is dual. Unknown input uses the encoded boundary with both check types known.
+
+\mk{Shortest-chain estimate.} Let $E$ be the true spacetime chain and $C$ a minimum-length chain with checked boundary \eqref{eq:time}. At every checked vertex $E+C$ has even degree. Pair its incident edges there, follow the resulting trails and split at repeated vertices. This decomposes the residual into edge-disjoint simple cycles and simple paths ending at virtual vertices. After forgetting time and canceling repeated spatial edges modulo two, the spatial projection has vanishing checked boundary. If the total logical class is nonzero, one component crosses a transverse cut oddly. A temporal edge does not change position. Such a component must therefore be a path between opposite allowed spatial sides and has at least $L$ spatial edges, even when its endpoints occur at different times.
+
+Adding this whole path to $C$ preserves every checked boundary coordinate. Minimality implies at most half its edges are in $C$, hence at least half in $E$. Each graph has at most $(L(L-1)+2L)(T+1)$ vertices including its virtual endpoints and maximum degree six. At a given start there are at most $6^j$ candidates of length $j$. On a simple path the chance that at least half are erroneous is at most $2^j\rho^{j/2}$ by the specified-edge bound. Sum over lengths, starts and both types to get
+\begin{equation}
+ \boxed{\displaystyle P_{\rm fail}\le 2(L^2+L)(T+1)\frac{(12\sqrt\rho)^L}{1-12\sqrt\rho},
+ \qquad \rho=2^{22}\xi^{1/2^{18}},\quad 12\sqrt\rho<1 .}\tag{25}\label{eq:planar}
+\end{equation}
+Choose $\xi$ strictly small enough once and realize it by Theorem~\ref{thm:b1}. This proves a positive margin for every $\eps<1/2$ and exponential decay for polynomial $T$. The constants deliberately bound entire causal cones rather than estimating a practical noise threshold.
+\end{proof}
+
+\subsection{The terminal contract and an exhaustive small patch}
+For the planar logical $Z$ experiment, read the vertical data and the horizontal data with $x\ne0$ first. The last $L$ blocks $h_{0y}$ have one representative bit each. In the absence of faults each bit plus its row's other $L-1$ data bits and the appropriate frame equals the same logical bit. With faults compute the final face signs and use \eqref{eq:time} with the full history to correct, including these last measurements. A perfect final column alone does not make the offsets reliable. For $X$ use the dual columns, leaving one block per column. The separation into batches is purely classical. Both are destructive logical tests, not simultaneous readouts of complementary observables.
+
+For unknown-state handoff keep the entire $n$-block patch and both sets of records and frames. One formal decoder transfers each outgoing wire by another noisy B1 measurement against an independently supplied encoded Bell half. Its partner is the abstract output system of the decoder, not an additional loss-free optical resource in the bulk. Every photon involved in the physical readout is attenuated, and the extra noisy wire input is charged as a terminal location. The mathematical decoder can extract exact final stabilizers on its output systems and recover the encoded qubit. Off the logical failure event both residual Pauli types are stabilizers, so the channel is the identity also on a reference. Equation~\eqref{eq:planar} bounds its entanglement infidelity. No destructively measured $Z$ string is being reinterpreted as a quantum state.
+
+\paragraph{A reproducible two-layer check.} At $L=2$ there are five spatial edges and two measured checks per type per layer. The two-layer graph has $2\cdot5+2=12$ binary edge variables for each type. In the ordering $(u_1,u_2,v_1)$ its checked boundary matrix is
+\[
+ \begin{pmatrix}D&0&I_2\\0&D&I_2\end{pmatrix}.
+\]
+Enumerate all $2^{12}=4096$ chains, retaining a minimum-weight chain per boundary (break ties by first integer mask). For each chain add the stored correction, xor the two spatial layers and test intersection with a transverse representative. Exactly $2048$ of the $4096$ masks give a nontrivial residual for each type: addition of one logical representative pairs the two classes at fixed boundary. These are unweighted enumerations, not failure probabilities of the optical model. In each nontrivial case the residual length is at least $L$ and at least half its edges are in the true error. A single complete boundary-to-boundary representative already has empty checked boundary without being an absolute cycle. The large-patch bound comes from the path argument, not extrapolation of these counts.
+
+\section{Conclusions and reproducibility}\label{sec:conclusions}
+
+\subsection{Which questions the bounds decide}
+An occupation table cannot by itself predict the photon cost of recovering a coherent superposition. For the two-stratum slice, a test on just one coherently selected lost slot distinguishes the unsigned words. The common signs reduce the off-diagonal environmental second moment without flattening the diagonal environmental target. The same random signs do not give a cheap fixed optical Bell reader: the uniform estimate requires deletion of cross-port coincidences because both ports contain the same code. Theorems~\ref{thm:j3}--\ref{thm:j5} separate these tasks at fixed accuracy, not merely at zero error. A recovery is not an optical circuit, and a lower bound for a particular two-port reader is not a lower bound for an outer code.
+
+For interference across a cut, the question is instead whether two copies of a raw record can have the correct operator marginals. Theorem~\ref{thm:f6} optimizes one sufficient way to do this. Theorem~\ref{thm:f7} shows why its failure is not a converse: the diagonal mass needed to accompany a coherent report can depend on its charge sector. F8 shows that even the absence of two conserved rail colors does not preclude a service proof. The order-dependent brackets of Theorem~\ref{thm:f9} pertain only to the service criterion.
+
+For clarity let $e_{\rm mem}$ denote the supremum of losses admitting the remote memory test with fixed finite devices at each strictly subthreshold design point. Combining B0, D and B1 with the explicit memory proof and A0 gives
+\[
+\begin{array}{ll}
+ \text{strict dual rail, I with one basis round:}&e_{\rm mem}=1/2,\\
+ \text{general fixed number, G:}&e_{\rm mem}=1/2,\\
+ \text{strict dual rail, G:}&\eg\le e_{\rm mem}\le1/2 .
+\end{array}
+\]
+For B0, the same Bell-diagonal and terminal-parity interface works: direct row readout loses a row with probability $\eps^m$, and a union bound over rows suffices. At a design point below the indicated achievable limit one may choose a slightly higher design loss and simulate it by dilution, providing strict slack. The endpoints $1/2$ are suprema, not assertions of reliable memory at half loss. The finite-source exponent for the slotwise subfamily in Theorem~\ref{thm:e} and the quadratic order in the bounded-neighborhood I construction should not be interchanged.
+
+\paragraph{Open problems.} For globally static strict dual rail ($d=h=0$), it is open here both whether one can exceed $\eg$ and whether any universal upper bound strictly below $1/2$ holds. In particular the $2:2$ double Walsh measurement at $.40$ has not been classified for general joint extensions beyond the three prescribed services. The optimal source cost for arbitrary G networks is also undetermined. J5 does not cover non-vacuum program sources, interference with arbitrary outer encodings or online adaptive measurements. The planar theorem establishes a fixed patch memory and specified terminal tests, not lattice surgery, a complete injection scheme or universal computation without injection control.
+
+\subsection{Finite checks and their limits}
+The companion \code{verify.py} runs with \code{python3 -B verify.py} using only the standard library. It has no sampled inputs. Its expected final lines are \code{checks: 10008} and \code{PASS}; the total includes 94 deliberately false variants that must be rejected. The count is a reproducibility check, not a measure of statistical confidence. The roles of the main computations are as follows.
+\begin{itemize}
+\item \code{dense\_energy} enumerates the selected-address projection and tests the normalization and color strata. \code{weighted\_moments} contracts common-sign monomials for $K=6,t=3$ including the nonuniform target, weighted disjoint pools and the zero-complete-loss mass. \code{dense\_pair} checks small sign and partition identities, repeated indices, per-particle mixture choices and the two ranges of \eqref{eq:dens8}. The concentration and net arguments are analytic, not fits to those instances.
+\item \code{polynomial\_povm} implements \eqref{eq:opt} over rational pairs representing $a+b\omega$, with multiplication $(a,b)(c,d)=(ac-bd,ad+bc-bd)$ and conjugation $(a-b,-b)$. \code{walsh\_split} and \code{walsh22} check both positive splits, including exact zeros and null Schur pivots. \code{reverse21} checks the charge blocks, diagonal laws, normalized payments and residual marginals. \code{cross6} checks the restricted rays and the mask sums. \code{nports} tests the marked-click contraction, mask cost monotonicity and all rational root brackets.
+\item The independent contractions in Section~\ref{sec:k8} retain both the disjoint and colliding input sectors. Other tests cover the two complementary readout masks, controlled-phase signs, flag couplings, address characters, slice eigenvalues, sign moments, tree ambiguity and endpoint offsets. Some Fock and amplitude cross-checks use bounded floating-point comparisons; the Walsh positivity decisions and integer root signs do not.
+\item \code{planar} checks $L=2,3,4,5,8$, the ranks, check intersections, strip relations, disjoint CNOT schedules, and every single-data Pauli propagated through the eight layers. It tests the two distinct sets of virtual endpoints and exhausts the two-layer $L=2$ chains of each type described above.
+\end{itemize}
+The inequalities for arbitrarily large blocks and for whole networks follow from the proofs. In particular no finite scan over optical unitaries substitutes for the uniformity in J5, and no test of a specific service split decides unrestricted joint measurability.
+
+\paragraph{Rebuilding the document.} The four illustrations are vector drawings in the manuscript source. For a deterministic build set \code{SOURCE\_DATE\_EPOCH=0} and \code{FORCE\_SOURCE\_DATE=1} in the environment, run \code{pdflatex main.tex}, \code{bibtex main}, and rerun pdf\LaTeX{} until the contents and references stabilize. Compare the resulting PDF bytes with a repeat build on the same toolchain. The manifest \code{SHA256SUMS} records the distribution files.
+
+\clearpage
+\markright{References}
+\phantomsection\addcontentsline{toc}{section}{References}
+\begingroup\def\markboth#1#2{}\setlength{\itemsep}{0.5pt}
+\apptocmd{\thebibliography}{\setlength{\itemsep}{0.5pt}}{}{}
+\small
+\bibliographystyle{unsrt}
+\bibliography{citation}
+\endgroup
+\end{document}
