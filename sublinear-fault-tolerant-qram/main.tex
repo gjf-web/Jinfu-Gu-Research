@@ -1,0 +1,727 @@
+\pdfinfoomitdate=1
+\pdfobjcompresslevel=0
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=23mm,top=21.5mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,array,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{titlesec}
+% Supply text equivalents for the extensible math font's size variants.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{producttext.1}{220F}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{summationtext.1}{2211}
+\pdfinfo{/Title (Fault-tolerant coherent phase queries with sublinear active work)
+ /Author (Jinfu Gu) /Subject (Quantum information and computation; review preprint)
+ /Keywords (coherent queries; fault tolerance; quantum memory; active work)}
+\definecolor{ink}{HTML}{17324A}
+\definecolor{sea}{HTML}{006C6B}
+\definecolor{rust}{HTML}{994625}
+\definecolor{pale}{HTML}{EFF4F8}
+\definecolor{foam}{HTML}{E9F6F3}
+\definecolor{sand}{HTML}{FCF2E9}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2.7ex plus .6ex minus .4ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{2.1ex plus .4ex minus .3ex}{.85ex}
+\titlespacing*{\paragraph}{0pt}{1.3ex plus .3ex minus .2ex}{.52em}
+\setlist{leftmargin=1.7em,topsep=.4em,itemsep=.26em,parsep=0pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.25em}
+\setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
+\raggedbottom
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\maj}{\mathsf{maj}}
+\newcommand{\COPY}{\mathsf{COPY}}
+\newcommand{\XOR}{\mathsf{XOR}}
+\newcommand{\AND}{\mathsf{AND}}
+\newcommand{\NAND}{\mathsf{NAND}}
+\newcommand{\CCZ}{\mathrm{CCZ}}
+\newcommand{\CZ}{\mathrm{CZ}}
+\newcommand{\CNOT}{\mathrm{CNOT}}
+\newcommand{\Bi}{B_{\mathrm i}}
+\newcommand{\ki}{k_{\mathrm i}}
+\newcommand{\Ki}{K_{\mathrm i}}
+\newcommand{\Winit}{W_{\mathrm{init}}}
+\newcommand{\Wslot}{W_{\mathrm{slot}}}
+\newcommand{\tslot}{t_{\mathrm{slot}}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\eps}{\epsilon}
+\tikzset{flow/.style={-{Stealth[length=2mm]},line width=.85pt,draw=ink},
+         wire/.style={line width=.65pt,draw=ink},
+         dot/.style={circle,inner sep=0pt,minimum size=3pt,fill=ink},
+         card/.style={rounded corners=3pt,line width=.55pt,draw=ink!35,fill=pale},
+         head/.style={font=\sffamily\bfseries\small,text=ink,align=center},
+         descr/.style={font=\sffamily\footnotesize,text=ink,align=center,inner sep=1pt}}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\sffamily\small\bfseries\color{sea} QUANTUM INFORMATION AND COMPUTATION\quad /\quad REVIEW PREPRINT}\par
+\vspace{1.2em}
+{\fontsize{23}{26}\selectfont\bfseries\color{ink}Fault-tolerant coherent phase queries\\[2pt]with sublinear active work\par}
+\vspace{.9em}
+{\large Jinfu Gu\par}
+\end{center}
+\vspace{.55em}
+\begin{abstract}
+\noindent Can a memory answer a superposition of addresses without actively maintaining or traversing its entire database? We give a construction for a synchronous bounded-degree graph with logical ports, stable classical storage, noisy active operations and constant-rate quantum depolarization. The only persistent database input is a set of single-site fields. A measured record selects sparse rows and columns without appreciably revealing the address. Two one-sided repairs of a probability law make this possible. A reversible fast matrix product replenishes the quantum programs consumed by the queries, without knowing future addresses. Including initialization, the mean active work is $o(N)$ for sufficiently long polylogarithmic service, with vanishing error for the entire adaptive interaction. After a parallel preload the worst-case work is $o(N)$ from the first service slot. These conclusions differ: in the field-only model a first answer of error $\eps=o(1)$ requires $\Omega(N\ln(1/\eps))$ expected active work including preparation. The construction is an existence result, not a practical architecture.
+\end{abstract}
+\section{Introduction}
+A classical address can direct a single probe. A quantum address cannot be measured to decide where to send that probe: even a correct answer on every basis state can erase the relative phases of a superposition. Sending a quantum signal to every possible destination avoids this particular measurement, but counting only the depth of that operation conceals its work. Noise makes the distinction more consequential. A memory that protects an extensive collection of idle qubits at every step already spends linear work before processing a request.
+
+The construction here keeps the address at an encoded processor. It spends a fresh quantum state, called a \emph{program}, to produce a classical list of field probes. The ideal comparison distribution of this list is the same for every address. Whether the listed probes repair the queried row or column is computed coherently from the address and the list, never published as a flag. After a phase correction the record is nearly decoupled from the address and any entangled reference.
+
+Making one program by scanning the database would defeat the purpose. Instead, several programs share a single matrix product. They are prepared before their addresses are known. The savings from the product have to pay for sensing the fields, classical control, maintaining unfinished programs, and protecting every live quantum wire during communication. We count all of these costs. Figure~\ref{fig:arch} shows the two uses of the same field array.
+
+\subsection{Results and the order of quantifiers}
+Let $N=2^n$, $L=2^{\ceil{n/2}}$, $1\le T\le N^{O(1)}$ and $r=\ceil{\log_2(2NT)}$. Write $X$ for a binary string of length $N$ padded by known zeros into an $L\times L$ matrix, so $N\le L^2\le 2N$. On valid addresses $i=(a,b)$ the desired unitary is
+\[
+ U_X\ket{a,b}=(-1)^{X_{ab}}\ket{a,b}.
+\]
+An accompanying bus of $O(n)$ qubits is acted on by the identity. Write $W_{[T]}$ for total work through $T$ answers, including initialization unless explicitly excluded, and $f\gg g$ for $f/g\to\infty$. Define
+\[
+ \gamma=\log_2(7/4),\qquad B_*=2^{\floor{(\log_2 L)/16}},\qquad
+ \Bi=2^{\ceil{120000\log_2 r}}.
+\]
+All asymptotic claims concern sufficiently large $N$; in particular $\Bi\le B_*$. The design may depend on $N,T$, never on the bits of $X$.
+
+\begin{theorem}[Service with charged replenishment]\label{thm:service}
+In the model of \Sec{sec:model}, for every fixed pair of positive noise rates in the indicated range there is a constant-degree graph on $O(N)$ vertices supporting $T$ consecutive adaptive phase queries with whole-interaction error $o(1)$, uniformly in $X$. No classical database is read. Each service slot following preparation has duration $O(r^{940})$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Starting with fields alone, prepare $\Bi$ programs and double the batch size up to $B_*$. The first response takes $O(r^{120940})$ time from field readiness. With all work charged, the specified fully clocked implementation satisfies
+\[
+ W_{[T]}/T=o(N)\qquad\Longleftrightarrow\qquad T\gg r^{493+127500\gamma}.
+\]
+\item Alternatively, preloading $B_*$ programs takes $O(B_*r^{940})=o(N)$ parallel time. From the first stocked slot, even for $T=1$, worst-case work per slot is $O(Nr^{1200}L^{-1/1536})$. If preload work is charged to the sequence, this version has sublinear mean work exactly when $T\gg r^{493}L^{17\gamma/256}$.
+\end{enumerate}
+\end{theorem}
+
+The equivalences describe two schedules, not lower bounds on the service length of every algorithm. In contrast, the following obstruction is independent of the program construction.
+\begin{theorem}[Cost of a first answer]\label{thm:cold}
+Suppose each bit enters only through its own signed local field, with no database-dependent initial state, wiring, control or other advice. For an allowed instance of the noise, any protocol attaining first-answer error at most $\eps=o(1)$ for every database and input has expected work $\Omega(N\ln(1/\eps))$ through that answer, including preprocessing. The bound holds for each fixed database on a common basis input. It allows coherent contacts with the fields.
+\end{theorem}
+
+The first result is proved by the construction in Sections~\ref{sec:kernel}--\ref{sec:network} and the accounting and error bounds in \Sec{sec:ledger}. The second follows separately in \Sec{sec:kl}. A parallel time allowance does not imply the same allowance in bit or gate operations.
+
+\subsection{Relation to approaches to quantum memory}
+Dalzell et al.\ \cite{Dalzell2025DistillTeleport} use noisy specialized QRAM and a distillation--teleportation interface with polynomial-in-$n$ fault-tolerant quantum resources. The adaptive classical dataset updates in that protocol require $\Omega(N)$ work per iteration. Here both sides of the interface enter the work count. Cesa, Bernien and Pichler \cite{Cesa2025ResourceState} use offline, dataset-independent resource states for a fast Clifford interface. The states consumed here depend on the dataset; bounding the cost of replacing them is part of the problem. Heterogeneous error correction, as studied by Singal and Smith \cite{SingalSmith2025Hetero}, addresses how to allocate protection. Our construction instead separates unprotected static sources from a smaller, actively protected computation.
+
+The time-independent four-local Hamiltonian of Jain, Dalzell and Hann \cite{JainDalzellHann2026Passive} addresses passive operation with inverse-polylogarithmic noise or imprecision. We need an active schedule and do not obtain passive operation. Xu et al.\ \cite{Xu2026OneFTCSWAP} use a $[[4,2,2]]$ erasure-based repeat-until-success controlled swap and router parity checks for second-order suppression in the erasure rate. We use neither an erasure flag nor an unbounded retry. These comparisons distinguish resources and noise assumptions; they are not conversions between models or claims of priority.
+
+\section{Operational model and interfaces}\label{sec:model}
+\subsection{Work, time and error}
+The physical graph has bounded degree but no Euclidean embedding constraint. Its edges and local schedules are fixed before the database is written. The only database-dependent hardware consists of one static term $(-1)^{X_i}JZ_i$ per valid bit, $J>0$, with zero static terms on the processor. The initial write costs $O(N)$ work. Durations below start at field readiness; local writes may also be done in parallel. Serial writing adds $O(N)$ to wall time. The device receives no classical copy of $X$. Temporary measured values are permitted, paid for, and cleared. Thermalized work qubits must be prepared before reuse.
+
+Work counts active elementary locations, including classical bit reads, transfers, computations, latching, activation, reset and clearing, as well as quantum control, measurements, storage protection and interface operations. Constant-size groups of physical operations change work by only a constant factor. Parallel time counts the length of the schedule. Untouched fields evolve passively. The device protects all live quantum state until delivery, including a request waiting during initialization. Slots are consecutive; storage across arbitrary gaps is not free. A client's other computations are outside the device. We leave open both the optimal service length over all algorithms and what an external linear-work writer could achieve given clean access to $X$ and permission to supply an additional state.
+
+The input and output are \emph{logical} wires of the same level, with the residual errors specified in \Sec{sec:interface}. An ideal decoder defines the comparison, not an uncharged laboratory operation. Encoded preparation, transfer and destructive readout are provided. A tester may choose each input using a reference and all previous outputs. Error is the supremum over testers of half the trace norm of the difference of their final states, the normalized strategy distance (normalized diamond distance for one call). For states, this distance is the largest probability difference for an effect $0\le E\le I$: diagonalize their difference and project onto its positive part. A channel therefore cannot increase it, since the adjoint pulls effects back to effects. For two pure unit vectors the distance is $\sqrt{1-|\langle x|y\rangle|^2}\le\norm{x-y}$ by restriction to their span. These facts also apply after adjoining a reference and justify the sequential replacements used below.
+
+\subsection{A synchronous noise instance}
+Take $\hbar=1$ and a physical slot $\tau_g=512\pi/J$. In operator expressions $X,Z$ denote the Pauli bit and sign flips, $Y=iXZ$, and $H=(X+Z)/\sqrt2$ is the Hadamard. A controlled operation acts on its target when its controls are all one. Positive-time one-site and adjacent-pair controls have bounded strength; shorter operations are padded. A marked location can include a fixed sequence on at most three neighboring wires. Preparations, measurements and discards are local instruments occupying slots. Every qubit, inside or outside an operation, undergoes independent Poisson replacement with generator
+\[
+ p\bigl((I/2)\otimes\Tr_i-\id\bigr)
+\]
+on site $i$ (with the tensor factors restored to their original order). Static fields remain on. An active quantum location has in addition an independent fault flag of probability at most $\nu$; it can cause an arbitrary local error on the participating wires, including failed reset or misreporting. For a group of $c\le512$ physical steps, independent extra rates $1-(1-\nu)^{1/c}$ per step realize a group rate $\nu$. Mark the entire location if any replacement or extra flag occurs. Its mark probability is at most $3p\tau_g+\nu$; no commutation of noise through a gate is needed.
+
+Classical latches are reliable while stored. A classical active operation on a bounded number of adjacent bits writes its target inverted with probability $\nu$, independently at each use. Sources are read-only; repetition of a read does not resample the source. Wrong classical conditioning on a quantum operation counts against that operation's fault budget. There is a deterministic global clock. A conditional switch receiving one timing pulse sends exactly one pulse to one of two outputs, possibly the wrong one. With no pulse it is silent. Fixed transmissions keep their time slots but their payload bits are noisy. Local triggered schedules, including clearing and fixed distribution, are charged. Faults cannot start an inactive subtree, branch a pulse, destroy the clock or overwrite unrelated old latches. This is a particular synchronous model, not a threshold claim for every noisy controller.
+
+For a concrete sufficient range put
+\[
+ A_0=2^{256},\quad u_0=(16A_0^2)^{-1}=2^{-516},\quad
+ 0<\nu<\nu_0=u_0/2,\quad 0<p<p_0=u_0/(6\tau_g).
+\]
+Thus $3p\tau_g+\nu<u_0$. Both rates can be fixed independently of $N,T$. Marks on disjoint space-time locations can be dominated by independent flags of the indicated rates. The clocks, stable classical storage, non-branching single-pulse switch and non-Euclidean graph wiring are essential model assumptions.
+
+\subsection{Why an unencoded port is different}
+Consider a field-free bare input returned at the same port. Choose $X$ so the target on this address bit is $Z$, and entangle it with a reference in a Bell pair. An allowed additional fault replaces the input at the entrance of its first active operation with probability $\nu$. Before first contact no information from that wire has been transferred. Replacement makes the reference maximally mixed and independent of the device, giving overlap $1/4$ with the desired Bell projector. With no contact, depolarization gives a mixture of the initial, orthogonal Bell state and the maximally mixed state, also with overlap at most $1/4$. The error is at least $3\nu/4$. The logical guarantee is not survival of an unknown bare state through its first noisy gate.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {1.81,5.88,9.95,14.02}{
+ \draw[card] (\x-1.79,4.60) rectangle (\x+1.79,7.60);}
+\foreach \x in {3.63,7.70,11.77}{\draw[flow] (\x,6.12)--++(.42,0);}
+\node[head] at (1.81,7.21) {Public lists};
+\node[head] at (5.88,7.21) {Grouped roots};
+\node[head] at (9.95,7.21) {One pulse};
+\node[head] at (14.02,7.21) {Physical leaves};
+\begin{scope}[shift={(1.81,6.78)}]
+ \node[dot,fill=sea] at (0,0) {};
+ \foreach \a in {-1,1}{\draw[wire] (0,0)--(.67*\a,-.4) node[dot]{};
+ \foreach \b in {-1,1}{\draw[wire] (.67*\a,-.4)--(.67*\a+.31*\b,-.82) node[dot,fill=sea]{};}}
+\end{scope}
+\node[descr] at (1.81,5.23) {binary broadcast\\parallel gather};
+\begin{scope}[shift={(5.88,6.78)}]
+ \foreach \a in {-.73,.73}{\node[dot] at (\a,0){};
+ \foreach \b in {-.33,.33}{\draw[wire] (\a,0)--(\a+\b,-.40);
+ \foreach \c in {-.155,.155}{\draw[wire] (\a+\b,-.40)--(\a+\b+\c,-.82) node[dot]{};}}
+ \fill[rust] (\a-.175,-.82) circle(2.6pt);}
+\end{scope}
+\node[descr] at (5.88,5.23) {$d$-blocks or $B$-blocks\\one stripe residue};
+\begin{scope}[shift={(9.95,6.85)}]
+ \foreach \j in {0,1,2}{\foreach \v in {0,...,\j}{
+ \draw[draw=ink!45,line width=.6pt] (.72*\v-.36*\j,-.32*\j)--++(-.36,-.32);
+ \draw[draw=ink!45,line width=.6pt] (.72*\v-.36*\j,-.32*\j)--++(.36,-.32);}}
+ \draw[draw=sea,line width=1.6pt] (0,0)--(.36,-.32)--(0,-.64)--(.36,-.96);
+ \foreach \j in {0,...,3}{\foreach \v in {0,...,\j}{\node[dot] at (.72*\v-.36*\j,-.32*\j){};}}
+\end{scope}
+\node[descr] at (9.95,5.23) {noisy switch descent\\symmetric $\maj_0$};
+\foreach \x/\s in {13.09/1,13.71/-1,14.33/-1,14.95/1}{
+ \draw[draw=ink!55,fill=white] (\x,6.36) circle(.25);
+ \draw[-{Stealth[length=1.4mm]},line width=1pt,draw=sea] (\x,6.36-.19*\s)--(\x,6.36+.19*\s);}
+\node[descr] at (14.02,5.23) {$(-1)^{X_{hj}}JZ$ at one site\\no classical DB reads};
+\draw[card,fill=foam] (.02,.91) rectangle (4.40,3.85);
+\draw[card,fill=sand] (5.04,.91) rectangle (10.32,3.85);
+\draw[card,fill=foam] (10.96,.91) rectangle (15.81,3.85);
+\draw[flow] (14.02,4.59)--(14.02,3.87);
+\draw[flow] (1.81,3.86)--(1.81,4.57);
+\node[head] at (2.21,3.43) {Logical processor};
+\node[head] at (7.68,3.43) {Batch factory};
+\node[head] at (13.38,3.43) {Protected pipeline};
+\node[descr] at (2.21,2.35) {address stays encoded\\consume one program\\measure only the record\\apply the phase correction};
+\node[descr] at (7.68,2.35) {bilinear Strassen product\\$(-1)^{\langle S,XU\rangle_{\mathrm F}}$\\uncompute the whole stripe\\release stock at batch end};
+\node[descr] at (13.38,2.35) {fresh probes and noisy filters\\$\mathrm{Steane}^{2}$ blocks\\verified $\CCZ$ and injection\\non-overlapping rectangles};
+\draw[flow] (10.95,2.37)--(10.34,2.37);
+\draw[flow] (5.03,2.37)--(4.42,2.37);
+\draw[flow,draw=sea] (13.38,.90)--(13.38,.30)--(2.21,.30)--(2.21,.88);
+\node[descr,fill=white,text=sea,inner xsep=5pt] at (7.68,.30) {gathered correction bits};
+\end{tikzpicture}
+\caption{Two uses of one field array. A public list or a fixed stripe residue chooses grouped roots. Each selected route reaches a small subtree that is scanned in full. Returns go to separate central ports. The same fault-tolerant pipeline protects the processor and factory; their live quantum registers are disjoint. The drawing shows information flow, not physical distances.}
+\label{fig:arch}
+\end{figure}
+
+\section{A program consumed by one coherent query}\label{sec:kernel}
+All bit sums and inner products in phase exponents are over $\F$. Let $k$ be a power of two and $q\le1/4$ a positive reciprocal power of two. Let $M$ be the law of a length-$k$ string of independent Bernoulli-$q$ bits. Two $L\times k$ arrays $S,U$ have independent rows with this law; write $z=(S,U)$ and $P$ for their joint distribution. The program is
+\[
+ \ket{P_X}=\sum_z\sqrt{P(z)}(-1)^{F_X(z)}\ket z,\qquad
+ F_X(z)=\sum_{a,b}X_{ab}(S_a\cdot U_b).
+\]
+Flipping the same coordinate of two specified rows produces a term $X_{ab}$ in this exponent. The problem is to hide the change in the distribution of those rows, at a cost small enough to correct all the other terms.
+
+\subsection{The variance obstruction for a simultaneous repair}
+Write $P_2(s,t)=M(s)M(t)$, and let $s^j$ denote a flip at coordinate $j$. The single-bit likelihood ratios for flipping are $\xi(0)=q/(1-q)$ and $\xi(1)=(1-q)/q$. Define
+\[
+ G(s,t)=\frac1k\sum_{j=1}^k P_2(s^j,t^j),\qquad Z=G/P_2=\frac1k\sum_j Z_j,
+ \qquad Z_j=\xi(s_j)\xi(t_j).
+\]
+Under $P_2$ the $Z_j$ are independent with mean one. Direct summation gives
+\[
+ \Var Z_j=\left(\frac{q^2}{1-q}+\frac{(1-q)^2}{q}\right)^2-1\le q^{-2},
+ \qquad |Z_j-1|\le q^{-2}.
+\]
+Indeed $0\le Z_j\le q^{-2}$ and $\E Z_j=1$. For any independent centered $Y_j$ with variance and absolute value at most $v=q^{-2}$ we will use
+\[
+ \Pr\left\{k^{-1}\sum_jY_j\ge x\right\}
+ \le \exp\left(-\frac{kx^2}{2v(1+x/3)}\right)\le e^{-3kq^2x^2/8},\qquad 0<x\le1.
+\]
+To see this Bernstein bound, use $\E|Y_j|^m\le v^{m-1}$ and $m!\ge2\cdot3^{m-2}$ for $m\ge2$ in the exponential series. The log moment generating function is at most $v\theta^2/[2(1-v\theta/3)]$. Apply Markov's inequality to the product at $\theta=x/[v(1+x/3)]$.
+
+If the two rows must be repaired together with probability $\eta=q^2$, the signed remainder is $w=P_2-(1-\eta)G$. Put $[x]_+=\max(x,0)$ and $\alpha=\sum[-w]_+$. Replacing $w$ by $\eta[w]_+/(\eta+\alpha)$ gives total variation error exactly $\alpha$ (half the sum of the absolute differences). The bound above yields $\alpha\le q^{-2}\exp(-3kq^6/8)$. At $k=q^{-6}$ the exponent is constant. In fact $\alpha=\Theta(q^2)$ along this sequence, as the following moment argument shows.
+
+Set $W=(Z-1)/q^2$. Its centered independent summands are bounded in magnitude by $q^2$ and their variances sum to $q^2\Var Z_j\to1$. Through order six, only pairings survive in the limiting moments: a singleton vanishes, and a factor with multiplicity $m>2$ costs at most $q^{2(m-2)}$ times its variance. Repeated indices in a sum of variance products have vanishing weight since the largest variance tends to zero. Thus the second, fourth and sixth moments tend to $1,3,15$ and odd moments to zero. In particular
+\[
+ \E\bigl[((1-q^2)W-1)(W^2+2W)^2\bigr]\longrightarrow 5.
+\]
+Above a fixed $M_0'>2$ the positive contribution is at most $9\E|W|^6/M_0'$. Taking $M_0'$ large and bounding the square on the remaining positive interval shows that $\E[((1-q^2)W-1)_+]$ is bounded below by a constant. It is bounded above by the second-moment bound and equals $\alpha/q^2$. This is a barrier for that repair law, not for general query protocols.
+
+\subsection{One-sided repairs of a marginal and a conditional law}\label{sec:variance}
+Let $G_T(t)=\sum_sG(s,t)$ and $Z_T=G_T(t)/M(t)=k^{-1}\sum_j\xi(t_j)$. With $\lambda=(1-2q)/q$, introduce the signed laws
+\[
+ C(t)=M(t)[1-\lambda(Z_T-1)],\qquad R_t(s)=M(s)[1-\lambda(Z-Z_T)].
+\]
+Both have mass one, the second for \emph{each} $t$, since $\E_s Z=Z_T$. Their purpose is the pointwise identity
+\[
+ (1-2q)G(s,t)+qM(s)C(t)+qM(t)R_t(s)=P_2(s,t).
+\]
+For a signed unit mass $D$, define $D^+=[D]_+/(1+\sum[-D]_+)$. Its half-$\ell_1$ change is exactly its negative mass, by summing separately on the two signs. Put $D_C=C^+$ and $D_R(\cdot\mid t)=R_t^+$, clipping and normalizing separately at each $t$. Denote the left side with these substitutions by $H'_2$.
+
+\begin{lemma}[Cost of one-sided repair]\label{lem:clip}
+The repaired distribution has full support and satisfies
+\begin{equation}\label{eq:clip}
+ \alpha'=\TV(P_2,H'_2)\le 2q^{-2}\exp(-3kq^4/8).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Full support follows from $G>0$. Write $D_j=\xi(t_j)=\E[Z_j\mid t_j]$. Orthogonality of the conditional residual gives
+\[
+ \Var(Z_j-D_j)+\Var(D_j)=\Var Z_j\le q^{-2}.
+\]
+This is an \emph{unconditional} variance identity under the joint law $P_2$. In particular, $\Var(Z_j-D_j)\le\Var Z_j\le q^{-2}$ is not a bound after fixing $t$. At $t=1^k$ the conditional variance is $\xi(1)^2\Var(\xi(s_j))=\Theta(q^{-3})$ as $q\downarrow0$.
+
+Under the joint law each of the two centered arrays $Z_j-D_j$ and $D_j-1$ is independent across $j$ and bounded in magnitude by $q^{-2}$. The negative masses required in the triangle inequality are $\sum[-C]_+$ and $\sum_t M(t)\sum_s[-R_t(s)]_+$. The latter is already a \emph{joint} expectation. In either expectation the integrand is at most $\lambda q^{-2}$ and is positive only if the corresponding mean exceeds $1/\lambda\ge q$. Apply the tail bound at $x=q$ and multiply each mass by $q$. Since $q\lambda\le1$, this proves \eqref{eq:clip}.
+\end{proof}
+
+The standard deviation on the simultaneous-flip side is of order $1/(q\sqrt{k})$. The new budget is $q$ on each of two disjoint events rather than $q^2$ on their intersection. At $q\asymp k^{-1/6}$ we now have $kq^4\asymp k^{1/3}$.
+
+\subsection{A common record and its coherent inverse}
+Assume $1/q$ divides $L$, as it will in the schedule. A record $y$ is drawn under a target law $Q$ as follows. Draw $R,V$ independently, each with $L$ independent $M$-rows, and draw $\ell$ uniformly from $1,\ldots,k$. Choose a row or column orientation with equal probabilities and a uniform residue modulo $1/(2q)$. Let $A$ be the class of row indices or $D$ the class of column indices so selected, leaving the other set empty. Independently given $V$, draw
+\begin{equation}\label{eq:records}
+ v\sim D_C,\qquad w_j\sim D_R(\cdot\mid V_j)\quad(1\le j\le L),
+ \qquad y=(R,V,\ell,A,D,v,(w_j)_j).
+\end{equation}
+Use zero-based residues for the array indices. The extra $L$ conditional rows make the law common to all addresses. The array $R$ is not the signed law $R_t$.
+
+For $i=(a,b)$ define $f_i(y)$ starting from $(R,V)$. If $a\in A$, replace only $R_a$ by $w_b$. If $b\in D$, replace only $V_b$ by $v$. Otherwise flip coordinate $\ell$ in both $R_a$ and $V_b$. The first two events each have probability $q$ and are disjoint. Consequently
+\begin{equation}\label{eq:push}
+ H_i(z):=\Pr_Q\{f_i(y)=z\}=P(z)\frac{H'_2(S_a,U_b)}{P_2(S_a,U_b)}>0.
+\end{equation}
+The forward circuit implements the isometry
+\begin{equation}\label{eq:iso}
+ \ket{i,z}\longmapsto\ket i\sum_{y:f_i(y)=z}\sqrt{\frac{Q(y)}{H_i(z)}}\ket y .
+\end{equation}
+For fixed $i$ distinct columns have disjoint support and unit norm; the address distinguishes different $i$. It would be incorrect to measure $z$ first.
+
+For clarity, let $s=S_a,t=U_b$. The following mutually exclusive alternatives are prepared with positive square-root amplitudes. Divide all displayed weights by $H'_2(s,t)$.
+\begin{center}
+\small
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{7.5cm}@{}}
+\toprule
+Alternative & Weight & Completion of the selected entries \\
+\midrule
+Regular $j$ & $(1-2q)P_2(s^j,t^j)/k$ & Set $\ell=j$, choose uniformly among orientation--class pairs hitting neither index, and undo both flips.\\[3pt]
+Row & $qM(t)D_R(s\mid t)$ & Use the unique row hit, a uniform $\ell$, $V_b=t$, $w_b=s$ and a fresh $R_a\sim M$.\\[3pt]
+Column & $qM(s)D_C(t)$ & Use the unique column hit, a uniform $\ell$, $R_a=s$, $v=t$ and a fresh $V_b\sim M$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Copy unchanged rows and fill the unspecified $v,w_j$ by \eqref{eq:records} using the \emph{final} $V$. Multiplication of the conditional probabilities gives $Q(y)/H_i(z)$. All specified random choices are recoverable from $i,y$: the hit and $\ell$ give the alternative, $f_i$ gives $z$, and the generated strings give their types. Compute these values into the old registers by XOR to clear them, reversing the temporary computations. An unused generator is disabled, not run and discarded. Only the record $y$ is measured; the private hit bit would distinguish addresses.
+
+\subsection{Correction, capped read lists and entangled inputs}\label{sec:correction}
+Write $s'=S_a\oplus R_a$ and $t'=U_b\oplus V_b$ in $z=f_i(y)$. Expanding the bilinear form, the phase exponent to add is
+\begin{equation}\label{eq:corr}
+ \sum_j X_{aj}(s'\cdot V_j)+\sum_h X_{hb}(R_h\cdot t')+X_{ab}(1+s'\cdot t').
+\end{equation}
+Indeed the cross term in $F_X(z)+F_X(R,V)$ is $X_{ab}(s'\cdot t')$. For a regular record both increments are $e_\ell$, so the last term in \eqref{eq:corr} vanishes. A row hit has $t'=0$ and needs just the row, \emph{including} the diagonal contribution $X_{ab}$; the column case is symmetric. Hence the public read set is the union of all rows and columns with indices respectively in
+\[
+ A\cup\{h:R_{h\ell}=1\},\qquad D\cup\{j:V_{j\ell}=1\}.
+\]
+For the regular case, XOR the columns with $V_{j\ell}=1$ into a length-$L$ vector and the rows with $R_{h\ell}=1$ into another, selecting entries $a,b$ coherently. Do not include indices present solely because of the residue class. For a hit, compare the address with the candidate indices, copy comparison controls along binary trees, mask the returned vectors and reduce them by XOR, returning zero for a miss. Only the selected length-$L$ vector needs $O(Lk)$ bit products to evaluate its dot-product weights. Coherent selection of $w_b,R_a,V_b$ also uses comparison and reduction trees. Compute the chosen phase into one bit, apply $Z$, and reverse all private work. Thus the Boolean work is at most the read volume plus $O(Lk)$, times logarithmic factors; there is no $k$-fold multiplication of every candidate vector.
+
+In each direction form consecutive groups of $d=1/q$ indices. The residue class supplies at most two per group. Under $Q$ the random count in a group has mean one even conditional on $\ell$. Set $s_0=128r$. If any random count exceeds $s_0$, take a fixed bounded failure exit and continue scheduled replenishment. A union bound over $s_0$ distinct successes gives a group tail at most $\binom{d}{s_0}q^{s_0}\le(e/s_0)^{s_0}$, using $\ln(s_0!)\ge\int_1^{s_0}\ln x\,dx$. The total overflow probability under $Q$ is at most
+\[
+ \beta=2L(e/s_0)^{s_0}.
+\]
+On every history, including a failure, there are at most $(s_0+2)L^2/d$ read positions per direction, padding vacancies. Parallel prefix counts and comparisons to each allowed rank form the lists from $y$ without scanning $X$.
+
+\begin{lemma}[One use, including its record]\label{lem:use}
+On any input with reference, the ideal arithmetic, capped implementation has error at most $2q^{-1}e^{-3kq^4/16}+\beta$ relative to the query with an independent target record.
+\end{lemma}
+\begin{proof}
+For comparison only, in address component $i$ replace $\sqrt P$ in the program by $\sqrt{H_i}$, retaining the phase. The squared vector change is at most $2\alpha'$ because $\sum_z\sqrt{P(z)H_i(z)}\ge\sum_z\min(P(z),H_i(z))=1-\alpha'$. In $\sum_i\ket i\ket{\phi_i}$ with arbitrary reference vectors the squared changes add with weights $\norm{\phi_i}^2$. On this comparison input \eqref{eq:iso} and \eqref{eq:corr} give in each component
+\[
+ (-1)^{X_{ab}}\ket i\otimes\sum_y\sqrt{Q(y)}(-1)^{F_X(R,V)}\ket y .
+\]
+Copying the record to an environment and measuring it commutes with the controlled correction. After measurement the change from truncation costs at most $\beta$ on this comparison run. Contractivity for the same capped channel on both inputs and \eqref{eq:clip} give the result. We do not assume that the actual clipped record has exactly address-independent marginals.
+\end{proof}
+
+\section{Parallel preparation with a finite gate set}\label{sec:arithmetic}
+The depth of a sequential length-$k$ conditional sampler would be too large. We give the arithmetic and the synthesis of the real amplitudes separately. Let $B$ be the batch size and $K=Bk$.
+
+\subsection{Sampling by counts rather than by prefixes of strings}
+A type is a vector of counts. For $D_C$ only weight matters. For $D_R(\cdot\mid t)$ partition positions by $t_j=0,1$ and count the ones of $s$ in each group. All strings of a type have equal mass, since $Z$ depends only on the four joint counts. Even a joint law based on all four patterns has at most $(k+1)^4$ candidate types. Multiply each single-string rational weight by its multiplicity, clipping before normalizing. For example, at $|t|=w$ the multiplicity for $a$ ones inside and $b$ outside the support of $t$ is $\binom wa\binom{k-w}b$. The normalizer of $D_R$ depends only on $w$ and is computed for the current $t$. Computing $H'_2(s,t)$ needs only this one conditional denominator, not a product over the record.
+
+Compute all unnormalized integer weights in parallel. The Bernoulli probabilities share a power-of-two denominator; $G$ adds a factor $k$. Clear $M(t)$ by cross multiplication before testing the sign. Binomial coefficients, products and sums, and the constant number of final rational cross products fit in $O(k\log(2k)+r)$ bits for the parameters used here. Binomial constants may be wired in independently of $X$, charging their bit positions and uses. For a list of weights padded to a power of two, split its index range in half and rotate the next index bit with squared amplitudes equal to the two subtotal fractions. Recompute the subtotals in parallel for the selected prefix at each level. Give a zero-mass prefix any deterministic continuation. The product of conditional fractions telescopes to the required weight divided by the total. This uses $O(\log k)$ sequential choices for a type.
+
+To expand a type $(n_j)$ uniformly, split the positions into halves with left size $u$. Choose left counts $(m_j)$ with $\sum_jm_j=u$ in proportion to $\prod_j\binom{n_j}{m_j}$. Their sum is $\binom{\sum_j n_j}{u}$ by counting subsets of distinguished objects. Recurse on the two children in parallel. Induction, or cancellation of the factorials, gives uniform probability for every string of the parent type. For conditional sampling, stably group the two kinds of positions, pad unused places, and unsort the result. One implementation computes each position's rank by parallel sums, then compares all source and target ranks and routes by masked XOR. The fixed permutation given $t$ is reversible. Recounting intervals from the final string clears the internal types. All $L$ conditional generators run in parallel. Use the same weight tree for the branch and coordinate of \eqref{eq:iso} and the admissible residue choices. Copy computational-basis controls with trees of CNOTs, then undo the copies; on superpositions this is entanglement, not cloning an unknown state.
+
+\subsection{Integer coefficients and a signed selection circuit}
+For a probability $u=U/V$ with $0\le U\le V$, $V>0$, let $b=64r$ in this section. The \emph{integers} and the corresponding \emph{real grid values} are
+\[
+ C_b=\operatorname{isqrt}\!\left(\floor{2^{2b}(V-U)/V}\right),\quad
+ S_b=\operatorname{isqrt}\!\left(\floor{2^{2b}U/V}\right),\qquad
+ c=2^{-b}C_b,\quad s=2^{-b}S_b.
+\]
+Here $\operatorname{isqrt}(m)=\floor{\sqrt m}$. Test the $b+1$ bits of $S_b$ from high to low, keeping a tentative $x$ iff $Vx^2\le 2^{2b}U$; replace $U$ by $V-U$ for $C_b$. This includes the endpoint $2^b$ and requires no division. Copy out the answer and reverse the comparisons. Each real coefficient differs from its intended root by less than $2^{-b}$.
+
+Let $J_2=XZ$ on a qubit (here $X$ is the Pauli operator) and $R_u=\sqrt{1-u}\,I+\sqrt u\,J_2$. Apply Hadamards to $b+2$ zero ancillas. On their $2^{b+2}$ equally weighted labels select $I$ on the first $2^{b+1}c=2C_b$ labels and $J_2$ on the next $2^{b+1}s=2S_b$ labels. The remainder is nonnegative and even; split it equally between $I$ and $-I$. Thus the selector counts use the scaled \emph{real} coefficients, not $2^{b+1}$ times the integers. Compute interval flags reversibly, implement the sign with $Z$ and controlled $J_2$ with controlled $Z$ then controlled $X$, and uncompute the flags. A second Hadamard layer completes $W$. With $P_0$ the zero-ancilla projector, its zero block is $A=P_0WP_0=(cI+sJ_2)/2$, identifying the projected space with the data.
+
+Set $S_0=I-2P_0$ using an AND tree and a phase. Expand $-WS_0W^\dagger S_0W$ on zero-ancilla input. Its zero and complementary blocks are respectively
+\[
+ 3A-4AA^\dagger A,\qquad (I-P_0)WP_0(I-4A^\dagger A).
+\]
+Since $4A^\dagger A=(c^2+s^2)I$, $\norm{A-R_u/2}\le 2^{-b}$ and $0\le1-c^2-s^2\le4\cdot2^{-b}$, the two blocks together differ from the desired zero-ancilla isometry by at most $16\cdot2^{-b}$ in operator norm. Keep the minus sign, including under controls. To disable a rotation, select $(c,s)=(1,0)$; the same circuit is then exactly the identity on the input subspace. No controlled Hadamard or continuously tunable logical rotation is needed. The bound holds blockwise for a superposition of parameters and for the inverse on the ideal image. Replacing calls successively against zero-ancilla ideal calls accounts for leakage without assuming it vanishes.
+
+\subsection{Size and depth bounds}
+Boolean AND into zero uses Toffoli, XOR uses CNOTs, and complement uses $X$. For $w$-bit addition, compose the carry maps $c\mapsto g\lor(pc)$ on intervals by a balanced tree, where $g$ generates a carry and $p$ propagates it. Parallel trees for all prefixes give logarithmic depth. Form all partial products and sum by a balanced tree for multiplication in $O(\log^2 w)$ depth and $O(w^3)$ size, including copies. Keeping the intermediate bits and reversing once after copying the result makes the computation reversible. The $O(r)$ serial tests for a square root are affordable, unlike $k$ serial tests.
+
+For detail on the slack in the count, use $O(k)$ interval nodes, $O((k+1)^4)$ candidates per node and at most $O((k+1)^2)$ table comparisons per binomial selection. Powers of Bernoulli numerators can likewise be tabulated or multiplied by balanced trees. The bit multiplication cost contributes at most three more powers of $k$ times powers of $r$, since $\log(2k)=O(r)$. Rank routing, copying and recounting can be covered by four more powers of $k$. The nested interval and index depths are each $O(r)$; summations, copying, multiplication and comparisons have depth at most $O(r^3)$ per parallel arithmetic stage, and the square-root loop adds a factor $O(r)$. Reversal costs a constant factor per complete computation, not per recursive node on a path. A loose bound, including constants, selectors, the biased bits of a batch and erasure of the private arithmetic, is
+\[
+ O\bigl((Lk^{20}+LK)r^{64}\bigr)\ \text{logical locations},\qquad O(r^{64})\ \text{depth}.
+\]
+In particular large word length does not enter the depth linearly. Synthesis errors will be summed over all calls, not just over rotations on a critical path.
+
+\section{Producing programs in batches}\label{sec:factory}
+\subsection{A reversible bilinear phase}
+Concatenate the columns of $B$ program pairs to obtain two $L\times K$ arrays, again called $S,U$. Prepare their biased bits and apply the phase $(-1)^{\langle S,XU\rangle_{\mathrm F}}$, where the pairing is the bitwise dot product over all matrix entries. The exponent is a sum over columns, so after uncomputation the state is exactly a tensor product of $B$ programs in the ideal circuit. No address participates.
+
+Partition the row indices by residue modulo $B$. Each of the $B$ stripes contains $L/B$ rows. Reorder within a stripe and divide the $X$ submatrix into $K\times K$ blocks. Our powers of two satisfy $K\mid L/B$. In one stripe, $(L/K)^2/B$ products of these blocks with the corresponding $K$ rows of $U$ can run in parallel. Pair each product with the appropriate $S$ rows and add all the resulting bit products modulo two. Linearity obviates writing a full cross-block sum.
+
+For completeness, for block rows $(a,b),(c,d)$ and $(e,f),(g,h)$ the seven Strassen products over $\F$ are
+\begin{align*}
+ P_1&=(a+d)(e+h),& P_2&=(c+d)e,& P_3&=a(f+h),& P_4&=d(g+e),\\
+ P_5&=(a+b)h,& P_6&=(c+a)(e+f),& P_7&=(b+d)(g+h).
+\end{align*}
+Expansion gives the four outputs $P_1+P_4+P_5+P_7$, $P_3+P_5$, $P_2+P_4$, $P_1+P_2+P_3+P_6$. The recurrence $C(K)=7C(K/2)+O(K^2)$ sums to $\Theta(K^{2+\gamma})$, with constant replication and addition depth at each recursion level. Share base inputs by reversible binary copy trees. Hold all intermediate results, reduce the scalar dot products by a binary parity tree, apply $Z$ at its root, then reverse the \emph{entire} netlist once. Clearing products recursively at every level would change the recurrence. For the specified expanded circuit the main width and depth per stripe are
+\begin{equation}\label{eq:width}
+ w_B=\Theta(NK^\gamma/B),\qquad D_B=\Theta(\log L).
+\end{equation}
+Indeed the bottom has $(L/K)^2 7^{\log_2 K}/B$ scalar positions, and the final reduction has logarithmic depth in a polynomial number of terms growing as a positive power of $L$. The scalar workspace stays live throughout this reduction. Only the current stripe of $X$ is retained. Program storage and stripe selection are charged separately.
+
+\subsection{Fixed connections and a production schedule}
+Give each gate a constant number of seats with adjacent interaction sites. A wire segment is a fixed edge to the next use, splitting multiple uses first with a binary copy tree. A qubit waiting between layers is protected at its current seat until it is moved to a vacant neighbor. Constant-length vacant tracks resolve the bounded number of transfers at a gate. This realizes the netlist at bounded degree without dynamic long-range edges. The graph is not a planar layout. The logarithmic depth in \eqref{eq:width} includes copying shared block inputs and their return. Stripe interfaces select $S$ rows by public residue with reversible swap trees and return them afterward, at $O(LK)$ times polylogarithmic cost. The same type of tree selects a program or exchanges inventory. Shared ports for different batch sizes may use extra binary trees with $O(\log L)$ steps, outside the main product. There are $O(\log L)$ sizes and a constant number of templates per size. A separate bounded-degree binary tree with a leaf at each physical site can give logarithmic graph diameter; no free communication along it is used.
+
+A stocked batch of size $B$ lasts $B$ service slots. In that time prepare $B'=\min(2B,B_*)$ new programs, doing $B'/B\le2$ stripes per slot. Start the biased bits in the first slot and release the next batch only after its last stripe. Completed stock and unfinished work have no shared uncleared quantum wires. The factory continues on the same schedule even on a capped failure exit, and all work already done is charged if service stops early. Batching is of \emph{programs}, not of future requests.
+
+\section{Fault-tolerant logical locations}\label{sec:ft}
+We give a compiler and its counting argument so that no ideal logical primitive or imported threshold constant is required. An operation of level $j$ occupies a rectangle of level-$(j-1)$ locations. Level zero is physical. Each rectangle owns its input correction; adjacent rectangles share no correction step. A rectangle is bad if at least two children are bad. At level zero a bad location is a marked one. The next three subsections prove why this combinatorial rule suffices.
+
+\subsection{Blocks, read-only controls and syndrome extraction}\label{sec:blocks}
+Use the Steane seven-qubit code concatenated once more as a single level, with 49 child qubits. For the seven-qubit code let $H$ have the nonzero three-bit columns. For each row use both its $X$ and $Z$ products as stabilizers, meaning the code is their common positive eigenspace. Each row has weight four, and pairs overlap in two positions. The six independent checks therefore commute and leave dimension two. The row space is the even part of $\ker H$: it has dimension three and the all-ones vector is odd and in the kernel. A nonzero odd kernel word has weight at least three since no column is zero and no two coincide; three columns summing to zero attain three. Thus bit and phase distances are three, with full $X$ and full $Z$ logical representatives. Equivalently the two basis states are uniform superpositions over the row space and its all-ones translate.
+
+At two levels there are $7\cdot6+6=48$ checks; an undetectable nontrivial Pauli needs at least three inner logical operators, each of weight at least three. Weight nine is attained. The same CSS description (separate binary checks for $X$ and $Z$) gives logical $H$ by exchanging the checks and the two logical representatives, logical CNOT by bitwise addition of cosets, and logical CZ by conjugating CNOT with $H$ on the target. Full $X,Z$ also act transversally. A transversal operation touches only corresponding coordinates of different blocks. Physical movement inside a rectangle swaps a useful child only with a vacant track, using three CNOTs and discarding the abandoned endpoint. A later use starts with fresh preparation. Never swap different live coordinates of the same block. Switching between two candidates uses matched coordinates, only one candidate being retained. All other live children have explicit storage locations.
+
+\paragraph{Classical bits and the physical majority.}
+A level-$j$ classical word consists of three child words. At level zero the allowed symmetric-noise XOR and AND primitives implement
+\[
+ \maj_0(a,b,c)=a\oplus\bigl((a\oplus b)\land(a\oplus c)\bigr).
+\]
+Use five fresh target deliveries of $a,b,a,c,a$ and four Boolean writes (two XORs, AND, final XOR), each with its own independent flip, in a constant-size adjacent cell. The internal outputs directly feed their next gates. This circuit complements its output when all three inputs are complemented, even for a fixed set of these flips. A noiseless truth table alone would not ensure the small-bias property used in \Sec{sec:routing}.
+
+The value of a word is the majority of its child values. Each of the three destinations of an encoded classical operation independently recomputes the operand majorities and the result using child operations. A child majority above level zero uses the same XOR/AND expression on child-level bits. At the physical boundary the nine writes are counted separately, not treated as a single primitive of error $\nu$. The sources are stable; a shared unprotected intermediate decision is forbidden. A constant, $\COPY$, $\NAND$, $\XOR$ or $\AND$ has this implementation, and the majority can be inlined. Conditional transversal actions recompute a control separately for each coordinate, including all transfers. A destructive logical $Z$ measurement reads the 49 children, corrects bit errors with the $Z$ checks and takes the parity of the corrected word, three times from the original record. Opposite logical cosets have distance nine. The measured parity is unaffected by a single erroneous coordinate. The same rule of separate computations applies to downstream uses of a raw measurement record. To exchange two candidate coordinates, condition each of the three CNOTs of a swap on its own recomputed selection bit. Even if these three decisions disagree because of one faulty computation, only that pair of candidate coordinates is touched.
+
+\paragraph{A check instrument.}
+For a weight-$w$ check, $w\le49$, prepare $(\ket{0^w}+\ket{1^w})/\sqrt2$ by a Hadamard and a CNOT chain. Verify all adjacent $ZZ$ parities with fresh targets, using the cat qubits only as controls. Prepare and test two candidates in fixed time. Use the first if it passes, otherwise the second, with a fixed default even for two failures. Couple each control to its one data coordinate by the corresponding controlled Pauli. Measuring the controls in $X$ and taking parity projects onto the reported eigenspace: the two control strings give $I$ and the full check, with their relative sign fixed by the parity.
+
+With one faulty child during cat creation, clean verification on acceptance projects into $\operatorname{span}\{\ket{0^w},\ket{1^w}\}$. A fault in verification can flip at most one control bit: a target phase propagating to a different control is only a phase. A fault during transfer, coupling, selection or readout also changes at most one coupled coordinate, or the report. Consequently, for each fine measurement outcome the data operator is in the span of $I$ and the full check, each multiplied on the left by an arbitrary operation at at most one coordinate. This follows by expanding the control in the two constant strings with at most one exceptional bit; phase errors change coefficients only. Selection is recomputed independently at each retained coordinate. The same reasoning works for a check made of transversal factors on three blocks, with one control per coordinate triple. No faulty control visits two different triples.
+
+\paragraph{Leading error correction.}
+Independently on each input block measure five complete rounds of checks, with no intermediate correction. Select the first pair of adjacent equal full syndromes, using a default if none match, and correct only at the end. With at most one faulty round the clean stretches on either side have constant syndromes on each fine path. At least one stretch contains a pair. The chosen pair contains a clean round, so its syndrome is that of a genuine projection. A fault between rounds can be assigned to a neighboring round. All later clean projections preserve a one-coordinate error span on the selected subspace: expand that error in Paulis, each of which only switches some check signs.
+
+A Pauli's syndrome is the vector of its anticommutation bits with the checks. A syndrome subspace is the joint eigenspace with negative eigenvalues at precisely the indicated checks. For any syndrome use a Pauli returning its subspace to the code, preferring a representative of weight at most two when one exists. For the remaining cases a fixed binary right inverse of the syndrome map suffices: the 48 independent check vectors give 48 independent commutation functionals by the nonsingular Pauli symplectic pairing. If the input had one erroneous coordinate, at most two are present at the clean witness round. Two Pauli representatives of weight at most two with the same syndrome differ by a code-preserving Pauli of weight at most four, hence by a stabilizer up to phase. The correction therefore restores the logical value, with at most a one-coordinate residual from a later fault. For an arbitrary input the projection and correction still give a code state up to one coordinate; with no fault the output is clean. If the fault is in the final computation or application of the correction, the separate per-coordinate circuits limit its effect to that coordinate. A bad raw report counts instead as the faulty check. Broadcasting one unprotected decoded correction would invalidate this argument.
+
+\subsection{Verified non-Clifford resource and injection}\label{sec:ccz}
+The remaining quantum primitives are preparation of logical zero, $\CCZ$, destructive readout and discard. To prepare the resource $\ket{D}=\CCZ\ket{+++}$, make two candidates. For each, use a \emph{lower-level} $\CCZ$ on three plus states and encode each output. A CSS encoder follows directly from the coset description: prepare uniform generator bits with Hadamards, adjoin the logical bit and zero padding, and extend the generator rows and a logical representative to a basis. Implement this invertible binary map by row additions and swaps from elimination. A single fault here may spoil an entire candidate.
+
+Project each candidate onto the three code spaces and then onto the positive eigenspaces of
+\[
+ K_i=\overline X_i\,\overline{\CZ}_{jk},\qquad \{i,j,k\}=\{1,2,3\}.
+\]
+On the code these are the conjugates of the three logical $X$ operators by $\CCZ$, so the joint positive space is the line spanned by $\ket D$. In a cat test of $K_i$ each control uses a controlled $X$ and a lower-level $\CCZ$ at its coordinate only. No same-level $\CCZ$ is assumed. A sole fault in the initial preparation is removed on acceptance by clean projection. If instead verification is faulty, the candidate was ideal. All subsequent checks preserve the span of errors at one coordinate triple acting on the target: each check fixes the target and conjugates an error within its own coordinate triple. Apply the check-instrument argument of \Sec{sec:blocks}. Use the first passing candidate, otherwise the second. A rejection of the first under the single-fault hypothesis leaves a clean second candidate. If selection itself is faulty both were good and at most one coordinate is affected. There is no unbounded postselection. The same construction with code checks and logical $Z$ prepares $\ket{0_L}$.
+
+For injection use transversal CNOTs from the data to the resource, then measure the resource in $Z$ with decoded outcome $m$. On a logical basis vector $x$ the amplitude is $2^{-3/2}(-1)^{f(x\oplus m)}$ with $f(x)=x_1x_2x_3$. Add the phase
+\[
+ f(x\oplus m)+f(x)+f(m)=\sum_{i=1}^3m_i\!\prod_{j\ne i}x_j+\sum_{i=1}^3x_i\!\prod_{j\ne i}m_j .
+\]
+These are conditional CZ and $Z$ operations. Each outcome now gives the desired gate times a scalar. A fault or residual at a single triple stays at that triple under the transversal interactions. Expand it into Paulis just before the measurement. An $X$ on the measured block flips a correctable raw coordinate, a $Z$ contributes a scalar on that fine outcome, and an error on the data stays local. Feedback is independently recomputed, so a single later fault likewise affects only one coordinate. Conjugating the target by $H$ gives Toffoli.
+
+At the physical level the integer identity
+\[
+ 4abc=a+b+c-(a\oplus b)-(a\oplus c)-(b\oplus c)+(a\oplus b\oplus c)
+\]
+implements $\CCZ$ by computing each parity in place, applying a phase $e^{\pm i\pi/4}$ to its one value, and undoing it. All nonadjacent uses can be swapped within a three-site chain. Even allowing two swaps and four CNOTs per parity in addition to the phase takes fewer than 512 elementary steps. A unitary on one or two sites has a Hermitian logarithm of norm at most $\pi$ by choosing eigenphases in $[-\pi,\pi]$, so each step fits in $\pi/J$. Mark the whole three-site location. This terminates the recursion without an ideal source of phase states.
+
+\subsection{The non-overlapping interface invariant}\label{sec:interface}
+Here a good rectangle means one with at most one bad child, not one conditioned on particular measurement results. Even a bad child whose output lies outside a code space must be handled by the next good rectangle.
+
+For a quantum wire let $\calE_0$ consist of the identity embedding and its scalar multiples. Let $V$ encode one qubit into 49. Define $\calE_j$ to be the span of
+\[
+ (E_1\otimes\cdots\otimes E_{49})V,
+\]
+where the child maps are in $\calE_{j-1}$ except that one may be an arbitrary map from a qubit into its physical child block. For any two such embeddings $E,F$, $E^\dagger F$ is a scalar times $I$. Inductively the unexceptional child factors reduce to scalars, leaving at most two coordinates; Pauli expansion and distance nine give the claim. This scalar Gram form gives a common decoding isometry on the spanned output space: send $E\ket x$ to $\ket x\ket{e_E}$ where the label vectors have that Gram matrix. Equality of inner products makes the assignment well-defined. Tensor products and linear combinations allow the residual labels to be entangled.
+
+For classical wires a level-zero acceptable word for $b$ is $b$. At level $j$ at most one of the three subwords may fail to be acceptable for $b$. Induction shows that \emph{every} binary word is acceptable for exactly its recursive majority value. Moreover the three-subbit invariant holds inductively for $\COPY$, $\NAND$, $\XOR$, $\AND$ and the majority built from $\maj_0$: with acceptable inputs, a single bad child can spoil at most one independently computed destination subword, and the other two are acceptable for the correct result. In particular a malformed classical child still has a value, but that value need not be the intended one. Reports used in several computations are read-only; a wrong original report is counted at its production, not anew at every read.
+
+\begin{lemma}[Composition across boundaries]\label{lem:rect}
+For fixed flags, a good rectangle on acceptable inputs realizes the ideal logical operation followed by acceptable output embeddings, allowing sums over residual labels. This includes measurement as a logical instrument. A final, separate child storage layer is included before each quantum output boundary.
+\end{lemma}
+\begin{proof}
+Use a strengthened induction for individual Kraus paths, resolving all auxiliary outcomes. For an arbitrary subset of the quantum inputs one may supply fixed, completely arbitrary physical kets instead. In the reduced logical expression replace those inputs by a linear sum of logical kets before the operation, without changing the other logical inputs. This assertion at level zero is immediate.
+
+Expand the one possible bad child operation in rank-one maps, further expanding its input bras and output kets in products across participating wires. Do the same with each exceptional child map of an acceptable input. A wholly arbitrary input block can first be expanded in product kets across children. At the next good child the strengthened assertion absorbs the arbitrary output kets as logical inputs on just those lines. Acceptable child maps compose using the ordinary assertion. Thus at the reduced level one has at most one arbitrary coordinate map per acceptable input, arbitrary states for the wholly dirty inputs, and at most one bad child location. This expansion is linear; it does not charge a new failure every time a wire carrying a past error is used. A fixed classical output of a bad child cannot write back into a source. In particular, a previously bad block coupled later to a good one is not silently assumed to be encoded. Its arbitrary input kets encounter their own leading correction before the first interblock data gate.
+
+The independent leading recoveries now return the dirty blocks to some logical inputs and preserve the original acceptable logical inputs. If the fault was in a recovery, at most one block has a one-coordinate residual and the body is clean. If the fault was in the body, all leading recoveries were clean. The transversal, verification and injection arguments above leave at most one affected coordinate per output block, or give the corresponding logical measurement bra. If the bad child reaches the output without a subsequent good child, it is in the terminal storage layer; the preceding body was clean and the definition permits that arbitrary child map. Otherwise terminal children are acceptable by induction. Auxiliary discards can be resolved in bras. This proves both versions of the induction.
+
+After ideal decoding, every fine path for a unitary maps the logical input by that unitary tensored with a residual map. Trace preservation gives the ideal channel on summing paths. For a reported logical measurement value every path annihilates the opposite basis state; normalization on the matching basis state gives the ideal destructive instrument, including on a reference. Schedules and flags are independent of postselection: both candidates, all five syndrome rounds and all default exits have fixed lengths. The argument therefore composes without assuming independent logical errors on adjacent rectangles.
+\end{proof}
+
+\subsection{A concrete clock and error bound}\label{sec:clock}
+Use $M_0=2^{80}$ child seats per module and $D_*=2^{166}$ child time steps per logical step at each level. An internal binary seat tree with vacant tracks, a three-seat staging chain near its root and separate port leaves suffices. Collect up to three neighboring modules' operands one by one along the tree and port edges, filling the far staging position first and returning in reverse order. Classical reads use separate tracks without moving their sources. A primitive on three classical inputs and a fresh destination is split into binary operations. Leading correction uses its own module only. Distinct port leaves carry external edges, so recursive refinement does not add degrees at one physical vertex. The internal paths have height at most 81 up to constant staging extensions. Padding includes protected storage at every step for all unmoved live children.
+
+Here are deliberately loose bounds for this schedule. Three leading corrections and both resource tests use at most $3\cdot5\cdot48+2(3\cdot48+3)<2^{12}$ cat instruments. Per instrument two length-49 candidates, adjacent parity tests, coordinate-wise recomputation of the selection, transfers before routing, couplings and parity reduction fit within $2^{20}$ child operations (even quadratic pairwise processing of 49 indices with 100 operations per pair fits). The low-weight table has
+\[
+ 1+49\cdot3+\binom{49}{2}9=10732
+\]
+entries. A 48-bit comparison and reduction per entry, five syndrome parities, adjacent comparisons and a binary right inverse fit within $2^{26}$ Boolean operations per output, allowing more than a thousand operations per table entry. Fewer than $2^{14}$ such outputs suffice for separately recomputed block corrections, decoded readouts and feedback. Candidate selection within a cat is included in its preceding budget. Binary elimination on 49 bits, building and clearing constants, three output copies and coordinate swaps leave the unrouted count below $2^{55}$ even with a factor $2^{12}$ on the preceding totals. Fresh temporary seats for these steps, together with tree vertices and tracks, fit in $M_0$. Serialize each primitive with at most $2^{90}$ child steps: a constant number of round trips of length at most $3M_0$ with three CNOTs per swap fits, even without using the logarithmic path bound. Thus $D_*$ suffices. Including all holds, local classical actions and empty-seat management, fewer than $4M_0D_*<A_0$ child locations are used per rectangle.
+
+We specify the clocking convention because a later necessity statement depends on it. In an occupied module every physical seat performs an operation, hold control or vacant-ancilla reset at every physical tick. A stable source is not overwritten; a dummy target can be reset instead. Unactivated modules do not tick. Hence an occupied module step costs $\Theta((M_0D_*)^h)$ at level $h$, not merely the number of useful arithmetic operations.
+
+Child rectangles are disjoint in their elementary locations. A union bound over pairs of disjoint bad-child witnesses gives $u_{j+1}\le A_0^2u_j^2$ for the bad probability, also for a fresh scheduled rectangle conditional on the past. Iterating from the bound in \Sec{sec:model} gives
+\begin{equation}\label{eq:ft}
+ u_h\le A_0^{-2}16^{-2^h},\qquad h=2\ceil{\log_2(128r)}.
+\end{equation}
+The extra height is useful for raw classical input. The physical space per module is $O(r^{160})$, its step time is $\Theta(r^{332})$, and its fully clocked work per step is $\Theta(r^{492})$. These powers follow by raising $M_0,D_*,M_0D_*$ respectively to $h$. In particular all protected quantum waiting time is charged.
+
+\clearpage
+\section{Reading static fields on a bounded-degree graph}\label{sec:network}
+\subsection{A finite-duration local probe}
+For a field $sJZ$, $s=(-1)^{X_{ab}}$, start with a paid $Z$-basis reset to $\ket0$. Add a drive $JX$ for $\pi/(2\sqrt2 J)$ and immediately a drive $JY$ for $\pi/(4\sqrt2 J)$. The first Bloch rotation is by $\pi$ around $(1,0,s)/\sqrt2$ and sends $+z$ to $s x$. The second is by $\pi/2$ around $(0,1,s)/\sqrt2$, giving $(0,1,-s)/\sqrt2$. Measure $-Z$. Padding is possible before and after the drives in the $Z$ basis; put no gap between the drives. The field never has to be canceled.
+
+For a binary estimate of the stored bit call twice its success probability minus one its \emph{bias}. Without a mark the bias is $1/\sqrt2$. Even charging four locations and allowing bias $-1$ on any mark gives bias at least $(1-4u_0)/\sqrt2-4u_0>1/2$. This holds conditional on any earlier history: the unmarked component starts with a fresh reset and the new flags are independent. A faulty reset need not erase old correlations. Unselected leaves need no active protection.
+
+\subsection{Grouped trees, switching and noisy entrance}\label{sec:routing}
+Build a vertical binary interval tree on the row indices in each column, and a horizontal tree on column indices in each row. They meet only at their physical leaves. A row list uses the vertical roots of length $d$ across all columns, with at most $s_0+2$ tasks per root, and conversely for a column list. For replenishment start at vertical roots of length $B$. Exactly one index per such group has the requested residue modulo $B$, giving $L^2/B$ simultaneous tasks. A contiguous stripe could put many requested indices at a single root. Different heights are reused across scales; the two directions and factory accesses are time divided.
+
+\paragraph{Broadcast of indices and gathering the returns.}
+There are $L/d$ groups in a direction. The processor holds $(s_0+2)L/d$ index entries with validity bits. For each group $g$ provide a binary broadcast tree with $L$ leaves, one at the root $(g,j)$ in each column $j$. Stream that group's $s_0+2$ entries, each $O(r)$ bits, using encoded read-only copies into the two next latches. Thus all $L$ column banks receive the same list, split among their group roots. Use the transpose construction for rows. This is a fixed distribution, not replication of a conditional search pulse.
+
+Gather the returned $X_{hj}$ on separate lanes to central array ports indexed by $(g,j)$, in list order. The center is distributed over seats, not one vertex. In particular there is no serial edge carrying all $L$ answers. A matched return edge per port suffices for the encoded values. For a fixed $j$ a binary gather tree on $g$ reduces the masked returns by XOR when a vector is needed; a local accumulator combines successive ranks. The transpose gives the other vector. A raw port can also latch its own list positions for the later coherent masks of \Sec{sec:correction}. The masks and quantum waiting are charged to the processor. This arrangement uses fewer than $2L$ broadcast vertices per group, fewer than $2L/d$ gather vertices per column and $O(L^2/d)$ port pairs, all of constant degree. It does not compress a vector into one bit before the required data are available.
+
+In all, the trees have $O(L^2/d)$ logical vertices per distinct $d$. Pipeline a bit at a time: depth $O(\log L)$ plus $O(r^2)$ bit times, and $O(r^2)$ transfers or local operations per vertex, including valid bits and clearing. Fixed classical buffers are stable between tasks; no repetition of the list during sensing is needed. The traffic costs $O((L^2/d)r^{2+492})=O(Nqr^{494})$, well within $O(Nqr^{1200})$. Stocking uses fixed residues, not these correction lists. Put $m=2^{\ceil{560\log_2 r}}$. For the schedule below $d\ge c_0r^{1250}$ for a fixed $c_0>0$, and $B\ge\Bi>m$. The sum over distinct dyadic $d$ of $1/d$ is at most twice its first term. Even allowing $O(r^{10})$ buffers per vertex and the $O(r^{160})$ physical expansion, total distribution and return space is $O(L^2/m)=o(N)$. The trees have dedicated leaves at their respective heights, with no high-degree central crossbar. A stripe instead has one matched lane from each of its $L^2/B$ roots to its product template. Load a returned classical bit into a prepared logical zero by a protected conditional $X$, and undo the loading before clearing the classical buffer. Padded matrix positions use the known constant zero.
+
+\paragraph{One active descendant.}
+The bottom $m$ leaves of each small interval use an unencoded local tree. On the upper tree put a controller cluster at each node down through the roots of these small trees, $O(N/m)$ clusters in both directions. Write an encoded address to both immediate child buffers by fixed COPY circuits. Only one child receives the pulse to proceed, and the other buffer is cleared. Comparisons, counts and return choices use the protected classical circuits. On return the parent can use its original address to select a buffer. A misroute is counted as an error even if the final value happens to be right.
+
+To choose left or right, use $n_s=128r+1$ steps of a triangular lattice. Vertex $(j,v)$ has edges to $(j+1,v)$ and $(j+1,v+1)$, starting at $(0,0)$. Merge the endpoints with $v>n_s/2$ by one fixed binary tree and the rest by another, padding path lengths. Each in- and out-degree is at most two within the lattice. Every vertex receives its own encoded copy of the desired bit. To descend from level $l$ to $l-1$, compute one majority of the three child records with level-$(l-1)$ operations. Repeat down to a physical bit adjacent to that vertex's switch. Use separate routes and workspaces after protected distribution. A descent step uses fewer than $A_0$ operations of its lower level, including the last nine-write majority when applicable. Conditional on correct upper words, the probability of a wrong switch direction is at most
+\[
+ \nu+A_0\sum_{j=0}^{h-1}u_j<1/64
+\]
+by \eqref{eq:ft} and its lower-level versions. The bound holds given the visited path: each new descent circuit has fresh locations, the inputs are read-only and a good majority recovers their value. Protected distribution failures are counted separately. If at least half the decisions err, a union bound over subsets gives probability at most $2^{n_s}(1/64)^{n_s/2}\le2^{-128r}$. We may prepare and charge the entire lattice. A fault still routes exactly one pulse. Thus even a worst-case history cannot activate an exponentially branching search. Fixed triggering, merging, clearing and return transmissions take paid local steps.
+
+\paragraph{Scanning a small tree.}
+Once selected, scan all $m$ leaves in a fixed order. A timed traversal of the binary tree visits each edge twice; at each leaf reserve fixed slots for fresh probes and send their payloads up the unique parent path. Fixed depth delays align the return slots. A root counter compares the current index with the address, retaining just the selected result in an encoded accumulator. One way to fix the traversal is to give each directed edge of a depth-first tour a successor port. Upon activation a single timing pulse follows those ports, with a predetermined dwell for each leaf's samples. The arrival port specifies the next edge, so an internal vertex needs only a constant number of contacts. The data return uses separate, time-divided, fixed parent edges. Neither a per-leaf encoded computer nor a per-leaf stored address is needed. At the root a fixed distribution tree delivers samples to individual filter inputs. A preassigned slot fixes its destination, with no data-dependent choice. The combined paths can be made shorter than $10^4\log_2 r$ bit transmissions: the small-tree height is $\ceil{560\log_2 r}$ and the terminal sample tree has depth $O(\log r)$ with $O(r^4)$ leaves as counted below. All payload hops are noisy, including fixed transmissions.
+
+\paragraph{The noisy bottom levels.}
+Write $\rho=1-2\nu$, $t=\floor{h/4}$. For each leaf use $3^h$ disjoint physical ternary filters of depth $t$, one for each bottom latch of an input word of height $h$. Equivalently these filters form a forest with $3^{h+t}$ fresh samples. The extra sampling makes the boundary between actual noisy filtering and the meaning of an encoded word explicit. It costs $O(r^4)$ samples because $h+t\le(5/2)\log_2 r+O(1)$ and $3^5<2^8$. Each filter root writes directly into its assigned latch; the local nine-write cells connect only to their children and parent. The forest is reused for the next leaf. No sample is replicated as several independent observations.
+
+A received sample, conditional on earlier samples, has bias at least
+\[
+ \tfrac12\rho^{10^4\log_2 r}\ge z_0:=\tfrac12 r^{-1/100}.
+\]
+For the inequality use $\rho^{10000}\ge1-20000\nu>2^{-1/100}$. Fresh uniform random variables can realize each conditional success by thresholding at its conditional probability. On the same variables the indicators therefore dominate independent samples of bias $z_0$. The effect of the noisy majority on this comparison requires care: an arbitrary faulty Boolean circuit need not be monotone.
+
+For this calculation let $A,B,C$ be signs of correctness ($+1$ for correct) of the three inputs for a common stored bit. Conditional on these signs, the expected sign at the output of the nine-write circuit is
+\[
+ g(A,B,C)=\frac{\rho^3}{2}\left[A+\rho^3(B+C)-\rho^6 ABC\right].
+\]
+Indeed XOR multiplies ordinary bit signs, and AND has sign $(1+x+y-xy)/2$ on signs $x,y$. The first two XORs each have three independent flips including delivery. The last delivery, AND and final XOR give the outer factor $\rho^3$. Complement symmetry makes the formula valid for either stored bit. Every partial slope of this multilinear polynomial is nonnegative on $[-1,1]^3$, since its negative term has the smallest coefficient in magnitude. Thus the \emph{noise-averaged} success kernel is monotone. Using fresh uniforms for the output kernels, not fixed gate-flip patterns, extends the domination coupling through disjoint gates at each level. In the comparison forest the children are independent. For equal comparison bias $z$ the output bias is at least $\rho^9(3z-z^3)/2$.
+
+Consequently the following is a lower recursion for the \emph{physical} levels $1,\ldots,t$:
+\[
+ z_{j+1}=(1-2\nu)^9\frac{3z_j-z_j^3}{2},\qquad 0\le j<t.
+\]
+For $0\le z_j\le1/2$ the gain is at least $(1-2\nu_0)^9\cdot11/8>1.374>1.37$. The interval $[1/2,1]$ is thereafter invariant by monotonicity. Since $t=\tfrac12\log_2 r+O(1)$ and $1.374^{500}>2^{229}$, the growth exponent before crossing is greater than $0.229$ (about $0.23$), versus the input loss $0.01$. Thus for large $r$ the comparison outputs have bias at least $1/2$.
+
+This argument would fail for a superficially equivalent majority. For instance compute $(a\land b)\lor((a\lor b)\land c)$ using five input deliveries and four writes. At fair inputs the expected ordinary output sign is zero without errors. For a sole error in the four Boolean writes in the order inner AND, inner OR, second AND, final OR, the respective expected signs are $-3/4,1/4,-1/2,0$ by the eight input triples; a single delivery flip gives zero. Thus its expected sign is $-\nu+O(\nu^2)$ at zero bias and stays negative for sufficiently weak positive bias toward the stored bit zero. A noiseless truth table misses this effect.
+
+\paragraph{From the filter outputs to an acceptable word.}
+The $3^h$ latched bits dominate independent bits with error at most $1/4$. For these independent bits, let $e_j$ be the probability that a height-$j$ subword is not acceptable for the desired value. Disjoint subwords are independent in the comparison, so
+\[
+ e_0\le1/4,\qquad e_{j+1}=3e_j^2-2e_j^3\le3e_j^2,\qquad
+ e_j\le\tfrac13(3/4)^{2^j}.
+\]
+This recursion describes a property of stored bits, not a layer of perfect active gates. Acceptability is monotone in the correctness indicators, so the actual word has no larger failure probability. Even keeping only $h-t$ levels of this decay gives an $\exp[-\Omega(r^{3/2})]$ bound. Now perform a protected $\COPY_h$ into a fresh output word. Conditional on an acceptable input and at most one bad child, two destination subwords are acceptable for the intended bit by \Sec{sec:interface}; only one can be bad. The probability of two or more bad children is at most $u_h$ by disjoint witnesses. Explicitly,
+\[
+ \Pr\{\text{more than one bad output subword of }\COPY_h\}
+ \le \tfrac13(3/4)^{2^{h-t}}+u_h=\exp[-\Omega(r^{3/2})].
+\]
+Thus the entrance provides the non-overlapping interface invariant, not merely a physical bit with a small marginal error. No independence of the three final destination errors was assumed.
+
+\paragraph{Space and time for a root.}
+An upper cluster needs $O(r^{10})$ logical-module equivalents: $O(r)$ address bits, $O(r^2)$ lattice vertices with private descent circuits, buffers, routes, and the reusable $O(r^4)$ physical filter and distribution space fit with slack. Even charging $r^{492}$ physical seats per equivalent gives $o(m)$ per cluster. The unencoded bottom trees, leaf cells and timed links use $O(N)$ vertices in total. Only a current word and an accumulator are needed per scan. A task uses $O(r)$ upper advances and $m$ visits with $O(r^4)$ fresh samples and $O(\log r)$ hops each. Even serializing the root tasks, multiplying by all waiting upper controllers and padding resets and counts gives $O(r^{590})$ logical positions and steps per root: the powers $560+4+2+1+1+10+4$ sum to less than $590$. Purely physical steps may be overcharged as logical ones. Silent subtrees do not poll their inactive inputs. Counting every dormant port as an active operation on every tick would give a different model.
+
+\section{Resource bounds and the initialization obstruction}\label{sec:ledger}
+\subsection{Batch exponents}
+For the main schedule use
+\[
+ k=2^{\floor{(\log_2 B)/16}},\qquad K=Bk,\qquad
+ q=2^{-\max\{2,\floor{(\log_2 k)/6}\}}.
+\]
+Then $K\mid L/B$ since $B^2k\le L^{33/256}$ and all sizes are powers of two. In particular $k\asymp B^{1/16}$, $q\asymp B^{-1/96}$ and $d=1/q$. Subscripts $\mathrm i,*$ denote evaluation at $\Bi,B_*$. Thus $\ki=\Theta(r^{7500})$, $\Ki=\Theta(r^{127500})$ and $q_{\mathrm i}=\Theta(r^{-1250})$.
+
+More generally a fixed-base bilinear product of recursive exponent $\omega'=2+\gamma'<3$ and $k\asymp B^a$ would give the two main factors
+\begin{equation}\label{eq:balance}
+ K^{\gamma'}/B\asymp B^{-\sigma},\quad q\asymp B^{-a/6},\qquad
+ \sigma=1-(1+a)\gamma',\quad \delta=\min\{\sigma,a/6\}.
+\end{equation}
+A fixed rank-$R$ formula on blocks of side $b_0$ recursively makes $R$ subproducts and constant-size linear recombinations per entry, giving $\omega'=\log_{b_0}R$ by summing the recurrence (with a logarithm at exponent two). Padding to the next $b_0$ power costs a constant factor. This observation requires a realizable parallel formula, not attainment of an infimum or a depth claim for an arbitrary Boolean algorithm. A positive gain requires $\sigma>0$. Equating the exponents gives $a=(1-\gamma')/(\gamma'+1/6)$; a restriction such as $a\le1/4$ keeps the arithmetic smaller than linear and may require recomputing $\delta$. Alternatively \eqref{eq:clip} allows rounding $(1024r/k)^{1/4}$ up to a reciprocal power of two when $k\gg r$; this replaces $6$ by $4$ in the exponent balance at the cost of $r^{1/4}$ in the read term. Neither change is assumed below.
+
+For the displayed Strassen formula, $(7/4)^5>2^4$ and $(7/4)^6<2^5$, hence $4/5<\gamma<5/6$. From now on $\sigma=1-17\gamma/16>1/96$. The factory saves $L^{\sigma/16}$ at full batch; the smaller saving $L^{1/1536}$ for the machine comes from reading the correction set. The tail improvement changes the latter expense, not the exponent of matrix multiplication.
+
+\subsection{Online ledger and physical space}\label{sec:online}
+The following are logical cost estimates before the full physical clock expansion. A task count is not being used as a depth estimate.
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{8.9cm}l@{}}
+\toprule
+Activity & Logical scale per slot\\
+\midrule
+Program selection, arithmetic, record, loading the next biased bits and cleaning temporary registers & $O((LK+Lk^{20})r^{64})$\\[3pt]
+Capped return lanes, scans, voting, phase correction and erasure in both directions & $O((Nq+Lk^{20})r^{590})$\\[3pt]
+Field sensing for one new stripe & $O((N/B)r^{590})$\\[3pt]
+Expanded product workspace per stripe & $\Theta(NK^\gamma/B)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The processor may reserve $O((Nq+NB^{-\sigma}+Lk^{20}+LK)r^{64})$ logical seats, covering the returned lists, capped controls, data ports, arithmetic and factory. Moving to the next size changes any such estimate only by a constant. The separate read network has the root-task bound of \Sec{sec:routing}; $1/B\le q$. Charge \emph{all} processor seats for the longest $O(r^{590})$ logical schedule, even while another part is communicating or measuring. Unfinished batches, bus, address and stock are included. Add network work and multiply by the step costs from \Sec{sec:clock}. Since $64+590+492=1146<1200$ and $590+332<940$,
+\begin{equation}\label{eq:online}
+ \Wslot=O\!\left(r^{1200}\left[Nq+NB^{-\sigma}+Lk^{20}+LK\right]\right),
+ \qquad \tslot=O(r^{940}).
+\end{equation}
+This is a worst-case bound, not an expectation over sparse lists or favorable faults. The return limits and fixed pulse count prevent larger fault-dependent work.
+
+There are $O(r)$ sizes. Even reserving all processor templates, the physical factor $O(r^{160})$ on their seat count, together with $q_{\mathrm i}=\Theta(r^{-1250})$ and $\Bi^{-\sigma}=o(r^{-1250})$, leaves $o(N)$ space for the first two terms. For the others, $Lk_*^{20}\le L^{1+20/256}$ and $LK_*\le L^{1+17/256}$. They have a fixed power margin below $L^2$. The network adds $O(N)$ space, including the field leaves. Inactive templates do not hold uncharged quantum data. At $B=B_*$, \eqref{eq:online} gives the full-batch claim of Theorem~\ref{thm:service}; throughout doubling the ratio $\Wslot/N$ is $O(r^{-50})+o(1)$ uniformly.
+
+\subsection{Cold work and the service-length equivalence}\label{sec:cold}
+For either initial size $B\in\{\Bi,B_*\}$, fill the batch with $B$ query-free stripe slots. Do not activate the correction network or conditional type samplers. The stripe is read first. Only then activate the product workspace of \eqref{eq:width}, and release it as soon as its phase is applied and its computation reversed. Keep the $O(LK)$ stock, pending request and used read buffers protected. The distinction between this schedule and ticking the entire online processor during preparation matters for the leading power.
+
+The main area is active for $O(\log L)$ logical steps per stripe. During the parity reduction alone it retains $\Theta(w_B)$ seats for $\Theta(\log L)$ steps. Since $T$ is polynomially bounded, $\log L=\Theta(r)$. The specified occupied-module convention gives matching upper and lower work $\Theta(Bw_Br^{493})$ in this area. All remaining work is $O((N+B LK)r^{1200})$, including the field write, the $B$ sets of reads, interfaces, storage and cleanup. Here $B LK\le L^{1+33/256}$, and $K\ge\Ki=\Theta(r^{127500})$ with $\gamma>4/5$, so that remainder is smaller. We obtain
+\begin{equation}\label{eq:init}
+ \Winit(B)=\Theta(NK^\gamma r^{493}),\qquad t_{\mathrm{init}}(B)=O(Br^{940}).
+\end{equation}
+All $B$ programs are charged even if $T<B$. Summing the uniform online bound and using nonnegativity of the actual initialization expense gives, for doubling from $\Bi$,
+\begin{equation}\label{eq:iff}
+ \frac{W_{[T]}}{NT}=\Theta\!\left(\frac{r^{493+127500\gamma}}{T}\right)+o(1).
+\end{equation}
+This proves both directions of the claimed schedule-specific equivalence. For $T=\ceil{(\log_2 N)^c}$ the condition is $c>493+127500\gamma$. The first response adds at most one slot to the $O(r^{120940})$ initial time. Using an initial power $b'>115200$ in place of $120000$ gives the corresponding exponent $493+17b'\gamma/16$: even then $d_{\mathrm i}=\Theta(r^{b'/96})\gg r^{1200}$ suffices for the network and work bounds. No unique optimal power follows.
+
+\paragraph{Changing the initial schedule.}
+For example, take $a=3/16$ in \eqref{eq:balance} and replace $120000$ by $40000$ in $\Bi$. Since $(7/4)^{38}<2^{31}$, we have $1-19\gamma/16>1/32$, so $\delta=1/32$. The initial $k$ and $q$ still have orders $r^{7500}$ and $r^{-1250}$, whereas $\Ki=\Theta(r^{47500})$. Now $Lk_*^{20}\le L^{1+60/256}$ and $B LK\le L^{1+35/256}$, so both slack estimates still hold. Equations~\eqref{eq:online}--\eqref{eq:init} give full-batch work $O(Nr^{1200}L^{-1/512})$, first response time $O(r^{40940})$ and the schedule-specific condition $T\gg r^{493+47500\gamma}$. This variation illustrates why \eqref{eq:iff} is not an information-theoretic threshold.
+
+\subsection{Parallel preload versus a work allowance}
+At $B_*$ we have $K_*=\Theta(L^{17/256})$. The time in \eqref{eq:init} is $o(N)$ even though just the scalar multiplications across the batch number $\Theta(NK_*^\gamma)$. If the preparation time window is external, the subsequent service bound starts immediately. If all the work is charged, dividing \eqref{eq:init} by $NT$ gives the condition in Theorem~\ref{thm:service}(ii). Allowing $O(N)$ parallel time, even with a serial field write first, is therefore qualitatively different from allowing $O(N)$ total operations.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[card] (.02,3.92) rectangle (15.81,8.25);
+\node[head,anchor=west] at (.30,7.87) {Service length and the work ledger};
+\node[descr,anchor=east] at (15.50,7.87) {time $\longrightarrow$};
+\node[descr,anchor=west] at (.32,7.05) {Cold start};
+\fill[draw=rust!70,fill=sand,rounded corners=2pt] (3.23,6.65) rectangle (7.25,7.46);
+\node[descr] at (5.24,7.055) {charge first $B_{\mathrm i}$ programs};
+\foreach \x/\y/\a in {7.40/9.83/$B_{\mathrm i}$,9.98/12.41/$2B_{\mathrm i}$,12.56/15.40/$\cdots\ B_*$}{
+ \draw[draw=sea!70,fill=foam,rounded corners=2pt] (\x,6.65) rectangle (\y,7.46);
+ \node[descr] at ({(\x+\y)/2},7.055) {\a};}
+\node[descr,anchor=west] at (3.22,6.21) {\eqref{eq:iff}\quad $W_{[T]}/T=o(N)$\quad iff\quad $T/r^{493+127500\gamma}\to\infty$\quad for this schedule};
+\node[descr,anchor=west] at (.32,5.33) {Preload};
+\draw[draw=rust!70,fill=sand,rounded corners=2pt] (3.23,4.92) rectangle (7.25,5.73);
+\node[descr] at (5.24,5.325) {$B_*$ in $o(N)$ time};
+\foreach \x/\a in {7.40/1,9.44/2,11.48/3,13.52/{$\cdots$}}{
+ \draw[draw=sea!70,fill=foam,rounded corners=2pt] (\x,4.92) rectangle (\x+1.88,5.73);
+ \node[descr] at (\x+.94,5.325) {slot \a};}
+\node[descr,anchor=west] at (3.22,4.42) {Stocked slots: worst-case $o(N)$ each.\quad Preload work is separate, not linear.};
+\draw[card,fill=foam] (.02,.12) rectangle (7.68,3.60);
+\draw[card,fill=sand] (7.96,.12) rectangle (15.81,3.60);
+\node[head] at (3.85,3.17) {Repair budget and variance};
+\node[head] at (11.89,3.17) {Field-only first call};
+\node[descr] at (3.85,2.48) {joint variance scale $q^{-2}$ per coordinate};
+\node[descr] at (2.0,1.70) {simultaneous $q^2$\\$kq^6=1$};
+\draw[flow,draw=sea] (3.41,1.70)--(4.29,1.70);
+\node[descr] at (5.72,1.70) {one-sided $q$\\$kq^4=k^{1/3}$};
+\node[descr] at (3.85,.63) {exponents shown at $q=k^{-1/6}$};
+\node[descr] at (11.89,2.48) {stop before contact $m+1$};
+\node[descr] at (11.89,1.86) {\eqref{eq:kl}\quad $D_{\mathrm{KL}}\le Cm$};
+\draw[flow,draw=rust] (11.89,1.51)--(11.89,1.10);
+\node[descr] at (11.89,.63) {\eqref{eq:lower}\quad $\mathbb E W=\Omega(N\ln(1/\epsilon))$};
+\end{tikzpicture}
+\caption{Where the first batch is charged changes the quantifier on work. Upper strips show schedules, not proportional durations. Lower left: the tail exponent at a fixed bias scaling changes because the two repairs are mutually exclusive. Lower right: stopping the contact count before changing the test input yields a separate obstruction for any field-only initialization.}
+\label{fig:regimes}
+\end{figure}
+
+\subsection{A truncated relative-entropy bound for a first call}\label{sec:kl}
+We now prove Theorem~\ref{thm:cold}. Figure~\ref{fig:regimes} contrasts the two upper bounds with this argument. The field is the sole physical input; a constant number of same-sign local replicas would change constants only. Choose independent depolarization with database-independent additional noise instruments, an allowed instance. Idle field sites are isolated from all other sites. Active contacts can include arbitrary permitted coherent control. A location has duration at most $\tau_g$ and bounded support. Let $C_i$ count paid contacts with field $i$ through delivery of the first answer, including preprocessing. Directly delivering a field site also counts as a contact. Classical scheduling may depend on earlier observations; a quantum-controlled operation counts on its entire physical support whether or not a particular control branch acts.
+
+\paragraph{Information from one contact.}
+Compare databases $X$ and $X^{\oplus i}$ differing only at $i$. We use classical relative entropy $\KL(P\Vert Q)=\E_P\ln(dP/dQ)$, the mean log likelihood ratio, with natural logarithms. During an active interval simulate the sign-dependent part by classical Gaussian phase increments with drift $sJ$ and variance rate $p/4$, $s=(-1)^{X_i}$. In differential notation,
+\[
+ d\theta=sJ\,dt+\sqrt{p/4}\,dB_t,
+\]
+where $B_t$ has independent centered Gaussian increments of variance $dt$. Averaging $e^{-iZ\,d\theta}$ by the second-order expansion gives the generator $-isJ[Z,\cdot]+(p/4)(Z(\cdot)Z-\id)$. Add independent $X,Y$ Pauli jumps each of rate $p/4$. On each nonidentity Pauli two of these three conjugations reverse sign, so the combined noise generator is exactly depolarization at rate $p$, also on an entangled input by linearity. Controls, measurement instruments and additional noise are common conditional on the random path. Interleaving the increments with the common dynamics gives the specified evolution: on a step of size $\Delta$ the averaged maps agree to first order with local remainder $O(\Delta^2)$ for bounded constant controls, so summing over a partition gives a vanishing error. Piecewise drives follow by subdivision, or by approximation in integrated operator norm for bounded time-dependent controls.
+
+For normals of common variance $v$ the mean log density ratio is the squared mean difference divided by $2v$, by expanding the two squares. Thus the entire phase-path cost over duration $t$ is $8J^2t/p$: the endpoint has mean difference $2Jt$ and variance $pt/4$. Conditional on the endpoint the intermediate Gaussian bridge is the same for the two drifts, as subtracting the linear interpolation removes the drift and leaves a Gaussian process uncorrelated with the endpoint. Equivalently the likelihood ratio on every finite partition depends only on the sum of the increments. This is a simulation bound, not an assumption that the device measures the field at contact.
+
+\paragraph{Information from an idle gap.}
+One cannot charge a long period of passive evolution as a long active contact. The sum of the $X,Y$ jump generators commutes with $Z$ rotation (it scales the two transverse Pauli components equally). For a gap of length $t$ apply this common channel and sample only the endpoint phase modulo $2\pi$. When $t\le\tau_g$ the path bound suffices. For longer times, the wrapped normal density $f$ of variance $p\tau_g/4$ and zero mean is continuous and strictly positive on the circle: sum the translated Gaussian densities, whose tails converge uniformly on a period. Every longer law is a translate of its convolution with a probability measure. Its density remains between $\min f$ and $\max f$, giving relative entropy at most $c=\ln(\max f/\min f)<\infty$.
+
+Even if other sites are measured during the gap, postpone the isolated channel to the next contact. On each branch, linear maps on disjoint subsystems commute, and the elapsed time is then determined by the recorded history. If the site is never used again, tracing it out deletes this channel. There is therefore at most one such gap to charge per contact.
+
+\paragraph{Stopping the experiment.}
+Stop just before contact $m+1$ with field $i$ and output a truncation flag if that contact would occur. Let $P_X,P_{X^{\oplus i}}$ denote the laws of the flag and any binary test of the delivered output, at the same input. Then
+\begin{equation}\label{eq:kl}
+ \KL(P_X\Vert P_{X^{\oplus i}})\le Cm,\qquad
+ C=8J^2\tau_g/p+\max\{c,8J^2\tau_g/p\}.
+\end{equation}
+Indeed temporarily include the simulated phase variables in a classical history. At a common extended history the conditional quantum state and all non-drift decision kernels coincide. Factoring the history likelihood as a product and averaging its logarithm sums the conditional relative entropies, including at most $m$ contacts and $m$ preceding gaps. Erasing auxiliary data cannot increase the answer: the likelihood ratio after coarsening is a conditional average under the denominator law, and $x\ln x$ is convex. This also proves the bound for a final randomized decision. One may first cap elapsed time and then let the cap tend to infinity for a terminating protocol, using convergence of the finite output probabilities and lower semicontinuity of binary relative entropy. A bounded number of replicas can be charged by counting contacts per replica. The argument would not apply to an external signal carrying the sign for free.
+
+\paragraph{One input that incurs all costs.}
+Fix a basis address $j$. For each $i\ne j$, use $\ket{\psi_i}=(\ket j+\ket i)/\sqrt2$ first. The two ideal outputs are orthogonal. For the event $E$ of no truncation and acceptance by the ideal output projector for $X$,
+\[
+ P_{X^{\oplus i}}(E)\le\eps,\qquad P_X(E)\ge1-\eps-\Pr_{X,\psi_i}(C_i>m).
+\]
+Binary relative entropy is at least $P_X(E)\ln(1/\eps)-\ln2$, by dropping the nonnegative complementary cross-entropy term and bounding binary entropy by $\ln2$. With $m=\floor{\ln(1/\eps)/(16C)}$, \eqref{eq:kl} implies $\Pr_{X,\psi_i}(C_i>m)\ge15/16-o(1)$. Now transfer the \emph{event} $C_i>m$ to the input $\ket j$ in the same database. Its probability drops by at most $1/\sqrt2$, the input trace distance. Hence each such event has probability at least $1/8$ for sufficiently small $\eps$ on this one common input. If at most $s$ sites participate in a location, summing expectations gives
+\begin{equation}\label{eq:lower}
+ \E_{X,j} W_{\mathrm{init+first}}\ \ge\ \frac1s\sum_{i\ne j}m\Pr_{X,j}(C_i>m)
+ =\Omega\bigl(N\ln(1/\eps)\bigr).
+\end{equation}
+Here $X,j$ are fixed and the expectation is over machine histories only. More explicitly the right-hand lower bound before asymptotic notation is at least $(N-1)m/(8s)$. Trace distance would not justify transferring an unbounded work expectation without truncation. This proves Theorem~\ref{thm:cold}.
+
+The lower bound rules out linear total preparation work plus a sublinear first slot with vanishing error when only the fields are supplied. It implies $T\gg\ln(1/\eps)$ for sublinear all-charged mean work, hence $T\gg\log N$ for inverse-polynomial error. It does not rule out linear \emph{parallel time}. A fresh classical read through a binary symmetric channel of fixed crossover $0<\nu<1/2$ could also be charged as a contact, since its conditional relative entropy is $(1-2\nu)\ln((1-\nu)/\nu)$. A writer with clean access to $X$ and permission to deliver additional prepared states is different: the common initial history assumption can fail.
+
+The obstruction also applies to program preparation. At a changed site $(a,b)$, the $k$ products $S_{aj}U_{bj}$ are independent Bernoulli-$q^2$, so neighboring ideal programs have overlap $(1-2q^2)^k$. With trace error $\zeta=o(1)$, projection onto the original program accepts the neighbor with probability at most $\zeta+(1-2q^2)^{2k}=o(1)$. Use this bound for $\eps$ in the stopped test above. No input change is needed to exclude linear field-only work for one accurate program.
+
+\subsection{Error of the entire adaptive service}\label{sec:global}
+The ledger bounds the total number of top-level locations, entrance words, switch decisions and synthesized rotations, in each category, eventually by $(2NT)^4$. Indeed all initialization counts are bounded by $N$ times a fixed power of $r$ times at most $L^{17\gamma/256}$, and online counts by $NT$ times a fixed power of $r$. The estimates include unfinished batches and failure exits. Replace protected locations, switches and raw entrances by their ideal actions up to the first failure, using fixed schedules for bad histories. Count the final entrance COPY among protected locations. Thereafter replace synthesized rotations by ideal rotations and use Lemma~\ref{lem:use} at each consumption. With $t=\floor{h/4}$, one upper bound is
+\begin{align*}
+ \eps_{[T]}\le{}&(2NT)^4\left[A_0^{-2}16^{-2^h}+2^{-128r}
+       +\tfrac13(3/4)^{2^{h-t}}+16\cdot2^{-64r}\right]\\
+ &+T\left[2\sqrt{k_*}\,e^{-3\ki^{1/3}/16}+2L(e/(128r))^{128r}\right]=o(1).
+\end{align*}
+Here $q\ge k^{-1/6}$ for the large batches used, $q^{-1}\le\sqrt{k_*}$ and $\ki^{1/3}=\Theta(r^{2500})$. All exponents dominate the relevant logarithms. This argument uses conditional failure bounds on fresh operations, not independence of logical outcomes. In the ideal replacement circuit the factory releases a product of programs and does not couple unfinished stock to a current query. The next invocation of Lemma~\ref{lem:use} may therefore take the entire tester history as reference. Capping, feedback and measurement remain the same postprocessing channels in the compared experiments. This completes Theorem~\ref{thm:service}.
+
+\section{Discussion and reproducibility}\label{sec:discussion}
+The resource separation comes from two different operations. The public record permits a sparse, address-independent comparison experiment for each use; the bilinear product pays for many future programs with one pass over the fields. Neither operation suffices by itself. In particular a fast classical matrix product would not protect a superposition from a leaked hit flag, and an efficient single-use conversion would not account for replenishment. The first-call bound explains why a claim about a stocked slot must specify where the cost of stocking was charged.
+
+The assumptions also delimit possible extensions. The graph has constant degree but unrestricted non-Euclidean edges. A reliable latch can wait without an active refresh; a silent port does no polling. Both matter to sparse work. The deterministic clock and non-branching single-pulse switch are not fault-tolerant constructions for an asynchronous routing fabric. The input and output are logical ports, not a solution to bare-state survival. The optimal service length $T$ over all algorithms and the possibility of a linear-work external writer with clean $X$ access and extra state delivery remain open. The field-only information bound does not settle either question.
+
+\paragraph{Finite checks.}
+Run \texttt{python3 -I -B verify.py} with a recent Python 3 interpreter. The standard-library script uses integers, rational arithmetic, exact integer square roots and directed rounding. It checks 60 tail comparisons, 25 kernel and type instances, 524288 small record--address paths, 60 rotation probabilities and reversible arithmetic traces. It also checks all 10732 Pauli patterns of weight at most two on the 49-qubit block, syndrome witnesses, cat checks, resource signs, the seven-product identity, type splits, tree capacities and switching paths. For the physical majority it enumerates all 4096 input and flip patterns and bounds the noisy lower recursion, including a bias smaller than the physical flip rate. A separate stopped binary-channel enumeration and a finite circle convolution illustrate the information argument; they are not substitutes for its continuous proof. The script rejects 32 negative controls, including the asymmetric majority and the use of the joint variance bound after fixing an all-ones row. It does not enumerate arbitrary quantum channels or build the full asymptotic graph.
+
+\paragraph{Scope and assistance.}
+This is an unrefereed review preprint. AI assistance was used during checking, drafting and scripting. The finite exact checks in \texttt{verify.py} are not a Lean 4 formalization. The extreme exponents and rate bound $r^{1200}$, $r^{120940}$ and $\nu_0=2^{-517}$, together with reliable classical latches, a deterministic global clock, a non-branching single-pulse switch and non-Euclidean graph wiring, are theoretical existence-proof artifacts, not practical resource estimates.
+
+{\small
+\bibliographystyle{unsrt}
+\bibliography{citation}
+}
+\end{document}
