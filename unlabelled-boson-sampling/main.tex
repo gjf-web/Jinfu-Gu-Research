@@ -1,0 +1,1000 @@
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage[textwidth=159mm,top=26mm,bottom=25mm,headheight=23pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{newtxtext}
+\usepackage[scaled=.94]{inconsolata}
+\usepackage{amsmath,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,booktabs,enumitem,titlesec,fancyhdr,caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.markings}
+\definecolor{ink}{HTML}{17334A}
+\definecolor{sea}{HTML}{006E70}
+\definecolor{rust}{HTML}{A34423}
+\definecolor{muted}{HTML}{435C70}
+\definecolor{mist}{HTML}{E7F3F2}
+\definecolor{pale}{HTML}{EEF2F6}
+\definecolor{sand}{HTML}{F9EEE6}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered=true,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={Unlabelled boson sampling with partial distinguishability},pdfsubject={Classical weak simulation on Haar interferometers}}
+\newcommand{\doiLink}[1]{{\urlstyle{same}\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Unlabelled boson sampling}
+\fancyhead[R]{\small\sffamily\color{muted}\nouppercase{\leftmark}}
+\fancyfoot[C]{\sffamily\small\color{muted}\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace /\enspace #1}{}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea!45}\leaders\hrule height .45pt\hfill}}
+\titleformat{\section}{\Large\bfseries\sffamily\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{3ex plus 1ex minus .5ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{2.2ex plus .5ex minus .5ex}{.8ex}
+\captionsetup{font=small,labelfont={bf,sf,color=sea},labelsep=period,margin=3mm}
+\tikzset{art/.style={font=\small\sffamily,text=ink,draw=ink,>={Stealth[length=2mm]},line width=.75pt},
+ smalltype/.style={font=\footnotesize\sffamily},tit/.style={font=\small\bfseries\sffamily},
+ dot/.style={circle,draw=ink,fill=white,inner sep=1pt,minimum size=6mm},
+ boxrow/.style={rectangle,draw=sea,rounded corners=1pt,fill=mist,inner sep=1pt,minimum size=6mm},
+ flow/.style={postaction={decorate},decoration={markings,mark=at position .57 with {\arrow{>}}}}}
+\setlist{topsep=4pt,itemsep=2pt,parsep=0pt,leftmargin=1.8em}
+\setcounter{tocdepth}{1}\setcounter{secnumdepth}{2}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0pt}{2em}}
+\makeatother
+\setlength{\parindent}{1.2em}\setlength{\parskip}{1pt plus .5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom\allowdisplaybreaks[2]
+\clubpenalty=6000\widowpenalty=6000\displaywidowpenalty=4000
+\newtheoremstyle{result}{8pt}{6pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem*{maint}{Theorem A\texorpdfstring{$_{\rm turn}$}{ (turn)}}
+\newtheorem*{baset}{Theorem A}
+\newtheorem*{betaT}{Lemma A3$^{+}$}
+\newtheorem*{exactT}{Theorem B-exact$^{+}$}
+\newtheorem*{bandT}{Theorem B4}
+\newtheorem*{lowT}{Theorem B}
+\newtheorem*{widthT}{Theorem C}
+\newtheorem*{sepT}{Theorem C3}
+\newtheorem*{twob}{Corollary (two ideal blocks)}
+\newcommand{\para}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Sn}{\mathfrak S_n}
+\newcommand{\Ha}{\mathrm{Haar}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Fro}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{\mathcal T}
+\newcommand{\W}{\mathcal W}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\fix}{\operatorname{fix}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\bpp}{\mathsf{BPP}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\small\color{sea} QUANTUM OPTICS\quad /\quad PROBABILITY AND ALGORITHMS}\par
+\vspace{3mm}\hrule height .75pt\vspace{7mm}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont
+Unlabelled boson sampling with\\partial distinguishability\par}
+\vspace{3mm}
+\noindent{\sffamily\large\color{sea}Classical weak simulation on Haar interferometers\par}
+\vspace{7mm}
+\noindent\textbf{Abstract.}
+When two orthogonal groups of identical photons pass through one interferometer, a detector that does not resolve the groups records the sum of two independent ideal samples. We show that this sum is classically simulable on typical Haar interferometers even when both groups have linear size. The result follows from a general algorithm for a supplied internal Gram matrix $S$. For $m\ge c_0 n^2$ modes and any fixed $0<\gamma<1/3$, it gives an unconditional polynomial-time sampler at inverse-polynomial total variation error whenever
+\[
+ \delta=1-\tr(S^2)/n^2\ \ge\ n^{-1/3+\gamma}.
+\]
+We count input access explicitly: for polynomially many modes the full matrix suffices, while for larger devices the algorithm queries entries. It centres every singleton output position while retaining repeated rows. A Haar integral bounds the discarded layers. To evaluate the remaining layers, we allow closed walks to revisit vertices and test the turns made at successive visits. A count of paired walks controls both a bounded complex Fourier estimator and a deterministic inclusion--exclusion evaluator. The resulting speedup does not require a logarithmic interference cutoff. We also prove a phase-band obstruction for likelihood approximations, an exact probability reduction, and a typical-instance separation for isospectral inputs. None is a lower bound for arbitrary approximate samplers.
+\vspace{4mm}
+\begin{center}
+\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{.925\linewidth}{\small\sffamily\color{ink}\textbf{What is observed?}\quad Every photon is counted, including at multiply occupied ports. The output has neither internal labels nor a record of which input went to which port. The interferometer is given to the algorithm, not averaged out of its target distribution.}}
+\end{center}
+\vspace{1mm}
+\begingroup\small\renewcommand{\contentsname}{Contents}\tableofcontents\endgroup
+\vspace{4mm}
+\noindent{\small\textbf{Reading guide.} Sections~\ref{sec:haar}--\ref{sec:cut} establish the Haar truncation. Both faster evaluators use the count \eqref{T6}. For the deterministic route one may skip the random filter \eqref{T1}--\eqref{T3} and its variance analysis, and use the walk recurrence with the local restrictions in Section~\ref{sec:sieve}. Section~\ref{sec:bits} converts each evaluator to a sampler.\par}
+\newpage
+\section{The sampling problem and the bounds}\label{sec:problem}
+\subsection{The observable}
+Write $[n]=\{1,\ldots,n\}$ and $(n)_d=n!/(n-d)!$ for $0\le d\le n$, with value zero for $d>n$. Logarithms are natural unless a base is shown, and $a\ll b$ means $a=o(b)$. Let $U\in U(m)$ be Haar distributed, that is, its law is invariant under multiplication by fixed unitaries on either side. One photon enters each of the first $n$ modes, with unit internal vectors $\phi_i$ in a product state. Use inner products linear in their first argument and put $S_{ij}=\langle\phi_i,\phi_j\rangle$. Equivalently, $S$ is any given Hermitian positive semidefinite matrix with diagonal one, independent of $U$. In particular $|S_{ij}|\le1$. We write $I_r$ for the identity and $J_r$ for the all-ones matrix of order $r$.
+
+A sample is an occupation vector $t$ of total size $n$. To avoid mode-dependent factorials, uniformly order the multiset of occupied mode names as a string $y\in[m]^n$ with $t_u=\#\{i:y_i=u\}$. The proposal $\nu$ consists of $n$ independent uniform mode names. Set $Z=\sqrt m\, U_{:,[n]}$. The density of the ordered target relative to $\nu$ is
+\begin{equation}\label{eq:like}
+ L_y=m^n P^{\rm ord}_{U,S}(y)=\frac1{n!}\sum_{a,a'\in\Sn}
+ \prod_{i=1}^n S_{a_i a'_i} Z_{y_i,a_i}\overline{Z_{y_i,a'_i}} .
+\end{equation}
+Indeed the normalized symmetric input is a sum of $n!$ simultaneous permutations of the mode and internal strings, divided by $\sqrt{n!}$, since the mode strings are orthogonal. Applying $U$ to each mode and taking its $y$ component leaves the internal vector
+$\sum_a(\prod_i U_{y_i,a_i})\bigotimes_i\phi_{a_i}/\sqrt{n!}$. Its squared norm proves \eqref{eq:like}. Thus $L_y\ge0$, and $\E_\nu L_y=1$ also follows by column orthogonality. The occupation probability is $n!m^{-n} L_y/\prod_u t_u!$. We use $\TV(P,Q)=\tfrac12\sum_t|P(t)-Q(t)|$. Random ordering preserves this distance between occupation laws; forgetting order can only decrease it, by the triangle inequality.
+
+Write $\mu_1\ge\cdots\ge\mu_n\ge0$ for the eigenvalues of $S$, $T_r=\sum_{i>r}\mu_i$, and $\eta=T_1/n$. The relevant scalar satisfies
+\begin{equation}\label{eq:deficit}
+ \eta\le\delta=1-\frac{\tr S^2}{n^2}=\frac1{n^2}\sum_{i,j}(1-|S_{ij}|^2)\le 2\eta-\eta^2,
+\end{equation}
+since $\mu_1^2\le\sum\mu_i^2\le n\mu_1$. For $S_x=(1-x)I_n+xJ_n$, $0\le x\le1$, one has $\delta=(1-1/n)(1-x^2)$. In \eqref{eq:like} the weight is $x^{d(\sigma)}$ for $\sigma=a'\circ a^{-1}$, where $d(\sigma)$ counts moved inputs, not the longest cycle.
+
+\subsection{Quantifiers and running time}
+Fix $c_0>0$, $m\ge\max(n,c_0n^2)$ and $0<\eps\le1/2$ with $1/\eps=n^{O(1)}$ asymptotically. A supplied lower bound $0\le\delta_0\le\delta$ suffices. The algorithm uses binary approximations of the true $U,S$ and outputs a probability law $Q_{U,S}$, including its internal coins and any timeout. The error guarantee is
+\begin{equation}\label{eq:risk}
+ \E_U\TV(P_{U,S},Q_{U,S})\le\eps.
+\end{equation}
+Thus for fixed $a,b>0$, the choice $\eps=n^{-(a+b)}$ makes the probability of error above $n^{-a}$ at most $n^{-b}$ by Markov's inequality. This concerns the distance at a given interferometer, not the distance between two distributions averaged over interferometers.
+
+\begin{baset}[colouring baseline]
+For $\delta_0>0$ there is a randomized classical sampler satisfying \eqref{eq:risk} in worst-case time
+\[
+ \poly(n,\log m,1/\eps)\,\exp\!\big[O(\min\{n,\delta_0^{-1}\log(en/\eps)\})\big].
+\]
+In particular any fixed positive lower bound on $\delta$ suffices for polynomial time.
+\end{baset}
+
+For the refinement put $L_*=\log(en/\eps)$. Use the layer and collision cutoffs $k,J$ specified in Section~\ref{sec:cut}, with $k=\min(n,\ceil{C_1 L_*/\delta_0})$ ($n$ if $\delta_0=0$), $J=O(L_*/\log(2+L_*))$. Set
+\begin{equation}\label{eq:budget}
+\begin{split}
+ d_*&=\min(n,k+2J),\qquad \Lambda=\sqrt{d_*^3/n},\\
+ s_*&=\min\left\{d_*,\left\lceil C_2\left(\Lambda+\frac{L_*}{\log(2+L_*/\Lambda)}\right)\right\rceil\right\}.
+\end{split}
+\end{equation}
+Constants in the cutoffs are sufficiently large and need depend only on $c_0$ and fixed numerical error allocations. Conservative rational bounds may be used throughout.
+
+\begin{maint}[subconstant distinguishability deficit]\label{th:turn}
+There is a randomized classical sampler satisfying \eqref{eq:risk} in worst-case time
+\begin{equation}\label{eq:runtime}
+ \poly(n,\log m,1/\eps)\,\exp\!\left[O\!\left(s_*\log\frac{e d_*}{s_*}\right)\right].
+\end{equation}
+Using a deterministic evaluator instead gives time $\poly(n,\log m,1/\eps)\,n^{O(s_*)}$. In particular, for every fixed $0<\gamma<1/3$, $\delta\ge n^{-1/3+\gamma}$ suffices for polynomial time by either construction.
+\end{maint}
+
+\para{Input model}For $m=\poly(n)$ the full matrices may be supplied to the stated precision. Under the power promise, time is $\poly(n,1/\eps)$. This is bounded-time randomized Turing sampling, called $\bpp$ weak simulation here, without identifying a sampling task with a decision language. For superpolynomial $m$ we use entry queries with $O(\log m)$ address bits and charge for the returned bits and all processing. The output lists at most $n$ mode names and counts. There is no claim to read a sequential file of $m^2$ entries, write a dense $m$-vector or prepare the Haar input in that time. Section~\ref{sec:bits} specifies the precision.
+
+\para{Consequences of the exponent}If $d_*\le n^{1/3-\beta}$ with $\beta>0$ fixed, then $\Lambda\le n^{-3\beta/2}$ and $s_*=O_\beta(1+L_*/\log n)$. This is bounded at inverse-polynomial precision and the exponential in \eqref{eq:runtime} is $\exp(O_\beta(L_*))$. Under the power promise take $\beta=\gamma/2$ for large $n$. More generally $T_1=\Omega(n^{2/3+\gamma})$ suffices, as does $1-x\asymp1/\log^C n$ for every fixed $C>0$. For the core with $r$ private states,
+\begin{equation}\label{eq:private}
+ S=J_{n-r}\oplus I_r,\qquad T_1=r,\qquad \delta=\frac{r(2n-r-1)}{n^2}\quad(0\le r\le n-1),
+\end{equation}
+so $r\ge n^{2/3+\gamma}$ suffices. At $r=n$ use $S=I_n$.
+
+For $\delta_0=n^{-\alpha}$, $1/3\le\alpha<1$ fixed, $d_*=O(n^\alpha\log n)$ and the exponent in \eqref{eq:runtime} is $O(n^{(3\alpha-1)/2}\log^{5/2}n)$. This gives quasipolynomial time at $1/3$ and subexponential time above it, apart from the input factor. If $\log n\ll d_*\ll n$, then $s_*/d_*\to0$ and the exponent is $o(d_*)$. These are upper bounds, not complexity transitions proved necessary.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[art,x=1cm,y=1cm]
+\fill[sea!13] (0,0) rectangle (4.55,1.22);
+\fill[pale] (4.55,0) rectangle (11.55,1.22);
+\fill[sand] (11.55,0) rectangle (14.65,1.22);
+\node[tit,text=sea] at (2.27,.83) {Polynomial};
+\node[smalltype] at (2.27,.37) {fixed margin $\gamma>0$};
+\node[tit] at (8.05,.83) {Subexponential upper bound};
+\node[smalltype] at (8.05,.37) {fixed $1/3<\alpha<1$};
+\node[tit,text=rust] at (13.1,.83) {Near ideal};
+\node[smalltype] at (13.1,.37) {weak task open};
+\draw[->] (0,0)--(14.95,0);
+\draw[sea,very thick] (4.55,-.12)--(4.55,1.52);
+\draw[rust,dashed] (11.55,-.12)--(11.55,1.5);
+\node[anchor=west,smalltype] at (0,1.72) {larger $\delta$};
+\node[tit,sea] at (4.55,1.75) {Quasipolynomial};
+\node[anchor=east,smalltype] at (14.65,1.72) {smaller $\delta$};
+\node[anchor=west] at (0,-.34) {$\delta\asymp 1$};
+\node at (4.55,-.34) {$n^{-1/3}$};
+\node at (8.05,-.34) {$\delta=n^{-\alpha}$};
+\node at (11.55,-.34) {$\log n/n$};
+\node[anchor=east] at (14.65,-.34) {$0$};
+\draw[rust] (4.55,-.64)--(4.55,-.81)--(11.55,-.81)--(11.55,-.64);
+\node[smalltype,text=rust] at (8.05,-1.09) {Polynomial-time coverage of this interval is open.};
+\end{tikzpicture}
+\caption{Guarantees at inverse-polynomial accuracy, shown schematically. In the left region the power promise is $\delta\ge n^{-1/3+\gamma}$; it does not include every sequence just above $n^{-1/3}$. The rightmost scale refers to a different, internal symmetry statistic.}\label{fig:phase}
+\end{figure}
+
+\subsection{Two groups and one detector record}
+\begin{twob}
+For $S=J_a\oplus J_b$, $a+b=n$, the unlabelled law at fixed $U$ is the occupation convolution of two independent ideal laws on the corresponding input columns. If both groups have linear size, this convolution admits $\bpp$ weak simulation on Haar input in the full-matrix model. For $a=b=n/2$ one has $\delta=1/2$.
+\end{twob}
+\begin{proof}
+For formal variables $z_u$, summing \eqref{eq:like} with weights $\prod_i z_{y_i}$ and grouping by $\sigma$ gives the probability generating polynomial
+\begin{equation}\label{eq:pgf}
+ \sum_{\sigma\in\Sn}\prod_{j=1}^n\left(S_{j,\sigma(j)}\sum_{u=1}^m z_u U_{uj}\overline{U_{u,\sigma(j)}}\right).
+\end{equation}
+Only within-block permutations survive. The product of the two generating polynomials is the law of an independent sum. Now $\delta=2ab/n^2$, so Theorem A applies. Section~\ref{sec:band} gives a second explanation in terms of the exact layer energies.
+\end{proof}
+A labelled joint sample projects to an ideal sample from the first group, with no increase in TV error. Its columns form a Haar frame. In contrast the sum map is many-to-one. For a chosen block-diagonal interferometer $V\oplus W$, the output ports themselves identify the two groups; this embeds ideal sampling but is not the Haar model. Neither observation asserts an unconditional separation of complexity classes.
+
+\para{Relation to prior work}Ideal linear optics and the partial-distinguishability probability formula provide the starting point \cite{aa,tichy}. Interference truncation, the role of overlap variation and the combination of distinguishability and losses motivate comparisons with \cite{renema,moylett,hoven}. Here even the diagonal intensity fluctuation at a singleton is centred. The number of retained layers may be much greater than $\log n$; the algorithm reduces the cost of evaluating them. Average-case sampling hardness near the ideal regime (for $O(\log n)$ distinguishable photons) \cite{gooh} addresses a different regime from \eqref{eq:risk}. Loss and thermal-loss models \cite{gojeong,lim,angrisani} change the physical experiment; no photon is removed here. Neither a permanental dominance theorem for ordinary immanants \cite{sra} nor recovery of an unknown Gram matrix by tomography \cite{kotowski} is required. We give the needed integration and counting arguments below.
+
+\section{A masked second moment directly on Haar space}\label{sec:haar}
+Fix a string $y$. Let $I=\{i:t_{y_i}=1\}$ be the singleton positions, $B=[n]\setminus I$ and $b=|B|$. The distinction between a position $i$ and a physical row $y_i$ matters whenever $B\ne\varnothing$. Write $X_i(j,l)=Z_{y_i,j}\overline{Z_{y_i,l}}$, $\Delta(j,l)=\ind_{j=l}$. For any deterministic mask $|\omega(H,a,a')|\le1$, independent of $U$, set
+\begin{equation}\label{eq:mask}
+\begin{split}
+ F_\omega=\frac{1}{n!}\sum_{H\subseteq I}\sum_{a,a'\in\Sn}&\omega(H,a,a')\prod_i S_{a_i a'_i}\prod_{i\in B}X_i(a_i,a'_i)\\
+ &\cdot\prod_{i\in H}(X_i-\Delta)(a_i,a'_i)\prod_{i\in I\setminus H}\Delta(a_i,a'_i).
+\end{split}
+\end{equation}
+Here $F_1=L_y$ by expansion. Let $F_h$ restrict to $|H|=h$ and $F_{\le k}=\sum_{h\le k} F_h$. Repeated rows are never centred. Define $C_y=2^{-n}\prod_u(2t_u)!$ and $A(\delta)=\min(n+1,1/\delta)$, with $1/0=\infty$.
+
+\begin{betaT}[weighted beta integral]\label{lem:mask}
+For all sufficiently large $n$, uniformly in $y,S$ and all masks supported on $|H|\ge k$,
+\begin{equation}\label{eq:masked}
+ \E_U |F_\omega|^2\le C C_y A(\delta)\exp(-c\delta k).
+\end{equation}
+Here $c>0$ is absolute and $C$ can depend on $c_0$. The case $k=0$ includes all masks. For masks instead supported on $d(a'\circ a^{-1})\ge k$, an upper bound is $C C_y(n+1)e^{-c\delta k}$, or $C C_y(n+1)x^{2k}$ in the uniform model.
+\end{betaT}
+
+\subsection{Decay without replacement}
+Let $K(i,j)=1-|S_{ij}|^2$, with average $\delta$ on ordered pairs including the diagonal, and $w_i=n^{-1}\sum_j K(i,j)$. Take $l\le n/32$ successive disjoint pairs from a random ordering of $[n]$. Denote their values by $K_j$. For $0<\kappa\le1$,
+\begin{equation}\label{eq:disjoint}
+ \E\prod_{j=1}^l(1-\kappa K_j)\le(1-\kappa\delta/2)^l+e^{-\delta n/8}.
+\end{equation}
+Indeed, deleting vertices $V$ removes at most $2n\sum_{i\in V}w_i$ from the sum of $K$. Until $\sum_{i\in V}w_i>n\delta/4$, the next conditional mean is at least $\delta/2$ since the diagonal vanishes. Killing a path when this threshold is crossed and iterating conditional expectations gives the first term. The weights are nonnegative, so crossing can be checked on the final set. For nonnegative numbers the mean product on a uniform subset is at most the corresponding power of the arithmetic mean: replacing two numbers by their average preserves their sum and increases their product, and repeated averaging of the extremes tends to equality. Consequently
+\[
+ \E\exp\Big(\sum_{i\in V}w_i\Big)\le\Big(\tfrac1n\sum_i e^{w_i}\Big)^{2l}
+ \le \exp(2l(e-1)\delta).
+\]
+Markov's inequality gives the second term.
+
+A fixed permutation $\rho$ moving $d$ positions contains at least $d/3$ vertex-disjoint directed edges, by alternating around each nontrivial cycle. Retain $\floor{d/32}$ of them, apply $|S_{ij}|\le1-K(i,j)/2$ and use \eqref{eq:disjoint}. For a uniform labelling $a$ this yields
+\begin{equation}\label{eq:lab}
+ \E_a\prod_i|S_{a_i,a_{\rho(i)}}|\le C e^{-c_1\delta d},\qquad c_1=1/128.
+\end{equation}
+The constant absorbs the floor. No independence of edges in a permutation is assumed.
+
+\subsection{Integration with slots that can disappear}
+We derive the unitary integration rule in the normalization needed here; see also \cite{collins}. Let $J$ be an ordered set of $r\le2n$ slots. In a product with one $Z$ and one $\bar Z$ per slot, a row matching $\alpha$ sends each unbarred slot to a barred slot with equal row. A column matching $\beta$ does the same for columns. Sum over both matchings, with coefficient given by the $\alpha^{-1}\beta$ entry of the group-algebra inverse of
+\[
+ \sum_{\pi\in\mathfrak S_J}m^{\#\mathrm{cycles}(\pi)-r}\pi.
+\]
+To see this, Haar averaging $U^{\otimes r}\otimes\bar U^{\otimes r}$ is the orthogonal projection onto invariant tensors, by invariance and inversion symmetry. Identifying tensors with endomorphisms gives the commutant of $U^{\otimes r}$. It is spanned by permutations of the tensor slots: commuting with unitaries implies commuting with every invertible matrix acting in tensor power, by differentiating one-parameter groups, taking complex linear combinations of their generators, exponentiating and using polar decomposition. A diagonal action forces the image of $e_1\otimes\cdots\otimes e_r$ into the span of its permutations. Acting by invertible matrices gives the same coefficients on every independent tuple, hence on all tuples by continuity when $m\ge r$. These permutations are independent by evaluation on that first tensor. Their Gram entries are $m^{\#\mathrm{cycles}(\alpha^{-1}\beta)}$, by tracing a permutation. The projection formula uses the inverse Gram matrix; the $r$ scaled pairs supply $m^r$, as claimed.
+
+With $J_j=\sum_{i\in J,\ i<j}(i\ j)$, the displayed group-algebra element factors as $\prod_{j\in J}^{\nearrow}(1+J_j/m)$: the last index is fixed or inserted into an existing cycle. Invert in reverse order and expand each inverse geometrically. Thus $\beta=\alpha\pi(w)$ for a transposition word $w$ with weakly decreasing larger endpoints, of weight $(-1/m)^{|w|}$. For fixed $z>0$ and large $n$,
+\begin{equation}\label{eq:words}
+ \sum_w(z/m)^{|w|}=\prod_{j=0}^{r-1}(1-zj/m)^{-1}\le\exp(O_z(n^2/m)).
+\end{equation}
+This follows by summing $-\log(1-zj/m)\le 2zj/m$ when $zj/m\le1/2$. Crucially, a word that avoids deleted slots has the same order constraint and weight before and after deletion.
+
+Expand $|F_\omega|^2$ on two copies of $[n]$, interchanging the two permutations and conjugating the mask on the second. A repeated position must be integrated. At each selected singleton choose the random product or the negative delta; an unselected singleton gives just the positive delta. Extend $\alpha$ and the word by identity on omitted slots. For fixed permutations, $\alpha,w$, put
+\[
+ A=\supp\alpha\ \cup\ \{\text{slots appearing at least once in }w\}.
+\]
+Slots in $A$ must be integrated. Outside $A$ the column constraint is exactly the delta. A selected singleton there contributes zero: its isolated integrated term and its omitted negative delta have equal mask, matching constraints and word weight. They cancel even if the word elsewhere returns to the identity. In each copy the only surviving $H$ is therefore the intersection of its singletons with $A$. There is no multiplicity from choosing the active sets. Replacing the slots touched by $w$ by the support of its final permutation would invalidate this cancellation.
+
+\subsection{Crossings and the beta integral}
+For fixed $\beta$, let $q$ count the first-half slots sent to the second half. After division by $(n!)^2$ the two unbarred assignments are independent uniform permutations. The barred ones are forced. They are permutations exactly when the two outgoing sets of $q$ column labels coincide, an event of probability $1/\binom nq$. Given this event the first assignment $a$ is still uniform. Its barred partner is a position permutation of $a$: the $q$ incoming placements are matched to the $q$ outgoing positions by a uniform bijection independent of $a$. The number $X$ of original positions restored in these placements satisfies
+\[
+ \E\binom Xj\le\binom qj/(q)_j=1/j!\quad(0\le j\le q),\qquad
+ \E e^{tX}\le\exp(e^t-1)\quad(t\ge0).
+\]
+Indeed a specified set of $j$ restorations has probability at most $1/(q)_j$. The first copy moves at least $q-X$ positions. Dropping the second Gram product and both mask magnitudes, \eqref{eq:lab} bounds the conditional weight by $C e^{-c_1\delta q}$. Under the moved-point restriction use $d\ge k$ directly; in the uniform case keep both products to obtain $x^{2k}$.
+
+For the layer restriction let $\ell=|w|$. At least $k-2\ell$ selected singletons of the first copy are moved by $\alpha$, necessarily to their sole other row partner in the opposite half. Right multiplication by a transposition changes the crossing count by at most one: it exchanges two source images. Thus $q\ge k-3\ell$. Split the exponential decay into two equal parts; reserve $e^{-c_1\delta k/2}$ and charge $e^{3c_1\delta\ell/2}$ to \eqref{eq:words}. The remaining factor is $z^q$ for $z=e^{-c_1\delta/2}$.
+
+For each word, the row stabilizer has order $\prod_u(2t_u)!$. Partition it into $C_y$ orbits by independently flipping the two copies of each position, acting on the left. In one orbit the image of the first half occupies both slots in $r$ pairs, neither in $r$ others, and just one in every remaining pair. Its weighted sum is
+\begin{equation}\label{eq:beta}
+\begin{split}
+ \sum_{j=0}^{n-2r}\frac{4^r\binom{n-2r}j z^{r+j}}{\binom n{r+j}}
+ &=(n+1)\int_0^1[4zt(1-t)]^r[1-(1-z)t]^{n-2r}\dd t\\
+ &\le C\min(n+1,1/\delta).
+\end{split}
+\end{equation}
+Integration by parts gives $1/\binom nq=(n+1)\int_0^1 t^q(1-t)^{n-q}\dd t$. If $r\le n/4$, discard the first bracket and integrate the second, using $1-z\gtrsim\delta$. Otherwise retain $z^r$ and bound the rest by one. At $z=1$ the bound $n+1$ suffices, in particular when preserving the exact moved-point factor. Multiplication by $C_y$ and summation of the absolute word weights prove Lemma A3$^{+}$. \hfill$\square$
+
+\section{Collisions, truncation and the colouring baseline}\label{sec:cut}
+\subsection{What may safely be discarded}
+Write $a_y=n-\#\{y_i:i\in[n]\}$ for the number of arrivals beyond first arrivals. Then $b\le2a_y$. For $t\ge2$, $\sqrt{(2t)!/2^t}\le2^{t/2}t!$ by the central binomial bound; singleton factors are one. Hence $\sqrt{C_y}\le2^{a_y}\prod_u t_u!$. With $a_y=j$, choose $n-j$ occupied modes and a composition of $n$ into their positive counts. Each has $n!/\prod_u t_u!$ orderings. Therefore
+\begin{equation}\label{eq:collision}
+ \E_\nu[\sqrt{C_y}\,\ind_{a_y=j}]\le\frac{2^j n!}{m^n}\binom m{n-j}\binom{n-1}j
+ \le\frac{(2n^2/m)^j}{j!}.
+\end{equation}
+Apply Minkowski's inequality in $L^2(U)$ before averaging over $y$ and use \eqref{eq:masked}:
+\begin{align}
+ \big\|\E_\nu |L_y-F_{\le k}|\big\|_{2,U}&\le C\sqrt{A(\delta)}\, e^{-c\delta k/2},\label{eq:tail}\\
+ \big\|\E_\nu L_y\ind_{a_y>J}\big\|_{2,U}&\le C\sqrt{n+1}\sum_{j>J}(2/c_0)^j/j! .\label{eq:cut}
+\end{align}
+For the original moved-point truncation in the uniform model, the first bound can instead be taken as $C\sqrt{n+1}\,x^{k+1}$. This does not make that truncation easy to evaluate.
+
+Take $\tau=\eps/100$. Choose $k$ as above and $J=\min(n,\ceil{C_3 L_*/\log(2+L_*)})$ so both norms are at most $\tau$, interpreting the layer tail as zero at $k=n$. Indeed $j!\ge(j/e)^j$ by integrating $\log t$, and the omitted factorial tail is eventually bounded by twice its first term. On the retained region $a_y\le J$,
+\begin{equation}\label{eq:PJ}
+ C_y\le(4J)!=:P_J=\exp(O(L_*))=\poly(n,1/\eps),
+\end{equation}
+since non-singleton counts total at most $2J$. Dropping all collisions would not give these guarantees at $m\asymp n^2$.
+
+For comparison, let $E_t$ denote the signed error in occupation probabilities from layer truncation alone. Summing the pointwise squared errors from \eqref{eq:masked} gives
+\[
+ \E_U\sum_t |E_t|^2\le C A(\delta)e^{-c\delta k}\frac{(n!)^2}{m^{2n}}
+ [z^n](1-2z)^{-m/2}\le C' A(\delta)e^{-c\delta k}\frac{n!}{m^n}.
+\]
+Indeed the one-mode coefficients are $\binom{2t}t/2^t$, and the product coefficient is $\prod_{j=0}^{n-1}(m+2j)/n!$. This calculation also explains why a constant variance assigned indiscriminately to all collision types would be inappropriate.
+
+\subsection{Two injections into a common set}
+Fix a retained proposal. For $H\subseteq I$, $|H|=h$, put $R_0=B\cup H$ and $d=b+h$. The assignments agree off $R_0$, so their remaining images are the same $d$-element column set $T$. There are $(n-d)!$ completions. With
+\[
+ M_i(j,l)=S_{jl}\big(m U_{y_i,j}\overline{U_{y_i,l}}-\ind_{i\in I}\ind_{j=l}\big),
+\]
+the layer is exactly
+\begin{equation}\label{eq:common}
+ F_h=\frac1{(n)_d}\sum_{\substack{H\subseteq I\\|H|=h}}\ \sum_{\substack{T\subseteq[n]\\|T|=d}}
+ \sum_{a,a':R_0\overset{\sim}{\longrightarrow} T}\ \prod_{i\in R_0}M_i(a_i,a'_i).
+\end{equation}
+Interchanging the bijections conjugates the summand, so $F_h$ is real. The empty term is one. A row step from $j$ through $i$ to $l$ has weight $M_i(j,l)$. Every selected column has one incoming and one outgoing step. Thus we are summing directed cycle covers with distinct row and column labels, allowing one-step cycles.
+
+\subsection{A two-colour-space dynamic program}
+The baseline uses colour coding \cite{colour} on both sides. Assign distinct reserved row colours to the $b$ repeated \emph{positions}. Give the singleton positions independent uniform colours from $h$ other colours, disabling them if $h=0$. Independently give columns uniform colours from $d$ column colours. Keep precisely the terms using all colours on each side. Let $Y_h$ include the normalization in \eqref{eq:common}. A term survives with probability
+\[
+ p_h=\frac{h!}{h^h}\frac{d!}{d^d}\ge e^{-h-d},\qquad 0^0=1.
+\]
+Consequently $Y_h/p_h$ is unbiased. Conditional on the colours, $Y_h$ is a single mask in \eqref{eq:mask}, not a sum of estimates for individual permanents.
+
+For clarity the following recurrence specifies how the colour constraint removes subset enumeration over actual labels.
+\begin{enumerate}
+\item For each actual root column $j$, initialize a path of weight one, with empty row-colour set, column-colour set $\{\mathrm{col}(j)\}$ and endpoint $j$. From the current endpoint $l$ append a row $i$ of unused colour, multiplying by $M_i(l,v)$ for the destination $v$.
+\item If $v=j$, add the path to a single-cycle table indexed by its two colour sets, including the last row colour. Otherwise require the colour of $v$ to be unused and greater than the root colour, record it and continue. Closing on a different column of the root colour is forbidden. Paths of equal state are summed.
+\item To assemble a pair of remaining colour sets, choose a table entry contained in them that uses the smallest remaining row colour, multiply by the answer on the two complements, and sum. The empty pair has value one; impossible pairs have value zero. Divide the full answer by $(n)_d$.
+\end{enumerate}
+The least column colour fixes the start of a cycle; the least remaining row colour fixes the order of assembly. Disjoint colour sets imply disjoint actual vertices. These observations give a bijection with retained terms, so no cycle factorial is needed. The two subset indices and their splittings cost $2^{O(d)}\poly(n)$ operations.
+
+For one draw put $Y=\Re\sum_{h\le\min(k,|I|)}Y_h/p_h$. By \eqref{eq:masked}, \eqref{eq:PJ} and Cauchy--Schwarz,
+\[
+ \E_{U,\rm col}Y^2\le V=C(n+1)P_J(k+1)^2\exp(4k+4J).
+\]
+Given $U,y$, take $N=\ceil{V/\tau^2}$ independent draws and average them. The conditional variance divides by $N$; integrating and taking a square root bounds the mean absolute evaluation error by $\tau$. There is no claim of uniform conditional variance. The cost is polynomial times $\exp(O(k))$, since $J=O(L_*)$. The conversion to actual samples is common to all evaluators (Section~\ref{sec:bits}).
+
+\section{Turn markers on relaxed walks}\label{sec:turn}
+The colourful sum pays for every visited vertex. We now pay primarily for vertices at which distinct visits disagree. The first step is to describe a larger sum with a local recurrence; the second is to show that its error is governed by the number of distinct labels lost in a second moment, rather than by the total length of the walks.
+
+\subsection{Rooting and the turn criterion}
+Fix $y,h$ as in \eqref{eq:common} and suppose $d>0$. In the bipartite graph of actual columns and row \emph{positions}, let $\W_d$ consist of families of directed closed alternating walks of total length $d$ row steps, subject to these rules:
+\begin{enumerate}
+\item Every position in $B$ appears exactly once globally. The \emph{free vertices}, namely singleton positions and columns, may recur.
+\item A one-step walk $j\to i\to j$ is allowed. On walks of length at least two there is no immediate return, on either side and also at the closing seam: consecutive columns differ and consecutive row positions differ.
+\item Each walk starts at its least actual column, which occurs only once on that walk. The roots of the family are distinct and the walks are listed by increasing root. A column may occur on another walk with a smaller root.
+\end{enumerate}
+The weight $A_w$ is the product of the $M_i(j,l)$ along the visits. Every injective term of \eqref{eq:common} has exactly one such representation: take its directed cycles and use rule 3. A \emph{turn} $t$ at a free vertex $v$ is the unordered multiset of its two neighbours at that visit. At a column these are position labels, not detector names. Call $v$ a conflict if it has more than one turn in the family.
+
+\begin{lemma}\label{lem:turn}
+A family is injective precisely when it has no conflict.
+\end{lemma}
+\begin{proof}
+Only the reverse implication needs proof. Repeating a vertex of a one-step walk with the same doubled neighbour would require the same one-step walk again, hence the same root. On a longer walk, put two pointers at different visits to a repeated free vertex. Match the same neighbour in their equal unordered turns, going forward or backward as necessary. The two pointers cannot arrive at a single visit: that visit would have the vertex just left on both sides, a forbidden backtrack. The pointers can never reach a position of $B$ in tandem, since there is only one such visit. At every free neighbour equality of turns forces the other neighbour to match as well. Continuing, the two traversals therefore follow the same sequence of labels up to reversal. Within one walk this repeats the root; on different walks their periodic traversals have the same vertex set, hence the same least column. Both conclusions contradict rule 3.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[art]
+\foreach \shift/\head in {0/{One family: two different turns},7.7/{Pairing with the reversed copy}}{
+\begin{scope}[xshift=\shift cm]
+\node[tit] at (3.5,3.65) {\head};
+\coordinate (a) at (1.75,2.8);\coordinate (b) at (1.75,.55);
+\coordinate (c) at (5.25,2.8);\coordinate (d) at (5.25,.55);
+\coordinate (r) at (3.5,1.675);\coordinate (s) at (.35,1.675);\coordinate (t) at (6.65,1.675);
+\ifdim\shift pt=0pt
+\foreach \u/\v in {a/r,r/b,b/s,s/a} \draw[sea,flow] (\u)--(\v);
+\foreach \u/\v in {c/r,r/d,d/t,t/c} \draw[rust,flow] (\u)--(\v);
+\node[smalltype] at (3.5,-.2) {$t_r=\{a,b\}$ or $\{c,d\}$};
+\else
+\draw[ink] (a)--(r)--(b)--(s)--cycle (c)--(r)--(d)--(t)--cycle;
+\foreach \u in {a,b,c,d} \fill[rust] ($(r)!.27!(\u)$) circle (1.55pt);
+\node[smalltype,text=rust] at (3.5,2.85) {$q_r=4$};
+\node[smalltype] at (3.5,-.2) {$2d=8$, $v_f=7$, $D=1$};
+\fi
+\foreach \u in {a,b,c,d} \node[dot] at (\u) {$\u$};
+\foreach \u in {s,t} \node[boxrow] at (\u) {$\u$};
+\node[boxrow,draw=rust,fill=sand] at (r) {$r$};
+\end{scope}}
+\draw[ink!25] (7.35,-.3)--(7.35,3.82);
+\end{tikzpicture}
+\caption{Circles are columns and squares are singleton positions. The visits to $r$ share a vertex multiplier but use different turn signs. At right, match each matrix entry with its conjugate in the other family. Each line carries two opposite traversals. The four highlighted ports account for all excess degree in this example.}\label{fig:walk}
+\end{figure}
+
+\subsection{A bounded Fourier filter}
+Let $Q$ be the least power of two strictly above $2n+2$. Independently at every free vertex sample
+\[
+ H_v=4e^{\ii\theta},\qquad
+ \Pr(\theta=2\pi j/Q)=\frac{1+\tfrac12\cos(2\pi j/Q)+\tfrac18\cos(4\pi j/Q)}{Q},\qquad 0\le j<Q.
+\]
+These probabilities are positive. Summing a geometric progression on the roots of unity shows that the constant coefficient gives total mass one, that $\E H_v=\E H_v^2=1$, and that $\E H_v^j=0$ for $3\le j\le2n$. The extra two frequencies in the choice of $Q$ prevent aliasing. Use independent fair signs $e_v,e_{v,t}$ independent of the multipliers, and put
+\[
+ Y_{v,t}=H_v(1+\ii e_v+e_{v,t}),\qquad B_{v,t}(z)=1+z(Y_{v,t}-1).
+\]
+Both $H_v$ and $e_v$ are shared across turns; identical turns also reuse $e_{v,t}$. For $B$ positions use the constant one. The products below are ordinary complex products, not Hermitian inner products. In particular the common imaginary sign contributes $-1$ in the second moment:
+\begin{equation*}\tag{T1}\label{T1}
+ \E Y_{v,t}=1,\qquad \E Y_{v,t}Y_{v,t'}=\ind_{t=t'},\qquad
+ \E\prod_{a=1}^q Y_{v,t_a}=0\quad(3\le q\le2n).
+\end{equation*}
+Let $P_w$ multiply the $B_{v,t}(z)$ at all free visits, and $p_w=\E_{\rm mark}P_w$. At a vertex with $q$ visits and turn multiplicities $q_t$, expansion of $1-z+zY$ gives its factor in $p_w$:
+\begin{equation*}\tag{T2}\label{T2}
+ (1-z)^q+qz(1-z)^{q-1}+\Big(\sum_t\binom{q_t}2\Big)z^2(1-z)^{q-2},
+\end{equation*}
+omitting zero terms. One visit or two identical turns give the constant one; two different turns (Figure~\ref{fig:walk}) give $1-z^2$. At $z=1$ all $q\ge3$ vanish. Thus $p_w(1)$ is the injectivity indicator by Lemma~\ref{lem:turn}. With $\T_R P=\sum_{j=0}^R[z^j]P$ define
+\begin{equation*}\tag{T3}\label{T3}
+ F_h=\frac1{(n)_d}\sum_{w\in\W_d} A_w p_w(1),\qquad
+ Z_{h,R}=\frac1{(n)_d}\sum_{w\in\W_d} A_w\,\T_R P_w.
+\end{equation*}
+This is one draw, generally biased after truncation. For $R\ge2d$ it is unbiased. We will control the bias of small $R$ without bounding every walk's truncation error separately.
+
+\subsection{Evaluating the truncated polynomial}
+Use coefficients in $\C[z]/(z^{R+1})$, recording a step count through $d$ and a subset of $B$. When multiplying entries, add step counts, take unions, and set the product to zero on overlapping subsets or a count above $d$. Addition sums entries at the same state. For each actual column $j$ make a table $C_j$ of single walks rooted there:
+\begin{enumerate}
+\item Insert every one-step walk with $M_i(j,j)$, the row factor for $\{j,j\}$ and the root factor for $\{i,i\}$. For longer walks start with $j\to i\to l$, $l>j$, multiplying by $M_i(j,l)$ and the row factor for $\{j,l\}$, postponing the root factor. Initialize the subset to $\{i\}$ if $i\in B$ and $\varnothing$ otherwise (using row factor $1$ for $i\in B$).
+\item A partial state remembers the first row, latest row, actual column $l$, count and subset. Choose a next row $i'$ different from the latest row. Insert the factor for the turn at $l$, then $M_{i'}(l,l')$ and its row factor, requiring $l'\ne l$. Mark the new position if in $B$, always rejecting reuse.
+\item If $l'>j$, continue. If $l'=j$, the last row must differ from the first; insert the root turn and seal the walk without extending it. Reject $l'<j$. Sum all sealed entries in $C_j$ by count and subset.
+\end{enumerate}
+Extract the count $d$, subset $B$ in $\prod_{j=1}^n(1+C_j)$, sum the retained coefficients and divide by $(n)_d$. Each transition accounts for exactly one row step; each turn is inserted once, including the postponed root. The product chooses a set of roots, not disjoint sets of free vertices. These facts prove the recurrence by decomposition at the first step and at the least selected root. Its cost per draw is $2^{O(b)}\poly(n,R)$; all vertex and turn randomness uses $O(n^3)$ signs and $O(n)$ multipliers. No set of visited free vertices is stored.
+
+\section{The paired-walk count}\label{sec:pair}
+We temporarily replace each distinct physical row and input column entry of $Z$ by an independent standard complex Gaussian $G$ with density $\pi^{-1}e^{-|z|^2}$. Repeated positions still refer to the same row. All results of this section are Gaussian. A separate change of measure will transfer an absolute error, not the second moment itself.
+
+\subsection{Ports, leaves and excess degree}
+In $A_w\overline{A_{w'}}$, reverse the second family so that column-to-row half-steps carry $G$ and row-to-column half-steps carry $\bar G$. For a single entry, polar integration gives $\E G^a\bar G^b=\ind_{a=b}a!$. Independence therefore counts bijections of positive to negative half-steps carrying the same matrix entry. This is the complex Wick rule. A singleton loop contributes $|G|^2-1$, which forbids pairing its two half-steps to each other: expand over subsets of forced internal pairings with signs $(-1)^{|\text{subset}|}$. This inclusion--exclusion is exact even when several loops use one entry. A loop in $B$ has no such exclusion. Gram factors have modulus at most one.
+
+Make one undirected edge per matched pair, retaining parallel edges. Its two traversals are oppositely directed. Vertices are actual columns and physical rows. Merge the occurrences of each repeated detector into one \emph{special} row, but keep the original position on each visit. There are $2d$ edges. At a vertex $v$ the degree $q_v$ equals the number of visits across both families: each edge gives one incoming traversal at that end and each visit has exactly one incoming traversal. A port is an incident edge end. The rule sending the incoming port at a visit to its outgoing port is a permutation. Pairing the ports into edges and specifying these permutations decomposes the directed traversals uniquely into closed walks.
+
+Let $v_f$ count distinct free vertices and set $D=2d-v_f$. Special degrees sum to $2b$. A degree-one free vertex must be a column adjacent to a special row. Indeed it must return on the very same edge, impossible on a singleton row or at a column next to a singleton: a longer walk would backtrack and a singleton loop would be internally paired. Distinct $B$ positions on the same physical row or a $B$ loop permit this return. Write $l$ for the number of free leaves and $g=2b-l\ge0$. Summing degrees, $4d=2b+2v_f-l+\sum_{q_v\ge3,\,v\ {\rm free}}(q_v-2)$, so
+\begin{equation*}\tag{T4}\label{T4}
+ 2D=g+\sum_{v\ {\rm free},\ q_v\ge3}(q_v-2).
+\end{equation*}
+In particular $D\ge0$. If $s$ free vertices have degree at least three, then $s\le2D-g$ and their degree sum is $2s+2D-g\le6D-3g$.
+
+A free degree-two vertex not next to a special row must exchange its ports. A fixed port would be the same forbidden internal return. The two visits thus have identical unordered turns, even for parallel edges. If in different families, each family visits it only once. Either way its factor after taking the marker mean of \emph{each family separately} is constant by \eqref{T2}. At most $g$ degree-two vertices are adjacent to special rows and their turns might differ in position labels. Leaves have only one visit. With $\|P\|_{\rm coef}=\sum_j|[z^j]P|$, every contributing pairing satisfies
+\begin{equation*}\tag{T5}\label{T5}
+ \deg p_w+\deg p_{w'}\le(6D-3g)+2g\le6D,\qquad
+ \|p_w\|_{\rm coef}\|p_{w'}\|_{\rm coef}\le C^D.
+\end{equation*}
+Indeed $|Y|\le12$, so each remaining visit costs at most $1+|Y-1|\le14$ in coefficient norm. This argument concerns $p_w$, not the degree of the random $P_w$. A squared random estimate uses shared markers and will be bounded differently.
+
+\subsection{Counting with numbered ports}
+Let $\mathcal N_D$ count ordered pairs of admissible families and concrete Wick matchings of deficit $D$, at fixed $y,d$, before multiplying in the Gram factors or markers. We claim that for an absolute constant $C$,
+\begin{equation*}\tag{T6}\label{T6}
+ \frac{\mathcal N_D}{(n)_d^2}\le
+ \exp\{C[d^2/n+b\log(b+1)]\}
+ \begin{cases}
+ 1,&D=0,\\[2pt]
+ \big(Cd^3/(nD^2)\big)^D,&D\ge1.
+ \end{cases}
+\end{equation*}
+We detail the count because an exponential cost per ordinary cycle or per degree-two vertex would lose the polynomial regime.
+
+\para{Pure degree-two components}A connected component of free degree-two vertices is a cycle with $j$ columns and $j$ rows, allowing $j=1$ for a double edge. All transitions exchange ports. It supports two oppositely directed walks with the same root, necessarily one in each family. The first directed walk determines the second and the matching. For $j=1$ the two centred loops have to pair crosswise: the first positive half-step must pair with the second negative one and conversely. There is \emph{no factor of two}. For $j>1$ each matrix edge is distinct. The first walk has at most $n^{2j}/j$ possibilities, since two lists of injective labels modulo simultaneous cyclic rotation already encode its direction. For $a_j$ components of size $j$ count disjoint ordered lists and divide by $a_j!$ before bounding the label choices. Once the other components are given the remaining half-length $u$ is fixed. Apart from $n^{2u}$ the entire cost is at most
+\[
+ \sum_{\sum j a_j=u}\prod_j\frac{1}{j^{a_j}a_j!}
+ =[z^u]\exp\Big(\sum_{j\ge1}z^j/j\Big)=[z^u](1-z)^{-1}=1.
+\]
+There is no extra summation over $u$.
+
+\para{Special rows and leaves}Pre-number the $2b$ special ports, grouped by physical row in a fixed order. Choose the ports leading to leaves, the special transition permutations, and an assignment of the incoming visits to the two copies of the $B$ positions. The corresponding bounds are $2^{2b},(2b)!,(2b)!$; enforcing row and family compatibility only reduces the count. Each leaf column costs one free label. A degree-two column with identity transition must have \emph{both} ports adjacent to special rows, otherwise a singleton return is forced. After the paths below have been specified there are at most $g/2$ such candidate columns and one bit suffices at each. Allow a family bit for each walk visiting a special row, at most $2b$ walks. The combined special allowance, excluding free labels, is
+\begin{equation}\label{eq:special}
+ 2^{2b}\big((2b)!\big)^2\,2^{g/2}\,2^{2b}.
+\end{equation}
+The remaining walks that turn back at an exceptional degree-two column can be charged to the $g$ remaining ports: each such return uses a different incoming port. This costs at most $2^g$, absorbed in $2^{O(D)}$ by \eqref{T4}.
+
+\para{Branch vertices and compressed paths}Remove the leaf edges and the pure components. Compress maximal chains of free degree-two vertices into paths between ports at high-degree free vertices or the remaining special ports. Allow empty interiors, parallel paths and a path ending at its starting vertex through a different port. The number of paths is
+\[
+ P=\tfrac12(2s+2D-g+g)=D+s\le3D.
+\]
+Choose the $s$ high-degree labels from the two tagged pools in at most $(2n)^s/s!$ ways. In label order their degrees form a composition of a number at most $6D$, with at most $2^{O(D)}$ possibilities. Temporarily number the $q_v$ ports at each such vertex. Pair all $2P$ end ports into paths in $(2P-1)!!$ ways. Order ports by vertex type, label and local number. Read each path \emph{from its smaller endpoint port}, sorting paths by these smaller ports. This convention also fixes the direction of a compressed self-loop. A list of positive lengths with sum at most $2d$ has $\binom{2d}{P}$ possibilities, by its increasing partial sums. Every interior vertex then has a determined bipartite side and at most $n$ labels. Inconsistent parities or label repetitions can be discarded.
+
+\para{Why the port factorials cancel}There are at most $\prod_v q_v!$ high-degree transition choices. Conversely every legal paired object admits exactly $\prod_v q_v!$ ways of assigning numbers to the incoming half-step occurrences at those vertices, over the same set of high-degree vertices. These numberings really are distinct encodings. Traverse each directed edge to its endpoint and follow the transition there. This recovers closed directed walks. Supply one family bit per walk outside the pure components, restore position labels, reverse the second family, start each walk at its unique minimum and sort by roots. Each incoming occurrence is now addressed by family, root and offset, so its assigned port number can be read back, even on parallel edges. No graph automorphism identifies two such numbered objects. Thus one may bound the number of numbered encodings and divide by the local factorials for each fixed degree list. Besides the walks charged in \eqref{eq:special} and the exceptional returns, all non-pure walks must visit a high-degree vertex: following exchange transitions alone traverses a path to an endpoint. Their bits cost at most $2^{6D}$. Invalid encodings cause no difficulty for this upper bound.
+
+Equivalently, numbering \emph{all} $2d$ Wick edges gives row and column transition permutations $\alpha,\beta$. Edge numbers on departures from columns evolve by $\beta\alpha$. Labels are constant along each corresponding transition cycle, but different cycles can carry the same label. After checking the faces, their family assignments and roots, the global numbering multiplicity is $(2d)!$ because the positive half-steps are distinguishable. This description gives an independent finite check in Section~\ref{sec:checks}.
+
+\para{Combining the factors}All free labels together contribute at most $n^{2d-D}$ apart from the factor $2^s/s!$ already noted. At $D=0$ we have $g=s=P=0$; only pure cycles and special stars remain. For $D\ge1$, besides $C^{O(D)}$ and \eqref{eq:special}, the residual factor is at most
+\[
+ \frac{(2P-1)!!\binom{2d}{P}}{s!}
+ \le\frac{(C d)^{D+s}}{s!}
+ \le\left(\frac{C' d^3}{D^2}\right)^D.
+\]
+For the first inequality use $(2P-1)!!/P!=2^{-P}\binom{2P}P$. For the second, $s\le2D$, $D\le2d$ imply $d^s/s!\le4^{2D}d^{2D}/(2D)!$ by filling the missing factors one at a time. The choices of $s,g$ cost at most $C^{O(D)}$. Finally $n^{2d}/(n)_d^2\le e^{O(d^2/n)}$: expand $-\log(1-j/n)$ for $d\le n/2$ and use $n^n/n!\le e^n$ otherwise. This proves \eqref{T6}. \hfill$\square$
+
+\section{Evaluation error and the change of measure}\label{sec:transfer}
+\subsection{Bias and random fluctuation have different bounds}
+Let $\lambda_d=\sqrt{d^3/n}$, $K_d=\exp(C[d^2/n+b\log(b+1)])$ and $\bar Z_{h,R}=\E_{\rm mark}Z_{h,R}$. In the Gaussian square of $\bar Z_{h,R}-F_h$, each paired term contains two truncation differences of \emph{mean} polynomials. By \eqref{T5} they vanish if $6D\le R$; in all other cases the product has modulus at most $C^D$. Applying \eqref{T6} gives
+\begin{equation*}\tag{T7}\label{T7}
+ \E_G|\bar Z_{h,R}-F_h|^2\le K_d\sum_{D>R/6}\left(\frac{C\lambda_d^2}{D^2}\right)^D.
+\end{equation*}
+At $R\ge 2d$ the bias vanishes identically. The square of a random draw is different. For every fixed marker realization, with $R_d=\min(R,2d)$,
+\[
+ |\T_R P_w|\le\sum_{j=0}^{R_d}\binom{2d}j13^j
+ \le\exp\!\left[O\!\left(R_d\log\frac{2ed}{R_d}\right)\right].
+\]
+The bound is one for $R_d=0$; otherwise use $\binom{2d}j\le(2ed/j)^j$ and monotonicity of the resulting upper bound. Apply \eqref{T6} before averaging over the shared markers. With the zeroth term interpreted as one,
+$\sum_{D\ge0}(a/D)^{2D}\le\sum_{D\ge0}a^{2D}/(D!)^2\le e^{2a}$ for $a\ge0$. Hence
+\begin{equation*}\tag{T8}\label{T8}
+ \E_{G,{\rm mark}}|Z_{h,R}|^2\le K_d\exp\!\left[O\!\left(\lambda_d+R_d\log\frac{2ed}{R_d}\right)\right].
+\end{equation*}
+This estimate remains valid for $d\gg n^{1/3}$ because the factor $D^{-2D}$ was retained in the count.
+
+\para{Degree and repetition budgets}Use \eqref{eq:budget} and $R=\min(2d_*,6s_*)$. Since $b\le2J$, $b\log(b+1)=O(L_*)$, and $d^2/n\le\lambda_d\le\Lambda$. If full degree was not chosen, $s=s_*$ is at least $C_2\Lambda$. For any fixed $C',A>0$ we can ensure
+\begin{equation}\label{eq:choose}
+ s\log\big(s/(C'\Lambda)\big)\ge A(L_*+\Lambda)
+\end{equation}
+by increasing $C_2$. For $L_*/\Lambda$ in a bounded interval use the first term in \eqref{eq:budget}; for $v=L_*/\Lambda$ large use $\log(v/\log(2+v))\ge\tfrac12\log(2+v)$. For $D\ge s$, replace $D$ in the base of \eqref{T7} by $s$. The resulting geometric tail has ratio at most $1/2$ and first term at most $\exp[-2A(L_*+\Lambda)]$ for appropriate $C'$. Thus the norm of each bias can be made $\le c'\tau/(n+1)$ with any prescribed $c'>0$.
+
+The right side of \eqref{T8} is bounded uniformly by
+\[
+ V_*=\exp\{C_4[L_*+s_*\log(e d_*/s_*)]\}.
+\]
+Indeed $\Lambda\le d_*$ and $s_*\ge\Lambda$, and the function $r\log(2ed_*/r)$ increases through $2d_*$. Take $N_*=\ceil{C_5(n+1)^2 V_*/\tau^2}$ independent repetitions of the sum of the retained layers and average their real parts. For fixed Gaussian entries first divide the conditional variance of each layer by $N_*$. Then integrate. For layer errors $E_h$, the pointwise inequality $|\sum_h E_h|\le\sum_h |E_h|$ and Minkowski give
+\[
+ \Big\|\Re\sum_h E_h\Big\|_{2,G,{\rm mark}}
+ \le\sum_h\|E_h\|_{2,G,{\rm mark}}
+ \le c'\tau+(n+1)\sqrt{V_*/N_*}.
+\]
+No independence between layers is needed. With $C_5$ large this is at most $2c'\tau$.
+
+\subsection{A Gaussian block and a Haar block}
+For later use we prove upper and lower controls on the change of measure, including the concentration estimate. For the given $y$, pad its distinct physical rows to $n$ different rows. Repeated positions will still point to the same original row. With $G$ an $n\times n$ standard complex Gaussian matrix, $X=G^*G$, the law of the corresponding scaled Haar block has density relative to $G$ given by
+\begin{equation}\label{eq:density}
+ f(G)=\left(\prod_{j=1}^n\frac{(m-j)!}{(m-n-j)!\,m^n}\right)
+ e^{\tr X}\det(I-X/m)^{m-2n}\ind_{X<mI}.
+\end{equation}
+Here and below $m\ge4n$ unless discussing bounded exceptions. To derive the formula, reveal unscaled Haar columns successively. At step $j$ the next column is uniform on the unit sphere of a complex space of dimension $q=m-j+1$. A uniform vector is a normalized vector of independent complex Gaussians by rotation invariance. The squared coordinate lengths before normalization are independent exponentials; summing $k$ gives the density $s^{k-1}e^{-s}/(k-1)!$ by convolution. Hence the squared norm of the first $n$ coordinates after normalization has density proportional to $u^{n-1}(1-u)^{q-n-1}$ by a change to ratio and sum. The angular part is uniform. Equivalently the vector density in $\C^n$ is $(q-1)!(1-\|z\|^2)_+^{q-n-1}/[\pi^n(q-n-1)!]$, normalized by radial integration.
+
+If the previous columns have top block $A$, the projection from their orthogonal complement onto these coordinates has shape matrix $P=I-AA^*$, by projecting the identity minus the previous column projector. Unitary invariance thus replaces $\|z\|^2$ by $z^*P^{-1}z$ and divides the density by $\det P$ (the real Jacobian of $P^{1/2}$). The identity $\det(P-zz^*)=\det P(1-z^*P^{-1}z)$ telescopes the product. Scaling by $\sqrt m$ and dividing by the Gaussian density proves \eqref{eq:density}.
+
+\begin{lemma}[Gaussian exponential moment]\label{lem:gauss}
+For independent real Gaussian coordinates of variance $\sigma^2$ and an $L$-Lipschitz real function $F$ in Euclidean distance,
+\[
+ \E e^{t(F-\E F)}\le e^{\sigma^2 L^2 t^2/2}.
+\]
+Also $\Var F\le\sigma^2\E\|\nabla F\|^2$ for smooth functions of bounded gradient.
+\end{lemma}
+\begin{proof}
+For independent centred copies $X,Y$ put $X_u=uX+\sqrt{1-u^2}Y$. Differentiate $\E F(X)H(X_u)$ on $(0,1)$, and integrate by parts in $X,Y$ using $\E X_i h(X)=\sigma^2\E\partial_i h(X)$. The terms with second derivatives of $H$ cancel, giving
+\[
+ \operatorname{Cov}(F,H)=\sigma^2\int_0^1\E\langle\nabla F(X),\nabla H(X_u)\rangle\dd u.
+\]
+Taking $H=F$ gives the variance bound by Cauchy--Schwarz. For $H=e^{tF}$, $t\ge0$, the right side is at most $\sigma^2 tL^2\E e^{tF}$. This bounds the derivative of the centred log moment generating function; integrate from zero. Apply the result to $-F$ for negative $t$. Smoothing a Lipschitz function by convolution with smooth probability densities supported on shrinking balls preserves the Lipschitz bound and converges uniformly. The at-most-linear growth of $F$ makes all these exponential integrals finite and justifies the limit and the integrations by parts.
+\end{proof}
+
+\begin{lemma}[transfer in both directions]\label{lem:transfer}
+For fixed $c_0$ and large $n$,
+\begin{equation*}\tag{T9}\label{T9}
+ \E_G f^2\le C_{c_0}.
+\end{equation*}
+For any fixed $A>0$, outside a Gaussian event of probability at most $n^{-A}$ one has $f\ge\exp[-C_{A,c_0}(1+\sqrt{\log n})]$. For any fixed exceptional probability $\zeta>0$ the lower bound can instead be a positive constant depending only on $\zeta,c_0$.
+\end{lemma}
+\begin{proof}
+The logarithm of the factorial prefactor is at most zero. For each eigenvalue $t$ of $X$ the function $t+(m-2n)\log(1-t/m)$ is maximized at $2n$, with value $O(n^2/m)$. Thus $f^2\le e^{C n/c_0}$ globally. For any fixed $A_0$ choose a constant $C_0$ so the ball $\mathcal B=\{\|G\|_{\op}\le C_0\sqrt n\}$ has complement of probability at most $e^{-A_0 n}$. Indeed a maximal $1/4$-separated set on the unit sphere of $\C^n$ is a net of at most $9^{2n}$ points by comparing volumes of disjoint radius-$1/8$ balls. Approximating both unit vectors in a norm-attaining bilinear form loses at most half the norm, and each fixed form has tail $\Pr(|u^*Gv|>r)=e^{-r^2}$. Take $A_0$ large enough to absorb the global bound.
+
+Inside $\mathcal B$ expand \eqref{eq:density}. The constant term is $\sum_{j=1}^n\sum_{a=0}^{n-1}\log(1-(j+a)/m)=-n^3/m+O(n^4/m^2)$. The determinant expansion through second order gives
+\begin{equation}\label{eq:trace}
+ \log f=F(G)+O_{C_0,c_0}(1),\qquad
+ F(G)=-\frac{n^3}m+\frac{2n}m\tr X-\frac1{2m}\tr X^2.
+\end{equation}
+Indeed each eigenvalue is $O(n)$ there and the aggregate remainder is $O_{C_0}(n^4/m^2)$. The Gaussian mean of $F$ is zero: $\E\tr X=n^2$ and $\E\tr X^2=2n^3$ by the two Wick matches. The real Frobenius gradient has norm at most $(4n\|G\|_\Fro+2\|GX\|_\Fro)/m=O_{C_0}(n^2/m)$ on this convex ball. Denote the Lipschitz bound by $L$. Extend by $\widetilde F(G)=\inf_{H\in\mathcal B}(F(H)+L\|G-H\|_\Fro)$. This agrees on the ball, is globally $L$-Lipschitz and has mean $o(1)$: both second moments are polynomial by Gaussian moments and linear growth of the extension, and the exceptional set is exponentially small.
+
+The real coordinates have variance $1/2$. Lemma~\ref{lem:gauss} explicitly gives $\E e^{2(\widetilde F-\E\widetilde F)}\le e^{L^2}$. With \eqref{eq:trace} and the complement bound this proves \eqref{T9}. Applying Markov's inequality to the same exponential estimate with optimized negative parameter gives $\Pr(\widetilde F-\E\widetilde F<-r)\le e^{-r^2/L^2}$ for $L>0$. Choosing $r$ of order $\sqrt{\log n}$ or a sufficiently large constant proves the two lower bounds.
+\end{proof}
+
+For the real evaluation error $E$ at any retained proposal, independently of the padding,
+\begin{equation}\label{eq:transfer}
+ \E_{U,{\rm mark}}|E|=\E_{G,{\rm mark}}f|E|\le C_{c_0}^{1/2}\|E\|_{2,G,{\rm mark}}\le\tau
+\end{equation}
+by choosing $c'$ small enough. We transfer a first absolute moment once. We neither transfer \eqref{T8} as a Haar second moment nor suppose that the Gaussian block approaches the Haar block in TV.
+
+\subsection{A deterministic conflict sieve}\label{sec:sieve}
+This route needs the unmarked recurrence, the port argument and \eqref{T9}, but neither the Fourier distribution nor \eqref{T8}. For a family write $c(w)$ for its number of conflicting free vertices. By Lemma~\ref{lem:turn} injectivity is $\ind_{c(w)=0}$. In a contributing Wick diagram, only high-degree vertices and degree-two vertices adjacent to special rows can be conflicts. Thus
+\[
+ \max\{c(w),c(w')\}\le s+g\le2D.
+\]
+Replace the injectivity indicator by $g_u(w)=\sum_{i=0}^u(-1)^i\binom{c(w)}i$ and denote the resulting normalized sum by $F^{\rm det}_{h,u}$. The weight is exact for $c(w)\le u$ and otherwise has modulus at most $2^{2D}$. Squaring the error and applying \eqref{T6} gives
+\begin{equation*}\tag{T10}\label{T10}
+ \E_G|F^{\rm det}_{h,u}-F_h|^2\le K_d\sum_{D>u/2}\left(\frac{C\lambda_d^2}{D^2}\right)^D.
+\end{equation*}
+Choose $u=\min(2d,2s_*)$. At full order it is exact. Otherwise \eqref{eq:choose} controls the tail; sum the layer norms and apply \eqref{eq:transfer} without markers.
+
+To compute this sum, enumerate sets of at most $u$ designated free vertices and require a conflict at each. At a designated $v$ let $\mathcal A_v$ be all unordered pairs with repetition of potential neighbours, $a=|\mathcal A_v|\le n(n+1)/2$. Let $J_t$ require that every visit uses turn $t$, and $J_\varnothing$ forbid visiting $v$. Then
+\[
+ \ind_{v\ \mathrm{is\ a\ conflict}}=1-\sum_{t\in\mathcal A_v}J_t+(a-1)J_\varnothing.
+\]
+If $v$ is never visited all $J_t$ are true, explaining the last term. For one turn only one $J_t$ is true; for several none is. Expand the product of these identities, using the sign $(-1)^i$ on each designated set of size $i$. Every term is now computed by the scalar recurrence in Section~\ref{sec:turn} with local visit permissions. Each family occurs with exactly the desired binomial multiplicities. The cost is $2^{O(b)}n^{O(u+1)}$, with integer combination weights of $O((u+1)\log(n+1))$ bits. The evaluator is deterministic given a proposal; sampling still uses coins.
+
+For a direct power-law check suppose $d_*\le n^{1/3-\beta}$ and $\eps=n^{-a_0}$. Then $K_d\le n^{C_6}$ and $C\lambda_d^2\le n^{-2\beta}$ eventually. A constant integer $u_0$ with $2\beta(u_0+1)>C_6+2a_0+4$ suffices: take $u=\min(2d,2u_0)$. In the nonexact case \eqref{T10} is at most $2n^{C_6-2\beta(u_0+1)}$. Even after a square root, the density constant and $n+1$ layers this is $o(\eps)$ in absolute error. The two evaluators share the count \eqref{T6}; they are not independent proofs of that count.
+
+\section{From signed estimates to a finite sampler}\label{sec:bits}
+\subsection{Clipping and a bounded rejection loop}
+The signed estimators are not candidate distributions. For example, take $n=m=3$, $U=(3I-2J)/3$ and $x=4/5$. For the output with one photon per port the moved-point truncation at two has numerator $125\cdot177-5\cdot16\cdot360<0$ over $(5\cdot9)^3$, by \eqref{eq:pgf}. All nonidentity moved layers sum to zero by column orthogonality, so replacing only negative entries by zero would give mass greater than one.
+
+For any of the three evaluators let $\widehat F$ estimate $F_{\le k}$ on the retained proposals with mean absolute error at most $\tau$ over $U$ and its coins. Take
+\[
+ M=\left\lceil\max\{1,C(n+1)P_J/\tau\}\right\rceil,\qquad
+ W=\ind_{a_y\le J}\min(M,\max(0,\widehat F)).
+\]
+For discarded proposals no evaluation is performed. By \eqref{eq:masked} applied to $L_y$ the mean clipping loss of the true likelihood on the retained region is bounded by $\E_{U,\nu}\ind_{a_y\le J}L_y^2/M\le\tau$. Projection onto $[0,M]$ is 1-Lipschitz. The layer tail, discarded proposals, evaluation and clipping therefore give
+\[
+ \Delta_U=\E_{\nu,\rm coins}|W-L_y|,\qquad \E_U\Delta_U\le4\tau.
+\]
+An additional uniform $\tau$ of value-rounding error will raise this bound to at most $5\tau$.
+
+\begin{enumerate}
+\item For at most $T=\ceil{2M\log(1/\tau)}$ trials propose $y\sim\nu$, drawing fresh estimator coins on every trial. Accept with probability $W/M$.
+\item On the first acceptance return the occupation vector. If all trials fail, return a fixed legal vector, for example all photons at port one.
+\end{enumerate}
+For fixed $U$ write $w_y=\E_{\rm coins}W$, $Z_U=\E_\nu w_y$. Conditional on success, for $Z_U>0$ the density is $w_y/Z_U$, not an expectation of randomly normalized densities. Since $|Z_U-1|\le\Delta_U$,
+\[
+ \tfrac12\E_\nu|w_y/Z_U-L_y|\le\tfrac12(|1-Z_U|+\Delta_U)\le\Delta_U.
+\]
+If $\Delta_U<1/2$, the failure probability is at most $\exp[-T/(2M)]\le\tau$; otherwise $1\le2\Delta_U$ covers even $Z_U=0$. Thus the mean TV is at most $2\E_U\Delta_U+\tau$, before any random-bit failures. This argument puts a worst-case time limit on the sampler without presuming that every interferometer is typical.
+
+\subsection{Precision, denominators and coins}
+We give explicit orders of bit budgets, since the scales of the walk weights and the number of marker draws differ. Use a common working precision
+\begin{equation}\label{eq:precision}
+ p=\ceil{C_7[n\log(enm)+\log(1/\tau)]}
+\end{equation}
+with sufficiently large constant. Supply real and imaginary parts of entries within $2^{-p}$ and round each computed edge and marker coefficient to a common mesh $2^{-p}$, using guard bits for intermediate products. There is no need to compute $\sqrt m$ in a row step. Moduli of the edges are $O(m)$ and their errors are $O(m2^{-p})$ by direct multiplication. The marker values have bounded magnitude.
+
+\para{Rounding a value}The number of step strings and their partitions into walks is at most $2^{O(n\log(n+1))}$, by writing at most $n$ row and column labels and the cut positions. Per string the sum of absolute marker coefficients costs at most $14^{2n}$, with a harmless larger constant after rounding. For the sieve, the total absolute combination weight is $n^{O(u+1)}$ with $u\le2n$. The baseline uses at most $2^n(n!)^2$ terms before normalization and $p_h^{-1}\le e^{2n}$. Telescoping the product differences over at most $3n$ factors bounds every unaveraged value error by $2^{-p}\exp[O(n\log(enm))]$. This covers the sum over layers as well. Thus rounding $Z_{h,R}$ to evaluate the average costs at most $\tau$ in total after increasing $C_7$; it is \emph{not} multiplied by $N_*$, since errors in an arithmetic mean are averaged.
+
+\para{Integer arithmetic}A product of $d$ rounded edges is stored by Gaussian integer numerators with implicit denominator $2^{pd}$. In the colouring recurrence a path with $r$ used row colours has $r$ edge factors; a closing step is included in the new count. Combining disjoint cycles adds exponents. In the marker recurrence one may pad each constant turn factor to denominator $2^p$ as well. Record the actual number of factors on an open path, increasing it for the root turn only on closure. A complete walk of length $a$ then has denominator $2^{3pa}$. Truncated polynomial products and subset assembly use exact integers. The deterministic conflict sieve has only zero-one local permissions, so its dynamic program needs just $2^{pd}$, not the marker denominator. Apply $(n)_d^{-1}$, any colour correction and repetition averages separately. The preceding magnitude bounds, $\log N_*=O(n+L_*)$ and the polynomially many layer denominators show that bit lengths stay polynomial. Summing repetitions never requires multiplying their denominators together.
+
+\para{Sampling a law}For a uniform choice from a finite set of size $q$ draw $\ceil{\log_2 q}$ bits and reject integers outside the range. Abort to the fallback after $p$ attempts; the probability per call is at most $2^{-p}$. Compare a $p$-bit integer to $\floor{2^pW/M}$ to implement acceptance within $2^{-p}$, including certain acceptance. For the Fourier variable, compute the trigonometric table to $p+O(\log n)$ bits. For instance $\pi/4=4\arctan(1/5)-\arctan(1/239)$ by the tangent addition rule and the range of the angles. The two alternating power series converge geometrically; on $[0,2\pi]$ the sine and cosine Taylor remainders are bounded by the next factorial denominator times the corresponding power of $2\pi$. Rational arithmetic therefore suffices in polynomial time. Round the cumulative probabilities monotonically to dyadics with exact endpoints. Errors of $O(2^{-p})$ in each cumulative ordinate give TV $O(Q2^{-p})$ per draw.
+
+In contrast to value rounding, the coupling error of sampling $H_v$ \emph{does} carry a factor $N_*$. Couple each required discrete draw to the ideal one, conditionally on all previous agreements. A union bound over $T(1+N+N_*)\poly(n)$ calls, including proposals and the final comparisons, costs at most $\tau$ by \eqref{eq:precision}; unused evaluators may be omitted. This raises the total mean TV to at most $12\tau\le\eps$. Integer cutoffs and exponential budgets can be rounded upwards with constant slack, using dyadic bounds on logarithms and fixed computable lower promises instead of exact spectral comparisons.
+
+Finally, for bounded $n$ outside the asymptotic estimates and $m\ge4n$, the finite word sums in \eqref{eq:words} at the required $z$ and the global density bound remain bounded by constants depending on the finite range. One may retain all layers and all collision types and use the colouring algorithm. If $m<4n$ and $m\ge c_0n^2$, both dimensions are bounded; enumeration with dyadic rounding and normalization is sufficient. Thus no infinite exceptional family is hidden in the bit model. Since $2^{O(J)}$, $M$ and $T$ are polynomial in $n,1/\eps$, the colouring budget proves Theorem A, the repetition budget proves \eqref{eq:runtime}, and \eqref{T10} gives the deterministic alternative. \hfill$\square$
+
+\section{Layer energies and a phase-band obstruction}\label{sec:band}
+\subsection{Orthogonality and the balanced convolution}
+Take distinct output rows and use the Gaussian block of Section~\ref{sec:transfer}. In this section $L$ denotes \eqref{eq:like} on that block. Write $W_{jl}=|S_{jl}|^2$. The centred variables $C_i(j,l)=G_{ij}\bar G_{il}-\ind_{j=l}$ satisfy
+\[
+ \E C_i(j,l)=0,\qquad \E C_i(j,l)\overline{C_i(u,v)}=\ind_{j=u}\ind_{l=v}
+\]
+by the two possible Wick matches. Independence across physical rows implies that different row sets are orthogonal and the two assignments must agree separately in each row. Define $\per A=\sum_\pi\prod_j A_{j,\pi(j)}$ for a square matrix. Equation~\eqref{eq:common} gives
+\begin{equation}\label{eq:energy}
+ A_h:=\E_G|F_h|^2=\frac1{\binom nh}\sum_{|T|=h}\frac{\per(W_{T,T})}{h!},\qquad
+ \E_G L^2=\sum_{h=0}^n A_h\le n+1.
+\end{equation}
+Indeed for each $T$ there are $h!$ first assignments giving the same permanent after summing over the second, and $\binom nh^2(h!)^2=(n)_h^2$. In particular $\E_G L=1$. Applying \eqref{eq:lab} to a random labelling of an $h$-permutation extended by fixed points, and using $\E\binom{\fix}j=1/j!$ for $0\le j\le h$ by counting specified fixed points, gives $A_h\le C e^{-c_1\delta h}$. For $S_x$ the exact expression for $x>0$ is $x^{2h}\sum_{j=0}^h(x^{-2}-1)^j/j!$, with the limit at zero understood.
+
+For two balanced groups $n=2a$, a set with $j$ columns in the first group permits $j!(h-j)!$ permutations. Consequently
+\begin{equation}\label{eq:two}
+ A_h=\sum_{j=0}^h\frac{\binom aj\binom a{h-j}}{\binom{2a}h\binom hj}
+ =\sum_{j=0}^h\frac{(a)_j(a)_{h-j}}{(2a)_h}\longrightarrow (h+1)2^{-h}.
+\end{equation}
+The limit holds for fixed $h$; the relative error is $O(h^2/n)$ for $h=o(\sqrt n)$ by expanding the falling products. Extend $A_h$ by zero above $n$. Since $\delta=1/2$, the geometric bound gives dominated convergence and $\sum_h A_h\to\sum_{h\ge0}(h+1)2^{-h}=4$. This is a Gaussian explanation of bounded energy for the sum, not a replacement for the Haar sampler proof.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[art]
+\foreach \dx/\ttl in {0/{Unlabelled},5.05/{Labelled},10.1/{Separated ports}}{
+\begin{scope}[xshift=\dx cm]
+\node[tit] at (2.35,4.17) {\ttl};
+\node[boxrow,minimum width=1.55cm] (a) at (1.25,3.49) {$J_a$};
+\node[boxrow,draw=rust,fill=sand,minimum width=1.55cm] (b) at (3.45,3.49) {$J_b$};
+\draw[->,sea] (a.south)--(1.25,2.85);\draw[->,rust] (b.south)--(3.45,2.85);
+\ifdim\dx pt<10pt
+\draw[fill=pale,rounded corners=2pt] (.42,2.04) rectangle (4.28,2.85);
+\node at (2.35,2.45) {one Haar $U$};
+\else
+\draw[fill=pale,rounded corners=2pt] (.42,2.04) rectangle (2.08,2.85);
+\draw[fill=pale,rounded corners=2pt] (2.62,2.04) rectangle (4.28,2.85);
+\node at (1.25,2.45) {$V$};\node at (3.45,2.45) {$W$};
+\fi
+\ifdim\dx pt=0pt
+\draw[->,sea] (1.25,2.04)--(2.04,1.32);\draw[->,rust] (3.45,2.04)--(2.66,1.32);
+\node[boxrow,minimum width=2.6cm] at (2.35,1) {$t_1+t_2$};
+\node[smalltype,text=sea] at (2.35,.14) {sample the sum};
+\else
+\draw[->,sea] (1.25,2.04)--(1.25,1.32);\draw[->,rust] (3.45,2.04)--(3.45,1.32);
+\node[boxrow,minimum width=1.55cm] at (1.25,1) {$t_1$};
+\node[boxrow,draw=rust,fill=sand,minimum width=1.55cm] at (3.45,1) {$t_2$};
+\ifdim\dx pt<10pt
+\node[smalltype] at (2.35,.14) {project to $t_1$};
+\else
+\node[smalltype] at (2.35,.14) {restrict to ports of $V$};
+\fi\fi
+\end{scope}}
+\foreach \x in {4.875,9.925} \draw[ink!22] (\x,-.1)--(\x,4.42);
+\end{tikzpicture}
+\caption{The same two orthogonal groups, but different information. Only the left experiment asks for the unlabelled convolution on a Haar device. The middle reveals an ideal marginal directly; the right embeds it by choosing a non-Haar device.}\label{fig:blocks}
+\end{figure}
+
+For $J_{n-r}\oplus I_r$, selected private columns must be fixed. It follows that
+\begin{equation}\label{eq:privenergy}
+ A_h=\frac{\sum_{j=0}^h\binom{n-r}{h-j}\binom rj(h-j)!}{\binom nh h!}.
+\end{equation}
+The contribution from one cycle will be particularly informative.
+
+\subsection{A witness of many lengths}
+For $h\ge2$ let $R_h$ restrict the distinct-row layer to terms whose relative permutation on the selected columns is one $h$-cycle. These monomials are simple alternating cycles in the complete bipartite graph. Each uses $2h$ different entries, half barred, half unbarred. Reversal conjugates the weight, so the sum is real. Its phase frequencies have alternating signs $+1,-1$ around the cycle and zero elsewhere. By \eqref{eq:energy} and the fraction $(h-1)!/h!$ of cyclic permutations,
+\begin{equation}\label{eq:cycle}
+ \langle L,R_h\rangle_G=\|R_h\|_{2,G}^2=\frac1h\E_{T,\rho}\prod_{j\in T} W_{j,\rho(j)},
+\end{equation}
+where the $h$-set $T$ and its cycle $\rho$ are uniform. This is $x^{2h}/h$ for $S_x$ and $(n-r)_h/[h(n)_h]$ for \eqref{eq:private}, since a nontrivial cycle uses no private column.
+
+For general $S$, choose a unit top eigenvector $e$ of the frame operator $\sum_i |\phi_i\rangle\langle\phi_i|$, whose nonzero eigenvalues equal those of the Gram matrix by the singular value decomposition. Put $v_i=1-|\langle e,\phi_i\rangle|^2$, so $\sum v_i=n\eta$. The squared Frobenius distance between two unit rank-one projectors is twice one minus their squared overlap. The triangle inequality through the projector onto $e$ gives $1-W_{ij}\le2(v_i+v_j)$. When $\eta\le1/64$ and $h\le n/2$, all sampled columns have $v_i\le1/16$ with probability at least $(1-32\eta)^h\ge e^{-64\eta h}$: at most $16n\eta$ labels are bad. On good pairs $-\log W_{ij}\le4(v_i+v_j)$. The conditional expectation of $\sum_{i\in T}v_i$ is at most $h\eta/(1-16\eta)$. Jensen applied to the exponential in \eqref{eq:cycle} now yields
+\begin{equation}\label{eq:cyclelow}
+ \|R_h\|_{2,G}^2\ge h^{-1}e^{-C\eta h}.
+\end{equation}
+
+\begin{bandT}[band orthogonality]
+Suppose $\delta\to0$, $2\le t\le C_0 n^{1/3}$ is integral and $\delta t=o(\log n)$. For each distinct output string let $Q_y(G)$ be measurable, with $\|Q_y\|_{2,G}\le n^C$ uniformly. At almost every fixed array of magnitudes, suppose its Fourier coefficients in the independent entry phases vanish on every oriented simple alternating cycle of row length $t,\ldots,2t-1$. Use this same function on the scaled Haar block. Then the mean absolute likelihood error $\E_U\E_\nu |L_y-Q_y|$ is at least $n^{-o(1)}$: it exceeds $n^{-a}$ eventually for every fixed $a>0$. The same conclusion holds for full-matrix estimates whose conditional means given those blocks have the stated extensions.
+\end{bandT}
+
+\begin{proof}
+The coefficient at an integer frequency $k$ is the normalized torus integral against $\exp(-\ii\sum k_{ij}\theta_{ij})$. Under the Gaussian measure the phases conditional on the magnitudes are independent uniform angles. Write $W_t^{\rm cyc}=\sum_{h=t}^{2t-1}R_h$. Orthogonality across lengths, the hypothesis and \eqref{eq:cyclelow} give
+\begin{equation}\label{eq:bandcorr}
+ \langle L-Q_y,W_t^{\rm cyc}\rangle_G=\|W_t^{\rm cyc}\|_{2,G}^2
+ \ge\sum_{h=t}^{2t-1}e^{-C\eta h}/h\ge\tfrac12 e^{-2C\eta t}=n^{-o(1)}.
+\end{equation}
+We need a uniform high moment, not merely this correlation. For each fixed even $p\ge2$ we claim $\E_G|W_t^{\rm cyc}|^p=O_{p,C_0}(1)$.
+
+Expand the real $p$th power into $p$ ordered oriented cycles of lengths $h_i\in[t,2t)$. A Wick matching gives $H=\sum_i h_i$ edges and $v$ vertices, no special rows, no backtracking and no leaves. Write $D_B=H-v$, so $\sum_{a}(q_a-2)=2D_B$ with the sum over vertices $a$. There are $s\le2D_B$ branch vertices and $P=D_B+s$ compressed paths. The normalizations cost at most $n^{-H}e^{O_p(t^2/n)}$. We spell out how to sum over lengths without paying $t^p$.
+
+For non-pure components, use the numbered ports of Section~\ref{sec:pair}. The label cost is at most $n^v$ over the full graph, with an additional $2^s/s!$ for selecting branch labels. Pairing, positive length lists of total at most $2pt$, and cancelling the local transition factorials give a remaining factor bounded, for $D_B>0$, by
+\[
+ C_p^{D_B}\frac{(2P-1)!!\binom{2pt}P}{s!}
+ \le\left(\frac{C'_p t^3}{D_B^2}\right)^{D_B}.
+\]
+Indeed $D_B\le 2pt$ and the same factorial completion as in \eqref{T6} costs only a constant depending on $p$ per deficit. The two directed traversals per edge and the transitions already specify the oriented faces. Assign the faces bijectively to the ordered factors $\{1,\ldots,p\}$ and filter by the required orientations, simplicity and lengths; if the number of faces is wrong, discard the encoding. This costs at most $p!$ (even allowing an extra reversal bit per factor would cost only $2^p$). There is no independent orientation choice on each path. Each cycle starts canonically at its least column.
+
+Each pure component supports a pair of oppositely directed cycles. For a specified pair of indices the contribution after removing the label powers is bounded by
+\[
+ \sum_{j=t}^{2t-1}\frac1j\le\frac56<1\qquad(t\ge2).
+\]
+The sum starts at $5/6$ and its increment is $1/(2t)+1/(2t+1)-1/t<0$. There are at most $p/2$ such pairs and only $O_p(1)$ ways to assign them. The path lists, transitions and pure component lengths determine every $h_i$, hence also $H$. Neither $H$ nor the $p$ lengths are additional summation indices. Combining with $n^{v-H}$ proves the claimed moment via
+\[
+ O_p(1)e^{O_p(t^2/n)}\left[1+\sum_{D_B\ge1}\left(\frac{C_p t^3}{nD_B^2}\right)^{D_B}\right]=O_{p,C_0}(1).
+\]
+Here $D_B$ is the deficit in this $p$-cycle calculation, distinct from $D=2d-v_f$ for two walk families.
+
+Put $E=L-Q_y$, $u=\|E\|_{1,G}$. Then $\|E\|_{2,G}\le\sqrt{n+1}+n^C$. For any fixed $\xi>0$ split the correlation at $|W_t^{\rm cyc}|=n^\xi$. By Cauchy--Schwarz,
+\[
+ \|W_t^{\rm cyc}\|_{2,G}^2\le n^\xi u+\|E\|_{2,G}
+ \left(\frac{\E_G|W_t^{\rm cyc}|^p}{n^{\xi(p-2)}}\right)^{1/2}.
+\]
+Choose a sufficiently large fixed even $p$ to make the last term $O(n^{-2})$. By \eqref{eq:bandcorr} and arbitrary $\xi$, $u\ge n^{-o(1)}$. The lower density bound of Lemma~\ref{lem:transfer} gives
+\begin{equation}\label{eq:lowertransfer}
+ \E_\Ha |E|\ge e^{-O_{A,c_0}(1+\sqrt{\log n})}\big(u-n^{-A/2}\|E\|_{2,G}\big).
+\end{equation}
+Choose $A$ large enough. The distinct strings have proposal mass $(m)_n/m^n\ge e^{-O_{c_0}(1)}$ by summing $\log(1-j/m)$. The estimates are uniform over them and conditional Jensen can only decrease absolute error. This proves the theorem.
+\end{proof}
+
+An arbitrary function of magnitudes plus a finite sum of functions each using fewer than $2t$ phases satisfies the phase restriction, regardless of its harmonic orders, subject to the second-moment hypothesis. A polynomial of degree below $2t$ also satisfies it. Nonlinear clipping, by contrast, can generate new frequencies. For $\delta=o(1)$ with $\delta^{-1}\log n=O(n^{1/3})$, the necessary degree for inverse-polynomial accuracy within the polynomial class with this moment budget is $\Omega(\delta^{-1}\log n)$: on a smaller-order subsequence choose $t=\max(2,\floor{K/2}+1)$ for degree $K$. The matching upper bound follows from \eqref{eq:tail}--\eqref{eq:cut} and \eqref{eq:energy}, since retained terms have degree at most $2(k+2J)$. This explains how a polynomial running time can coexist with a superlogarithmic degree requirement.
+
+\subsection{Removing the moment promise at logarithmic degree}
+\begin{lowT}
+For a sequence of supplied Gram matrices there are real signed likelihood polynomials of total degree $O(\log n)$ in the real and imaginary entries of the full interferometer, with coefficients allowed to depend on $y,S,n,m$, achieving some inverse-polynomial mean absolute error if and only if $\liminf\delta>0$. In the positive case any fixed inverse-polynomial accuracy is possible.
+\end{lowT}
+\begin{proof}
+Sufficiency follows by setting $F_{\le k}$ to zero on discarded proposals. For necessity we first give two details concerning the approximation class.
+
+\para{Conditioning does not raise degree}Condition on the first $n$ full columns $A$. The remaining columns are a uniform basis of the orthogonal complement. Integrate a polynomial in this basis by the projection formula of Section~\ref{sec:haar}. Unbalanced products vanish by scalar phase, and each contraction of two complement factors gives an entry of $I-AA^*$, of degree at most two. Now condition on the chosen top $n$ rows $A_0$ after row permutation. The remaining rows have the form $VH$ with $V$ Haar on $U(m-n)$ and $H^*H=I-A_0^*A_0$ fixed, by invariance and transitivity on matrices with that Gram matrix. Again the contraction $\sum_s H_{sj}\overline{H_{sk}}=(H^*H)_{kj}$ has degree at most two. The reversed indices are essential for complex matrices. The relevant dimensions exceed $K=O(\log n)$ eventually. Thus the conditional mean is a polynomial of degree at most $K$ on the block, also defined on Gaussian space. Rescaling by $\sqrt m$ changes only coefficients.
+
+\para{A Gaussian norm comparison}For any real polynomial $Q$ of degree at most $K$ in independent standard real Gaussians, $\|Q\|_2\le C^K\|Q\|_1$ for an absolute $C$. Here is a direct proof. Expand $e^{\langle t,X\rangle-\|t\|^2/2}$ into a Taylor series in $t$. Its order-$j$ derivatives at zero form a symmetric tensor $H_j$ with leading monomials $X_{i_1}\cdots X_{i_j}$. Thus $Q=\sum_{j\le K}\langle A_j,H_j\rangle$ for symmetric real tensors $A_j$. The expectation of a product of generating functions with parameters $t_a$ is $\exp(\sum_{a<b}\langle t_a,t_b\rangle)$, by completing the square. Differentiation gives only pairings between different tensors. In particular the orders are orthogonal and $\|\langle A_j,H_j\rangle\|_2^2=j!\|A_j\|_\Fro^2$. In the fourth moment there are at most $(4j-1)!!$ pairings, each contraction bounded by $\|A_j\|_\Fro^4$: group the first two and last two tensors, sum within each group on shared indices by matrix multiplication, then use Frobenius Cauchy--Schwarz across groups. Since $(4j-1)!!/(j!)^2\le(4e)^{2j}$, the triangle inequality and orthogonality give $\|Q\|_4\le C_8^K\|Q\|_2$ for $K\ge1$. Interpolation $\|Q\|_2\le\|Q\|_1^{1/3}\|Q\|_4^{2/3}$ proves the comparison. Constants satisfy it directly; real and imaginary Gaussian coordinates are rescaled to variance one.
+
+Take a subsequence with $\delta\to0$ and the conditional polynomials just obtained. If $u=\|L-Q\|_{1,G}$, the comparison gives $\|L-Q\|_{2,G}\le n^{C_9}(1+u)$ since $L\ge0$ and $\E_G L=1$. For $u<1$, apply the band proof with $t=\max(2,\floor{K/2}+1)$: $\delta t=o(\log n)$ and the second moment is polynomial. If $u\ge1$, use \eqref{eq:lowertransfer} directly with $A$ sufficiently large compared with $C_9$. Both cases give $n^{-o(1)}$ Haar error uniformly on distinct strings. Conditional Jensen finishes the necessity proof. No claim has been made that the law of a polynomial-time sampler must be a low-degree polynomial.
+\end{proof}
+
+\section{Exact probability evaluation is a different task}\label{sec:exact}
+\subsection{Hidden cores and unstable extrapolation}
+Represent the uniform-overlap inputs by $\phi_i=\sqrt x\,e_0+\sqrt{1-x}\,e_i$ in an orthonormal basis. Equivalently, retain each input independently in a common core $A$ with probability $x$, and make every other state private. A permutation is compatible precisely when every moved point lies in $A$; the mean weight is $x^{d(\sigma)}$. Thus by \eqref{eq:pgf}, with $*$ denoting convolution of occupations,
+\begin{equation}\label{eq:core}
+ P_x=\sum_{A\subseteq[n]}x^{|A|}(1-x)^{n-|A|}
+ \left(P^{\rm id}_{U,A}*\mathop{\scalebox{1.15}{$\ast$}}_{i\notin A}|U_{:,i}|^2\right).
+\end{equation}
+Here $P^{\rm id}_{U,A}$ uses just the ideal photons in $A$ and each column intensity gives one independent arrival. The detector supplies neither $A$ nor the contributions to the sum. The full-core event has mass $x^n$; removing and renormalizing it when $x<1$ changes TV by at most that much. For $1-x\gg\log n/n$ this is smaller than every inverse power. A polynomially weighted hidden event at $1-x=O(\log n/n)$ is still not an observable postselection flag. Conversely $\TV(P_x,P_1)\le 1-x^n\le n(1-x)$ is useful only within the requested error budget.
+
+For general $S$, decompose each internal vector along the top frame direction $e$ and its complement. Total occupation of the complement commutes with all mode operations and the unlabelled measurement. The probability of zero such occupations is $\prod_i(1-v_i)$, by the orthogonal input mode strings. This part gives the ideal law, so $\TV(P_S,P_{\rm id})\le1-\prod_i(1-v_i)\le T_1$. None of these identities inverts the convolution. Likewise, exact interpolation of a probability polynomial in $x$ to $x=1$ need not be stable: the degree-$n$ polynomial $x^n$ has sup norm $x_0^n$ on $[0,x_0]$ but value one at the extrapolation point.
+
+\subsection{A finite block oracle}
+For an $n\times n$ complex matrix $B$ define the real homogeneous polynomial in its real and imaginary parts
+\begin{equation}\label{eq:strongpoly}
+ f_S(B)=\sum_{a,a'\in\Sn}\prod_{i=1}^n S_{a_i a'_i} B_{i,a_i}\overline{B_{i,a'_i}}.
+\end{equation}
+For an unscaled contraction block it is the occupation probability of one photon at each designated port, with no $1/n!$ remaining. A contraction satisfies $B^*B\preceq I$; for $m\ge2n$ it can be completed to the first $n$ columns by appending $(I-B^*B)^{1/2}$ and zeros and then completing an orthonormal basis. Polynomial evaluation at an arbitrary formal direction need not itself be physical.
+
+\begin{exactT}[rounded Haar blocks]
+Let $m=n^3$ and $h=2^{-\ceil{50\log_2(mn)}}$. Round the unscaled upper $n\times n$ Haar block in both real coordinates to the nearest mesh-$h$ grid, replacing a noncontraction by zero. Assume a polynomial-time oracle returns $f_S$ of this \emph{rounded block} exactly with probability at least $0.99$ over the block and its coins. For any of the following families, a randomized polynomial-time algorithm with that oracle computes the permanent of an arbitrary zero-one matrix with probability at least $2/3$:
+\begin{enumerate}
+\item $S_x$ for a polynomial-time supplied rational $0<x\le1$, or $S=I_n$;
+\item $J_{n/2}\oplus J_{n/2}$ for even $n$;
+\item $J_{n-r}\oplus I_r$ for every polynomial-time specified $0\le r=r(n)\le n$.
+\end{enumerate}
+\end{exactT}
+This states the reduction explicitly; in the terminology of the zero-one permanent completeness theorem \cite{valiant} it is a randomized $\mathsf{\#P}$-hardness result for exact strong evaluation. The model does not promise a full matrix with rational orthonormal columns generated by rounding all entries.
+
+\begin{proof}
+\para{Which coefficient to recover}For a $d\times d$ zero-one matrix $X$, take $n=2d$ and $A=\left(\begin{smallmatrix}0&X\\ I_d&0\end{smallmatrix}\right)$. Its diagonal vanishes and $\per A=\per X$. Treat $z,\bar z$ as independent formal variables. Then
+\begin{equation}\label{eq:extract}
+ [z^n\bar z^0] f_{S_x}(zI+A)=x^n\per X.
+\end{equation}
+The unbarred assignment must select every diagonal entry and the barred assignment must select only entries of $A$. All nonzero terms move every input. For balanced blocks take $n=4d$ and append to $A$ a second $2d$-dimensional block given by a fixed-point-free permutation matrix. Both assignments then stay within their respective blocks and \eqref{eq:extract} holds without $x^n$. For $S=I_n$ simply $f_S(X)=\per(|X|^2)=\per X$ on zero-one entries, with identity padding if needed.
+
+For the core and private family take $n=2d$. At least one side has size at least $d$. Place $X$ on $d$ corresponding rows and columns in that side of a direction $D$, with identity on all other coordinates and zero cross terms. On the common side $f_S(D)=|\per X|^2$, and the nonnegative integer square root recovers the permanent. On the private side only equal assignments survive and $f_S(D)=\per X$. This works at \emph{every} $r$, including complete distinguishability.
+
+For \eqref{eq:extract} it suffices to find $f_S(D)$ for $D=(u+\ii v)I+A$ with integers $u,v=0,\ldots,2n$ (and the padded $A$ for the balanced case). Interpolate separately in $u,v$ using the basis $\prod_{j\ne i}(t-j)/(i-j)$, then substitute $u=(z+\bar z)/2$, $v=(z-\bar z)/(2\ii)$. Merely extracting the degree-$n$ coefficient of a real diagonal shift would mix several harmonics.
+
+\para{Small physical queries}For each direction draw a fresh rounded base block $B_0$ and query at
+\[
+ B_0+jhD,\qquad j=1,\ldots,8n+1.
+\]
+Abort this line if any queried matrix is not a contraction. The polynomial $p(j)=f_S(B_0+jhD)$ has degree at most $2n$ and leading coefficient $[j^{2n}]p=h^{2n} f_S(D)$ by homogeneity. We next show that every individual query is close in distribution to the oracle input, and that the base law can be generated with fair bits.
+
+\para{Translation of the marginal}By \eqref{eq:density}, the true unscaled block $B$ has Lebesgue density proportional to $\det(I-B^*B)^{m-2n}$ inside the contraction ball. With probability $1-e^{-\Omega(m)}$ one has $\|B\|_{\op}\le1/2$: for any fixed unit vectors a squared matrix element has tail $(1-t)^{m-1}$ at $t$ by the sphere calculation, and the two nets of Lemma~\ref{lem:transfer} cost $9^{4n}$. For $\|B\|_{\op}\le3/4$, differentiating the log determinant gives gradient norm at most $2(m-2n)\|B(I-B^*B)^{-1}\|_\Fro\le Cm\sqrt n$. The shift $E=jhD$ has norm $\|E\|_\Fro\le C n^{5/2}h$. On the good ball the ratio of the densities at $B$ and $B+E$ lies between $e^{\pm O(m n^3 h)}$. Integrating their minimum and using $\TV=1-\int\min(dP,dQ)$ gives $o(1)$ TV. Coordinate rounding commutes almost surely with the integer grid translation. Rounding and replacement are deterministic maps and cannot increase TV. On the same good event all rounded translates remain contractions, so pre-translation replacement and abort cost only an exponentially small extra probability for a true base block. This argument uses marginal laws, not independence of points on a line.
+
+\para{Making the rounded base law with bits}Write $N_0=mn$. The polar frame $C(C^*C)^{-1/2}$ of an $m\times n$ independent complex Gaussian matrix has the Haar frame law by left invariance. Except with probability $e^{-\Omega(m)}$, $\|C^*C/m-I\|_{\op}\le1/2$. For a fixed unit vector $v$, $\|Cv\|^2$ is a sum of $m$ exponentials of mean one. Its generating function $(1-t)^{-m}$ at positive and negative small $t$ gives exponentially small tails for deviations $m/4$ by Markov. A $1/4$-net in the Hermitian quadratic form loses at most a factor two, proving the assertion.
+
+Truncate each real coordinate to $[-N_0,N_0]$ and discretize with mesh $N_0^{-150}$. There are $O(N_0^{151})$ grid points per coordinate. Normalize point weights $e^{-x^2}$: interior cells have log-density variation $O(N_0^{-149})$, and the Gaussian tails including the endpoint cells are exponentially small. Comparing with quantizing true coordinates and summing over $2N_0$ coordinates thus costs $o(1)$ TV. Set a weight to zero only when $x^2\ge899 U_{\log}$ holds for a computed rational bound $\log N_0\le U_{\log}\le\tfrac{900}{899}\log N_0$ (for $N_0\ge2$), ensuring that all $x^2\ge900\log N_0$ are covered while every dropped weight satisfies $e^{-x^2}\le N_0^{-899}=(mn)^{-899}$. For instance bound $\log N_0$ by binary range reduction and the convergent series $\log a=2\sum_{j\ge0}w^{2j+1}/(2j+1)$, $w=(a-1)/(a+1)$, on $1\le a\le2$. Compute remaining weights by rational Taylor approximation with absolute error $N_0^{-400}$ (a sufficiently large multiple of $\log N_0$ terms works by the factorial bound). Clip negative approximations to zero. Since the grid includes weight one, normalization and cumulative dyadic rounding to error $N_0^{-400}$ still cost $o(1)$ TV in total.
+
+Use $C/\sqrt m$ and the binomial series for $(I+E)^{-1/2}$ with $E=C^*C/m-I$. On the good event, the coordinate perturbation changes $C/\sqrt m$ in Frobenius norm by at most $O(\sqrt{n}\,N_0^{-150})$, so both perturbations of the identity have norm at most $3/4$. The series coefficients have modulus at most one and
+$\|E^j-F^j\|\le j(3/4)^{j-1}\|E-F\|$ by telescoping. Thus $O(\log N_0)$ terms with enough guard bits give entry errors below $N_0^{-100}$, using rational products and bisection for the scalar square root. One can run a fixed truncation even on bad draws and test the resulting block. The real coordinate density on the Haar sphere is $O(\sqrt m)$: its profile is proportional to $(1-t^2)^{(2m-3)/2}$ on $[-1,1]$, whose integral over $|t|\le1/\sqrt m$ is $\Omega(1/\sqrt m)$. Each coordinate has $O(1/h)$ rounding boundaries. The chance of a grid mismatch on the coupled good event is at most $O(n^2\sqrt m\,N_0^{-100}/h)=o(1)$. Thus fair bits and polynomial work suffice for an $o(1)$-TV base approximation. No continuous exact draw is used by the reduction.
+
+\para{Checking and recovering a line}Test $I-B^*B\succeq0$ by rational Hermitian elimination. A negative diagonal fails; at a zero diagonal a nonzero neighbour violates a two-by-two principal minor, otherwise remove that row and column. At a positive pivot take its Schur complement, which preserves the test by completing the square. Clearing denominators, minors have polynomial bit length by the product of row norms bound, so reduced rational elimination costs polynomial time.
+
+Each oracle answer is incorrect with probability at most $0.01+o(1)$, counting an aborted line as errors. Markov's inequality makes the probability of more than $2n$ incorrect coordinates less than $1/4$ for large $n$. Impose a polynomial output budget, replace invalid or overlong answers by zero and retain their coordinates. Correct reduced rational answers have polynomial bit length by the common denominators in \eqref{eq:strongpoly} and its $(n!)^2$ terms. For replies $y_j$ solve the homogeneous linear system for a nonzero pair of polynomials
+\[
+ \deg E_0\le2n,\qquad \deg N\le4n,\qquad N(j)=E_0(j)y_j\quad(1\le j\le8n+1).
+\]
+On a good line a solution exists by taking $E_0$ to vanish at the errors and $N=E_0p$. Every nonzero solution has $E_0\ne0$ and $N-E_0p$ has at least $6n+1$ roots at degree at most $4n$, hence is identically zero. Divide exactly and check the degree; absence of a solution or failed division declares failure. Repeat with independent bases and coins $O(\log n)$ times per direction and take a majority. For $k$ repetitions the probability of at least $k/2$ failures is at most $(\sqrt3/2)^k$ by applying Markov to $3^{\#\text{failures}}$. A union bound covers all $O(n^2)$ directions. Linear solution by minors, interpolation, division by $h^{2n}$ and, when needed, by $x^n$, all have polynomial bit cost; bounded small inputs can be enumerated. This proves the reduction.
+\end{proof}
+The division by $h^{2n}$ alone can amplify small coefficient errors enormously. The argument gives no way to obtain exact polynomial values from a TV sampler. In particular the all-private case is both exactly reducible as above and directly sampleable by independent column draws.
+
+\section{Internal subspaces and spectral information}\label{sec:spectral}
+\subsection{A symmetry-width statistic without representation theory}
+The scale $\log n/n$ has a concrete internal meaning. We give a tensor-space formulation that does not require constructing irreducible representations. Let $\Phi=\bigotimes_i\phi_i$ and enlarge the internal space to dimension at least $n$ if necessary. For a fixed positive integer $r$, let $\mathcal V_{r,u}$ be the linear span of simple tensors with at least $n-u$ factors in some common $r$-dimensional subspace, allowing that subspace to vary between tensors. With $\mathcal V_{r,-1}=0$ these subspaces are nested. Define the integer-valued width $D_r$ by
+\[
+ \Pr(D_r\le u)=\|\operatorname{Proj}_{\mathcal V_{r,u}}\Phi\|^2\qquad(0\le u\le n).
+\]
+Nesting makes this a distribution, by taking the successive orthogonal differences. For $r=1,u=0$ the span consists exactly of symmetric tensors: powers $v^{\otimes n}$ are symmetric and the coefficient of $t_1\cdots t_n$ in $(\sum_i t_i v_i)^{\otimes n}$ is the symmetrization up to a factor, with coefficients recoverable by interpolation. Averaging all slot permutations is the symmetric projection. Thus
+\begin{equation}\label{eq:symm}
+ \Pr(D_1=0)=\per S/n!.
+\end{equation}
+This is internal weight, not the probability of a given external output.
+
+\begin{widthT}
+For fixed $r$ there are $c_r,C_r>0$ such that
+\begin{equation}\label{eq:width}
+ \Pr(D_r\ge u)\le(eT_r/u)^u\quad(u\ge T_r,\ u>0),\qquad
+ \Pr(D_r\le u)\le C_r e^{u-c_r T_r}\quad(u\ge0).
+\end{equation}
+In particular, if $T_r=O(\log n)$ the width is $O(\log n)$ except for an arbitrarily prescribed inverse-polynomial tail. If $T_r\gg\log n$, the mass within any fixed multiple of $\log n$ is smaller than every inverse power.
+\end{widthT}
+\begin{proof}
+Project each factor onto the leading $r$ frame directions or their complement. The number $N_r$ outside is a sum of independent Bernoulli variables with mean $T_r$. Its subspace for $N_r\le u$ lies in $\mathcal V_{r,u}$, so $D_r$ is stochastically at most $N_r$. The generating bound $\E e^{t N_r}\le\exp((e^t-1)T_r)$ for $t\ge0$ gives the first inequality by taking $e^t=u/T_r$, with the zero-mean case immediate.
+
+For the other direction put $s=r+1$. On any group of slots $B$ sum the alternating projections $P_A^-$ on its $s$-subsets $A$. Each is the signed average of the slot permutations on $A$, hence an orthogonal projection by multiplication and inversion in the group. Define group success to be projection onto the span of their ranges, equivalently the positive spectral subspace of their sum. A tensor whose group factors all lie in one $r$-space is killed by every such projection: alternation vanishes on linearly dependent vectors by multilinearity. With disjoint groups the tests commute and are independent on $\Phi$. If more than $u$ groups succeed the corresponding joint projector kills $\mathcal V_{r,u}$, because each spanning tensor has exceptions in at most $u$ groups. For the success count $Y$ this gives $\Pr(D_r\le u)\le\Pr(Y\le u)$ by subspace inclusion. It remains to find a partition with many expected successes.
+
+Include each slot in a random group independently with probability $p$. To compute its mean success, adjoin an orthogonal vacancy and use $\psi_i=\sqrt p\,\phi_i\oplus\sqrt{1-p}\,|\emptyset\rangle$, $\Psi=\bigotimes_i\psi_i$. Let $Q_A$ be the alternating projection on occupied slots of $A$ when all are occupied and zero otherwise; set $Q_\varnothing=I$. The sum $Z=\sum_{|A|=s}Q_A$ preserves each vacancy pattern, so the probability of $Z>0$ is the desired mean success. Write $e_j$ for the elementary symmetric sum of the eigenvalues $\mu$, $e_0=1$, and $a_j=p^j e_j/j!$. Then $\langle Z\rangle_\Psi=a_s$: each expectation is $p^s\det S_{A,A}/s!$ by antisymmetrization, and the sum of principal minors is the coefficient of $z^s$ in $\det(I+z S)$. We claim
+\begin{equation}\label{eq:thinning}
+ \langle Z^2\rangle_\Psi\le a_s\sum_{q=0}^s\binom sq a_{s-q}.
+\end{equation}
+Split $Z\Psi$ orthogonally according to the set $J$ of sites projected perpendicular to $\psi_i$, projecting onto $\psi_i$ at the others. Only $A\supseteq J$ contributes. Partially evaluate $Q_A$ on $\psi_{A\setminus J}$ and sum over such $A$ to obtain a positive operator $M_J$ on $J$. The squared norm of this component is at most $\|M_J\psi_J\|^2\le\|M_J\|_{\op}\langle M_J\rangle_{\psi_J}$. Alternation on $A$ implies alternation on every subset, so $Q_A\preceq I_J\otimes Q_{A\setminus J}$ and $\|M_J\|_{\op}\le a_{s-q}$ for $q=|J|$. Summing the remaining expectations over $J$ of size $q$ counts each term of $a_s$ exactly $\binom sq$ times. This proves \eqref{eq:thinning} without assuming that overlapping projections commute.
+
+For $j\le r$ one has $(j+1)e_{j+1}\ge T_r e_j$ by summing each $j$-fold product times the sum of unused eigenvalues. Thus if $pT_r\ge1$,
+\[
+ \frac{\langle Z^2\rangle_\Psi}{\langle Z\rangle_\Psi^2}
+ \le\sum_{q=0}^s\binom sq\left(\frac{s!}{(s-q)!}\right)^2(pT_r)^{-q}\le B_s
+\]
+for a constant depending only on $s$. Cauchy--Schwarz on the positive spectrum gives success probability at least $1/B_s$. When $T_r\ge2$ independently assign the slots uniformly to $k=\floor{T_r}$ groups. Each group marginal is the thinning with $p=1/k$, so a deterministic partition exists with sum of success probabilities at least $k/B_s$. Fix that partition before using independence. Then $\E e^{-Y}\le\exp[-(1-e^{-1})k/B_s]$. Markov gives the second inequality of \eqref{eq:width}, absorbing $T_r<2$ in the constant. The two logarithmic regimes follow immediately by increasing the tail multiple in the first inequality.
+\end{proof}
+For \eqref{eq:private}, $D_1\le r$ with certainty and $\Pr(D_1=0)=(n-r)!/n!$. For $S_x$, $T_1=(n-1)(1-x)$ and \eqref{eq:symm} equals $x^n\sum_{j=0}^n((1-x)/x)^j/j!$ for $x>0$, by the fixed-point factorial moments. Thus a logarithmic width and an appreciable symmetric weight are different assertions. Neither implies that the detector distinguishes internal sectors.
+
+\subsection{An isospectral pair with a typical TV gap}
+\begin{sepT}[information lost in a spectrum]
+For $n=4k$ there are two correlation matrices $S_0^{(k)},S_1^{(k)}$ with spectrum $(n/2,n/2,0,\ldots,0)$ such that, for $m\ge c_0 n^2$, the distance
+\[
+ F(U)=\TV(P_{U,S_0^{(k)}},P_{U,S_1^{(k)}})
+\]
+has $\E F\ge c>0$ for large $n$ and $\Pr(F\ge c/2)\ge1-O_{c_0}(1/n)$. Both laws admit the polynomial-time Haar weak simulation of Theorem A when the full Gram matrix is supplied.
+\end{sepT}
+\begin{proof}
+For four slots use the lists
+\[
+ (e_1,e_1,e_2,e_2),\qquad
+ \big(e_1,e_2,(3e_1+4e_2)/5,(4e_1-3e_2)/5\big)
+\]
+and repeat each slot $k$ times. Both frame operators are $2kI_2$. Already for $k=1$ the permanents differ: $4$ and $4-576/625$. For example expand $z_1z_2(3z_1+4z_2)(4z_1-3z_2)/25$ and sum squared coefficients times the two exponent factorials; this gives the latter permanent by Gaussian integration of the product of linear forms. The symmetric weight and the probability $\per S\prod_i|U_{u,i}|^2$ of full bunching at a fixed port are therefore not determined by the spectrum. Bunching alone is too rare for the asserted TV gap.
+
+\para{A constant mean gap}On a distinct-row Gaussian block put $E=L_0-L_1$ and $R=R_2(S_0^{(k)})-R_2(S_1^{(k)})$. From the row orthogonality used in \eqref{eq:cycle}, suppressing the superscript,
+\begin{equation}\label{eq:gap}
+ \langle E,R\rangle_G=\|R\|_{2,G}^2=
+ \frac{\sum_{i<j}(|(S_0)_{ij}|^2-|(S_1)_{ij}|^2)^2}{2\binom n2}
+ \ge\frac{674}{625\cdot16}=:c_*.
+\end{equation}
+The four cross pairs between slots 1,2 and slots 3,4 give $2(9^2+16^2)k^2/625$ in the numerator and $n(n-1)\le16k^2$. Since $\delta=1/2$ for both, \eqref{eq:energy} and its geometric bound yield $\|E\|_{2,G}=O(1)$. The fourth norm of $R$ is bounded by the fixed-degree comparison in Theorem B's proof. Split $\langle E,R\rangle$ at $|R|=K$. The tail has magnitude at most $\|E\|_2\|R\|_4^2/K$, so a sufficiently large constant $K$ gives $\E_G|E|\ge c_*/(2K)$. Use the fixed-exception version of Lemma~\ref{lem:transfer} with $\zeta$ so small that $\sqrt\zeta\|E\|_2\le c_*/(4K)$. The lower density bound on the remaining event preserves a positive constant. Distinct strings have constant proposal mass, proving the claimed Haar mean after the TV factor $1/2$.
+
+\para{A dimension-independent speed bound}Along $Ue^{\ii tH}$ with $H$ Hermitian, differentiate the symmetric input after removing the scalar phase $t\sum_{i\le n}H_{ii}$. The remaining tangent moves one photon $i$ to $j\ne i$ with coefficient $\ii H_{ji}$. Distinct ordered pairs produce different occupations and are orthogonal before the common output unitary. A moved configuration has squared norm one if $j$ was empty and $1+|S_{ij}|^2$ otherwise: in the symmetric sum the only additional mode-preserving permutation exchanges the two photons at $j$. Hence the speed is at most $\sqrt2\|H\|_\Fro$, independently of $n$. For a projective measurement on unit vectors $u,v$ the outcome TV is at most $\|u-v\|$: factor the differences of squared projected norms, then apply the triangle inequality and Cauchy--Schwarz to the two sequences. Integrating the speed and using the triangle inequality for the two laws makes $F$ Lipschitz with constant $2\sqrt2$ in Frobenius geodesic length.
+
+\para{Concentration by revealing a frame}Condition on the first $i-1$ columns and compare two possible next unit columns $v,w$ in the remaining complex dimension $d=m-i+1$. Write $w=av+bu$ with $b\ge0$ and $u$ a perpendicular unit vector. The two-dimensional unitary with columns $(a,b)^T,(-b,\bar a)^T$, extended by identity, sends $v$ to $w$ and fixes the previous columns. Its distance from identity is $\|R_0-I\|_\Fro\le\sqrt2\|v-w\|$; in the collinear case use a phase on the line. Diagonalization and $|\theta|\le(\pi/2)|e^{\ii\theta}-1|$ for principal angles give a path of length at most $(\pi/2)\|R_0-I\|_\Fro$. Left multiplication by $R_0$ couples all remaining Haar columns. Thus the conditional mean as a function of the next column has chordal Lipschitz constant at most $(2\sqrt2)(\pi/2)\sqrt2=2\pi$.
+
+For completeness a chordal $L$-Lipschitz function $g$ on the real sphere $S^{q-1}$ has variance at most $L^2/(q-1)$. Subtract its mean and extend homogeneously by $h(x)=\|x\|g(x/\|x\|)$. For a standard real Gaussian vector the radius and angle are independent, so $\Var h=q\Var g$; the radial and tangential gradient components give $\E\|\nabla h\|^2=\Var g+\E\|\nabla_S g\|^2\le\Var g+L^2$. Apply the Gaussian variance inequality of Lemma~\ref{lem:gauss}. For nonsmooth $g$, first extend by the Lipschitz cone formula and convolve before restriction to the sphere; the resulting smooth restrictions converge uniformly and retain the bound. For the homogeneous extension one may smooth at zero using a radial cutoff inside a ball of radius tending to zero, with bounded gradient and vanishing Gaussian mass. This proves the spherical Poincar\'e bound.
+
+Apply it with $q=2d$ at each step of the conditional-expectation martingale. Its differences are orthogonal by conditioning on the earlier columns, and $F$ depends only on the first $n$ columns. Hence
+\begin{equation}\label{eq:variance}
+ \Var F\le\sum_{i=1}^n\frac{4\pi^2}{2(m-i+1)-1}\le\frac{4\pi^2 n}{2(m-n+1)-1}=O_{c_0}(1/n).
+\end{equation}
+Chebyshev's inequality proves the high-probability gap.
+\end{proof}
+An algorithm given only $U$ and the unordered spectrum would return the same law for both inputs. By the triangle inequality it cannot be accurate for both on their typical common instances. This is an information deficit, not a pair of instances proved to lie in different complexity classes.
+
+\section{Finite checks and the open boundary}\label{sec:checks}
+\subsection{Reproducible comparisons}
+The accompanying \texttt{verify.py} runs with \texttt{python3 -B verify.py}. It uses the standard library, fixed pseudorandom seeds and one thread. Its 458 checks include 45 tests that reject deliberate changes to a formula or algorithm. Exact tests use integers or rational numbers; floating-point experiments below are separate from the proofs.
+
+\para{Independent ways of counting}For $n=3,4,5,6$, scaled Householder reflections give integer occupation polynomials via \eqref{eq:pgf}. Independent amplitude coefficients and classical convolutions check all common cores, including the 462 occupations at $m=n=6$. Tests distinguish signed half-$\ell^1$ errors from TV of a normalized sampler. Complex Fourier matrices and seeded orthonormal frames check the conjugation convention by a second permanent computation. Further checks include exact small group-algebra inverses, coverage by transposition words, Haar occupation moments, symmetric and alternating projections, the translation coefficient of \eqref{eq:strongpoly}, and the weighted integral \eqref{eq:beta}.
+
+For the turn recurrence a separate string enumerator finds $8{,}776$ relaxed families for distinct rows at $n=d=4$, including $8{,}200$ noninjective ones. For selected smaller layers, grouping strings by signed entry exponents and removing centred self-matches by inclusion--exclusion gives the following counts. The entries include the Wick multiplicities, not the Gram weights. Row identifiers here start at zero, as in the program.
+\begin{center}
+\small
+\begin{tabular}{@{}lcrrrr@{}}
+\toprule
+Proposal $y$ & $(n,d,b)$ & $D=0$ & $D=1$ & $D=2$ & $D=3$\\
+\midrule
+$(0,1,2)$   & $(3,3,0)$ & 36 & 72 & 147 & 0\\
+$(0,0,2,3)$ & $(4,3,2)$ & 0 & 2,496 & 5,504 & 768\\
+\bottomrule
+\end{tabular}
+\end{center}
+The independent numbered-edge reconstruction gives both rows after division by $6!$. In the second case each family visits the two special positions and one singleton. The singleton ports must be on the same physical row and exchange, whereas the four special ports have an unrestricted transition. Fix the two singleton edge numbers by symmetry, restore their $\binom62$ choices, select one of two singleton rows, and assign the two physical-row positions separately on each side in $(2!)^2$ ways. Omitting leaf columns would lose $2{,}496+2{,}432$ configurations. This tests features not present in the distinct-row count. It does not extrapolate the finite enumeration to \eqref{T6}.
+
+\para{From a complex draw to an occupation}For the two-mode Fourier experiment the interferometer is $\left(\begin{smallmatrix}3&4\\4&-3\end{smallmatrix}\right)/5$, $x=3/5$, $Q=8$ and $R=2$. A repeated free vertex can occur only on two loops at different turns, so the multivariate polynomial in the individual turn variables is square-free. Pinning one or two turns in the recurrence extracts the linear and quadratic coefficients by finite differences. The program checks the resulting random complex value against a separate extraction at eight roots of unity on the full dynamic program. At this size \eqref{T2} makes the degree-two mean exact. The comparison target is computed independently from the occupation polynomial, not from marker averages.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[art]
+\node[tit] at (3.62,4.72) {Cycle energy, $n=216$};
+\node[tit] at (11.38,4.72) {Empirical TV, 18,000 samples};
+\begin{scope}[x=.33cm,y=3.28cm,xshift=.1cm,yshift=.58cm]
+\fill[pale] (5.5,0) rectangle (11.5,1.07);
+\foreach \y/\s in {0/0,.5/{0.5},1/1}{
+ \draw[ink!18] (2,\y)--(18,\y);\node[left,smalltype] at (2,\y) {\s};}
+\draw (2,1.07)--(2,0)--(18.2,0);
+\foreach \x in {2,6,11,15,18}{\draw (\x,0)--++(0,-.024) node[below,smalltype] {\x};}
+\draw[sea,very thick] plot coordinates {(2,.9451)(3,.9186)(4,.8927)(5,.8675)(6,.8428)(7,.8187)(8,.7952)(9,.7723)(10,.7499)(11,.7280)(12,.7067)(13,.6859)(14,.6657)(15,.6459)(16,.6266)(17,.6078)(18,.5895)};
+\draw[rust,very thick,dashed] plot coordinates {(2,.6938)(3,.5771)(4,.4795)(5,.3981)(6,.3302)(7,.2736)(8,.2265)(9,.1873)(10,.1547)(11,.1277)(12,.1052)(13,.0867)(14,.0713)(15,.0586)(16,.0481)(17,.0394)(18,.0323)};
+\node[right,smalltype,text=sea] at (18,.5895) {$r=6$};
+\node[right,smalltype,text=rust] at (18,.08) {$r=36$};
+\node[smalltype] at (8.5,.53) {B4 band};
+\node[smalltype] at (10,-.25) {cycle length $h$};
+\end{scope}
+\draw[ink!25] (7.47,-.25)--(7.47,4.89);
+\begin{scope}[shift={(10.32,.58)},x=1.33cm,y=1cm]
+\foreach \x/\lab in {0/0,1/0.01,2/0.02,3/0.03}{
+\draw[ink!18] (\x,0)--(\x,3.52);\node[smalltype,below] at (\x,-.06) {\lab};}
+\foreach \y/\x/\col/\lab/\val in {3.04/2.6701/rust/{Raw, $n=2$}/.0267,2.18/.6566/sea/{Fresh, $n=2$}/.0066,1.32/1.0834/muted/{Colour, $n=3$}/.0108,.46/1.9103/muted/{Colour, $n=4$}/.0191}{
+ \node[smalltype,left] at (0,\y) {\lab};
+ \fill[\col] (0,\y-.18) rectangle (\x,\y+.18);
+ \node[smalltype,right,fill=white,inner sep=1.2pt] at (\x+.03,\y) {\val};}
+\draw (0,3.52)--(0,0)--(3.08,0);
+\node[smalltype] at (1.5,-.82) {distance to exact occupations};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: $h\|R_h\|_{2,G}^2=(n-r)_h/(n)_h$ for $J_{n-r}\oplus I_r$. The shaded band has $t=6$ and $6\le h\le11$; its terms are orthogonal. Right: fixed-seed sample histograms versus exact laws, not estimates of asymptotic complexity or a controlled ranking of algorithms.}\label{fig:checks}
+\end{figure}
+
+The raw experiment uses $160{,}000$ independent marker draws for each of the three sorted proposals $(0,0),(0,1),(1,1)$, drawn with proposal weights $(1/4,1/2,1/4)$, and samples with that fixed estimated table. This is a finite diagnostic, not the fresh-trial argument of Section~\ref{sec:bits}. In the fresh experiment each proposal uses the same compiled coefficients but subtracts known zero-mean terms: linear slopes $Y-1$ and products of slopes at distinct vertices. The remaining random products at a shared vertex are averaged over 64 fresh draws when present. Both variants use cap 2, a 32-bit acceptance comparison and at most 64 trials. Their empirical distances are $0.026701$ and $0.006566$, respectively; the fresh experiment clips 17 values. A separate stress test uses the unmodified complex estimator with 1,536 new draws on \emph{every} trial, including after rejection. In 512 samples it uses 1,037 proposals, clips 245 values and gives empirical TV $0.087625$. This smaller experiment checks the original fresh-batch loop without table reuse or variance reduction.
+
+For the colouring experiments use $m=n=3,4$, the reflections $I_n-2J_n/n$, $x=3/5,2/5$ respectively, all layers, 128 independent colour repetitions per layer, caps $1.5,2.5$ and at most 80 trials. The observed distances are $0.010834,0.019103$; the two runs use $27{,}185$ and $45{,}249$ proposals. All four experiments in Figure~\ref{fig:checks} have zero timeouts. The small devices are fixed examples, not an empirical Haar theorem. In particular, histogram error includes ordinary finite-sample variation.
+
+\subsection{Where the proof stops}
+Three scales have different explanations. At fixed positive $\delta$, logarithmically many centred layers suffice and Theorem B describes the reach of this degree class. At $\delta\ge n^{-1/3+\gamma}$ many more layers can be evaluated because a pair of walks with label deficit $D$ has at most $3D$ compressed paths. At $T_1=O(\log n)$ the internal width is small, by Theorem C. A statement about one of these scales does not determine the others.
+
+\para{The near-ideal interval remains open}For the uniform family it is unknown here how far polynomial-time unlabelled weak simulation extends through $\log n/n\ll1-x=o(1)$. In particular locating a putative boundary $\log n/n\ll1-x_c(n)=o(1)$ remains open; the notation does not posit a sharp monotone threshold. At $1-x\asymp n^{-1/3}$ the present upper bound is quasipolynomial. The obstacle is the factor $d^3/n$ in \eqref{T6}: one lost label costs $n^{-1}$, but up to three independent path lengths per unit deficit can cost $d^3$. When this ratio is not small, the current bounds no longer buy inverse-polynomial accuracy at constant sieve depth. The marker variance in \eqref{T8} is a second cost. Breaking or bypassing this threshold is open, not a hardness result.
+
+\para{Two further open questions}Even with $S$ supplied, a full spectral easy/hard classification of approximate weak sampling is open. Theorem C3 shows why replacing $S$ by its spectrum is not a way to construct the answer. Finally, a general non-average-case or worst-case simulation guarantee remains open. Block-diagonal choices recover ideal marginals; the proof of the upper bound uses Haar integration essentially. Neither the exact reduction, the internal width estimates nor the obstruction to omitting a whole phase band settles the complexity of arbitrary approximate samplers.
+
+\par\medskip
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\markboth{References}{}
+\begingroup
+\small
+\def\markboth#1#2{}
+\let\originalbibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\originalbibliography{#1}\itemsep 0.5pt\relax}
+\bibliographystyle{unsrt}
+\bibliography{citation}
+\endgroup
+\end{document}
