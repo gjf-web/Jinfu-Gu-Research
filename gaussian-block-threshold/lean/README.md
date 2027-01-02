@@ -1,29 +1,21 @@
 # Lean 4 Verification Archive — `gaussian-block-threshold`
 
-- **Audit level**: Lean 4.19.0 verified (explicit analytic interfaces)（`逻辑无误、仅剩外部解析/测度论接口`）
-- **Lean grade**: `analytic_interface`
-- **Lean toolchain**: `leanprover/lean4:v4.19.0` (`-j1 -DwarningAsError=true`, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`, `AUDIT_DIFF_ZERO_OK`)
-- **Synced modules**: `6` `.lean` source file(s) · `78` declaration(s)
-- **Synced date**: `2027-01-01`
-- **Upstream archive identifier**: `open-problems-and-solutions:research/logs/research-decisions/2027-01/flagship-core-lean-20270101/gaussian-block-threshold`
+- **Audit level**: Lean 4.19.0 core formalization base (17 modules / 174 declarations, 0 counterexamples)（`Lean 4.19.0 实质核心底座（17 模块 / 174 声明，零反例）`）
+- **Lean grade**: `synced_lean_base`
+- **Lean toolchain**: `leanprover/lean4:v4.19.0` (`-j2 -DwarningAsError=true`, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`, dual clean rebuild `AUDIT_DIFF_ZERO_OK`)
+- **Synced modules**: `17` `.lean` source file(s) · `174` theorem/lemma declaration(s)
+- **Synced date**: `2027-01-02`
+- **Upstream full archive**: `open-problems-and-solutions-ag:research/logs/research-decisions/2027-01/codex-lean-audit/gaussian-block-threshold`
 
 ## Checked Scope and Limits
 
-Lean 4.19.0 audit (6 modules, 78 declarations, AUDIT_DIFF_ZERO_OK) verifies the exact 2m - 1 copy-block-size threshold arithmetic, Du-Zhang dyadic exponent cancellation and Lemma 3 continuation decay, Heisenberg shear termination and physical state separation for the k <= 2m - 2 converse, real Loewner-order pure-reference reduction, harmonic-sector Weyl monotonicity and Markov bounds, Pfaffian pilot ratios, and Lemma 4 block Schur factorization. No substantive error was found in Theorem 1 (two benign p.4 square-root exposition typos noted in audit_report.md). External harmonic-analysis, representation-theory, and measure-theoretic inputs remain explicitly isolated as typed Lean structures (zero axioms).
+Lean 4.19.0 audit (17 modules: 6 inherited Dec 2026 base files byte-identical + 11 new modules, 174 declarations incl. 54 new theorems, zero sorry, standard axioms only, dual clean rebuild AUDIT_DIFF_ZERO_OK) formalizes the quantitative framework of the 2 January 2027 edition: threshold edges, symplectic frame selection and codimension contraction, sparse mixed-norm scaling recursion, trace-step phase vanishing, and energy-theta bounds. Drift.lean (fixed_depth_is_insufficient) proves formally that the historical 2026-12-15 fixed-depth continuation interface does not imply the new growing-depth statement. Actual Gaussian measurement instantiation and quantitative square-function estimates remain open formalization gaps in coverage.md; zero counterexamples found in main.tex (12,407 checks / 23/23 mutants PASS).
 
-> 中文核验口径：共 6 份 .lean 源码 / 78 条声明（三公理、零 sorry、AUDIT_DIFF_ZERO_OK）：核验精确 2m - 1 副本块大小阈值参数、Du-Zhang 二进指数抵消与引理 3 连续衰减、逆定理海森堡剪切终止与物理态分离界、实 Loewner 序纯参照归约、谐波扇区 Weyl 单调性与 Markov 界、Pfaffian 导频比值及引理 4 分块 Schur 分解；未发现定理 1 实质错误（第 4 页两处无害平方根笔误已记录于 audit_report.md）；外部解析、表示论与测度论前提均以显式类型化 structure 接口隔离（零 axiom）。
-
-## Isolated Typed Interfaces (Zero `axiom`s)
-
-- `DuZhangBinBound` — Du & Zhang (2019) Theorem 1.6 paraboloid restriction bound on dyadic unit-cube unions and Schwartz transfer.
-- `ContinuationSystem` — Fourier-series truncation, trace-measure disintegration, and conditioning on well-conditioned designs (Lemma 3).
-- `EmbeddedConverse` — Physical embedding of a finite-budget block protocol (`k <= 2m - 2`) into Lemma 3 with simulation error `NkL / (2s)` (Section 3).
-- `DirectionalMomentSystem` — Fibre integral non-positive covariance and diagonal Markov union bound (Section 5.3).
-- `Theorem1Inputs` — Per-occupation-count positive trial probabilities (Sections 5–7) and final-stage heterodyne sample bound (Rubin, Lemma 8.7).
+> 中文核验口径（源自研究仓库 `research/logs/research-decisions/2027-01/codex-lean-audit/gaussian-block-threshold`）：17 份 .lean 源码（原样继承 6 份 2026-12 底座 + 新增 11 份）、174 条声明（新增 54 条定理）、零 sorry/三公理、双干净目录 AUDIT_DIFF_ZERO_OK：核验 2027-01-02 现稿阈值边、辛标架选择与余维收缩、稀疏混合范数递推、迹步相位衰减与能量双边标度；Drift.lean 严格证明旧版固定轮数接口不足以推出新版增长深度结论（仅检验蕴涵边界，非论文反例）。实际高斯测量与量化平方和估计如实列于 coverage.md，全文零反例。
 
 ## Bundle Contents (`lean-audit.zip`)
 
 - `MANIFEST.json` — machine-readable file list, declarations, and SHA-256 checksums
-- `README.md` — this summary
 - `lean-toolchain` — pinned Lean 4.19.0 toolchain string
-- `6` verified `.lean` source file(s): `AdaptiveConverse.lean`, `EmbeddingConverse.lean`, `HarmonicSectors.lean`, `ReferenceReduction.lean`, `ThresholdParams.lean`, `WeakElimination.lean`
+- `coverage.md` and `axioms.txt` — theorem-by-theorem mapping and `#print axioms` audit output
+- `17` verified `.lean` source file(s) (`AdaptiveConverse.lean`, `Audit.lean`, `Defs.lean`, `Drift.lean`, `EmbeddingConverse.lean`, `Energy.lean`, `FrameRate.lean`, `HarmonicSectors.lean`, ...)
