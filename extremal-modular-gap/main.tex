@@ -1,0 +1,1193 @@
+\documentclass[11pt,letterpaper]{article}
+% Omit variable timestamps and the job-dependent trailer ID in pdfTeX.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.04in,top=1.03in,bottom=1.02in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,tabularx,enumitem,fancyhdr,xcolor}
+\usepackage[unicode,pdfencoding=auto]{hyperref}
+\definecolor{ink}{RGB}{22,62,90}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Integer modular spectra above c/10 and unaveraged extremal crossing at c = 48},
+ pdfsubject={Modular spectral gaps, lightcone limits and extremal vertex operator algebras},
+ pdfauthor={},pdfkeywords={Virasoro, modular invariance, spectral gap, extremal crossing}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Integer modular spectra and extremal crossing}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\ #1}{}}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=*}
+\setlength{\emergencystretch}{1em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theorema}{Theorem A}
+\newtheorem*{theoremb}{Theorem B}
+\newtheorem*{theoremc}{Theorem C}
+\newtheorem*{theoremd}{Theorem D}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}
+\newcommand{\cP}{\mathcal P}\newcommand{\cD}{\mathcal D}\newcommand{\cL}{\mathcal L}
+\newcommand{\cF}{\mathcal F}\newcommand{\cV}{\mathcal V}
+\newcommand{\id}{\mathbf 1}\newcommand{\dd}{\,\mathrm d}\newcommand{\e}{\mathrm e}
+\newcommand{\tv}{\mathrm{TV}}\newcommand{\scal}{\mathrm{scal}}
+\newcommand{\comp}{\mathrm{comp}}\newcommand{\hi}{\mathrm{hi}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\Rea}{\operatorname{Re}}\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\arsinh}{\operatorname{arcsinh}}\newcommand{\arcosh}{\operatorname{arccosh}}
+\newcommand{\artanh}{\operatorname{arctanh}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\openmark}{\textnormal{\textbf{[OPEN]}}}
+\newcommand{\asp}{\alpha_{\sharp}}\newcommand{\Lvar}{\Lambda_{\mathrm V}}
+\newcommand{\prog}{\texttt{verify.py}}
+\allowdisplaybreaks[1]\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Integer modular spectra above \boldmath$c/10$\\[4pt]
+and unaveraged extremal crossing at \boldmath$c=48$\par}
+\end{center}
+\begin{abstract}
+For every sufficiently large real central charge we construct discrete, fully modular invariant Virasoro traces with a unique vacuum, integral spins and positive integer multiplicities. The optimal normalized primary gap in this class has limit inferior at least $13071043889/120000000000>1/10$; a limiting choice gives $0.108926059553$ to twelve places. A harmonic extension on a strip separates the cost of moving spectral mass from that of its modular images. Its spin-dependent loss has a sharp threshold within this construction. We prove a sharp logarithmic counting discrepancy relative to a specified common density and, at integer central charge, realize both positive lightcone limits for four designated primaries. Independently, for a putative extremal holomorphic theory at $c=48$, we recover the weight-four Gram operator uniquely from a three-form and reduce a finite crossing problem to tests on that form.
+
+\smallskip\noindent
+\openmark\ The large gap costs the order-$c$ twist threshold: two auxiliary pairs have twist $2\ceil{\log((c-1)/12)}$. The explicit slope is about $0.000643$ below the spinless optimum. We neither close this gap nor prove strict spinning separation. We obtain neither interior crossing nor a common operator product expansion or local conformal field theory. The three-form system and existence of the extremal vertex operator algebra remain undecided.
+\end{abstract}
+
+\section*{Introduction}\markboth{Introduction}{}
+A torus trace counts states. A sphere four-point function also tests how those states couple. In the search for sparse spectra relevant to pure gravity in three-dimensional anti-de Sitter space, it matters which of these tests a proposed spectrum passes. Here the torus construction is unconditional in its stated class. We then ask how much of the sphere test can be imposed on the same counting measure. A separate calculation treats an extremal chiral spectrum for which one can keep all external indices in crossing.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.238\linewidth}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{.302\linewidth}@{}}
+\toprule
+Problem & Result or comparison & Restriction \\\midrule
+Spinless optimization \cite{Anthropic} & Optimal slope $1/\Lvar\simeq0.10956942$ & Thermal axis; all spins summed \\
+Integer traces \cite{CLM} & $\Delta_1=(1+\kappa)C$ for small fixed $\kappa>0$ & Both weights at least $C/2$ off the vacuum \\
+Integer traces (A) & Limiting slope $\simeq0.108926059553$ & Two pairs below the one-sided threshold \\
+Lightcone data (C) & Both limits on one integer spectrum & Selected external fields; integer $c$ \\
+Extremal $c=48$ (D) & Unique recovery of $G_4$; finite test through weight 11 & Necessary for existence, not sufficient \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Conventions.}
+The left and right central charges are each $c$. Write
+\[
+ C=\frac{c-1}{12},\qquad \Delta=h+\bar h,\quad J=h-\bar h\in\Z,\qquad
+ E=\Delta-C,\quad (u,v)=\tfrac12(E+J,E-J).
+\]
+The cone $E\ge |J|$ is the region $h,\bar h\ge C/2$. Twist is $2\min(h,\bar h)$. Let $\Delta_1$ and $\Delta_1^{\scal}$ be the first nonvacuum Virasoro primary dimension and the first such dimension at $J=0$, respectively. Vacuum descendants do not count. Define $a_{\Z}(c)$ as the supremum of $\Delta_1/c$ over convergent $\mathrm{SL}_2(\Z)$-invariant Virasoro traces with a unique vacuum, no other chiral primaries, locally finite discrete spectrum, integral spins and positive integral multiplicities. This definition makes no assumption about operator products. All logarithms are natural.
+
+\begin{theorema}[Integer gaps]
+There is a number $0.8705<\asp<0.8709$, defined by \eqref{eq:sharp}, with the following property. Fix $1/2\le b<2\asp/\pi$ and put $g=b^2C$. For every sufficiently large real $C$ there is a trace in the class above with
+\[
+ C+g\le\Delta_1\le\Delta_1^{\scal}<C+g+5/4.
+\]
+It can be chosen invariant under spin reversal. In particular,
+\begin{equation}\label{eq:main}
+\begin{aligned}
+ \liminf_{c\to\infty}a_{\Z}(c)
+ &\ge\frac{1+(2\asp/\pi)^2}{12}
+ >\frac{1+(1.741/\pi)^2}{12}\\[-1pt]
+ &>\frac{13071043889}{120000000000}=0.108925365741\ldots>\frac1{10}.
+\end{aligned}
+\end{equation}
+\end{theorema}
+The rational bound uses $b=55417/100000$. The preceding expression, $0.10892605955298\ldots$, follows by taking $b\uparrow1.741/\pi$ at $\alpha=0.8705$. The large-$C$ threshold may depend on $b$; no uniformity up to the endpoint is required. Our two auxiliary pairs have
+\[
+ (E,J)=(j_i-C+2h_0,\ \pm j_i),\quad h_0=\ceil{\log C},\quad
+ j_1=\floor{3C/2},\quad j_2=\floor{7C/4}.
+\]
+They support positivity close to $E=|J|$ while leaving the total gap intact. Their twist is positive at fixed $C$ but far below $C$.
+
+\begin{theoremb}[Counting with a common reference]
+For $1/2\le b<1.741/\pi$ the traces can use a scalar density fixed before choosing $b$ or discretizing. At fixed $c$ the discrepancy on any window of reference mass $\ell$ is $O_{c,b}(\log(2+\ell))$. On long initial windows the logarithmic power one is sharp. Two different fixed $b$ give distinct leading drifts for all sufficiently large common $c$.
+\end{theoremb}
+\begin{theoremc}[Positive lightcone data]
+At sufficiently large integer $c$ the trace in Theorem A may include additional large-spin towers. For each of the four displayed primaries there are nonnegative four-point coefficients on this same spectrum, with identity coefficient one, even exchanged spins, convergence in the open square and both vacuum lightcone limits. Without additional towers the four primaries fail a necessary lightcone test.
+\end{theoremc}
+\begin{theoremd}[Unaveraged chiral constraints]
+For a unitary extremal holomorphic vertex operator algebra (VOA) at $c=48$ under the modularity assumptions of Section~\ref{sec:voa}, let $W$ be its space of weight-three primaries. The three-form of their couplings determines $G_4$ by a spectral projection of rank $40448921875$. It cannot be a metric Lie bracket or split as a nontrivial orthogonal sum. Section~\ref{sub:finite} gives a necessary and sufficient test on a specified three-form for the four-$W$ problem truncated at weight 11, with full rational permutation symmetry.
+\end{theoremd}
+
+\paragraph{Position relative to other results.}
+The spinless theorem of Anthropic \cite{Anthropic} gives
+\[
+ \Lvar=\frac{12\pi^2}{\pi^2+4\arsinh^2(1)}\simeq9.126634,
+ \qquad \Delta_1<\frac c{\Lvar}+0.483\,c^{1/3}+O(1).
+\]
+Here ``spinless'' evaluates the trace on the thermal axis; it does not project onto $J=0$. In the strip calculation the zero input-spin test alone gives $\alpha=\arsinh 1$ and hence precisely $1/\Lvar$. A positive defect at nonzero spin lowers the admissible $\alpha$. Thus the explicit construction falls below, and does not contradict, the thermal bound.
+
+Chang--Liu--Ma \cite{CLM} already obtain a linear improvement over $C$ in integer modular spectra: $\Delta_1=(1+\kappa)a$, $a=C$, for sufficiently small fixed $\kappa>0$, preserving $h,\bar h\ge(c-1)/24$ for nonvacuum primaries. We trade this twist property for an explicit total slope above $1/10$; we infer no best constant for their method. Hellerman--Xu \cite{HX} use a Schauder embedding of finite data in the low-weight box $0<h,\bar h<C/2$ with a positive twist gap and a continuous remainder. Here a fixed point instead discretizes the entire remainder. Perlmutter's logarithmic rigidity and $L$-function framework \cite{Perlmutter} gives $\Delta_1-C\le o(c)$ under its hypotheses. Our estimate is for a particular background, with a necessarily large $c$-dependent constant. It is not an assertion of those hypotheses. For the chiral problem, the character, $N_3$ and the contracted number $104725$ are due to Gaiotto--Yin \cite{GY}; the issue here is what survives before contraction.
+
+\paragraph{Scope and organization.}
+\openmark\ Neither optimality among integer traces nor strict separation from the thermal optimum is established: the explicit difference is $0.0006433608\ldots$. Theorem A does not retain the twist threshold of \cite{CLM}. Theorem C does not impose crossing at interior points, permutation consistency of a common operator product expansion (OPE), or locality. It gives no local CFT or pure gravity dual. Theorem D neither solves the three-form constraints nor decides existence at $k=2$. Sections~1--3 prove Theorem A; Section~4 proves Theorem B. Sections~5--6 prove Theorem C, and Section~7 is independent of the large-$c$ construction. Section~8 gives a limitation of angular evaluations and collects the open questions. The finite arithmetic is reproducible with \prog; no large matrix of physical dimension is constructed.
+
+\section[Modular images]{Modular images and a positive reference spectrum}\label{sec:images}
+\subsection{A zero-mass Poincar\'e sum}
+Set $\tau=X+iy$, $q=\e^{2\pi i\tau}$ and $\cF=\sqrt y\,|\eta(\tau)|^2 Z$, where $\eta$ is the Dedekind eta function. The factor $\sqrt y\,|\eta|^2$ is modular invariant. For $c>1$ the unitary positive-weight Verma modules have no null states, and the vacuum has the level-one null. Indeed in the Kac determinant formula write $c=1+6(\xi+\xi^{-1})^2$, taking $\xi>0$ or $|\xi|=1$. A root $((\xi+\xi^{-1})^2-(m\xi+n\xi^{-1})^2)/4$ with $m,n\ge1$ is nonpositive or nonreal, and is zero only for $m=n=1$. Thus the traces in question have the form
+\[
+ Z=|\chi_{\rm vac}|^2+\sum_{h,\bar h>0} n_{h,\bar h}\,\chi_h\overline{\chi_{\bar h}},\qquad
+ \chi_h=\frac{q^{h-C/2}}{\eta},\qquad \chi_{\rm vac}=\frac{q^{-C/2}(1-q)}{\eta} .
+\]
+After division of $\cF$ by $\sqrt y$, the vacuum contributes $\e^{2\pi Cy}|1-q|^2$ and a primary contributes $\e^{-2\pi y E+2\pi i XJ}$.
+
+For finitely many integral spins $j$ take real signed measures $\sigma_j(\dd e)$ with lower-bounded support, finite absolute mass and first moment, and mass zero on each spin. Let $\cP\sigma$ be the sum over $\Gamma_\infty\backslash\mathrm{PSL}_2(\Z)$ of the seed
+$\sqrt y\sum_j\int \e^{-2\pi ye+2\pi iXj}\dd\sigma_j(e)$, with $\Gamma_\infty$ the translation subgroup. Zero mass allows subtraction of 1 from each energy exponential. The seed is $O(y^{3/2})$ as $y\downarrow0$, uniformly in $X$. Comparison with the convergent Eisenstein sum of exponent $3/2$ gives absolute locally normal convergence.
+
+\begin{lemma}[Image kernel]\label{lem:kernel}
+The identity term has measure $\sigma$. The other terms have density $K\sigma$ on the cone relative to $\dd\nu_J=2\dd E/\sqrt{E^2-J^2}$. With $p=(e+j)/2$, $p'=(e-j)/2$,
+\begin{equation}\label{eq:kernel}
+ (K\sigma)_J(E)=\sum_{r\ge1,j}\frac{S_r(J,j)}r\int
+ \left[\cos\frac{4\pi\sqrt{pu}}r\cos\frac{4\pi\sqrt{p'v}}r-1\right]\dd\sigma_j(e),
+\end{equation}
+where $S_r(J,j)=\sum_{d\bmod r}^{*}\e^{2\pi i(Jd+jd^{-1})/r}$, $S_1=1$. Cosines of square roots are entire in their squared arguments. For inputs on the cone,
+\begin{equation}\label{eq:moment}
+ |(K\sigma)_J(E)|\le 200 E\sum_j\int e\dd|\sigma_j|(e).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For lower row $(r,d)$ with $r>0$, write $w=\tau+d/r$ and $\gamma\tau=a/r-1/(r^2w)$ with $ad\equiv1\pmod r$. The Gaussian integral
+\[
+ \int_0^\infty\sqrt{2/u}\cos(4\pi\sqrt{pu}/r)\e^{2\pi iwu}\dd u
+ =(-iw)^{-1/2}\e^{-2\pi ip/(r^2w)}
+\]
+and its right-moving conjugate give the two chiral factors. The Jacobian $\dd u\dd v=\tfrac12\dd E\dd J$ leaves $2/\sqrt{E^2-J^2}$; the transformed $\sqrt y$ supplies $1/r$ after the Gaussian factors. Periodizing in $d$ within each residue class selects integer $J$ by Fourier inversion and gives $S_r$. The sum is real by $d\mapsto-d$, and $|S_r|\le r$.
+
+The subtracted 1 is legal spin by spin. It gives a real-line tail $O(|w|^{-2})$ after including the Gaussian prefactor. For compact inputs the subtracted product is bounded by $\mathrm{const}\cdot Er^{-2}\exp(\mathrm{const}\sqrt E/r)$, by the second-order cosine remainder. This controls inversion and summation with the heat factor: the nonzero tips have only an integrable inverse square root, and the factor $E$ cancels the singularity of $\nu_0$ at zero. There is no point mass there. For cone inputs use $|\cos a\cos b-1|\le(a^2+b^2)/2$, $pu+p'v\le eE$ and $8\pi^2\zeta(2)<200$. Truncating the high tail and restoring its mass at a fixed cone point now proves the formula for the stated moment class.
+\end{proof}
+For infinitely many blocks we will sum their modular completions only after proving summability of the identity terms and of the block images separately.
+
+\subsection{The source and the two edges of the cone}
+Write
+\[
+ P=4\pi\sqrt{Cg},\qquad U=4\pi\sqrt{Cu/2},\qquad V=4\pi\sqrt{Cv/2},
+\]
+\[
+ t=\frac{U+V}{P}=\phi(E/g,J/g),\qquad
+ \phi(x,k)=\frac{\sqrt{x+k}+\sqrt{x-k}}2.
+\]
+Take the four vacuum terms $(e,j;\text{mass})=(-C,0;1),(1-C,\pm1;-1),(2-C,0;1)$ and four unit primaries
+\begin{equation}\label{eq:aux}
+ h_0=\ceil{\log C},\quad (j_1,j_2)=(\floor{3C/2},\floor{7C/4}),\qquad
+ (e_i,\pm j_i)=(j_i-C+2h_0,\pm j_i).
+\end{equation}
+On each spin subtract its total mass times the uniform probability on $[2C,2C+1]$. Call this signed compensation $\sigma_{\comp}$, the resulting seed $\sigma_{\rm base}$ and its image $B=K\sigma_{\rm base}$. Put $a=\sqrt{1-2h_0/C}$ and $d_i=\sqrt{(e_i+j_i)/C}\le\sqrt{2.6}$ for large $C$.
+
+\begin{lemma}\label{lem:base}
+For sufficiently large $C$, with $c_1>0$ absolute,
+\begin{equation}\label{eq:base}
+ |B_J(E)|\le10^6 CE\e^{Pt}\quad(E\ge |J|),\qquad
+ B_J(E)\ge c_1\e^{aPt}\quad(E\ge\max(C/4,|J|)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the cosine remainder as in Lemma~\ref{lem:kernel}; the negative chiral energies have magnitude at most $C/2$. For $r\ge2$ the same upper bound holds with $Pt/2$ in the exponential. Suppose $U\ge V$, so $U\ge\pi C$ in the lower-bound region. At $r=1$ the compensators cost at most 8, and the vacuum gives $D_v(U)D_v(V)$, where
+\[
+ D_v(s)=\cosh s-\cosh(s\sqrt{1-2/C}).
+\]
+Factoring the difference into two hyperbolic sines gives $D_v(U)\ge\e^U/5$, and $D_v(V)\ge\e^V/(20C)$ for $V\ge1/2$. The auxiliary contribution is
+$\sum_i[\cosh(aU)\cos(d_iV)+\cosh(aV)\cos(d_iU)]$.
+Its absolute value divided by $\e^{U+V}$ is at most $4C^{-\pi}$ since $1-a\ge h_0/C$. Thus for $V\ge1/2$ we obtain a constant times $\e^{Pt}/C$. If $V<1/2$, each first summand is at least $\e^{aU}/4$ by $\cos(d_iV)\ge1-d_i^2V^2/2$, and the others are bounded. This supplies positivity precisely where the vacuum factor degenerates. The opposite edge follows by symmetry.
+\end{proof}
+
+\section[The strip construction]{Moving the low spectrum by a strip construction}\label{sec:strip}
+\subsection{A real-line transform and its limitation}\label{sub:gamma}
+A comparison transform will also be used for the towers in Section~5. For $x<A^2$ put $d=\sqrt{A^2-x}$. Represent a point at $w=-id$ by a real-line functional $Q_{\rm r}$ acting at energies proportional to $A^2+w^2$, with weight
+\begin{equation}\label{eq:real}
+ \e^{\omega(d-iw)}\left(\frac{L+d}{L+iw}\right)^n
+ \left(\frac1{d-iw}-\frac1d\right)\frac{\dd w}{2\pi},
+ \qquad L,\omega>0,\quad n\ge 2.
+\end{equation}
+The functional is real on real even functions. If $F_n,f_n$ are the CDF and density of the gamma law of shape $n$ and rate $L+d$, extended by zero on the negative half-line, then
+\begin{equation}\label{eq:gamma}
+ Q_{\rm r}\e^{i\xi w}=\e^{d\xi}\big[1-F_n(\xi-\omega)-f_n(\xi-\omega)/d\big].
+\end{equation}
+Indeed write $(L+iw)^{-n}$ as the Laplace integral of $t^{n-1}\e^{-Lt}/(n-1)!$ and $(d-iw)^{-1}$ as that of $\e^{-ds}$. Fourier inversion sets $t=\xi-\omega+s$. The term $-1/d$ sets $s=0$ and produces the density, which cannot be dropped. The even response is exactly $\cosh(d\xi)$ for $0\le\xi\le\omega$.
+
+For $s,D\ge0$ the Fourier measure of $\cos(s\sqrt{w^2+D^2})$ is
+\begin{equation}\label{eq:bessel}
+ \frac{\delta_{-s}+\delta_s}2-
+ \frac{sD J_1(D\sqrt{s^2-\xi^2})}{2\sqrt{s^2-\xi^2}}\id_{|\xi|<s}\dd\xi .
+\end{equation}
+To see this, integrate the power series for $J_0(D\sqrt{s^2-\xi^2})/2$ against $\e^{i\xi w}$ on $[-s,s]$. The beta integrals of $\xi^{2j}(s^2-\xi^2)^k$ give $\sin(s\sqrt{w^2+D^2})/\sqrt{w^2+D^2}$. Differentiation in $s$ gives both endpoint atoms and the displayed density. Products convolve these measures. For an input $x=e/g$ on the cone with $|j|/g\le x\le1<A^2$, the frequency radius in \eqref{eq:kernel} after the substitution $x\mapsto A^2+w^2$ is $Pbt/r$. Thus $\omega=PbT$ gives exact cancellation for $t/r\le T$.
+
+There is an independent half-moment check. For $l=\sqrt{A^2+s}>d$ integrate \eqref{eq:gamma} against $\e^{-l\xi}/l$ on positive frequencies after evenization. The gamma Laplace transform gives
+\[
+ Q_{\rm r}\frac1{l^2+w^2}-\frac1{l^2-d^2}
+ =-\frac{\e^{-(l-d)\omega}}{2l}\left(\frac1{l-d}+\frac1d\right)
+ \left(\frac{L+d}{L+l}\right)^n .
+\]
+Using $\sqrt x=\pi^{-1}\int_0^\infty x(x+s)^{-1}s^{-1/2}\dd s$ yields, for $n>2$,
+\begin{equation}\label{eq:realcut}
+ \sqrt x-Q_{\rm r}\sqrt{A^2+w^2}
+ =-\frac1{2\pi d}\int_0^\infty\frac{\sqrt s}{l-d}\e^{\omega(d-l)}
+ \left(\frac{L+d}{L+l}\right)^n\dd s .
+\end{equation}
+Truncation first justifies the exchanges; $l-d=(x+s)/(l+d)$ controls the endpoint even for $x=0$.
+
+\paragraph{Why change the domain?}
+For $n=\ceil{\nu P}$ the real density near $w=0$ at $x=1$ has exponential cost $bT d_1+\nu\log(1+d_1/L)$, $d_1=\sqrt{A^2-1}$. Requiring this cost at most $A-1$ for $T\ge1$, $\nu\ge0$, and shifting a whole horizontal line past the deepest pole to height $\eta>A$ with $b\eta\le1$, would require
+\[
+ b^2\le\frac{A-1}{A+1}<\frac{1-b}{1+b},\qquad b^3+b^2+b<1.
+\]
+This excludes even our rational choice. It only obstructs those simultaneous requirements. We replace the exact zero region by a small operator in a weighted norm.
+
+\subsection{The slit coordinate and a positive margin}\label{sub:margin}
+First fix $A=1.0001$, $\alpha=0.8705$, $\sigma=0.9999999$. For $0\le k=|j|/g\le x=e/g\le1$ write $S=\sqrt{A^2-k}$, $a_k=\cosh(\alpha S)$ and on $0\le\Rea z\le\pi/2$ put
+\begin{equation}\label{eq:slit}
+ X_k(z)=k+\alpha^{-2}\arcosh^2(a_k\cos z),\qquad
+ d_x=\arccos\!\left(\frac{\cosh(\alpha\sqrt{x-k})}{a_k}\right).
+\end{equation}
+The square of the principal inverse hyperbolic cosine continues across 1 and is analytic on a neighborhood of the closed right half-plane. We have $X_k(d_x)=x$, $X_k(iw)\ge A^2$, and on the right boundary $|\Ima\sqrt{X_k-k}|=\pi/(2\alpha)$. This is an upper bound throughout the strip by $\Rea(a_k\cos z)\ge0$. Adding $2k$ inside the square root can only decrease the absolute imaginary part, by $2|\Ima\sqrt z|^2=|z|-\Rea z$. Also
+\[
+ \sin d_x>.008,\qquad d_x<.78,\qquad \cos d_x>.7 .
+\]
+Indeed $a_k<1.41$, $a_k^2-\cosh^2(\alpha\sqrt{x-k})\ge\alpha^2(A^2-1)$, and $a_k\cos(.78)<1$; the degree-six alternating cosine sum at $.78$ exceeds $7/10$.
+
+Let $f_k$ be analytic, real on the real interval, with real part the at-most-linearly growing harmonic extension of $\phi(X_k(iw),k)$ on the left and zero on the right. We give the kernel and its regularity in Section~\ref{sub:shape}. The required inequality is
+\begin{equation}\label{eq:budget}
+ \sigma f_k(d_x)\ge\phi(x,k)+1.9\cdot10^{-7}.
+\end{equation}
+To prove it write
+\[
+ F(p)=\tfrac12(p+\sqrt{p^2+2k}),\quad
+ H(y)=F\big(\alpha^{-1}\arcosh(a_k\sqrt{1+y})\big),
+\]
+\[
+ H_0=F(S),\qquad D=\int_0^\infty\frac{H(\sinh^2 t)-H_0}{\sinh^2 t}\dd t .
+\]
+On the real domain used here $H$ is increasing and concave: $p^2$ is obtained by inverting the increasing convex function $u\mapsto\cosh^2(\alpha\sqrt u)$ (positive series coefficients) on an affine argument. The two square roots are increasing concave functions of $p^2$. For $v=d_x$, $s=\sin v$, $c_v=\cos v$, we have $H(-s^2)=\phi(x,k)$ and the strip Poisson formula reads
+\[
+ f_k(v)=H_0(1-2v/\pi)+\frac{2sc_v}{\pi}
+ \int_0^\infty\frac{H(\sinh^2 t)-H_0}{\sinh^2 t+s^2}\dd t.
+\]
+The integral differs from $D$ by a loss at most $H'(0)s^2\int_0^\infty(\sinh^2t+s^2)^{-1}\dd t=H'(0)s(\pi/2-v)/c_v$, using $\tanh t$ as variable. The tangent bound on $H(-s^2)$ now gives
+\begin{equation}\label{eq:poissongain}
+ f_k(v)-H(-s^2)\ge\frac2\pi\big\{sc_v(D-H_0)+vs^2 H'(0)-(v-sc_v)H_0\big\}.
+\end{equation}
+The alternating Taylor bounds give
+$ (v-sc_v)/(vs^2)\le(2/3-2v^2/15+4v^4/315)/(1-v^2/3)<.76$;
+after clearing the denominator the difference is concave in $v^2$ and positive at both endpoints. The following certificate proves $H_0/H'(0)<5/4$ and $\alpha(D-H_0)>.0001$. Hence \eqref{eq:poissongain} exceeds $3\cdot10^{-7}$ and $\phi(x,k)\le1$ gives \eqref{eq:budget}.
+
+\begin{lemma}[Spin deficit and arithmetic certificate]\label{lem:defect}
+Put $s_0=\sinh(\alpha S)$, $u(t)=\arsinh(s_0\cosh t)$ and $B_*=2\alpha^2 k$. Then $H_0/H'(0)=2\alpha\sqrt{A^2+k}\tanh(\alpha S)$ and
+\begin{equation}\label{eq:defect}
+ \cD(A,k,\alpha):=\alpha(D-H_0)
+ =-\log s_0-\frac12\int_0^\infty\left(1-\frac{u(t)}{\sqrt{u(t)^2+B_*}}\right)\dd t .
+\end{equation}
+For the fixed parameters of this subsection, uniformly on $0\le k\le1$, $\cD\ge1255367/10^{10}$ and $H_0/H'(0)<5/4$.
+\end{lemma}
+\begin{proof}
+Differentiate $H$ at zero. For $D$ integrate by parts with primitive $1-\coth t$; the endpoint products vanish since the numerator is quadratic at zero and at most linear at infinity. Using $\cosh(\alpha p)=a_k\cosh t$ gives
+\[
+ D-H_0=\lim_{R\to\infty}\left[\int_S^R F'(p)\frac{\cosh(\alpha p)}{\sqrt{\sinh^2(\alpha p)-s_0^2}}\dd p-F(R)\right].
+\]
+Substitute $\sinh(\alpha p)=s_0\cosh t$ and use $u(t)=t+\log s_0+o(1)$ and $F(R)=R+o(1)$. This proves \eqref{eq:defect}; the integral vanishes precisely at zero spin.
+
+Here are details of the enclosure implemented in \texttt{strip()} in \prog. Use spin cells of length $1/4000$ in $[.13,.31]$ and $1/400$ elsewhere. On each cell $[k_0,k_1]$ use $k_0$ in $-\log s_0$ and $k_1$ in the integrand, which increases with $k$ and decreases with $t$. On $[0,6]$ use left sums of mesh $1/512$. For the tail, $u(t)\ge t+\log s_0$ gives the upper integral $\sqrt{l^2+B_*}-l$ with $l=6+\log s_0>0$. For the derivative ratio bound the square root at $k_1$ and the hyperbolic tangent at $k_0$.
+
+The $1048\times3072$ rectangles require no floating-point decisions. At scale $10^{10}$ square roots use integer square roots rounded out. For $0\le z\le6$ use the hyperbolic series through degree 39, adding twice the first omitted term for an upper bound (successive tail ratios are below $1/2$). Reduce logarithms by powers of two, then use $\log y=2\artanh((y-1)/(y+1))$ on $[1,2]$, with the positive series and a geometric upper tail. In the lower bound on $u$, every product and quotient in the positive series is rounded down; the denominator of $u/\sqrt{u^2+B_*}$ is rounded up after substituting this lower $u$ and upper $B_*$. This is valid by monotonicity of the ratio. The smallest certified lower endpoint is the stated integer divided by $10^{10}$ on the cell beginning at $887/4000$. The largest certified ratio is below $1.244$. The elementary comparisons with $\pi$ use $3.14159<\pi<3.14160$ from the alternating series in Machin's formula.
+\end{proof}
+
+\subsection{A lift with small image and exact low-band inverse}\label{sub:lift}
+For a unit input at $(e,j)$ below $g$ on the cone let $d=d_x$, $f=f_k$. Write $R_l$ for the upward integral
+\begin{equation}\label{eq:lift}
+ R_l[F]=\int_{\Rea z=l}\frac{z/d}{d-z}
+ \exp\!\big(P\sigma(f(z)-f(d))+z^2-d^2\big) F(gX_k(z))\frac{\dd z}{2\pi i} .
+\end{equation}
+On the same spin take the uniform probability $\chi$ on $[2g,2g+1]$. Define $Q=R_0-R_{\pi/2}[1]\chi$ and $D_*\delta_{e,j}=\delta_{e,j}-Q$. Here $R_0$ is a real signed measure by reflection. The numerator $z$ cancels the simple zero of $\dd X_k(iw)/\dd w$ at $w=0$; away from zero the change of variable is regular, with derivative growing linearly at infinity. The Gaussian $\e^{-w^2}$ dominates the linear exponential for fixed $P$. The clockwise rectangle crosses the pole of residue $-F(e)$, so $R_0[F]-R_{\pi/2}[F]=F(e)$ for constants and each entire cosine kernel. Thus $D_*$ has zero mass on every spin. The complex boundary estimates images; it never adds complex energies to the spectrum.
+
+Let $\cL$ restrict a density to $|J|\le E<g$ and multiply by $\dd\nu_J$; on measures it denotes restriction only. Then $\cL D_*=I$. For low measures use
+\[
+ \norm\lambda_* =\sum_j\int\e^{-P\phi(e/g,j/g)}\dd|\lambda_j|(e),\qquad
+ \beta=\frac{b\pi}{2\alpha}<1,\qquad \ep=10^{-7}.
+\]
+In this subsection $b<2\alpha/\pi$; polynomial factors may depend on the fixed parameters.
+
+\begin{lemma}[Two separate bounds]\label{lem:lift}
+On $E\ge |J|$ one has
+\begin{equation}\label{eq:bounds}
+\begin{aligned}
+ |(KD_*\lambda)_J(E)|&\le\norm\lambda_* E\,\poly(C)\e^{-\ep P+\beta Pt},\\
+ \left|\frac{\dd(D_*\lambda)_{\hi,J}}{\dd\nu_J}(E)\right|
+ &\le\norm\lambda_*\poly(C,E)\e^{-\ep P+\sigma Pt},
+\end{aligned}
+\end{equation}
+where the high part means $E\ge g$.
+\end{lemma}
+\begin{proof}
+On the right edge $\Rea f=0$. By \eqref{eq:budget}, $\e^{-P\sigma f(d)}$ pays the weight of the input and a factor $\e^{-\ep P}$. The two square-root bounds in \eqref{eq:slit} give exponential growth at most $\e^{\beta Pt/r}$ in the product. Writing the product as two cosines of sums and differences and using the integral second-order remainder after subtracting 1 gives the additional factor $O(gE(1+|\Ima z|^2)/r^2)$. This is integrable against the Gaussian and summable in $r$. The $\chi$ term obeys the same real second-order bound as \eqref{eq:moment}. This proves the first estimate. On the left edge the exponential from $f$ is exactly $\exp(P\sigma(\phi(X_k(iw),k)-f(d)))$. The Jacobian cancellation just noted, $\dd E/\dd\nu_J\le E/2$ and the bounded probability density give the second. All estimates are uniform in the compact input triangle, including its tip. The Gaussian also removes the horizontal ends for each fixed $P$.
+\end{proof}
+
+Since $\int_{|J|}^g E\dd\nu_J\le2g$ on each of at most $2g+1$ spins, $\norm{\cL KD_*}_{*\to *}\le\poly(C)\e^{-\ep P}$. Moreover $\norm{\cL B}_*\le\poly(C)$ by \eqref{eq:base}. Define
+\begin{equation}\label{eq:inverse}
+\begin{aligned}
+ \lambda&=-(I+\cL KD_*)^{-1}\cL B,\\
+ D^0\dd\nu&=(B+KD_*\lambda)\dd\nu+\sigma_{\comp}+(D_*\lambda)_{\hi}
+ \qquad(E\ge g).
+\end{aligned}
+\end{equation}
+The Neumann inverse has norm at most 2 for large $C$. The low cone in $\cP\sigma_{\rm base}+\cP D_*\lambda$ cancels exactly. Both identity compensations in \eqref{eq:inverse} must be kept. On the high cone $t\ge\sqrt{E/(2g)}\ge1/\sqrt2$ and $a\to1$, so both corrections in \eqref{eq:bounds} are exponentially smaller than the lower bound in \eqref{eq:base}. Indeed $2\sqrt2\pi\sqrt{CE}\le Pt\le4\pi\sqrt{CE}$ absorbs any fixed polynomial. The compact compensation has only polynomial size relative to $\nu$. Consequently, for large $C$,
+\begin{equation}\label{eq:high}
+ \e^{8.5\sqrt{CE}}\le D^0_J(E)\le\e^{13\sqrt{CE}}
+ \qquad(E\ge\max(g,|J|)).
+\end{equation}
+Estimating the image by the total variation of the real copy would instead cost $\exp(O(P^2))$ and would not prove the cancellation estimate.
+
+\subsection{The sharp threshold for this harmonic extension}\label{sub:shape}
+For $A=1$, $0\le k<1$, define $\asp$ by
+\begin{equation}\label{eq:sharp}
+ \min_{0\le k<1}\cD(1,k,\asp)=0 .
+\end{equation}
+The precise optimization is the following. At a common $\alpha$ one may choose any $A>1$. For each $k$ the real part of an analytic weight must grow at most linearly, be at most $\phi(X_k(iw),k)$ on the left and at most zero on the right, and exceed $\phi(x,k)$ at every pole $d_x$. We still require $\beta<1$. We prove that the supremal $\alpha$ for the boundary and pole inequalities is $\asp$. This is a statement about these weights, not a universal obstruction for spectra.
+
+\begin{lemma}[Monotonicity of the deficit]\label{lem:mono}
+In \eqref{eq:defect} regard $L=\log s_0$ and $B_*$ as independent variables. Then $\cD$ is nonincreasing in $B_*$ and
+\[
+ \partial_L\cD\le-1+\frac12\left(\frac{2}{3\sqrt3}+\frac1{\tanh 1}\right)<-0.13.
+\]
+The minimum in \eqref{eq:sharp} is continuous and strictly decreasing in $\alpha>0$, and has a unique zero in $(.8705,.8709)$.
+\end{lemma}
+\begin{proof}
+Since $\partial_L u=\tanh u$ and $u'=\tanh u\tanh t$, differentiation gives
+\[
+ \partial_L\cD=-1+\tfrac12\int_0^\infty
+ \frac{B_*\tanh u}{(u^2+B_*)^{3/2}}\dd t .
+\]
+The integrand is zero at $B_*=0$ and is $O((1+t)^{-3})$ locally uniformly in the parameters at infinity. On $[0,1]$ it is at most $B_*u/(u^2+B_*)^{3/2}\le2/(3\sqrt3)$. On the tail change variables to $u$ and integrate the derivative of $u/\sqrt{u^2+B_*}$; the cost is at most $1/\tanh 1$. Monotonicity in $B_*$ follows directly from the integrand in \eqref{eq:defect}. Thus increasing $A$ or $\alpha$ strictly decreases $\cD$. As $k\uparrow1$ at $A=1$, $L\to-\infty$ and the derivative bound forces $\cD\to+\infty$, uniformly for $\alpha$ in compact positive intervals. The minimum may therefore be taken on a locally common compact set. Continuity follows by dominated convergence there; strict decrease follows by testing a previous minimizer.
+
+Lemma~\ref{lem:defect} and monotonicity in $A$ give the positive sign at $.8705$. For the reverse sign, the routine \texttt{envelope\_endpoint()} in \prog\ certifies
+\[
+ \cD(1,.221,.8709)\le-317841/10^{10}.
+\]
+Here one needs a \emph{lower} integral: take right sums to 6 with mesh $1/4096$, rounding $u$ up and $B_*$ down. For $t\ge6$, $s_0>.8$ and $\arsinh v\le\log(2v)+1/(4v^2)$ give $u\le t+\log s_0+.0001$. The tail is bounded below by $\sqrt{l^2+B_*}-l$ at this upper $l=6+\log s_0+.0001$. The upper logarithm uses the series through power 23 after binary reduction, with remaining error below $10^{-10}$. All directed comparisons use integers or fractions.
+\end{proof}
+
+\begin{lemma}[Poisson extension and boundary differentiation]\label{lem:poisson}
+Fix $k,\alpha$ and let $\lambda=\log a_k>0$ vary. Write
+$h_\lambda(t)=F(\alpha^{-1}\arcosh(\e^\lambda\cosh t))$. The harmonic extension $U_\lambda=\Rea f(\,\cdot\,;\lambda)$ exists, is maximal under the two boundary inequalities, and has inward derivative
+\[
+ f_z(0;\lambda)=\partial_v U_\lambda(0,0)=\frac2\pi(D-H_0)=\frac{2}{\pi\alpha}\cD(A,k,\alpha).
+\]
+On compact positive $\lambda$-intervals the harmonic extension can be differentiated in $\lambda$ up to both edges; its first spatial derivatives grow at most linearly.
+\end{lemma}
+\begin{proof}
+\emph{Interior.} For $z=v+iw$, $0<v<\pi/2$, put
+\[
+ K_v(t)=\frac{\sin(2v)}{\pi(\cosh(2t)-\cos(2v))},\qquad
+ U_\lambda(v,w)=\int_{\R}K_v(w-t)h_\lambda(t)\dd t.
+\]
+The kernel is $\Rea\cot(v+it)/\pi$ and its integral is $1-2v/\pi$ by the substitution $\tanh t$. Away from the edges all derivatives have exponential tails. The left data grow at most linearly, so the integral is harmonic by differentiation on compact substrips. Positivity, the mass formula, and $K_v(t)=O(\sin(2v)\e^{-2|t|})$ for $|t|\ge1$ give the linear bound. As $v\downarrow0$ this is an approximate identity; as $v\uparrow\pi/2$ its mass tends to zero. The strip is simply connected. Evenness in $w$ permits a harmonic conjugate zero on $w=0$, fixing $f$ uniquely.
+
+\emph{Normal derivative.} On compact positive parameter intervals $\partial_\lambda h_\lambda$ and the first two tangential derivatives are bounded, by direct differentiation. Thus $\partial_\lambda U_\lambda=K_v*\partial_\lambda h_\lambda$, with the same boundary convergence, and tangential differentiation passes to the data. For the left normal derivative at zero subtract the constant $H_0=h_\lambda(0)$. The constant contributes $-2H_0/\pi$. In the remaining difference quotient $K_v(t)/v\le 1/(\pi\sinh^2 t)$, and $h_\lambda(t)-H_0$ is $O(t^2)$ at zero and $O(1+|t|)$ at infinity. Dominated convergence gives $2D/\pi$. Since the tangential derivative there vanishes, the complex derivative is real and has precisely the claimed value.
+
+For regularity elsewhere on the left, the data extend analytically to a strip $|\Ima t|<\delta$ of uniform positive width: choose $\e^{\min\lambda}\cos\delta>1$ and, if needed, shrink $\delta$ so that the inner square root in $F$ stays off its cut. The extensions and their parameter derivatives have at most linear growth. Subtract $\Rea h_\lambda(-iz)$ locally at that edge and reflect the zero-boundary harmonic difference oddly. At the right edge reflect directly. Fixed-radius interior gradient estimates on the reflected disks and on the remaining substrip give the asserted growth of $f_z$. The same argument for parameter differences, or integration of the differentiated Cauchy--Riemann equations with the real-axis normalization, gives analytic $\partial_\lambda f$ with the asserted boundary real part.
+
+\emph{Infinity.} A positive harmonic barrier is $b(v,w)=\cos(v-\pi/4)\cosh w$. It is at least $\cosh w/\sqrt2$ throughout the closed strip. From any harmonic difference with nonpositive edge values and polynomial growth subtract $\epsilon b$. The result is nonpositive on both horizontal ends of every sufficiently tall rectangle. The maximum principle followed by $\epsilon\downarrow0$ proves maximality, and uniqueness for equal edge data by applying the argument to both signs.
+\end{proof}
+
+\begin{lemma}[Motion at fixed physical energy]\label{lem:motion}
+While $A>\sqrt x$, for fixed $k\le x$ and $\alpha$ one has
+\begin{equation}\label{eq:shape}
+ \frac{\mathrm d}{\mathrm d\lambda} f(d_x;\lambda)
+ = f_z(0;\lambda)\cot d_x
+ =\frac{2}{\pi\alpha}\cD(A,k,\alpha)\cot d_x .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The preimage moves: $\partial_\lambda d_x=\cot d_x$. Consider the analytic function
+\[
+ H_*(z)=\partial_\lambda f(z;\lambda)+\cot z\,[f_z(z;\lambda)-f_z(0;\lambda)].
+\]
+The subtraction removes the singularity at 0. At $z=it\ne0$, $\cot z=-i\coth t$ and $\Rea H_*=\partial_\lambda h_\lambda-\coth t\,\partial_t h_\lambda=0$ since $h_\lambda$ depends on $\e^\lambda\cosh t$. On the right $\cot z$ is purely imaginary and the boundary real part of $f$ is constant, so $\Rea H_*=0$ there too. Lemma~\ref{lem:poisson} gives polynomial growth of the real part and the barrier shows it is identically zero. Reality on the real interval gives $H_*=0$. Substitution of $d_x$ and the chain rule prove \eqref{eq:shape}.
+\end{proof}
+
+\begin{proposition}\label{prop:sharp}
+The strict pole inequalities are feasible precisely for $0<\alpha<\asp$. For every such $\alpha$, \eqref{eq:bounds}--\eqref{eq:high} hold with some $A>1$, $\sigma<1$ and $\ep>0$ whenever $b<2\alpha/\pi$ in the range of Theorem A.
+\end{proposition}
+\begin{proof}
+For $\alpha\ge\asp$, take a minimizer of \eqref{eq:sharp} and $x=1$. As soon as $A$ increases from 1 the derivative in \eqref{eq:shape} is strictly negative, so even the maximal extension fails. Conversely if $\alpha<\asp$, choose $A>1$ close enough to 1 that $\cD(A,k,\alpha)>0$ for all $k\le1$. Away from $k=1$ this is compactness; near it use the uniform divergence as $L\to-\infty$ from Lemma~\ref{lem:mono}. Start the cut at $A'=\sqrt x$ and move it to $A$. The derivative is strictly positive all the way, since the deficit only decreases with $A'$. The starting limit is $\phi(x,k)$, even for $x=k$: $|\partial_t\arcosh(a\cosh t)|\le1$ for $a\ge1$, so the data have a common Lipschitz bound and linear growth and the Poisson kernels approach the boundary uniformly in this family. The same argument applies at $x=k=0$. At the final cut the strict margin has a positive minimum on the compact triangle. Taking $\sigma<1$ sufficiently close to one preserves a uniform margin. The two estimates and inverse now apply without change.
+\end{proof}
+At $k=0,A=1$ the equation reduces to $-\log\sinh\alpha=0$, or $\alpha=\arsinh 1$. Substitution gives $(1+(2\arsinh(1)/\pi)^2)/12=1/\Lvar$. The subtracted integral in \eqref{eq:defect} is strictly positive at nonzero spin; the reverse enclosure proves that the uniform test has a strictly smaller threshold. It is the test, not the optimal spinning gap, that has been separated from the scalar calculation.
+
+\section[Integer discretization]{Integer discretization without refilling the gap}\label{sec:int}
+\subsection{Equal weights with control of every prefix}
+\begin{lemma}\label{lem:quad}
+On $[-1,1]$ let $\mu$ be an atomless measure of integer mass $M$ dominating $d^{40}$ times Lebesgue measure, for an integer $d\ge10$. One can select $M$ unit points in the open interval, continuously in the weak topology at fixed $M,d$, matching all moments through degree $d$. Their count minus $\mu$ has absolute value at most 2 on every initial interval.
+\end{lemma}
+\begin{proof}
+Divide into consecutive bins of unit mass with lengths $l_i\le d^{-40}$ and centroids $x_i$. For Chebyshev polynomials $T_l$, $1\le l\le d$, the residual vector $r$ (desired minus current moments) satisfies $\norm r_\infty\le d^4\sum_i l_i^2/2\le d^{-36}$, by Taylor expansion, cancellation of the first moment and two Markov inequalities. Put $\theta_j=\pi j/(d+1),\ z_j=\cos\theta_j$. Discrete sine orthogonality gives
+\[
+ A_{lj}=T_l'(z_j)=\frac{l\sin(l\theta_j)}{\sin\theta_j},\qquad
+ (A^{-1})_{jl}=\frac{2\sin\theta_j\sin(l\theta_j)}{(d+1)l},\qquad
+ \norm{A^{-1}}_\infty<2 .
+\]
+Center disjoint continuous trapezoidal hats $H_j$ at $z_j$, equal to 1 within $\rho/2$ and zero outside radius $\rho=d^{-8}$, linear between. Normalize $H_j(x_i)|x_{i\pm1}-x_i|$ over $i$ to columns $b_{ij}^\pm$, repeating the endpoint when a neighbor is missing. Centroid gaps are at most $2d^{-40}$; summing gaps in the flat part gives denominators at least $\rho-4d^{-40}\ge\rho/2$. Move point $i$ to
+\[
+ x_i+\sum_j t_j b_{ij}^{\operatorname{sgn}t_j},\qquad \norm t_\infty\le\rho/4 .
+\]
+Each moves by at most half the relevant neighbor gap and stays interior. Moved points lie within $2\rho$ of their hat center. For the moment change $G(t)$, $\norm{G'-A}_\infty\le2\rho d^5$ in each open orthant by the second derivative bound and column normalization. Piecewise integration along a segment gives the same Lipschitz bound for $G(t)-At$ across coordinate planes. Thus $A^{-1}(r-G(t)+At)$ is a contraction of the indicated cube into itself: the constant term is at most $2d^{-36}$ and the contraction factor is at most $4\rho d^5<1/4$. Its fixed point is continuous since bin boundaries, centroids and weights vary continuously and the contraction is uniform. Before motion the prefix error is at most 1. At most one point can cross a cut in either direction, giving the extra unit. Coincident points are counted with multiplicity.
+\end{proof}
+
+\subsection{Infinite blocks and their images}
+Fix $b$ in Theorem A and choose the parameters of Proposition~\ref{prop:sharp}. For $J\in\Z$, $l=0,1,\ldots$, set
+\[
+ b_J=\max(g,|J|),\qquad m=b_J+l,\qquad R=\sqrt{Cm},\qquad d_m=\ceil{\e^{.06R}} .
+\]
+Use the product of weak-star compact convex sets of signed measures $\delta_{Jl}$ supported on $I_{Jl}=[\max(b_J,m-1/4),m+5/4]$, of total variation at most $\e^{15R}$ and moments zero through $d_m$ (including degree zero). Impose spin reversal by identification of opposite blocks. Set $T_\delta=\sum_{J,l}K\delta_{Jl}$.
+
+\begin{lemma}\label{lem:block}
+For all large $C$, the sum of absolute block images is bounded by $\e^{\sqrt{CE}/2}$ on the high cone and has total mass against $\nu$ below $g$ at most $\e^{-g^3}$. The image map is continuous into local total variation after multiplication by $\nu$.
+\end{lemma}
+\begin{proof}
+In each cosine product the terms of total order $2n$ in the phases are polynomials of degree at most $n$ in input energy, bounded in absolute value by $(4\pi\sqrt{2mE}/r)^{2n}/(2n)!$ since $\sqrt{pu}+\sqrt{p'v}\le\sqrt{eE}$ and $e\le2m$. Only $n>d_m$ remain. For
+\begin{equation}\label{eq:rsplit}
+ r\ge\max(1,128\sqrt{mE}/d_m)
+\end{equation}
+keep one pair of powers for a bound $10^4mE/r^2$. The rest has base at most $3\cdot4\pi\sqrt2/(2\cdot128)<1/4$ raised to $2n-2$, by $(2n-2)!\ge((2n-2)/3)^{2n-2}$. After summing the geometric tail and $r^{-2}$ and including variation this costs at most $E\e^{-d_m}$. For $E\le10^6m$ this covers all $r$ once $C$ is large, since uniformly for $m\ge C/4$ we have $d_m\ge 3m^3+128000m+10^5R$. Otherwise the remaining terms contribute at most $400mE\e^{15R}$ by \eqref{eq:moment}, with $15R\le.015\sqrt{CE}$. There are at most $10(1+m)$ blocks per unit band of $m$. Summing proves the high bound, and below $g$ keeping $E$ until after integration against $\nu$ gives the stated superexponential estimate.
+
+For one input block the kernel on any compact output window is jointly continuous by the summable $r^{-2}$ tail. On spin zero divide the kernel by $E$ and extend by its series at zero before multiplying by $2\dd E$. The resulting family of continuous input functions indexed by output energy has a finite uniform $\epsilon$-net. Weak-star convergence on a bounded variation ball thus gives uniform output convergence. Nonzero cone tips have integrable singularities, only finitely many output spins occur locally, and the block tail is uniformly summable. This proves continuity.
+\end{proof}
+
+\subsection{The fixed point and the torus trace}
+Cancel the image of the perturbation below the gap by
+\[
+ \lambda_\delta=-(I+\cL KD_*)^{-1}\cL T_\delta,\qquad
+ D(\delta)\dd\nu=D^0\dd\nu+(T_\delta+KD_*\lambda_\delta)\dd\nu+(D_*\lambda_\delta)_{\hi}
+\]
+on the high cone. We have $\norm{\lambda_\delta}_{\tv}\le2\e^{P-g^3}$. Here, unlike in the first inversion, a crude absolute estimate is useful. For one low atom the left edge in \eqref{eq:lift} is bounded by a polynomial times $\exp(O(P)(1+|w|)-w^2)$. The absolute first moment and supremal high density relative to $\nu$ are at most $\exp(O(P^2))$. Hence by \eqref{eq:moment} the second correction, including its identity part, costs at most $(1+E)\exp(-g^3/2)$. In particular
+\[
+ |D(\delta)-D^0|\le\e^{\sqrt{CE}}
+\]
+uniformly on the high cone. The bounded inverse, Lemma~\ref{lem:lift} and Lemma~\ref{lem:block} give local total variation continuity.
+
+On each spin round the cumulative $D^0\dd\nu$ masses from $b_J$ to $m=b_J+l$ to the nearest integers, with fixed tie rule. Successive differences are the prescribed quotas. Invert the cumulative $D(\delta)\dd\nu$ mass at these same integers, leaving the first endpoint fixed. At $m$ the mass error is at most $1+10(1+m)^2\e^R$, by the preceding bound and integration of $\nu_J$. On either side of a noninitial $m$ a length $1/4$ has mass at least $\e^{8\sqrt{C(m-1/4)}}/(4m)$ by \eqref{eq:high}. Thus all noninitial endpoints move by less than $1/4$, and every quota is positive. Strict increase and absence of atoms give continuity of the endpoints and of the restrictions to the moving intervals in total variation, also at the first cone tip.
+
+Each new interval is contained in $I_{Jl}$ and has length between $1/2$ and $3/2$. After affine rescaling to $[-1,1]$ the lower density is at least $\e^{8\sqrt{C(m-1/4)}}/(4m)>d_m^{40}$. Twice the quota is below $\e^{15R}$ by the upper bound in \eqref{eq:high} and the bound $10(1+m)$ for $\nu_J$ on a unit interval here. Apply Lemma~\ref{lem:quad} and return, for each block, the unit-point measure minus the new continuous restriction. Affine rescaling preserves moment matching. This is a continuous self-map of the compact convex product in its locally convex product topology. The Schauder--Tychonoff theorem gives a fixed point.
+
+\begin{proof}[Conclusion of Theorem A]
+At the fixed point the invariant sum
+\[
+ \cP\sigma_{\rm base}+\cP D_*(\lambda+\lambda_\delta)+\sum_{J,l}\cP\delta_{Jl}
+\]
+has zero low cone and its high continuous part cancels block by block. At positive temperature the block identities in a unit band are bounded, apart from the common $\sqrt y$, by $10(1+m)\e^{15R-2\pi y(m-1/4)}$ up to a constant on compact temperature intervals. The image bounds in Lemma~\ref{lem:block} are heat integrable, so the summed modular functions converge locally normally. Only finitely many blocks meet a compact energy interval and each has finite integer quota. The vacuum and \eqref{eq:aux} were kept separately; the latter have energy above $g$ for all sufficiently large $C$. Dividing by $\sqrt y|\eta|^2$ yields the asserted trace. The first scalar block is nonempty and ends below $g+5/4$. Letting $c\to\infty$ first at fixed $b$ proves \eqref{eq:main} by taking the supremum in $b$.
+\end{proof}
+
+\section[Scalar discrepancy]{A common scalar density and sharp logarithmic drift}\label{sec:drift}
+Fix the parameters of Section~\ref{sub:margin} and $1/2\le b<1.741/\pi$. At a common $c$, before choosing $b$ or rounding, set $X_{\min}=C/4$ and define on $E\ge X_{\min}$
+\[
+ \rho(E)\dd E=B_0(E)\dd\nu_0+(\sigma_{\comp})_0 .
+\]
+This density is positive for sufficiently large $C$ by \eqref{eq:base}. It includes the modular images of the auxiliary states. Let $N(I)$ count nonvacuum scalar primaries in an energy interval $I$, with multiplicity. We prove
+\begin{equation}\label{eq:drift}
+\begin{aligned}
+ \sup_{u\le x\le v}\left|N([u,x))-\int_u^x\rho(E)\dd E\right|
+ &\le K(c,b)\log(2+\ell),\qquad \ell=\int_u^v\rho(E)\dd E,\\
+ N([X_{\min},X))-\int_{X_{\min}}^X\rho(E)\dd E
+ &=-24\mu_b\sqrt X+o_c(\sqrt X),\qquad \mu_b>0,
+\end{aligned}
+\end{equation}
+for $X_{\min}\le u\le v$. The proof separates the prefix transform at fixed $c$ from the sign of its coefficient at large $c$.
+
+\subsection{The scalar prefix of a modular image}
+\begin{lemma}\label{lem:prefix}
+Use the subtracted kernel in \eqref{eq:kernel} on a single cone atom of energy $e$ and spin $j$. Its scalar image integrated from 0 to $X$ against $\nu_0$ is
+\begin{equation}\label{eq:ram}
+ 2\sum_{r\ge1}\frac{c_r(j)}r\big[H(a_+\sqrt X/r)+H(a_-\sqrt X/r)\big],\quad
+ H(z)=\int_0^z\frac{\cos t-1}{t}\dd t,
+\end{equation}
+where $a_\pm=2\pi(\sqrt{e+j}\pm\sqrt{e-j})$ and $c_r(j)=\sum_{d\mid(r,j)} d\,\mu_{\rm ar}(r/d)$ with $\mu_{\rm ar}$ the M\"obius function. Its absolute sum is $O(\sqrt{eX})$. After division by $\sqrt X$ the limit is $-24\sqrt e$ for $j=0$ and zero otherwise.
+\end{lemma}
+\begin{proof}
+Use the product-to-sum formula in \eqref{eq:kernel}, then $\dd\nu_0=2\dd E/E$. The scalar Kloosterman sum is the Ramanujan sum; inserting the divisor indicator for coprimality gives the stated formula. The bound $|H(z)|\lesssim\min(z^2,1+\log^+|z|)$ and $|c_r|\le r$ suffice by splitting at $r=|a_\pm|\sqrt X$. For fixed $j\ne0$, $|c_r(j)|\le\sum_{d\mid |j|}d$ gives at most logarithmic-square growth in $X$. For $j=0$ only $a_+=4\pi\sqrt e$ remains. The divisor formula gives Ces\`aro mean $\sum_{d\ge1}\mu_{\rm ar}(d)/d^2=1/\zeta(2)$ for $c_r(0)/r$. Apply this mean first to step functions on compact subintervals of $(0,\infty)$ in $r/(a_+\sqrt X)$, then use the preceding integrable bounds at both ends. The resulting integral is
+\[
+ \int_0^\infty H(1/s)\dd s=\int_0^\infty\frac{\cos z-1}{z^2}\dd z=-\frac\pi2,
+\]
+by integration by parts and the Dirichlet integral. Thus $2(4\pi)(-\pi/2)/\zeta(2)=-24$. When $e=0$ the kernel vanishes.
+\end{proof}
+
+The lemma applies directly by dominated convergence to sources with finite absolute half moment. The variation bounds of the rounding blocks are not summable, so they need a different estimate. Use \eqref{eq:rsplit} with $X$ in place of $E$ throughout $[0,X]$. Keeping the factor $r^{-2}$ before integration bounds the large-$r$ prefix of one block by
+\[
+ 10^6 mX\e^{15R}4^{-2d_m}\min\{1,d_m/\sqrt{mX}\} .
+\]
+For the smaller $r$ integrate \eqref{eq:ram} by parts in input energy against the cumulative block discrepancy, which is bounded by 2. We have $|zH'(z)|\le2$, and wherever the phase is nonzero,
+\[
+ \left|\partial_e\log|a_\pm|\right|=\frac{1}{2\sqrt{e^2-j^2}} .
+\]
+Its integral on the block is uniformly bounded, even for a block touching a nonzero cone tip. An identically zero phase contributes nothing. Hence the small-$r$ prefix is $O(\sqrt{mX}/d_m)$. Both estimates divided by $\sqrt X$ are summable over the blocks. The block identities have interval discrepancy at most 4, since only the two end blocks can contribute; the lift identity has finite variation for fixed $c$. Consequently the second formula of \eqref{eq:drift} holds with
+\begin{equation}\label{eq:mu}
+ \mu_b=\int\sqrt e\dd[D_*(\lambda+\lambda_\delta)]_0(e)
+       +\sum_l\int\sqrt e\dd\delta_{0l}(e),
+\end{equation}
+where each block is integrated before summation.
+
+For $v-u\ge1$, the reference mass of $[v-1,v]$ gives $\log(2+\ell)\gtrsim_c\sqrt v$ by \eqref{eq:base}, so the prefix estimate proves the first formula. For shorter windows the density of the finite-moment lift image against Lebesgue measure is bounded by \eqref{eq:moment}; the scalar lift copy also has bounded density by its Gaussian tail. For the large-$r$ block images use the same factorial estimate before integration. For small $r$ integrate by parts in the original cosine product: the derivative is bounded by a constant times
+\[
+ \frac{\sqrt E}r\big((e+j)^{-1/2}+(e-j)^{-1/2}\big).
+\]
+The parenthesis has uniformly bounded integral on a block. A small $r$ exists only if $d_m\le128\sqrt{mE}$, whence $m=O_c(\log^2(2+E))$. Counting blocks, summing $1/r$ and including $2/E$ gives $O_c(E^{-1/2}\log^5(2+E))$. This is bounded on $E\ge X_{\min}$. Thus the short-window discrepancy is even $O_c(1)$.
+
+\subsection{The half moment has a definite sign}
+In this subsection $f=f_0$ and $d_0=\arccos(1/\cosh(\alpha A))$. The left data $\arcosh(\cosh(\alpha A)\cosh t)/\alpha$ are convex in $t$ by differentiation. Their positive Poisson convolution is convex tangentially, hence concave in the real direction by harmonicity. The inward derivative at zero is positive, so one must locate the decreasing part of $f$. Since $\cosh(\alpha A+t)\ge\cosh(\alpha A)\cosh t$ for $t\ge0$,
+\[
+ f(d_0)\le A(1-2d_0/\pi)+\frac{2\sin(2d_0)}{\pi\alpha}
+ \int_0^\infty\frac{t\dd t}{\cosh(2t)-\cos(2d_0)}<.93 .
+\]
+Indeed $d_0>.75$, $\cos(2d_0)<.08$ by the Taylor inequalities in \prog, and the integral is at most $2\int_0^\infty t\e^{-2t}\dd t/.92$. Since $f(0)=A$, concavity gives $f'(d_0)<0$, hence strict decrease on $[d_0,\pi/2]$. Put
+\begin{equation}\label{eq:gammaexp}
+ \gamma=\max_{0\le x\le1}\{\sqrt x-\sigma f(d_x)\},\qquad
+ m_*=\sigma f(d_0)+\gamma .
+\end{equation}
+Here $\gamma<0$ by \eqref{eq:budget}, but $m_*>0$: $d_x=d_0+O(x)$ at zero, so the gain $\sqrt x$ dominates the loss $O(x)$. Every maximizer is bounded away from zero.
+
+\begin{lemma}[Scalar cut]\label{lem:cut}
+For the input $(gx,0)$, $0\le x\le1$, let $D_*[\sqrt{E/g}](gx)$ mean integration of this test function against the lifted unit atom. Then uniformly in $x$,
+\begin{equation}\label{eq:jump}
+\begin{aligned}
+ D_*[\sqrt{E/g}](gx)
+ ={}&-\frac1\pi\int_{d_0}^{\pi/2}\frac{z\sqrt{-X_0(z)}}{d_x(z-d_x)}
+ \e^{P\sigma(f(z)-f(d_x))+z^2-d_x^2}\dd z\\
+ &+O(\e^{-P\sigma f(d_x)}).
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Move the line in \eqref{eq:lift} to the right, now cutting the strip along $[d_0,\pi/2]$ for $\sqrt{X_0(z)}$. On the upper lip $X_0$ approaches the negative real axis from below, so the root is $-i\sqrt{-X_0}$; on the lower lip it is $+i\sqrt{-X_0}$. The clockwise outer contour gives the point value at $d_x$. Subtracting the real copy leaves the displayed negative jump. The right edge on both sides of the cut and the mass correction are bounded by the error shown, by the Gaussian and zero right boundary data. At $x=0$ take the limit: $\sqrt{z-d_0}/(z-d_x)\le(z-d_0)^{-1/2}$ is integrable. This also gives a uniform upper bound on the magnitude of the integral by a constant times $\exp(P\sigma(f(d_0)-f(d_x)))$. A matching lower bound up to an inverse polynomial holds near any maximizer in \eqref{eq:gammaexp}, by restricting to $1/P\le z-d_0\le2/P$ and using the simple zero of $X_0$.
+\end{proof}
+
+\begin{proposition}\label{prop:drift}
+For fixed $b$ and all sufficiently large $C$,
+\begin{equation}\label{eq:muasymp}
+ \mu_b>0,\qquad \log\mu_b=P m_*+o(C),
+\end{equation}
+where $m_*$ is independent of $b$.
+\end{proposition}
+\begin{proof}
+First replace $\lambda$ in \eqref{eq:mu} by $-\cL B$. On any fixed $x\ge\eta>0$ the scalar vacuum first image is positive and of size $\e^{P\sqrt x}$ up to polynomial factors above and below: both chiral phases are positive multiples of $C$ and the other images are exponentially smaller. Thus the two minus signs from $-\cL B$ and \eqref{eq:jump} yield a positive contribution. A one-sided interval of width $1/P$ at a maximizing $x$ supplies a lower bound $\e^{P m_*}$ times an inverse polynomial, because the maximand has bounded derivative there. Use the uniform upper bound of Lemma~\ref{lem:cut} for the other direction. Choosing $\eta$ small gives exponential separation on $[0,\eta]$ by \eqref{eq:gammaexp}; the factor $E$ in \eqref{eq:base} controls the scalar tip. The right-edge error loses $P\sigma f(d_0)$ in the exponent.
+
+The feedback cannot be discarded without an estimate. By \eqref{eq:inverse} the low scalar density of $\lambda+\cL B$ relative to $\nu_0$ is bounded by $E\poly(C)\exp(-\ep P+\beta P\sqrt x)$, by Lemma~\ref{lem:lift}. In \eqref{eq:jump} this loses at least $\ep P$ from the maximal exponent. The $\lambda_\delta$ term is smaller still by its variation bound and the crude $\exp(O(P^2))$ moment bound. Finally expand $\sqrt e$ at $m$ on each scalar block: the remainder through degree $d_m$ is at most $4\sqrt m(2/m)^{d_m+1}$, so even after multiplication by $\e^{15R}$ its sum is negligible. Polynomial factors, including the conversion from $\sqrt{E/g}$ to $\sqrt E$, affect the logarithm by $o(C)$.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem B]
+For fixed $c$, the leading scalar vacuum term gives $\log\int_{X_{\min}}^X\rho\sim4\pi\sqrt{CX}$, by integrating the upper bound and using the last unit for the lower bound. The optional towers below have subleading images on this line. Equations \eqref{eq:drift} and \eqref{eq:muasymp} exclude every smaller logarithmic power and force $K(c,b)\gtrsim\mu_b/\sqrt C$. Since $P=4\pi b C$, any two distinct fixed $b$ have different drifts at sufficiently large common $c$. Their difference also precludes a simultaneous smaller-power estimate against any common background whose log mass has this square-root order.
+\end{proof}
+
+\subsection{Why the reference matters}
+For two such solutions with identical prescribed sources the difference of their invariant functions $\cF$ decays exponentially at the cusp and is bounded and square integrable on a fundamental domain. Let $a_\lambda$ be the difference of scalar multiplicities ordered by energy $\lambda$. Its partial sums are a nonzero constant times $\sqrt X+o(\sqrt X)$. Abel summation gives ordinary convergence of
+$\zeta(2s)\sum_\lambda a_\lambda\lambda^{1/2-s}$ for $\Rea s>1$ and logarithmic divergence at $s=1$; we assert no absolute convergence.
+
+Subtracting just the vacuum modular image would change the question. Without the optional towers the scalar first auxiliary image alone is $2\cosh(aU)\sum_i\cos(d_iU)$ relative to $\nu_0$, with $U=2\pi\sqrt{CE}$. Its higher images are $O_c(\poly(E)\e^{aU/2})$. The finite-moment corrections and the rounding errors have the short-window bounds proved above. By simultaneous rational approximation the two cosines are arbitrarily close to 1 at arbitrarily large $U$, and the phase variation on a unit energy interval then tends to zero. Those windows have exponential excess over the vacuum-only reference, incompatible with logarithmic discrepancy. Thus \eqref{eq:drift} cannot be transferred to a different subtraction, or taken as an unconditional counterexample to \cite{Perlmutter}.
+
+\section[Large-spin towers]{Prescribed towers at large spin}\label{sec:tower}
+\subsection{What can be prescribed}
+\begin{theorem}\label{thm:tower}
+For a trace in Theorem A, fix a polynomial exponent $M$ and take $j_*$ sufficiently large depending on the charge and fixed parameters. At each integer $j\ge j_*$ we may prescribe at most $j^M$ unit primaries of weights $(p,j+p)$ and their spin reversals, subject to
+\begin{equation}\label{eq:admissible}
+ \frac{C}{\log j}\le p\le\log j,\qquad
+ p\ge C/2\quad\text{or}\quad d=\sqrt{1-2p/C}\ge\frac1{\log j}.
+\end{equation}
+The conclusions on the gap remain valid. One may start arbitrarily far out, skip spins, or let the lower weight tend slowly to zero.
+\end{theorem}
+
+We prove this by adding separately completed sources to the reference of Section~1, before either inversion or discretization. The prescribed positive atoms remain separate; the signed compensators are included in $\sigma_{\comp}$ and their block images in $B$. The upper bound in \eqref{eq:base} may acquire a fixed polynomial factor, and the lower constant may be halved. We check that these changes still give \eqref{eq:high}.
+
+\paragraph{Cone inputs.}
+When $p\ge C/2$ the energy $m=j+2p-C$ lies on the cone. From the atom at $m$ subtract, on $[m,m+1]$, the density reproducing evaluation at the left endpoint for polynomials of degree $n=\ceil{j^2}$. In terms of Legendre polynomials it is
+\[
+ \sum_{l=0}^n(2l+1)P_l(-1)P_l(2(E-m)-1).
+\]
+Orthogonality proves reproduction; $|P_l|\le1$ gives the bound $(n+1)^2$. The estimate of Lemma~\ref{lem:block} with degree $n$ gives absolute image at most $E\e^{-j^2}$ for $E\le10^6 m$ and large $j$. Otherwise \eqref{eq:moment} costs a polynomial in $E$ after summing all active inputs. This polynomial occurs only for large output energy. The identity compensation is likewise polynomial and confined to high energies. Taking $j_*$ large makes these errors harmless. The very small low-energy tail need not be identically zero.
+
+\subsection{Inputs outside the cone: activation and signs}
+For $p<C/2$ the energy is $j-Cd^2$. Subtract a real copy at $j+Cw^2$ using \eqref{eq:real} with
+\[
+ d=\sqrt{1-2p/C},\qquad L=8,\qquad \omega=j^{1/3},\qquad n=\ceil\omega .
+\]
+Its mass is 1 by \eqref{eq:gamma}. The two phases in the image are $wU/r$ and $\sqrt{w^2+2j/C}\,V/r$, or the reverse. Write $W_*=U+V$. By \eqref{eq:gamma}--\eqref{eq:bessel} the difference vanishes unless $W_*/r>\omega$. For fixed output only $j\le W_*^3$, $r\le W_*$ can therefore contribute. At real $w$ the copy has variation, absolute first moment and density relative to $\nu$ bounded by a polynomial in $C,j,E$ times $\e^{1.13\omega}$: retain six denominator powers for integration, use $1/d\le\log j$, $1+\log(9/8)<1.13$, and note the zero at $w=0$ that cancels the change-of-variable singularity. For $E\ge j$ this cost is absorbed by the high-energy lower bound and the identity terms are absolutely heat summable.
+
+\begin{lemma}[Thin cone layer]\label{lem:thin}
+All negative contributions of these outside-cone blocks can be absorbed in the lower bound of Lemma~\ref{lem:base} by increasing $j_*$. The absolute sum of their block images is heat integrable.
+\end{lemma}
+\begin{proof}
+Suppose $U\ge V$. Write $R(s)=\cosh(ds)-Q_{\rm r}\cos(sw)$ for $s\ge0$. Then
+\begin{equation}\label{eq:response}
+ R(s)=\tfrac12\e^{ds}\big(F_n(s-\omega)+f_n(s-\omega)/d\big)\ge0,
+ \qquad \e^{8s}R(s)\ \text{is nondecreasing}.
+\end{equation}
+Indeed the density times $\e^{(8+d)s}$ is a positive constant times $(s-\omega)_+^{n-1}$. Convolution of exponential densities gives $f_n\le8+d$. Using \eqref{eq:bessel} and $|J_1(x)|\le|x|/2$ from its disk integral gives $\poly(j,W_*)\e^{dW_*/r}$ for either orientation of the image. Whenever active,
+\[
+ 1-d\ge p/C\ge1/\log j\ge1/(3\log W_*).
+\]
+There are only polynomially many active terms. This proves heat integrability and suppresses $r\ge2$ relative to $\e^{aW_*}$, since $a\to1$. At $r=1$ and $V\ge W_*^{-3}$ the vacuum product is at least a constant times $\e^{W_*}W_*^{-6}/C$, by the difference-of-coshes formula (use $D_v(V)\gtrsim V^2/C$ for $V<1/2$). Hence the subexponential deficit just proved absorbs all tower errors there. The original auxiliaries were already controlled in Lemma~\ref{lem:base}.
+
+It remains to control $r=1$, $V<W_*^{-3}$; a bound without sign would be insufficient here. When the low leg pairs with $U$, the two atoms in \eqref{eq:bessel} supply $[R(U+V)+R(U-V)]/2$. The continuous term is bounded in magnitude by
+\[
+ \frac{(2j/C)V^2}{2}\,\e^{16V}R(U+V),
+\]
+by \eqref{eq:response} for frequencies in $[U-V,U+V]$. This is smaller than the first endpoint contribution since $j\le W_*^3$. Thus the block is nonnegative even immediately after activation.
+
+For the reverse orientation the atom is bounded because $V$ is small. If $U\ge2\omega$, the real-copy bound $\poly(j,W_*)\e^{1.13\omega}$ suffices. Otherwise move the real $w$ line down by $2i$. The residue at $-id$ cancels the atom. The exponential and small-leg cosine on the new line cost $\e^{(d-2)\omega+2V}$. For $|\Rea w|\le10^5$,
+\[
+ |\Ima\sqrt{w^2+2j/C}|\le\frac{2\cdot10^5}{\sqrt{2j/C-4}}<.1
+\]
+for sufficiently large $j_*$. Since $U<2\omega$ the result decays exponentially. For larger real part use the bound 2 on the imaginary part but extract $(9/10^5)^{n-4}$ from the denominator, retaining four powers to integrate. This again decays exponentially. Vertical ends vanish by the same denominator estimate at fixed output. Thus all remaining negative contributions in this layer are small compared with $\e^{aW_*}$. Active outputs have $W_*>j_*^{1/3}$, so the estimates are uniform after increasing $j_*$. Reflection treats $U<V$.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:tower}]
+Take $j_*$ so large that the outside-cone images vanish for $E\le C$, and the cone tail there is as small as desired. The preceding estimates preserve the polynomial upper bound times $E\e^{Pt}$ and the high lower bound up to a fixed factor. The high signed identity densities are negligible relative to \eqref{eq:high} with the available exponential slack. The fixed point variables need not include any of the prescribed atoms. Absolute summability is for the completed block images and for the identity measures with the heat weight, not for an arbitrary rearrangement of the separate modular orbits of all atoms. This suffices for invariance and convergence. At fixed $c$ the scalar tower tail is bounded by a polynomial times $\exp(W_*(1-1/(3\log W_*)))$ plus the cone contribution; this also justifies the use of the same drift proof with common towers.
+\end{proof}
+
+\section[Positive lightcone limits]{Positive lightcone limits on one integer spectrum}\label{sec:light}
+Let $\cV_p^h(z)=z^p(1+\cdots)$ denote the reduced chiral Virasoro block for four identical external weights $h$, with the vacuum quotient at $p=0$. It is normalized by the leading primary coefficient. At a fixed level the coefficient is a Gram-inverse quadratic form of Ward matrix elements, hence nonnegative. For an identical Hermitian bosonic field of weights $(h,H)$, sphere crossing in independent variables $z,y\in(0,1)$ requires
+\begin{equation}\label{eq:cross}
+\begin{aligned}
+ G(z,y)&=\sum_{p,q} c_{pq}\cV_p^h(z)\cV_q^H(y),\qquad c_{pq}\ge0,\quad c_{00}=1,\\
+ &=\left(\frac z{1-z}\right)^{2h}\left(\frac y{1-y}\right)^{2H}G(1-z,1-y),
+\end{aligned}
+\end{equation}
+with even $p-q$ in the exchange. If the only right zero weight is the vacuum and the series converges in the open square, positivity and dominated convergence on the right imply
+\begin{equation}\label{eq:lc}
+ \lim_{y\uparrow1}(1-y)^{2H}G(z,y)=F_h(z),\qquad
+ F_h(z)=\left(\frac z{1-z}\right)^{2h}\cV_0^h(1-z).
+\end{equation}
+There is a second identity with the two chiralities interchanged. We realize these two \emph{functions}, not merely their leading powers. We do not impose the second line of \eqref{eq:cross} at interior points.
+
+\subsection{A single block vanishes at any internal weight}\label{sub:fock}
+\begin{lemma}[Fock resolution]\label{lem:fock}
+Suppose $c\ge4$, $H>0$, $0\le s<4H$. There exist $b_{s,n}^H\ge0$ with
+\begin{equation}\label{eq:fock}
+\begin{aligned}
+ \sum_{n\ge0} b_{s,n}^H\cV_{s+n}^H(y)&=y^s(1-y)^{-2H},\\
+ \sum_{n\ge0} (-1)^n b_{s,n}^H\cV_{s+n}^H(y)&=y^s(1-y)^{2H-s}.
+\end{aligned}
+\end{equation}
+Writing $T=-\log(1-y)$, for an absolute $K$ we have
+\begin{equation}\label{eq:angular}
+ (1-y)^{2H} b_{s,n}^H\cV_{s+n}^H(y)
+ \le y^s\min\left\{1,\frac{K(2n+1)}{\sqrt{(2H-s/2)T}}\right\}.
+\end{equation}
+Moreover $(H-s/4)^n/n!\le b_{s,n}^H\le(2H)_n/n!$, where $(x)_n$ is the rising factorial.
+\end{lemma}
+\begin{proof}
+Use three free currents with $[a_m^i,a_n^j]=m\delta_{ij}\delta_{m+n,0}$ and a spectator vacuum of charge $c-3\ge1$. Choose real momenta $A,B$ with $|A|^2=|B|^2=2H$, $|A+B|^2=2s$. After removing the leading OPE factor, the two-vertex state is
+\[
+ \exp\left(\sum_{m\ge1}\frac{A\cdot a_{-m}}m y^{m/2}\right)|A+B\rangle .
+\]
+Decompose grade by grade under the total Virasoro algebra, taking orthogonal complements of descendants. Within each irreducible summand the positive-mode Ward equations determine the projected state from its primary component. The sum of squared leading projections at grade $n$ is $b_{s,n}^H$. The squared norm, with $y^s$ restored, gives the first line of \eqref{eq:fock}. The overlap with $A,B$ exchanged uses $A\cdot B=s-2H$. Exchanging the two equal weights and translating back gives a factor $\exp(zL_{-1})$ times the reversed relative coordinate after the leading power has been removed. Primary projection kills positive translation degrees, leaving $(-1)^n$. This proves the second identity without a lattice locality assumption on the vertices.
+
+Rotate about $A+B$ (if the sum vanishes use an axis perpendicular to $A$). Each grade-$n$ primary has angular frequencies between $-n$ and $n$, because there are at most $n$ oscillators. Descendants preserve this restriction since total Virasoro modes commute with the rotation. The normalized overlap with a rotation by $\theta$ is
+$\exp(-(2H-s/2)(1-\cos\theta)T)$. The norm squared of the projection onto frequencies $[-n,n]$ is bounded by its angular integral times the Dirichlet kernel bound $2n+1$, with normalized angular measure. Using $1-\cos\theta\ge2\theta^2/\pi^2$ for $|\theta|\le\pi$ gives \eqref{eq:angular}.
+
+For a unit complex circular polarization $\epsilon$ transverse to the axis, $\epsilon\cdot\epsilon=0$. The normalized vector $(\epsilon\cdot a_{-1})^n|A+B\rangle/\sqrt{n!}$ is primary: the positive-mode commutators give only the longitudinal component or a null self-contraction. Its squared overlap gives the lower bound since $|\epsilon\cdot A|^2=H-s/4$. The norm coefficient at grade $n$ gives the upper bound.
+\end{proof}
+
+For $H>1/4$ take $s=q-\floor q$, $n=\floor q$. The strict positive lower bound gives, for \emph{every} fixed $q\ge0$,
+\begin{equation}\label{eq:vanish}
+ \lim_{y\uparrow1}(1-y)^{2H}\cV_q^H(y)=0.
+\end{equation}
+For smaller $H$ this argument covers only $q=s+n$ with $s<4H$. It is important that for $H>1/4$ there is no restriction $q<4H$.
+
+\begin{proposition}[Necessary moving window]\label{prop:window}
+Assume interior convergence and \eqref{eq:lc}, with $H>1/4$, $h>0$. For any $P_0\ge2h$ the low-left-weight set $p<P_0$ must contain infinitely many exchanges of unbounded right weight. More precisely fix $0<z_0<1$. Some $z\in(0,z_0)$ has $\delta=F_h(z)-(z/z_0)^{P_0}F_h(z_0)>0$. For $0<\epsilon<1/2$ and sufficiently large fixed $L$ the normalized contribution at $z$ from
+\[
+ p<P_0,\qquad (1/2-\epsilon)\frac{\log T}{\log\log T}<q<L\e^T
+\]
+has limit inferior at least $\delta/2$ as $T\to\infty$.
+\end{proposition}
+\begin{proof}
+The contribution of $p\ge P_0$ is bounded by $(z/z_0)^{P_0}$ times the value at $z_0$ by positivity of the block series. For $P_0>2h$ use $\cV_0\ge1$ to find $z$. At equality the single state $L_{-n}\id$ in each grade gives the lower bound
+\[
+ \cV_0^h(x)\ge 1+\sum_{n\ge2}\frac{12h^2(n-1)^2}{c(n^3-n)}x^n,
+\]
+which diverges as $x\uparrow1$. This proves the positive difference. For $q\le R=(1/2-\epsilon)\log T/\log\log T$, \eqref{eq:angular} and the polarization lower bound, divided by $\cV_q^H(1/2)\ge2^{-q}$, bound the normalized block ratio by $T^{-1/2}\exp(R\log R+O_H(R))=o(1)$. Multiply by $G(z,1/2)$, with no counting assumption. For $q\ge L\e^T$ compare with $y'=(1+y)/2$: $(y/y')^q\le\e^{-L/2}$. The limsup of this upper tail is at most $2^{2H}\e^{-L/2}F_h(z)$. Choose $L$ to make it less than $\delta/2$.
+\end{proof}
+Taking $P_0=C/2$ rules out a finite low-left-weight set when an external field has $h\le C/4$, $H>1/4$. The untowered trace with \eqref{eq:aux} fails this test. This is a statement about OPE-weighted mass; a total torus gap alone does not imply its hypotheses. In particular the auxiliary external field is not supplied by a spectrum entirely in the cone. Appendix~\ref{app:round} gives a quantitative margin for weights just above the threshold.
+
+\subsection{From complete positivity to a Virasoro primary measure}\label{sub:cp}
+\begin{theorem}[Positive crossed-vacuum resolution]\label{thm:measure}
+For integer $c\ge4$ and integer $1\le h\le c$, a positive measure $\mu_h$ on $(0,\infty)$ satisfies
+\begin{equation}\label{eq:measure}
+ F_h(z)=\int_{(0,\infty)}\cV_p^h(z)\dd\mu_h(p),\qquad 0<z<1.
+\end{equation}
+\end{theorem}
+We prove the assertion in three steps. A free current theory supplies a positive kernel for just its Virasoro vacuum channel, not the full current four-point function. We then transport positivity to radial configurations and remove descendants at the level of matrix measures. No continuation rule for fusion poles is needed.
+
+\subsubsection*{(a) The positive boundary kernel}
+In the vacuum net of $c$ free currents let $O$ be the normal product of $h$ distinct currents, normalized to unit two-point coefficient. It is a Hermitian primary of weight $h$: no double contraction of the stress tensor with different factors is possible. For an interval $I$ let $\mathcal B(I)$ be the current von Neumann algebra and $\mathcal A(I)$ its subalgebra generated by the total stress tensor. We use the vacuum cyclicity and separating property, and the geometric modular action for interval algebras of M\"obius covariant nets \cite{BGL,CKLW}. The vacuum modular group is the interval-preserving M\"obius flow, hence preserves $\mathcal A(I)$. Takesaki's theorem \cite{Takesaki} gives a normal vacuum-preserving completely positive conditional expectation $\mathbb E_I:\mathcal B(I)\to\mathcal A(I)$. In the vacuum representation
+\[
+ \mathbb E_I(b)\Omega=\Pi b\Omega ,
+\]
+where $\Pi$ projects onto the vacuum Virasoro module. Indeed the expectation implements orthogonal projection onto $\overline{\mathcal A(I)\Omega}$ by the bimodule identity. Subnet cyclicity in its own vacuum space and generation by the total stress tensor identify this space. $\Pi$ commutes with total Virasoro modes on finite-energy vectors.
+
+Take small arcs $I,J$ around $1,-1$ with disjoint closures. For any finite family $B_i\in\mathcal B(I)$, $A_i\in\mathcal B(J)$, locality and complete positivity give
+\begin{equation}\label{eq:cp}
+ \big[\langle\Omega,B_i^*B_j\Pi A_i^*A_j\Omega\rangle\big]_{ij}
+ =\big[\langle A_i\Omega,\mathbb E_I(B_i^*B_j)A_j\Omega\rangle\big]_{ij}\succeq0.
+\end{equation}
+The equality uses the projection on the bra product followed by commutation across arcs. Positivity of the map on individual elements would not suffice for this matrix inequality.
+
+We may use smooth smearings of $O$ and any finite Virasoro descendants. Apply \eqref{eq:cp} first to finite differences of bounded Weyl operators. On the vacuum, differences for finitely many smeared currents and their products converge in norm by the Gaussian moment formula. For Wick products, split the points, subtract all internal contractions and then coalesce under smearing. In a fixed energy grade a product of finitely many differentiated currents has coefficients growing at most polynomially in the mode indices: each contraction gives a mode number and each derivative a polynomial. Normal ordering leaves only creation modes on the vacuum; for two insertions the cross-contraction sums have polynomial growth in the two Fourier indices as well, by the finite number of contractions and the energy constraint at the rightmost insertion. Independent smooth test functions have rapidly decreasing Fourier coefficients, giving norm convergence of the same-arc two-field products on the vacuum. This is all the left side of \eqref{eq:cp} needs since $\Pi$ is bounded. Approximating smearing integrals by finite sums also permits finite tensor sums. No conditional expectation is applied directly to an unbounded field.
+
+\subsubsection*{(b) From boundary values to radial positivity}
+We first identify the analytic kernel of \eqref{eq:cp}. At strictly ordered radii from outside to inside in the order $B_i^*,B_j,A_i^*,A_j$ the energy expansion with $\Pi$ inserted between the pairs converges. Its boundary distribution is the expression on the left of \eqref{eq:cp}, by the polynomial energy bounds just described. This is the vacuum block in the channel pairing the points within each arc (the $t$ channel). To see its local singularities, separate the two pairs by a circle and map that circle to a radial circle. The vacuum projection commutes with $L_{0,\pm1}$, so the Ward identities give M\"obius covariance. The radial series is an inner product of two projected products; on compact separated configurations it converges normally by Cauchy--Schwarz, using slightly larger radii for the interior states and smaller radii for their reflected partners. Changing the separating circle gives the same analytic element by covariance and agreement on overlapping radial domains. Equivalently one may expand each nearby pair in its own disk, keep its vacuum Virasoro projection, and contract the two expansions.
+
+After shrinking the two arc neighborhoods, the only singularities are finite-order poles when two points of the \emph{same} arc coincide. Indeed each local expansion has integral powers bounded below by minus the sum of the two external weights, because the projected module starts at zero. Normal convergence after removal of these powers follows from the separated-disk norm estimate. Thus one may remove the radial ordering between distinct arcs; the only remaining boundary prescriptions put each bra outside its corresponding ket. In angular coordinates the circle field for a primary includes $z^h$; descendant fields use the adjoint inversion law. Removing nonzero local factors or performing the triangular change of descendant coordinates is a congruence of the Gram matrix.
+
+\begin{lemma}[Four-variable contour shift]\label{lem:gaussian}
+For finitely many field labels, suppose a kernel as above has positive boundary matrices on products of test functions. Near the two arcs it is analytic after multiplication by fixed powers of the two same-arc differences, with the indicated radial prescriptions. Then for ket points moved a sufficiently small positive distance into the disk and bra points at their radial reflections, the ordinary pointwise Gram matrices are positive.
+\end{lemma}
+\begin{proof}
+Use angular coordinates $z=\e^{i\theta}$ near each arc center. Straighten each diagonal by writing the corresponding coordinate difference as $(\theta_1-\theta_2)$ times an analytic unit. A kernel entry is therefore a holomorphic coefficient times two powers $(t_1-t_2+i\eta_1)^{-l_1}$, $(t_3-t_4+i\eta_2)^{-l_2}$, with the differences oriented ket minus bra and $\eta_i\ge0$. Zero height denotes a distributional boundary value. The orders $l_i$ are nonnegative integers and can be bounded uniformly for the finite family.
+
+\emph{Uniform distribution bounds.} For $l\ge1$ and $\eta>0$,
+\[
+ (t+i\eta)^{-l}=\frac{i^{-l}}{(l-1)!}\int_0^\infty \xi^{l-1}\e^{it\xi-\eta\xi}\dd\xi .
+\]
+Against compactly supported tests, $l+1$ integrations by parts for $\xi\ge1$ give a bound by a fixed finite derivative seminorm independent of $\eta\ge0$. The two differences are independent linear coordinates, so tensoring these estimates and integrating the other coordinates gives a uniform bound by finitely many real derivatives on the common compact support. Analytic coefficients and their derivatives are uniformly bounded on slightly smaller complex rectangles. This avoids a nonuniform pointwise estimate in inverse powers of the initial radial regulator.
+
+\emph{Rectangles.} In each of the four real variables take a smooth cutoff $\chi$ supported inside its arc, equal to one near the desired real center $a$. Multiply by
+\[
+ g_{\ep,a,s}(\theta)=(4\pi\ep)^{-1/2}\exp\big(-(\theta-a-is)^2/(4\ep)\big).
+\]
+The signed height $s$ is positive for a ket and negative for a bra, with conjugate smearings on reflected labels. Write $S=\max|s|>0$ and arrange $|t-a|\ge R>4S$ on every cutoff derivative. This is possible for points near the arc centers and sufficiently small heights. First give the fields infinitesimal ordered radii, so the kernel is holomorphic on all the closed shift rectangles. Moving one coordinate at a time from height 0 to $s$ only increases same-arc separation in the prescribed imaginary direction; there are no cross-arc poles.
+
+Extend $\chi$ independent of height. For a holomorphic integrand $A$ (including the Gaussian), the oriented rectangle formula, with vertical sides outside the support, is
+\[
+ \int_{\R}\chi(t)A(t)\dd t-\int_{\R}\chi(t)A(t+is)\dd t
+ = i\int_0^s\int_{\R}\chi'(t)A(t+i\eta)\dd t\dd\eta .
+\]
+This is Cauchy--Green, since $2\bar\partial\chi=\chi'$; it also follows by differentiating the horizontal integral. Telescope the four shifts with the other three variables at their current heights. For each error term the transitioning Gaussian has modulus at most $(4\pi\ep)^{-1/2}\exp((-R^2+S^2)/(4\ep))$, and the other three together cost at most $(4\pi\ep)^{-3/2}\exp(3S^2/(4\ep))$. Any fixed number of real derivatives on these compact sets adds only inverse powers of $\ep$. The preceding distribution estimate therefore bounds the integrated error by
+\[
+ C\ep^{-N}\exp\big(-(R^2-4S^2)/(4\ep)\big)=o(1)
+\]
+for some fixed $C,N$, uniformly as the initial regulators decrease to zero. One can first remove those regulators at fixed $\ep$, by the same seminorm bounds. On the shifted contours the Gaussians are real approximate identities, the bra and ket are strictly separated, and the integrals tend to the ordinary analytic values. Entrywise limits of finite positive matrices are positive, which proves the claim.
+\end{proof}
+
+\begin{lemma}[Propagation along compact paths]\label{lem:propagate}
+Let $D$ be a connected open real configuration domain. For finitely many labels suppose each two-configuration entry $K_{ab}(x,y)$ extends holomorphically in independent complexifications locally at every point of $D\times D$. If this Hermitian kernel is positive on an open neighborhood for all labels, it is positive on every finite family in $D$.
+\end{lemma}
+\begin{proof}
+Join the desired configurations to the initial neighborhood by paths $x_i(t)$, $0\le t\le1$, with a common time parameter. For every ordered pair of paths the set of pairs $(x_i(t),x_j(t))$ is compact in $D\times D$. Cover the finite union of these sets by finitely many polydisks of one quarter the radius of polydisks of holomorphy for all entries. Taking the minimum of these smaller radii gives $r>0$ such that at each path pair the Taylor series in \emph{both} sets of variables converges absolutely for displacements of sup norm below $r$. This follows from Cauchy estimates on the larger polydisk about its covering center; shrink $r$ also to stay in the real domain. For a sesquianalytic kernel complexify the conjugate variables independently.
+
+If positivity holds on a union of neighborhoods of the current centers, all finite derivative Gram matrices there are positive by real finite differences on the two arguments. In multi-index notation their entries are $\partial_x^\alpha\partial_y^\beta K_{ab}(x_i,x_j)$. Evaluating Taylor polynomials with coefficients $h^\alpha/\alpha!$ in each argument is a congruence of these matrices. Truncate both arguments to the same finite order; absolute convergence gives positivity on the union of radius-$r/2$ neighborhoods, including arbitrary repeated centers with different displacements. By uniform continuity subdivide the paths so that every step moves each center less than $r/4$. The neighborhoods thus overlap with room for the next differences. A finite induction reaches the entire family.
+\end{proof}
+
+Apply Lemma~\ref{lem:gaussian} to \eqref{eq:cp} and take ket points $r,-s$ on the real diameter, $0<r,s<1$, and bra points at the inversions of their own ket coordinates. Initially $r,s$ are close to 1. Throughout $(0,1)^2$ any pair of configurations has four strictly ordered real points. Its $t$-channel cross ratio lies in $(0,1)$; the separated radial expansion above supplies local holomorphic continuation, also for finitely many descendants by the Ward identities. Lemma~\ref{lem:propagate} applies. Taking $s\downarrow0$ in the coordinate chart at infinity for the reflected point gives positive radial $s$-channel kernels of all two-field descendant states, still computed with only the vacuum $t$ channel.
+
+\subsubsection*{(c) Extracting the primary part}
+Write $B=O(1)O(0)|0\rangle$ as a generating symbol, scaled by $r^{L_0}$. Its radial kernel $\langle B,z^{L_0}B\rangle$ at $z=rr'$ is $F_h(z)$: the two pairs are at $0,r$ and $1/r',\infty$ and the change of channel gives the prefactor in \eqref{eq:lc}. No $s$-channel Hilbert space decomposition is assumed here. The Gram kernels for finite collections of $L_{-u}B$, with $u$ a word of positive integers and $L_{-u}=L_{-u_1}\cdots L_{-u_m}$, are positive as well. Contours around the pair shrink to the two insertions and yield finite descendant sums, since modes sufficiently positive annihilate each finite descendant. Contour movement through the $t$ channel is valid because $\Pi$ commutes grade by grade with the total modes. It yields the ordinary Virasoro commutators, $L_n^*=L_{-n}$, and for $n>0$
+\[
+ L_n B=(L_0+(n-1)h)B .
+\]
+Indeed the commutator at 1 is $\partial+(n+1)h$, whereas $L_0$ on the pair is $\partial+2h$.
+
+\begin{lemma}[Positive primary subtraction]\label{lem:pbwmeasure}
+The positive radial word kernels with the preceding Ward equations and $F_h(0^+)=0$ imply the positive Virasoro resolution \eqref{eq:measure}.
+\end{lemma}
+\begin{proof}
+The Bernstein--Widder theorem for exponentially convex functions \cite{Widder} says that continuity and positive semidefiniteness of $[f(t_i+t_j)]$ for all positive $t_i$ are equivalent to a bilateral positive Laplace representation on this interval. Apply it to $f(t)=F_h(\e^{-t})$:
+\[
+ F_h(\e^{-t})=\int_{\R}\e^{-tE}\dd M(E),\qquad t>0.
+\]
+The zero limit excludes mass at $E\le0$. For a finite family of words apply the same theorem to each constant linear combination, then polarize. Uniqueness of Laplace transforms gives a positive matrix measure $M_{uv}$, with $M_{\varnothing\varnothing}=M$. All entries are fixed by $M$: commute the positive modes on the bra through $z^{L_0}$ and the ket word, using the Virasoro bracket, and remove positive modes at the right and negative modes at the left by the Ward equations. Powers of $L_0$ become $z\partial_z$ with the appropriate level shifts. The operations on measures are finite integral energy shifts and multiplication by polynomials. They are legitimate at every $t>0$ because convergence also holds at $t/2$.
+
+For $p>0$ let $v_l(p)$ be the normalized level-$l$ block vector in its Verma module, with $v_0=|p\rangle$, $v_l=0$ for $l<0$. The recursion is
+\[
+ L_n v_l(p)=(p+l-n+(n-1)h)v_{l-n}(p)\quad(n>0),\qquad
+ \cV_p^h(z)=\sum_{l\ge0}\norm{v_l(p)}^2 z^{p+l}.
+\]
+It is unique by the invertible positive Poincar\'e--Birkhoff--Witt (PBW) Gram matrix at $c>1$, $p>0$. Define a priori signed $\mu$ on consecutive strips $[n,n+1)$ by subtracting from $M$ the contributions $\norm{v_l(E-l)}^2\dd\mu(E-l)$ of already determined $l\ge1$ with $E-l>0$. At a fixed output energy $E$, form the direct sum over $l$ with $p=E-l>0$ of level-$l$ PBW spaces. In the $l$th summand the column for word $u$ is
+\[
+ L_{-u}v_{l-|u|}(p),\qquad |u|=\sum_i u_i,
+\]
+with that summand's Gram matrix weighted by $\dd\mu(E-l)$. The empty column gives $\dd M(E)$ by construction. This entire candidate matrix measure equals $M_{uv}$: it satisfies the same elimination identities by the displayed recursion and has the same empty entry. This reasoning is local in energy, involving only finitely many shifts on each bounded strip. One may first work with fractional parts of energy in compact subsets of $(0,1)$ and handle integer atoms separately, then exhaust the interval. This avoids assuming any uniform inverse Gram bound at $p=0$.
+
+Take derivatives of these measures with respect to the sum of the variations of the finitely many shifted measures in use. Almost everywhere the resulting matrix is positive. Include all PBW words of degrees through the largest $l$. The columns of total degree $l$ span the $l$th summand there, because they act on $v_0$, and vanish in lower summands. Starting at the largest $l$ and proceeding downwards, apply block Schur elimination at each $l\ge1$ with nonempty columns to eliminate the $l$th-block components from all lower-degree columns (including the empty column, skipping zero-density $l$ so lower steps never repopulate higher blocks). The remaining squared length in the empty column is exactly the density of $\dd\mu(E)$ in the level-zero summand. Positivity forces it to be nonnegative. This argument applies to each strip and each integer atom. In particular $0\le\mu\le M$, and Tonelli's theorem applied to the nonnegative block series gives \eqref{eq:measure}.
+\end{proof}
+\begin{proof}[Conclusion of Theorem~\ref{thm:measure}]
+The radial kernels just constructed satisfy Lemma~\ref{lem:pbwmeasure}. Equation~\eqref{eq:vanish} applied to $q=0$ and external weight $h$ gives $F_h(0^+)=0$. Thus $\mu_h=\mu$ has the desired support and positivity. In particular this step does not infer primary positivity merely from a positive scalar Laplace density.
+\end{proof}
+
+\subsection{Sampling a common discrete spectrum}\label{sub:sampling}
+For the fields \eqref{eq:aux} at large integer $c$, both $h,H$ are integers in $[1,c]$ and exceed 1. We first enforce the limit $y\uparrow1$. For even $j\ge j_*$ the target exchange is $(p,q)=(p,p+j)$. Write $p=2l+s$ with $0\le s<2$, $n=j+2l$, and let $A_j$ be the permitted set of $p$ in \eqref{eq:admissible}. For the moment use the continuous line weight $2b_{s,n}^H\id_{A_j}(p)\dd\mu_h(p)$. Every fixed $p>0$ is eventually permitted on every such line. The even part of \eqref{eq:fock}, multiplied by $2(1-y)^{2H}$, is
+\[
+ y^s\big[1+(1-y)^{4H-s}\big]\longrightarrow1 .
+\]
+For fixed $p$ only finitely many even levels are omitted and each tends to zero after normalization by \eqref{eq:angular}. The total is bounded by 2. Dominated convergence against $\cV_p^h(z)\dd\mu_h(p)$ therefore gives \eqref{eq:lc} for the continuous line construction.
+
+\begin{lemma}[Finite sampling on each spin]\label{lem:sampling}
+The continuous lines may be replaced by positive quadratures of $O(j^{12})$ nodes per line without changing the limit, and with convergence throughout the open square.
+\end{lemma}
+\begin{proof}
+Enumerate a dense set of rationals $z_i\in(0,1)$. For $\mu_h|_{A_j}$ choose a positive quadrature exact on the constant function and, for $i\le j$, on
+\begin{equation}\label{eq:quadrature}
+\begin{gathered}
+ \cV_p^h(z_i),\qquad
+ \cV_p^h(z_i)\,2b_{s,n}^H\e^{-2HT}\cV_{s+n}^H(1-\e^{-T}),\\
+ T=m/j^3,\qquad 0\le m\le j^{11},\quad m\in\Z .
+\end{gathered}
+\end{equation}
+The set is bounded, its measure is finite by \eqref{eq:measure}, and all functions are integrable by \eqref{eq:angular}. Their values are measurable by the Gram series and the grade recursion in \eqref{eq:fock}. For positive total mass the vector of averages lies in the convex hull of actual value vectors: if it lies on the relative boundary of the closed hull, a supporting hyperplane has zero integrated slack and reduces the problem to a smaller affine space. In the relative interior the convex hull and its closure have the same relative interior. Carath\'eodory's theorem gives the asserted number of nodes \emph{inside} $A_j$. A zero-mass line can be left empty.
+
+For $T\le j^8$ we need an error bound between grid points. Write $y=1-\e^{-T}$ and $y'=(1+y)/2$. If $r=q+m\ge1$, then $r(y/y')^{r-1}\lesssim(1-y/y')^{-1}$; for example maximize $r\exp(-(r-1)(1-y/y'))$. Applying this termwise to the positive series and using $(1-y)/(y'-y)=2$ shows
+\[
+ \left|\partial_T\left(\e^{-2HT} b_{s,n}^H\cV_{s+n}^H(y)\right)\right|\le C_H .
+\]
+Here \eqref{eq:angular} at $y'$ bounds the derivative contribution after a factor $2^{2H}$, and at $y$ bounds the normalization term. Hence the error of the two normalized line integrals at $z_i$, for $j\ge i$, is $O_H(j^{-3})F_h(z_i)$ using exactness on $\cV_p^h(z_i)$. For $T>j^8$, $n\le j+\log j$ and $2H-s/2\ge 2H-1>0$, so \eqref{eq:angular} gives the same bound directly for both integrals.
+
+Let $D_j(T,z_i)$ be the difference between sampled and continuous normalized contributions. \emph{First} fix $J_0\ge i$. Uniformly in $T$ the tail satisfies
+\[
+ \sum_{j>J_0}|D_j(T,z_i)|\le C_H F_h(z_i)\sum_{j>J_0}j^{-3}
+ =O_H(J_0^{-2})F_h(z_i).
+\]
+\emph{Next} let $T\to\infty$ on the finite sum $j\le J_0$. For each such $j$, \eqref{eq:angular} gives convergence to zero of both terms, by domination on the bounded permitted set and by finiteness of the quadrature, including the lines $j<i$. \emph{Finally} let $J_0\to\infty$. The total difference tends to zero at every $z_i$; no exchange of an uncontrolled infinite sum with a limit is involved.
+
+The continuous sum is finite for each interior pair by its even-part bound. The summable error proves this for the sampled sum at $z_i$, and monotonicity in $z$ gives it everywhere. Squeezing between dense points and using continuity of $F_h$ yields the required limit for every $z$.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem C]
+Give each quadrature node unit torus multiplicity. Only its four-point coefficient is multiplied by its quadrature mass and $2b_{s,n}^H$. Theorem~\ref{thm:tower} allows these polynomial counts. For the other limit, $z\uparrow1$ at fixed $y$, each normalized left block vanishes by \eqref{eq:vanish}. To sum this statement, the polarization bound and \eqref{eq:angular} give
+\[
+ (1-z)^{2h}\cV_p^h(z)\le\exp\big(O_h((1+p)\log(2+p))\big),\qquad p\le\log j .
+\]
+Positivity and \eqref{eq:fock} at $\sqrt y$ give $b_{s,n}^H\cV_{p+j}^H(y)\le y^{j/2}(1-\sqrt y)^{-2H}$. The total quadrature mass on a line is at most $2^{\log j}F_h(1/2)$ by \eqref{eq:measure}. Thus the exponential decay in $j$ dominates all the other factors. This tower contributes zero to the opposite normalized limit. Construct the reflected tower with $h,H$ interchanged and add the vacuum, which vanishes in both normalized limits. All exchanged spins are even. Take the union of nodes for the four choices of external primary and their reflections. Coincident nodes may keep their labels; any unused torus state has coefficient zero in a given test. The polynomial budget and the gap persist. Proposition~\ref{prop:window} shows why a tower with unbounded spin is genuinely required when $h=h_0$. No equation here identifies the coefficients for different external fields with permutations of one common three-point tensor.
+\end{proof}
+
+\section[Extremal crossing]{Unaveraged crossing for the extremal character at \texorpdfstring{$c=48$}{c = 48}}\label{sec:voa}
+This section is independent of the large-charge construction. We derive necessary conditions for a unitary holomorphic VOA of CFT type, rational and $C_2$-cofinite, with the usual self-duality and modular trace hypotheses of Zhu's theorem \cite{Zhu}. Here $k$ denotes the positive integer $c/24$, not the spin coordinate of Section~2. Extremality means that through weight $k$ there are only vacuum descendants. We keep ordered pairs of external indices, with the ordinary tensor-product inner product. In particular $e_a\wedge e_b$ denotes $(e_a\otimes e_b-e_b\otimes e_a)/\sqrt2$.
+
+\subsection{Characters, multiplicities and two-column rigidity}\label{sub:character}
+Write $P_E=\prod_{n\ge1}(1-q^n)$, $j=E_4^3/(q P_E^{24})$, $J=j-744$ in this subsection, and $v(n)=[q^n](1-q)/P_E$. Here $E_4=1+240\sum_{n\ge1}\sigma_3(n)q^n$ and $\sigma_s(n)=\sum_{d\mid n}d^s$. In particular $v$ counts partitions without ones; the vacuum stress state has squared norm $12k$, not zero. If $F_m(J)=q^{-m}+O(q)$ is the Faber polynomial, the unique modular candidate is
+\[
+ Z_k=v(k)+\sum_{m=1}^k v(k-m) F_m(J).
+\]
+Indeed the polynomial in $J$ is determined by its polar and constant terms. The Hecke expression $mT_mJ=\sum_{ad=m}\sum_{0\le b<d} J((a\tau+b)/d)$ has those of $F_m$; summing the roots of unity shows that its positive coefficient at $n$ is $\sum_{d\mid(m,n)}(m/d)[q^{mn/d^2}]j$.
+
+\begin{lemma}[A partition injection]\label{lem:colours}
+For $k\ge1$, the coefficients of $q^kP_E Z_k-(1-q)$ above weight $k$ are positive integers.
+\end{lemma}
+\begin{proof}
+Write $P_n=[q^n]P_E$, so $|P_n|\le1$ by the pentagonal number theorem. At $n\ge1$ the contribution to $[q^n]P_E F_m$ of the $d=1$ positive frequencies together with the polar term is
+\[
+ m[q^{mn}]P_E(q^m)j(q)-744mP_n+(1-\id_{m=1})P_{n+m}.
+\]
+The first term counts $m$ labeled copies of objects of weight $mn+1$: a decoration counted by $E_4^3$ and a partition in 24 colors, with parts divisible by $m$ forbidden in color 24. The other positive-frequency terms in the Hecke formula, after multiplication by $P_E$, have the form
+\[
+ P_{n-dl}\,\frac md [q^{(m/d)l}]j,
+ \qquad d\mid m,\quad d\ge2,\quad l\ge1,\quad n\ge dl .
+\]
+We reserve disjoint objects to cover the absolute values of these terms. Use the first $m/d$ target copies, retaining the source copy label. Retain the decoration and compress colors $2a-1,2a$ into color $a$ for $1\le a\le12$ by sending a part $r$ to $2r,2r-1$ respectively. This costs at most $2((m/d)l+1)$ including the decoration. In colors 13 and 14 put $d-2$ and $l-1$ ones. The remaining weight is put in ones of color 15. To see that this color is nonempty, write $m=du$ with $u\ge1$. The guaranteed slack, \emph{after} both labels, satisfies
+\[
+\begin{aligned}
+ \mathrm{slack}&=mn+1-2(ul+1)-(d-2)-(l-1)\\
+ &\ge u(d^2-2)l-d-l+2\ge(d^2-3)l-d+2\\
+ &\ge d^2-d-1\ge1 .
+\end{aligned}
+\]
+The labels, parity of each part and the copy index recover the source. The sign and possible absence of $P_{n-dl}$ do not require any extra multiplicity.
+
+For the remaining corrections leave color 15 empty. In each copy a weight-two decoration and $mn-1$ ones in color 16 give $[q^2]E_4^3=179280$ choices, enough to cover $744m+1$ across the $m$ copies with room to spare. In particular when $m=1,n=1$, $[q^1]P_E=-1$, so $-744m[q^n]P_E$ is already positive and needs no subtraction. Finally in the $m=k$ term, whose coefficient is $v(0)=1$, reserve a weight-one decoration, a partition of $k$ without ones in color 16, and $kn-k$ ones in the distinct color 17. This covers $v(k)P_n$. These families are disjoint by the decoration weight or the presence of color 15. Color 24 is empty in every image. The remaining objects in the $m=k$ term give strict positivity.
+\end{proof}
+
+For $k=2$ the candidate of Gaiotto--Yin \cite{GY} is $Z_2=J^2-393767$. Reading $q^2P_E Z_2-(1-q)$ gives the primary dimensions
+\[
+\begin{array}{c|rrrr}
+ p&3&4&5&6\\\hline
+ N_p&42987519&40448921875&8463511703277&794437256296172
+\end{array}
+\]
+Put $N=N_3$, $W=\R^N$ in an orthonormal Hermitian basis. We remove the common phase in odd channels. On $W\otimes W$ write $I_{ab,cd}=\delta_{ac}\delta_{bd}$, $P_{ab,cd}=\delta_{ad}\delta_{bc}$ and $Q_{ab,cd}=\delta_{ab}\delta_{cd}$. Here $P$ is the flip and $Q$ is $N$ times the trace-line projection. Define
+\begin{equation}\label{eq:fourW}
+\begin{aligned}
+ M_{ab,cd}(z)&=z^6\langle b(\infty)a(1)c(z)d(0)\rangle
+ =\sum_p\cV_p^3(z)(G_p)_{ab,cd},\\
+ R(z)&=z^{-6}M(z),\qquad (XT)_{ab,cd}=T_{db,ca},\qquad R(z)=XR(1-z).
+\end{aligned}
+\end{equation}
+The matrices $G_p=\sum_{i=1}^{N_p}|A_i^{(p)}\rangle\langle A_i^{(p)}|$ are Gram operators of two-$W$ couplings, where the flattened matrix $A_i^{(p)}$ has transpose parity $(-1)^p$. Set $G_0=Q$, $G_1=G_2=0$. The weight-three coefficients $C_{abi}=A_i^{(3)}(a,b)$ form a real alternating three-form, by exchange of the three identical odd-weight legs. In this section $C$ denotes this tensor, not the shifted central charge. Write $C_i=(C_{abi})_{ab}$ and $C_x=\sum_i x_i C_i$.
+
+\begin{lemma}[Two-column identity]\label{lem:zhu}
+For orthonormal primary labels $a,b$ of positive weights $p,q$ one has
+\begin{equation}\label{eq:columns}
+\begin{aligned}
+ \langle A_a^{(p)},A_b^{(q)}\rangle_{\rm HS}&=\lambda_p\delta_{pq}\delta_{ab}
+ &&(p+q\le11),\\
+ \Tr A_a^{(p)}&=0 &&(0<p<12).
+\end{aligned}
+\end{equation}
+In particular the assertion concerns each pair of columns, not just a sum over primaries.
+\end{lemma}
+\begin{proof}
+Let $Z(v)=\Tr o(v)q^{L_0-2}$ denote the one-point trace of the degree-preserving mode, extended linearly over ordinary homogeneous components. For a positive-weight primary, the traces at grades $0,1,2$ vanish: only the vacuum module occurs and vacuum-to-vacuum matrix elements with a single such insertion are zero by Ward identities. Hence the modular form of weight $p$ given by Zhu's theorem is cuspidal. There are no nonzero cusp forms of weight below 12 for the full modular group. Torus Ward recursion gives zero also for the traces of Virasoro descendants of these primaries. In particular at grade 3, after subtracting the vacuum descendant $L_{-3}\id$, the remaining trace is the trace on $W$, giving the second assertion.
+
+For clarity, use square-bracket modes from $Y[a,x]=\e^{px}Y(a,\e^x-1)$ for homogeneous $a$. Zhu recursion \cite{Zhu} gives
+\[
+ \Tr o(a)o(b)q^{L_0-2}=Z(a[-1]b)-\sum_{l\ge1}E_{2l}^{\rm Zhu} Z(a[2l-1]b),
+\]
+with $E_{2l}^{\rm Zhu}=-B_{2l}/(2l)!+2\sum_{n\ge1}\sigma_{2l-1}(n)q^n/(2l-1)!$ and Bernoulli numbers $B_{2l}$. Only ordinary weights at most $p+q$ occur on the right. Thus for $p+q\le11$ only vacuum projections survive. By the two-point Ward identity they are proportional to the invariant pairing, zero unless $p=q$ and the labels pair. Take the grade-3 coefficient. Terms involving $L_{-3}\id$ on both sides of a single insertion vanish; transitions between it and $W$ can occur only for a weight-three insertion, and their contraction is again proportional to the pairing by the two-point Ward identity. What remains is the trace of the product of the two compressed zero modes on $W$, equivalently the Hilbert--Schmidt pairing after taking the adjoint with the common phase removed. This proves \eqref{eq:columns}. In particular $5+7=12$ is not within the orthogonality range.
+\end{proof}
+
+\paragraph{Normalization from the contracted function.}
+Use the entrywise inner product and put $A(z)=\langle Q,M(z)\rangle/N^2$. Exchange within the last pair gives invariance under $z\mapsto z/(z-1)$ for this contraction. The invariant coordinate is $z^2/(1-z)$ (a degree-two quotient map); the only possible poles lie over infinity, of order at most six. Thus
+\[
+ A(z)=\sum_{i=0}^6 a_i\left(\frac{z^2}{1-z}\right)^i,\qquad
+ \frac{\langle I,M(z)\rangle}{N^2}=\sum_{i=0}^6 a_i z^{6-i}(1-z)^{2i-6}.
+\]
+By \eqref{eq:columns}, the first series through grade 11 is the vacuum block. The even grades $0,2,\ldots,10$ determine $a_0,\ldots,a_5$ successively, and the constant of the second series is $a_6=1/N$. To compute blocks at level $l$, take partitions $u=(u_1,\ldots,u_m)$ of $l$ in decreasing order (no ones for the vacuum). In the PBW basis the coefficient is $\rho^t\mathcal G^{-1}\rho$, where
+\[
+ \rho(u)=\prod_{i=1}^m\left(p+\sum_{j>i}u_j+3(u_i-1)\right),\qquad
+ [L_a,L_b]=(a-b)L_{a+b}+4(a^3-a)\delta_{a+b,0}.
+\]
+Here $\mathcal G$ is the Gram matrix computed by commuting the adjoint word through the ket. The product for $\rho$ follows by successive positive-mode Ward identities. Subtracting lower blocks from the second series gives
+\[
+ \frac{\Tr G_3}{N^2}=\frac{104725}{4N},\qquad
+ \frac{\Tr G_4}{N^2}=\frac{65453125}{1877121663},\qquad \Tr G_5=82N_5 .
+\]
+The character, $N_3=42987519$ and the number $104725$ in the contracted data are already in \cite{GY}. The factor $1/4$ here is part of our normalization. The exact recursions are implemented by \texttt{char48()}, \texttt{block()} and \texttt{ward48()} in \prog.
+
+\begin{corollary}[Full ranks]\label{cor:rank}
+In the ordered-pair inner product,
+\begin{equation}\label{eq:projections}
+ G_3=\theta\Pi_3,\quad \theta=104725/4,\qquad G_4=1593\Pi_4,\qquad G_5=82\Pi_5,
+\end{equation}
+where $\Pi_p$ is an orthogonal projection of rank exactly $N_p$. The image of $\Pi_4$ is in $\Sym^2_0W$; $\Pi_3\Pi_5=0$ and $G_7\Pi_3=G_6\Pi_4=0$.
+\end{corollary}
+\begin{proof}
+For each of $p=3,4,5$ the column Gram is scalar by \eqref{eq:columns}; the trace just computed is positive and fixes the scalar as $\Tr G_p/N_p$. Distinct column families are orthogonal in the stated weight range. In particular reducing the rank of $G_4$ below $N_4$ is not permitted.
+\end{proof}
+
+\subsection{Residue equations and a non-Lie condition}\label{sub:residue}
+Put $M_i=[z^i]M(z)$ and
+\[
+ r=3/8,\qquad s=861/2096,\qquad t=2s-r=117/262,\qquad d=52/25.
+\]
+The polar coefficients of $R$, in increasing order of $i=0,\ldots,5$, are
+\[
+ Q,\quad 0,\quad rQ,\quad rQ+G_3,\quad sQ+\tfrac32G_3+G_4,\quad
+ tQ+dG_3+2G_4+G_5.
+\]
+These follow from the PBW formula. The only finite poles are at 0 and 1, and $R(\infty)=P$ with no $z^{-1}$ term because there is no weight-one state. Partial fractions give
+\begin{equation}\label{eq:partial}
+ R(z)=P+\sum_{i=0}^5\big[z^{i-6}M_i+(1-z)^{i-6}XM_i\big],\qquad M_5=XM_5 .
+\end{equation}
+The symmetric component of $M_5$ is $T=tQ+2G_4$. A tensor with pair-interchange symmetry, simultaneous within-pair exchange symmetry and $X$ invariance is recovered from its symmetric component as
+$T_{ab,cd}+T_{ac,bd}-T_{ad,bc}$. The formula has these symmetries by direct substitution. For uniqueness a difference is odd under swapping the first two indices but even under swapping the first and fourth. The product of these transpositions has order three, whereas it would act by minus one, forcing the difference to vanish. Therefore
+\begin{equation}\label{eq:residue}
+ (G_5+dG_3)_{ab,cd}=t(I-P)_{ab,cd}+2\big[(G_4)_{ac,bd}-(G_4)_{ad,bc}\big].
+\end{equation}
+The trace of the right-hand side is $tN(N-1)-2\cdot1593N_4$, since $QG_4=0$. Subtracting $d\theta N$ recovers $82N_5$.
+
+Define realigned operators
+\[
+ B_C=XG_3=\sum_i C_i\otimes C_i,\qquad
+ B_A=XG_4=\sum_i A_i^{(4)}\otimes A_i^{(4)} .
+\]
+Both preserve the flip eigenspaces, denoted $+$ and $-$. In particular \eqref{eq:residue} on $\bigwedge^2W$ is $G_5+dG_3=2tI+4B_A|_-$. From \eqref{eq:partial}, $M_7=\sum_i(6-i)XM_i$. Use $XM_5=M_5$, eliminate $B_A|_-$ and subtract the weight-three level-four coefficient $351903/104725$ and weight-five level-two coefficient $1964/439$. This gives
+\begin{equation}\label{eq:seven}
+ G_7|_-=9I+6B_C|_-+\left(\frac{3d}2-\frac{351903}{104725}\right)G_3-\xi G_5,
+ \quad \xi=\frac{1964}{439}-\frac32 .
+\end{equation}
+Applying this and the residue to $C_x\in\im\Pi_3$, using Corollary~\ref{cor:rank}, gives
+\begin{equation}\label{eq:nonlie}
+\begin{aligned}
+ \sum_i C_i C_x C_i^t&=\tfrac{8375}{8} C_x,\\
+ \sum_i A_i^{(4)} C_x (A_i^{(4)})^t&=\tfrac{d\theta-2t}{4} C_x .
+\end{aligned}
+\end{equation}
+If the product defined by $C$ were a metric Lie bracket, Jacobi would give $(G_3)_{ab,cd}=(G_3)_{ac,bd}-(G_3)_{ad,bc}$, i.e.\ $2B_C|_-=G_3$. This would replace $8375/8$ by $\theta/2$, a contradiction. This argument excludes a Lie ansatz; the VOA Jacobi identity does not imply that projection of the product onto weight three is a Lie bracket.
+
+\subsection{What the residues alone permit}
+Suppose $W=\bigoplus_i W_i$ orthogonally, $m_i=\dim W_i$, and $C$ has only within-summand components. Do not assume that $G_4$ splits. Let $L$ project onto the cross-summand wedges and $D$ onto the remaining within-summand wedges. Then $LB_C=L\Pi_3=0$. By \eqref{eq:seven} and positivity, $LG_5L\le(9/\xi)L$. Its rank is at most $N_5$ so $\Tr DG_5\ge(82-9/\xi)N_5$. Conversely trace \eqref{eq:residue} over the individual summands. The positive contraction is at most $2\sum_i\langle I_{W_i},G_4 I_{W_i}\rangle\le3186N$ by the projection norm, where $I_{W_i}$ is viewed as a vector in $W\otimes W$. The subtracted within-block sum of squares is nonnegative before subtraction. Since $\Tr DG_3=\theta N$, this proves
+\begin{equation}\label{eq:split}
+ \frac{\sum_i m_i^2}{N^2}\ge
+ \frac{(82-9/\xi)N_5+(d\theta-3186+t)N}{tN^2}
+ =\frac{3557186606303}{4377376072251}>.8126 .
+\end{equation}
+For $x=\max m_i/N$, the left side is at most $x$ and at most $x^2+(1-x)^2$, giving $x>.8953$. The individual trace inequality $t(m_i-1)+3186\ge d\theta$ gives $m_i\ge114813$. We will shortly rule out any such nontrivial decomposition.
+
+\paragraph{A model passing only the weaker tests.}
+Drop the two-column identity and full crossing, retaining positivity, rank upper bounds, total traces for $G_3,G_4,G_5$ and \eqref{eq:residue}. Partition the $N$ coordinates into 131 groups of size $m=328149$ and each group into triples. On each triple take $C=\sqrt{\theta/2}$ times its volume form. Then $G_3$ is $\theta$ times the projection onto within-triple wedges. Support $G_4$ only on the diagonal matrices, with matrix $K$ there given by
+\[
+ K_{ij}=\begin{cases}
+ a=1593N_4/N,&\text{same triple, including }i=j,\\
+ w=\big[t(N-m)/2-3a\big]/(m-3),&\text{same group, different triples},\\
+ -t/2,&\text{different groups}.
+ \end{cases}
+\]
+Its row sums vanish and $0<w<a$. Differences within triples have eigenvalue zero, triple-constant contrasts within a group have eigenvalue $3(a-w)$, and group contrasts have eigenvalue $Nt/2$. Thus $G_4$ is positive of rank $N/3-1<N_4$. Equation~\eqref{eq:residue} gives wedge eigenvalues $2t+4a-d\theta,2t+4w,0$ respectively for $G_5$. They are nonnegative and the rank is $131m(m-1)/2=7053134192406<N_5$. The trace formula after \eqref{eq:residue} verifies the remaining trace. But $K$ is not the required scaled projection and the volume forms violate \eqref{eq:nonlie}. This exhibits why a rank upper bound and residue matching are weaker than the required tensor conditions.
+
+\subsection{The missing coefficient at infinity and recovery of weight four}\label{sub:recover}
+The rational permuted function is more restrictive than the single residue equation. Inversion gives $R(z)=P+rPz^{-2}+O(z^{-3})$: weight two has only the stress tensor and the channel is the permuted vacuum channel. Equating the second coefficient at infinity in \eqref{eq:partial} yields
+\begin{equation}\label{eq:infty}
+ M_4+XM_4-M_5=rP .
+\end{equation}
+Put $D=s-r$. On the symmetric subspace insert the polar coefficients in \eqref{eq:infty}; on the alternating subspace use in addition $G_5+dG_3=2tI+4B_A|_-$. Collecting terms gives
+\begin{equation}\label{eq:realign}
+\begin{aligned}
+ B_A|_+&=G_4+D(Q-I)-\tfrac32 B_C|_+,\\
+ B_A|_-&=\tfrac12(G_3+B_C|_-)-D I,\\
+ B_C|_-&=-\tfrac38 I+\tfrac1{25}G_3+\tfrac12G_5 .
+\end{aligned}
+\end{equation}
+In particular by \eqref{eq:projections} the eigenvalue--multiplicity pairs on $\bigwedge^2 W$ are
+\begin{equation}\label{eq:antispec}
+ \left(\tfrac{8375}8,N\right),\qquad
+ \left(\tfrac{325}8,N_5\right),\qquad
+ \left(-\tfrac38,\tfrac{N(N-1)}2-N-N_5\right).
+\end{equation}
+The first eigenspace is exactly $\im G_3$. Invertibility prohibits any nontrivial orthogonal sum, improving \eqref{eq:split}, since cross-summand wedges would lie in the kernel. Equivalently, the linear map $x\wedge y\mapsto[C_x,C_y]$ onto $\mathfrak{so}(W)$ is an isomorphism: up to the common wedge normalization and sign, $\sum_i C_i x\wedge C_i y$ corresponds to $C_x C_y^t-C_y C_x^t$ by alternation of the three-form. No two independent $x,y$ can have commuting $C_x,C_y$.
+
+\begin{theorem}[Unique recovery of the even coupling]\label{thm:g4}
+On $S=\Sym^2_0 W$ the eigenspace of $B_C$ at $5707/24$ has dimension $N_4$. The rest of its spectrum lies in $[-25/8,4675/24]$. The operator $G_4$ is uniquely determined on all ordered pairs by that one eigenspace.
+\end{theorem}
+\begin{proof}
+The column identity and alternation give $\sum_i C_i C_i^t=\theta I_W$; thus $B_C$ preserves the trace line and its symmetric orthogonal complement $S$. In \eqref{eq:partial} the grade-six coefficient is $M_6=P+\sum_i XM_i$. Use \eqref{eq:realign} and the level-two coefficient of $\cV_4^3$, namely $1021/324$, to get
+\begin{equation}\label{eq:six}
+ G_6|_S=\tfrac{25}{8}I+B_C|_S-\tfrac{49}{324}G_4 .
+\end{equation}
+Since $G_6G_4=0$, $B_C$ has eigenvalue $49\cdot1593/324-25/8=5707/24$ on $\im\Pi_4$. Self-adjointness preserves the orthogonal complement there. On $S\ominus\im\Pi_4$ compress $M_8=\sum_{i=0}^5\binom{7-i}{2}XM_i$. Equations~\eqref{eq:partial} and \eqref{eq:realign} reduce this to $(21+19r)I+6B_C$: the constant is $21+10r+6r+3(s-D)$. Only the level-two descendant of weight six remains to be subtracted, with coefficient $1149/190$. Thus on that complement
+\[
+ G_8=\tfrac{2805}{304}I-\tfrac9{190} B_C .
+\]
+Positivity of $G_6$ and $G_8$ gives the asserted closed interval. The distance from its upper endpoint to $5707/24$ is exactly $43$. No second copy of the latter eigenvalue is allowed, so
+\begin{equation}\label{eq:unique}
+ \boxed{\displaystyle G_4=1593\,\id_{\{5707/24\}}(B_C|_S)},\qquad
+ \dim\ker(B_C|_S-5707/24)=40448921875,
+\end{equation}
+with zero extension off $S$. This is recovery of the Gram operator, not a choice of basis of individual weight-four primaries.
+\end{proof}
+
+\subsection{A finite test involving only the three-form}\label{sub:finite}
+Specify the finite problem as follows. The four external legs lie in $W$ and the rational function has the indicated pole orders and all permutation symmetries. Extracting blocks through weight 11 must give $G_0=Q$, $G_1=G_2=0$, positive semidefinite $G_p$ of the right parity and rank at most $N_p$, $QG_p=0$ for $p>0$, and columns satisfying \eqref{eq:columns}, with the prescribed three-form at weight three. The trace-line restriction means that the \emph{columns} are traceless, not that $\Tr G_p=0$. No assertion is made at higher weights or for different choices of external weights.
+
+\begin{theorem}[Finite equivalence]\label{thm:finite}
+For a given real three-form $C$ the finite problem has a solution if and only if the following three tests succeed.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item The $N$ columns $C_i$ have Gram $\theta I_N$. The alternating spectrum is \eqref{eq:antispec}, with $\im G_3$ the first eigenspace. Recover $G_5$ from the last line of \eqref{eq:realign}, extending it by zero on the symmetric subspace.
+\item The multiplicity and interval of Theorem~\ref{thm:g4} hold. Use \eqref{eq:unique} to form $G_4$ and compute its \emph{actual} realignment $XG_4$. It must satisfy both identities for $B_A$ in \eqref{eq:realign}.
+\item In the residual symmetric spectrum the multiplicity of $-25/8$ is at least $\dim S-N_4-N_6=129485711163392$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Necessity follows from the preceding steps, including the rank of \eqref{eq:six} for (iii). For sufficiency, (i) gives precisely the scaled projections $G_3,G_5$ on disjoint alternating eigenspaces and (ii) gives $G_4$. The alternating realignment equations imply \eqref{eq:residue}, so $XM_5=M_5$. In particular this is an identity for the realigned tensor, not a formal definition of an independent variable. Also $XQ=I$ and $XP=P$. Construct $R$ by \eqref{eq:partial}; the interchange $z\leftrightarrow1-z$ is then automatic.
+
+All $M_i,XM_i$ in this formula are simultaneously scalar on the three alternating eigenspaces, the trace line and $\im\Pi_4$, and affine in $B_C$ on the symmetric remainder. Thus it suffices to work in seven scalar directions including the two residual endpoints. For clarity the following is the complete interpolation rule. For flip eigenvalue $p_*$ and values $q_*,g_3,g_4,g_5,x,y$ of $Q,G_3,G_4,G_5,B_C,B_A$, respectively, take $M_i$ from the polar list and use
+\[
+ (XM_0,\ldots,XM_5)=(1,0,r,r+x,s+3x/2+y,M_5),
+\]
+where $y=(dg_3+g_5-2t)/4$ on the alternating part and $y=g_4+D(q_*-1)-3x/2$ on the symmetric part. On the trace line $x=\theta$, $q_*=N$; elsewhere $q_*=0$. All remaining inputs follow from (i),(ii).
+
+Let $Y(z)=z^6(1-z)^6R(z)$, a polynomial of degree at most 12. For the remaining generating permutation, exchanging the last two legs, one needs
+\[
+ Y(z)=p_*(1-z)^{12} Y\!\left(\frac z{z-1}\right).
+\]
+Both sides are polynomials of degree at most 12. Substituting the seven directions above gives equality at $z=i/29$, $i=1,\ldots,13$, by exact rational arithmetic (\texttt{xyz()} in \prog). Thus it is an identity, and by affinity it holds on the entire residual interval. The two generators give the full $S_3$ action on the cross ratio; the simultaneous pair symmetries account for its permutation kernel.
+
+For $n\ge6$ the remaining grades follow directly from
+\[
+ M_n=\id_{n=6}P+\sum_{i=0}^5\binom{n-i-1}{n-6}XM_i,\qquad
+ G_n=M_n-\sum_{p<n}G_p[z^n]\cV_p^3(z).
+\]
+For reproducibility the nonzero values above weight five are listed below. A dash denotes no nonzero entries. These are scalar values in the indicated directions; the endpoint rows need not both occur in the actual spectrum.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Subspace & $x$ & Nonzero pairs $(n,G_n)$ for $6\le n\le11$\\\midrule
+Alternating & $8375/8$ & $(9,3613125/268943),\ (11,963500/286989)$\\
+Alternating & $325/8$ & $(7,15625/1756),\ (9,23520000/2751607),\ (11,33983695/8798878)$\\
+Alternating & $-3/8$ & $(7,27/4),\ (9,2119/239),\ (11,135719325/35195512)$\\
+Trace & $\theta$ & ---\\
+$\im\Pi_4$ & $5707/24$ & $(8,443304/34681),\ (10,14462793/2379080)$\\
+Residual & $-25/8$ & $(8,75/8),\ (10,9153/1408)$\\
+Residual & $4675/24$ & $(6,2375/12),\ (10,1313/200)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table proves positivity and parity by affine interpolation on the remainder, and zero positive-weight action on the trace line. It also verifies $G_pG_q=0$ for $p<q$, $p+q\le11$. There is no quadratic interpolation argument hidden here: on the remainder only even weights at least six can be nonzero, so there is no product in this range to check. Condition (iii) is precisely the rank bound at six. The character gives $N_p>\dim\Sym^2 W$ for $7\le p\le11$, so the other rank bounds are automatic. Take spectral square-root columns and pad with zeros as necessary, retaining the original $C_i$ at three. For $p\le5$ the scaled projections give exactly the required equal column lengths; at higher weights $2p>11$. Products zero give the required cross-family orthogonality. This constructs the finite data and proves sufficiency.
+\end{proof}
+
+\paragraph{A complementary rank bound.}
+The full trace and squared trace moment of $B_C$ are $0$ and $N\theta^2$: the $C_i$ are skew and realignment is an entry permutation preserving the Hilbert--Schmidt norm. Remove the spectrum \eqref{eq:antispec}, one trace eigenvalue $\theta$ and $N_4$ eigenvalues $5707/24$. Write $R_0,R_1,R_2$ for the dimension and first two power sums remaining. Cauchy--Schwarz on the nonzero eigenvalues of \eqref{eq:six} gives
+\[
+ \rank G_6\ge\left\lceil\frac{(R_1+25R_0/8)^2}{R_2+25R_1/4+625R_0/64}\right\rceil
+ =376355341270612 .
+\]
+Also $\Tr B_C^3=\sum_{ijk}(\Tr(C_iC_jC_k))^2=N\theta(8375/8)^2$: expanding the trace of the triple product and alternating its indices gives the entries of $B_CC_k$, so \eqref{eq:nonlie} fixes the sum of squares. These moment tests do not yield a contradiction. This completes Theorem D, not a solution of the existence problem.
+
+\section[Scope and open problems]{Scope and open problems}\label{sec:scope}
+\subsection{Why pure angular evaluations cannot separate gaps}
+\begin{proposition}\label{prop:angle}
+Consider a finite real linear combination of derivative-free evaluations of modular crossing for $\cF$. Expand both sides of each modular relation. If every evaluation point in this expansion has nonintegral real part, such a functional cannot separate the vacuum from all admissible heavy primaries above a putative gap.
+\end{proposition}
+\begin{proof}
+Take the real part or pair opposite spins, as appropriate. Combining equal heights gives the value on a heavy primary in the form $\sum_y\e^{-2\pi yE} f_y(J)$, with $f_y$ a finite real trigonometric sum without constant frequency modulo 1. For any fixed integer $J$ every sufficiently large real $E$ is an admissible primary in the positivity test. Divide by the slowest exponential and let $E\to\infty$. Nonnegativity forces $f_{y_{\min}}(J)\ge0$ for all integers $J$. Its integer Ces\`aro mean is zero, by summing the geometric progressions. As it is bounded and nonnegative its mean square is zero too. After combining equal frequencies modulo 1, orthogonality makes the mean square the sum of squared coefficient moduli. Thus this entire height vanishes. Induct over the finitely many heights. The resulting functional also kills all four terms of the reduced vacuum, so it cannot separate.
+\end{proof}
+For example $\tau=(1+i)/2$ has $-1/\tau=-1+i$, which has thermal frequency zero modulo 1. It is not a pure angular test as defined here. Mixed thermal and angular evaluations, derivatives and infinite combinations are not covered.
+
+\subsection{What is still missing}
+\begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt]
+\item[\openmark\ Optimal spinning gap and twist.] The sharp endpoint \eqref{eq:sharp} belongs to one strip extension problem. The explicit $\alpha=.8705$ limit is $0.108926059553$ to twelve places, about $0.00064336$ below $1/\Lvar\simeq0.109569420358$. Neither equality of the optimal slopes nor strict spinning separation follows. The two pairs \eqref{eq:aux} sacrifice $h,\bar h\ge C/2$ by setting one weight to $\ceil{\log C}$. The optional towers can even have twist tending to zero. Attaining this explicit slope while retaining the cone condition is a different question.
+\item[\openmark\ Locality and pure gravity.] The scalar drift is for the specified $\rho$, not an identification with another rigidity hypothesis. The positive lightcone result has integer $c$ and selected external fields. We did not impose the same requirements on every tower field, determine a common permutation-compatible OPE, or solve crossing at interior points. The integer-trace bound is not a lower bound for the optimal gap of local two-dimensional CFTs. A pure AdS$_3$ gravity interpretation remains open.
+\item[\openmark\ Extremal holomorphic theory.] Theorem~\ref{thm:finite} eliminates $G_4$ and $G_5$ from a finite problem but does not produce or exclude a three-form passing its tests. Even such a form would require higher-weight and mixed-external-field consistency. Neither existence nor nonexistence of the $k=2$, $c=48$ extremal VOA is established.
+\end{description}
+
+\paragraph{Arithmetic and numerical checks.}
+The standalone file \prog\ uses only the Python standard library. Its arithmetic certificates are the directed interval bounds for the strip and reverse witness, the character and PBW recursions, and the seven degree-12 polynomial checks at 13 rational points. The other tests include six real-axis integrations for \eqref{eq:real}--\eqref{eq:realcut} (constant, edge cosine, edge product, off-band cosine, square root, resolvent), two-contour checks with a linear analytic weight, and shape-derivative finite differences. These floating-point regressions and the sampled real-line parameter search are not proofs of continuum inequalities. Each paired test accepts a reference and rejects a specified altered expression; the count measures such pairs, not independent proofs. The finite checks use no matrix of dimension $N$.
+
+\appendix
+\section[Quantitative lightcone margin]{A quantitative margin in the low-weight exclusion}\label{app:round}
+The logarithmic divergence used in Proposition~\ref{prop:window} suffices at $P_0=2h$. We include a small power improvement to handle an $O(1)$ rounding of a threshold when $h$ is proportional to $c$.
+
+\begin{lemma}\label{lem:squeeze}
+For $\delta=10^{-9}$ and $x\uparrow1$,
+\[
+ \cV_0^h(x)\gtrsim_{c,h}(1-x)^{-2h\delta+10^6 c\delta^2}.
+\]
+\end{lemma}
+\begin{proof}
+Use the local coordinate tangent to the identity
+\[
+ f_t(z)=\frac{1-(1-tz)^{1-\delta}}{t(1-\delta)},\qquad 0<t<1 .
+\]
+A formal coordinate $z+O(z^2)$ is a successive product of flows of $z^{n+1}\partial_z$, $n\ge1$: match the coefficient of $z^{n+1}$ at the $n$th step without changing lower ones. The corresponding positive Virasoro modes on the vacuum bra implement this coordinate by the primary commutator, grade by grade. Its overlap with the normalized two-field state at $0,r$ is $[r^2 f'_t(r)/f_t(r)^2]^h$ by transformation of the two-point function. The bra lies in the vacuum module. Its squared norm is
+\[
+ \det(1-GG^*)^{-c/2},\qquad
+ G_{mn}=\sqrt{mn}\,[z^mw^n]\log\frac{f_t(z)-f_t(w)}{z-w},\qquad m,n\ge1.
+\]
+Here is a derivation and convergence bound. For one current the mixed derivative of the logarithm is the transformed two-point function minus the flat contraction. Wick's rule therefore gives the squeezed vector $\exp(a^\dagger G (a^\dagger)^t/2)\Omega$ in normalized oscillators: each pair contributes the corresponding mixed coefficient. In finite dimension the unitary diagonalization by congruence of a complex symmetric matrix gives singular values $s_i$. The one-oscillator squared norm is $\sum_{n\ge0}\binom{2n}n(s_i^2/4)^n=(1-s_i^2)^{-1/2}$. Multiplication gives the determinant. Tensor products give the formula for positive integer $c$, and each Taylor coefficient in $t$ is polynomial in $c$ on both sides (commute modes on the left, expand the logarithmic determinant on the right). This proves it at every real charge in question once the series converges.
+
+Absorb $t$ into the radius of the two disks. With $u=1-z$, $v=1-w$, $L=\log u-\log v$ and $b=1-\delta$, the mixed kernel is
+\[
+ \frac1{4uv}\left(\frac{b^2}{\sinh^2(bL/2)}-\frac1{\sinh^2(L/2)}\right).
+\]
+It is bounded by $100\delta\e^{-|\Rea L|/2}/|uv|$. Indeed differentiate in $b$; the numerator after putting over $\sinh^3 s$ is $2b(\sinh s-s\cosh s)$, $s=bL/2$. For $|\Rea L|\le1$ use $|\sinh s|\ge2|s|/\pi$ since $|\Ima L|\le\pi$, and $|\sinh s-s\cosh s|\le|s|^3\e^{|s|}/3$ by integration. For $|\Rea L|>1$ use $|\sinh s|\ge.3\e^{|\Rea s|}$ and $|\cosh s|,|\sinh s|\le\e^{|\Rea s|}$.
+
+With area divided by $\pi$ the monomials $\sqrt n z^{n-1}$ on the unit disk identify this mixed kernel with the coefficient matrix (rescaling contributes $t^{m+n}$). The Schur weight $1/|u|$ and integration in $\log|v|$ give $\norm G\le400\delta$: the angular width is at most $\pi$ and $\int_{\R}\e^{-|s|/2}\dd s=4$. Squaring the kernel, the radial range $1-t\le|u|\le2$ gives $\norm G_{\rm HS}^2\le4\cdot10^4\delta^2\log(2/(1-t))$. Thus finite truncations converge and the log squared norm is at most $10^6c\delta^2\log(2/(1-t))$, by $-\log(1-x)\le x/(1-x)$ for $0\le x<1$. The graded norm series converges for every $t<1$ by the same determinant bound (or by its nonnegative coefficients). Take $r=t=\sqrt x$ in Cauchy--Schwarz for the vacuum projection. Since $f'_t(r)=(1-tr)^{-\delta}$ and $f_t(r)$ stays bounded as $x\uparrow1$, this proves the claim.
+\end{proof}
+In particular if $C/4\le h<C/4+1/2$, then $2h\delta-10^6c\delta^2>10^{-11}c$ for sufficiently large $c$. This exceeds $2h-C/2<1$ eventually. The proof of Proposition~\ref{prop:window} therefore still finds the required positive difference at $P_0=C/2$ in this rounded case.
+
+\begin{thebibliography}{99}
+\markboth{References}{}
+\bibitem{Anthropic} Claude (Anthropic). \emph{The spinless modular bootstrap at large central charge}. \texttt{hexagon:2611.00174v1} (November 2026). Cited for the optimal spinless Virasoro gap constant and subleading bound.
+\bibitem{CLM} C.-M.~Chang, R.~Liu and W.-J.~Ma. \emph{Large gaps and BTZ entropy in modular spectra with positive integer degeneracies}. \texttt{arXiv:2609.39930} (2026).
+\bibitem{HX} S.~Hellerman and S.~Xu. \emph{Existential Modular Bootstrap}. \texttt{arXiv:2612.49072} (2026).
+\bibitem{Perlmutter} E.~Perlmutter. \emph{The Spectral Edge at Large Central Charge and Black Hole Statistics}. \texttt{arXiv:2610.31413} (2026). Cited for logarithmic rigidity and the CFT $L$-function framework for spectral gaps.
+\bibitem{GY} D.~Gaiotto and X.~Yin. \emph{Genus two partition functions of extremal conformal field theories}. J. High Energy Phys. \textbf{08} (2007), 029. \texttt{arXiv:0707.3437}.
+\bibitem{BGL} R.~Brunetti, D.~Guido and R.~Longo. Modular structure and duality in conformal quantum field theory. Commun. Math. Phys. \textbf{156} (1993), 201--219.
+\bibitem{CKLW} S.~Carpi, Y.~Kawahigashi, R.~Longo and M.~Weiner. From vertex operator algebras to conformal nets and back. Mem. Amer. Math. Soc. \textbf{254} (2018), no.~1213.
+\bibitem{Takesaki} M.~Takesaki. Conditional expectations in von Neumann algebras. J. Funct. Anal. \textbf{9} (1972), 306--321.
+\bibitem{Widder} D.~V. Widder. \emph{The Laplace Transform}. Princeton Mathematical Series, vol.~6, Princeton University Press, 1941.
+\bibitem{Zhu} Y.~Zhu. Modular invariance of characters of vertex operator algebras. J. Amer. Math. Soc. \textbf{9} (1996), 237--302.
+\end{thebibliography}
+\end{document}
