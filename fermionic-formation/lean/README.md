@@ -1,13 +1,21 @@
-# Fermionic formation · Lean 4.19.0 audit
+# Lean 4 Verification Archive — `fermionic-formation`
 
-**Lean 4.19.0 核验核心推导，物理实现接口待闭合**（`gap_flagged`）
+- **Audit level**: Lean 4.19.0 core formalization base (R1+R2, 71 modules / 575 declarations, 0 counterexamples)（`Lean 4.19.0 实质核心底座（R1+R2，71 模块 / 575 声明，零反例）`）
+- **Lean grade**: `synced_lean_base`
+- **Lean toolchain**: `leanprover/lean4:v4.19.0` (`-j2 -DwarningAsError=true`, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`, dual clean rebuild `AUDIT_DIFF_ZERO_OK`)
+- **Synced modules**: `71` `.lean` source file(s) · `575` theorem/lemma declaration(s)
+- **Synced date**: `2027-01-02`
+- **Upstream full archive**: `open-problems-and-solutions-ag:research/logs/research-decisions/2027-01/codex-lean-audit/fermionic-formation`
 
-已核验高斯方差与熵下界、允许复相位的种子精确平均、在显式实现接口下的秩端点与等价分类，以及热 Cooper 对的严格分离常数。实际 Majorana 种子约化谱、分级张量积传递与高斯正规形仍需实例化。
+## Checked Scope and Limits
 
-核验覆盖 36 个 Lean 模块、248 项源码声明和 569 项导出的内核声明。热 Cooper 对在 `0 < t < 1` 的严格分离下界为 `t²(1−t²)/(12(1+t²) ln 2)`。当 `t = 1/2` 时，每对为 `1/(80 ln 2)`。
+Lean 4.19.0 audit (71 modules incl. all 36 inherited Dec 2026 base modules + 35 new modules across R1+R2, 575 unique declarations, zero sorry, standard axioms only, dual clean rebuild AUDIT_DIFF_ZERO_OK) proves arbitrary orthogonal frame support lifting (including det O = -1) in NormalFrame/Lift, all 4×17 = 68 positive polynomial coefficients inside Lean (cert_pos, cert_log, strict_differential), contact point uniqueness and equality direction classification (Rigidity, RoundTwo), dual-lattice relative entropy bounds (Lattices, LatticeLimit), moduli pairs, systematic character bounds, and factor-rate boundary assembly. Remaining formalization gaps (full Wick-to-determinant CAR instantiation, physical synthesis reserve construction, and unconditional optimal-curve existence) are documented honestly in coverage.md; zero counterexamples found in main.tex (41/41 checks / adversarial PASS).
 
-[下载 Lean 审计包](lean-audit.zip) · [查看声明与校验和](MANIFEST.json)
+> 中文核验口径（源自研究仓库 `research/logs/research-decisions/2027-01/codex-lean-audit/fermionic-formation`）：71 份 .lean 源码（原样继承全部 36 份 2026-12 底座 + R1/R2 新增 35 份）、575 条唯一声明、零 sorry/三公理、双干净目录 AUDIT_DIFF_ZERO_OK：闭合任意正交标架支撑提升（含 det O=-1）、全部 4×17=68 项正多项式系数内核证明、接触点存在唯一性与等号方向分类、双格点相对熵界、模对比较、系统字符界与边界费率拼装；完整 CAR/Wick 实例化、保留窗物理构造与最优曲线无条件存在性如实列于 coverage.md，全文零反例。
 
-解压后运行 `python3 -B audit.py`。脚本使用本机固定的 Lean 4.19.0 和预编译 Mathlib，参数为 `-j1 -DwarningAsError=true`。完整的已核验结论与接口见包内 `audit_report.md`，复编结果见 `audit.log`。
+## Bundle Contents (`lean-audit.zip`)
 
-上游归档为 `open-problems-and-solutions:research/logs/research-decisions/2027-01/flagship-core-lean-20270101/fermionic-formation`。
+- `MANIFEST.json` — machine-readable file list, declarations, and SHA-256 checksums
+- `lean-toolchain` — pinned Lean 4.19.0 toolchain string
+- `coverage.md` and `axioms.txt` — theorem-by-theorem mapping and `#print axioms` audit output
+- `71` verified `.lean` source file(s) (`Affinity.lean`, `Audit.lean`, `BellSupport.lean`, `Binomial.lean`, `Boundary.lean`, `Branch.lean`, `Canonical.lean`, `Car.lean`, ...)
