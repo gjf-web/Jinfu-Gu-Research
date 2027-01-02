@@ -1,0 +1,1042 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[letterpaper,textwidth=6.37in,textheight=8.94in,headheight=16pt,headsep=17pt,footskip=27pt,centering]{geometry}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxmath}
+\usepackage{microtype,booktabs,tabularx,enumitem,needspace,fancyhdr,titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\usepackage[bookmarks=false,hypertexnames=false,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdfencoding=auto]{hyperref}
+\definecolor{ink}{HTML}{152F46}
+\definecolor{sea}{HTML}{006C70}
+\definecolor{rust}{HTML}{AC4C21}
+\definecolor{pale}{HTML}{EAF4F3}
+\definecolor{slate}{HTML}{435C6B}
+\hypersetup{pdftitle={Sub-exponential influence and area laws for long-range quantum spins},pdfsubject={Sparse local moments, one-dimensional ground states and two-dimensional spectral transport},pdfcreator={pdfLaTeX}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.2pt plus .5pt}
+\setlength{\emergencystretch}{1.8em}
+\setlist{leftmargin=1.65em,topsep=4pt,itemsep=3pt,parsep=1pt}
+\setlist[itemize]{label=\textcolor{sea}{\small\textbullet}}
+\setlist[enumerate]{label=\textcolor{sea}{\sffamily\bfseries\arabic*.}}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{15pt plus 3pt minus 3pt}
+\setlength{\intextsep}{14pt plus 3pt minus 3pt}
+\setlength{\abovecaptionskip}{6pt}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{.85}
+\renewcommand{\textfraction}{.12}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=5000
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\running}{Setting and results}
+\fancyhead[L]{\color{slate}\sffamily\small Long-range quantum spins}
+\fancyhead[R]{\color{sea}\sffamily\small\running}
+\fancyfoot[R]{\color{ink}\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\Large\bfseries}{\textcolor{sea}{\thesection}}{.7em}{}
+\titleformat{\subsection}{\color{ink}\sffamily\large\bfseries}{\textcolor{sea}{\thesubsection}}{.6em}{}
+\titlespacing*{\section}{0pt}{16pt plus 3pt}{7pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 3pt}{4pt}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{\textcolor{ink}{#1}}\enspace\ignorespaces}
+\newcommand{\partstart}[4]{\clearpage\renewcommand{\running}{#2}\hypertarget{part#1}{}\noindent{\color{sea}\sffamily\bfseries\large PART #1}\par\vspace{3pt}\noindent{\color{ink}\sffamily\bfseries\fontsize{22}{25}\selectfont\raggedright #3\par}\vspace{5pt}\noindent{\color{sea}\rule{\linewidth}{1pt}}\par\vspace{4pt}\noindent\emph{#4}\par}
+\newcommand{\result}[2]{\par\Needspace{5\baselineskip}\medskip\noindent{\sffamily\bfseries\large\color{sea}#1\enspace\textcolor{ink}{#2}}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\source}[2]{\hyperlink{ref:#1}{#2}}
+\newcommand{\entry}[2]{\par\smallskip\noindent\hangindent=1.45em\hangafter=1\hypertarget{ref:#1}{}\textcolor{sea}{\sffamily\bfseries #2}\enspace\ignorespaces}
+\newcommand{\figcap}[1]{\par\smallskip\refstepcounter{figure}\noindent\begin{minipage}{.98\linewidth}\small\raggedright\textcolor{sea}{\sffamily\bfseries Figure \thefigure.}\enspace #1\end{minipage}}
+\newcommand{\RR}{\mathbb R}\newcommand{\CC}{\mathbb C}\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\id}{\mathbf 1}\newcommand{\dd}{\,\mathrm d}\newcommand{\ii}{\mathrm i}
+\newcommand{\HH}{\mathcal H}\newcommand{\XX}{\mathcal X}\newcommand{\YY}{\mathcal Y}
+\newcommand{\E}{\mathbb E}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\rank}{\operatorname{rank}}\newcommand{\ad}{\operatorname{ad}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\Var}{\operatorname{Var}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HS}{\mathrm{HS}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\av}[1]{\langle #1\rangle}\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}\newcommand{\eps}{\varepsilon}
+\newcommand{\cut}{A\mid A^c}\newcommand{\aeq}{A^{++}}\newcommand{\flow}{D^{\prime}}
+\tikzset{dot/.style={circle,fill=ink,inner sep=1.9pt},wire/.style={line width=.85pt,draw=slate},go/.style={-{Stealth[length=5pt]},line width=.9pt,draw=sea},panel/.style={rounded corners=2pt,fill=pale,draw=sea,thin,align=center,inner sep=5pt},every picture/.style={font=\small\sffamily,text=ink}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{sea}\large MATHEMATICAL PHYSICS\hfill QUANTUM SPIN SYSTEMS}\par
+\vspace{4pt}\noindent{\color{sea}\rule{\linewidth}{1.2pt}}\par\vspace{17pt}
+{\noindent\color{ink}\sffamily\bfseries\fontsize{28}{32}\selectfont Sub-exponential influence and area laws for long-range quantum spins\par}
+\vspace{11pt}
+{\noindent\color{slate}\sffamily\large Sparse local moments, frequency lowering, and dipolar transport\par}
+\vspace{20pt}
+\noindent{\large\sffamily\bfseries\color{sea}Abstract}\par\smallskip
+\noindent For a power-law spin interaction, summability at a site does not imply summability across a cut. In one dimension the absolute crossing cost can grow as a power of the system size; in two dimensions it can grow logarithmically per unit boundary at dipolar decay. We prove area laws by controlling different quantities in the two cases.
+
+A conditional expectation caps each entry of an influence inequality for arbitrary inputs. Doubling time then gives a sub-exponential bound at every summable exponent. We extend it to products of commutators and construct local decompositions whose cost depends on the number of sites in a support rather than its diameter. In a gapped chain with a unique ground state, the resulting one-sided frequency filter gives a positive replacement for distant bonds at a cost governed by their Frobenius norm. This yields an unconditional area law in the rough window $1<\alpha\le3/2$ and a stretched-exponential tail in log Schmidt rank. For bounded exact degeneracy we obtain polynomial dependence of the seed log rank and inverse tail rate on the degeneracy bound in two nuclear-norm regimes.
+
+In two dimensions we bound the entropy change along uniformly gapped paths for $\alpha>3$. At $\alpha=3$, separating a single long bond and transferring sector means to a purifying reference gives the bound for the normalized band projector, in particular for a unique ground state. No angular cancellation is required.
+\vfill
+\noindent{\color{sea}\rule{\linewidth}{.7pt}}\par\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}>{\color{sea}\sffamily\bfseries}l X r@{}}
+\multicolumn{2}{@{}l}{\hyperlink{setting}{\textsf{Model, statements and comparison with prior work}}}&\S1\\[3pt]
+I & \hyperlink{partI}{Influence, collisions and sparse supports} & \S2\\[3pt]
+II & \hyperlink{partII}{One-dimensional ground states and their Schmidt spectra} & \S\S3--8\\[3pt]
+III & \hyperlink{partIII}{Two-dimensional paths and the single-bridge bound} & \S\S9--10\\[3pt]
+\multicolumn{2}{@{}l}{\hyperlink{limits}{\textsf{Scope and open problems}}\quad$\cdot$\quad\hyperlink{sources}{\textsf{References}}}&\S11
+\end{tabularx}\par\smallskip
+\clearpage
+\hypertarget{setting}{}\section{The problem and the three area-law results}
+\subsection{Conventions and uniformity}
+Let $\Lambda$ be a finite interval or rectangular lattice box, or the corresponding periodic lattice, in dimension $D=1,2$. Each site carries a complex Hilbert space of dimension at most $d$. Use lattice distance, or an equivalent Euclidean distance with minimum images on a torus. In support estimates we may enlarge balls to connected lattice balls. We set the lattice spacing to one and assume
+\[
+ H=\sum_i h_i+\sum_{i<j}h_{ij},\qquad \norm{h_i}\le J,\quad
+ \norm{h_{ij}}\le J f(i-j),\qquad f(z)=(1+|z|)^{-\alpha},\quad \alpha>D .
+\]
+Terms are self-adjoint, with one term per unordered pair after collecting contributions. We require no translation symmetry, sign, commutativity or frustration condition. The incident strength $b_H=\sup_i\sum_{f'\ni i}\norm{h_{f'}}$ is bounded independently of volume: a dyadic shell of radius $r$ has $O(r^D)$ sites. Constants $C,c>0$ may change between occurrences. They depend on $J,d,D,\alpha$, the specified gaps and regularity constants, and any fixed moment orders or exponent margins, but not on the volume or cut. Dependence on band rank is specified separately.
+
+For a ground space of energy $E_0$ we write
+\[
+ G=H-E_0\id\ge\Delta(\id-P),\qquad P=\id_{\{E_0\}}(H),\qquad g=\rank P,
+\]
+with a uniform $\Delta>0$. This is an exact eigenspace; the more general band hypothesis for paths is stated below. We use $[X,Y]=XY-YX$, $\ad_X Y=[X,Y]$ and the inner product linear in the first argument. Thus $\av X_\psi=\langle X\psi,\psi\rangle=\psi^*X\psi$; array entries and bra-ket matrix elements use ordinary matrix multiplication. All logarithms are natural unless a base is indicated.
+
+For a region $A$, $a=|\partial A|$ counts the nearest-neighbor unoriented edges crossing $\cut$ within the lattice. We omit trivial cuts. Write $\rho_A=\Tr_{A^c}\rho$ and $S_A=S(\rho_A)=-\Tr\rho_A\log\rho_A$, with $0\log 0=0$. For a pure state, let $p_1\ge p_2\ge\cdots$ be the squared Schmidt coefficients and $m_N=\sum_{j\le N}p_j$. The largest squared overlap with a normalized vector of Schmidt rank at most $N$ is $m_N$: project first onto a fixed $N$-dimensional left space and then maximize its marginal trace. In the eigenbasis, the diagonal weights of the projection are in $[0,1]$ and sum to $N$, proving the maximum. Equivalently $1-m_N$ is the least squared error without normalizing the approximant. We call the smallest number of simple tensors in an operator expansion its operator Schmidt rank. Such ranks add subadditively and multiply submultiplicatively.
+
+\lead{Why the threshold is not an absolute-sum test.}For a fixed displacement $z$, at most $C a\norm z_1$ translations of a pair cross the cut. Follow a prescribed coordinate path between the endpoints. For each step and each boundary edge there are at most two translations realizing that crossing. A path between box points stays in the box; on the torus fix a shortest representative with a deterministic tie rule. Thus a dyadic shell costs at most $Ca r^{D+1-\alpha}$ in the sum of norms. On a flat cut away from the outer boundary the powers are attained for saturating bonds: a fixed cone of displacements has normal component of order $r$ and $\asymp r^D$ choices. A bondwise estimate alone cannot cover the exponents of interest.
+
+\subsection{Statements}
+\result{Theorem E.}{Unique ground state, without kernel regularity}
+In a chain or ring with $g=1$ and $1<\alpha\le3/2$, the ground state satisfies $S_A\le Ca$ for every region. For every interval there is a volume-independent rank $D_c$ with $m_{D_c}\ge1/2$. More precisely, for every fixed $0<\gamma<(2\alpha-1)/3$,
+\[
+ 1-m_N\le C\exp\{-c[\log(2N)]^\gamma\},\qquad N\ge1.
+\]
+There is no hypothesis on a path, on the strength relative to the gap, or on a prior entropy or overlap estimate. Here ``unconditional'' refers to these omissions, not to removal of the spectral gap.
+
+\result{Theorem $\aeq$.}{Exact degeneracy with controlled constants}
+Let $2\le g\le g_0$ in a chain or ring. Assume either arbitrary couplings with $\alpha>3/2$, or scale-Lipschitz coupling matrices as in \S7.3 with $\alpha>1$. Every normalized ground vector has $S_A\le C\poly(g_0)a$. On intervals it has a rank-$D_c$ approximation of error at most $1/10$, where $\log(2D_c)\le C g_0^b$ for some fixed $b$. Moreover
+\[
+ 1-m_N\le C(1+g_0)\exp\{-c g_0^{-b'}[\log(2N)]^\gamma\}.
+\]
+For $\alpha\le2$ one may take any $1/2<\gamma<1/(3-\alpha)$, and hence all smaller positive exponents. For $\alpha>2$ one may take $\gamma=1$. The powers $b,b'$ are fixed at fixed physical parameters and strict exponent margins. The rank itself need not be polynomial.
+
+\result{Theorem $\flow$.}{Entropy transport in two dimensions}
+Let $H(s)$, $0\le s\le1$, be continuous and piecewise $C^1$, with the same envelopes for the terms and their derivatives. Let the lowest band have constant rank $g$, width at most $\Delta/4$, and distance at least $\Delta$ from its top to the remaining spectrum. Write $P_s$ for its projector and $\bar\rho(s)=P_s/g$.
+\begin{itemize}
+\item For $\alpha>3$, every normalized band vector transported by exact parallel transport satisfies $|S_A(1)-S_A(0)|\le Ca$. The bound does not depend on $g$.
+\item For $\alpha=3$, $|S(\bar\rho_A(1))-S(\bar\rho_A(0))|\le C_g a$. This is a pure-state difference bound for $g=1$. For fixed $g$, an area law for every initial band vector implies an area law for every final band vector.
+\end{itemize}
+The hypotheses allow splitting inside the band. Transport does not mean following individually ordered eigenvalues through such a splitting. The theorem does not supply the path or the initial area law.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1.75cm,y=.75cm]
+\foreach \x/\t in {1/1,1.5/{3/2},2/2,3/3,4/4,5/5,6/6}{\draw[black!10] (\x,0)--(\x,5.6);\node[below] at (\x,0) {$\t$};}
+\draw[wire,-Stealth] (.78,0)--(6.47,0) node[right] {$\alpha$};
+\foreach \y/\lab in {5/{Influence, $D=1$},4/{Unique, $D=1$},3/{Degenerate, $D=1$},2/{Influence, $D=2$},1/{Gapped path, $D=2$}}{\node[anchor=east,font=\footnotesize\sffamily] at (.83,\y) {\lab};}
+\foreach \x/\y in {1/5,2/2,1.5/3,3/1}{\draw[sea,line width=1.45pt,-Stealth] (\x,\y)--(6.38,\y);\draw[sea,fill=white,thick] (\x,\y) circle (2.5pt);}
+\draw[sea,line width=1.5pt] (1,4)--(1.5,4);\draw[sea,fill=white,thick] (1,4) circle (2.5pt);
+\draw[slate,thick,dashed,-Stealth] (1.53,4)--(6.38,4);\fill[sea] (1.5,4) circle (2.6pt);
+\node[above,slate,font=\footnotesize\sffamily] at (3.95,4) {prior unique-state regime};
+\draw[sea,densely dotted,very thick] (1,2.74)--(1.5,2.74);\draw[sea,fill=white,thick] (1,2.74) circle (2pt);
+\node[right,font=\footnotesize\sffamily] at (1.57,2.64) {extension with scale regularity};
+\fill[rust] (3,1) circle (3pt);\node[above,rust,font=\footnotesize\sffamily] at (3,1.02) {band mean};
+\draw[slate,thick,dashed,-Stealth] (6,.62)--(6.38,.62);\draw[slate,fill=white] (6,.62) circle (2pt);
+\node[left,slate,font=\footnotesize\sffamily] at (5.95,.56) {Gong et al.};
+\end{tikzpicture}
+\figcap{Domains of the estimates, not phases of matter. Open circles exclude the endpoint. The dark dashed intervals indicate comparisons, not additional claims. At the copper point the difference estimate is for the normalized band, not for each member of a split band.}
+\end{figure}
+
+\subsection{What is being compared}
+\lead{Scope of the one-dimensional claim.}We take as prior results the open-chain, unique-ground-state laws for general $\alpha>3/2$ and for scale-Lipschitz kernels at $\alpha>1$, including their Schmidt-tail estimates and their blind matrix product state (MPS) algorithm. We claim none of these results, tails or algorithms here. In the rough case the contribution of Theorem E is the remaining $1<\alpha\le3/2$ without a smoothness assumption. In the two other windows the contribution of Theorem $\aeq$ is the passage to exact degeneracy with quantitative control. The proofs below use no prior one-dimensional theorem as a lemma.
+
+\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.32\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Work} & \textbf{Relevant comparison} \\ \midrule
+\source{mkn}{Matsuta, Koma and Nakamura (2017)} & Algebraic propagation bounds above $2D$. We need a time dependence usable even below this threshold.\\[3pt]
+\source{gong}{Gong et al. (2017)} & The path criterion $\alpha>2D+2$ gives $>6$ in the plane. The real-time entangling-rate threshold $D+1$ is a distinct statement.\\[3pt]
+\source{chen}{Chen and Lucas (2019)} & Finite-speed scrambling in one dimension above $3$; not a cone for the whole summable range.\\[3pt]
+\source{else}{Else et al. (2020)} & Improved power-law locality for $\alpha>2D$; polynomial and linear cones are different requirements.\\[3pt]
+\source{ksx}{Kuwahara and Saito (2020)} & Linear cone above $2D+1$. Their \source{ksn}{chain area law} has the familiar per-bond sufficient range $\alpha>2$; the \source{ksb}{2021 bosonic work} has a different local Hilbert space.\\[3pt]
+\source{tran}{Tran et al. (2021)} & Fast state-transfer protocols give achievable times, not a universal lower bound. We compare the polylogarithms in \S2.1.\\[3pt]
+\source{liu}{arXiv:2405.14929} & One-dimensional long-range area-law comparison in the $\alpha>2$ regime; we do not infer a sharp threshold from this citation.\\[3pt]
+\source{kim}{arXiv:2609.36113} & Kac-normalized $\alpha<D$ setting, as distinct from a fixed summable per-bond envelope.\\
+\bottomrule
+\end{tabularx}
+
+\lead{Reading order.}Part I has no gap hypothesis. Part II first uses Part I to construct the unique-state seed, then develops a different seed for degeneracy. Both feed the spectral moment argument, never the other way around. Part III needs Part I and the displacement count, not either chain theorem. To make the two applications separately readable, equations (20)--(25) are reserved for Part III; the chain estimates resume at (26).
+
+\subsection{Which norm buys the missing power?}
+For a chain, put two sets of $r$ sites a distance comparable to $r$ apart. A channel matrix $K$ of bonds between them has entries bounded by $C r^{-\alpha}$. Three different costs then arise:
+\[
+ \sum_{ij}|K_{ij}|\le C r^{2-\alpha},\qquad
+ \norm{K}_*\le C r^{3/2-\alpha},\qquad
+ \norm{K}_F\le C r^{1-\alpha} .
+\]
+The middle estimate uses Cauchy--Schwarz on at most $r$ singular values. For a scaled Walsh sign matrix all three powers are attained. The gap between the middle and right estimates is precisely where the unique-state and degenerate arguments diverge. A direct singular value decomposition supplies local positive majorants at the middle cost. To reach the right cost we lower the frequency of just one end of each bond. Its failure to annihilate the state can then be summed in squares rather than in absolute value. Section 4.4 explains why small variance on its own would not justify this step.
+
+In the plane the obstruction occurs at a different point in the proof. At $\alpha=3$ the absolute shell estimate of \S1.1 is of order $a$, not a decaying function of $r$. We recover a negative power by summing the square roots of the row and column counts of a long-bond array. To make that possible the influence estimate must localize the \emph{two endpoints separately}. A single ball spanning the bond would already be too expensive. This is why the common dynamical result of Part I controls the size of a support and the number of supports meeting a site, not just the distance from a root.
+
+\partstart{I}{I\enspace /\enspace Influence calculus}{Sub-exponential influence\\and sparse local moments}{The first step is an inequality for arbitrary inputs. This lets us discard a large coefficient by averaging the input, then compose the improved inequalities. At higher orders it is essential to separate collisions from the term that preserves the order.}
+\section{Propagation without a gap}
+Write $e_D=\alpha-D$ and allow bounded piecewise continuous time dependence. A trajectory $U_s$ is a Heisenberg automorphism starting at the identity with $\partial_s U_s=U_s\mathcal L_s$, $\mathcal L_s X=\ii[H(s),X]$. Reversing the order and changing the sign generates the inverse of a fixed segment. Subsegments, reversals and concatenations are allowed; $T$ denotes one plus the total duration unless it is used simply as an upper bound, $T\ge1$. For a fixed Hamiltonian use $\tau_t X=e^{\ii tH}Xe^{-\ii tH}$. Estimates are uniform over Hamiltonians satisfying the envelope. For counting we can extend open boxes by zero terms and use the ambient lattice, or work in the periodic translation group. In dynamical estimates alone smaller local spaces can be isometrically embedded in dimension $d$, extending each term by zero on the orthogonal complement of its local image. We never appeal to a spectral gap on such an extension.
+
+\subsection{Truncation before doubling}
+For an operator $X$, set $d_i(X)=\sup_{\norm{B_i}\le1}\norm{[B_i,X]}$, where the test matrix acts only at $i$. Let $E_i$ denote normalized Haar averaging over unitaries at $i$. It is a contraction onto operators trivial at $i$; averages at distinct sites commute. Subtract the conjugates inside the integral to get $\norm{X-E_iX}\le d_i(X)$, and commute through the average to get $d_j(E_iX)\le d_j(X)$ for $j\ne i$.
+
+\result{Influence bound.}{A row inequality on the whole algebra}
+There is a nonnegative majorant, independent of the trajectory, such that
+\begin{equation}
+ d_i(U_t X)\le\sum_j F_{ij}(T)d_j(X),\quad
+ F_{ij}(T)\le\min\{2,e^{CT^\theta} f(i-j)\},\quad
+ \theta=\log_2(1+D/\alpha)<1 .\tag{1}
+\end{equation}
+\lead{Initial estimate.}Integrate $[U_t(B_i),X]$. Each term of $\mathcal L_s B_i$ touches $i$ and is a linear combination of products of two single-site contractions, with coefficient sum at most $C_d\norm{h_f(s)}$ on edge $f$. This follows, for instance, by expansion in a normalized-trace orthonormal unitary basis and Cauchy--Schwarz; identities accommodate on-site terms. The product rule passes the commutator to one endpoint and leaves a contraction on the other. Summing edges when the active site stays put costs at most $C b_H$. Thus the integral inequality for $\sup_{B_i}\norm{[U_t(B_i),X]}$ starts at $d_i(X)$ and iterates a kernel $C f$, including its diagonal. The iterated remainder tends to zero by the simplex bound $(CT)^n/n!$ and $2\norm X$. Since at least one leg of a two-step displacement has length at least half the total, $f*f\le C f$ by summability. This proves the crude $e^{CT} f$ estimate. Apply it to the inverse trajectory to put the evolution on $X$.
+
+\lead{A cap for the entire row.}Suppose $F$ already gives a row bound. For fixed $i$, let $S=\{j:F_{ij}>2\}$ and $E_S=\prod_{j\in S}E_j$. Use that bound only on $E_S X$. The missing part costs
+\[
+ d_i(U_t(X-E_S X))\le2\norm{X-E_S X}\le2\sum_{j\in S}d_j(X).
+\]
+All other influences have decreased. This proves simultaneous entrywise truncation, which would not follow from a collection of single-site-to-single-site bounds.
+
+\lead{Doubling.}For $A\ge1$ put $g_A=\min(2,Af)$. Splitting the sum at $A^{1/\alpha}$ gives $\sum g_A\le C A^{D/\alpha}$. Use the long leg estimate again, now paying this smaller sum on the other leg, to get $g_A*g_A\le C A^{1+D/\alpha}f$. Composition at the midpoint and a fresh cap therefore allow the recursion $A_{2u}=C A_u^{1+D/\alpha}$ for upper bounds at duration at most $2u$. Starting at $u=1$, $\log A_{2^n}\le C(1+D/\alpha)^n$. Rounding up proves (1) for all times. No inner-product bound for commutators of two arbitrary delocalized operators has been assumed.
+
+\lead{Propagation time versus a protocol.}For two unit single-site observables at distance $r$, a commutator of size at least a fixed $c_0>0$ requires $2e^{CT^\theta}(1+r)^{-\alpha}\ge c_0$. Consequently
+\[
+ T\gtrsim(\log r)^{1/\theta},\qquad
+ 1<\frac1\theta=\frac{\log 2}{\log(1+D/\alpha)}<\frac{\log2}{\log(3/2)}
+ \quad(D<\alpha<2D).
+\]
+In this interval \source{tran}{M. C. Tran, A. Y. Guo, A. Deshpande, A. Lucas and A. V. Gorshkov [Phys. Rev. X \textbf{11}, 031016 (2021), arXiv:2010.02930]} give a polylogarithmic \emph{upper} bound on the transfer time with controlled interactions. To see the distinction quantitatively, a sufficient protocol benchmark is $O((\log r)^{\log4/\log(2D/\alpha)})$. Indeed, put $a=\alpha/(2D)$ and $r'=\lceil r^a/2\rceil$. Divide the cube into blocks with side lengths between $r'/2$ and $r'$. Encode the source coherently into the all-zero/all-one pair and prepare the other blocks in the logical plus state in parallel. Diagonal pair interactions of strength $c_1 r^{-\alpha}$ between the source block and each other block implement all the logical controlled phases in bounded time: each logical pair has $\asymp r^\alpha$ physical pairs, with strengths reduced as needed for equal phases. Decode the targets, apply Hadamards to their logical spins, and re-encode. This copies the computational labels coherently, not arbitrary independent qubits. A monotone encoding-time bound satisfies $t(r)\le3t(r')+C$. For $r^a\ge4$, $r'\le3r^a/4$, so with $c=\log(4/3)$ the affine shift $y=\log r+c/(1-a)$ gives $y'\le ay$. Iterating with the looser factor four for at most $\log_{1/a}y+O(1)$ steps to a fixed base size gives the benchmark. Reversing an encoding rooted at the destination decodes there. A successful transfer permits a change of order one in a destination expectation by a source rotation, hence requires an order-one commutator. The two bounds face opposite directions and their exponents do not match. In particular (1) is neither an optimality assertion nor a polynomial light cone.
+
+\subsection{Mixed times and collision words}
+For a family $\XX$ set $M_0(\XX)=\sup_{X\in\XX}\norm X$ and
+\[
+ M_k(\XX)=\sum_{i_1,\ldots,i_k}\sup_{X\in\XX,\,B}
+ \norm{\ad_{B_{i_1}}\cdots\ad_{B_{i_k}} X},\qquad k\ge1.
+\]
+Indices may repeat; the $B$'s are independent single-site contractions. The supremum, including all unspecified trajectories, times and coefficients in a family, is \emph{inside} the sum. Write $\mathcal U_T\XX$ for the family after any allowed evolution of duration at most $T$. For every fixed $k\ge1$ we claim
+\begin{equation}
+ M_k(\mathcal U_T\XX)\le e^{C_k T^\zeta}\sum_{j=1}^k M_j(\XX),\qquad
+ \zeta=(1+\theta)/2<1.\tag{2}
+\end{equation}
+For $\mathbf i=(i_1,\ldots,i_k)$ write $\mathcal D_{\mathbf i}=\ad_{U_{s_1}(B_{i_1})}\cdots\ad_{U_{s_k}(B_{i_k})}$. The times $s_r\in[0,T]$ vary independently on one trajectory $U$, which ranges over all allowed paths on $[0,T]$ (extend shorter paths by a zero generator). With $L=C\exp(CT^\theta)$ bounding both row and column sums in (1), we claim
+\begin{equation}
+ N_k(\XX):=\sum_{\mathbf i}\sup_{U,\,\mathbf s,\,B,\,X\in\XX}\norm{\mathcal D_{\mathbf i} X}
+ \le L^k M_k(\XX)+e^{C_k T}\sum_{j=1}^{k-1}M_j(\XX).\tag{3}
+\end{equation}
+We induct on $k$. For $k=1$ apply (1) on inverse paths: its kernel is independent of the trajectory, which may vary from tuple to tuple.
+
+\lead{An anchored expansion for a collision.}Return to the integral equation for $[B_y,U_s(B_i)]$, now retaining both left and right multipliers in the product rule. At each step choose an incident edge of the active site and one endpoint to remain active; freeze the other evolved factor at that time. A stationary active site still produces a recorded spectator. Termination at the initial time forces the active site to equal $y$; the final commutator is one single-site letter after factoring out 2. A term at depth $n$ has length $m\le n+1$, contracts in norm after normalization, and its absolute weight is bounded by $C^{n+1}\prod_{a=1}^n f(z_a)$ integrated over an ordered simplex of volume at most $T^n/n!$. The shifts $z_a$ include the positions of spectators even when the active point stays put. The same factorial bound on the unresolved commutator proves absolute convergence.
+
+Fix the site of \emph{any specified letter} of such a word. The total over all remaining coordinates, including the initial and final sites $i,y$, with any fixed power $m^b$ as weight, is at most
+\[
+ \sum_{n\ge0}(n+1)^{b+1} C^{n+1}\Big(\sum_z f(z)\Big)^n T^n/n!\le e^{C_b T} .
+\]
+In fact a list of shifts and branch choices determines the graph up to a common translation, and the specified letter fixes that translation. Allowing all such graphs only enlarges the positive envelope on a box. This counting is pointwise in relative positions: first dominate the simplex by the full time range, then allow all letter times in estimates on its integrand. It does not require a translation-invariant Hamiltonian.
+
+\lead{The inductive step.}Apply (1) to replace the outermost evolved commutator by a single-site commutator at $y$, with sum over its former site costing $L$. Commute that derivation through successive inner letters using Jacobi. The term that passes all the way through is bounded by
+\[
+ L\sum_y N_{k-1}(\{[B_y,X]:\norm{B_y}\le1,\ X\in\XX\}).
+\]
+At each order $j$ the corresponding sum over $y$ of $M_j$ is $M_{j+1}(\XX)$. This gives the leading coefficient $L^k$ exactly. Every other term has a collision $[B_y,U_s(B_i)]$ as one derivation. Expand it as above, and use
+\[
+ [Z_1\cdots Z_m,Y]=\sum_{a=1}^m Z_1\cdots Z_{a-1}[Z_a,Y]Z_{a+1}\cdots Z_m .
+\]
+The remaining outer derivations distribute over the spectators and the central chain with their relative orders preserved.
+
+\lead{Hits on a spectator.}For a fixed site $z$, $0\le h<k$ and $0\le U_{\max}\le T$, put
+\[
+ \Psi_h(T,U_{\max})=\sum_{i_1,\ldots,i_h}
+ \sup_{\substack{U,\,s_r\in[0,T],\,B,\,B_z\\0\le u\le U_{\max}}}
+ \norm{\mathcal D_{\mathbf i}(U_u B_z)},\qquad p_h(v)=\sup_z\Psi_h(T,v).
+\]
+Here $\mathbf i=(i_1,\ldots,i_h)$ and $B_z$ is an independent contraction. We have $p_0=1$ and, for $h>0$, $p_h(0)\le e^{C_h T}$ by the lower-order (3) on single-site inputs at $z$, whose $M_j$ are at most $2^j$.
+
+Fix the path, hit times and tests. For any matrix element $g(u)$ of $\mathcal D_{\mathbf i}(U_u B_z)$ between fixed unit vectors, use $|g(u)|\le |g(0)|+\int_0^{U_{\max}}|g'(v)|\dd v$ before taking suprema. Only the spectator varies: $\partial_v(U_v B_z)=\sum_w U_v(\ii[h_{zw}(v),B_z])$, with $h_{zz}=h_z$. Expand each bracket into products of contractions at $z,w$ with sum of absolute coefficients at most $C f(z-w)$. After applying $U_v$, Leibniz splits the hits between the factors, preserving their order. Bound each factor by its own supremum with spectator cutoff $v$, still allowing all hit times in $[0,T]$.
+
+These bounds are uniform in the path, nondecreasing in $v$ and bounded in finite volume. Tonelli lets us sum inside the integral. The sums over the two sets of hit positions factor even when site labels coincide. Since $\sum_w f(z-w)\le C$,
+\[
+ p_h(U_{\max})\le e^{C_h T}+C\int_0^{U_{\max}}\sum_{j=0}^h\binom hj p_j(v)p_{h-j}(v)\dd v .
+\]
+For $h>0$ the endpoint terms give $2p_h(v)$; the other products are bounded by $e^{C_h T}$ by induction on $h$. Gronwall in $U_{\max}\le T$ gives $\Psi_h(T,U_{\max})\le p_h(U_{\max})\le e^{C_h' T}$.
+
+\lead{Summing the collision.}Use $\Psi_h(T,T)$ for each hit spectator at its fixed site; untouched spectators cost one. The central chain contains the active $Z_a$ and at most $k-2$ other evolved letters. First fix its site and sum all attached coordinates of the collision, including $i,y$, by the anchored estimate. Then sum the active site freely together with the other central indices. This is bounded by $N_j(\XX)$ for $1\le j\le k-1$: the newly active letter is on the same trajectory, possibly at time zero. Dropping equality restrictions on repeated indices can only increase a positive sum. There are at most polynomially many distributions in $m$ at fixed $k$, and at most $k$ hit spectators. Thus the induction gives precisely the lower-order cost in (3).
+
+\lead{Why the exponential remainder is harmless.}Equal times and the inverse path give the triangular bound (3) for the pure $M_k$ of an evolved family. Divide the path into $m\le C\sqrt T$ segments of length at most $\sqrt T$. In the product of the nonnegative triangular transfer matrices for orders $1,\ldots,k$, an index chain can decrease strictly at most $k-1$ times. Those entries cost $e^{C_k\sqrt T}$ altogether, with at most $C_k(1+m)^k$ choices of positions and indices. The diagonal entries cost at most $e^{C_k m T^{\theta/2}}$. This proves (2). It is (2), not the raw exponential in (3), that can be integrated against the filters below.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=.93cm,y=.84cm]
+\node[anchor=west,font=\small\sffamily\bfseries] at (0,3.4) {Collision history};
+\node[anchor=west,font=\small\sffamily\bfseries] at (7.35,3.4) {Support after regrouping};
+\draw[go] (.4,2.45)--(2.05,1.85);\draw[go] (2.05,1.85)--(3.7,1.25);\draw[go] (3.7,1.25)--(5.55,.65);
+\foreach \x/\y/\u/\v in {.4/2.45/1.65/2.85,2.05/1.85/3.25/2.47,3.7/1.25/5.1/1.96}{\draw[wire] (\x,\y)--(\u,\v);\fill[slate] (\u,\v) circle (2pt);\fill[sea] (\x,\y) circle (2.4pt);}
+\node[left] at (.4,2.45) {$i$};\fill[sea] (5.55,.65) circle (2.4pt);\node[right] at (5.55,.65) {$y$};
+\draw[rust,line width=1.1pt] (3.25,2.47) circle (4.3pt);\node[right,rust] at (3.49,2.63) {anchor};
+\draw[slate!35] (6.58,.1)--(6.58,3.5);
+\draw[wire,dashed] (8.05,1.5)--(10.9,2.07)--(13.25,1.23);
+\foreach \x/\y in {8.05/1.5,8.75/1.2,10.9/2.07,13.25/1.23,13.82/1.68}{\draw[sea,fill=sea!9,fill opacity=.72] (\x,\y) circle (.62);\fill[ink] (\x,\y) circle (1.9pt);}
+\draw[go] (10.9,2.07)--(11.51,2.07) node[right] {$b$};
+\node[slate,font=\footnotesize\sffamily] at (3.05,.1) {one free translation removed};
+\node[slate,font=\footnotesize\sffamily] at (10.95,.1) {pay for the union, not its hull};
+\end{tikzpicture}
+\figcap{An evolved letter splits into an active branch and frozen spectators. A spectator can anchor the graph just as well as a root. In the support expansion distant endpoints need only small separate neighborhoods.}
+\end{figure}
+
+\subsection{Sparse supports with local moments}
+For an absolutely decomposed family $F_i=\sum_S F_{i,S}$, where $F_{i,S}$ acts on $S$, define the order-$m$ weights $w_{i,S}=(1+|S|)^m\norm{F_{i,S}}$. We ask for both bounds
+\begin{equation}
+ \max\left\{\sup_i\sum_S w_{i,S},\quad \sup_x\sum_{i,S:\,x\in S}w_{i,S}\right\}\le C_m .\tag{4}
+\end{equation}
+The first is a cost per label, the second a cost incident at each physical site. Finitely many species per label, repeated supports, integrals and scalars assigned to a support are allowed. For an extensive sum with no distinguished labels we require only the incidence bound. A new decomposition may be used for each prescribed finite order; a largest order suffices for any finite list.
+
+\result{Sparse decomposition.}{Fixed-order bounds at every $\alpha>D$}
+For $\norm{O_i}\le1$ on site $i$, the family $U_t(O_i)$ admits (4) with right side $C_m\exp(C_m T^\zeta)$. The same assertion holds for two-site inputs at a fixed relative displacement with constants independent of that displacement. We prove a quantitative form for use also in Part III.
+
+\lead{Finite range.}Use superscript $r$ for a trajectory with edges longer than $r\ge1$ omitted. Let $\mathcal E_B=\prod_{x\notin B} E_x$ retain only sites of $B$. For $n\ge1$, the error in projecting the evolution of $O_S$ onto the $CnrT$ neighborhood of $S$ is at most $C|S|e^{-n}\norm{O_S}$. Indeed move the time to an outside test matrix, obtaining $[O_S,\tau_{-v}^r(B_j)]$ in the autonomous case and the inverse segment otherwise. In the product-rule paths of \S2.1 one needs more than $CnT$ steps to reach $S$. Summing outside sites from the terminal end bounds the error by $C|S|\norm{O_S}\sum_{h>CnT}(C' T)^h/h!$. Multiply summands by $e^{h-CnT}$ and enlarge $C$. Telescoping consecutive conditional expectations gives pieces in the indicated balls with the same exponential bound, adjusting the first term. The estimate is for a union of neighborhoods, not a ball whose radius includes the diameter of $S$.
+
+\lead{Range increments.}Telescope the dynamics over dyadic upper ranges $R$ and compare $R$ to $R/2$ over a common base $r=\lfloor R^\beta\rfloor$, $0<\beta<1$. The finitely many ranges with $r\ge R/2$, and the initial range, are handled by the finite-range estimate. At each larger scale iterate, up to a fixed order $K$,
+\[
+ e^{t(\mathcal L+\mathcal B)}=e^{t\mathcal L}+\int_0^t e^{(t-u)(\mathcal L+\mathcal B)}\mathcal B e^{u\mathcal L}\dd u,
+ \qquad \mathcal B=\ii[H_{(r,R']},\cdot],\qquad R'=R, R/2,
+\]
+where $\mathcal L$ is the base generator. For time-dependent terms the identity follows by differentiating the product of a full initial segment with a base final segment in their joining time. Iterate only the outer full segment. A term of order $k<K$ alternates short segments with $k$ inserted edges. The remainder at $K$ has a final outer full-range segment. On subtraction every finite-order term has an insertion longer than $R/2$, unless the input (the root) itself changes with range, in which case that root may carry the mark. We estimate the two remainders separately.
+
+\lead{Insertion estimate.}For each fixed shift $z$ and a family $\YY$,
+\begin{equation}
+ \sum_x M_h\big(\{[B_{x,x+z},Y]:\norm B\le1,\ Y\in\YY\}\big)
+ \le C_h\sum_{l=1}^{h+1} M_l(\YY),\qquad h\ge0.\tag{5}
+\end{equation}
+Apply the $h$ derivations by the product rule for a bracket. Every hit on $B$ has only two site choices. Expand the resulting edge in single-site products; a bracket with the differentiated input requires one more single-site bracket. Its index sums freely as $x$ varies, whether the endpoint chosen was $x$ or $x+z$. This proves (5), also for $h=0$.
+
+Fix the root and the ordered displacements. Let $\mathcal W_{x_1\ldots x_j}$ consist of all words after $j$ unit edge insertions at the specified starts and the intervening and following short segments. Include all allowed dynamics and times, but do not sum distinct starts before taking norms. Put $A_{j,h}=\sum_{x_1,\ldots,x_j}M_h(\mathcal W_{x_1\ldots x_j})$. Strip off the last segment by (2) (isometry if $h=0$), then the last insertion by (5). Thus
+\[
+ A_{j,h}\le C_K e^{C_K T^\zeta}\sum_{l=1}^{h+1}A_{j-1,l}\qquad(j+h\le K).
+\]
+At the root $M_l\le4^l$ before evolution. The final full segment in the remainder preserves norm. Taking $A_{k,0}$, restoring edge weights and summing displacements longer than $s_j\ge r$ gives the summed complete-word norm bound
+\begin{equation}
+ e^{C_K T^\zeta}\prod_{j=1}^k C s_j^{-e_D}.\tag{6}
+\end{equation}
+Here and below the simplex volume, bounded by $T^k$, can be absorbed into the displayed time dependence. Usually $s_j=r$, with $s_j=R/2$ for a marked insertion. To see uniformity under root translations, translate the whole problem to a reference root and include every translated coefficient array in the supremum. At each step (5) was applied with all earlier starts fixed. The gain is therefore $r^{D-\alpha}$, with no second volume for choosing the new point of attachment.
+
+\lead{Recovering small supports without losing (6).}At fixed endpoints and times distribute each base automorphism through the inner brackets. Each leaf is now a product of at most two evolved single-site matrices, by first expanding its edge. Apply the finite-range decomposition separately to these factors. Let $n$ be one plus the sum of their shell indices. Each support is contained in balls of radius $C_K nrT$ about the root and insertion endpoints. A nonzero bracket requires that some new ball meet a preceding one. With fixed displacements, each attachment has at most $C_K(nrT)^D$ choices in this crude count. All shell multiplicities are polynomial in $n$ for fixed $K$; the norm carries $C_K e^{-n}$ after a constant adjustment.
+
+Choose $n_0=\lceil C_{K,m,B_*}\log(2RT)\rceil$ and $b=C_K n_0rT$. For $n\le n_0$, \emph{add the pieces back together at each fixed set of endpoints and times}. The norm of their sum is at most the complete-word norm plus the absolute $n>n_0$ tail. Its support lies in the union of the $b$-balls. Only the tail is estimated by crude attachment counting. In particular, (6) is not being asserted for a sum of the norms of individual short-range leaf expansions.
+
+For a remainder, evolve this regrouped input through the last full segment and take one conditional expectation on its support enlarged by $C_K n_0RT$. Its norm is bounded by contraction, with radius now $b'=C_K n_0 RT$ about the original centers. For an inner index $n>n_0$ do the same separately with its own support. Complete the outer expansion by differences at indices $n_{\rm out}>n_0$. The extra finite-range \emph{norm} factor $C_K(nrT)^D$ from the input support size applies only to that $n_{\rm out}>n_0$ tail, not to the main term. Equivalently, for the regrouped input one uses $n=n_0$ in this factor, or expands it again just for the outer tail. In the latter argument use the same enlarged starting support for all small inner indices; the distance from each actual support to the excluded sites is still sufficient. The outer tail has the additional $e^{-n_{\rm out}}$ decay.
+
+More explicitly, let $W$ be the complete inner word at given endpoints and times, $W_{\le n_0}$ its small-index sum and $W_{>n_0}$ its complementary sum. Write $U^{R'}$ for the last outer segment and $\mathcal B_*$ for the enlarged union of balls for the small indices. The part with both cutoffs imposed satisfies
+\[
+ \norm{\mathcal E_{\mathcal B_*} U^{R'} W_{\le n_0}}
+ \le\norm W+\sum_{\text{inner indices}:\ n>n_0}\norm{W_{\text{indices}}} .
+\]
+The first term is precisely the one summed in (6); the second is bounded on the full set of tuples, even if the main piece vanishes at some of them. Here the comparison is made before any position sum. In particular there is no second sum of attachment volumes multiplying (6).
+
+All discarded pieces are retained in the decomposition. After incidence counting, any prescribed support power and any further fixed polynomial weight, their sum is $e^{C_K T^\zeta}O(R^{-B_*})$ on increasing the constant in $n_0$: the crude bounds are at most a fixed polynomial in $(n+n_{\rm out})RT$ times $C_K e^{-n-n_{\rm out}}$ for differences, or a polynomial in $nRT$ times $C_K e^{-n}$ for the initial projection of a large inner index. Displacement weights are summable and root translations meeting one prescribed point cost only the volume of the ball union. This estimate also pays for the absolute tail used in the regrouped norm comparison.
+
+For the main terms at fixed relative positions, a prescribed site belongs to the union for at most $C_K b^D$ root translations, or $C_K(b')^D$ in the remainder. This is an upper bound also for the per-label count. The support weight contributes at most the $m$th power of the same volume. Hence the cost at a dyadic scale in (4) is bounded by
+\begin{equation}
+ C_K e^{C_K T^\zeta}\left\{b^{D(m+1)}R^{-e_D}+(b')^{D(m+1)}r^{-K e_D}+O(R^{-2})\right\}.\tag{7}
+\end{equation}
+Choose first $\beta D(m+1)<e_D$ and then $\beta K e_D>D(m+1)$. Both powers of $R$ are strictly negative; logarithms are harmless and the polynomial time factors are absorbed by enlarging $C_K$. This proves the decomposition. The count for two fixed root endpoints uses two balls rather than one, irrespective of their separation.
+
+\Needspace{27\baselineskip}
+\subsection{Time filters that absorb the growth}
+The estimates have two strict margins. The first is spatial: the choices below (7) are possible for any prescribed $m$, however small $e_D>0$ is. For example, at $D=1$, $e_D=1/8$, $m=4$, choosing $\beta=1/80$ and $K=3300$ gives powers $-1/16$ and $-5/32$ in (7). The second is temporal: since $\theta<1$, we have $\theta<\zeta<1$. This leaves room for a compactly supported frequency transition whose inverse transform decays faster than every fixed time bound in (2) and (7).
+
+\lead{A Gevrey bump.}Choose $\zeta<\nu<1$. For completeness, convolve the normalized uniform densities on symmetric intervals of half-widths $c j^{-1/\nu}$, $j\ge1$. The sum of widths is finite, so the law of the sum of independent shifts exists with compact support. Differentiate each of the first $n$ factors once as a measure of total variation $c^{-1}j^{1/\nu}$, use the next density in supremum norm and leave two more to ensure continuity. The remaining convolution is contractive. Thus the density has derivatives bounded by $C^{n+1}(n!)^{1/\nu}$. Integrating, translating and rescaling gives smooth transitions and flat tops with the same order. For a compactly supported such function, $n$ integrations by parts bound the inverse transform by $C^{n+1}(n!)^{1/\nu}|t|^{-n}$; take $n=\lfloor c'|t|^\nu\rfloor$ with $c'$ small to obtain $C e^{-c|t|^\nu}$.
+
+\lead{A one-sided multiplier.}Use $\widehat w(\omega)=\int_{\RR}w(t)e^{\ii t\omega}\dd t$, with inverse including $1/(2\pi)$. Choose $h$ real, $h(\omega)+h(-\omega)=1$, equal to zero for $\omega\ge\Delta$ and to one for $\omega\le-\Delta$, by taking $-h'$ to be an even density just constructed. Spectral calculus on operators multiplies entry $mn$ by $h(E_m-E_n)$. Since $h(0)=1/2$, integration of the Fourier representation of $h'$ yields
+\[
+ h(\ad_H)X=\tfrac12 X+\int_{\RR} k(t)(\tau_t X-X)\dd t,
+ \qquad k(t)=\frac{\check{h'}(t)}{\ii t},\qquad |k(t)|\le C |t|^{-1}e^{-c|t|^\nu}.
+\]
+At small times write $\tau_t X-X=\int_0^t\tau_u(\ii[H,X])\dd u$. For single-site $X_i$ the bracket is a two-site sum: fix its root displacement, use (7), then sum the incident displacement weights. At large times use (7) directly. This gives (4) at every required fixed order for the filtered family. The subtraction removes the singularity in absolute estimates; we never take an absolute integral of $1/|t|$ at zero. In particular any fixed finite product of our time bounds is absorbed by $e^{-c|t|^\nu}$ at infinity.
+
+\lead{Order of choices.}More precisely, for any fixed $A,m\ge0$,
+\[
+ \int_0^\infty(1+t)^m\exp\{A(1+t)^\zeta-ct^\nu\}\dd t<\infty .
+\]
+Above $\max(1,(2^{1+\zeta}A/c)^{1/(\nu-\zeta)})$ the exponent is at most $-ct^\nu/2$. Thus the constants can depend very badly on $A$ without affecting the argument. In Part II every needed support moment is fixed before this integration. In Part III the large but finite expansion order is fixed first. Neither application interchanges a sum over unbounded commutator orders with the filter integral. This is why (3) alone is insufficient: its off-diagonal exponential would overwhelm the time filter, whereas the short-segment argument giving (2) makes every entry integrable.
+
+\partstart{II}{II\enspace /\enspace Ground states on a chain}{Low-cost edge deletion and\\one-dimensional area laws}{The target is a state, not a bound on the norm of the interaction through the cut. We first find an operator upper bound with small expectation on the actual marginals. Positivity then allows many blocks to be compressed without requiring a gap along an interpolation.}
+\section{Mixed moments above a simple ground state}
+Assume through \S4 that $P=\ket\psi\bra\psi$, $\norm\psi=1$, and abbreviate $\av X=\av X_\psi$. We will need moments of extensive positive operators, not just their first moments. This section develops the needed algebra before specializing to a cut.
+
+\subsection{Families and commutator bookkeeping}
+A family with (4) at sufficiently many fixed orders will be called local in moments. Subtracting its mean term by term at most doubles the weights. Products at the same label are local in moments: use $1+|S\cup S'|\le(1+|S|)(1+|S'|)$ and charge an incident site to one factor and the remaining factors to their label sums. If $F_i,U_j$ are two such families, define
+\[
+ c_{ij}=2\sum_{S\cap S'\ne\varnothing}(1+|S|+|S'|)^m\norm{F_{i,S}}\norm{U_{j,S'}} .
+\]
+Both row and column sums are bounded by (4) at order $m+1$: charge a collision to one site of a fixed piece, then use incidence on the other. The matrix therefore has bounded $\ell^2$ operator norm, by applying Cauchy--Schwarz with weights $c_{ij}$ in each row and then summing the columns. We call this the Schur bound. If $Q$ is an extensive sum with incidence moments, $[Q,F_i]$ is again local in moments. For the label sum charge collisions to $F_i$; for incidence, condition on which of the two pieces contains the prescribed site and charge collisions to that piece. Each use requires at most a finite increase in the input order.
+
+Use the following normalized classes, closed under adjoints by allowing the families to vary:
+\begin{align*}
+ L&=\sum_i u_i F_i,\qquad \norm u_2\le1,\\
+ B&=\sum_{ij}K_{ij}F_i F'_j-\Big\langle\sum_{ij} K_{ij}F_i F'_j\Big\rangle\id,
+ \qquad \norm K_F=\Big(\sum_{ij}|K_{ij}|^2\Big)^{1/2}\le1 .
+\end{align*}
+Here $F_i,F'_j$ are centered, local in moments, with fixed bounds. We use $\norm{K}_F$ for the Frobenius norm; in particular $\norm K_{\op}\le\norm K_F$. In $B$ the entire mean must also be subtracted; we do not assume it was small. A spectator $O_S$ is a contraction of finite support with polynomial costs in $1+|S|$ allowed. Bounds on a class extend by the triangle inequality to sums or integrals with absolutely bounded total coefficient, including these costs.
+
+Bracketing with $H$ preserves each fluctuation class up to bounded sums: $[H,F_i]$ is centered because $\psi$ is an eigenvector; in the bilinear case the new total means sum to zero. For other brackets the following list gives the surviving fluctuations; individual terms may have spectators in any order.
+\begin{center}\small
+\begin{tabularx}{.97\linewidth}{@{}l l X@{}}
+\toprule
+Bracket & Surviving letters & Bound on the coefficient sum \\ \midrule
+$[L,L']$ & none & $\sum_{ij}|u_i|c_{ij}|v_j|\le C$.\\
+$[B,L]$ & one $L$ & Replace the collided row or column by its Euclidean norm; use the Schur bound.\\
+$[B,B']$ & two $L$'s & Both vectors of row or column norms have Euclidean norm at most one.\\
+$[L,O_S]$, $[B,O_S]$ & none, one $L$ & The collided piece meets $S$. Incidence costs at most a polynomial in $1+|S|$.\\
+\bottomrule
+\end{tabularx}\end{center}
+For example, one of the four terms in $[F_i F'_j,U_a V_b]$ is $F_i[F'_j,U_a]V_b$. Sum $i,b$ first, normalizing the two free linear combinations. The remaining coefficient sum is at most $\sum_{j,a}\norm{K_{:j}}_2 c_{ja}\norm{K'_{a:}}_2\le C$. The other three terms are obtained by choosing the other collision endpoints with the product rule; none requires commuting a free factor through the spectator. Zero rows and columns are omitted. The same estimates with larger $m$ pay for later collisions with these spectators.
+
+\subsection{A word estimate and an extensive-operator consequence}
+\result{Mixed-word lemma.}{Fixed length, independent of volume}
+Every fixed word in $B,L$ and spectators has bounded norm on $\psi$, allowing fixed polynomial costs in spectator sizes. The bound only requires (4) up to a finite order depending on the word.
+
+\begin{proof}
+For any $X$, expand the bracket and use $G\psi=0$ to obtain
+\begin{equation}
+ \Delta(\norm{X\psi}^2-|\av X|^2)\le\av{[X^\dagger,[H,X]]}
+ =\av{X^\dagger G X+XG X^\dagger}.\tag{8}
+\end{equation}
+For self-adjoint $X$ one may halve the right side. Order words lexicographically by $(n,m)=(\#B,\#L)$, with the $B$ count primary. In particular all finite linear counts at a smaller bilinear count are available. Spectator-only words are bounded. At each pair first treat words without spectators. For a single letter the mean vanishes. For length at least two split into two nonempty subwords: both have smaller pairs, so Cauchy--Schwarz, also for the adjoint subword, bounds the mean.
+
+Apply (8). The inner bracket differentiates one letter without changing its class. The outer bracket makes one collision between the two words. To bound each resulting expectation we must cut it into two factors with strictly earlier pairs. Here are the counts and the reorderings needed to do so.
+\begin{enumerate}
+\item A $B,B$ collision leaves $2n-2$ bilinear letters. Split so each side has at most $n-1$, with any finite linear count. This also handles any term with fewer bilinear letters.
+\item A $B,L$ collision leaves $2n-1$ bilinear letters and requires $m\ge1$. Move the linear letters to the right across bilinear letters. Each commutation error removes another bilinear letter and is covered by the first case. Cut after $n$ bilinear letters on the left with no linear letter there. The other side has at most $n-1$.
+\item An $L,L$ collision leaves $2n$ bilinear and $2m-2$ linear letters. Interleave the two types, preserving order within each type, so that each side has $n$ and $m-1$. Each interchange error has one fewer bilinear letter and falls in the preceding cases. This includes $n=0$, where no interchanges are required.
+\end{enumerate}
+Spectators can first be moved left: a collision with a bilinear letter reduces its count, and a collision with a linear letter only removes that letter. Thus the same cuts work with linear counts reduced as necessary. The table bounds the absolute costs in each case. Cauchy--Schwarz now bounds the double-commutator expectation by earlier word norms. Finally, for a word at the current pair containing spectators, move them left as well: the no-error term is already proved and all errors strictly decrease the pair. These operations terminate, since at a fixed pair a move reduces the number of required interchanges, and in each error either a bilinear letter disappears or only a linear letter disappears. At fixed input length all branches have bounded length and finite depth. This proves the assertion, including the finiteness of the required moment order.
+\end{proof}
+
+\lead{Extensive operators known on one vector.}Suppose a self-adjoint $Q$, up to a scalar, has bounded incidence moments, and $Q\psi$ is a bounded sum of $\id,L,B$ acting on $\psi$. Then $\norm{Q^p\psi}\le C_p$ for every fixed $p$. To see this, the synthesis operators $u\mapsto\sum_i u_iF_i\psi$ and their versions for $F_i^\dagger$ are bounded by the lemma. Their adjoints, applied to $Q\psi$, bound the vector $(\av{[Q,F_i]})_i$ in $\ell^2$. Center the new families after differentiating by $Q$. Then $[Q,L]$ is linear plus a bounded scalar, and $[Q,B]$ is a sum of bilinear, linear and scalar terms. The contractions with means use $\norm K_{\op}\le\norm K_F$; the remaining total mean is bounded by $(\norm{B\psi}+\norm{B^\dagger\psi})\norm{Q\psi}$. Move each $Q$ to the right, applying its vector identity only at the right edge. This proves the assertion by the lemma. Substituting an identity for $Q\psi$ twice as though it were an operator equality would not prove it.
+
+\section{One-sided lowering and positive deletion}
+\subsection{The cost of a crossing matrix}
+Set $D=1$ and $e=\alpha-1>0$. A block $I$ will consist of at most two intervals. There are at most $C r^2$ pairs across $I\mid I^c$ in the dyadic distance shell $[r,2r)$ by the displacement count. Expand each crossing term in fixed self-adjoint site bases, with a bounded number of real channels and coefficients bounded by $C f(i-j)$. The matrices $K$ of channel coefficients satisfy, also on arbitrary subcollections of bonds,
+\begin{equation}
+ \norm{K_{\ge R}}_F\le C R^{-e},\qquad
+ \max\{\norm{|K_{\ge R}|}_{1\to1},\norm{|K_{\ge R}|}_{\infty\to\infty}\}\le C R^{-e} .\tag{9}
+\end{equation}
+Here the absolute value is entrywise. The squared Frobenius estimate sums $C r^{2-2\alpha}$ over dyadic $r\gtrsim R$; the other two are single-site tails.
+
+Center each endpoint in $\psi$, putting the induced fields and scalar into the one-sided Hamiltonians. In one channel $XY=(X-\av X)(Y-\av Y)+\av X Y+\av Y X-\av X\av Y$. Use the notation
+\[
+ H=H_I+H_{I^c}+W_I=H_0+W_I,\qquad W_I=\sum_{x\in I,y\notin I}K_{xy}X'_xY_y
+\]
+with a finite channel sum understood. The centered factors have bounded norms and the new fields are bounded by incident strength. Scalars have no dynamical effect. Neither block is assumed to have a gap.
+
+\subsection{The missing annihilation property}
+For a centered Hermitian site factor $X_i$ on $I$, define, using \S2.4,
+\begin{equation}
+ A_i=h(\ad_{H_I})X_i,\qquad A_i+A_i^\dagger=X_i,\qquad
+ h(\ad_H)X_i\psi=0 .\tag{10}
+\end{equation}
+The adjoint relation follows from $h(\omega)+h(-\omega)=1$. The last equality uses the full gap and $P X_i\psi=0$ by uniqueness. It need not hold with $H_I$ in place of $H$. All $A_i$ are supported on $I$ and are local in moments. The required substitutes for exact annihilation are
+\begin{equation}
+ \begin{gathered}
+ \sum_{i\in I}\norm{A_i\psi}^2\le C,\qquad Q_I^a=\sum_{i\in I} w_i A_i^\dagger A_i,\quad w_i\in[-1,1],\\
+ Q_I^a\psi=(c\id+\text{bounded sums of }L\text{ and }B)\psi,\qquad |c|\le C .
+ \end{gathered}\tag{11}
+\end{equation}
+Weights may vary by channel. In the following argument sums may include absolutely convergent integrals in the sense of the mixed-word lemma.
+
+\lead{Leakage.}Subtract the full filter. Differentiating $\tau^H_{t-u}\tau^{H_0}_u X_i$ in $u$ gives the exact formula
+\begin{equation}
+ \begin{aligned}
+ A_i\psi&=-\ii\int_{\RR}k(t)\int_0^t\sum_{x,y} K_{xy} C_{ix}(t,u)Y_y(t-u)\psi\dd u\dd t,\\
+ C_{ix}(t,u)&=\tau^H_{t-u}[X'_x,\tau^{H_0}_u X_i],\qquad Y_y(v)=\tau^H_v Y_y .
+ \end{aligned}\tag{12}
+\end{equation}
+Indeed the outside endpoint commutes with the inside evolution, so it can be placed on the right before applying the full evolution. For $T=1+|t|$, (1) gives $\norm{C_{ix}}\le C e^{CT^\theta} f(i-x)$. The $Y_y(v)$ remain centered and $\norm{\sum_y K_{xy} Y_y(v)\psi}\le C\norm{K_{x:}}_2$ by invariance of the state and the linear word estimate. The Schur bound in $i,x$ and (9) therefore give a bound $C e^{CT^\theta}$ on the $\ell^2$ sum of vector norms of the integrand before multiplication by $k(t)$. This proves the first half of (11) since $\int |t k(t)|e^{C(1+|t|)^\zeta}\dd t<\infty$. For labels at distance at least $R$ from the exterior the same norm is $O(R^{-e})$ after integration: split $x$ at depth $R/2$ and use either the tail in (9) or the row and column tails of $f(i-x)$.
+
+\lead{The vector of means.}Multiply (12) on the left by $w_i A_i^\dagger$ and sum in $i$. Set $F_x=\sum_i w_i A_i^\dagger C_{ix}$. We need two separate facts.
+\begin{enumerate}
+\item The family $F_x$ satisfies (4) with constants bounded by $C_m e^{C_m T^\zeta}$. Write $C_{ix}=[\tau^H_{t-u}X'_x,\tau^H_{t-u}\tau^{H_0}_u X_i]$. Both families are covered by the concatenated-trajectory version of (7). Only intersecting pairs of pieces survive. At fixed $x$, sum pieces of the second family meeting the first, then use the label sum for the factor $A_i^\dagger$. For incidence at a site of either bracket piece use its incidence bound and sum the other pieces meeting it. If the site is in $A_i^\dagger$, use its incidence first, then the size-weighted label sum for the second piece and the incidence of the first on the second. These estimates cost only finitely many additional support powers.
+\item The scalar vector $m_x=\av{F_x}$ has $\norm m_2\le C e^{CT^\theta}$, since $|m_x|\le\sum_i\norm{A_i\psi}\norm{C_{ix}}$ and the first half of (11) is already proved.
+\end{enumerate}
+Consequently $\sum K_{xy} F_x Y_y(v)$ minus its total mean is a centered bilinear term using $F_x-m_x\id$ and a linear term of coefficient norm at most $\norm K_F\norm m_2$. Subtract the total mean before estimating; the integrated scalar is $\av{Q_I^a}$, bounded by the leakage estimate. There is no appeal to a bound on $\sum_i\norm{A_i\psi}$.
+
+For a requested power $p$ first fix a finite moment order $M(p)$ large enough for every product and collision in \S3, including the incidence operations just used. The $t,u$ integral representation of $Q_I^a\psi$ enters the mixed-word bound by Minkowski's integral inequality at that fixed order $M(p)$, chosen \emph{before} integrating in $t$. After normalizing the families at this order, the total cost is controlled by integrals of $C_p|t k(t)|e^{C_p T^\zeta}$, also for repeated factors by iterated integration. For finite volume the original identities and the subtractions of scalar expectations are absolutely integrable; only the regrouped costs need be uniform. Finally $Q_I^a$ itself has incidence moments by the same-label product rule. This proves both claims in (11).
+
+\subsection{Replacing long edges from above}
+Partition the chain into ordered blocks, each with at most two components, and center every interblock bond. For a particular block $I$ the local term agrees with $H_I$ above up to a scalar: the terms between other blocks recombine in $H_{I^c}$. A slice of bonds oriented from $I$ to $J'$ in one channel is $W=\sum_i X_i G_i$, $G_i=\sum_{j\in J'} K_{ij}Y_j$. Use (10) for the \emph{whole block} $I$ for every slice, not a different evolution for each neighbor. With $u>0$,
+\begin{equation}
+ \pm W\le u\sum_i A_i^\dagger A_i+u^{-1}\sum_i G_i^2=:Q_{I,\mathrm{slice}}+Q_{J',\mathrm{slice}} .\tag{13}
+\end{equation}
+The difference is the sum of $(\sqrt u A_i\mp G_i/\sqrt u)^\dagger(\sqrt u A_i\mp G_i/\sqrt u)$ since the two sides commute. Sum only nonzero rows. For retained neighboring slices take $u=1$. For deleted slices of distance at least $R$ take $u=R^{-e}$. Their two costs in expectation are $O(R^{-e})$ by (11) and $C u^{-1}\norm K_F^2=O(R^{-e})$ by (9) and the linear moment bound. Retained slices cost $O(1)$.
+
+Starting from $G$, replace each deleted $W$ by the right side of (13), leaving the other slices unchanged, to form $H'$. Then $H'\ge G$ and $\av{H'}$ is at most twice the total deleted cost, using both signs. For each block let $Q_I$ sum its positive terms from \emph{all} slices, also those merely used to bound retained interactions. Suppose there are $O(1)$ retained and $O(q)$ deleted slices per block, with $qR^{-e}\le C$. All lowering terms combine into bounded weights in (11). The receiving term $u^{-1}\sum_i G_i^2$ has incidence strength at most
+\[
+ C u^{-1}\max_j\sum_i |K_{ij}|\sum_l |K_{il}|,
+\]
+with bounded support size, hence $O(1)$ or $O(R^{-e})$ respectively. On $\psi$ normalize $G_i$ by its row norm: its square minus the mean is a bilinear fluctuation with rank-one coefficient matrix. The absolute weight is $u^{-1}\norm K_F^2$, and the mean has the same bound by the linear estimate. Thus $Q_I$ satisfies both requirements of the extensive-operator consequence of \S3.2.
+
+\lead{Block energies.}Put $D_I=H_I-\min H_I$, $K_I=D_I+Q_I$, and let $D_{I^c}$ be defined using the whole complementary Hamiltonian. Test $H$ with a lowest state on $I$ times the original marginal on $I^c$. The crossing expectation vanishes by centering on the unchanged side, so $0\le\av{D_I}\le-\av{W_I}\le C$, the last bound following from (13). Test the other side as well. Then
+\[
+ c_I=E_0-\min H_I-\min H_{I^c}=\av{D_I+D_{I^c}+W_I},\qquad |c_I|\le C .
+\]
+Now $Z_I=K_I+D_{I^c}=G+c_I-W_I+Q_I$ has incidence moments up to a scalar. Since $G\psi=0$ and $W_I-\av{W_I}$ is a bounded sum of bilinear fluctuations by (9), $Z_I\psi$ has the required vector representation. The extensive-operator consequence applies. As $K_I,D_{I^c}$ are nonnegative and commute, for every fixed positive integer $p$,
+\begin{equation}
+ \av{K_I^p}\le\av{Z_I^p}\le C_p .\tag{14}
+\end{equation}
+The first inequality is simultaneous scalar spectral calculus. No power monotonicity for general noncommuting positive operators is used.
+
+\subsection{Why an arbitrary marginal would not suffice}
+The obstruction can be seen without any dynamics. Let $H_n H_n^T=n\id$ be a Walsh sign matrix of order $n=2^m$ (tensor the two-by-two sign matrix), and take $W=b\sum (H_n)_{ij}Z_i Z'_j$ with Pauli signs and $b=(3n)^{-\alpha}$. Independent uniform sign vectors give variance $b^2n^2$. But with $z$ a standard real Gaussian vector, the signs of $z$ and of $H_n^Tz/\sqrt n$ still have uniform marginals on each side. Two Gaussian projections of correlation $u$ have sign product mean $2\arcsin(u)/\pi$, since their defining half-planes disagree on angular fraction $\arccos(u)/\pi$. Thus this joint state has
+\[
+ \av W=\frac{2b n^2}{\pi}\arcsin(n^{-1/2})\ge\frac{2b}{\pi}n^{3/2} .
+\]
+Any sum of two local operators dominating $W$ has at least this expectation on the two uniform marginals. It need not tend to zero when $\alpha\le3/2$, even though the independent standard deviation tends to zero. The lowering construction uses the ground-state equation in addition to a small Frobenius norm.
+
+\section{Compression and simultaneous dimension reduction}
+The following argument applies to one chosen normalized vector $\psi\in\ran P$ even if $g>1$, provided the block bounds are available for that vector. Only in \S7 will we supply them for degeneracy. Assume $n$ blocks, only neighbors retained, $H'\ge G$, $\av{H'}\le C\epsilon$ with $\epsilon\le1$, positive majorants as in (13), and moments as in (14). Constants in this section can be increased by polynomial factors when the input constants are polynomial in $g_0$.
+
+\subsection{A small band in a tensor-product subspace}
+Let $Q_I^{\rm del}$ contain just deleted contributions. With $W_{I,I+1}$ the sum retained at an interface, write
+\[
+ H'=c_{\rm tot}\id+\sum_I(D_I+Q_I^{\rm del})+\sum_{\rm adj}W_{I,I+1} .
+\]
+In particular, positivity of the local terms gives the explicit scalar budget
+\[
+ c_{\rm tot}\le\av{H'}+\sum_{\rm adj}|\av{W_{I,I+1}}|=O(n)
+ \quad\bigl(\text{respectively }O(\poly(g_0)q)\text{ for }n=q+2\bigr).
+\]
+The reverse bound $c_{\rm tot}\ge-Cn$ follows by taking the same expectation and using the first moments. By the retained majorants, $0\le H'\le C\sum_I(K_I+\id)$. For $T_0\ge1$ let $\Pi=\bigotimes_I\id_{[0,T_0]}(K_I)$, and set $M=\Pi H'\Pi\big|_{\ran\Pi}$. For fixed $p\ge2$,
+\begin{equation}
+ \begin{aligned}
+ \norm{(1-\Pi)\psi}^2&\le C_p n T_0^{-p},\qquad 0\le M\le B_0\id,\quad B_0=C n(T_0+1),\\
+ \av{\Pi H'\Pi}&\le C_p\bigl(\epsilon+n^{3/2}T_0^{-p/2}\bigr).
+ \end{aligned}\tag{15}
+\end{equation}
+The projections on blocks commute, so the first bound is a union bound and spectral Markov. For the second line apply the triangle inequality to $H'^{1/2}\Pi\psi$. The discarded energy is at most $C\sum_I\av{(K_I+\id)(1-\Pi)}\le C n\norm{(1-\Pi)\psi}$ by commutation and the second moments. This also identifies why an expectation estimate alone would be inadequate.
+
+Every subspace of $M$ below $\Delta$ projects injectively onto a subspace of $\ran P$: a vector in the kernel would have energy at least $\Delta$ by $H'\ge G$. Thus at most $g$ eigenvalues, counting multiplicity, lie there. In $[\Delta/8,\Delta/4]$ choose a closed empty spectral interval $[v_-,v_+]$ of length at least $c\Delta/(1+g)$, using the middle half of the largest gap. Let $L_0$ project onto the lower band, extended by zero outside $\ran\Pi$. Then
+\[
+ \norm{(1-L_0)\psi}^2\le C_p(nT_0^{-p}+\epsilon+n^{3/2}T_0^{-p/2}),\qquad
+ \norm{Py}^2\ge3/4\quad(y\in\ran L_0,\ \norm y=1).
+\]
+The first estimate splits off $1-\Pi$ and uses $M\ge v_+$ on the high part; the second uses $G\ge\Delta(1-P)$. In our applications the first estimate is less than one, so the low band is nonempty.
+
+For $B\ge\max(B_0,2\Delta)$ and Chebyshev polynomial $T_m(\cos t)=\cos(mt)$, define
+\begin{equation}
+ Q_m(x)=T_m\!\left(\frac{B+v_+-2x}{B-v_+}\right),\quad
+ K(x)=1-\prod_{\lambda\,\text{distinct low}}\left(1-\frac{Q_m(x)}{Q_m(\lambda)}\right).\tag{16}
+\end{equation}
+Evaluate on the compressed image first and only then extend $K(M)$ by zero. It is self-adjoint, has polynomial degree $h\le gm$ on that image, and fixes every vector in $\ran L_0$. The high interval maps to $[-1,1]$. The low interval maps above $1+c\Delta/((1+g)B)$, so $Q_m(\lambda)\ge\cosh(cm/\sqrt{(1+g)B})$ by the hyperbolic cosine formula, with gap dependence in $c$. If each reciprocal is at most $1/g$, the product error is bounded by $e^{\sum |Q_m(\lambda)|^{-1}}-1$, giving
+\[
+ \delta=\norm{K(M)-L_0}\le Cg\exp\{-cm/\sqrt{(1+g)B}\}.
+\]
+
+\subsection{A Haar reduction that does not accumulate error}
+Let $D_0\ge1$ be an integer bound on the operator Schmidt rank of the extended filter across the desired cut. Suppose $g\le g_0$ and $\delta\le c/\sqrt{g_0D_0}$ with $c$ sufficiently small. We construct a left subspace of dimension at most $C g_0^2D_0$ whose tensor product with the full right space approximates \emph{every} unit low-band vector within $C\sqrt{D_0}\delta$.
+
+Start with the whole left space. Suppose $V$ of dimension $n'$ satisfies $L_0(P_V\otimes\id)L_0\ge L_0/2$. If $n'>C g_0^2D_0$, choose a Haar-random rank $s=\lfloor n'/(2D_0)\rfloor$ projection $Q$ in $V$, and put $p_V=s/n'$. The mean is $p_V P_V$. On a fixed unit vector of $V$ the diagonal variance is $s(n'-s)/(n'^2(n'+1))$: the coordinates of a uniform complex unit vector have squared moduli distributed as independent exponentials divided by their sum. Changing variables to that sum and its proportions gives constant density on the simplex and coordinate second and mixed moments $2/[n'(n'+1)]$ and $1/[n'(n'+1)]$. Summing $s$ coordinates proves the formula.
+
+By complex polarization the second moment of a centered off-diagonal pairing between unit vectors is $\le C p_V^2/s$ as well. A band matrix element pairs $Q-p_V P_V$ with a partial trace of a rank-one operator of trace norm at most one (by duality against contractions). A singular value expansion and the $L^2$ triangle inequality give the same bound. The expected squared Hilbert--Schmidt deviation on the band is consequently $\le Cg_0^2 p_V^2/s<p_V^2/16$, choosing the stopping constant large. Some $Q$ therefore satisfies $L_0(Q\otimes\id)L_0\ge p_V L_0/4$.
+
+For $T=L_0|_{\ran(Q\otimes\id)}$ the map $T^*(TT^*)^{-1}$ on the band is a right inverse of norm at most $2/\sqrt{p_V}$. Take such a preimage for each true band vector and apply $K(M)$. The resulting error is at most $2\delta/\sqrt{p_V}$. All resulting left factors belong to the span of the at most $D_0$ left operator factors acting on $\ran Q$, a space of dimension $\le sD_0\le n'/2$. Since $p_V\ge1/(4D_0)$ this space again has band compression at least $L_0/2$. Repeat until the dimension condition fails. Each iteration takes a fresh preimage of the \emph{true} vector, not of the preceding approximation. Hence the final error is the one-step error, regardless of the number of halvings. If no step is needed the initial space has zero error.
+
+\section{Two scales for the unique-state law}
+\subsection{A seed with no prior entropy estimate}
+Fix a nontrivial interval $I$. Peel $q$ layers of width $R$ inward at every end incident on a cut edge. Denote the complement by $I_0$, the successive layers by $I_1,\ldots,I_q$, and the remaining core by $I_{q+1}$. For a bulk interval or an arc of a ring, $I_k$, $1\le k\le q$, consists of the two strips at depth $(k-1)R$ through $kR-1$ from the two ends. If $I$ touches an open boundary there is only one cutting end: each $I_k$ is a \emph{single interval} of $R$ sites peeled from that end, with no artificial strip at the physical boundary. The complement may itself have two components. If $|I|\le2qR$ use the full rank $d^{2qR}$ instead. Otherwise all layers exist and the ordered blocks have distance at least $R$ whenever nonadjacent, since a nearest-neighbor path between them must traverse an intervening layer.
+
+Delete all nonadjacent interactions by (13). Then $\epsilon\le C(q+2)^2R^{-e}$, and each retained interface has operator rank $O(R)$ across that interface by grouping terms by the site and channel on a side of size at most $2R$. Choose
+\begin{equation}
+ R=\lceil q^{4/e}\rceil,\quad T_0=q^{1/2},\quad p=16,\quad n=q+2,\quad m=\lceil q^{4/e+4}\rceil .\tag{17}
+\end{equation}
+We have $qR^{-e}\le1$, $B=O(q^{3/2})$ with $B$ chosen minimally, and squared loss in (15) and the low-band estimate bounded by $C(q^{-7}+q^{-2}+q^{-5/2})$.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \k/\lab in {0/{I_0},1/{I_1},2/{I_2},3/{I_3},4/{I_{q+1}}}{\node[panel,minimum width=1.36cm,minimum height=.69cm] (b\k) at (1.05+2.55*\k,2.65) {$\lab$};}
+\foreach \j/\k in {0/1,1/2,2/3,3/4}{\draw[wire] (b\j)--(b\k);}
+\draw[rust,dashed,line width=.9pt] (b0.north) to[out=45,in=135] node[above,font=\footnotesize\sffamily] {$W\ \longrightarrow\ Q_{I_0}+Q_{I_3}$} (b3.north);
+\draw[sea,thick] (2.34,2.08)--(2.34,3.17);\node[below,sea,font=\footnotesize\sffamily] at (2.34,2.09) {target cut};
+\draw[slate,dotted,thick] (7.43,2.1)--(7.43,3.2);\node[below,slate,font=\footnotesize\sffamily] at (7.43,2.09) {least-used interface};
+\node[panel] (u) at (1.25,.65) {true band $y$};
+\node[panel] (v) at (6.03,.65) {preimage in $\ran(Q\otimes\id)$};
+\node[panel] (w) at (11.15,.65) {new left span};
+\draw[go] (u)--node[above,font=\footnotesize\sffamily] {right inverse} (v);
+\draw[go] (v)--node[above,font=\footnotesize\sffamily] {$K(M)$} (w);
+\node[below,slate,font=\footnotesize\sffamily] at (6.15,.28) {restart at $y$ after each halving};
+\end{tikzpicture}
+\figcap{Ordered layers (illustrated for $q=3$) need not be connected physical blocks. The long dashed interaction is replaced by a sum of local positive operators. The filter is counted at a convenient interface, then the cut is moved back.}
+\end{figure}
+
+\lead{Interface count.}For the filter polynomial of degree $h$, a valid rank bound satisfies
+\begin{equation}
+ \log D_0\le C\left\{qR\log d+\left(q+1+\frac h{q+1}\right)\log[(h+2)(R+2)]\right\}.\tag{18}
+\end{equation}
+Indeed, on the compressed tensor product put an independent commuting variable on each of the $q+1$ retained interfaces. There are at most $(h+1)^{q+1}$ multidegrees. In each choose one interface of multiplicity $k\le h/(q+1)$. Extract the other coefficients by interpolation at $h+1$ distinct values per variable, costing at most $(h+1)^q$ evaluations (the Lagrange basis recovers each coefficient linearly). At each evaluation the polynomial is in $S+xW$, where $S$ is a sum of a left and a right operator and $W$ crosses only the chosen interface. In a power of degree at most $h$ the coefficient of $x^k$ is a sum of words $S^{j_0}W S^{j_1}\cdots W S^{j_k}$. There are at most $(h+1)^{k+2}$ choices including total degree. Each run of $S$ has rank at most $h+1$ by the commuting binomial formula and each $W$ costs $CR$. Local compression cannot increase interface rank. Extend the resulting terms back by block isometries, then move the interface to the desired cut through at most $2qR$ sites. Moving one site multiplies rank by at most $d^2$ by expansion in site matrix units. Summing the rank costs gives (18), including the constant polynomial term on the compressed image.
+
+With $g=1$, $h\le m$ and $\log D_0=o(m/q^{3/4})$: the largest degree term has a factor $q^{-1}\log q$ instead of $q^{-3/4}$, and $qR$ has strictly smaller power. Thus (16) more than meets the condition of \S5.2. Fix $q$ large enough, independently of interval and volume. Projection to the band followed by the left-space approximation gives a rank-$D_c$ vector within $1/10$ of $\psi$, increasing $D_c$ for short intervals. In particular $m_{D_c}\ge1/2$.
+
+\subsection{A second compression and entropy summation}
+Now take only the two blocks $I,I^c$ and delete the parts with length $\ge R$. The retained rank is $O(R)$, because each crossing starts within $R$ sites of a cut. Apply the two signs of (13) separately to retained and deleted slices. For dyadic $t\ge2$ take
+\[
+ T_0=t,\qquad R=\lceil t^{2/e}\rceil,\qquad p=16,\qquad m=\lceil C\sqrt t\log(2t)\rceil .
+\]
+Here $\epsilon=O(t^{-2})$, $B=O(t)$, and (15) makes the low band nonempty for large $t$. By uniqueness it has dimension one and its unit vector, after phasing, is within $C/t$ of $\psi$. The normalized seed of \S6.1 has overlap bounded away from zero with this vector. Choose the constant in $m$ so $\delta\le t^{-2}$; applying (16) to that seed and normalizing gives error $O(1/t)$ from $\psi$. Direct expansion of powers costs at most $(m+1)(CR+C)^m$ in operator rank, times the constant seed rank for the vector. Optimal truncation therefore gives integers $N_t$ such that
+\begin{equation}
+ \sum_{j>N_t}p_j\le Ct^{-2},\qquad \log N_t\le C(1+\sqrt t\log^2(2t)).\tag{19}
+\end{equation}
+Enlarge constants at bounded $t$ and choose monotone rank bounds. If $b_t$ is the probability in $(N_t,N_{2t}]$, concavity of $-x\log x$ gives bin entropy at most $b_t\log N_{2t}-b_t\log b_t$. The dyadic sum converges by (19) and the first bin costs a constant. An arbitrary region has at most $a$ interval components. Entropy subadditivity now gives $S_A\le Ca$. For completeness, subadditivity is positivity of $\Tr\rho(\log\rho-\log(\rho_1\otimes\rho_2))$: in the two eigenbases the change-of-basis squared moduli are doubly stochastic, and $x\log(x/y)\ge x-y$ proves nonnegativity, by limits at zero.
+
+The seed also implies $p_1\ge1/(2D_c)$. Contracting two Schmidt expansions gives $\av{\mathrm{Swap}_I}_{\psi^{\otimes2}}=\sum_j p_j^2\in[p_1^2,p_1]$. Neither this purity lower bound nor one large Schmidt weight alone implies bounded entropy. The proof via (19) supplies the missing tail. Section 8.3 obtains a stronger tail directly from the seed, without any bootstrap from an entropy hypothesis.
+
+\section{Exact degeneracy: a seed of polynomial log rank}
+We now allow $2\le g\le g_0$. Subtracting the mean in an arbitrary ground vector no longer removes the ground projection. A superposition of two macroscopically separated sectors can have large fluctuations even when neither sector does. We first construct a single basis of the entire ground space that works for all required observables and all moment orders.
+
+Fix $k_0=100$. Call a self-adjoint $F=\sum_S F_S$ a unit fluctuation if $|S|\le k_0$ and $\norm{u(F)}_2\le1$, where $u_i(F)=\sum_{S\ni i}\norm{F_S}$. Scalars can be omitted, and one may Hermitianize the pieces. We will find an orthonormal basis $(\psi_s)$ of $\ran P$ such that, writing $\av F_s=\av F_{\psi_s}$,
+\begin{equation}
+ \norm{(F-\av F_s)^p\psi_s}\le (C g_0^4 p)^p\qquad(p\ge1).\tag{26}
+\end{equation}
+Every fixed-length mixed product of separately centered fluctuations will also have norm on $\psi_s$ bounded by a polynomial in $g_0$. The latter need not have the same factorial constant. The argument for (26) also applies at $g=1$ without any splitting.
+
+\subsection{Analytic estimates before splitting}
+Two unit fluctuations have a commutator decomposing with total norm at most $2\sum_i u_i(F)u_i(Y)\le2$. Bracketing a term of size $m$ with another unit fluctuation costs at most $2m$ times its norm, since $\sup_i u_i\le1$, and increases its size by at most $k_0$. Also $[H,F]$, up to multiplication by $\ii$, is a constant times a fluctuation with size bound increased by one. Indeed an incident site $i$ can be in the original piece or the Hamiltonian term; the new incidence vector is bounded by
+\[
+ 2 k_0 b_H u_i(F)+2\sum_{f\ni i}\norm{h_f}\sum_{j\in f}u_j(F).
+\]
+The second operation has bounded row and column sums. These estimates imply $\norm{\ad_F^n H}\le C^{n+1}n!$ for $n\ge2$, and the same bound for $\ad_F^nY$ from $n=1$. They hold for mixed nested collisions as well.
+
+\lead{A uniform analytic disk for the ground projection.}For small real $t$, the Hermitian part of $e^{tF}Ge^{-tF}$ is bounded below by $-Ct^2\id$: the odd brackets are anti-Hermitian and the higher even ones are summable. Differentiating the squared norm of a vector under the conjugated semigroup and integrating gives
+\[
+ \norm{e^{tF}e^{-uG}e^{-tF}}\le e^{Ct^2u},\qquad \norm{e^{-uG}-P}\le e^{-\Delta u}\quad(u\ge0).
+\]
+Let $J_j$ project onto the $F$ spectrum in $[j,j+1)$. For $l=|i-j|\ge2$, sandwich the first estimate between these projections, undo the conjugation with the sign of $t$ chosen for their order, and apply the second estimate. Then
+\[
+ \norm{J_i P J_j}\le e^{-|t|(l-1)+Ct^2u}+e^{-\Delta u}\le C e^{-cl}
+\]
+by $u=l$ and a sufficiently small fixed $|t|$. On an $ij$ block the commutator superoperator has norm at most $l+2$ by subtracting the bin origins. The Schur bound on the matrix of block norms gives $\norm{\ad_F^n P}\le C^{n+1}n!$, since $\sum_l(l+2)^n e^{-cl}\le C^{n+1}n!$. For a fixed mixed order, real polarization of the repeated bracket gives the symmetric sum: take the coefficient of $t_1\cdots t_n$ by signed differences on $\sum_j t_j F_j$ with $t_j=\pm1$. Interchanging two consecutive derivations changes a term by $\ad_{[F_i,F_j]}$. Move this collision derivation outward using Jacobi. It and all further nested collisions have bounded norm at fixed order, and the remaining word applied to $P$ has smaller order. Induction thus bounds each mixed order separately.
+
+\lead{Controlling the compressed family.}Write $F^0=PFP+(1-P)F(1-P)$, $E_F=F-F^0=[P,[P,F]]$, and $\mathcal T_F(z)X=e^{zF}Xe^{-zF}$. We need, for $A=PFP|_{\ran P}$ and $B=PYP|_{\ran P}$ chosen independently,
+\begin{equation}
+ \norm{\ad_A^n B}\le C^{n+1}n!,\qquad n\ge1,\tag{27}
+\end{equation}
+with no rank dependence. The preceding fixed-order mixed estimate alone does not supply this analytic rate.
+
+Here is the real polarization bound explicitly. The polynomial $p_N(x)=\ad_{F+xY}^N P/N!$ has norm at most $C^{N+1}$ on $[-1,1]$ by homogeneity, since $(F+xY)/2$ is admissible. In the Lagrange/Markov coefficient estimate, the exponential conversion factor from this real interval to power coefficients can be taken to be $(1+\sqrt2)^N$ up to an absolute multiplier. Indeed interpolate at $x_j=\cos((j+1/2)\pi/(N+1))$, $0\le j\le N$. The Chebyshev coefficients of this interpolant are bounded by twice the maximum sample norm: multiply the sampled expansion by $\cos(k\arccos x_j)$ and sum, using the finite geometric series for cosine orthogonality. The sum of absolute monomial coefficients of $T_k$ is at most $(1+\sqrt2)^k$ by $T_{k+1}=2xT_k-T_{k-1}$ and the initial values. Summing in $k$ proves the stated bound, also for matrix coefficients. Homogenizing now bounds $\exp(\ad_{zF+wY})P$ on a fixed complex bidisk by an absolutely convergent series with degree-$N$ cost at most $(N+1)C^{N+1}(1+\sqrt2)^N\max(|z|,|w|)^N$.
+
+Differentiate in $w$ at zero. The derivative is uniformly bounded on a smaller disk by Cauchy's estimate and equals
+\[
+ \mathcal T_F(z)\left[\int_0^1\mathcal T_F(-tz)Y\dd t,P\right].
+\]
+This identity follows by differentiating the exponential series, or integrating the product rule for the exponential. The integral minus $Y$, acted on by $\mathcal T_F(z)$, is bounded: the differences $\mathcal T_F((1-t)z)Y-\mathcal T_F(z)Y$ have series starting with the first commutator. Since $\mathcal T_F(z)P$ is bounded, we obtain uniform bounds for $\mathcal T_F(z)[Y,P]$ and then $\mathcal T_F(z)E_Y$. The block-diagonal part of $[F,Y]-[E_F,E_Y]$ is $[F^0,Y^0]$, so its $\mathcal T_F(z)$ image is bounded as well, using the same projection bound.
+
+Finally $R(z)=e^{zF^0}e^{-zF}$ satisfies $R'(z)=-R(z)\mathcal T_F(z)E_F$. Integration on segments bounds $R$ and $R^{-1}$ on a fixed smaller disk, by the exponential of length times the coefficient bound. Conjugating the last bracket estimate by $R$ bounds $\mathcal T_{F^0}(z)[F^0,Y^0]$. Restrict to $P$ and use Cauchy at order $n-1$ to prove (27).
+
+\subsection{Two crossings per return}
+Build a tree of subspaces independent of the moment order. At a node compress every $PFP$ to that node and let $M$ be the supremum of their spectral diameters. Stop at $M\le1$ and choose any basis there. Otherwise select a member of diameter at least $M/2$ and split at its largest adjacent eigenvalue gap, which is at least $M/(2g_0)$. The tree has depth less than $g_0$. All suprema are finite at finite volume modulo scalars.
+
+To analyze order $p$, track this fixed tree only until a node with $M\le H_p=C_* g_0^4(p+1)$ is reached. Thus the power in the threshold is explicitly $b=4$. Within this node all members, centered at any descendant vector's mean, have norm at most $H_p$. Put $B_p=C^{p+1}p!\ge1$ from (27). Suppose at a larger node that every pair satisfies $\norm{\ad_A^p B}\le2 B_p$. Using the splitting member as $A$, in its eigenbasis the entries are $(a_i-a_j)^p B_{ij}$. Consequently the off-diagonal part of any member across this split has norm at most
+\begin{equation}
+ \eps_M=2g_0 B_p(2g_0/M)^p .\tag{28}
+\end{equation}
+We verify that the assumed bracket bound propagates. In recomputing the $p$-fold commutator on a child, compare with the child block of the parent commutator. After subtracting a scalar from each member its norm is at most $M$. A product of length $p+1$ that starts and ends in the child and visits the other child uses at least two crossing factors. Expanding the brackets and inserting the two projections between consecutive factors costs at most $C_1^{p+1}$ terms counted with multiplicity. Charge two crossings at $\eps_M$ and all remaining factors at $M$. The additional norm divided by $B_p$ is at most
+\[
+ \frac{C_1^{p+1}M^{p-1}\eps_M^2}{B_p}
+ \le C_2\frac{g_0^2}{M}\left(\frac{C_2g_0^2(p+1)}{M}\right)^p
+ \le \frac1{2g_0} ,
+\]
+by increasing $C_*$. Starting from $B_p$ and taking at most $g_0$ steps proves the bound used in (28). We have not shrunk an analytic radius at each level.
+
+For a descendant basis vector $\psi_s$ and a product of $p$ compressed members centered at its means, replace the factors at each large ancestor by their block-diagonal parts. The original and diagonal factors have norm at most $M$ after this centering, so telescoping costs $p M^{p-1}\eps_M$ at that node. The product on the descendant then stays in its child. Adding over the path and using the stopping threshold gives at most
+\[
+ H_p^p+\sum_{M>H_p\ \text{on path}}p M^{p-1}\eps_M\le (C g_0^4 p)^p .
+\]
+For one direction this bounds all moments of $F^0-\av F_s$ on $\psi_s$. The exponential series on this vector is bounded for $|z|\le c g_0^{-4}$ since $p^p/p!\le e^p$. Multiply by the bounded $R(z)^{-1}$ from \S7.1 to get the same assertion for $F-\av F_s$. Vector-valued Cauchy estimates prove (26). For fixed mixed products write $F=F^0+E_F$ and commute the off-diagonal factors left. Fixed iterated commutators of $E_F$ with these factors are bounded by its formula in terms of $P$, the product rule, and the mixed estimates of \S7.1 (brackets hitting an unsandwiched fluctuation start with a collision). The remaining right-hand compressed products satisfy the path estimate. This proves the stated polynomial bounds on the same basis for every fixed order.
+
+\subsection{Dyadic nuclear-norm shells and the two kernel hypotheses}
+Use fixed Hermitian single-site channels as in \S4.1. For disjoint unions of a bounded number of intervals take the depth of a site to be one plus its distance to the nearer endpoint of its component. Form shells in which the maximum of the two depths lies in $[r,2r)$, $r=1,2,4,\ldots$. Splitting according to which depth is at least $r$ and which endpoint is closer gives a bounded number of rectangles, each with $O(r)$ rows and columns. In fact use the disjoint alternatives $d_i\in[r,2r),d_j<2r$ or $d_i<r,d_j\in[r,2r)$. A path out of the deeper component must traverse its depth. Thus with separation at least $R\ge1$ all physical distances are at least $c L_r$, $L_r=\max(r,R)$. This works also when a component touches a physical boundary: using the nearer of both endpoints can only lower the depth. On a ring use cyclic components and split at a coordinate seam if necessary.
+
+For general coefficients the nuclear norm (sum of singular values) of a rectangle is bounded by $\sqrt{\rank K_r}\norm{K_r}_F\le C r^{3/2} L_r^{-\alpha}$. The \emph{scale-Lipschitz} alternative in Theorem $\aeq$ means the following: for a consistent orientation and each channel, on each contiguous row piece of the above rectangles successive rows differ entrywise by at most $C L_r^{-\alpha-1}$, uniformly for the block pairs in question. A bound by $C(1+\operatorname{dist}(i,j))^{-\alpha-1}$ on single row steps away from the diagonal suffices. No estimate on derivatives of the centered observables is involved.
+
+In the latter case partition a row piece into at most $2^l$ consecutive groups of sizes at most $\lceil C r/2^l\rceil$ and replicate the first row in each group. The approximant has rank $O(2^l)$ and Frobenius error at most $C r L_r^{-\alpha}2^{-l}$: before singleton resolution the per-entry error is $O(r 2^{-l} L_r^{-\alpha-1})$. End at exact singleton resolution. The first approximant has nuclear norm $O(rL_r^{-\alpha})$, and consecutive differences have that bound times $C2^{-l/2}$ by the rank bound. Telescoping gives the improved power $r^1$ instead of $r^{3/2}$. Put
+\begin{equation}
+ \eta=\begin{cases}
+ \alpha-3/2>0 & \text{for general coefficients},\\
+ \alpha-1>0 & \text{for scale-Lipschitz coefficients}.
+ \end{cases}\tag{29}
+\end{equation}
+Each shell costs $C r^{-\eta}$. For separated blocks the whole sum is $O(R^{-\eta})$: below $R$ sum the increasing geometric powers of $r$ with the fixed factor $R^{-\alpha}$, and above it sum $r^{-\eta}$. The gain in the smooth case is obtained on rectangles, not after a discontinuous mask on individual bonds.
+
+\subsection{From leaves to arbitrary ground vectors}
+For a chosen basis vector center the endpoints at its means. Use a real singular value decomposition channel by channel to write a block interaction as $W=\sum_j\sigma_j X_j Y_j$, where $X_j,Y_j$ are bounded multiples of centered unit single-site fluctuations, each a linear combination on its side. The two signs are dominated by $\frac12\sum_j\sigma_j(X_j^2+Y_j^2)$. The sum of incident singular values per block in \S6.1 is $O(1+qR^{-\eta})$. Hence (26) gives total deletion cost $\le C\poly(g_0) q^2R^{-\eta}$. The product variational argument of \S4.3 gives the first-moment and scalar bounds with polynomial constants, including the scalar budget of \S5.1.
+
+There is a separate proof of (14) here. With $Q_I$ the sum of all the local squares just constructed, use the commuting positive operators on opposite sides to get
+\[
+ \av{(D_I+Q_I)^p}_s\le \av{(G+c_I-W_I+Q_I)^p}_s .
+\]
+Expand the right side and commute every $G$ right until it kills $\psi_s$. Each bracket with $H$ produces a bounded multiple of a fluctuation, centered because its commutator has zero mean. Self-adjoint letters can be restored by multiplying by $\ii$. Every $W_I$ or $Q_I$ is an absolutely weighted sum of two-letter products with bounded total weight when $qR^{-\eta}\le C$. At $p=16$ the support size of each initial site piece increases by at most 16 under these brackets, well below $k_0$. The fixed mixed bounds of \S7.2 therefore prove (14) with a polynomial cost. This argument does not apply the unique-state lemma to a degenerate leaf.
+
+Use (17) with $e$ replaced by $\eta$. The low-band squared loss is at most $C\poly(g_0)(q^{-2}+q^{-5/2})$, and $B\le C\poly(g_0)q^{3/2}$. By (16), $-\log\delta$ is at least $c m/(\poly(g_0)q^{3/4})-\log(Cg_0)$ once the individual Chebyshev factors are small enough. By (18),
+\[
+ \log D_0\le C\{qR\log d+(q+1+g_0m/q)\log[(g_0m+2)(R+2)]\} .
+\]
+Relative to $m/q^{3/4}$ the $qR$ term loses $q^{-9/4}$ and the $m/q$ contribution loses $q^{-1/4}$ before logarithms. Thus $q=\lceil C(1+g_0)^b\rceil$ with $b$ sufficiently large at fixed $\eta$ makes the projection loss in norm and the Haar error each at most $1/(30\sqrt{g_0})$ and meets the Haar smallness condition. Each leaf may use a different centered Hamiltonian decomposition, compressed band and filter. For a unit superposition, sum its leaf approximants with the original coefficients. Their errors add with a factor at most $\sqrt g$ and their ranks add. Enlarging $D_0$ for the short-interval alternative gives error at most $1/10$ and
+\begin{equation}
+ D_c\le C g_0^3 D_0,\qquad \log(2D_c)\le C\poly(g_0).\tag{30}
+\end{equation}
+The first rank bound includes the $g_0^2$ of the simultaneous Haar step. No successive deflation of individual band states is needed.
+
+\section{Schmidt tails from modular moments}
+For now let $\psi=\sum_i\sqrt{p_i}\ket{ii}$ be a leaf vector of \S7, at a single interval cut. Write $L=-\log\rho_A$ on the positive support, zero on the null space, and $x_i=-\log p_i$ for $p_i>0$. For each positive integer $p$ put $Z=\max(1,\norm{L^p\psi}^{1/p})$. Powers on the state act on the left only. Terms acting on just one side drop out of the expectation of the double commutator with $L^p$: for a left term the right index forces $i=j$, and a right term commutes. For the centered cross terms $W_r$ of the depth shells, the spectral gap therefore gives
+\begin{equation}
+ \Delta\bigl(\norm{L^p\psi}^2-\norm{P L^p\psi}^2\bigr)\le
+ -\tfrac12\sum_{r,i,j}\sqrt{p_i p_j}\,(x_i^p-x_j^p)^2 (W_r)_{ii,jj} .\tag{31}
+\end{equation}
+Indeed the right side is $\av{[L^p,[H,L^p]]}/2=\av{L^p G L^p}$. The sign comes from the two opposite differences in the commutators. The full $P$ is essential.
+
+For a unit vector in $\ran P$, (30) supplies a rank-$D_c$ approximation of norm at most two and error at most $1/10$. The Schmidt amplitudes of $L^p\psi$ are $x_i^p e^{-x_i/2}$, not necessarily in order. On $x_i\le4\log(2D_c)$ bound the squared sum by using total probability one. For any $D_c$ indices outside this range, $x_i^p e^{-x_i/4}\le(4p)^p$ and the squared sum of the remaining factors $e^{-x_i/4}$ is at most $D_c/(2D_c)^2$. Applying the rank variational principle and taking the supremum over unit ground vectors proves
+\begin{equation}
+ \norm{P L^p\psi}\le\tfrac1{10}\norm{L^p\psi}+2[C(p+\log(2D_c))]^p .\tag{32}
+\end{equation}
+Only a logarithm of the seed rank enters. The same argument uses the seed of \S6.1 for a unique state.
+
+\subsection{Large modular frequency differences}
+Choose a smooth even $0\le\chi\le1$ equal to one on $[-1,1]$ and zero outside $[-2,2]$. Split (31) by $\chi((x_i-x_j)/l_r)$ and its complement, where $l_r=C_0\log(2r)$. In the complement take $d'=x_i-x_j\ge l_r$; reversing indices handles the other sign. Then $\sqrt{p_ip_j}=p_j e^{-d'/2}$. For a physical product edge and fixed $j$, $\sum_i |X_{ij}Y_{ij}|\le C$ by Cauchy--Schwarz on its two columns in the Schmidt bases. Shell coefficients have absolute sum $\le C r^{2-\alpha}$.
+
+If $x_j\ge16p$, the mean-value bound gives
+\[
+ ((x_j+d')^p-x_j^p)^2\le p^2(d')^2 x_j^{2p-2}e^{d'/8},
+\]
+since $(1+d'/x_j)^{2p-2}\le e^{d'/8}$. For $x_j<16p$ use $e^{-d'/4}(16p+d')^{2p}\le(Cp)^{2p}$ by maximizing the left side. In both cases reserve $e^{-d'/8}$ from the weight for summation in $r$; the remaining exponential absorbs $(d')^2$ in the first case. With $C_0$ sufficiently large the dyadic sum of $r^{2-\alpha}e^{-l_r/8}$ converges. The total high-frequency cost is at most $Cp^2Z^{2p-2}+(Cp)^{2p}$ by monotonicity of probability moments. The second term has scale $p$, not $p^2$, after taking the $2p$th root.
+
+\subsection{Small differences, shell interpolation and the row bound}
+Use the balanced difference identity
+\begin{equation}
+ (x^p-y^p)^2=\sum_{k=1}^p c_{pk}(x-y)^{2k}(xy)^{p-k},\qquad
+ c_{pk}=\frac{2p}{p+k}\binom{p+k}{2k}\le(Cp/k)^{2k} .\tag{33}
+\end{equation}
+One derivation is to sum $(x^{2p}+y^{2p}-2(xy)^p)z^p/p$ over $p\ge1$. The result is $-\log(1-(x-y)^2z/(1-xyz)^2)$. Expanding in $k$ gives $p\binom{p+k-1}{2k-1}/k$ as asserted. The estimate follows from $(2k)!\ge(2k/e)^{2k}$, with Euler's number here in place of the decay margin.
+
+The inverse Fourier transform of $u^{2k}\chi(u/l_r)$ has $L^1$ norm at most $C^k l_r^{2k}$. Scale to $l_r=1$ and use the $L^1$ norms of the function and its second derivative on a fixed support to bound the transform by $C^k\min(1,|t|^{-2})$. Applying this representation to $x_i-x_j$ in (33) reduces each term to a bound uniform in $t$ on $\av{W_r}_v=v^*W_r v$, where $v=e^{\ii tL} L^{p-k}\psi$ need not be normalized. Either sign of $t$ gives the same estimates.
+
+For any positive one-sided $Q$ with original marginal $\rho$ on that side,
+\begin{equation}
+ v^*Qv\le Z^{2(p-k)}\big(\Tr\rho Q^{p/k}\big)^{k/p}.\tag{34}
+\end{equation}
+The two marginal weights of $v$ are $p_i x_i^{2(p-k)}$, with $L^0=\id$. Apply scalar H\"older in the probability $p_i$ to $x_i^{2(p-k)}Q_{ii}$ with exponents $p/(p-k),p/k$; spectral Jensen gives $(Q_{ii})^{p/k}\le(Q^{p/k})_{ii}$. At $k=p$ the identity is direct. No commutation of $Q$ and $\rho$ is needed.
+
+Use the two-sided square majorant of \S7.4 with (34) for $X_j^2,Y_j^2$ and (26) rounded up to the next integer moment. Compare with the direct absolute shell norm. This gives
+\begin{equation}
+ |v^*W_r v|\le C Z^{2(p-k)}\min\{r^{2-\alpha},\ g_0^{8} r^{-\eta}(p/k)^2\} .\tag{35}
+\end{equation}
+There is a useful third choice in this minimum. On each rectangle write $W_r=\sum_i X_i G_i$ with site and channel grouped in $i$, $\norm{X_i}\le C$, and $G_i$ the centered row sum on the other side. Bound $\norm{X_i v}\le C Z^{p-k}$, but use (34) and (26) for $\norm{G_i v}$, after dividing by the row's Euclidean norm. There are $O(r)$ rows of norm at most $C r^{1/2-\alpha}$. Cauchy--Schwarz for each pairing therefore adds the option
+\begin{equation}
+ |v^* W_r v|\le C Z^{2(p-k)}g_0^4 r^{3/2-\alpha}(p/k) .\tag{\ensuremath{35^{\prime}}}
+\end{equation}
+This row estimate does not require summability of nuclear norms.
+
+\lead{The exponent budget.}Using just (35), interpolate with weights $1-\lambda,\lambda$, $0\le\lambda\le1$, whenever
+\begin{equation}
+ \vartheta=\lambda\eta-(1-\lambda)(2-\alpha)>0 .\tag{36}
+\end{equation}
+The shell factor becomes $r^{-\vartheta}(p/k)^{2\lambda}$ up to powers of $g_0$. Then $\sum_{r\ {\rm dyadic}}r^{-\vartheta}l_r^{2k}\le(C_\vartheta k)^{2k}$: sum half the geometric decay and maximize the rest times the logarithmic power. This cancels $k^{-2k}$ from (33). For $3/2<\alpha<2$ there is a better choice: use the absolute bound and the row bound (35$'$) with weights $1-2\lambda,2\lambda$ for $2-\alpha<\lambda\le1/2$. The power of $r$ is now $2-\alpha-\lambda<0$, with the same factor $(p/k)^{2\lambda}$. For smooth $1<\alpha\le3/2$, (36) itself is $\lambda>2-\alpha$. At $\alpha=2$ any small positive $\lambda$ works and at $\alpha>2$ use zero.
+
+Squaring (32) with $(a+b)^2\le2a^2+2b^2$ and absorbing the small fraction of $\norm{L^p\psi}^2$ in (31), we obtain for $Z>1$
+\begin{equation}
+ \begin{aligned}
+ Z^{2p}\le{}&[C(p+\log(2D_c))]^{2p}+Cp^2 Z^{2p-2}\\
+ &+C g_0^{8}\sum_{k=1}^p(Cp)^{2k}(p/k)^{2\lambda}Z^{2p-2k} .
+ \end{aligned}\tag{37}
+\end{equation}
+Suppose $Z>A g_0^{b'}p^{1+\lambda}$ with $b'$ large enough for (30) and $2b'\ge8$. Divide by $Z^{2p}$. In the sum, $p^{2\lambda(1-k)}k^{-2\lambda}\le1$ and $g_0^{8-2b'k}\le1$, leaving a geometric series uniformly small as $A$ grows. The first two terms tend uniformly to zero as well, a contradiction. Thus, including $Z=1$,
+\begin{equation}
+ (\Tr\rho_A L^{2p})^{1/(2p)}\le C g_0^{b'} p^{1+\lambda},\qquad \gamma=1/(1+\lambda) .\tag{38}
+\end{equation}
+For example in the rough case $\alpha=7/4$ the two-square method requires $\lambda>1/2$, whereas the row method allows $\lambda=1/3$ and hence $\gamma=3/4$. In the full rough window $3/2<\alpha\le2$ even $\gamma=2/3$ is allowed. Smaller exponents follow by weakening the bound; no endpoint with zero shell margin has been taken.
+
+\lead{Ranks, not just moments.}Markov's inequality at $p=\lfloor c(t/g_0^{b'})^\gamma\rfloor$ with small $c$ gives $\Pr_{\rho_A}(L>t)\le C\exp[-c g_0^{-b'\gamma}t^\gamma]$, using one as the probability bound when the floor is zero. At most $e^t$ weights are at least $e^{-t}$. For a general unit vector $\sum_s a_s\psi_s$ truncate each leaf to $\lfloor N/g\rfloor$ terms. Ranks add and the squared error is at most the sum of squared leaf errors since $\sum |a_s|^2=1$. For $N\ge(2g)^2$, $\log\lfloor N/g\rfloor\ge c\log(2N)$, and smaller $N$ can be covered by increasing the constant and, if necessary, the power of $g_0$. We obtain
+\begin{equation}
+ \boxed{\displaystyle\sum_{j>N}p_j\le C(1+g_0)\exp\bigl[-c g_0^{-b''}(\log(2N))^\gamma\bigr] .}\tag{39}
+\end{equation}
+This proves the claimed rate for all $1/2<\gamma<1/(3-\alpha)$ when $\alpha\le2$, and for $\gamma=1$ above 2. To recover a polynomial entropy bound use bins $(\lfloor e^l\rfloor,\lfloor e^{l+1}\rfloor]$. For mass $b_l$ the entropy is at most $(l+1)b_l+C\sqrt{b_l}$. The sum using (39) is polynomial in $g_0$: compare the exponential sums with integrals after $l=g_0^{b''/\gamma}u$. Subadditivity finishes Theorem $\aeq$.
+
+\lead{Where the strict endpoints enter.}For $1<\alpha<2$ one can read off the useful choices directly from the two interpolations. The entries below are costs after dividing by $Z^{2(p-k)}$ and suppressing constants and powers of $g_0$.
+\begin{center}\small
+\begin{tabularx}{.98\linewidth}{@{}Xll@{}}
+\toprule
+Estimate used with the absolute shell & Interpolated cost & Strict condition\\\midrule
+Two squares, general kernel & $r^{2-\alpha-\lambda/2}(p/k)^{2\lambda}$ & $\lambda>2(2-\alpha)$\\
+Two squares, smooth kernel & $r^{2-\alpha-\lambda}(p/k)^{2\lambda}$ & $\lambda>2-\alpha$\\
+One row, $0\le\lambda\le1/2$ & $r^{2-\alpha-\lambda}(p/k)^{2\lambda}$ & $\lambda>2-\alpha$\\
+\bottomrule
+\end{tabularx}\end{center}
+The last line also explains a limitation: for $\alpha\le3/2$ there is no admissible row weight on its own. The smooth case can still use the second line, but in the rough case another estimate is needed even after a seed has been obtained. At equality in the last column the dyadic sum of the logarithmic powers would depend on the interval size. This failure of the estimate is not a lower bound on the physical tail.
+
+\Needspace{32\baselineskip}
+\subsection{The improved unique-state tail in the rough window}
+Return to $g=1$, $1<\alpha\le3/2$, $e=\alpha-1$. Use the constant-rank seed of \S6.1 for (32) and the one-dimensional compression $PFP=\av F P$ in \S7.1 for (26), with no nuclear-norm hypothesis. Equations (31)--(34) and (35$'$) still apply. We replace (35) by a one-cut estimate that is allowed to contain a fractional power of the \emph{unknown} $Z$.
+
+Fix one real channel rectangle, written $W=a^T K b$ with commuting distinct-site factors $a_i$ on the left and centered factors $b_j$ on the right. Put $F=\norm K_F\le Cr^{-e}$ and skip $F=0$. In the simultaneous spectral calculus on the left let $U=\norm{K^Ta}_2/F$, so $U^2$ is the convex combination of squared normalized column sums with weights $\norm{K_{:j}}_2^2/F^2$. Jensen for the commuting variables followed by (26) gives
+\[
+ (\Tr\rho_A U^{2q})^{1/(2q)}\le C q\quad(q\ge1),
+\]
+with nonintegral orders bounded by the next integer. On the right, (26) for every real unit $h$ implies $\Tr\rho\exp(\pm cY(h))\le C$ for $Y(h)=h^T b$, where $\rho$ is the \emph{entire} complementary marginal. Indeed the absolute $n$th moments are at most $(C n)^n$ by rounding and the exponential series converges uniformly for small $c$.
+
+Choose a single $0<\delta\le1$ in this finite volume such that the same expectations with $\rho+\delta\id$ are at most $C+1$ for every $h$: $\norm{Y(h)}\le C\sqrt{|\Lambda|}$ and the dimension is finite. Sandwich $e^{\pm cY}$ by $(\rho+\delta\id)^{1/2}$, bound its norm by its trace, and undo the sandwich. Then $e^{\pm cY}\le(C+1)(\rho+\delta\id)^{-1}$. The logarithm preserves positive order by the integral of $(1+s)^{-1}\id-(X+s\id)^{-1}$ over $s>0$, since inversion reverses order by conjugation. Consequently, with $C'=\max\{\log(C+1),\log 2\}$,
+\[
+ \pm Y(h)\le B=c^{-1}\big(C'\id-\log(\rho+\delta\id)\big),\qquad
+ (\Tr\rho B^{2p})^{1/(2p)}\le C(1+Z) .
+\]
+Here $B\ge0$ since $\rho+\delta\id\le2\id$, and on the positive support $-\log(\rho+\delta\id)\le-\log\rho$; both marginals have the same positive spectrum. No uniform lower bound on $\delta$ is needed.
+
+For every joint left eigenvalue $a$, choose $h=K^T a/\norm{K^T a}_2$ when the denominator is nonzero. The uniform right-side domination gives $\pm W\le F U B$ by direct sum over these eigenspaces. Cauchy--Schwarz on $Uv,Bv$ and (34) for $U^2,B^2$ now bound $|v^*Wv|/Z^{2(p-k)}$ by $C r^{-e}(p/k) Z$. The row bound is $C r^{1/2-e}(p/k)$. With weights $t,1-t$ their geometric mean is
+\[
+ C r^{-e+(1-t)/2}(p/k) Z^t,\qquad 1-2e<t\le1 .
+\]
+There are only a bounded number of channel rectangles per shell. The strict negativity of the shell power again absorbs the factorial in (33) after summation. Thus the last term of (37) is replaced by
+\[
+ C\sum_{k=1}^p (Cp)^{2k}(p/k)Z^{2p-2k+t} .
+\]
+Dividing by $Z^{2p}$ bounds its contribution by $C p^3 Z^{t-2}\sum_{k\ge1}(Cp/Z)^{2k-2}$. If $Z>A p^{3/(2-t)}$, this and the first two normalized terms are uniformly small for large $A$. Hence $Z\le C p^{3/(2-t)}$. The Markov conversion of \S8.2 gives $\gamma=(2-t)/3$, and by varying $t$ and weakening the result,
+\[
+ 1-m_N\le C\exp\{-c(\log(2N))^\gamma\},\qquad 0<\gamma<(1+2e)/3=(2\alpha-1)/3 .
+\]
+This closes Theorem E. The only rank input was constructed before introducing $L$ or $Z$. The argument takes place on the current cut and uses no hypothesis on the tails of other intervals.
+
+\partstart{III}{III\enspace /\enspace Spectral transport}{Gapped paths and the dipolar endpoint}{Away from the endpoint we can sum the cost of each support separately. At the endpoint this fails for one macroscopic bond. We group its two ends into two families and bound their joint contribution to the entropy derivative.}
+\section{A parallel generator and a summable entropy rate}
+In this part $D=2$ and the band assumptions are precisely those of Theorem $\flow$. At a differentiability point of the path abbreviate $H=H(s)$, $V=\partial_s H$, and $P=P_s$. Time $t$ below refers to dynamics at fixed $s$, not to motion along the path. No ground-state theorem from Part II will be used.
+
+\subsection{A flat top for all internal energy differences}
+Take a real even smooth $\chi_0$ as constructed in \S2.4, equal to one on $[-\Delta/4,\Delta/4]$ and zero for $|\omega|\ge\Delta$. With the positive-exponential transform convention, set
+\begin{equation}
+ D_s=\int_{\RR} w(t)\tau_t(V)\dd t,\qquad
+ \widehat w(\omega)=-\ii\frac{1-\chi_0(\omega)}{\omega},\qquad \widehat w(0)=0 .\tag{20}
+\end{equation}
+The inverse kernel is real and odd. Indeed $w'=\check\chi_0-\delta_0$ because differentiation multiplies by $-\ii\omega$; integrate from either infinity with boundary value zero, using $\int\check\chi_0=1$. The result is bounded on either side of zero with a unit jump in magnitude there, and has tails $C e^{-c|t|^\nu}$, $\zeta<\nu<1$. Thus $D_s$ is Hermitian and the integral converges in norm in every finite volume.
+
+Locally one can enclose the band by a contour in the resolvent set. Integration of $(z-H)^{-1}/(2\pi\ii)$ gives the projection by diagonalization and differentiating the inverse gives its piecewise $C^1$ dependence. In an instantaneous energy basis, for $j$ inside and $m$ outside the band,
+\[
+ (-\ii D_s)_{mj}=-\frac{V_{mj}}{E_m-E_j}=(\dot P_s)_{mj},\qquad P_sD_sP_s=0.
+\]
+The first relation follows also by differentiating $[H,P_s]=0$, and the second uses the whole flat top. As $P_s^2=P_s$ forces both diagonal blocks of $\dot P_s$ to vanish, $\dot P_s=[-\ii D_s,P_s]$. The solution of $\dot U=-\ii D_sU$, $U(0)=\id$, obeys $U^*P_sU=P_0$, and a transported band vector has zero derivative component within the band. This is exact parallel transport, without choosing a differentiable instantaneous eigenbasis. A filter vanishing only at zero frequency would not in general impose the parallel condition in a split band.
+
+\subsection{Entropy differentiation at zero eigenvalues}
+For a pure transported vector, or a purification of $\bar\rho=P_s/g$ obtained by transporting the physical part of a fixed initial purification, write $\Omega=\sum C_{ij}(s)\ket i_A\ket j_{B'}$. In the purification $B'$ includes the reference. Then $\rho_A=C C^*$ (equal to $\bar\rho_A$ for the band purification). Let $L_A=-\log\rho_A$ on its positive support, extended by zero. The Hermitian dilation
+\[
+ M(s)=\begin{pmatrix}0&C(s)\\ C(s)^*&0\end{pmatrix},\qquad
+ \phi(x)=-x^2\log(x^2),\quad \phi(0)=0
+\]
+satisfies $S(\rho_A)=\Tr\phi(M)/2$ by the paired singular values. Since $\phi$ is $C^1$ with $\phi'(0)=0$, $(\Tr\phi(M))'=\Tr(\phi'(M)\dot M)$. To justify this at crossings, approximate $\phi'$ uniformly by polynomials on a common spectral interval and integrate them to approximate $\phi$. The trace formula for polynomials follows by cyclicity; the derivatives converge uniformly on compact smooth path pieces by the finite dimension and bounded $\dot M$. This requires no $C^2$ assumption. Evaluating the block trace gives $2\operatorname{Re}\Tr C^* L_A\dot C$ after using $\partial_s\Tr CC^*=0$; zero singular values make no contribution.
+
+In particular, with the inner product linear in its first entry as in \S1.1,
+\[
+ \frac{\dd S(\bar\rho_A)}{\dd s}=\ii\langle\Omega,[L_A,D_s]\Omega\rangle
+ =-\ii\,\Omega^*[L_A,D_s]\Omega .
+\]
+The second expression follows because the bracket is anti-Hermitian. This formula applies even at zero eigenvalues of $\bar\rho_A(s)$, and identically for an individual transported pure state with its own marginal. At a fixed $s$ the right side for the band depends only on $P_s/g$; we may choose any purification there without differentiating that choice. If a decomposition of $D_s$ has non-Hermitian terms $X$, replacing each by $(X+X^\dagger)/2$ preserves their sum $D_s$, does not enlarge support and does not increase norm. The derivative is linear in this Hermitian decomposition.
+
+\subsection{A small incremental entangling bound}
+We give the form of the \source{sie}{small incremental entangling estimate} required here, including ancillary spaces. A Hermitian generator $O$ supported on $S$ contributes at most $C\norm O |S|\log d$ to the absolute entropy rate, and zero if $S$ does not cross the cut. The latter follows by commutation on the complementary side and by $[\rho_A,L_A]=0$ on the $A$ side.
+
+Let $b$ be the part of the support outside $A$ with dimension $m\ge2$, and set $X=\rho_{Ab}$, $Y=\rho_A\otimes\id_b/m$. Positivity implies $0\le X\le m^2 Y$: for a vector with components $v_i$ on $A$, the quadratic form of $X$ is bounded by $(\sum_i\sqrt{v_i^*X_{ii}v_i})^2\le m\sum_i v_i^*\rho_A v_i$. In particular $X$ is supported on $\supp Y$. The absolute rate is bounded by $\norm O\norm{[X,\log Y]}_1$ using the trace norm. This follows by tracing out the unused ancilla; $\log Y$ differs from $\log\rho_A$ there only by a scalar on the support.
+
+Bin the positive spectrum of $Y$ into $(e^{-(j+1)l},e^{-jl}]$, $j\ge0$, $l=1+2\log m$, and write $x_j=\Tr X_{jj}$, $y_j=\Tr Y_{jj}$ in these blocks. Subtraction of the bin origins bounds the commutator block norm by $(|i-j|+2)l\norm{X_{ij}}_1$. Positivity gives $\norm{X_{ij}}_1\le\sqrt{x_i x_j}$ by factoring with $X^{1/2}$ and using Hilbert--Schmidt Cauchy--Schwarz. This suffices for $|i-j|\le1$. If $i\ge j+2$, the rank of block $j$ is at most $e^{(j+1)l}y_j$, and $\norm{X_{ij}}_{\HS}^2\le\norm{X_{ii}} x_j\le m^2 e^{-il}x_j$ by the same factorization. Hence
+\[
+ \norm{X_{ij}}_1\le m e^{-(i-j-1)l/2}\sqrt{x_j y_j}.
+\]
+Now $m e^{-l/2}\le1$ and $\sum_j\sqrt{x_j y_j}\le1$. Summing distances and taking adjoints for the other triangle bounds the trace norm by $Cl\le C\log m$. This proves the stated estimate since $m\le d^{|S|}$.
+
+\subsection{Summing the dyadic scales above three}
+Apply the two-range expansion of \S2.3 to $\tau_t^R(V_{\le R})-\tau_t^{R/2}(V_{\le R/2})$, truncating the derivative as well as the dynamics. Here $k=0$ gives exactly $\tau_t^r(V_{(R/2,R]})$: the root carries the mark. At positive finite order the mark is either the root or an inserted edge longer than $R/2$. A union bound over choices costs only $C_K$. The marked root displacement sum gives $C R^{-e_D}$ just like a marked insertion; unmarked root weights are summable including on-site terms. Initial and boundedly many small scales use the finite-range expansion directly.
+
+For fixed relative positions add the root anchor to the support. If the union crosses the cut, a point of the union is across the cut from the anchor. For each possible relative point the displacement count of \S1.1 bounds the number of translations by $C_K a(R+b)$: nonzero inner brackets link successive centers by an insertion of length at most $R$ and a ball overlap of length $O(b)$. The same assertion holds for regrouped supports, since a nonzero sum requires some nonzero constituent. Multiply by $C_K b^D$ choices of a point and by another $C_K b^D$ for the support size in the entropy estimate. For the remainder use $b'$ in place of $b$. The polynomial tail counting in \S2.3 absorbs these extra factors as well. By (6), for $T=1+|t|$ the cost $\sum_{S\ {\rm crossing}} |S|\norm{O_S}$ per dyadic difference is at most
+\begin{equation}
+ e^{C_K T^\zeta}\Bigl\{C_K a(1+\log(2R))^{C_K}
+ \bigl[R^{1+2D\beta-e_D}+R^{2D+1-\beta K e_D}\bigr]+C a R^{-2}\Bigr\} .\tag{21}
+\end{equation}
+Indeed $b=C_K n_0 r T$, $b'=C_K n_0RT$, so even $R+b$ is bounded by $R$ times a time and logarithm factor. Fixed powers of $T$ and $\log(2T)$ are absorbed into the common exponential. As in (7), this factor also multiplies the tail and is integrable against $e^{-c|t|^\nu}$ since $\zeta<\nu$. For $D=2$ choose $0<\beta<1$ with $4\beta<\alpha-3$, then $\beta K(\alpha-2)>5$. Both powers are strictly negative. This treats $3<\alpha\le4$ as well as all larger exponents.
+
+The crossing terms converge absolutely in operator norm, bounded by this cost. At fixed finite volume there are only finitely many nonzero range increments, and the remaining shell sums converge absolutely by the finite-range estimates. Noncrossing terms lie in the linear sum of the two one-sided algebras. Their \emph{entropy rate} vanishes; the operators themselves need not vanish. Summing (21), integrating against $|w(t)|$ in (20), and integrating the resulting bound $Ca$ over the smooth path pieces proves the first assertion of Theorem $\flow$.
+
+\lead{Why not shrink every ball?}A range-$r$ model consisting of a single $J_r Z_i Z_j$ bond of length $r$, $J_r=J(1+r)^{-\alpha}$, has $\norm{[\tau_t(X_i),X_j]}=2|\sin(2tJ_r)|$ for Pauli matrices. At a fixed nonzero small time this is of order $r^{-\alpha}$. Exponentially summable shells of radii $Cn r^\xi$ with $\xi<1$ about $i$ would force $O(e^{-c r^{1-\xi}})$ instead. It is the small number of centers, not uniform sublinear localization about one center, that gives (21).
+
+\section{A single bridge at dipolar decay}
+At $\alpha=3$ the first exponent of (21) is $4\beta>0$. A single long edge has no second displacement gain. We analyze its entropy rate in the state $\bar\rho=P/g$, with $g$ fixed. The argument has three steps: a common choice of low-variance basis, two bounds involving negative logarithms, and a separation of configurations by scale.
+
+\subsection{A basis with bounded fluctuations in a narrow band}
+Let $O_i,T_j$ be two arrays of Hermitian contractions, each supported within distance $l\ge1$ of its label, with at most one member per site per array. There is an orthonormal band basis $u_s$ such that, for every real combination $F$ of both arrays with combined coefficient $\ell^2$ norm at most one,
+\begin{equation}
+ \norm{(F-\av F_{u_s})u_s}\le C_g l^D .\tag{22}
+\end{equation}
+Here $s$ labels a basis vector locally, not a differentiable choice along the path.
+
+\begin{proof}
+The overlap graph has degree $O(l^D)$, so $\norm{[F,F']}\le C l^D$ by the row and column estimate. Likewise $\norm{[F,[H,F]]}\le C l^{2D}$. In detail, for a fixed inner letter the physical terms meeting its ball have total norm $O(l^D)$, and an outer label must meet that ball or a physical endpoint, at most $O(l^D)$ choices. For a fixed outer letter there are $O(l^D)$ inner balls meeting its ball, each charged $O(l^D)$. Otherwise a physical edge must touch both balls; sum its incident strength on the outer ball, then count inner balls containing its other endpoint. This gives the reverse sum and hence the Schur estimate.
+
+In an energy basis the band trace of the double commutator is $2\sum_{j\in P,m}(E_m-E_j)|F_{mj}|^2$. The terms with both indices in the band cancel in pairs. Therefore
+\[
+ 2\Delta\norm{(1-P)FP}_{\HS}^2\le\Tr P[F,[H,F]]P\le Cg l^{2D} .
+\]
+This cancellation generally fails for a single member of a split band. The compressed family $PFP/l^D$ has pairwise commutators bounded by $C_g$, since compressing a commutator adds two products of leakage blocks.
+
+On this $g$-dimensional space let $M$ be the supremum of spectral diameters. At $M\le1$ choose any basis. Otherwise select a member of diameter at least $M/2$ and split at a gap of size at least $M/(2g)$. In its eigenbasis divide the commutator entries by eigenvalue differences; every member has cross-block norm $\le C_g/M$. In a child, recomputed commutators have the previous bound plus two products of such cross blocks. Because $M>1$ at a split, the resulting constant depends only on $g$ after at most $g$ levels. For a leaf vector the centered norm within the final block is at most one, and the excursions into the sibling blocks along its path sum to $C_g$. Restore $l^D$ and the leakage out of $P$ to obtain (22).
+\end{proof}
+
+\subsection{Two logarithmic estimates}
+Let $\Omega$ be any pure state on $A\mid B'$, $L_A=-\log\rho_A$ on its positive support, and let $O,Y$ be self-adjoint on opposite sides. For $m\ge1$,
+\begin{equation}
+ |\av{[L_A,O]Y}_\Omega|\le m\norm O\norm{Y\Omega}+C e^{-m/4}\norm O\norm Y .\tag{23}
+\end{equation}
+In positive Schmidt coordinates the summands contain $\sqrt{p_i p_j}\log(p_j/p_i)O_{ij}Y_{ij}$. Where the absolute logarithm is at most $m$, bound the remaining absolute sum by Cauchy--Schwarz with weights $p_i$ on $O$ and $p_j$ on $Y$; the resulting norms are at most $\norm O$ and $\norm{Y\Omega}$. Elsewhere take $p_i\le p_j$, use $\sqrt{p_ip_j}=p_j e^{-|\log(p_i/p_j)|/2}$ and $x e^{-x/2}\le C e^{-x/4}$. Sum the absolute product of columns by Cauchy--Schwarz. Interchanging the indices treats $p_i>p_j$.
+
+If density matrices satisfy $\sigma\le g\rho$ and $L_\sigma,L_\rho$ are their negative logarithms on positive supports, then
+\begin{equation}
+ \norm{(L_\rho-L_\sigma)\sqrt\sigma}_{\HS}^2\le C(1+g) .\tag{24}
+\end{equation}
+Let $s_i,r_j$ be their positive eigenvalues in respective eigenbases $e_i,f_j$. The weights $s_i|e_i^* f_j|^2$ sum to one by support inclusion. The left side is the expectation of $\log^2(r_j/s_i)$. The ratio has expectation at most one; its inverse has expectation $\Tr\sigma^2\rho^{-1}\le g$, since $\rho^{-1/2}\sigma\rho^{-1/2}\le g\id$ implies $\sigma^{1/2}\rho^{-1}\sigma^{1/2}\le g\id$ by the equality of the two squared operator norms. Use $\log^2 x\le C(x+1/x)$. Thus for Hermitian $O$,
+\[
+ |\Tr\sigma[L_\rho,O]|\le C_g\sqrt{\Var_\sigma O},\qquad
+ \Var_\sigma O=\Tr\sigma(O-\Tr\sigma O)^2 .
+\]
+Indeed subtract $L_\sigma$ in the bracket by cyclicity, subtract the scalar mean from $O$, then apply Hilbert--Schmidt Cauchy--Schwarz to both terms. This step does not require commuting marginal states.
+
+\subsection{A grouped rate for one long edge}
+Consider $\sum_{ij}c_{ij} O_i T_j$, where the balls of $O_i$ are contained in $A$, those of $T_j$ in $B=A^c$, the centers are at distance at most $R$, and $c_{ij}$ are real with $|c_{ij}|\le R^{-3}$. Denote the numbers of nonzero entries of a row and column by $n_i,n'_j$. Use (22) for these two arrays and purify the band by
+\[
+ \Omega=g^{-1/2}\sum_{s=1}^g u_s\otimes\ket s_E,\qquad
+ T_j^E=\sum_{s=1}^g \av{T_j}_{u_s}\ket s\bra s_E .
+\]
+The cut is $A\mid BE$. We may change this basis for each grouped summand: we use only the derivative functional at a given path point. Put $Y_i=\sum_j c_{ij}(T_j-T_j^E)$. Orthogonality of the reference labels and (22) give
+\[
+ \norm{Y_i\Omega}\le C_g l^D R^{-3}\sqrt{n_i},\qquad \norm{Y_i}\le2R^{-3}n_i .
+\]
+Apply (23) by rows with $m=40\log(2R)$. For the subtracted reference terms instead use columns, writing $O'_j=\sum_i c_{ij}O_i$. In the reference diagonal entry $s$, $\sigma_s=\Tr_B\ket{u_s}\bra{u_s}\le g\bar\rho_A$. Consequently (24) followed by (22) yields
+\[
+ |\av{[L_A,O'_j]}_{u_s}|\le C_g\sqrt{\Var_{\sigma_s}O'_j}\le C_g l^D R^{-3}\sqrt{n'_j} .
+\]
+Multiply by the sector mean of $T_j$, of modulus at most one, and average over $s$. This term vanishes for $g=1$ but cannot be discarded in general. In particular replacing all reference operators by one global scalar mean would not justify the first bound.
+
+There are at most $CaR^3$ pairs by the displacement count of \S1.1. Every occupied row center is within $O(R)$ of a boundary edge, so there are at most $CaR^2$ occupied rows and as many columns. Thus $\sum_i\sqrt{n_i}+\sum_j\sqrt{n'_j}\le Ca R^{5/2}$ by Cauchy--Schwarz. Combining the estimates and $D=2$ bounds the absolute rate for this entire group by
+\begin{equation}
+ C_g a\left[l^2 R^{-1/2}\log(2R)+R^{-10}\right] .\tag{25}
+\end{equation}
+This is a bound on a linear entropy functional after grouping. It does not assert that the sum of the absolute bond norms gains $R^{-1/2}$.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=.93cm,y=.85cm]
+\fill[sea!5,rounded corners=3pt] (0,0) rectangle (7.24,4.55);
+\fill[rust!6,rounded corners=3pt] (7.24,0) rectangle (14.48,4.55);
+\draw[slate,dashed,thick] (7.24,0)--(7.24,4.55);
+\node[anchor=west,font=\sffamily\bfseries] at (.25,4.1) {$A$};
+\node[anchor=east,font=\sffamily\bfseries] at (14.23,4.1) {$B$};
+\draw[fill=sea!9,draw=sea,thick] (3.23,2.25) circle (1.66);
+\draw[fill=orange!9,draw=rust,thick] (11.25,2.25) circle (1.66);
+\foreach \x/\y in {2.47/2.9,3.23/2.25,3.89/1.66,2.1/2.18,10.58/2.88,11.25/2.25,12.02/1.7,12.28/2.43}{\draw[slate!65,fill=white,fill opacity=.75] (\x,\y) circle (.38);\fill[ink] (\x,\y) circle (1.95pt);}
+\draw[wire] (2.1,2.18)--(2.47,2.9)--(3.23,2.25)--(3.89,1.66);
+\draw[wire] (10.58,2.88)--(11.25,2.25)--(12.02,1.7)--(12.28,2.43);
+\draw[rust,line width=1.65pt] (3.23,2.25)--(11.25,2.25);
+\node[below] at (3.06,1.88) {$i$};\node[below] at (11.08,1.88) {$j$};
+\node[fill=white,rounded corners=1pt,inner sep=3pt] at (7.24,2.7) {$e_*=(i,j)$};
+\node[fill=white,inner sep=2pt] at (7.24,1.75) {$R/2<|i-j|\le R$};
+\node[sea] at (3.23,.29) {$O_i$ on $B_l(i)$};\node[rust] at (11.25,.29) {$T_j$ on $B_l(j)$};
+\node[fill=white,inner sep=2.5pt,font=\footnotesize\sffamily] at (7.24,4.06) {$H_{\le r}$ omits the bridge};
+\end{tikzpicture}
+\figcap{Fix the short displacements within each component. After removing the marked edge there are two clusters of centers. The small circles represent conditional-expectation shells, not a truncation of the state. Only the scalar coefficient retains the joint dependence on $i,j$.}
+\end{figure}
+
+\subsection{Accounting for every scale at the endpoint}
+Use the expansion of \S9.4 with
+\[
+ \lambda=1/1000,\qquad \beta=\lambda/32=1/32000,\qquad K=200000,\qquad
+ r=\lfloor R^\beta\rfloor,\qquad l=C_K R^\lambda .
+\]
+We explain the cutoff in time first. For $T=1+|t|>R^\beta$ use the finite-range decompositions at $R,R/2$ directly. At shell index $n$ the root displacement is at most $R$, each support contains $O((nRT)^D)$ sites, and crossing translations cost at most the same number times $Ca(R+nRT)$. The root weights are summable. After summing $e^{-n}$ times these powers the cost is $Ca(RT)^C$. There are only dyadic $R\le T^{1/\beta}$ here, so their total is at most $a$ times a fixed polynomial in $T$. The finitely many small scales below a constant depending on our parameters use the same argument. For all remaining scales $T\le R^\beta$ and $b=C_K n_0 rT\ll R^\lambda$ since $2\beta<\lambda$. In computing exponents below we leave powers of $T$ in the time prefactor; the substitution $T\le R^\beta$ is needed only for geometry.
+
+\lead{Remainders and large orders.}The large-index tails cost $Ca e^{C_K T^\zeta}R^{-2}$ as in (21), and the full-range remainder has exponent $5-\beta K$ because $e_D=1$. In a finite term with $k\ge6$ insertions, mark one root or insertion longer than $R/2$. At least $k-1$ insertions still give $r^{-1}$ each by (6). The finite-order exponent is therefore at most $4\beta-(k-1)\beta\le-\beta$. This gain uses the regrouped main term, not a count of individual small balls.
+
+\lead{Two appreciable displacements at low order.}For $0\le k\le5$, if another root or insertion has length greater than $R^\lambda$, its displacement sum gains $R^{-\lambda}$. This changes the exponent to $4\beta-\lambda$. When the mark is an insertion, it is possible that the root is shorter than $r$. In that event we still require an actual second long edge to apply this estimate. Otherwise we pass to the single-bridge argument.
+
+\lead{Geometry when one bridge remains.}Return to the ungrouped inner pieces with $n\le n_0$ at these low orders. Each leaf has already been expanded into single-site factors with separately averaged shells as in \S2.3. Form a graph on all endpoint occurrences, joining the two ends of each physical leaf and joining centers whose shell balls intersect. A nonzero nested bracket requires this graph to be connected: proceeding from the inside, a disjoint new leaf would commute and kill the word. There are at most $2(k+1)\le12$ centers, counting multiplicities. Delete the unique edge $e_*=(i,j)$ of length $>R/2$. All remaining links have length $\le C_K R^\lambda$, either by shell overlap or by the bound on other displacements. A path of at most eleven such links cannot connect $i$ to $j$ for sufficiently large $R$. Deleting one edge from a connected graph therefore leaves exactly two components. Each component, including its shells, fits in the $l$-ball about its own bridge endpoint by increasing $C_K$. These balls are disjoint.
+
+Choose the assignment to components and fix every other center's displacement relative to its bridge endpoint. There are at most $C_K R^{20\lambda}$ such patterns: at most ten extra two-dimensional centers, each with $O(R^{2\lambda})$ choices. Labels, occurrence order and finitely many graph choices contribute only constants. Break ties in assigning patterns by a fixed rule, and use zero coefficients for unrealizable translates. These choices prevent counting one tuple twice.
+
+\lead{Independence of the opposite endpoint.}Use fixed single-site matrix bases before evolving any leaf, putting all physical coefficients into the scalar weight. For fixed times, shell indices, pattern, channel and product order, a shell at a center $x$ is a difference of Haar conditional expectations of the evolution of a fixed basis matrix under the \emph{same} short Hamiltonian $H_{\le r}$. Here $r\ll R/2<|i-j|$, so $H_{\le r}$ excludes $h_{ij}$. Neither its definition nor the shell projection at $x$ is changed when the opposite bridge endpoint is varied. In particular the Haar-averaged leaf shell on the $i$ side is strictly independent of $j$ for fixed $i$ and offsets, and conversely, even for a non-translation-invariant Hamiltonian. This is independence of the endpoint \emph{label}; we do not claim that finite-range dynamics itself has strictly bounded support. It matters that the individual projections were made around each center, not around a union depending on both endpoints.
+
+Expand the nested brackets into ordered products. Short leaves lie on one side and the bridge factors separate, so factors on opposite balls can be collected without reordering within either ball. Each pattern gives a sum $\sum_{ij} c_{ij} O_i T_j$ with local contractions. Nonuniform couplings, position masks, choice of the mark and admissibility of a pattern all go into $c_{ij}$. Taking Hermitian parts and splitting factors into Hermitian real and imaginary parts gives real coefficients at bounded cost. Explicitly the bridge costs at most $8J R^{-3}$; the factors $8J$, $2$ from taking parts or shell differences, $2^k$ product orders and fixed basis factors such as $d^{2(k+1)}$ are absorbed into $C_K$. For example a unitary product basis has at most $(d^{2(k+1)})^2$ channel tuples; even this crude count is constant here. Extracting the summable shell weights (and at most $T^k$ for the time simplex) leaves $|c_{ij}|\le R^{-3}$. At order zero the argument applies to the root alone.
+
+\lead{Arbitrary cuts.}If either endpoint ball meets both sides, its center is within $O(l)$ of a boundary edge by connectedness. This gives $O(a l^2)$ choices and $O(R^2)$ choices at the other end. The ordinary rate estimate costs $Cl^2R^{-3}$ per pair. Including the patterns gives exponent $24\lambda-1$. If neither ball crosses, same-side terms give zero and opposite-side terms use (25), reversing the endpoint roles if necessary. The leading exponent including patterns is $22\lambda-1/2$ and the other is $20\lambda-10$.
+
+\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+\textbf{Contribution} & \textbf{Power of $R$ (upper bound)} & \textbf{Value}\\\midrule
+Full-radius remainder & $5-\beta K$ & $-5/4$\\
+At least six insertions & $4\beta-5\beta$ & $-1/32000$\\
+A second displacement above $R^\lambda$ & $4\beta-\lambda$ & $-7/8000$\\
+One bridge, a ball crossing & $24\lambda-1$ & $-122/125$\\
+One bridge, separated balls & $22\lambda-1/2$ & $-239/500$\\
+Large modular difference in (25) & $20\lambda-10$ & $-499/50$\\
+Large shell indices & $-2$ & $-2$\\
+\bottomrule
+\end{tabularx}
+
+\lead{Completion of the path argument.}All powers are strictly negative, so the dyadic sums converge even with the fixed logarithmic powers of (21). The time bound is $C_g a e^{C_K T^\zeta}$ after absorbing fixed polynomials. For a fixed box the range differences stop at its diameter, the shell expansions converge absolutely in norm, and (20) is integrable. Thus one may apply the finite-volume entropy derivative to the grouped expansion. The uniform estimate at the endpoint concerns the sum of absolute \emph{grouped rates}. No uniform absolute bond-norm area estimate is implied. Integrating first against $|w(t)|$ and then along the path proves the second difference bound of Theorem $\flow$.
+
+For any orthonormal band basis let $\sigma_j$ be its $A$ marginals. Then
+\[
+ \frac1g\sum_j S(\sigma_j)\le S(\bar\rho_A)\le\frac1g\sum_j S(\sigma_j)+\log g .
+\]
+The difference is the mean of $\Tr\sigma_j(\log\sigma_j-\log\bar\rho_A)$, nonnegative by the argument in \S6.2 and at most $\log g$ since $\sigma_j\le g\bar\rho_A$ and the logarithm preserves order (regularize at zero). The initial upper bound is consequently $Ca+\log g$. At the endpoint include any desired pure band vector in a basis; its entropy is at most $gS(\bar\rho_A(1))$. As $a\ge1$ this proves the all-vector area-law implication for fixed $g$, not a difference estimate for each transported vector.
+
+\subsection{What dipolar decay does and does not assume}
+No angular hypothesis was made. The factor $1-3\cos^2\theta$ has mean zero on the three-dimensional unit sphere, but has mean $-1/2$ for an in-plane axis and a planar circle, and mean one for a perpendicular axis. Even a planar zero-mean kernel such as $(x^2-y^2)/(x^2+y^2)$ is at least $3/5$ when $|x|\ge2|y|$. Two sufficiently small squares of side $cR$ separated along that axis by $R$ have $\asymp R^4$ such pairs. Coherent $Z_iZ_j$ signs give norm of order $R$ after the $R^{-3}$ weight. Taking absolute values cannot use an angular cancellation.
+
+A separate, stronger hypothesis would be fixed-size neutral cells with an exactly invariant subspace on which each cell channel sums to zero as an operator. For a smooth degree-$-3$ kernel one could then subtract both cell means and use $K(z+u-v)-K(z+u)-K(z-v)+K(z)$. Integrating the mixed derivative over the two shifts gives $O(R^{-5})$ by the Hessian bound, not a universal sixth power. Neutrality only in expectation does not license this substitution.
+
+\clearpage\renewcommand{\running}{Scope and references}
+\hypertarget{limits}{}\section{Scope and open problems}
+\lead{A gap at the endpoint is not a path.}For general two-dimensional systems with $\alpha>2$, a ground-state area law from just a uniform endpoint gap remains outside these arguments. Even in the path setting we have not covered $2<\alpha<3$. Interpolating by range truncation is not automatically safe: the operator norm of a discarded extensive tail is not controlled by its incident norm. Neither positivity in Part II nor the spectral generator in Part III proves that a proposed path stays gapped.
+
+\lead{A band average is not an individual entropy difference.}At the dipolar exponent the trace over the band cancels internal transitions, and the purifying reference carries the means in the low-variance basis. Neither step has a corresponding cancellation for a prescribed transported vector in a split band. A pure-state difference bound in that setting is a separate question.
+
+\lead{Degeneracy in the rough chain.}At $1<\alpha\le3/2$ the nuclear-norm shell argument loses its strict margin for arbitrary signs. In (10) the full lowering filter on a centered factor acting on a degenerate eigenvector can leave a ground-space component. One would need control of that component and of the mixed quadratic moments without the simple-eigenvector substitution in (8). The argument for (26) alone does not supply either. We also make no optimality claim for the stretched exponents or for the powers of $g_0$.
+
+A rank restriction is essential to a uniform statement for all pure ground vectors. For example take a qutrit at every site, $n_i=\ket2\bra2_i$, and $H=\sum_i n_i+\sum_{i<j}J_{ij}n_i n_j$ with $0\le J_{ij}\le J f(i-j)$. The gap is exactly one: a single excitation costs one and every other nonzero energy is at least one. The zero space contains the entire qubit tensor product on levels zero and one. Pairing opposite halves into Bell states gives entropy proportional to volume, even across a flat cut.
+
+\lead{Existence versus computation.}The estimates use very large fixed orders, notably $K=200000$ at the dipolar endpoint and the support allowance $k_0=100$ in the fluctuation argument. The constants are not effective numerical estimates of scales accessible in a finite simulation. The construction uses actual ground-state means, compressed low energies and existence of favorable subspaces. It is not a blind MPS algorithm for Theorem E or Theorem $\flow$. In particular a Schmidt-tail estimate is not an algorithm for finding the Schmidt basis.
+
+\subsection{Finite checks and their logical role}
+The accompanying standard-library program tests finite algebra and explicit examples independently of the text. For instance, for $H=n_1+n_2-v X_1X_2$, $n=\ket1\bra1$, the even block is $\left(\begin{smallmatrix}0&-v\\-v&2\end{smallmatrix}\right)$ and the odd energies are $1\pm v$. The weight of $\ket{11}$ in the lowest eigenvector is $p=(1-1/\sqrt{1+v^2})/2$. A block lowering factor $\ket0\bra1$ has squared leakage $p$, whereas the full filtered $X_1$ kills the ground vector. At $v=0.16$ the program compares the spectral multiplier with a divided-difference reconstruction, the cost $up+v^2/u$ with the positive square, and the two-copy partial swap with $(1-p)^2+p^2$. These equalities exercise the distinction between (10) and (11). The finite transition used for this dimer is not a test of Gevrey asymptotics.
+
+The program also tests the signed exponents of the dyadic sums, products with noncommuting factors, a reference contribution to the entropy rate with noncommuting marginals, and the balanced coefficient formula. Some examples deliberately stress bounds weaker than the ones proved here. No finite run verifies the arbitrary-order induction, enumerates the full expansion at the endpoint order, establishes a uniform gap or certifies a theorem or a priority claim.
+
+\clearpage\hypertarget{sources}{}\section*{References}
+\noindent The \hyperlink{setting}{opening comparison} distinguishes propagation bounds from preparation protocols and area laws. The last two entries are cited by archive identifier for comparison only.\par
+\medskip
+\entry{mkn}{[1]} T. Matsuta, T. Koma and S. Nakamura, Improving the Lieb--Robinson bound for long-range interactions, \emph{Annales Henri Poincar\'e} \textbf{18}, 519 (2017).
+
+\entry{gong}{[2]} Z.-X. Gong, M. Foss-Feig, F. G. S. L. Brand\~ao and A. V. Gorshkov, Entanglement area laws for long-range interacting systems, \emph{Physical Review Letters} \textbf{119}, 050501 (2017). arXiv:1702.05368.
+
+\entry{chen}{[3]} C.-F. Chen and A. Lucas, Finite speed of quantum scrambling with long range interactions, \emph{Physical Review Letters} \textbf{123}, 250605 (2019).
+
+\entry{else}{[4]} D. V. Else, F. Machado, C. Nayak and N. Y. Yao, An improved Lieb--Robinson bound for many-body Hamiltonians with power-law interactions, \emph{Physical Review A} \textbf{101}, 022333 (2020). arXiv:1809.06369.
+
+\entry{ksx}{[5]} T. Kuwahara and K. Saito, Strictly linear light cones in long-range interacting systems of arbitrary dimensions, \emph{Physical Review X} \textbf{10}, 031010 (2020).
+
+\entry{ksn}{[6]} T. Kuwahara and K. Saito, Area law of noncritical ground states in 1D long-range interacting systems, \emph{Nature Communications} \textbf{11}, 4478 (2020). arXiv:1908.11547.
+
+\entry{ksb}{[7]} T. Kuwahara and K. Saito, Lieb--Robinson bound and almost-linear light cone in interacting boson systems, \emph{Physical Review Letters} \textbf{127}, 070403 (2021).
+
+\entry{tran}{[8]} M. C. Tran, A. Y. Guo, A. Deshpande, A. Lucas and A. V. Gorshkov, Optimal state transfer and entanglement generation in power-law interacting systems, \emph{Physical Review X} \textbf{11}, 031016 (2021). arXiv:2010.02930.
+
+\entry{sie}{[9]} K. Van Acoleyen, M. Mari\"en and F. Verstraete, Entanglement rates and area laws, \emph{Physical Review Letters} \textbf{111}, 170501 (2013).
+
+\entry{liu}{[10]} Liu, Yi, Zhou and Zou, \emph{Phys. Rev. B} \textbf{112}, 214408 (2025). arXiv:2405.14929.
+
+\entry{kim}{[11]} Donghoon Kim and Tomotaka Kuwahara, Collectivity limits quantum entanglement, arXiv:2609.36113.
+\end{document}
