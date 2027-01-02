@@ -1,0 +1,1193 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[width=160mm,top=25mm,bottom=25mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\definecolor{ink}{HTML}{173550}
+\definecolor{sea}{HTML}{006D69}
+\definecolor{rust}{HTML}{A1481F}
+\definecolor{slate}{HTML}{455873}
+\definecolor{mist}{HTML}{F0F5F8}
+\usepackage[colorlinks,hypertexnames=false,linkcolor=ink,citecolor=sea,urlcolor=sea,bookmarksnumbered=true,
+  pdftitle={Full mixing and quantum lifetime in perturbed three-dimensional memories},
+  pdfsubject={Thermal dynamics of fractal and gauge codes}]{hyperref}
+\captionsetup{font=small,labelfont={bf,color=ink},labelsep=period,skip=6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Full mixing and quantum lifetime}
+\fancyhead[R]{\small\sffamily\color{slate}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{1.5pt plus .4pt minus .3pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\intextsep}{13pt plus 2pt minus 2pt}
+\raggedbottom
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem*{theoremH}{Theorem H (tetrahedral columns)}
+\newtheorem*{theoremX}{Theorem X (X-cube)}
+\newtheorem*{theoremG}{Theorem G (gauge centers)}
+\newtheorem*{theoremD}{Theorem D (diagonal-character obstruction)}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\tm}{t_{\mathrm{mix}}(1/4)}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tmax}{\sigma_{\max}}
+\newcommand{\nr}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\gcode}{\F^4}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Full mixing and quantum lifetime in perturbed\\[3pt] three-dimensional memories\par}
+\vspace{6pt}
+{\large\itshape Fractal constraints, closed defect networks and thermal dynamics\par}
+\end{center}
+\smallskip
+\begin{abstract}
+\noindent How long can a system retain a classical distinction after it has lost every recoverable qubit? We compare these times for two Gaussian quantum Gibbs samplers, including their exact frequency limits. At each fixed positive temperature, Haah's cubic code and the X-cube model mix in polynomial time for all sufficiently large integer side lengths under arbitrary sufficiently weak finite-range Hermitian perturbations. For Haah's code the proof acts on physical errors: two separated ranges of dyadic scales make affine syndrome constraints locally invisible without discarding their kernels. For the three-dimensional toric code and a Type-IV twisted gauge model, every encoding has polynomial quantum lifetime, but at low temperature full mixing takes at least $e^{cL}$ for widths down to $e^{-c_*L}$. The slow observable is a repaired winding sign. A separate entropy-driven example costs $e^{cL^2}$. For the intrinsic dihedral gauge model we prove an obstruction to a specified diagonal comparison, not a lower bound on the lifetime under the full bath.
+\end{abstract}
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily,inner sep=1pt]
+\fill[ink] (0,0) rectangle (15.55,.78);
+\foreach \x/\lab in {1.94/{Center},5.82/{High $T$: $t_{\rm mix}$},9.70/{Low $T$: $t_{\rm mix}$},13.60/{All fixed $T$: $T_\eta$}}
+  \node[text=white,font=\small\sffamily\bfseries] at (\x,.39) {\lab};
+\foreach \i/\lab in {1/{Haah cubic},2/{X-cube},3/{3D toric},4/{Type-IV $\mathbb F_2^4$},5/{Intrinsic $D_4$}}{
+  \pgfmathsetmacro{\yc}{.365-.73*\i}
+  \fill[mist] (0,\yc-.345) rectangle (3.86,\yc+.345);
+  \node[anchor=west,text=ink] at (.20,\yc) {\lab};
+  \foreach \j in {1,2,3}{
+    \pgfmathsetmacro{\xc}{1.94+3.885*\j}
+    \ifnum\i=5\relax\ifnum\j>1\relax\def\kind{2}\else\def\kind{0}\fi
+    \else\ifnum\i>2\relax\ifnum\j=2\relax\def\kind{1}\else\def\kind{0}\fi\else\def\kind{0}\fi\fi
+    \ifcase\kind
+      \fill[sea!9] (\xc-1.918,\yc-.345) rectangle (\xc+1.918,\yc+.345);
+      \node[text=sea] at (\xc,\yc) {$\le L^{O(1)}$};
+    \or
+      \fill[rust!11] (\xc-1.918,\yc-.345) rectangle (\xc+1.918,\yc+.345);
+      \node[text=rust] at (\xc,\yc) {$\ge e^{cL}\;{}^{\ast}$};
+    \else
+      \fill[slate!8] (\xc-1.918,\yc-.345) rectangle (\xc+1.918,\yc+.345);
+      \ifnum\j=3\relax
+        \node[text=slate] at (\xc,\yc) {open at low $T$};
+      \else
+        \node[text=slate] at (\xc,\yc) {open};
+      \fi
+    \fi
+  }
+}
+\draw[ink,thin] (0,-3.69)--(15.55,-3.69);
+\end{tikzpicture}
+\caption{Bounds as $L$ grows, not conjectured phase boundaries. The first two rows hold also at every intermediate fixed temperature. The star requires $\sigma\ge e^{-c_*L}$ for general perturbations; for orbit-preserving perturbations it includes zero width. Upper bounds include both exact limits. For $D_4$ the low-temperature exponential bound concerns a comparison constant only.}
+\label{fig:regimes}
+\end{figure}
+\section{Results and setting}\label{sec:results}
+A bit that changes only when a long defect network forms can delay equilibration without protecting a qubit. To prove this distinction for a noncommuting Hamiltonian one must do two different things. One must bound the time to destroy entanglement even for the best encoding, and also exhibit an observable that scarcely moves under the actual filtered jumps. A path through the excitations of the unperturbed Hamiltonian does neither by itself.
+
+\subsection{Quantifiers and observables}
+Let $\Lambda=(\Z/L\Z)^3$, $N=L^3$, with fixed site dimension $d$. We group the positive outgoing edges and any fixed number of auxiliary degrees of freedom at a site. The centers $H_c$ are sums of translates by one lattice spacing, with no growing or enlarged unit cell. For a fixed interaction range let
+\[
+ H=H_c+V=\sum_Z h_Z,\qquad
+ J=\sup_x\sum_{Z\ni x}\nr{h_Z},\qquad
+ \eps=\sup_x\sum_{Z\ni x}\nr{V_Z} .
+\]
+Combine terms on identical supports; scalar energy shifts can be dropped. The norms here are operator norms. A density $v$ on a fixed box $D$ gives $\eps\le |D|\nr v$ when summed over translates. An open ball $\eps<\eps_0$ therefore contains a genuine translation-invariant (TI) ball and also permits inhomogeneity, arbitrary periods and all noncommuting Hermitian directions. We take $0<\beta=1/T<\infty$, $0<\sigma\le\tmax<\infty$ and specify when $\sigma=0$ is included. Constants, the lower size threshold and polynomial degrees may depend on fixed local data, $\beta,\tmax$ and, in lifetime bounds, $\eta$, but not on $L$, the allowed width or the perturbation in the stated ball. In particular the radius is chosen \emph{after} the temperature. All logarithms are natural unless marked otherwise.
+
+Write $\rho=e^{-\beta H}/Z_H$, $Z_H=\Tr e^{-\beta H}$, and $\Phi_s=e^{s\LL}$ for the Heisenberg semigroup of Section~\ref{sec:baths}. We use the complete matrix-unit coupling table $S=|a\rangle\langle b|_x$ at every site, in fixed rate units. Unitary mixing of the list at a site does not change the generator. Full mixing means
+\[
+ \tm=\inf\big\{s:\sup_{\xi}\tfrac12\nr{\Phi_{s*}(\xi)-\rho}_1\le\tfrac14\big\}.
+\]
+For the second test attach a stationary reference qubit $R$. Write $\Gamma=\rho\otimes I_R/2$ and suppress $\otimes\id_R$ on dynamics. Let $F_{\rm rec}(\xi)$ be the supremum of the overlap with a fixed Bell vector after applying any completely positive trace-preserving decoder from the system to a qubit. There is no noiseless quantum side channel. For $0<\eta<1/2$, $T_\eta$ is the supremum of times for which an encoding of half a Bell pair still has $F_{\rm rec}>1/2+\eta$. Later noise can be included in a decoder, so this test is monotone. Our upper bounds in fact allow \emph{every} initial system--reference state. Put
+\[
+ C_N=\log 2+N(\log d+2\beta J),\qquad \Gamma\ge e^{-C_N}I.
+\]
+The latter follows from $\nr H\le JN$. We use $\nr F_\Gamma^2=\Tr\Gamma F^\dagger F$, with the analogous system norm $\nr{\cdot}_\rho$, and $\nr{\cdot}_2$ for the unweighted Hilbert--Schmidt norm. Let $\E_\rho F=I\otimes\Tr_{\rm sys}[(\rho\otimes I_R)F]$ be the system Gibbs expectation with the system identity restored. Define the bare gradient $\PP(F)=\sum_S\nr{[S,F]}_\Gamma^2$.
+
+\subsection{Main statements}
+A Pauli check family is \emph{locally generated} here if any Pauli in a ball of radius $r<cL$ commuting with all checks is, up to phase, generated by checks within radius $C(r+1)$ about that ball's center. Syndromes record violated checks. A CSS center uses commuting products of $X$'s and products of $Z$'s with a common positive eigenspace. Its physical error coordinates are the separate $X$ and $Z$ bits of a Pauli modulo phase. Each syndrome species has one binary output per cell.
+
+\begin{theoremH}
+Consider a three-dimensional TI CSS center with finitely many check species, positive single-check penalties and local generation. For each species suppose there is a distinct physical bit per cell affecting only that species, with translation column, up to an overall translation,
+\begin{equation*}
+ f_i=1+X^{u_1}+X^{u_2}+X^{u_3},\qquad |\det(u_1,u_2,u_3)|=1 .\tag{50}\label{eq:tetra}
+\end{equation*}
+Here $X^u$ denotes translation, not a Pauli matrix. There is no restriction of this kind on other columns. For every fixed $\beta$ there are $\eps_0>0$ and $p<\infty$ such that, throughout the ball and for every sufficiently large integer $L$,
+\begin{equation*}
+ \nr{F-\E_\rho F}_\Gamma^2\le C L^p\PP(F) \qquad\text{for every }F .\tag{28}\label{eq:full}
+\end{equation*}
+Thus $\tm$ and $T_\eta$ are at most polynomial for both Gaussian baths \eqref{eq:first}, \eqref{eq:second} and their exact endpoints. In particular this holds for Haah's two-polynomial cubic code, without an arithmetic restriction on $L$.
+\end{theoremH}
+
+\begin{theoremX}
+The same conclusions, including \eqref{eq:full}, hold for the X-cube edge model with positive cross and cube penalties defined in Section~\ref{sec:xcube}. No tetrahedral-column hypothesis is imposed on this model.
+\end{theoremX}
+
+\begin{theoremG}
+For the three-dimensional toric code and the Type-IV twisted $\gcode$ gauge center of Section~\ref{sec:gauge}, fix positive check penalties. At each fixed $\beta$ there is an open ball on which $T_\eta\le L^{O(1)}$ for both baths at all widths including zero. At sufficiently high temperature $\tm\le L^{O(1)}$ on such a ball throughout the same width range. At sufficiently low temperature, for each fixed $\beta\ge\beta_*$ there are $\eps_*,c_*,c'>0$ such that for every $\eps<\eps_*$,
+\[
+ e^{-c_*L}\le\sigma\le\tmax\quad\Longrightarrow\quad \tm\ge e^{c'L}.
+\]
+The lifetime upper bound holds on this same ball. If the perturbation preserves every curvature and winding orbit projection, the lower bound extends to all narrower widths and both exact endpoints.
+\end{theoremG}
+
+The two regimes do not assert a unique transition. A separate TI example, obtained by tuning a three-state label at the specified temperature, has $\tm\ge e^{cL^2}$ but $T_\eta\le L^{O(1)}$ (Section~\ref{sec:flags}). We do not claim open coexistence in that example.
+
+\begin{theoremD}
+For the intrinsic three-dimensional gauge model with the order-eight dihedral group $D_4$, there are $176$ ordered commuting triples and $92$ simultaneous-conjugacy orbits. The central surface-character barrier is $\Theta(L)$. At sufficiently low temperature every comparison of the form in Section~\ref{sec:dihedral} using only polynomially many bounded local steps diagonal after central Fourier transformation has $B_{\rm diag}\ge e^{cL}$. This is not a bound against matrix Wilson lines or the full bath.
+\end{theoremD}
+
+For the concrete commuting centers we verify a local topological order property: operators in balls of diameter $<cL$ compress to scalars on the degenerate ground space, with the same compression on imposing only the ground conditions in a sufficiently buffered contractible box. We call this property LTQO. The results do not assert exact degeneracy of a perturbed Hamiltonian. The lifetime bounds apply to any low-energy code that exists, because they do not restrict the encoding.
+
+\subsection{Context and proof strategy}
+We use the measured-frequency construction of Chen, Kastoryano and Gily\'en~\cite{ckg} and a distinct amplitude-first filter. The entropy argument is related to the integral-representation approach of Frenkel~\cite{frenkel}; we derive the needed variational formula with its specific adjoint order below. Quantum Dobrushin--Shlosman conditions provide broader context for the high-temperature question~\cite{rouze}.
+
+Stengele, Caha, Capel and Warzel~\cite{stengele} study rapid thermalization of the unperturbed Haah code. Our question is stability of a polynomial full-mixing bound for the \emph{perturbed} Hamiltonian in both the Gibbs state and the frequency filters. We claim no faster rate. The local-redundancy necessity question for unperturbed stabilizers~\cite{yin} is distinct from proving these sufficient conditions. The recursive, non-TI construction of Balasubramanian, Davydova and Lin~\cite{balasu} and the perturbative stability questions studied by Hayden~\cite{hayden} motivate distinguishing the geometry of the center from the allowed perturbations. The energy-barrier lifetime bound $\log T\le C L^{D-2}$ in the Gibbs-preserving Markovian setting studied by Douglas and Mghirbi~\cite{douglas} concerns quantum storage, not a lower bound on worst-case equilibration. In Theorem G it is the latter that is exponentially large, while the former admits a polynomial upper bound. None of these comparisons is used as a proof input.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Argument & Main ingredients & Page\\\midrule
+Dynamics to static estimates & Resolvents, imaginary time, filters & \pageref{sec:baths}\\
+Relative Gibbs weights & Twisted projections and overlapping checks & \pageref{sec:pinch}\\
+Full variance for fractal codes & Physical errors, affine constraints, recursion & \pageref{sec:pauli}\\
+Planar constraints & X-cube reservoirs and sparse lifts & \pageref{sec:xcube}\\
+Quantum lifetime & Twisted vertices and endpoint paths & \pageref{sec:gauge}\\
+Slow full mixing & Orbit traces and repaired signs & \pageref{sec:slow}\\
+Limits of comparison & Dihedral characters and entropy labels & \pageref{sec:dihedral}\\
+Filter appendices & Width criterion, radius, rational certificate & \pageref{sec:filter}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The key choice in both comparisons is what to sum over. For a fractal code, passing directly to syndrome probabilities loses the logical fibers. We retain physical inputs while removing constraints on their outputs. For the twisted center, replacing a quantum block by a scalar would discard its multiplicities. We keep the matrix weight for the lifetime bound and take a separate orbit trace for the slow observable. Equation tags are grouped by argument rather than page order.
+
+\section{From the bath to static gradients}\label{sec:baths}
+\subsection{Two Gaussian orderings and their limits}
+Set $\tau_t X=e^{\ii tH}Xe^{-\ii tH}$ and $\ad_H X=[H,X]$. With $P_E$ the energy projections, write $S_\omega=\sum_{E'-E=\omega}P_{E'}SP_E$, so positive frequencies raise the energy. Define
+\[
+ f(w)=\frac{2}{1+e^{\beta w/2}},\qquad A_S=f(\ad_H)S,\qquad
+ k_\sigma(t)=(2/\pi)^{1/4}\sqrt\sigma\,e^{-\sigma^2 t^2},\qquad \dd\mu=|k_\sigma|^2\dd t .
+\]
+The first bath and the drift convention for both are
+\begin{equation*}
+\begin{aligned}
+ \JJ(X)&=\sum_S\int(\tau_t A_S)X(\tau_t A_S)^\dagger\,\dd\mu(t),\\
+ R_0&=\JJ^*(I),\qquad C=-\tfrac12 f(\ad_H)R_0,\\
+ \LL_*X&=-\ii[H,X]+\JJ(X)+CX+XC^\dagger .
+\end{aligned}\tag{1}\label{eq:first}
+\end{equation*}
+The unitary Fourier transform with kernel $e^{-\ii yt}/\sqrt{2\pi}$ gives the normalized Gaussian
+\[
+ g_\sigma(y)=\widehat k_\sigma(y)=(2\pi\sigma^2)^{-1/4}e^{-y^2/(4\sigma^2)} .
+\]
+By Plancherel the gain in \eqref{eq:first} can equally be written with jumps $\sum_\omega f(\omega)g_\sigma(y-\omega)S_\omega$ integrated against $\dd y$. The window Gram factor is $G_{\omega\nu}=e^{-(\omega-\nu)^2/(8\sigma^2)}$. The second bath instead uses the measured frequency to set the rate:
+\begin{equation*}
+\begin{aligned}
+ B_{S,y}&=\sqrt{p_\sigma(y)}\sum_\omega g_\sigma(y-\omega)S_\omega,
+ & p_\sigma(y)&=e^{-\beta(y+\beta\sigma^2/2)_+},\\
+ \JJ_G(X)&=\sum_S\int B_{S,y}XB_{S,y}^\dagger\,\dd y .
+\end{aligned}\tag{3G}\label{eq:second}
+\end{equation*}
+Recompute $R_0,C$ from $\JJ_G$. This is the shifted-Metropolis Gaussian prescription of~\cite{ckg} in our sign, variance and time units, with the physical Hamiltonian commutator included. The order of modulation and frequency smearing in \eqref{eq:first} differs.
+
+We use $C$ for the drift in generator identities and for a generic finite constant in estimates. Since $f(w)+f(-w)=2$, we have $C+C^\dagger=-R_0$. Thus the generators have Lindblad form, with the skew part of $C$ giving the coherent correction. In finite dimension complete positivity also follows by expanding the gain between no-jump evolutions $X\mapsto e^{s(C-\ii H)}Xe^{s(C-\ii H)^\dagger}$; the trace derivative vanishes. The relations
+\[
+ e^{\beta w/2} f(w)=f(-w),\qquad
+ e^{\beta\omega/2}\sqrt{p_\sigma(y)}g_\sigma(y-\omega)
+ =\sqrt{p_\sigma(-y-\beta\sigma^2)}g_\sigma(-y-\beta\sigma^2+\omega)
+\]
+pair the jumps as $A\sqrt\rho=\sqrt\rho\,A_{\rm pair}^\dagger$ by using $S^\dagger$ and, in the readout representation, reflecting $y$ about $0$ or $-\beta\sigma^2/2$, respectively. Further, $C\sqrt\rho=\sqrt\rho C^\dagger$. Consequently the part without the physical commutator intertwines its adjoint by $X\mapsto\sqrt\rho X\sqrt\rho$ (KMS symmetry),
+\[
+ \JJ(\rho)=\sqrt\rho R_0\sqrt\rho,\qquad \LL_*\rho=0,
+\]
+where $\JJ$ now stands for the appropriate gain. At fixed volume, distinct frequencies become orthogonal as $\sigma\downarrow0$; the diagonal readout integrals converge by Gaussian concentration. The exact limits use $S_\omega$ with rates $f(\omega)^2$ or $e^{-\beta\omega_+}$ and no extra Lamb shift. Indeed $R_0$ then commutes with $H$.
+
+\key{A stationarity warning.} A lower bound on frequency rates alone does not imply Gibbs pairing. Take $H=\operatorname{diag}(0,1)$, $\beta=\log4$ and all four matrix units at unit rate. The dissipator is $X\mapsto\Tr(X)I-2X$. The state $\xi=I/2$ is fixed, whereas $\rho=\operatorname{diag}(4,1)/5$ is not. For $Y=\sqrt\xi\rho^{-1/2}=\sqrt{5/8}\operatorname{diag}(1,2)$, the sum $\sum_S\nr{[S,Y]}_\rho^2=5/8$ cannot be bounded by the zero entropy drop at $\xi$. Throughout, Gibbs stationarity is a separate input. Upper comparisons transfer to a stationary bath whose jump form dominates a fixed positive multiple of the form used; for a secular bath, a uniform multiple of the Metropolis rates suffices since $f(w)^2\le4e^{-\beta w_+}$. For a fixed TI commuting center, local transitions have a fixed finite frequency list. Distinct Gaussian translates are independent (remove the common Gaussian to obtain distinct exponentials); the positive readout Gram matrix has a positive minimum eigenvalue on the compact width interval including the limit. One could then subtract a small paired secular dissipator with zero Lamb shift, leaving the physical commutator in the remainder. There need be no such finite list under perturbation.
+
+\subsection{A left--right resolvent test for quantum lifetime}
+Include rates and integrations in the notation $\sum_A$, and set $\EE(F)=\sum_A\nr{[A,F]}_\Gamma^2$. For the state $\xi_s=\Phi_{s*}\xi_0$ and $u>0$ let $X_{s,u}$ solve
+\[
+ \Gamma X+uX\xi_s=\xi_s .
+\]
+\begin{proposition}\label{prop:row}
+For a full-rank trajectory, the relative entropy $D(\xi\Vert\Gamma)=\Tr\xi(\log\xi-\log\Gamma)$ satisfies
+\begin{equation*}
+ -\partial_s D(\xi_s\Vert\Gamma)\ \ge\ \int_0^\infty \EE(X_{s,u}^\dagger)\,\dd u .\tag{8}\label{eq:entropy}
+\end{equation*}
+Call a linear space $\MM$ of matrices \emph{admissible} if $YY^\dagger$ is separable across system and reference for every $Y\in\MM$ (no normalization required). If a fixed probability family of such spaces satisfies
+\begin{equation*}
+ \int\dist_2(F\sqrt\Gamma,\MM_t)^2\,\dd\nu(t)\le B\EE(F)\qquad\text{for all }F,\tag{9}\label{eq:row}
+\end{equation*}
+then $T_\eta\le C_\eta B C_N(C_N+1)$, without a rank restriction on the initial state.
+\end{proposition}
+\begin{proof}
+For $\xi=\xi_s$, maximize over complex $X$ the real quadratic functional
+\[
+ 2\Re\Tr \xi X-u\Tr\xi X^\dagger X-\Tr\Gamma XX^\dagger .
+\]
+Differentiation gives the stated equation, with unique solution because $\Gamma>0$. Write $\xi=\sum_i p_iP_i$ and $\Gamma=\sum_j q_jQ_j$. The optimizer and its value are
+\[
+ X_{s,u}=\sum_{j,i}\frac{p_iQ_jP_i}{q_j+up_i},\qquad
+ M_s(u)=\sum_{i,j}\frac{p_i^2\Tr(P_iQ_j)}{q_j+up_i} .
+\]
+Termwise integration of $M_s(u)-(1+u)^{-1}$ gives $D(\xi_s\Vert\Gamma)$: subtract $p_i/(1+u)$ in each summand before the trace factor. This direct variational argument fixes the multiplication sides without identifying this kernel with any other entropy representation.
+
+Test at time $s$ with $\Phi_h(X_{s+h,u})$. For $X=X_{s+h,u}$ the difference $M_s-M_{s+h}$ is at least the sum of the two Schwarz defects
+\begin{align*}
+ &u\Tr\xi_s\big(\Phi_h(X^\dagger X)-\Phi_h(X)^\dagger\Phi_h(X)\big)\\
+ &\hspace{12mm}+\Tr\Gamma\big(\Phi_h(XX^\dagger)-\Phi_h(X)\Phi_h(X)^\dagger\big).
+\end{align*}
+Both are nonnegative by unital complete positivity (apply the map to the positive two-by-two block formed from $I,X$). Dividing by $h$ and sending $h\downarrow0$ in the second gives $\EE(X_{s,u}^\dagger)$: the product defect of $\LL$ at $Y^\dagger Y$ is $\sum_A[A,Y]^\dagger[A,Y]$, and the optimizer is continuous. Fatou's lemma in $u$ proves \eqref{eq:entropy}. Integration in $s$ gives a total budget at most $C_N$ by the lower eigenvalue bound and nonnegativity of relative entropy. The latter also follows here from $M_s(u)\ge(1+u)^{-1}$ by testing a scalar.
+
+In the reverse order of spectral projections, scalar integration gives
+\begin{equation*}
+ \sqrt{\xi_s}=\frac1\pi\int_0^\infty u^{-1/2}X_{s,u}^\dagger\sqrt\Gamma\,\dd u .\tag{10}\label{eq:sqrt}
+\end{equation*}
+Indeed the coefficient of $P_iQ_j$ is $\sqrt{p_i}$ by $\int_0^\infty v^{-1/2}/(1+v)\,\dd v=\pi$. These products are orthogonal in Hilbert--Schmidt space. Hence for $q=\lambda_{\min}(\Gamma)$,
+$\nr{X_{s,u}^\dagger\sqrt\Gamma}_2\le\min(q^{-1/2},1/u)$, using $\Tr\xi_s^2\le1$ or $\Tr\Gamma=1$. Cut the integral to $[a,b]=[q(\eta/16)^2,(16/\eta)^2]$; the tails together cost less than $\eta/4$.
+
+For some $s\le s_*$ the right side of \eqref{eq:entropy} is at most $C_N/s_*$. Project the truncated integral onto $\MM_t^\perp$ \emph{before} averaging in $t$. Cauchy--Schwarz in $u$ and \eqref{eq:row} bound its mean squared norm by $B\log(b/a)C_N/(\pi^2s_*)$. Thus one space works for the whole integral. Choose $s_*=C_\eta B C_N(C_N+1)$ so the square root is at most $\eta/2$. The projection $Y$ of $\sqrt{\xi_s}$ on that space satisfies $\nr{\sqrt{\xi_s}-Y}_2<3\eta/4$. By Schatten Cauchy--Schwarz,
+\[
+ \nr{\xi_s-YY^\dagger}_1\le (1+\nr Y_2)\nr{\sqrt{\xi_s}-Y}_2\le2\nr{\sqrt{\xi_s}-Y}_2 .
+\]
+A decoded Bell effect minus $I/2$ has norm at most $1/2$ and nonpositive expectation on every separable positive operator: a product state has Bell overlap at most $1/2$, and decoding is local. The excess is therefore less than $\eta$, also at $s_*$. For singular inputs mix in $\delta\Gamma$, use stationarity to retain full rank, and pass to zero at $s_*$ by trace-norm continuity.
+\end{proof}
+
+In particular $\sqrt\Gamma(\mathcal Z\otimes\BB(R))$ is admissible for a commutative system $*$-algebra $\mathcal Z$. Compute $DD^\dagger$ for $D$ in this algebra with reference coefficients using its joint projections, then filter on the system from the left. Right filtering is different: for $D=|00\rangle\langle00|+|11\rangle\langle10|$ and a positive system matrix $W$ with $(W^2)_{01}\ne0$, the row square of $D(W\otimes I)$ has a negative partial-transpose eigenvalue $-|(W^2)_{01}|$.
+
+\key{The stronger target.} If $\nr{F-\E_\rho F}_\Gamma^2\le B\EE(F)$, stationarity and the product defect imply
+\[
+ -\partial_s\nr{\Phi_s F}_\Gamma^2=\EE(\Phi_s F) .
+\]
+Thus a centered observable contracts in norm by $e^{-s/(2B)}$. Conversion to operator norm costs at most $e^{C_N/2}$. Duality against effects gives $\tm=O(B(C_N+1))$; with the reference the limiting state is $\rho\otimes\xi_R$, so $T_\eta=O_\eta(B(C_N+1))$ as well. Unlike \eqref{eq:row}, this estimate leaves no classical information.
+
+\subsection{Imaginary time at a commuting center}
+\begin{lemma}\label{lem:imag}
+Let $H_c$ be a sum of commuting bounded local terms with bounded strength. For sufficiently small $\eps$ and $|s|\le\beta/2$, every family of bounded fixed-range operators $O_x$ of bounded multiplicity per site satisfies
+\begin{equation*}
+ \nr{e^{s\ad_H}O_x}\le C,\qquad
+ \sum_x\nr{[e^{s\ad_H}O_x,F]}_\Gamma^2\le C\PP(F).\tag{11}\label{eq:imag}
+\end{equation*}
+The constants are uniform over bounded choices of the local inputs.
+\end{lemma}
+\begin{proof}
+The derivative of $U_s=e^{-s\ad_{H_c}}e^{s\ad_H}$ is $\ad_{e^{-s\ad_{H_c}}V}U_s$. Commutativity allows all center terms missing the original support to be removed first. Conjugation of a perturbation term thus expands it by one layer and multiplies its norm by at most $Ce^{C\beta}$. The resulting interaction has strength at most $Ce^{C\beta}\eps$. At nested-commutator order $k$, only insertions meeting the preceding support contribute. Each term has at most $s_0+bk$ sites, radius $O(k+1)$, and the sum of norms before the final center conjugation is at most
+\[
+ \nr{O_x}\frac{(2Ce^{C\beta}\eps |s|)^k}{k!}\prod_{j=0}^{k-1}(s_0+bj).
+\]
+The last conjugation multiplies this by at most $e^{C\beta(s_0+bk)}$ and the support size by a constant. Choosing the radius small gives geometric decay and the first assertion. In particular $\nr{\rho^{-1/2}S\sqrt\rho}\le C_2$ with $C_2\le Ce^{C(1+\beta)}$ on a sufficiently small ball.
+
+Expand each individual $m$-site term into at most $d^{2m}$ matrix-unit strings, with coefficients bounded by its norm. Commute one factor at a time. Left multiplication costs the usual norm; right multiplication by $S$ costs at most $C_2$ since $XS\sqrt\Gamma=X\sqrt\Gamma(\Gamma^{-1/2}S\sqrt\Gamma)$. The gradient norm of the term is bounded by its norm times $C_3^m$ times the sum of the local gradient norms on the support. Here $m=O(k+1)$, not the volume of the radius-$k$ ball. Shrinking $\eps_0$ again absorbs $C_3^m$. The resulting nonnegative kernel from local gradients to output norms has bounded row and column sums: at order $k$ there are at most $C(k+1)^3$ possible nearby centers. Weighted Cauchy--Schwarz in each row, followed by the column bound, gives \eqref{eq:imag}. These estimates allow a sufficient radius of the form $c(1+\beta)^{-1}e^{-C(1+\beta)}$ for this lemma.
+\end{proof}
+
+\subsection{Eliminating the filters}
+Write $\PP_t(F)=\PP(\tau_{-t}F)$. Under Lemma~\ref{lem:imag}, both baths satisfy
+\begin{equation*}
+ \int \PP_t(F)\,\dd\mu(t)\le C\EE(F) .\tag{12}\label{eq:filter}
+\end{equation*}
+This is a quadratic-form inequality, not complete-positive domination.
+
+\begin{proof}[Proof for the amplitude-first bath]
+Set $Z(z)=\bigoplus_S[\tau_z A_S,F]\sqrt\Gamma$, $a_y=\nr{Z(t-\ii y)}_{L^2(\mu;2)}$ and $P^2=\int\PP_t(F)\,\dd\mu$. For $k_\sigma(z)Z(z)$, a horizontal contour shift by $-\ii y$ multiplies the Fourier transform by $e^{y\omega}$. The functions are finite exponential sums times a Gaussian, so the vertical boundary integrals vanish. The shifted line norm is $e^{\sigma^2y^2}a_y$. Plancherel and Cauchy--Schwarz between heights $0,\beta$ give
+\[
+ a_{\beta/2}^2\le e^{\sigma^2\beta^2/2} a_0a_\beta .
+\]
+Now $(1+e^{\beta w/2})f(w)=2$ and $e^{\beta w}f(w)=2e^{\beta w/2}-2+f(w)$. Hence $2P\le a_0+a_{\beta/2}$ and $a_\beta\le a_0+CP$, the latter by \eqref{eq:imag} applied at each $t$ to $\tau_{-t}F$. The resulting quadratic inequality gives $P\le C'a_0$ (also if $a_0=0$), and $a_0^2=\EE(F)$.
+\end{proof}
+\begin{proof}[Proof for the measured-frequency bath]
+Let $U(t)=\bigoplus_S[\tau_t S,F]\sqrt\Gamma$, with Hilbert--Schmidt direct-sum norm. Applying \eqref{eq:imag} at $s=0$ to $\ii[H,S]$ gives $\nr{U'}\le C\nr U$ pointwise. Thus $w=\nr U^2$ satisfies $|w'|\le2Cw$. With $P=\nr{k_\sigma U}_{L^2}$ and $Y=\nr{k'_\sigma U}_{L^2}$, integrate the derivative of $t k_\sigma^2w$. Since $k'_\sigma=-2\sigma^2tk_\sigma$, this yields $Y^2\le\sigma^2P^2+CYP$. Therefore $\nr{(k_\sigma U)'}_{L^2}\le C_*P$. The second moment of $\nr{\widehat{k_\sigma U}(y)}^2\dd y$ is at most $C_*^2P^2$, leaving at least $3P^2/4$ in $|y|\le2C_*$. There $p_\sigma$ has a uniform positive lower bound. Weighting by $p_\sigma$ gives exactly $\EE(F)$, proving \eqref{eq:filter}.
+\end{proof}
+
+A static bound on $\dist_2(F\sqrt\Gamma,\MM)^2$ by $B_0\PP(F)$ now gives \eqref{eq:row} with $\MM_t=\tau_t\MM$, $B=CB_0$, by applying it to $\tau_{-t}F$. The system unitary preserves admissibility. The full-variance target is invariant under this rotation. For the exact limits take a weakly converging subsequence of the pushed-forward Gaussian time measures on the compact closure of the system unitary orbit, at fixed $L$. The distances are continuous there and the jump forms converge; the same limiting probability family works for every $F$.
+
+\subsection{Two useful norm estimates}\label{sec:rate}
+For any fixed-range bounded-strength $H$, even without \eqref{eq:imag}, both baths have $\nr{R_0}+\nr C\le C_\beta N$ uniformly through zero width. We record the details since total rates and the coherent drift will matter for the lower bounds. Use $f(w)=1-\tanh(\beta w/4)$ and
+\begin{equation*}
+ \tanh(\beta\ad_H/4)O=\frac4\beta\int_0^\infty
+ \frac{(\tau_sO-\tau_{-s}O)/(2\ii)}{\sinh(2\pi s/\beta)}\,\dd s .\tag{38}\label{eq:tanh}
+\end{equation*}
+For a scalar frequency $w$, put $a=2\pi/\beta$. Integrate $e^{\ii wz}/\sinh(az)$ on the horizontal lines at imaginary parts $\pm\pi/(2a)$, left to right. Their lower-minus-upper difference is $2\pi\ii/a$ by the residue at zero, and the lower integral is $-e^{\pi w/a}$ times the upper by translation. Their average, the real-line principal value, is $(\pi\ii/a)\tanh(\pi w/(2a))$. Taking the odd sine part proves \eqref{eq:tanh}.
+
+For $s<1$ bound the numerator by $s\nr{[H,O]}$, and use $\nr O$ for larger $s$. Both $[H,S]$ and $[H,[H,S]]$ have bounded norm by locality. Thus $A_S$ and $[H,A_S]$ are bounded. For each $S$, regard the integrated jumps as a column mapping vectors to environment-valued vectors. In \eqref{eq:first} this column and the column of its commutators with $H$ have bounded operator norm. In \eqref{eq:second} the same follows by dropping $p_\sigma\le1$ in the squared norms and applying Plancherel to $k_\sigma\tau_t S$ and $k_\sigma\tau_t[H,S]$. The column square and its commutator with $H$ are therefore bounded per $S$. Sum over $S$ and apply \eqref{eq:tanh} to $R_0$ to obtain the claim for $C$. In particular the total gain on a positive input has trace at most $C_\beta N$ times its trace, and the Heisenberg generator has operator-to-operator norm $O_\beta(N)$ by the column representation.
+
+\section{Projection and relative Gibbs weights}\label{sec:pinch}
+\subsection{First project, then change the metric}
+Let $P_j$ be mutually commuting local projections of bounded range and density, commuting with $H_c$. Let $P_a$ denote the joint sector for the \emph{whole} outcome table $a$ and put $\DD=\bigoplus_a\BB(P_a\HH)$. Algebras acting on observables allow reference matrix coefficients unless otherwise indicated. Define on Hilbert--Schmidt space
+\[
+ B_j=\sqrt\rho P_j\rho^{-1/2},\qquad T_j=L_{B_j}-R_{P_j},\qquad
+ Q_j=T_j^*T_j,\qquad Q=\sum_j Q_j ,
+\]
+where $L,R$ are left and right multiplication. The $T_j$ commute and have common kernel $\sqrt\Gamma\DD$. Further, $T_j(F\sqrt\Gamma)=[B_j,F]\sqrt\Gamma$.
+
+\begin{lemma}\label{lem:projection}
+For a sufficiently small perturbation the orthogonal projection of $F\sqrt\Gamma$ onto this common kernel, written $\sqrt\Gamma D$, satisfies
+\begin{equation*}
+ \begin{aligned}
+ \nr{F\sqrt\Gamma-\sqrt\Gamma D}_2^2&\le C\PP(F),\\
+ \sum_g\nr{\sqrt\Gamma[g,D]}_2^2&\le CN\PP(F)
+ \end{aligned}\tag{21}\label{eq:project}
+\end{equation*}
+for any bounded local step list $g$ of bounded multiplicity per site.
+\end{lemma}
+\begin{proof}
+For commuting $T_i$, in the Hilbert metric being used,
+\begin{equation*}
+ \ip{Q_i v}{Q_j v}=\nr{T_iT_jv}^2+
+ \ip{[T_j,T_i^*]T_i v}{T_jv}.\tag{20}\label{eq:q}
+\end{equation*}
+Indeed move $T_j$ to the first slot and commute it past $T_i^*$. By the expansion in Lemma~\ref{lem:imag}, $B_j-P_j=O(\eps)$ since the zeroth order is $P_j$. Each $T_j$ is similar by $L_{\sqrt\rho}$ to $L_{P_j}-R_{P_j}$, hence has unchanged rank. The latter has all nonzero singular values one, so $Q_j^2\ge(1-O(\eps))Q_j$ by the variational characterization of singular values. Also
+\[
+ \sup_i\sum_{j\ne i}\nr{[T_j,T_i^*]}=O(\eps).
+\]
+The two zeroth orders commute; orders $k,l$ with $k+l\ge1$ can meet only within $O(k+l+1)$ sites in distance. The polynomial count of centers is summable against the geometric norm estimates with at least one perturbation factor. The column bound is the same by adjunction. Sum \eqref{eq:q}, using twice the product bounded by the sum of squares on the mixed terms. This yields $Q^2\ge Q/2$ without using a global similarity condition number. Thus the squared distance to the kernel is at most $2\sum_j\nr{T_j(F\sqrt\Gamma)}_2^2\le C\PP(F)$ by \eqref{eq:imag}.
+
+Now apply $L_{\sqrt\rho g\rho^{-1/2}}-R_g$ to $\sqrt\Gamma D$. On $F\sqrt\Gamma$ the summed cost is bounded by \eqref{eq:imag}. On the projection error each map has bounded norm and there are $O(N)$ maps. This gives the second estimate.
+\end{proof}
+
+A system block of dimension at least two makes the first kernel inadmissible: choose a rank-one entangled projector between that block and the reference. Left filtering by the invertible $\sqrt\rho$ preserves Schmidt rank. The point of the first projection is instead that it permits a change of weight. Set
+\[
+ \Pi X=\sum_a P_aXP_a,\qquad W=\Pi(e^{-\beta H}),\qquad
+ |X|_W^2=\Tr X^\dagger\left(W\otimes\frac{I_R}{2Z_H}\right)X .
+\]
+If $XX^\dagger$ commutes with all checks then $|X|_W=\nr{\sqrt\Gamma X}_2$. This holds for $D$ and for $[g,D]$ if $g$ sends each input sector into a single output sector: in $[g,D][g,D]^\dagger$ sum over orthogonal input projections. It need not hold for a superposition of different transfers. Right multiplication by a unitary is isometric in this left weight. For $U=g_m\cdots g_1$ with unitary steps, telescoping gives
+\begin{equation*}
+ |[U,D]|_W^2\le m\max_j\nr{W^{1/2}g_m\cdots g_{j+1}W^{-1/2}}^2
+ \sum_{j=1}^m|[g_j,D]|_W^2.\tag{22}\label{eq:path}
+\end{equation*}
+It is the \emph{left suffix} that must be priced, not the right prefix.
+
+\subsection{A matrix expansion with the full overlapping-check graph}
+Assume now $H_c$ is a local function of the checks, scalar on each joint sector. Group $V=\sum_{x\in I}v_x$ by anchors with bounded multiplicity, $|I|=O(N)$, $\nr{v_x}\le C\eps$. Mark the terms with complex variables $z_x$. With $\mathcal T$ putting later times to the left, the interaction picture gives
+\[
+ W(z)=e^{-\beta H_c}Z_I(z),\qquad Z_I(z)=\Pi\left(\mathcal T\exp\left[-\int_0^\beta\sum_x z_x e^{s\ad_{H_c}}v_x\,\dd s\right]\right).
+\]
+This follows by differentiating $e^{sH_c}e^{-s(H_c+\sum z_xv_x)}$; $e^{-\beta H_c}$ passes through the pinching. Each imaginary-time letter has support in a fixed one-layer enlargement $\widetilde S_x$. The pinching is the product of the individual binary pinchings, which commute. Those missing the original input support can be applied first. Define
+\[
+ C_x=\{j:\supp P_j\cap\widetilde S_x\ne\varnothing\},\qquad
+ D_x=\widetilde S_x\cup\bigcup_{j\in C_x}\supp P_j .
+\]
+Join anchors when $D_x\cap D_y\ne\varnothing$. This bounded-degree graph separates the \emph{post-pinching} supports of disconnected sets, not just the names of the checks touched. For $A\subset I$ set all exterior variables to zero to define $Z_A$. Group Dyson words by their distinct anchors. Words on disconnected components commute across components; all time interlacings partition the product of their ordered time simplices. The pinching also factors there. Thus
+\begin{equation*}
+ \begin{aligned}
+ Z_A&=\sum_{\{C_l\}\text{ compatible in }A}\ \prod_l K_{C_l},\\
+ \nr{K_C}&\le\prod_{x\in C}\big(e^{C_0\beta e^{C_0\beta}|z_x|\eps}-1\big).
+ \end{aligned}\tag{23}\label{eq:gas}
+\end{equation*}
+Here a polymer $C$ is a nonempty connected set, compatible means disjoint with no edge between sets, and the empty product is $I$. The activity sums precisely the words using every anchor in $C$ and no others. For multiplicities $k_x\ge1$, counting orderings against simplex volume gives the denominators $\prod_x k_x!$, proving the bound by summation and contractivity of pinching. Only compatible activities need commute. For real variables $Z_A=e^{\beta H_c}W_A$ is positive definite since the factors commute; the individual activities are self-adjoint by inclusion--exclusion over subsets of their anchors.
+
+\begin{lemma}[Ordered deletion and replacement]\label{lem:gas}
+Given any fixed $r>1$, choose $\eps$ sufficiently small. Uniformly for $|z_x|\le r$, all $Z_A$ are invertible, and
+\begin{equation*}
+ \nr{Z_A^{-1}Z_{A\setminus B}},\quad \nr{Z_{A\setminus B}Z_A^{-1}}\le 2^{|B|}.\tag{24}\label{eq:delete}
+\end{equation*}
+For a product $U$ of on-site unitaries, let $Z=Z_I$, $Z^U=U^\dagger ZU$, $\Delta_C=U^\dagger K_C U-K_C$. With $N[C]$ the closed graph neighborhood,
+\begin{equation*}
+ \max\{\nr{Z^{-1}Z^U-I},\nr{Z^U Z^{-1}-I}\}
+ \le\exp\left(\sum_C2^{|N[C]|}\nr{\Delta_C}\right)-1 .\tag{25}\label{eq:replace}
+\end{equation*}
+The replacement estimate also holds for other changes of activity if compatibility still implies commutation for mixed products.
+\end{lemma}
+\begin{proof}
+For $x\in A$, split off the polymer containing $x$, if present:
+\[
+ Z_A=Z_{A-x}+\sum_{C\subset A:\,C\ni x} K_C Z_{A\setminus N[C]} .
+\]
+Induct on $|A|$, beginning with $Z_\varnothing=I$. Multiply on the right by $Z_{A-x}^{-1}$. The remainder after $I$ has norm at most $\sum_{C\ni x}\nr{K_C}2^{|N[C]|}\le1/2$ by the smaller-set deletion bound. Indeed $|N[C]|\le c|C|$ and at most $C_1^n$ connected sets of size $n$ contain a point, by a traversal of a spanning tree of length $2(n-1)$. A Neumann inverse gives one ordered one-site bound. For the other order put $K_C$ on the right of its compatible remainder before left multiplication. Telescope one-site deletions on the appropriate side to get \eqref{eq:delete}.
+
+Expand the changed gas in selections of changed factors. For each nonempty compatible selection $\mathcal C$ the other factors sum to $Z_{I\setminus\bigcup_{C\in\mathcal C}N[C]}$ and can be moved to either end. This uses mixed compatibility, guaranteed for $U$ since it does not enlarge any $D_x$. Apply \eqref{eq:delete}, then bound the sum of products by the exponential series minus its empty term. This proves \eqref{eq:replace}.
+\end{proof}
+
+\key{Why the enlarged support matters.} On three qubits take $H_c=0$, $P_1=|00\rangle\langle00|_{12}$, $P_2=|00\rangle\langle00|_{23}$. The letters $X_1,X_3$ touch different check indices, but pinch to $X_1p_2$ and $p_2X_3$, where $p=|1\rangle\langle1|$. After conjugating just the first activity by the middle Hadamard $H_2$, the mixed commutator is $X_1[HpH,p]_2X_3$, of rank eight. Thus disjoint touched-index sets do not justify reordering the replacement expansion. The graph above joins the anchors.
+
+\key{Locality of ratio coefficients.} Set all $z_x=z$ after forming a multivariate Taylor series at zero. In a monomial of $Z^{-1}Z^U$ of total degree $n$, restrict to its support by setting the other variables to zero. The restricted gas and ratio factor over the connected components of this support. Every component with positive degree must contain an activity affected by $U$, since otherwise its ratio is identically one. Within a component the coefficients are sums of products of activities and their conjugates there, by formal series inversion. This cancellation identifies supports without a volume-dependent estimate on $\nr{Z^{-1}}$.
+
+\subsection{Scalar weights from local generation}\label{sec:scalar}
+For commuting Pauli checks use the binary spectral projections. If the checks are locally generated, $K_C$ for $|C|<c_1L$ is a scalar function of the outcomes in a ball of radius $C_2|C|$ about any anchor of $C$, for $c_1$ small. Indeed the Pauli expansion of an operator commuting with all checks contains only commuting Pauli words, by diagonalizing their conjugations. The support lies in a ball of that order and local generation applies. Give each locally realizable pattern its common eigenvalue, setting the value to zero on other patterns. This preserves the norm bound and analyticity, including on formal tables that are not globally realizable.
+
+Delete the large activities and call the resulting scalar gas $Z^0(a)$ at $z_x=1$. The induction in \eqref{eq:delete} works on every formal table. On the real segment from zero to one, the scalar gas has no zeros and starts at one, so $\Psi(a)=\log Z^0(a)$ is real. Restore the large activities by \eqref{eq:replace}, using the small gas as denominator on actual sectors. Their weighted sum is $O(Ne^{-cL})$ by \eqref{eq:gas}. With $w(a)=\exp[-\beta H_c(a)+\Psi(a)]$ this gives
+\begin{equation*}
+ (1-\delta_L)w(a)P_a\le P_aWP_a\le(1+\delta_L)w(a)P_a,\qquad
+ \delta_L\le CNe^{-cL}.\tag{26}\label{eq:scalar}
+\end{equation*}
+The error is relative, with no division by the least global Gibbs eigenvalue.
+
+Order the anchors and add them one at a time. Each successive scalar ratio lies in a disk of radius $C\eps$ about one for $|z|\le2$, by the one-site recursion. Take its logarithm from zero coupling. Only connected monomial supports containing the added point survive in the logarithmic difference, by disjoint factorization. Cauchy's estimate for the \emph{whole} degree-$n$ coefficient, with the common variable $z$, gives
+\begin{equation*}
+ \Psi(a)=\sum_{x\in I}\sum_{n\ge1}\psi_{x,n}\big(a|_{B(x,Cn)}\big),\qquad
+ \nr{\psi_{x,n}}_\infty\le C\eps\,2^{-n} .\tag{27}\label{eq:psi}
+\end{equation*}
+Here $x$ ranges over anchors and $n$ over positive integers. There is no second multiplication by a count of clusters. A change of $b$ check outcomes costs a weight ratio at most $e^{Cb}$ in either direction. Truncation at $n\le K\log N$ for large fixed $K$ changes the entire weight by $1+o(1)$ uniformly. These facts require neither TI of the perturbation nor diagonalization of the true Gibbs state in the syndrome basis.
+
+\subsection{A general area-cost comparison}\label{sec:area}
+The following benchmark explains the strength of \eqref{eq:full}. Use two independent system copies with $H^{(2)}=H\otimes I+I\otimes H$ and $\rho_2=\rho\otimes\rho$. Swap the sites in lexicographic order, leaving the reference untouched. A prefix $U_A$ changes only $O(L^2)$ boundary terms of $H^{(2)}$ to form $H'=U_AH^{(2)}U_A^\dagger$. Put $W_A(s)=e^{-sH^{(2)}}e^{sH'}$. The right multiplication cost is
+\[
+ \rho_2^{-1/2}U_A\rho_2^{1/2}=W_A(-\beta/2)U_A,\qquad
+ W_A'=e^{-s\ad_{H^{(2)}}}(H'-H^{(2)})W_A .
+\]
+By \eqref{eq:imag} on the doubled system the coefficient of this differential equation has norm $O(L^2)$; integration gives $e^{CL^2}$. Expand the commutator with the full swap $U$ by sites. Left suffixes are isometric in the right-weighted norm and the right prefixes have the cost just proved. A one-site swap equals $\sum_{ab}|a\rangle\langle b|\otimes|b\rangle\langle a|$, so its squared gradient costs at most a constant times the one-site contribution to $\PP$. By Cauchy--Schwarz,
+\begin{equation*}
+ 2\nr{F-\E_\rho F}_\Gamma^2=\nr{[F^{(1)},U]}_{\rho_2\otimes I_R/2}^2
+ \le CN e^{CL^2}\PP(F).\tag{14}\label{eq:area}
+\end{equation*}
+For the equality multiply on the right by the Gibbs-preserving full swap and expand $F^{(1)}-F^{(2)}$; the cross term is the squared norm of the system mean. For Theorems H and X the factor $e^{CL^2}$ can be replaced by a polynomial. Section~\ref{sec:flags} shows why LTQO alone cannot do this.
+
+\section{Physical errors and logical transport}\label{sec:pauli}
+\subsection{Two different uses of a Pauli path}
+In \eqref{eq:scalar} write $|\cdot|_w$ for the left-weighted norm obtained by replacing $W$ with $\sum_a w(a)P_a$. It is uniformly equivalent to $|\cdot|_W$. A Pauli translates every syndrome by its own syndrome, independently of the input. Hence the squared suffix cost in \eqref{eq:path} is at most $Ce^{Cb}$ when suffixes flip at most $b$ checks. For a path to a logical Pauli, the suffix syndrome equals the prefix syndrome over $\F$.
+
+\begin{proposition}[Logical transport]\label{prop:logical}
+Suppose $p$ logical Paulis have paths of at most $m$ single-site steps with at most $b$ defects in each prefix. If their common commutant within each system block is commutative, then \eqref{eq:row} holds with $B\le C(1+Npm^2e^{Cb})$. If this commutant is scalar on each block, the static estimate controls distance to block scalars with the same bound.
+\end{proposition}
+\begin{proof}
+On $\DD$ the logical conjugations are orthogonal involutions in $|\cdot|_w$. They commute even if the Paulis anticommute, because phases cancel. In the joint sign decomposition every vector perpendicular to the common fixed space has at least one minus sign. Thus squared distance to the fixed space is bounded by $\tfrac14\sum_U|[U,D]|_w^2$. Each path costs at most $Cm^2e^{Cb}$ times the sum over all elementary gradients, allowing every step to repeat. Use \eqref{eq:project}, \eqref{eq:path} and \eqref{eq:scalar} and add the first projection error by the triangle inequality. The approximant is $\sqrt\Gamma$ times the fixed algebra, admissible in the commutative case. Apply \eqref{eq:filter}. In the scalar case the block scalars can still vary with the syndrome.
+\end{proof}
+
+A maximal commuting logical family can suffice for a quantum upper bound; even transport of both logical families need not mix the syndrome law. We next give the full-variance alternative.
+
+\subsection{A lift that does not lose the kernel}
+Take all Pauli coordinates modulo phase and let $M$ be the binary syndrome map. Let $P_0$ be the common positive sector, translating the outcome origin if needed. For each error $e$ choose a representative $U_e$ and set
+\begin{equation*}
+ \nu(e)\propto w(Me),\qquad D(e)=P_0U_e^\dagger D U_eP_0 .\tag{51}\label{eq:errors}
+\end{equation*}
+For clarity, on $q$ physical qubits the Pauli coordinates form $\F^{2q}$ with nondegenerate alternating form $x\cdot z'+z\cdot x'$. The check span $K$ is isotropic. Each linear functional on $K$ extends to the whole space and has a symplectic representative. Thus all consistent outcomes are reached and the sectors have equal rank $2^{q-\dim K}$, also obtained by expanding the independent check projectors and taking traces. The fiber group $\ker M=K^\perp$ acts on $P_0$ through $K^\perp/K$. This quotient has nondegenerate form and dimension $2(q-\dim K)$; each nonidentity class is negated by conjugation with some other class and so has trace zero. Representatives therefore give an orthogonal basis of the block matrix algebra. Averaging conjugation over a fiber projects onto the identity there, with reference coefficients retained.
+
+Let $Z_w=\sum_a w(a)\rank P_a$. Use the normalized block trace and normalized reference trace for squared distances of $D(e)$. Its $\nu$ mean is the identity on $P_0$ times a single reference matrix. Changing variables by $U_e$ in the trace gives
+\begin{align*}
+ \Var_\nu D(e)&=\frac{Z_H}{Z_w}\min_Y|D-I\otimes Y|_w^2,\\
+ \E_\nu\nr{D(e+i)-D(e)}_{\rm block}^2&=\frac{Z_H}{Z_w}|[U_i,D]|_w^2
+\end{align*}
+for each individual bit increment $i$. In the second identity $U_{e+i}$ can be replaced by $U_iU_e$ and the extra unitary removed in the trace. By \eqref{eq:scalar}, $Z_w/Z_H=1+O(\delta_L)$. In particular, if $B_{\rm bit}$ bounds $\Var_\nu g/\sum_i\E_\nu|g(e+i)-g(e)|^2$ for all nonconstant scalar $g$, then
+\[
+ \nr{F-\E_\rho F}_\Gamma^2\le C(1+N B_{\rm bit})\PP(F).
+\]
+Indeed scalar variance inequalities apply to Hilbert-valued functions by summing in orthonormal coordinates. The two trace identities cancel $Z_H/Z_w$. Use \eqref{eq:scalar} on $D-I\otimes Y$ and on each elementary gradient, use \eqref{eq:project}, and minimize the distance of $F\sqrt\Gamma$ to $\sqrt\Gamma(I\otimes Y)$ over $Y$. This lift matters: a proof for the image of $M$ alone would not bound fluctuations along a fiber.
+
+\subsection{The toric center}
+Put qubits on the cubic edges, with $X$ stars and $Z$ plaquettes and fixed positive penalties for violations. A $Z$ chain with zero star syndrome is a cycle. In a contractible box, decompose it into loops; exchanging consecutive orthogonal steps adds one plaquette, and backtracks cancel. Sorting steps fills each loop in the enclosing box. A curl-free $X$ labeling integrates to a vertex potential, constant outside the support when lifted into a buffered box; its gradient is generated by stars. This proves local generation. For a Pauli in a small ball an anticommuting check kills its compression; otherwise this generating argument fixes it. Expansion in Paulis proves the buffered LTQO statement as well.
+
+On the torus sorting leaves three winding parities. Three straight $Z$ loops and three transverse $X$ sheets pair by single intersections, and the same integration with zero periods shows completeness. Each block has three logical qubits. The three $Z$ loops form a maximal commuting family; paths to them have two endpoints. Proposition~\ref{prop:logical} gives $B=O(NL^2)$ at any fixed temperature on a sufficiently small ball. It gives no fast path for the sheets. This proves the toric lifetime assertion of Theorem G.
+
+\subsection{Haah's two-polynomial center}\label{sec:haah}
+Use two qubits per cell and the Laurent ring over $\F$ in $x,y,z$, with a bar denoting inversion of all variables. Write
+\[
+ f=1+x+y+z,\qquad g=1+xy+yz+zx .
+\]
+Here $f$ is a translation polynomial, not a thermal amplitude. The $Z$ and $X$ check columns are $(g,f)$ and $(\bar f,\bar g)$, respectively. Thus the $Z$-error syndrome is $fu+gv$ and the $X$-error syndrome is $\bar g u+\bar f v$. The compositions vanish in characteristic two. In the infinite Laurent ring $f$ is prime (eliminate $z$ and localize), and $g$ does not vanish identically under $z=1+x+y$. Hence $fu=gv$ requires $u=gw$, $v=fw$; the inverted statement gives the other kernel. In each variable the highest and lowest exponents of nonzero products add, since the other-variable ring is a domain. The quotient therefore fits the original box with fixed padding. Unwrap small torus balls to get local generation and the same LTQO argument as above. At any $L$ the sum of all translates of either check type vanishes as a binary column, so the check rank leaves at least two logical qubits. The columns $f$ and $\bar f$ satisfy \eqref{eq:tetra} in distinct physical coordinates.
+
+\key{Why a direct fractal path is not an all-size proof.} If $q=2^j$ and $L=q-1$, then $h^q=h$ in the periodic ring. For a syndrome column $h$, the error $1+h^{q-1}$ in that coordinate is logical or trivial. To make $h^{2^s-1}$, concatenate shifted copies of the preceding pattern at the at most four monomials of $h^{2^{s-1}}$. A completed copy has at most four syndrome points. Thus the path uses at most $4^s$ steps and $O(s)$ peak defects; append one closing flip. At these odd lengths the three period polynomials split into distinct roots in a finite extension. Evaluation on the root grid is invertible by univariate interpolation in each variable. At $(f,g)\ne(0,0)$ the kernel is the check column span, while at common zeros the two constructions in the two coordinates give a basis. Translates span all pointwise choices by interpolation; rank descends to $\F$ because nonzero minors are unchanged. The other error type works by inversion. But for $L=2^s$, $f^L=g^L=0$, so the same proposed closing formula $1+h^{L-1}$ has syndrome $h$. Even for odd $L$ the order of two modulo $L$ need not be logarithmic. The next argument will use dyadic identities only \emph{inside} charts.
+
+\section{Hiding affine constraints in a weak field}\label{sec:hiding}
+The law in \eqref{eq:errors} pulls back strictly positive single-site weights times weak interactions on the output bits. We allow some output species to become unconstrained auxiliary bits, called hidden bits, summed or retained as needed. For unconstrained variables the weight is
+\[
+ \prod_z p_z(s_z)\exp\left(\sum_D\phi_D(s_D)\right),\qquad
+ \sup_z\frac{\max p_z}{\min p_z}<\infty,
+\]
+with a uniform positive lower bound on the probabilities after single-site normalization. By \eqref{eq:psi}, for some $c>0$,
+\begin{equation*}
+ \sup_z\sum_{D\ni z}|D|e^{c\diam D}\nr{\phi_D}_\infty\le C\eps .\tag{52}\label{eq:weak}
+\end{equation*}
+Indeed the number of possible centers and the ball volumes grow polynomially with order. Fixed background values of any other bits preserve this estimate. Distances between different species use their anchor distance, with bounded multiplicity. Comparisons of probability laws below are pointwise and two-sided: if densities differ by factors at most $K$, variances differ by at most $K$ by minimizing over constants, and positive edge sums likewise. A Poincar\'e bound transfers at cost at most $K^2$.
+
+\subsection{Relative cost of many parity equations}
+\begin{lemma}[Free columns]\label{lem:free}
+Let $S$ be a set of visible binary variables and $Hs=d$ an affine constraint there, with $H$ of row rank $h$. Expand the weights as below. If for every spin assignment the conditional probability that the free columns of $H$ fail to span $\F^h$ is at most $\delta<1/2$, then
+\begin{equation*}
+ \Pr(Hs=d)=2^{-h}(1+O(\delta)).\tag{53}\label{eq:free}
+\end{equation*}
+This holds also after revealing a subset of $S$ if the same test succeeds using only the unrevealed columns.
+\end{lemma}
+\begin{proof}
+Write each site factor as its minimum plus a nonnegative remainder. Up to a constant write each interaction as $1+(e^{\phi_D+\nr{\phi_D}_\infty}-1)$. Give each choice of summand a binary flag. Given the spins these flags are independent; a site chooses its constant with probability at least $c_0>0$, and a weak factor chooses its nonconstant summand with probability at most $2\nr{\phi_D}_\infty$. A site is free if it chose its constant and no selected nonconstant interaction touches it. Conditional on flags and all nonfree values, the unconstrained free bits are independent fair bits. When their columns span, the affine event has conditional probability $2^{-h}$, including any shift of $d$ induced by revealed values.
+
+Write $G$ for successful span and $A$ for the affine event. Then $\Pr(A)\Pr(G\mid A)=2^{-h}\Pr(G)$. Both good probabilities are at least $1-\delta$ by conditioning on the spins, even in the restricted ensemble. Success with positive probability also ensures feasibility. This proves the relative estimate; an absolute error would be useless for large $h$. The same argument is uniform in any fixed hidden configuration, and can be summed over such configurations.
+\end{proof}
+
+For $|S|\le Cn^3$ the chance, conditional on the spins, that a nonconstant interaction of diameter $>K\log n$ touching $S$ is selected is at most $Cn^3e^{-cK\log n}=O(n^{-20})$ for large $K$, by \eqref{eq:weak}. First ignore those interactions when testing freedom. Sites at mutual distances $>2K\log n$ then have independent tests at fixed spins, each succeeding with probability bounded below: the probability all incident weak flags are constant is at least $\exp(-2\sum_{D\ni z}\nr{\phi_D}_\infty)$. Add the long-interaction exception just once. No decay in support \emph{volume} is being assumed.
+
+\subsection{Two-block variance and marginal correlations}
+For two disjoint sets of variables let their maximal correlation be the supremum of $|\E uv|$ over centered real functions on the respective sets with variance one, taking zero for a trivial set. If this number is at most $q<1$, then for any $F$ on the whole space,
+\begin{equation*}
+ (1-q)\Var F\le\E\Var(F\mid A)+\E\Var(F\mid B).\tag{54}\label{eq:blocks}
+\end{equation*}
+Here $A,B$ are the sets \emph{retained} in the conditioning. On centered functions the addition map $(u,v)\mapsto u+v$ from the two subspaces has squared norm at most $1+q$. Its product with its adjoint is the sum of the two conditional projections. Subtract their quadratic forms from $2\Var F$ to obtain \eqref{eq:blocks}.
+
+\begin{lemma}\label{lem:correlation}
+In an unconstrained law satisfying \eqref{eq:weak} with sufficiently small right side, the maximal correlation of any disjoint sets is at most a uniform $q<1$, including after marginalization of other variables. This also holds for fixed finite alphabets. Single-site conditional resampling, each clock at rate one, has a uniform positive spectral gap.
+\end{lemma}
+\begin{proof}
+A change at $y$ alters the single-site conditional at $x\ne y$ in total variation by at most $C_{xy}=C\sum_{D\ni x,y}\nr{\phi_D}_\infty$, by bounding the change of log likelihood and normalization. Set $C_{xx}=0$. The distance-weighted row and column sums of $C$ are at most $\kappa<1/4$ by \eqref{eq:weak}. Couple two conditional laws in a block $B$ with different exteriors by running simultaneous single-site resampling and maximally matching each new value. A stationary joint law exists by averaging the time evolutions on the finite space; the marginals are the positive conditional laws by irreducibility. At stationarity their mismatch probabilities satisfy
+\[
+ p_B\le C_{BB}p_B+C_{BB^c}\one_{\rm diff} .
+\]
+Indeed telescope exterior and interior discrepancies one at a time at an update. The inverse $\sum_{k\ge0}C_{BB}^k$ shows that a whole-block redraw can produce at most $\kappa/(1-\kappa)$ times the number of exterior discrepancies in expected Hamming distance.
+
+Complete the two disjoint sets to a bipartition. Update each side at rate one. Synchronized clocks and the preceding coupling erase each discrepancy at rate one and create at total rate at most $\kappa/(1-\kappa)$ per discrepancy. The expected distance contracts by $e^{-\lambda t}$ with $\lambda=1-\kappa/(1-\kappa)$. The same proof gives $1-\kappa$ for single-site redraws. To see the gap assertion directly, the semigroup contracts the Hamming Lipschitz seminorm by this factor; any nonconstant eigenfunction has nonzero seminorm. The generator is a sum of conditional orthogonal projections minus identities, hence self-adjoint. Applying the gap inequality to $u+v$ for unit centered functions of the two sides with correlation $r\ge0$ gives $\lambda(2+2r)\le2(1-r^2)$: projection onto the other side explains at least $r^2$ of each variance. Thus $r\le1-\lambda$. Restricting functions to subsets, or describing their law by a marginal, cannot increase this bound.
+\end{proof}
+
+\subsection{A seam estimate after conditioning}
+Let $A,B$ have at most $Cn^3$ sites each. In their unconstrained joint marginal $p(a,b)$, possibly with hidden variables, the mixed difference of $\log p$ under two individual changes at $x\in A,y\in B$ is at most $Ce^{-c'\dist(x,y)}$ in absolute value. To see this, fix the other observed sites and put $x$ and all hidden sites in a block $D$. The preceding coupling bounds the change at $x$ by the $x$ entry of $(I-C_{DD})^{-1}C_{Dy}$. Distance-weighted row sums and the triangle inequality give the exponential bound by a geometric series. Conditional probabilities of each possible value at $x$ are bounded below even after averaging, by the bounded single-site weights and \eqref{eq:weak}. Taking log odds gives the asserted mixed difference.
+
+Let $A_*,B_*$ consist of sites at distance at most $K'\log n$ from the other side. For fixed reference assignments denoted by zero, form
+\[
+ J(a,b)=\log p(a,b)-\log p(a,0)-\log p(0,b)+\log p(0,0).
+\]
+Reset sites outside the two ribbons to zero, telescoping each change along the opposite side as well. All crossed pairs have distance $>K'\log n$; the total error is at most $Cn^6e^{-c'K'\log n}=o(1)$. Thus, with uniform relative error $1+o(1)$,
+\begin{equation*}
+ p(a,b)\simeq Z^{-1}p_A^0(a)p_B^0(b)e^{J(a_*,b_*)},\quad
+ p_A^0\propto p(a,0),\quad p_B^0\propto p(0,b),\tag{55}\label{eq:seam}
+\end{equation*}
+where the argument of $J$ denotes zero extension. There is no smallness assumption on the total seam energy.
+
+Suppose now one imposes a separate affine constraint on each side, with \eqref{eq:free} holding uniformly under $p_A^0,p_B^0$ conditional on every assignment of the corresponding ribbon, with $\delta=o(1)$. Then the maximal correlation after both restrictions is at most $q+o(1)$. Indeed the approximate law in \eqref{eq:seam} changes its ribbon marginal by only $1+o(1)$: the two probabilities multiplying that marginal are uniform relative to constants which cancel in normalization. Given the ribbon values, the other variables are generated independently on each side using only their own ribbon, also after restriction. Conditional expectation thus bounds the correlation by the ribbon correlation. Finally a relative $1\pm\alpha$ density change perturbs a correlation bound by $O(\alpha)$: for centered unit functions under the new law, their old means are $O(\alpha)$ by Cauchy--Schwarz, their old second moments are at most $(1-\alpha)^{-1}$, and their product expectation changes by $O(\alpha)$. This comparison survives conditioning on a rare event since the normalization is changed by the same relative bounds. Lemma~\ref{lem:correlation} for the original ribbon law proves the claim.
+
+\section{The tetrahedral recursion}\label{sec:tetra}
+We prove Theorem H. First fix every physical input except one column in \eqref{eq:tetra}. Other, already hidden species may be fixed in the conditional law. A unimodular change of coordinates acts invertibly on every periodic lattice, distorting distances by bounded factors. In these coordinates the selected output is $s=fx+d$ with $f=1+X+Y+Z$ and arbitrary fixed $d$. We must mix $x$, not merely $s$.
+
+\subsection{Charts and their shadows}
+For an input region $D$ write $D^+=D+\{0,e_1,e_2,e_3\}$. Lift an input to the four coordinates $(x_1,x_2,x_3,-\sum x_i)$, and an output to $(y_1,y_2,y_3,1-\sum y_i)$. The four choices of output now add one of four coordinate vectors. Periodic lifts differ by $L(z_1,z_2,z_3,-\sum z_i)$. A simplex with lower bounds $l_j$ consists of all inputs $x_j\ge l_j$ and has size parameter $n=-\sum l_j$. Its shadow is the output simplex with the same lower bounds: the total output slack is $n+1$, so some coordinate can be lowered.
+
+In a large simplex raise one of the four lower bounds by $h=\lfloor n/8\rfloor$ to form each of four children. They cover since the total input slack is $n$. Two children intersect in a simplex of size at least $3n/4$, using coordinatewise maxima of the bounds. Their shadows intersect in precisely the shadow of that intersection. The same equality holds for intersections of unions by distributivity.
+
+\key{A single torus cover.} At the top scale $n=L$ only, put $M=40$. In unit-torus coordinates take origins $(j_1,j_2,j_3)/M$, $0\le j_i<M$, and simplices of size $3.5/M$. The fourth lower bound is minus the size minus the sum of the first three. For any collection of lifts the size from the coordinatewise maxima is $(3.5-k)/M$ with $k$ a nonnegative integer, possibly making the intersection empty. Move each origin coordinate and each size by less than $1/(100M)$ so corresponding bounds of distinct simplices are distinct modulo the period. This avoids finitely many affine hyperplanes. Multiply by $L$, round the three origins and the size down, and recompute the fourth bound. Coverage persists: in each coordinate choose the grid origin below the point with separation at least $.02/M$ and at most $1.02/M$. Their total separation is at most $3.06/M$ before perturbing. The original margin $0.5/M$ in the sign of each intersection also dominates all four bound changes and rounding. Consequently no pair of disjoint lifts acquires a shadow-only intersection, every nonempty intersection has size at least $cL$, and corresponding bounds are equal or separated by at least $cL$. Only constantly many lifts are relevant in any one chart. This $M^3$-piece merge is performed \emph{once}, not at the subsequent scales of the four-child recursion.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily,>=Stealth]
+\fill[mist,rounded corners=3pt] (0,0) rectangle (4.58,5.07);
+\fill[mist,rounded corners=3pt] (4.78,0) rectangle (9.38,5.07);
+\fill[mist,rounded corners=3pt] (9.58,0) rectangle (15.60,5.07);
+\node[font=\small\sffamily\bfseries,text=ink] at (2.29,4.65) {One torus merge};
+\node[font=\small\sffamily\bfseries,text=ink] at (7.08,4.65) {Four children};
+\node[font=\small\sffamily\bfseries,text=ink] at (12.59,4.65) {Separated leaf trials};
+\begin{scope}[shift={(.93,1.25)}]
+\fill[white] (0,0) rectangle (2.72,2.72);
+\draw[step=.34,slate!34,very thin] (0,0) grid (2.72,2.72);
+\foreach \x/\y in {.34/.34,1.02/.68,.68/1.36,1.36/1.36}{
+ \path[fill=sea!22,fill opacity=.65,draw=sea,thick] (\x,\y)--++(1.19,0)--++(-1.19,1.19)--cycle;}
+\draw[ink,thick] (0,0) rectangle (2.72,2.72);
+\draw[ink,->] (.84,2.72)--(1.74,2.72);
+\draw[ink,->] (.84,0)--(1.74,0);
+\draw[ink,->] (0,.84)--(0,1.74);
+\draw[ink,->] (2.72,.84)--(2.72,1.74);
+\end{scope}
+\node[text=ink] at (2.29,.75) {$n=L,\quad M=40$};
+\node[font=\footnotesize\sffamily,text=slate] at (2.29,.34) {Detail of a coordinate slice};
+\begin{scope}[shift={(5.32,1.26)}]
+\coordinate (a) at (0,.19); \coordinate (b) at (3.56,0);
+\coordinate (c) at (1.74,2.86); \coordinate (d) at (1.30,1.12);
+\path[fill=sea!10,draw=ink,thick] (a)--(b)--(c)--cycle;
+\draw[ink,densely dashed] (a)--(d)--(c) (b)--(d);
+\foreach \u/\v/\w/\z/\co in {a/b/c/d/sea,b/a/c/d/rust,c/a/b/d/ink,d/a/b/c/slate}{
+ \path[draw=\co,thick,fill=\co,fill opacity=.09]
+  ($(\u)!.875!(\v)$)--($(\u)!.875!(\w)$)--($(\u)!.875!(\z)$)--cycle;
+ \fill[\co] (\u) circle(1.65pt);}
+\end{scope}
+\node[text=ink] at (7.08,.75) {$l_j\mapsto l_j+\lfloor n/8\rfloor$};
+\node[font=\footnotesize\sffamily,text=slate] at (7.08,.34) {Pairwise overlap $\ge 3n/4$ in size};
+\node[text=sea] at (11.42,3.90) {$r$};
+\node[text=rust] at (13.76,3.90) {$r'$};
+\coordinate (root) at (10.24,2.38);
+\foreach \y in {1.37,2.38,3.39}{
+ \draw[sea,thick] (root)--(12.59,\y);
+ \foreach \dy in {-.27,0,.27}{
+  \draw[rust,thick] (12.59,\y)--(14.89,\y+\dy);
+  \draw[fill=white,rust,thick] (14.89,\y+\dy) circle (2pt);}
+ \fill[sea] (12.59,\y) circle (2.4pt);}
+\fill[ink] (root) circle(2.5pt);
+\node[anchor=south,text=ink] at (10.24,2.56) {$y$};
+\node[font=\footnotesize\sffamily,text=ink] at (12.59,.70) {$n^{1/5}\le r\le n^{1/4},\quad n^{1/12}\le r'\le n^{1/8}$};
+\node[font=\footnotesize\sffamily,text=slate] at (12.59,.31) {Dyadic radii; leaf spacing $\gg\log n$};
+\end{tikzpicture}
+\caption{The top chart cover, one local subdivision, and the two applications of \eqref{eq:dual}. The left panel shows a grid detail, not the full grid. In the middle, colored triangles are the four displaced faces. At right one pair of radii is shown; disjoint binary digit ranges separate the leaves even across different trials for a fixed root.}
+\label{fig:tetra}
+\end{figure}
+
+\subsection{Dual words and free rank}
+\begin{lemma}[Rank away from a facing ribbon]\label{lem:rank}
+At one cover step let $D$ be a union of pieces and $E$ a union of other pieces or empty. Project the column image of inputs in $D$ to $S=D^+\setminus E^+$. In the affine constraint defining any coset of that image, the unrevealed free columns span with failure probability $o(1)$, uniformly at fixed spins, even if the sites of $S$ within $K'\log n$ of $E^+$ are revealed. The assertion also holds for $E=\varnothing$ when $D$ is a union of intersection simplices of size $\asymp n$.
+\end{lemma}
+\begin{proof}
+Choose as rows of the constraint matrix $H$ a basis of the annihilator of the projected image. Failure means that a nonzero row combination $v$ vanishes on all unrevealed free sites. Thus we study words on $S$ annihilating the physical columns, extended by zero outside $S$. This is a restriction of the \emph{dual} words; it is not a projection of the physical image onto the sites left over after deleting the free ones.
+
+In any member simplex with bounds $l$, for any shadow point $y$ and direction $j$ with $y_j-l_j\ge r$, we have
+\begin{equation*}
+ v(y)=\bigoplus_{k\ne j}v(y-r e_j+r e_k),\qquad r=2^s,\quad s\ge0 .\tag{56}\label{eq:dual}
+\end{equation*}
+In four homogeneous variables start at $y-r e_j$ and use the coefficients of $(\sum_k X_k)^{r-1}$ as an input combination. Every resulting input meets the bounds. Its shadow polynomial uses $(\sum_k X_k)^r=\sum_k X_k^r$ over $\F$, giving the identity by annihilation.
+
+\key{Interior sites.} First consider $y$ at distance at least $n^{1/3}$ from $E^+$, or all sites if $E$ is empty. Choose a containing simplex and $j$ with slack at least $cn$ since the total slack is of order $n$. Use all dyadic $r\in[n^{1/5},n^{1/4}]$ in \eqref{eq:dual}, then at each of the three intermediate sites use the same direction $j$ with all dyadic $r'\in[n^{1/12},n^{1/8}]$. The leaves are
+\[
+ y-(r+r')e_j+r e_k+r'e_l,\qquad k,l\ne j .
+\]
+They remain inside the chart and outside the revealed ribbon for large $n$. For this root, the $j$ coordinate determines the two distinct binary digits of $r+r'$; the other coordinates specify where each increment went, even for $k=l$. Distinct leaves differ by a nonzero multiple of the smallest dyadic radius used in some coordinate. The four-coordinate distance is comparable to physical distance, and the displacements are $o(L)$, so there is no periodic collision. In particular the separation is $\gg\log n$.
+
+Ignore long flags as in Section~\ref{sec:hiding}. For each intermediate site there are $\Omega(\log n)$ independent triples of leaves, with probability bounded below that a triple is entirely free. Such a triple forces the intermediate value to vanish for every word under consideration. The probability of failing to do this is at most $n^{-c_1}$. The three intermediate sites for a given $r$ all vanish except with probability at most $3n^{-c_1}$, and the leaf tests for distinct $r$ are independent. The failure probability at a root is at most $(3n^{-c_1})^{c_2\log n}$. A union bound over $O(n^3)$ roots, plus the single $O(n^{-20})$ exception for long flags, gives $o(1)$. This forces all interior values at once without a union bound over words.
+
+\key{The facing ribbon.} Fix a remaining $y\in S$ and a containing simplex. List all relevant lifts of the opposing pieces with bounds $b$. Call a coordinate near if $0<b_j-y_j\le C_* n^{1/3}$ for any such bound. Include lifts meeting a fixed enlarged chart so that all nearby opposing points are accounted for. If none is near, every opposing simplex is violated by more than $C_*n^{1/3}$ in some coordinate. For sufficiently large $C_*$ this gives the interior distance bound, by equivalence of the chart metrics. Otherwise choose a near coordinate $j$. Since $l_j\le y_j<b_j$, the bound separation gives $y_j-l_j\ge cn$ for large $n$. Use a dyadic $r\in[n^{1/2},n^{2/3}]$ avoiding every choice that puts any changed coordinate of any child in a near interval. Each interval excludes at most constantly many dyadic choices since its width is $O(n^{1/3})$; the number of bounds is fixed. If $v(y)\ne0$, at least one child has nonzero value and hence is still in $S$ and in the chosen simplex. The number of near coordinates strictly decreases: $j$ is no longer near, and no changed coordinate becomes near. After at most four repetitions this contradicts the interior conclusion. The argument does not require freedom on a revealed site.
+\end{proof}
+
+\subsection{Merging input regions}
+Fix the physical inputs outside the union being merged. Let $D$ be the part merged so far and $E$ the next piece. Set
+\[
+ O=D\cap E,\qquad C=O^+=D^+\cap E^+,\qquad A=D^+\setminus C,\quad B=E^+\setminus C .
+\]
+Keep the two exclusive input groups $D\setminus E$ and $E\setminus D$, and sum the inputs in $O$. They affect only $C$, through a translated linear image with a constant fiber size. For fixed retained inputs, Lemmas~\ref{lem:rank} and~\ref{lem:free} on the union of intersection simplices allow us to replace this sum by the unconstrained sum on $C$, up to a constant independent of the retained inputs and a uniform $1+o(1)$ factor. Explicitly the constant is the kernel size times $2^{-h_C}$, where $h_C$ is the codimension of the image in $C$. Empty overlap needs no replacement.
+
+In the resulting law only the $A,B$ outputs couple the two retained groups. On each side the possible outputs are exactly the affine projected images of Lemma~\ref{lem:rank}: the omitted overlap inputs project to zero there. Conditional on the two outputs the exclusive input fibers are independent and uniform. Apply \eqref{eq:seam} to the unconstrained marginal on $A,B$ obtained by summing $C$ (and any other free hidden bits). The two affine restrictions have the required uniform ribbon estimates by Lemmas~\ref{lem:rank} and~\ref{lem:free}. Thus the maximal correlation of the two retained input groups is uniformly below one, including the $1+o(1)$ replacement error. This conclusion does not require either projected output to be freely assignable.
+
+Apply \eqref{eq:blocks} to the retained groups. The conditional variances on its right redraw all of $D$ or all of $E$, respectively, including $O$. Averaging over the exterior gives, with $V_D=\E\Var(F\mid x_{D^c})$ in the fixed-column law,
+\[
+ V_{D\cup E}\le C(V_D+V_E).
+\]
+The tower property justifies the same averaging at each successive merge. The top cover uses at most $M^3-1$ merges once, giving a constant independent of $L$. Thereafter each node uses three merges, producing four children of size at most $.9n$ above a fixed cutoff. At the cutoff the bounded number of input bits forms a connected hypercube; every edge has a uniformly bounded weight ratio by \eqref{eq:weak}. Comparing with its uniform law along paths of bounded length gives a fixed Poincar\'e constant, uniformly in the exterior. More explicitly let $B(n)$ be the supremum of input Poincar\'e constants over embedded simplices of size at most $n$ in the top charts, with arbitrary fixed exteriors. After the three merges, each input edge occurs in at most four child sums. Thus above the cutoff $n_0$,
+\[
+ B(n)\le \max\{B(n_0),4C^3 B(\lfloor .9 n\rfloor)\},\qquad
+ B_{\rm torus}(L)\le C_M B(L),
+\]
+where $C\ge1$ is a merge constant and $C_M$ accounts for the single torus step. Iteration has depth $O(\log L)$, proving a polynomial conditional single-bit inequality for the entire physical column, including its periodic kernel.
+
+\subsection{Eliminating columns, including the old hidden edges}\label{sec:oldbits}
+Order the selected columns $x^1,\ldots,x^m$ and include all unselected input bits in $e^{(>k)}$ along with the columns still to be processed. Let $\nu_k$ have variables $(e^{(>k)},s^{\le k})$ with the same output weight as \eqref{eq:errors}, except that $s^1,\ldots,s^k$ are now independent coordinates of the sample space, not subject to any equations. They need not be probabilistically independent. Later outputs are well defined because a selected column affects only its own species. Start with $\nu_0=\nu$.
+
+At step $k$ put $r=(e^{(>k)},s^{<k})$, $x=x^k$. Under $\nu_{k-1}$ let $m_-(r)$ be the marginal and $\pi_r(x)$ the conditional law. Under $\nu_k$ write $m_+(r)$ and $\lambda_r(s^k)$ for the corresponding quantities. Applying Lemma~\ref{lem:rank} with the full torus and empty opposite side, then \eqref{eq:free}, shows $m_-/m_+=1+o(1)$ uniformly: the kernel multiplicity and the codimension factor are independent of the offset. Define
+\[
+ g_k(r,s^k)=\sum_x\pi_r(x)g_{k-1}(r,x),\qquad g_0=F .
+\]
+The fresh bit string $s^k$ does not occur on the right. For this step use the joint law $m_-(r)\pi_r(x)\lambda_r(s^k)$; thus conditional on $r$, the new string is a fresh draw, \emph{not} the old deterministic output. Its $(r,s^k)$ marginal is comparable to $\nu_k$. The variance decomposition gives
+\[
+ \Var_{\nu_{k-1}}g_{k-1}\le \E_{m_-}\Var_{\pi_r}g_{k-1}+C\Var_{\nu_k}g_k.
+\]
+The first term is controlled by the single-column inequality just proved.
+
+For clarity consider an already hidden bit $s^j_y$ with $j<k$, let $r'$ flip just that bit, and use $\Delta_u g=g(\cdot+u)-g(\cdot)$. The fiber bijection is the identity $x^k\mapsto x^k$. At each $x$ only one output bit changes, so the unnormalized weight ratio and hence $\pi_r(x)/\pi_{r'}(x)$ and $m_-(r)/m_-(r')$ are bounded above and below by fixed constants. Explicitly,
+\begin{align*}
+ \Delta_{s^j_y}g_k(r,s^k)
+ &=\sum_x\pi_r(x)\Delta_{s^j_y}g_{k-1}(r,x)\\
+ &\quad+\sum_x\big(\pi_{r'}(x)-\pi_r(x)\big)
+     \big(g_{k-1}(r',x)-g_k(r',s^k)\big).
+\end{align*}
+The first sum is bounded in square by Jensen's inequality. For the second apply Cauchy--Schwarz in $\pi_{r'}$ to the bounded density difference and the centered function. Squaring with a factor two, averaging under the joint law and changing $r'$ back to $r$ in the variance term yields
+\[
+ \E|\Delta_{s^j_y}g_k|^2\le 2\E|\Delta_{s^j_y}g_{k-1}|^2
+ +C\E\Var\big(g_{k-1}\mid e^{(>k)},s^{\le k}\big).
+\]
+The last conditional variance is precisely the fiber variance for the joint law above. The same identity applies to any remaining physical bit: a flip changes only boundedly many outputs. New $s^k$ edges have zero difference at this step. Passing to $\nu_k$ on the left costs a bounded factor. In particular one cannot differentiate a conditional mean by holding the old conditional density fixed.
+
+After all $m$ steps the remaining inputs are uniform and independent of the unconstrained output field. Single-bit resampling has a constant gap by Lemma~\ref{lem:correlation}, including the uniform coordinates. Substituting backward, each step costs at most a polynomial single-column constant and an extra $O(N)$ for copies of the conditional variance over edges. In detail, if $B_k$ is the single-bit constant of $\nu_k$ and $A_k$ the uniform conditional constant of the $k$th column, these estimates give $B_{k-1}\le C[A_k+B_k(1+NA_k)]$. Since $B_m=O(1)$ and the number $m$ of species is fixed, $B_0$ is polynomial. This proves the required inequality for \eqref{eq:errors}, hence \eqref{eq:full} and Theorem H by \eqref{eq:filter}. No semisimplicity of the periodic ring or low-barrier construction of every logical Pauli was used.
+
+\section{X-cube: reservoirs for planar constraints}\label{sec:xcube}
+We prove Theorem X by mixing the logical blocks and the constrained syndrome table separately. The key resource is a small set of well-separated coordinates on each plane. It allows one to impose all plane equations at once without a cost exponential in the number of planes.
+
+\subsection{The image, its sparse lifts and the logical pairs}
+Place qubits on the three outgoing cubic edges per vertex. Let $A_v^i$ be the four-edge $X$ cross through $v$ perpendicular to axis $i$, and $B_c$ the product of $Z$ on the twelve edges of cube $c$. The intersection sizes are even, and $\prod_i A_v^i=I$. Penalize each negative sign by a fixed positive energy. The vertex letter $a(v)$ is the even-weight triple of cross violations and the cube letter $b(c)$ is binary. Treat these as distinct classical sites even at the same anchor. Their possible tables are exactly
+\begin{equation*}
+ \sum_{v_i=t}a_i(v)=0,\qquad \sum_{c_i=t} b(c)=0
+ \quad(i=1,2,3,\ t\in\Z/L\Z),\tag{29}\label{eq:planes}
+\end{equation*}
+where sums are over $\F$. Necessity follows by multiplying the indicated planar checks. We prove sufficiency in a form useful for transport: a difference table of $s$ nonzero letters obeying \eqref{eq:planes} can be realized with $O(s)$ lines or rectangles, length $O((s+1)L^2)$ and $O(s+1)$ peak defects.
+
+For cube letters, a physical $X$ edge flips the four corners of a perpendicular dual square. A rectangle of such squares leaves just its four corners. A row-by-row sweep has a completed rectangle and at most one partial row, hence bounded intermediate cost. Write $P_i$ for pushing all points in direction $i$ to coordinate zero with collisions added modulo two. Expand $b=\prod_i(P_i+(1-P_i))b$. Every term containing two or more $P_i$ vanishes by the plane equations. Every remaining term contains at least two differences; applying these to each original point produces a bounded number of coplanar rectangles, deleting degenerate ones. This gives the required lift.
+
+For vertex letters a $Z$ segment along $i$ flips $t_i=\mathbf1+e_i$ at its two ends. Write $a=\sum_i\ell_i t_i$ using $(\ell_1,\ell_2,\ell_3)=(a_2,a_1,0)$. Adding the same binary table $u$ to the three coefficients leaves $a$ unchanged. Starting at $u=0$, successively set
+\[
+ u\longleftarrow u+P_i(\ell_i+u),\qquad i=1,2,3 .
+\]
+This enforces $P_i(\ell_i+u)=0$ by idempotence. If the equation already holds for $j$, the new correction projects to $P_iP_j(\ell_i+\ell_j)=0$ in direction $j$: this is the plane equation for the third component of $a$. After three updates the weight is still $O(s)$. Pair the even sets on each line and draw the segments one at a time. The common correction is essential, since independent line projections can change the requested vertex letter. These two constructions prove the assertion and give equal-dimensional unitary transport between sectors.
+
+On any product of three coordinate sets of size $l$, the $3l$ cube equations have exactly two linear dependencies. A sum of three single-coordinate coefficient functions vanishing on the product forces each constant and their sum zero. For the even vertex letters a relation forces the three coefficient functions equal at each point, hence there is exactly one dependency. The ranks of the cross and cube check groups are consequently
+\[
+ r_A=2N-3L+1,\qquad r_B=N-3L+2,\qquad k=3N-r_A-r_B=6L-3 .
+\]
+The CSS group does not contain $-I$: order all $X$ generators first and all $Z$ generators second; any scalar product must have trivial supports for both. The ground space is nonempty.
+
+For local generation let $d_i=1+x_i$ in the infinite Laurent ring, allowing inverse differences for reversed orientations. For $Z$ errors without cross defects the three $d_i z_i$ are equal, since each cross compares two directional edge sums. Their common value is divisible by $d_1d_2d_3$ by coprimality, so the vector is a cube combination. For $X$ errors without cube defects one has $\sum_i d_jd_k x'_i=0$, with $j,k$ the two axes other than $i$ and with reversed differences. Reduction modulo $d_i$ implies $x'_i=d_i y_i$; division gives $\sum_i y_i=0$. The triples of even sum are generated by pair sums, giving precisely cross combinations. Unit monomials from the edge origins only shift supports. The box argument of Section~\ref{sec:haah} now proves local generation and buffered LTQO.
+
+Take all straight winding $Z$ lines along each axis $i$. For $X$ take parallel $i$-edges at fixed longitudinal coordinate and one fixed transverse coordinate, running a row around the remaining coordinate. A partial row has at most four corners and a complete row none; a partial line has two endpoint letters. For fixed $i$ the intersection matrix on transverse coordinates consists of all row and column indicators. Their rank is $2L-1$ since the sum of all rows equals the sum of all columns and this is the sole relation. Different axes pair trivially. Total rank $3(2L-1)=k$ shows these generate both full logical families. Proposition~\ref{prop:logical} gives a polynomial bound on $|D-D_0|_w^2/\PP(F)$ where $D_0$ is normalized system trace within each block, times the block identity. It remains to mix its coefficients.
+
+\subsection{Sparse coordinates for the equations}
+By \eqref{eq:scalar}--\eqref{eq:psi} and equal block dimensions, the syndrome law is uniformly comparable to
+\begin{equation*}
+ \pi(a,b)\propto\one_{\eqref{eq:planes}}\prod_x p_x(s_x)\exp\left(\sum_D\phi_D(s_D)\right),
+ \qquad \sup_x\sum_{D\ni x}|D|\nr{\phi_D}_\infty\le C_0\eps .\tag{30}\label{eq:xcweight}
+\end{equation*}
+Here $s_x$ is one letter. Truncate \eqref{eq:psi} so the interaction diameter is at most $K_0\log N$; $K_0$ is fixed before the lower size threshold. The onsite penalty weights are positive with bounded ratios. The extension to formal tables is used in removing constraints.
+
+Choose $h=\lceil A\sqrt{\log N}\rceil$ anchor coordinates along each axis, spaced as evenly as possible. For large $L$ the separation exceeds $2K_0\log N$. For each letter species call the $h^3$ points with all coordinates anchored the core. For each nonanchor $t$ of axis $i$, the group $G_{i,t}$ consists of the $h^2$ points with $i$ coordinate $t$ and two anchored coordinates. These groups are disjoint. The exterior $B$ has at most one anchored coordinate per point. Each nonanchor plane equation now fixes one parity on one group, with right side prescribed by the exterior: the readout is $a_i$ or $b$. No core letter enters these equations.
+
+After enforcing them, the remaining anchor-plane targets obey the original dependency relations, since the complete plane contributions of every assignment obey those relations. The rank computation with $l=h$ shows that the core maps onto precisely this target space. Choose $O(h)$ fixed binary pivot coordinates in the core, parameterizing each even letter by two bits. Solve linearly for the pivots and leave the other core bits free. Delete \emph{all weight factors} touching a pivot site, including its onsite factor; a remaining bit of that site is now free. This changes normalized probabilities by at most $e^{Ch}$ in either direction by \eqref{eq:xcweight} and bounded onsite log oscillations. Substituting long linear pivot expressions directly into the interactions would not preserve weak dependence.
+
+Call this constrained law in the remaining coordinates $\pi'$ and the same weight without the group parities $\mu_0$. The latter has no pivot variables. Given all other letters, a single group under $\mu_0$ has a product law because no interaction meets two members. The two possible values of each readout have probabilities at least $d_0>0$, uniformly in the other letters. By multiplying the expectations of their signs, the conditional probability of any specified group parity is
+\[
+ \tfrac12(1+\theta),\qquad |\theta|\le(1-2d_0)^{h^2} .
+\]
+The estimate persists by averaging if other group parities and the exterior have been fixed. Choose the fixed constant $A$ so the error is at most $N^{-3}$. Successively imposing at most $6L$ parities costs $2^{-\#\mathrm{groups}}(1+O(N^{-2}))$ uniformly for every exterior. Hence $\pi'_B$ and $(\mu_0)_B$ are uniformly comparable after normalization. The argument does not replace an exponentially small conditioning probability by a constant.
+
+\subsection{Conditional updates and lifting exterior edges}
+\key{Opposite parity.} For a product group of $m$ letters with the above readout lower bound, couple the two opposite-parity conditionals at bounded expected Hamming distance independent of $m$. Generate each readout by an independent switch taking a fair bit with probability $2d_0$, otherwise the residual Bernoulli law; then draw the internal letter conditionally on its readout. Whenever there is a fair bit, both parities have equal probability given the switches and the residual draws. Flip the first fair bit, matching all unchanged letters. In the two normalized conditionals take the smaller common mass from this part. The unmatched mass is at most $C(1-2d_0)^m$, since the probability of either parity is at least $d_0$ and their difference is at most $(1-2d_0)^m$. Even paying $m$ for this part costs a constant.
+
+If one site log weight changes by at most $\delta$, its marginal at fixed group parity has likelihood ratio between $e^{-2\delta}$ and $e^{2\delta}$. Maximally couple this letter, with mismatch probability $O(\delta)$ (use the trivial bound for large $\delta$). Conditional on a mismatch the other letters either use the same law or need the opposite-parity coupling. With no remaining sites a mismatch of readouts is impossible. The expected group cost is thus $C\delta$. Changing site fields in succession and gluing couplings over their common marginals gives $C\sum_x\delta_x$. Intermediate product fields keep the same uniform readout lower bound.
+
+\key{The conditional gap.} Given $B$, resample each group and each free core letter as a block at rate one. Synchronize the clocks of two chains. Each discrepancy disappears at rate one on its own update. For a discrepancy at $y$, newly created discrepancies over all other updates have total expected rate at most $C\sum_{D\ni y}|D|\nr{\phi_D}_\infty$: in each updated group an interaction touches at most one member, and the previous coupling bounds the cost of the induced single-letter field changes. One can telescope these fields without requiring intermediate backgrounds to obey the plane constraints. For small $\eps$ creation is at most half the removal rate. The Lipschitz argument of Lemma~\ref{lem:correlation} gives gap at least $1/2$, so
+\begin{equation*}
+ \E_{\pi'}\Var(f\mid B)\le C\sum_G\E_{\pi'}\Var_G f .\tag{31}\label{eq:xinner}
+\end{equation*}
+Here $G$ includes free core sites, and $\Var_G$ fixes everything outside $G$. The unrestricted law $\mu_0$ has the single-site gap by the same argument without parity. Test it on an exterior function $g$, bound single-letter conditional variance by the sum of squared differences to all possible replacements, and compare the exterior marginals to get
+\begin{equation*}
+ \Var_{\pi'_B}g\le C\sum_{x\in B,d}\E_{b\sim\pi'_B}|g(b)-g(b^{x+d})|^2 .\tag{32}\label{eq:xouter}
+\end{equation*}
+Here $b$ temporarily denotes the whole exterior and $d$ ranges over letter increments.
+
+\key{Exterior increments.} An increment $b\mapsto b'$ changes at most three nonanchor parities. In each affected group add a fixed letter of readout one at a predetermined site. This gives a bijection $T$ of the conditional fibers. Only a bounded number of sites change, so the unnormalized weights, the exterior probabilities and the transported conditional densities have bounded ratios. For $g(b)=\E(f\mid b)$ add and subtract $\E_{s\mid b} f(b',Ts)$. Jensen on the first difference and Cauchy--Schwarz against the bounded density difference on the second give
+\[
+ |g(b)-g(b')|^2\le2\E_{s\mid b}|f(b,s)-f(b',Ts)|^2+C\Var(f\mid b').
+\]
+Summing the last term in \eqref{eq:xouter} costs $O(N)$ times the left side of \eqref{eq:xinner}. Use total variance and bound each block redraw in \eqref{eq:xinner} by all group increments preserving its readout parity, including changes in the readout kernel. On restoring the pivots each such move acquires a fixed linear compensation, independent of the starting table. Restoring the weights costs at most $e^{O(h)}$. We obtain
+\begin{equation*}
+ \Var_\pi f\le L^{O(1)}\sum_{u\in\mathcal U}\E_\pi|f(s)-f(s+u)|^2 .\tag{33}\label{eq:xmoves}
+\end{equation*}
+There are at most $CN4^{h^2+O(1)}$ moves, each supported on $O(h^2+h)=O(\log N)$ letters. The moves include individual free-core changes; we never redraw the $h^3$ core as a whole.
+
+\subsection{Returning to operators}
+For each $u$ take the sparse lift $U_u$ proved above. In the scalar block norm the average squared difference of the reference coefficients of $D_0$ is bounded, up to the normalization $Z_H/Z_w$, by $|[U_u,D]|_w^2$. Indeed transport identifies two equal-dimensional blocks and normalized trace is contractive in normalized Hilbert--Schmidt norm. Equivalently, the block-trace projection commutes with transport, applied to $D-U_uDU_u^\dagger$. The path length is polynomial and every suffix has $O(\log N)$ defects, since its syndrome is the sum of the final and prefix syndromes. By \eqref{eq:path}, \eqref{eq:project} and \eqref{eq:scalar} the sum in \eqref{eq:xmoves} is polynomially bounded by $\PP(F)$. Together with the two logical families this controls $D$ up to a single system scalar with reference coefficients. Finally the least squared distance of $F\sqrt\Gamma$ to $\sqrt\Gamma(I\otimes\BB(R))$ is $\nr{F-\E_\rho F}_\Gamma^2$. Adding the projection error proves \eqref{eq:full} and then Theorem X by \eqref{eq:filter}.
+
+\section{Twisted gauge checks and endpoint paths}\label{sec:gauge}
+The twisted model has non-Pauli quantum blocks. We keep the pinched weight as a matrix and prove a second projection estimate in its own metric. This proves the remaining quantum-lifetime assertion of Theorem G.
+
+\subsection{A commuting Type-IV center}
+Triangulate every cubic cell by the six increasing coordinate orders, each giving a tetrahedron. Edges are oriented from the earlier to the later end, using local lifts across period seams; orders agree on common faces. The seven nonzero positive binary displacement vectors index the seven outgoing edges at a site. Their values lie in $A=\F^r$, with $r=4$ for the twist. Write $a$ for an edge field, $\dd a$ for its triangle sums and $\dd\lambda$ for the edge differences of a vertex potential. Read each component of each triangle curvature as a diagonal check. A vertex is active when every triangle in its closed star is flat.
+
+On an inactive vertex define $G_v(h)=I$. On an active vertex add $h$ to all incident edges and multiply by the following sign. Over each ordered tetrahedron $[0123]$ in the closed star take a time prism. Give its lower edges the original field, vertical edges the increments $\lambda$ (here supported at $v$), and upper edges $a+\dd\lambda$. Complete diagonals by flatness. Subdivide the prism into staircase simplices by following the three ordered spatial steps with the vertical step inserted at each of the four positions in turn. On a four-simplex with consecutive edge values $a,b,c,d$ assign the exponent
+\begin{equation*}
+ \omega(a,b,c,d)=a_1b_2c_3d_4\pmod2 .\tag{34}\label{eq:twist}
+\end{equation*}
+The sign is $(-1)$ to the sum of these exponents. A zero vertical step contributes zero, so this is local. The center penalizes nonzero curvature components and negative eigenvalues of $G_v(e_j)$ by fixed positive amounts. All operators are translates with one-site period.
+
+\key{Group law.} The six face exponents of an ordered flat five-simplex sum to zero. For successive steps $a,b,c,d,e$ they are $\omega(b,c,d,e)$, the four terms obtained by adding each adjacent pair in turn, and $\omega(a,b,c,d)$; multilinearity cancels each monomial twice. For two successive increments use the product of each spatial tetrahedron with a time triangle. Subdivide by all shuffles preserving the three spatial and two time steps, assign the third time edge the sum of the increments and complete by flatness. Summing the five-simplex identities cancels internal faces. The three time edges give exactly the two successive prisms and the combined prism. Spatial sides cancel between neighboring tetrahedra. This calculation needs only the union of the active increment stars: a boundary side contains no increment vertex and has zero time contribution. Curvature and the active set are unchanged by gradients. Thus on each curvature sector the active operations give an abelian group representation, and the binary generators are commuting Hermitian involutions. No sign rule on an unfilled nonflat prism is required.
+
+\key{Flat orbits and the twist.} A zero-period flat field integrates to a potential: triangular relations reduce diagonal steps to cubic steps, and square relations exchange coordinate steps. Flat orbits modulo gradients are therefore indexed by $(a,b,c)\in A^3$, the three periods. The constant potential $h$ stabilizes each configuration. Its sign is constant on an orbit by the group law and equals $(-1)^{\det[a,b,c,h]}$. To compute it choose the representative supported on the three periodic seams and close the time direction. The nonzero contributions require a step crossing each seam and one time step. The six spatial orders at the common seam cube and the four time insertion positions give every permutation once; signs in the determinant coincide in characteristic two. In a transitive signed permutation action an invariant vector is determined by its coefficient at one configuration, and exists nontrivially exactly when the stabilizer sign is trivial. Hence the ground dimension is
+\[
+ 16^3-15\cdot14\cdot12=1576,
+\]
+not a power of two. This is not a qubit stabilizer space in disguise. The base group is abelian. One can nevertheless see noncommuting projective data directly: fixing fluxes $e_1,e_2$ and inserting them in all orders among two remaining steps $u,v$ in \eqref{eq:twist} leaves only the first two slots for those fluxes. The multiplier is $(-1)^{u_3v_4}$, realized by $Z^{u_4}X^{u_3}$, with anticommuting generators. This calculation is specific to the double-flux reduction.
+
+\key{Local compression.} Expand a small-box operator into fixed edge shifts times diagonal functions. A shift changing curvature is killed by flat compression. Otherwise it is a compactly supported gradient in a slightly larger box: integrate from the connected exterior with potential zero using the triangle relations. Active vertex operations in the buffer remove this shift on the local ground space, leaving a diagonal factor including their signs. Average that factor over inner vertex operations in a larger flat box. The signs cancel in conjugation, and any two local flat restrictions are related by a potential that can be cut off in the buffer. The average is the same scalar for all such restrictions. Only buffered local ground conditions were used, proving LTQO.
+
+\subsection{The left price of a character string}
+Let $Z_e^j$ be multiplication by $(-1)^{(a_e)_j}$. This preserves curvature and flips the $j$th vertex check at each active endpoint. For a full check table its sector transfer is determined, since activity is known. Let $U_\gamma$ be the product for a path or a subpath. Interior incidences cancel, so $U_\gamma^\dagger H_cU_\gamma-H_c$ is a bounded function of checks depending only on endpoint neighborhoods.
+
+Each activity $K_C$ of \eqref{eq:gas} commutes with all curvature readings. A nonzero matrix element thus joins fields whose difference is curl-free and supported on the activity support. For $|C|<c_1 L$ this difference is a gradient supported in a box of diameter $O(|C|)$, with potential zero outside a slightly larger box. If that box misses both endpoints, integration along $\gamma$ gives zero even when the string traverses the box. Such an activity commutes with $U_\gamma$. At size $n$ at most $C(n+1)^3 C_1^n$ small connected sets can contribute near the endpoints. For the large ones the weighted sum is at most $CN(C_2\eps)^{c_1 L}$ after adjusting constants. Hence the exponent in \eqref{eq:replace} is $O(\eps)$, uniformly also on $|z|\le2$. At real physical coupling $U_\gamma$ permutes check sectors and $H_c$ is scalar there. Consequently
+\begin{equation*}
+ \nr{W^{1/2}U_\gamma W^{-1/2}}^2
+ =r_{\rm sp}(W^{-1}U_\gamma^\dagger W U_\gamma)\le C,\tag{35}\label{eq:endprice}
+\end{equation*}
+where $r_{\rm sp}$ is spectral radius. Indeed the matrix on the right is similar to the positive operator giving the squared norm, and factors as the bounded block scalar $e^{\beta H_c}e^{-\beta U_\gamma^\dagger H_cU_\gamma}$ times $Z^{-1}Z^{U_\gamma}$. This does not invoke an operator-monotonicity property of noncommuting exponentials.
+
+\subsection{Resolving inactive vertices in the matrix metric}
+Work at fixed curvature $b$, preserved by $D,W$ and every character path. For each component choose three fundamental closed loops. In addition, order the inactive vertices in a chain and connect successive ones by paths of length $O(L)$, again for each component. Call all these involutions $U_i$, with endpoint sets $E_i$ (empty for loops). The endpoint multiplicity is bounded. Within this curvature sector they commute with all the checks.
+
+If two fields have all the same path readings, their difference is a gradient by the closed-loop readings, and its potential is constant on the inactive vertices by the chain readings. Subtract that constant, or use any potential if all vertices are active. Thus active vertex operations act transitively, up to signs, within each path-reading space. For any specified character of their abelian group, one coefficient again determines all coefficients. Each joint eigenspace of the path readings and the old checks has dimension at most one. Their system commutant is therefore commutative. Closed loops alone would not constrain differences of potentials between inactive vertices.
+
+One cannot simply average orthogonal conjugations, since $W$ need not commute with the path readings. Equip $\DD$ on this curvature sector with $|\cdot|_W$. It is invariant under the following maps and their metric adjoints:
+\[
+ T'_i=L_{U_i}-R_{U_i},\qquad (T'_i)^*=L_{W^{-1}U_i W}-R_{U_i} .
+\]
+Right multiplication by $U_i$ is an isometric involution. On its positive and negative subspaces $T'_i$ equals plus or minus twice an idempotent. For any idempotent $P$, $x-Px\in\ker P$, so $\nr{Px}\ge\nr x$ on $(\ker P)^\perp$. It follows that $Q'_i=(T'_i)^*T'_i$ obeys $(Q'_i)^2\ge4Q'_i$.
+
+\key{Control of the mixed adjoints.} In this sector $[U_i,H_c]=0$, so $W^{-1}U_iW=Z^{-1}U_iZ$. On the \emph{full} space first form $Z^{-1}U_iZU_i-I$. Its norm is $O(\eps)$ for $|z|\le2$ by \eqref{eq:replace} and the endpoint count; the degree-$n$ coefficient has norm $\le C\eps 2^{-n}$. For $n<c_1L$, every connected component of its Taylor support must be affected by $U_i$, by the ratio cancellation following Lemma~\ref{lem:gas}. Each lies within $O(n)$ of $E_i$, and its products of activities and their conjugates commute with curvature. If $E_j$ is farther than $Cn$ from $E_i$, each such component commutes with $U_j$ by the compact-gradient argument. A closed path has no affected small component. Restricting the result only now to the curvature sector yields
+\begin{equation*}
+ \nr{[U_j,W^{-1}U_iW]}\le C\eps\left(e^{-c\dist(E_i,E_j)}+e^{-cL}\right),\tag{36}\label{eq:mixed}
+\end{equation*}
+with distance from the empty set infinite. In particular a possibly nonlocal curvature-sector projection has not been used as a local letter.
+
+For $B=[U_j,W^{-1}U_iW]$, the left multiplier norm in the weighted space is bounded by
+\[
+ \nr{W^{1/2}BW^{-1/2}}\le\sqrt{\nr B\,\nr{WBW^{-1}}} .
+\]
+Apply scalar strip interpolation to matrix elements of $W^zBW^{-z}$: divide by $\nr B^{1-z}\nr{WBW^{-1}}^z$, multiply by $e^{\delta(z^2-1)}$, use the maximum principle on expanding rectangles and let $\delta\downarrow0$ (the zero case is trivial). The adjoint of $WBW^{-1}$ is the commutator in \eqref{eq:mixed} with indices exchanged. Bounded endpoint density and $O(N)$ total paths now give an $O(\eps)$ row sum for the mixed adjoint commutators in this metric. Apply \eqref{eq:q} once more to obtain a squared distance to the common kernel bounded by $C\sum_i |[U_i,D]|_W^2$ in each sector, uniformly.
+
+By \eqref{eq:path} and \eqref{eq:endprice} the latter sum is at most $CNL^2$ times the sum of all elementary character gradients on that sector. Sum over $b$: elementary steps preserve $b$, so the sum is exactly the global sum, not a worst-case bound multiplied by the number of sectors. Their transfers are deterministic, hence \eqref{eq:project} applies in the pinched weight. The approximating system algebra is the direct sum of the commutative fixed algebras. Transferring its distance back to $\sqrt\Gamma$ and adding the first projection error gives static constant $C(1+N^2L^2)$. By \eqref{eq:filter} and Proposition~\ref{prop:row}, $T_\eta\le L^{O(1)}$. Curvature was preserved by the auxiliary transport, not assumed to be conserved by the noisy dynamics.
+
+\section{Closed networks and slow mixing}\label{sec:slow}
+We now prove the full-mixing assertions of Theorem G. The proof separates a static estimate on the \emph{perturbed} thermal measure from a dynamical estimate which depends on the filter width. These estimates use different aspects of locality.
+
+\subsection{The high-temperature end}
+At sufficiently small $\beta J$ a general bounded-range Hamiltonian has a polynomial full-mixing bound for all the widths here. Use the zero commuting center with $\beta H$ as perturbation in the imaginary-time and pinching expansions, retaining the original physical time in the filters. In detail, rescale the imaginary-time interval to length one; the order parameter in the series is then $C\beta J$, and the local input $[H,S]$ needed for the measured-frequency comparison still has norm $O(J)$. Choose all one-site diagonal projections as checks. Each resulting block has system dimension one. Every pinched activity is a diagonal function of just the sites in its support, so \eqref{eq:psi} and \eqref{eq:weak} hold with $C\beta J$ in place of $C\eps$, without a generation hypothesis. The full product of site alphabets has no constraints. Lemma~\ref{lem:correlation} gives a constant resampling gap; the conditional variances are bounded by sums over all powers of a cyclic site permutation. These on-site steps transfer sectors deterministically and are covered by \eqref{eq:project}. Thus the static full-variance constant is $O(1+N)$ and \eqref{eq:filter} proves polynomial mixing. This also explains the high-temperature entry for $D_4$ in Figure~\ref{fig:regimes}.
+
+\subsection{Closed curvature networks}
+Use $A=\F$ on the cubic cellulation for the toric model, and $A=\gcode$ on the triangulation for the twist. In both cases write $r=\dim_{\F}A$. Work in the edge-value basis. The face curvature $b=\dd a$ satisfies conservation: the sum over the boundary of each three-cell vanishes, since each edge appears twice. Thus the nonzero dual edges labeled by $b$ form a closed network. Count its size $|b|$ by nonzero faces and take components by sharing a dual vertex. Each component is closed. There are $3r$ binary homology coordinates; their sum for an exact curvature is zero. Conversely any closed network with zero total class is an exact curvature.
+
+Here are details of the filling facts used in this assertion. A change of one primal edge gives the boundary of its dual face. For each bit split a closed chain into walks by pairing incident occupied edges at every vertex. On the infinite periodic cover a closed walk in a box can be filled within that box enlarged by a fixed distance: cone its polygonal path to a point of the box, subdivide the resulting triangles where they meet the dual cells, and in each three-cell project the pieces from an interior point missing the two-dimensional pieces to its boundary. This fixes the boundary of the cell and introduces no new boundary into the chain. Subdivide faces to a common triangulation. On a face, away from its edges, adjacent triangles have equal coefficients since the boundary lies in the one-skeleton; hence the result is a sum of whole dual faces modulo two. Equivalently the projection can be made piecewise linear by triangulating the cones from the chosen interior points. For the tetrahedral lattice one may take the dual of the barycentric subdivision, with each dual cell a piecewise linear ball of uniformly bounded diameter; do the radial operation in ball coordinates. The same argument fills the bounded loops needed for any local change of route.
+
+For a periodic walk lift, its endpoint displacement is $L$ times an integer triple. To see that only this triple modulo two survives, choose one dual vertex type and fixed dual paths between its neighboring translates. Join every vertex to its local representative of that type by a bounded path. Replacing each step by these connectors and coordinate paths changes the chain by bounded loops, filled as above. Exchanges of neighboring coordinate steps change it by translated bounded loops as well. After sorting, backtracks cancel and only straight periods remain; parallel representatives differ by strips of the same exchanges. Conversely a dual face boundary has zero periods. This proves the class assertion bitwise. A component of size $m$ below a fixed small multiple of $L$ fits in a lifted box of diameter $O(m+1)$ and has a filling supported in a slightly enlarged such box. A nonzero class needs at least $cL$ edges.
+
+At fixed achievable curvature, two fields differ by a flat field. The three periods of that difference classify it modulo gradients, by integration as in Section~\ref{sec:gauge}. Hence there are $2^{3r}$ full gradient orbits $o$, labeled by the edge sums along three fixed loops. Use these orbits even when some vertices are inactive. Let $P_{b,o}$ project diagonally onto the corresponding fields and $p(b,o)=\Tr(\rho P_{b,o})$, $p(b)=\sum_o p(b,o)$.
+
+\begin{proposition}[Thermal orbit ratios]\label{prop:ratio}
+At each sufficiently low fixed temperature, for a sufficiently small ball and large $L$,
+\begin{equation*}
+ \frac{p(b,o)}{p(b,o')}=1+O(e^{-cL}),\qquad
+ \frac{p(b)}{p(b')}\le C\exp[-(\beta J_{\min}-C_0)m].\tag{57}\label{eq:ratios}
+\end{equation*}
+Here $b'$ deletes complete components of total class zero with $m$ occupied faces, and $J_{\min}>0$ is the minimum face penalty. The constant $C_0$ can be chosen independent of low temperature by shrinking the perturbation radius at each $\beta$.
+\end{proposition}
+\begin{proof}[Toric case]
+At fixed $b$ each orbit is a free transitive set for vertex flips modulo the global constant. The corresponding permutation representation contains every even star sign table once, by summing the translates of one field with each character. Orbit projections commute with all checks. In tracing against them we may thus use the pinched weight and then \eqref{eq:scalar}. For the same star table the scalar weight is independent of $o$. Deleting $m$ faces retains the same star choices, removes at least $J_{\min}m$ of energy and changes the correction in \eqref{eq:psi} by at most $C_\beta\eps m$. Choose this last coefficient at most one. Summing gives both bounds.
+\end{proof}
+
+\subsection{The twisted orbit trace}
+\begin{proof}[Proof of Proposition~\ref{prop:ratio} for Type-IV]
+We cannot treat the twisted blocks as stabilizer scalars. Instead trace the unpinched Dyson expansion directly on a full gradient orbit. Choose $a_0$ in the orbit and write $a=a_0+\dd\xi$ with independent uniform vertex potentials $\xi$. This samples the orbit uniformly, each field with $|A|$ preimages. On the active set $I_b$ the vertex Boltzmann factors have the expansion
+\[
+ \prod_j c_j(1+t_jG_v(e_j)),\qquad c_j=(1+e^{-\beta J_j})/2,\qquad t_j=\tanh(\beta J_j/2)<1,
+\]
+where $J_j$ is the vertex penalty of component $j$. Inactive factors equal one. With $E_f(b)$ the face energy define the residual trace $Z_{b,o}$ by
+\[
+ \Tr(P_{b,o}e^{-\beta H})=|A|^{N-1} e^{-\beta E_f(b)}
+ \left(\prod_{v\in I_b}\prod_j c_j\right) Z_{b,o} .
+\]
+The product per active vertex is in $[2^{-4},1]$. We describe the scalar expansion of $Z_{b,o}$ and, importantly, its convergence when $t=\max_j t_j$ is arbitrarily close to one.
+
+\key{Letters and translations.} Expand $e^{-\beta H}$ as $e^{-\beta H_c}$ times the interaction-picture series of Section~\ref{sec:pinch}, without pinching. Each letter is supported in a fixed box and is a sum of fixed edge shifts times diagonal functions. For a local matrix $B$ this follows by grouping its entries $B_{a+u,a}$ by $u$; the sum of coefficient suprema is at most the local alphabet size times $\nr B$. After summing multiplicities and ordered times as in \eqref{eq:gas}, distinct perturbation anchors $X$ cost at most $(e^{C_\beta\eps}-1)^{|X|}$ in absolute coefficient sum. This bound includes evaluation on configurations changed by previous letters.
+
+Choose the terms of the active vertex product by increments $\lambda_v\in A$ with $\lambda_v=0$ when inactive. Each nonzero vertex costs at most $t$, apart from a phase of modulus one. In a diagonal matrix element the net shift of the Dyson word must be $\dd\lambda$, because the vertex operations translate by that gradient and additions have order two. Indeed the vertex product preserves curvature, so any contributing intermediate field after the Dyson word has the original curvature and active set. Off the fixed neighborhoods of $X$, neighboring $\lambda$'s must agree. Evaluate signs in a fixed vertex order on the field after the word. Only neighboring increments can alter the edges used by a sign, so its dependence on fields and increments is local.
+
+\key{Factorization.} Use a bounded-degree graph on typed points, the possible perturbation anchors and the possible occupied vertices $\{v:\lambda_v\ne0\}$. Join points within a sufficiently large fixed distance that separated components have disjoint edge sets, vertex neighborhoods, potentials $\xi$ used in evaluations and local shift equations. A local shift equation on an edge with no nearby occupied point is automatic. Every other equation belongs to just one component. The sum over time interlacings of disjoint Dyson groups factors, the phase computations have disjoint inputs, and averaging over independent $\xi$ also factors. Consequently $Z_{b,o}$ is a scalar hard-core sum as in \eqref{eq:gas}, one activity per connected occupied set after summing labels and words. The empty activity family contributes one. A component of size $j<cL$ uses only a box of diameter $Cj$. If two backgrounds agree in curvature on a slightly larger box, the two representatives differ by a gradient there. Translate the independent potentials within that box to match the representatives on every used edge. Thus small activities depend only on the local curvature, not on $o$. Individual unaveraged phases need not have this invariance.
+
+\key{Counting with a volume weight.} For a connected group through a fixed point let $m$ be the number of distinct anchors and $n$ the number of nonzero vertices. A direct count $C^nt^n$ would fail at low temperature. Partition into cubic boxes of side lengths between $K$ and $2K$, using $K$ fixed and large compared with the interaction neighborhoods. The touched boxes form a connected animal in a coarse graph of degree bounded independently of $K$. At most $C m$ boxes are near an anchor, including the fixed buffer where a shift equation could change. In every other touched box the potential $\lambda$ is constant throughout by the nearest-neighbor equations, and nonzero since the box is touched. Each such box costs at least $K^3$ occupied vertices. Thus the animal has at most $Cm+n/K^3$ boxes. Count its shapes by a tree traversal, mark the near boxes, allow all subsets of anchors and all vertex labels inside the near boxes, and only a constant number of choices per other box. This gives at most $C_K^m C^{1+n/K^3}$ choices, with the second base independent of $K$. These estimates apply to an isolated compatible component since the shift equations separate. The earlier absolute word sum then bounds the total weight through the fixed point at $(m,n)$ by
+\[
+ C(C_{K,\beta}\eps)^m (C^{1/K^3}t)^n .
+\]
+For $m=0$ a nonempty contribution must have constant nonzero $\lambda$ on the whole graph, so $n=N$; if any vertex is inactive it is absent. This term is why exact equality of flat-orbit weights at finite volume would be incorrect.
+
+Let $d_0$ be the maximum degree of the graph on typed points. First take $K$ large so $C^{1/K^3}t<1$. Next choose $\tau>0$ and a further margin $a>0$ so the $n$ sum is still geometric after multiplication by $e^{[\tau(1+d_0)+a](m+n)}$. Finally take $\eps$ small and $L$ large. The resulting per-point absolute sum is less than $1-e^{-\tau}$, since the $m\ge1$ part is $O_\beta(\eps)$ and the $m=0$ part decays exponentially in $N$. This choice is for fixed finite $\beta$, not zero temperature.
+
+\key{Ratios.} The proof of Lemma~\ref{lem:gas} now works with $e^\tau$ in place of $2$ and $1-e^{-\tau}$ in place of $1/2$ in the one-point remainder. For two sets of scalar activities the replacement argument gives an absolute ratio bound $\exp(\sum_C e^{\tau|N[C]|}|\Delta_C|)$ and the corresponding difference-from-one bound. The individual activities may be complex but the total traces are positive. Changing only $o$ affects groups of size at least $cL$, costing $O(Ne^{-c'L})$ in the exponent by the spare margin. Changing $s$ curvature positions affects a small group of size $j$ only if a changed position lies within $Cj$ of it. The number of possible nearby roots is at most $Cs(j+1)^3$. Summing the spare exponential tail, and noting small groups have at least one anchor, costs $C_\beta\eps s+O(Ne^{-c'L})$. Make the first coefficient at most one. The active set changes at $O(s)$ vertices, each extracted factor costing at most $2^4$ in a ratio. Deletion reduces face energy by at least $J_{\min}s$. Combining the prefactors and summing the same number of orbits gives \eqref{eq:ratios}, with $C_0$ independent of $\beta$ in the stated sense.
+\end{proof}
+
+\subsection{Peierls estimate and a repaired sign}\label{sec:repair}
+Suppose a component has size at least $\delta L$ for fixed small $\delta>0$. Its class is in the span of the other classes because their total is zero. From those choose at most $3r$ more components giving a zero total class together with the first. For a prescribed labeled collection of this kind deletion is injective: the deleted data are fixed and the remaining components are unchanged. The number of collections with total size $m$ is at most $N^{O(1)}C_1^m$, by choosing a bounded number of roots, traversing connected sets on a bounded-degree graph, assigning the finite edge labels, and counting the compositions of $m$. Proposition~\ref{prop:ratio} therefore bounds the total probability of a bad table by
+\[
+ \Pr(\exists\text{ component of size }\ge\delta L)
+ \le C N^{O(1)}\sum_{m\ge\delta L} C_1^m e^{-(\beta J_{\min}-C_0)m}\le e^{-c_\delta L}
+\]
+for $\beta$ large enough. The estimate concerns the actual Gibbs measurement, not a classical assumption about the dynamics.
+
+Choose a filling threshold $\delta_0L$ below the chart limit. For each component $b_i$ below it, fix a filling $u(b_i)$ in its local box with $\dd u(b_i)=b_i$. If all components qualify, read one bit of a fixed period of the flat field $a+\sum_i u(b_i)$, and let $A$ be its sign. On other inputs use the raw period sign. Hereafter $A$ denotes this diagonal observable, not the coefficient group. Then $A^2=I$, and $|\Tr\rho A|\le Ce^{-cL}$ by the first ratio in \eqref{eq:ratios}: at fixed curvature the repair is just a translation of the orbit labels.
+
+Take the good-input threshold $\delta L$ strictly smaller than the filling threshold. A change in any one box of the fixed local range meets at most a bounded number of old components and creates, joins or cuts only a bounded number there, since the boundary of the altered face set has bounded size. From a good input all affected new components are below $\delta_0 L$ if $\delta$ was chosen sufficiently small. Unaffected fillings cancel. The change of edge field plus the old and new affected fillings is flat and supported in a box of diameter $O(\delta L+1)$ near the change. It has zero periods by integration from the exterior. Hence for every bounded local operator $O_x$, expansion into local matrix units gives
+\[
+ [A,O_x]P_{\rm good}=0,\qquad
+ \nr{[A,O_x]}_\rho\le C e^{-cL},\qquad \nr{[A,H]}_\rho\le CN e^{-cL} .
+\]
+In the second inequality use $[A,O_x]^\dagger[A,O_x]\le4\nr{O_x}^2(I-P_{\rm good})$ and decrease $c$ to absorb the square root. This is a right-input statement; $\rho$ need not be diagonal.
+
+\subsection{Passing the slow sign through the two baths}\label{sec:drift}
+Define $\nr X_{\rm r}=\nr{\rho^{-1/2}X\sqrt\rho}$, $\mathfrak d(X)=\nr{[A,X]}_\rho$, $h=\mathfrak d(H)$. The product rule and invariance of $\rho$ under $\tau_t$ imply
+\begin{equation*}
+ \begin{aligned}
+ \mathfrak d(XY)&\le\mathfrak d(X)\nr Y_{\rm r}+\nr X\mathfrak d(Y),\\
+ \mathfrak d(\tau_t X)&\le\mathfrak d(X)+|t|h(\nr X+\nr X_{\rm r}).
+ \end{aligned}\tag{58}\label{eq:drift}
+\end{equation*}
+For the second bound rotate the commutator back and integrate $\tau_{-t}A-A$; right multiplication by $X$ has the indicated cost. Both norms of $S$ and $S^\dagger$ are bounded by \eqref{eq:imag}.
+
+Call a family controlled if both operator norms are polynomial in $N,1+1/\sigma$ and $\mathfrak d$ is bounded by such a polynomial times $e^{-cL}$. Check adjoints separately. Fixed-length products are controlled by \eqref{eq:drift}. The map $f(\ad_H)$ preserves control. In \eqref{eq:tanh} for $s<1$ integrate the time translates of $\ii[H,X]$ between $-s$ and $s$. This commutator is controlled by the product rule since $H$ has both norms $O(N)$ and $h\le CNe^{-cL}$. For $s\ge1$ use \eqref{eq:drift} and the exponentially decaying kernel. The same proof works with $f(-\ad_H)$ for adjoints. In the ordinary and right-cost norms $\tau_s$ is isometric.
+
+For \eqref{eq:first} the time jumps and their adjoints therefore have these bounds with an extra $1+|t|$ factor. Products of two can be integrated using Gaussian moments. For \eqref{eq:second} use the time integral of $k_\sigma(t)\tau_t S$ with the Fourier phase and $\sqrt{p_\sigma(y)}$. Its $L^1$ window norm is $O(\sigma^{-1/2})$ and its first absolute time moment $O(\sigma^{-3/2})$. Thus the same polynomial control holds on $|y|\le C_1(N+1)$, including adjoints, with only polynomial cost for integration.
+
+\key{Uniform readout cutoff.} In the tail take explicitly
+\[
+ \boxed{\ C_1>\max\!\left(4(J+1),\ C_2\tmax\sqrt{\log d+\beta J+1}\right)\ },\qquad C_2=32 .
+\]
+Indeed there are at most $d^{2N}$ spectral pairs, $|\omega|\le2JN$, and the right-cost norm of an individual spectral pair is bounded by $e^{\beta JN}$ times its bare bound. Also $\mathfrak d(B)\le2\nr B$ for this involution. Since $|y-\omega|\ge|y|/2$ in the tail, each relevant norm of a readout jump or its adjoint is at most
+\[
+ C e^{(2\log d+\beta J)N}\sigma^{-1/2}e^{-y^2/(16\sigma^2)} .
+\]
+Already half of the Gaussian exponent absorbs the volume factor with a remaining $e^{-c(N+1)^2}$ uniformly up to $\sigma=\tmax$. Squaring and integrating the other half cancels $\sigma^{-1}$ by rescaling. This controls all integrated quadratic terms, including their commutator costs, without integrating a constant estimate over an infinite readout range.
+
+Thus $R_0$ and $C$ are controlled in both baths. With $J_j$ denoting weighted jumps, trace preservation gives the exact Heisenberg identity
+\[
+ \LL A=\ii[H,A]+\sum_j J_j^\dagger[A,J_j]+[A,C] .
+\]
+The last term is not $[A,C^\dagger]$: expand $C^\dagger A+AC$ using $C^\dagger+C=-R_0$. The preceding integrated bounds give
+\[
+ \nr{\LL A}_\rho\le \poly(N,1+1/\sigma)e^{-cL} .
+\]
+By stationarity and Schwarz, $\Phi_s$ contracts in $\nr{\cdot}_\rho$, whence $\nr{\Phi_s A-A}_\rho\le s\nr{\LL A}_\rho$. Choose $c_*,c'>0$ so that the degree in $1/\sigma$ times $c_*$ plus $c'$ is less than $c$. Throughout the asserted range up to time $e^{c'L}$,
+\[
+ \nr{\Phi_s A-(\Tr\rho A)I}\ge \nr{\Phi_s A-(\Tr\rho A)I}_\rho\ge1-o(1).
+\]
+A system eigenstate attaining the operator norm of the Hermitian difference witnesses trace distance at least $1/2-o(1)$ by duality. This proves the claimed slow full mixing.
+
+\key{Orbit-preserving exception.} Suppose $H$ commutes with every $P_{b,o}$. Choose a normalized single-site shift--character basis instead of the matrix units (the change of Hilbert--Schmidt basis is unitary). Each fixed shift maps an orbit to a definite orbit, and the same transfer holds after time or frequency filtering since every energy projection preserves orbits. The orbit map is bijective on the orbit labels for a fixed shift. Hence $R_0,C$ preserve orbits. The sign is constant on each orbit and agrees on each transfer from a good orbit, so $(\LL A)P_{\rm good}=0$, including in the exact baths. Section~\ref{sec:rate} bounds $\nr{\LL A}$ by $CN$ at all widths. This proves the same slowdown without a width cutoff. A diagonal single-edge field can preserve the orbits while failing to commute with vertex checks. For a general perturbation, \eqref{eq:drift} instead allows accumulation over very long real times. Together with Sections~\ref{sec:pauli} and~\ref{sec:gauge} this completes Theorem G.
+
+\section{Intrinsic dihedral gauge theory}\label{sec:dihedral}
+We prove Theorem D. The issue here is the scope of the \emph{second} comparison after projection. A linear energy barrier by itself would not exclude an entropic argument using many paths. We give a separate thermal witness which excludes that comparison for an entire specified step table.
+
+\subsection{Gauge orbits and a commuting refinement}
+Write the order-eight group $D_4$ as triples in $\F^3$ with product
+\[
+ (a,b,z)(a',b',z')=(a+a',b+b',z+z'+ab').
+\]
+The last bit is central. Bilinearity gives associativity; the two quotient generators square to one and their product has order four, with commutator the central involution. Put group variables on all three directions of the cubic lattice, using inversion on reversed edges. At a vertex average the star action that left multiplies outgoing edges by $g$ and right multiplies incoming edges by $g^{-1}$, over $g\in D_4$. On every plaquette project diagonally onto identity ordered holonomy. Penalize violation of these two projections by $J_v,J_f>0$, respectively. The averages are projections by the group law, neighboring actions commute by left--right commutation, and a face holonomy changes only by conjugation at its basepoint. Thus the terms commute.
+
+In a flat configuration parallel transport on the periodic cover is path-independent by exchanging adjacent steps across faces and cancelling backtracks. Fixing a root and a tree gauges away the tree labels; the three periods commute and the residual choice at the root conjugates all three \emph{simultaneously}. Conversely commuting periods give a flat configuration supported on the three seams. The invariant space has one equal-amplitude vector per orbit. Two elements commute exactly when their quotient vectors in $\F^2$ have zero determinant, so the nonzero quotient vectors in a commuting triple lie in one common line. The counts are
+\[
+ \#\{\text{ordered commuting triples}\}=8+3(4^3-2^3)=176,
+ \qquad \dim P_{\rm ground}=8+(176-8)/2=92 .
+\]
+The eight central triples are fixed; every other simultaneous orbit has size two because the common centralizer has size four.
+
+For local compression, compare two flat fields in a buffered box identical outside a smaller box. From a common boundary root integrate the two fields and take their relative vertex gauge. Path independence gives a well-defined transformation equal to the identity on the connected exterior. Thus after local flat compression, each matrix unit in the smaller box can be split according to the finitely many input labels in the buffer into pieces that are interior gauge transformations times diagonal functions; nonflat outputs are killed. On vertex-invariant vectors the transformations drop out. Averaging the remaining diagonal functions over interior gauges is scalar, since any two flat restrictions to the smaller box are related by a vertex gauge that can be extended in the buffer. This proves buffered LTQO without assuming the group abelian.
+
+Fourier transform only $z$ on each edge by the binary Walsh matrix, and denote its dual bit by $k_e$. The following are commuting refined readings.
+\begin{enumerate}
+\item Read the quotient face curvatures $q_p$ of the $(a,b)$ fields and the parity $\sigma_v=\sum_{e\ni v} k_e$. Here $\sigma_v$ is a bit, unrelated to the filter width.
+\item The central star acts by $(-1)^{\sigma_v}$. On odd parity the star average vanishes, and we set the two quotient star generators to the identity. On even parity use their actual signed quotient shifts. Their commutator is the central action, hence trivial there, and their squares are one. The star average is the even indicator times their two positive projections.
+\item At $q_p\ne0$ the flat-face projector vanishes; set the extra face generator to the identity. At $q_p=0$ use the sign of the central holonomy bit. In the original basis that bit is the sum of the edge $z$'s plus a function of the quotient labels. In the Fourier basis its sign is a signed flip of the four boundary $k$'s. Central holonomy is unchanged by conjugation, so the gated operator commutes with vertex actions. The face projector is the zero-quotient indicator times its positive projection.
+\end{enumerate}
+The face flips preserve all $\sigma_v$, and the stars preserve the quotient curvatures and $k$. The two gates above are needed: on odd stars the quotient generators need not commute, and off flat quotient the central bit is not a class function. Let $\DD$ now denote the commutant of all these refined checks.
+
+\subsection{Why a surface, not an endpoint path, is required}
+For comparison, in a single square layer flat holonomy pairs give $40$ ordered commuting pairs and $22$ orbits: two central first-element classes each allow five conjugacy classes of second elements, and each of three noncentral classes has an abelian centralizer of order four. In that geometry $k$ lives on dual edges and the parity is dual face curvature. In three dimensions $k$ instead lives on dual \emph{faces}, and differences preserving $\sigma_v$ are closed primal one-chains. On the quotient-pure-gradient, even-star sector, the three $k$ homology bits are real degrees of freedom. To see this, gauge the quotient to zero. On central flat fields the remaining gauge identifications are central gradients, leaving eight period choices. The central Walsh transform of a uniform sum over gradients vanishes unless $k$ is even at every star, by character orthogonality. Summing the eight period choices with each of the eight Walsh signs then selects the corresponding $k$ homology, since the pairing of the three transverse cuts with three coordinate loops is the identity. Averaging back over quotient gauges only changes signs and quotient labels, not $k$. Thus all eight readings occur; quotient characters alone miss them.
+
+A diagonal character $(-1)^{\langle u,k\rangle}$ changes the active face signs on $\dd u$. To distinguish closed $k$ chains modulo face boundaries it must be insensitive to boundaries, so $u$ must be a cocycle, and a nonconstant homology reading requires nonzero cohomology. Consider any bounded-range character steps accumulating such a $u$ from zero. Choose a direction with final period one. On the $L^2$ parallel loops record the intermediate parities of $u$. Every step changes $O(1)$ entries; the final array is all ones, so some array has at least one third of each value. It has $\Omega(L)$ disagreeing nearest-neighbor pairs on the transverse torus: if at least $L/4$ rows are mixed this follows within rows, and otherwise there must be pure rows of both kinds, forcing two changes in every column. For each disagreeing pair the longitudinal strip between the loops has odd sum of $\dd u$ by cancellation of internal edges. Different transverse pairs give disjoint plaquette sets. Thus at least $cL$ faces flip on a fully active ground configuration. Conversely sweeping a transverse sheet one row at a time has perimeter $O(L)$. This proves a $\Theta(L)$ maximum-violation barrier optimized over these sweeps. Even closing some gates cannot remove the count for a table still using $\dd u$ as its flip rule:
+\[
+ |\{p:q_p\ne0\}|+|\{p:(\dd u)_p\ne0,\ q_p=0\}|\ge |\supp\dd u| .
+\]
+This is a statement about cumulative characters, not a representation of arbitrary quantum steps by classical surfaces.
+
+\subsection{An entropic obstruction for diagonal steps}
+Let $\SSS$ be any polynomial-size list of uniformly bounded fixed-range system steps diagonal in the $(a,b,k)$ basis, including local gates defined from diagonal inactive flags. One may include the old refined check operators as extra gradients, since they commute with $D\in\DD$. For any probability family of admissible spaces, suppose
+\begin{equation*}
+ \int\dist_2(\sqrt\Gamma D,\MM_t)^2\,\dd\nu(t)
+ \le B_{\rm diag}\sum_{g\in\SSS}\nr{\sqrt\Gamma[g,D]}_2^2\qquad(D\in\DD).
+ \tag{D}\label{eq:diag}
+\end{equation*}
+We show that $B_{\rm diag}\ge e^{cL}$ for large $L$ at sufficiently low fixed temperature at this center, also if the right side uses the pinched left weight. The spaces are not required to be associated with any particular decoding scheme.
+
+\key{Conditioning on a rare sector.} Let $P_*$ select quotient fields that are pure gradients and all $\sigma_v=0$. This commutes with the refined checks and every allowed step. In the original group basis first restrict to a pure-gradient quotient and gauge it to zero using a root-fixed quotient potential with chosen lifts. Call the remaining central edge field $z'$. Any two such gauge choices differ by vertex values with constant quotient, i.e., one global group element times central vertex factors. The global conjugation fixes central edges, so $z'$ is well defined modulo central gradients. Put $b'=\dd z'$.
+
+On $P_*$ the curvature $b'$ has conditional Gibbs law proportional to $e^{-\beta J_f|b'|}$ on exact binary curvatures. To see this, the even-star projection averages central gradients, leaving one normalized uniform sum per central gradient orbit. For each $b'$ there are eight central periods and the same number $4^{N-1}$ of quotient potentials modulo constants. In this orbit basis quotient gauges only translate the quotient potentials: returning to the central representative can introduce just a central gradient, already averaged away. A constant quotient transformation acts trivially. Thus the matrices of all star averages are independent of $b'$ and of the central periods. The face energies are exactly $J_f|b'|$, proving the conditional law by tracing. In particular the deletion estimate and the two-threshold construction of Section~\ref{sec:repair} apply conditionally. The conditional bad mass is at most $e^{-cL}$ regardless of how small $\Tr\rho P_*$ is.
+
+\key{An anticommuting pair.} On $P_*$ let $U$ add a central element on a transverse cut, a diagonal $k$ character. Let $V$ read the sign of $z'$ on a perpendicular winding loop, multiplied by the repair sign for $b'$ from Section~\ref{sec:repair}, with repair factor one when above the filling threshold. The sign is independent of gauge choices. The cut has no boundary, so $U$ preserves $b'$ but changes the loop bit. Thus $U,V$ are Hermitian involutions and $UV=-VU$. Both commute with all refined checks: $V$ is gauge invariant and diagonal in the original fields, and the central cut commutes with vertex actions and has zero face change. They preserve the good and bad projections. Extending by zero outside $P_*$ leaves commutation with all the checks.
+
+Every diagonal local $g$ is a finite sum of quotient-diagonal functions times local central translations in the original basis, by the inverse binary Fourier expansion on its support. It commutes with $U$, and each central translation leaves $V$ unchanged on good inputs by the repair property. A central translation adds exactly the same shift to $z'$ because it commutes with the gauge fixing. Thus $[g,V]$ vanishes on good inputs in $P_*$, and the same holds for $g^\dagger$.
+
+\key{Bell test with the sector mass retained.} In $P_*\otimes R$ take
+\[
+ D=\tfrac14(I+U\otimes Z_R)(I+V\otimes X_R),
+\]
+extended by zero elsewhere. The two factors commute. The $\pm1$ spaces of $U$ are isometrically exchanged by $V$; using this identification realizes $U,V$ as $Z,X$ on one qubit times a multiplicity identity. Hence $D\in\DD$ is the Bell projection on that qubit and the reference. The Gibbs weight on $P_*$ acts trivially on this qubit since it commutes with both operators. For $Y=\sqrt\Gamma D$,
+\[
+ \nr Y_2^2=\tfrac14\Tr(\rho P_*),\qquad
+ \Tr(DYY^\dagger)/\nr Y_2^2=1 .
+\]
+Any normalized separable row square scores at most $1/2$ on $D$, by first projecting locally onto $P_*$ and then extracting the qubit. If $Y'$ is a nonzero vector in any admissible space, the normalized matrices $Y/\nr Y_2$ and $Y'/\nr{Y'}_2$ differ in norm by at least $1/4$: the trace norm of the row-square difference is at least $1/2$ and at most twice the vector difference. Normalizing can increase the vector error by at most $2/\nr Y_2$. The zero candidate also obeys the resulting bound. Therefore the left side of \eqref{eq:diag} is at least $c_0\Tr(\rho P_*)$.
+
+On the other hand, $[g,D]$ is supported in the sector and $[g,D]^\dagger$ kills its good inputs by the same argument for $g^\dagger$, since $U,V$ preserve the bad table. Thus $[g,D][g,D]^\dagger\le C P_*P_{\rm bad}$ with identities on the reference understood. This order is essential for the left weight. The two projections commute with every refined check, so pinching does not alter their thermal probability. The total gradient sum is at most $\poly(L)e^{-cL}\Tr(\rho P_*)$. The rare-sector mass cancels, proving Theorem D.
+
+This obstruction persists, for example, on adding a small TI sum of a quotient edge sign times the indicator of nonzero quotient curvature on an incident plaquette. Choose a fixed outgoing edge and a fixed plaquette orientation per translate. These terms preserve $P_*$ and vanish there. They need not commute with a star average: a quotient flip at an endpoint changes the edge sign without changing the plaquette indicator. For instance a field with the first quotient bit zero and one nonzero second-bit edge on a plaquette activates a sign term; a first-bit star flip at an endpoint changes the sum of the incident activated signs, initially all positive, and has a nonzero matrix element in the average. Nothing here excludes nondiagonal steps changing $k$ or matrix Wilson lines of the original group. In particular \eqref{eq:diag} is not the full-bath inequality \eqref{eq:row}.
+
+\section{An area-exponential separation}\label{sec:flags}
+The linear exponent of Theorem G need not be the largest possible obstruction to full mixing under the geometric assumptions. We give a tuned counterexample that also proves sharpness in exponential order of the general surface cost in \eqref{eq:area}.
+
+\subsection{Entropy labels with a unique ground label}
+Tensor the three-dimensional toric center with a three-state label at every site, with states $+,-_1,-_2$. Each negative state costs $\Delta>0$, and each neighboring pair of opposite signs costs $2J_0$. The Hamiltonian is strictly TI. The ground label is uniquely all positive and is also fixed by the local ground conditions; the original degeneracy and LTQO survive. At the chosen temperature take $\beta\Delta=\log2$ and $\beta J_0$ large. Summing over the two negative states cancels their single-site penalty exactly. The sign marginal is the zero-field ferromagnetic Ising law with energy $2J_0$ times the number of disagreeing edges.
+
+One may add arbitrary sufficiently weak finite-range perturbations on the quantum factor alone, including noncommuting TI ones. The lifetime upper bound stays polynomial: refine the checks by the individual label projections. For a small pinched cluster take its label-diagonal matrix elements first and apply toric local generation on the quantum part. This gives \eqref{eq:scalar}--\eqref{eq:psi} with the local label energies included in $H_c(a)$. The toric logical paths change only stars and no labels, with the same bounded weight ratios; Proposition~\ref{prop:logical} applies. The thermal coexistence assertion is not a statement about an open ball of sign-biasing perturbations.
+
+\subsection{Wall counting and a phase stable under a single move}
+Connect disagreeing edges if they lie on a common elementary square, and call a connected component a wall. Each wall meets each square evenly since all occupied edges of that square belong to the same component. Its three loop parities give a class in $\F^3$ by the coordinate exchanges used earlier. A zero-class wall is a cut by integration; a nonzero class meets every parallel loop in some direction and has at least $L^2$ edges. The sum of the wall classes is zero. Given a large wall include at most three others so their union is a cut. For a fixed such collection, flipping the spins on a fixed side of the cut deletes exactly those disagreements. This map is injective and lowers the sign energy by $2J_0m$ for $m$ selected edges. A connected edge set of size $n$ has at most $3NC^n$ choices by tree traversal. For a small constant $a>0$ the bad set containing a wall of size at least $aL^2$ therefore has probability at most
+\[
+ \sum_{m\ge aL^2} C'N^4(m+1)^3 C^m e^{-2\beta J_0 m}\le e^{-cL^2} .
+\]
+An individual closed but nonexact wall could not have been removed by itself.
+
+On a good configuration all walls have zero class. For each wall $w$ take its smaller cut side $D_w$, and let $s(x)$ be the negative-spin indicator. Define
+\[
+ \chi(s)=s(x)\ \oplus\ \bigoplus_w\one_{D_w}(x).
+\]
+The edge difference is identically zero, so the choice of $x$ is immaterial. The exclusive sum handles nested islands. To bound $|D_w|$, connect all ordered pairs of sites by fixed coordinate-order paths, choosing forward cyclic segments. Each edge carries at most $CNL$ paths by translation symmetry in its direction and a total of $O(N^2L)$ traversals. At least $N|D_w|$ ordered pairs lie on opposite sides, whence $|D_w|\le CL|w|$. For small $a$ there is no tie for the smaller side. A single-site sign flip can change only boundedly many old and new wall components incident to the altered edges or their square neighbors. If both configurations are good, the union of the corresponding smaller sides plus the changed site has size less than $N$ by the preceding bound and a sufficiently small $a$. Evaluating at a point outside this union proves that the phase cannot change. Global sign reversal exchanges the two good phases, so each has equilibrium mass $1/2-o(1)$.
+
+\subsection{A stationary flux bound without a classical bath assumption}
+Use whole-site matrix units factored into a label unit and a quantum unit. The Hamiltonian is label diagonal. Every time or spectral component of a jump effects only the prescribed one-site partial label substitution; the quantum operator may depend on the initial label configuration. The substitution is injective on its domain, so $R_0$ and $C$ are label block diagonal. This remains true at both exact endpoints. For any union of label sectors its probability derivative is the gain entering minus the gain leaving: in the trace the block-diagonal drift cancels the total gain out of each input by $C+C^\dagger=-R_0$, and one jump cannot coalesce distinct input labels. Total stationary gain leaving the bad set is at most $C N\Pr({\rm bad})$ by Section~\ref{sec:rate}; stationary entrance equals this exit.
+
+Start with the Gibbs state conditioned on one good phase. It commutes with the conditioning projection and is bounded in positive order by $3\rho$ for large $L$. Complete positivity and stationarity preserve this domination. All departures from that good phase must enter the bad set. Their instantaneous rate is at most three times stationary entrance into the bad set, since the corresponding gain is positive. The probability of the initial phase thus stays $1-o(1)$ for times up to $e^{c'L^2}$ with $c'<c$. Testing its projector gives $\tm\ge e^{c'L^2}$, while $T_\eta\le L^{O(1)}$. The same projector has variance bounded below and bare gradient supported on bad strings or their one-step neighbors. A single-site label change costs bounded energy, so a union bound over sites and replacements gives $\PP\le\poly(N)e^{-cL^2}$ for this projector. Consequently the full-variance constant in \eqref{eq:area} really can require an area exponent.
+
+\section{Discussion}\label{sec:discussion}
+The distinction between the two upper-bound targets in Figure~\ref{fig:proof} is already visible in the geometry of the projected operator. A commutative fixed algebra can carry a classical random variable for a very long time. Its left-filtered row squares cannot carry a Bell pair. In the toric and twisted examples the repaired winding sign supplies precisely such a classical distinction. In the cubic and X-cube proofs we must go further and control the variance of every remaining degree of freedom.
+
+The comparison costs give a quantitative way to see the separation. In the site-rate units of \eqref{eq:first} and \eqref{eq:second}, Proposition~\ref{prop:row} multiplies the row constant by $O_\eta(N^2)$. The toric paths cost $O(NL^2)$ and the twisted paths $O(N^2L^2)$. In particular the estimates proved here give
+\[
+ T_\eta^{\rm toric}\le C_\eta L^{11},\qquad
+ T_\eta^{\rm Type\text{-}IV}\le C_\eta L^{14} .
+\]
+By contrast, a full-variance constant $CL^p$ costs only one additional volume factor for trace-distance mixing. These powers are coarse upper bounds, not predicted relaxation exponents. In the low-temperature regime of Theorem G even the larger lifetime bound is exponentially smaller than the lower bound on full mixing. The second estimate in \eqref{eq:ratios} is essential here: the cost of a single surface sweep alone would say nothing about how much equilibrium weight all competing paths carry.
+
+\newpage
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small\sffamily,
+ block/.style={draw=ink!55,fill=mist,rounded corners=2pt,align=center,text=ink,inner sep=3pt,minimum height=1.12cm},
+ branch/.style={block,text width=4.55cm,minimum height=1.50cm},
+ result/.style={block,text width=4.55cm,minimum height=1.28cm},
+ arrow/.style={->,line width=.75pt,draw=ink!75},
+ side/.style={->,line width=.8pt,draw=rust,dashed}]
+\node[block,text width=8.60cm] (bath) at (7.70,7.65) {\textbf{Physical Hamiltonian and complete site table}\\Gaussian jumps (1), (3G) and their limits};
+\node[block,text width=9.25cm] (targets) at (7.70,6.00) {\textbf{Two upper-bound targets}\\Entropy and rows (8)--(10) $\quad$ Filter comparison (11)--(12)};
+\node[block,text width=9.25cm] (cluster) at (7.70,4.35) {\textbf{Static projection and relative weights}\\First gap (20)--(21) $\quad$ $D_x$ graph and ratios (23)--(27)};
+\draw[arrow] (bath)--(targets);
+\draw[arrow] (targets)--(cluster);
+\node[branch] (fractal) at (2.43,2.37) {\textbf{Full variance}\\Error fibers (51), ranks (56)\\or X-cube moves (33)};
+\node[branch] (dih) at (7.70,2.37) {\textbf{Restricted comparison}\\Central Fourier transform\\and conditional Bell test};
+\node[branch] (gauge) at (12.97,2.37) {\textbf{Gauge centers}\\Endpoint costs (35)--(36)\\Ratios and drift (57)--(58)};
+\foreach \target in {fractal,gauge,dih}{\draw[arrow] (cluster.south)--++(0,-.32)-|(\target.north);}
+\node[result,draw=sea,fill=sea!7,text=sea] (h) at (2.43,.35) {\textbf{Theorems H and X}\\Polynomial full mixing};
+\node[result,draw=slate,fill=slate!7,text=slate] (d) at (7.70,.35) {\textbf{Theorem D}\\$B_{\rm diag}\ge e^{cL}$ only};
+\node[result,draw=rust,fill=rust!7,text=rust] (g) at (12.97,.35) {\textbf{Theorem G at low $T$}\\Slow mixing, short lifetime};
+\draw[arrow] (fractal)--(h); \draw[arrow] (gauge)--(g); \draw[arrow] (dih)--(d);
+\draw[side] (bath.east)--(14.80,7.65)--(14.80,3.13);
+\node[font=\footnotesize\sffamily,text=rust,align=center] at (13.60,5.35) {Real time\\for the slow\\observable};
+\end{tikzpicture}
+\caption{Proof dependencies. The solid branches give static comparisons or test their limits. The dashed branch is an additional dynamical input: a slow observable must survive the actual filter and drift. The twisted orbit ratios use a scalar trace expansion, not a scalar approximation of a non-Pauli quantum block.}
+\label{fig:proof}
+\end{figure}
+
+The hypotheses delimit what can be inferred. Theorems H and X do not turn local generation alone into a mixing theorem. Theorem G does not classify intermediate temperatures, or the extremely narrow filters for general orbit-changing perturbations. The radius is not uniform in inverse temperature; Appendix~\ref{sec:radius} identifies a genuine obstruction for the filter comparison, not for storage itself. For intrinsic $D_4$, an estimate using matrix-valued transport remains possible. Neither general non-abelian gauge groups nor arbitrary three-dimensional LTQO centers are classified here. Finally, initialization in a particular cold band is a different operational question: neither the worst-case slow sign nor an all-encoding lifetime upper bound determines how long a specified prepared state remains decodable.
+
+\appendix
+\section{Other readout windows}\label{sec:filter}
+For the measured-frequency construction consider $\sqrt{p(y)}\sum_\omega\widehat k(y-\omega)S_\omega$, with $\nr k_{L^2}=1$, $k\in H^1(\R)$, $0\le p\le C$ and a family-uniform positive lower bound on each fixed compact readout interval. A sufficient window condition for \eqref{eq:filter} with measure $|k(t)|^2\dd t$ is that there are fixed $r,C_k$ with
+\begin{equation*}
+ |k'(t)|^2\le C_k\int_{-r}^r |k(t+s)|^2\,\dd s\quad\text{almost everywhere}.\tag{45}\label{eq:window}
+\end{equation*}
+In fact it suffices that $\int |k'|^2w\le C'\int |k|^2w$ whenever $w\ge0$ and $|w'|\le2Cw$ for the gradient constant in Section~\ref{sec:baths}. This follows from \eqref{eq:window} by $w(t)\le e^{2C|s|}w(t+s)$ and Fubini. With $w=\nr U^2$ as in the proof for \eqref{eq:second}, the derivative of $kU$ then has $L^2$ norm at most $C_*\nr{kU}_{L^2}$. The same compact-frequency mass estimate proves the comparison. Multiple columns with a common rate lower bound work by summing the squared window derivatives and window densities before this argument, normalized to total mass one. No inverse of a frequency Gram matrix is used. The entropy argument separately requires stationarity.
+
+An exactly paired non-Gaussian example is
+\begin{equation*}
+ g(s)=\widehat k(s)=c_\sigma e^{\beta s/4}(1+s^2/\sigma^2)e^{-s^2/(4\sigma^2)},
+ \qquad p(y)=e^{-\beta y_+},\tag{46}\label{eq:other}
+\end{equation*}
+with $L^2$ normalization. Since $g(s)/g(-s)=e^{\beta s/2}$ and $p(y)/p(-y)=e^{-\beta y}$, reflection $y\leftrightarrow-y$ gives the pairing of Section~\ref{sec:baths} with the drift recomputed. Completing the square and differentiating the Gaussian transform shows that $k(t)=e^{-\sigma^2t^2+\ii\beta\sigma^2t/2}P(t)$ with $P$ a complex polynomial of degree at most two including the normalization. The square of $|P(t)|+|P'(t)|$ is at most a universal constant times the squared $L^2$ norm of the translated polynomial on a unit interval starting at $t$ in either direction, or on its outer half. Indeed the Gram matrix of $1,u,u^2$ on either fixed parameter interval is positive definite by polynomial uniqueness. For $|t|\le2$ all Gaussian ratios and the exponential derivative coefficient are bounded uniformly for $0<\sigma\le\tmax$, using for example $[t,t+1]$ even near zero. For $|t|>2$ move toward zero by $u\in[1/2,1]$. The Gaussian square grows relative to its value at $t$ by at least $e^{c\sigma^2|t|}$, absorbing $(1+\sigma^2|t|)^2$ in the derivative estimate. This proves \eqref{eq:window} uniformly, including near polynomial zeros. It does not imply the low-temperature dynamical lower bound for arbitrary windows.
+
+\section{An obstruction to a uniform radius}\label{sec:radius}
+The perturbation radius required for \eqref{eq:filter} can be exponentially small at low temperature. Consider one auxiliary qubit per site, with $n_x=|1\rangle\langle1|_x$, and the strictly TI Hamiltonian
+\begin{equation*}
+ H=\Delta\sum_x n_x+g\sum_{(x,y)\text{ directed neighbors}}n_xX_y,
+ \qquad \Delta>0,\quad 0<6g<\Delta .\tag{47}\label{eq:growth}
+\end{equation*}
+Both orientations are included. The perturbation strength is $O(g)$ and $H\ge(\Delta-6g)\sum n_x$. The vacuum $|0\rangle$ is the unique zero-energy ground vector. The computational-basis matrix elements of $H$ are nonnegative. Tensoring the model with a toric or X-cube center at each site preserves a degenerate LTQO ground space at the center.
+
+\key{Many growth orders.} Let $L=2^j$. There is a nearest-neighbor spanning tree of a cube, rooted at a corner $o$, for which the product of descendant subtree sizes $m_v$ (including $v$) is at most $C_T^N$. Recursively split into eight cubes and join their central adjacent corners by a seven-edge tree. Its diameter satisfies $d_L\le2d_{L/2}+7=O(L)$. Let $P_L$ be the largest log product over root choices for this tree. In each subcube take its internal root at the point where the path from the global root enters, or at the global root in the subcube containing it. External descendants can enlarge subtree sizes only along the path from that internal root to the central connector. Thus $P_L\le8P_{L/2}+CL\log L$. Dividing by $L^3$ and summing dyadic scales proves $P_L\le CN$. Interlacing child-subtree orders by multinomial coefficients gives $N!/\prod_v m_v$ orders in which parents precede children, by induction starting with the root.
+
+Starting from $X_o|0\rangle$, each order yields $N-1$ distinct successive additions with matrix element at least $g$, since the parent is already occupied. The degree-$(N-1)$ term of $e^H$ therefore gives all-filled amplitude at least $g^{N-1}/C_T^N$, using nonnegativity. In the remaining exponential retain just the all-filled diagonal paths. For $\beta\ge2$,
+\begin{equation*}
+ \nr{e^{(\beta/2)H}X_o|0\rangle}\ge C_T^{-N}g^{N-1}e^{(\beta/2-1)\Delta N}.\tag{48}\label{eq:growthbound}
+\end{equation*}
+The right exponential of imaginary-time conjugation acts trivially on the vacuum. This already obstructs a uniform \eqref{eq:imag}.
+
+\key{The filter comparison itself.} In an energy eigenbasis choose $v\perp0$ maximizing $e^{\beta E_v}|\langle v|X_o|0\rangle|^2$. This maximum is at least the square of the right side of \eqref{eq:growthbound} divided by $2^N$. For $F=|0\rangle\langle v|$, $\tau_{-t}F$ differs only by phase. At all real times,
+\begin{equation*}
+ \PP_t(F)\ge c Z_H^{-1}|\langle v|X_o|0\rangle|^2,\qquad
+ \EE(F)\le4\nr{R_0}Z_H^{-1}e^{-\beta E_v}.\tag{49}\label{eq:radius}
+\end{equation*}
+For the first inequality expand $X_o$ into a fixed number of matrix units and test the commutator on the vacuum, using $F|0\rangle=0$. For the second, bound the squared commutator by twice each squared product. The $AF$ sum is $\Tr\rho F^\dagger R_0 F$ and the $FA$ sum is $\Tr F^\dagger F\JJ(\rho)=\Tr F^\dagger F\sqrt\rho R_0\sqrt\rho$. Each is bounded by $\nr{R_0}e^{-\beta E_v}/Z_H$. With a spectator topological factor use $F\otimes I$, take its thermal average on that factor, and interpret $Z_H$ in \eqref{eq:radius} as the auxiliary partition function. A complete whole-site table still contains the required local test by linear combination.
+
+Since $\nr{R_0}\le C_\beta N$ by Section~\ref{sec:rate}, for $g>K e^{-\beta\Delta/2}$ with a sufficiently large fixed $K$ and $6g<\Delta$, the comparison constant in \eqref{eq:filter} is at least exponential in volume on this size sequence, independently of width. Equivalently the worst-case radius that guarantees a volume-uniform comparison in all directions is at most $O(e^{-\beta\Delta/2})$ as $\beta\to\infty$. This is a lower obstruction on the required constant, hence an \emph{upper} restriction on the radius. It does not identify an optimal exponent or a necessary radius for \eqref{eq:row}. The witness uses a rare high-energy column and gives no lifetime lower bound.
+
+\section{A rational all-direction certificate}\label{sec:certificate}
+We provide an exact finite example for \eqref{eq:filter}, distinct from the general perturbative proof. On two physical qubits set $H=U\operatorname{diag}(0,1,2,3)U^T$, where $U$ is the identity off the $00,11$ plane and equals
+\[
+ \frac1{13}\begin{pmatrix}12&5\\-5&12\end{pmatrix}
+\]
+on that plane. The Hamiltonian does not commute with the original diagonal one. Use $\beta=2\log2$, $k\in\{1,2,4,8,16,32\}$ and $\sigma^2=(8k\log2)^{-1}$. Transform all eight \emph{physical} one-site matrix units by $U^TSU$ before splitting into energy differences $w\in\{-3,\ldots,3\}$. With row-major vectorization put
+\begin{align*}
+ D_{S,w}&=S_w\otimes I-I\otimes S_w^T,\qquad V=\operatorname{diag}(4^{-j})_{j=0}^3,\\
+ M(c)&=\sum_{S,w,v}c(w,v)D_{S,w}^T(I\otimes V)D_{S,v},\qquad G(w,v)=2^{-k(w-v)^2},\\
+ P&=M(G),\qquad E_1=M(f(w)G(w,v)f(v)),\qquad f(w)=2/(1+2^w),\\
+ Y_+&=M\left(G(w,v)\left[(w+v)^2/4+1/(4k)\right]\right).
+\end{align*}
+The partition function cancels in comparisons. Each matrix annihilates the identity vector, so deleting the last coordinate gives a linear complement to the common scalar direction. For every listed width, the following are the exact pivot counts on that 15-dimensional complement:
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$k$ & $P$ & $64E_1-P$ & $64P-E_1$ & $18P-Y_+$\\\midrule
+$1,2,4,8,16,32$ (each) & $15$ & $15$ & $15$ & $15$\\\bottomrule
+\end{tabular}
+\end{center}
+Each entry counts strictly positive pivots. The constant cannot simply be set to one: at $k=1$ the $(0,0)$ entry of $E_1-P$ is $-161002853/102819600$, in the stated unnormalized convention. A reproducible algorithm is to accumulate $D_{S,w}^T(I\otimes V)D_{S,v}$ over $S$ at each frequency pair, form the four indicated rational combinations, check symmetry and the scalar kernel, and restrict to indices $0,\ldots,14$. Starting at index zero, test $a_{ii}>0$ and replace $a_{jl}$ by $a_{jl}-a_{ji}a_{il}/a_{ii}$ for $j,l>i$ using the current entries. Completion of squares proves positivity inductively. The routines \texttt{forms()} and \texttt{positive()} in \texttt{verify.py} implement these finite operations with integer fractions; no approximate eigenvalue decision is involved.
+
+For the unweighted readout second moment the exact coefficient is $G(w,v)[(w+v)^2/4+\sigma^2]$, by completing the square in the two Gaussians. Since $1/2<\log2<1$, $Y_+$ exceeds that form by a nonnegative \emph{multiple of $P$}, not by termwise ordering of interference terms. The last pivot test bounds the mass at $|y|>6$ by $18P/36=P/2$. On the remaining window $p_\sigma(y)\ge4^{-7}$. Thus the continuous measured-frequency integral $E_{3G}$ and the first bath obey
+\[
+ P\le32768\,E_{3G},\qquad P\le64\,E_1 .
+\]
+The real symmetric certificate applies to complex directions by splitting real and imaginary parts. A spectator reference gives orthogonal copies. The separate reflected finite readout grid used for pairing tests is not a quadrature argument. This certificate proves the displayed comparisons at the specified point, not membership in an unspecified perturbative ball. The other finite tests check algebraic identities and distinguish specific incorrect variants; they do not establish the asymptotic theorems by extrapolation.
+
+\pdfbookmark[1]{References}{refs}
+\begin{thebibliography}{9}
+\markboth{References}{}
+\bibitem{ckg} Chi-Fang Chen, Michael J. Kastoryano, and András Gilyén.
+\emph{An efficient and exact noncommutative quantum Gibbs sampler}.
+\href{https://arxiv.org/abs/2311.09207}{arXiv:2311.09207} (2023).
+\bibitem{frenkel} Péter E. Frenkel.
+\emph{Integral formula for quantum relative entropy implies data processing inequality}.
+\emph{Quantum} (2023).
+\bibitem{balasu} Shankar Balasubramanian, Margarita Davydova, and Ting-Chun Lin.
+\emph{A passive self-correcting quantum memory in three dimensions}.
+\href{https://arxiv.org/abs/2605.10943}{arXiv:2605.10943} (2026).
+\bibitem{stengele} Sebastian Stengele, Libor Caha, Ángela Capel, and Simone Warzel.
+\emph{Haah's 3D cubic code thermalizes rapidly}.
+\href{https://arxiv.org/abs/2609.39959}{arXiv:2609.39959} (2026).
+\bibitem{rouze} Cambyse Rouzé and Daniel Stilck França.
+\emph{Rapid mixing of Gibbs samplers via quantum Dobrushin--Shlosman conditions}.
+\href{https://arxiv.org/abs/2610.03578}{arXiv:2610.03578} (2026).
+\bibitem{hayden} Patrick Hayden.
+\emph{Robust passive quantum memory in three dimensions, Part I: Thermal and zero-temperature perturbative stability}.
+\href{https://arxiv.org/abs/2611.21749}{arXiv:2611.21749} (2026).
+\bibitem{yin} Chao Yin, Yaodong Li, Benedikt Placke, and Vedika Khemani.
+\emph{Local redundancies are necessary for long-lived memories in finite spatial dimensions}.
+\href{https://arxiv.org/abs/2611.29689}{arXiv:2611.29689} (2026).
+\bibitem{douglas} Seth Douglas and Nidhal Mghirbi.
+\emph{The energy-barrier scale limits passive quantum memory for every local Hamiltonian: One bath measurement bounds private information per site in dimensions $D\ge 2$}.
+\href{https://arxiv.org/abs/2612.34269}{arXiv:2612.34269} (2026).
+\end{thebibliography}
+\end{document}
